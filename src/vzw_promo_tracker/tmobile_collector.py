@@ -18,9 +18,17 @@ MODEL_PATTERN = re.compile(
 # "(e.g., $1,899.99 - Samsung Galaxy Z Fold8 256GB)". The dash glyph varies
 # (en dash / em dash), so match any single separator character.
 PRICE_MODEL_PATTERN = re.compile(r"\$([\d,]+(?:\.\d{2})?)\s*.\s*([A-Za-z][A-Za-z0-9 ]{2,50}?)\)")
-CREDIT_PATTERN = re.compile(r"Up to \$([\d,]+(?:\.\d{2})?) via bill credits", re.I)
+# Offer terms state the credit either as "Up to $X via bill credits" or
+# plainly as "$X via bill credits"; both forms appear in the same snapshot,
+# so "Up to" must be optional or plain-form offers parse as zero credit.
+CREDIT_PATTERN = re.compile(r"(?:Up to )?\$([\d,]+(?:\.\d{2})?) via bill credits", re.I)
 PLAN_PATTERN = re.compile(r"\$(\d+)\+/mo\.? plan", re.I)
 TRADE_IN_SAVE_PATTERN = re.compile(r"Save \$([\d,]+(?:\.\d{2})?):\s*([A-Za-z0-9 ]+?)(?:\s*/|\)|$)", re.I)
+# The credit term is stated on the offer card ("With 36 monthly bill
+# credits", sometimes "With up to 36 monthly bill credits"), not in the
+# detail modal. Parse it from the card/headline text; fall back to the
+# historical 24 months only when no term is stated.
+TERM_PATTERN = re.compile(r"(?:up to )?(\d+)\s+monthly bill credits", re.I)
 TERM_MONTHS = 24
 # The current qualifying-plan list sits before the "Better Value" alt-line-count
 # clause and the legacy "(Existing members only)" Go5G carve-out, e.g. "Most
@@ -71,7 +79,11 @@ def parse_offer_detail(headline: str, detail_text: str, brand: str, source: str)
 
     credit_match = CREDIT_PATTERN.search(detail_text)
     credit = min(round(float(credit_match.group(1).replace(",", "")), 2), retail) if credit_match else 0.0
-    monthly = round(max(0.0, retail - credit) / TERM_MONTHS, 2)
+    term_match = TERM_PATTERN.search(headline) or TERM_PATTERN.search(detail_text)
+    term = int(term_match.group(1)) if term_match else TERM_MONTHS
+    if not 12 <= term <= 48:
+        term = TERM_MONTHS
+    monthly = round(max(0.0, retail - credit) / term, 2)
 
     no_trade_in = bool(re.search(r"no trade-in needed", detail_text, re.I))
     trade_in = not no_trade_in and bool(re.search(r"trade-in\s*\(e\.g\.,\s*Save \$", detail_text, re.I))
@@ -104,10 +116,10 @@ def parse_offer_detail(headline: str, detail_text: str, brand: str, source: str)
         "internalShorthand": " / ".join(tier_text(tier_ladder[k]) for k in ("high", "mid", "low")),
         "anyCondition": any_condition, "tiv": tiv, "eligibleGenerations": None,
         "tierLadder": tier_ladder,
-        "headline": clean(headline)[:160], "verizonDisplay": f"${monthly:g}/mo after {TERM_MONTHS}-month bill credits",
+        "headline": clean(headline)[:160], "verizonDisplay": f"${monthly:g}/mo after {term}-month bill credits",
         "rawText": detail_text[:2400], "credit": credit, "monthly": monthly, "retail": retail,
         "plan": plan, "lineAction": "New line / port-in" if "port-in" in detail_text.lower() else "Offer-dependent",
-        "tradeIn": trade_in, "portIn": None, "term": TERM_MONTHS, "confidence": "High",
+        "tradeIn": trade_in, "portIn": None, "term": term, "confidence": "High",
         "status": "Live direct", "source": source, "sourceLabel": f"T-Mobile {brand} offers",
         "observed": datetime.now(timezone.utc).date().isoformat(),
         "note": "Direct T-Mobile offer card and full-terms modal.",

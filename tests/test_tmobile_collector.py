@@ -36,6 +36,56 @@ class TmobileCollectorTests(unittest.TestCase):
         self.assertEqual(offer["tierLadder"]["high"], offer["tierLadder"]["low"])
         self.assertIsNotNone(offer["tierLadder"]["low"])
 
+    def test_parse_offer_detail_plain_bill_credits_and_36_month_term(self):
+        # Regression: plain "$1,200 via bill credits" (no "Up to") used to
+        # parse as zero credit, and the 36-month card term was ignored in
+        # favor of a fixed 24 months (2026-12-18 snapshot, iPhone 18 Pro).
+        headline = (
+            "This holiday, choose iPhone 18 Pro On Us. With 36 monthly bill credits. "
+            "For well-qualified customers; plus taxes & $35 device connection charge. Get full terms"
+        )
+        detail_text = (
+            "Contact us before cancelling entire account to continue remaining bill credits, or "
+            "credits stop & balance on required finance agreement is due "
+            "(e.g., $1,199.99 - iPhone 18 Pro 256GB). Qualifying credit, new line, service "
+            "($95+/mo. plan w/AutoPay; plus taxes/fees), & port-in required. "
+            "$1,200 via bill credits; line with promo must be active and in good standing "
+            "to receive credits; allow 2 bill cycles."
+        )
+        offer = parse_offer_detail(headline, detail_text, "Apple", "https://www.t-mobile.com/offers/apple-iphone-deals")
+        self.assertIsNotNone(offer)
+        self.assertEqual(offer["credit"], 1199.99)  # capped at retail
+        self.assertEqual(offer["term"], 36)
+        self.assertEqual(offer["monthly"], 0.0)
+
+    def test_parse_offer_detail_up_to_credit_uses_card_term_for_monthly(self):
+        headline = "With 36 monthly bill credits. For well-qualified customers; plus taxes. Get full terms"
+        detail_text = (
+            "Contact us before cancelling entire account to continue remaining bill credits, or "
+            "credits stop & balance on required finance agreement is due "
+            "(e.g., $1,399.99 - Samsung Galaxy S26 Ultra 256GB). Qualifying credit, service "
+            "($95+/mo. plan w/AutoPay; plus taxes/fees) required. "
+            "Up to $1,200 via bill credits; allow 2 bill cycles."
+        )
+        offer = parse_offer_detail(headline, detail_text, "Samsung", "https://www.t-mobile.com/offers/samsung-phone-deals")
+        self.assertIsNotNone(offer)
+        self.assertEqual(offer["credit"], 1200.0)
+        self.assertEqual(offer["term"], 36)
+        self.assertEqual(offer["monthly"], 5.56)  # (1399.99 - 1200) / 36, not / 24
+
+    def test_parse_offer_detail_term_falls_back_when_unstated(self):
+        headline = "Get yours on a qualifying plan. Get full terms"
+        detail_text = (
+            "Balance on required finance agreement is due "
+            "(e.g., $899.99 - Google Pixel 11 128GB). Qualifying credit, service "
+            "($55+/mo. plan w/AutoPay; plus taxes/fees) required. "
+            "Up to $900 via bill credits; allow 2 bill cycles."
+        )
+        offer = parse_offer_detail(headline, detail_text, "Google", "https://www.t-mobile.com/offers/google-phone-deals")
+        self.assertIsNotNone(offer)
+        self.assertEqual(offer["term"], 24)
+        self.assertEqual(offer["monthly"], 0.0)
+
     def test_parse_offer_detail_leaves_unnamed_tiers_unverified(self):
         headline = "iPhone 17 Pro On Us."
         detail_text = (
