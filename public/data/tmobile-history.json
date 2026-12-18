@@ -2919,29 +2919,29 @@
       "quality": "Direct automated T-Mobile collection",
       "trackedOffers": 28,
       "maxCredit": 1200.0,
-      "freeOffers": 8,
+      "freeOffers": 13,
       "mechanics": {
         "EIP": 22,
         "Trade-in": 6,
         "BYOD+": 0
       },
       "brands": {
-        "Apple": 1199.99,
+        "Apple": 1200.0,
         "Google": 1100.0,
         "Samsung": 1200.0
       },
       "brandMetrics": {
         "Apple": {
           "offers": 8,
-          "free": 3
+          "free": 4
         },
         "Google": {
           "offers": 10,
-          "free": 2
+          "free": 5
         },
         "Samsung": {
           "offers": 10,
-          "free": 3
+          "free": 4
         }
       }
     }
@@ -2950,7 +2950,7 @@
     {
       "metric": "Apple max credit",
       "from": 1200.0,
-      "to": 1199.99,
+      "to": 1200.0,
       "unit": "USD",
       "interpretation": "Max observed credit moved from $1,200 to $1,200 between 2026-11-01 (public/data/tmobile-snapshot.json) and 2026-12-18 (public/data/tmobile-snapshot.json)."
     },
