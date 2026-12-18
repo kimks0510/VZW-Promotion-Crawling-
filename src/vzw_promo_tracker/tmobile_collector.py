@@ -116,9 +116,14 @@ def parse_offer_detail(headline: str, detail_text: str, brand: str, source: str)
 
 
 def collect_brand(page, brand: str, url: str, evidence_dir: Path) -> list[dict]:
-    page.goto(url, wait_until="domcontentloaded", timeout=90000)
-    page.wait_for_timeout(7000)
-    page.screenshot(path=evidence_dir / f"{brand.lower()}-grid.jpg", type="jpeg", quality=72, full_page=True)
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=90000)
+        page.wait_for_timeout(7000)
+        page.screenshot(path=evidence_dir / f"{brand.lower()}-grid.jpg", type="jpeg", quality=72, full_page=True)
+    except Exception as exc:
+        # A blocked/timed-out brand page must not kill the whole job.
+        print(f"T-Mobile fetch failed for {brand} ({url}): {exc}")
+        return []
 
     offers: list[dict] = []
     seen: set[str] = set()
@@ -171,9 +176,14 @@ def collect_tmobile(output_path: Path, evidence_dir: Path) -> dict:
         context = browser.new_context(locale="en-US", viewport={"width": 1440, "height": 1000})
         page = context.new_page()
         for brand, url in BRAND_URLS.items():
-            brand_offers = collect_brand(page, brand, url, evidence_dir)
+            try:
+                brand_offers = collect_brand(page, brand, url, evidence_dir)
+            except Exception as exc:
+                print(f"T-Mobile collection failed for {brand} ({url}): {exc}")
+                brand_offers = []
             offers.extend(brand_offers)
-            sources.append({"label": f"T-Mobile {brand}", "url": url, "priority": "P0", "capture": f"{len(brand_offers)} direct offer cards"})
+            capture = f"{len(brand_offers)} direct offer cards" if brand_offers else "fetch failed (blocked/error)"
+            sources.append({"label": f"T-Mobile {brand}", "url": url, "priority": "P0", "capture": capture})
         browser.close()
 
     payload = {
@@ -181,6 +191,20 @@ def collect_tmobile(output_path: Path, evidence_dir: Path) -> dict:
                  "zipCode": "Public national listing", "verification": "Direct T-Mobile offer cards and full-terms modal"},
         "promotions": offers, "plans": [], "targets": sources,
     }
+    # Same preservation pattern as grid/AT&T: never overwrite the last
+    # verified snapshot with an empty (blocked/errored) run.
+    if not offers:
+        payload["runFailed"] = True
+        print(
+            "T-Mobile collection FAILED (no offers collected); "
+            "keeping the previous tmobile-snapshot.json instead of overwriting it."
+        )
+        if output_path.exists():
+            try:
+                return json.loads(output_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                pass
+        return payload
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     return payload

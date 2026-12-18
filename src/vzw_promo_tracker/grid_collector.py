@@ -181,7 +181,28 @@ def collect_grid(output_path: Path, screenshot_dir: Path) -> dict:
                 network_observations.append(item)
 
         page.on("response", record_response)
-        response = page.goto(GRID_URL, wait_until="domcontentloaded", timeout=90000)
+        try:
+            response = page.goto(GRID_URL, wait_until="domcontentloaded", timeout=90000)
+        except Exception as exc:
+            # A blocked/timed-out grid page must not kill the whole job;
+            # report a failed run and keep the previous snapshot.
+            print(f"Grid collection FAILED (page load error: {exc}); "
+                  "keeping the previous grid-offers.json instead of overwriting it.")
+            browser.close()
+            return {
+                "generatedAt": utc_now(),
+                "sourceUrl": GRID_URL,
+                "statusCode": None,
+                "brands": list(SUPPORTED_BRANDS),
+                "coverage": {
+                    brand: {"cardConfirmed": 0, "detailsConfirmed": 0, "offerMetadataConfirmed": 0}
+                    for brand in SUPPORTED_BRANDS
+                },
+                "networkObservations": network_observations,
+                "offers": [],
+                "errors": [f"page load failed: {exc}"],
+                "runFailed": True,
+            }
         page.wait_for_timeout(8000)
         page.screenshot(path=screenshot_dir / "all-brands-grid.jpg", type="jpeg", quality=70, full_page=True)
 
