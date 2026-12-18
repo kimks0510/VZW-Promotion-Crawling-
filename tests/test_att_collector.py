@@ -1,6 +1,12 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
+from urllib.error import HTTPError
 
-from vzw_promo_tracker.att_collector import apply_detail_terms, parse_card_text
+from vzw_promo_tracker import att_collector
+from vzw_promo_tracker.att_collector import apply_detail_terms, collect_att, fetch_html, parse_card_text
 
 
 class AttCollectorTests(unittest.TestCase):
@@ -76,6 +82,24 @@ class AttCollectorTests(unittest.TestCase):
         )
         self.assertFalse(offer["anyCondition"])
         self.assertEqual(offer["tiv"], "$200")
+
+    def test_fetch_html_returns_none_on_403(self):
+        error = HTTPError("https://www.att.com/", 403, "Forbidden", hdrs=None, fp=None)
+        with patch.object(att_collector, "urlopen", side_effect=error):
+            self.assertIsNone(fetch_html("https://www.att.com/buy/phones/browse/apple/"))
+
+    def test_collect_att_preserves_previous_snapshot_on_403(self):
+        previous = {"meta": {"carrier": "AT&T", "snapshotDate": "2026-11-01"},
+                    "promotions": [{"id": "att-existing"}], "plans": [], "targets": []}
+        with tempfile.TemporaryDirectory() as tmp:
+            output_path = Path(tmp) / "att-snapshot.json"
+            output_path.write_text(json.dumps(previous), encoding="utf-8")
+            error = HTTPError("https://www.att.com/", 403, "Forbidden", hdrs=None, fp=None)
+            with patch.object(att_collector, "urlopen", side_effect=error):
+                result = collect_att(output_path, Path(tmp) / "evidence")
+            # Previous snapshot is untouched and returned; no traceback.
+            self.assertEqual(json.loads(output_path.read_text(encoding="utf-8")), previous)
+            self.assertEqual(result["promotions"], previous["promotions"])
 
 
 if __name__ == "__main__":

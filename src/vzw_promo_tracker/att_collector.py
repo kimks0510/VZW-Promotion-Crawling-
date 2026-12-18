@@ -3,6 +3,7 @@ import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from bs4 import BeautifulSoup
@@ -24,10 +25,17 @@ def clean(value: str) -> str:
     return re.sub(r"\s+", " ", value).strip()
 
 
-def fetch_html(url: str) -> str:
+def fetch_html(url: str) -> str | None:
     request = Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US,en;q=0.9"})
-    with urlopen(request, timeout=60) as response:
-        return response.read().decode("utf-8", errors="replace")
+    try:
+        with urlopen(request, timeout=60) as response:
+            return response.read().decode("utf-8", errors="replace")
+    except (HTTPError, URLError, TimeoutError, OSError) as exc:
+        # AT&T (Akamai) may block datacenter/runner IPs with HTTP 403.
+        # That must not kill the whole collect job: log it, skip this
+        # brand, and let the other carriers / commit steps continue.
+        print(f"AT&T fetch failed for {url}: {exc}")
+        return None
 
 
 def parse_card_text(text: str, brand: str, source: str) -> dict | None:
@@ -189,10 +197,16 @@ def capture_brand_evidence(offers: list[dict], output_dir: Path) -> None:
         context = browser.new_context(locale="en-US", viewport={"width": 1440, "height": 1000})
         page = context.new_page()
         for brand, url in BRAND_URLS.items():
-            page.goto(url, wait_until="domcontentloaded", timeout=90000)
-            page.wait_for_timeout(7000)
-            dismiss_cookie_banner(page)
-            page.screenshot(path=output_dir / f"{brand.lower()}-grid.jpg", type="jpeg", quality=72, full_page=True)
+            try:
+                page.goto(url, wait_until="domcontentloaded", timeout=90000)
+                page.wait_for_timeout(7000)
+                dismiss_cookie_banner(page)
+                page.screenshot(path=output_dir / f"{brand.lower()}-grid.jpg", type="jpeg", quality=72, full_page=True)
+            except Exception as exc:
+                # Evidence capture is best-effort; a blocked/timed-out
+                # brand page must not discard offers already collected.
+                print(f"AT&T evidence capture failed for {brand} ({url}): {exc}")
+                continue
             controls = page.get_by_text("See offer details", exact=True)
             for index in range(controls.count()):
                 control = controls.nth(index)
@@ -269,16 +283,35 @@ def collect_att(output_path: Path, evidence_dir: Path) -> dict:
     sources = []
     for brand, url in BRAND_URLS.items():
         raw_html = fetch_html(url)
+        if raw_html is None:
+            sources.append({"label": f"AT&T {brand}", "url": url, "priority": "P0",
+                            "capture": "fetch failed (blocked/error)"})
+            continue
         brand_offers = parse_brand_page(raw_html, brand, url)
         offers.extend(brand_offers)
         sources.append({"label": f"AT&T {brand}", "url": url, "priority": "P0", "capture": f"{len(brand_offers)} direct offer cards"})
-    (evidence_dir / "details").mkdir(parents=True, exist_ok=True)
-    capture_brand_evidence(offers, evidence_dir)
     payload = {
         "meta": {"carrier": "AT&T", "market": "US", "snapshotDate": datetime.now(timezone.utc).date().isoformat(),
                  "zipCode": "Public national listing", "verification": "Direct AT&T brand Grid and offer details"},
         "promotions": offers, "plans": [], "targets": sources,
     }
+    # A failed run (blocked/errored source fetch) must not erase the last
+    # verified snapshot; a run producing zero offers is never legitimate.
+    # Same preservation pattern as grid_collector.collect_grid().
+    if not offers:
+        payload["runFailed"] = True
+        print(
+            "AT&T collection FAILED (no offers collected; fetch blocked/error); "
+            "keeping the previous att-snapshot.json instead of overwriting it."
+        )
+        if output_path.exists():
+            try:
+                return json.loads(output_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                pass
+        return payload
+    (evidence_dir / "details").mkdir(parents=True, exist_ok=True)
+    capture_brand_evidence(offers, evidence_dir)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     return payload
