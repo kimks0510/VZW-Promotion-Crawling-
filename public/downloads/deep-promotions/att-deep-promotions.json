@@ -1,121 +1,17 @@
 {
  "meta": {
   "carrier": "AT&T",
-  "snapshotDate": "2026-11-01",
-  "sourceLabel": "AT&T 공개 스냅샷 (att-snapshot.json, 2026-11-01 기준)",
+  "snapshotDate": "2026-12-19",
+  "sourceLabel": "AT&T 공개 스냅샷 (att-snapshot.json, 2026-12-19 기준)",
   "market": "US",
   "verification": "public sources only; no login / no personal info; unknown fields are null + unknownFields (미확인)",
   "counting": "by-model: one record per model x promotion",
-  "stale": true,
-  "disclaimer": "AT&T live collection is blocked (HTTP 403 from datacenter IPs); this is the preserved 2026-11-01 snapshot, not current data."
+  "stale": false,
+  "disclaimer": null
  },
  "promotions": [
   {
-   "id": "att-9330728b325eddcf",
-   "carrier": "AT&T",
-   "brand": "Apple",
-   "queryModels": [
-    "iPhone Duo"
-   ],
-   "headlineModel": "iPhone Duo",
-   "benefitModel": "iPhone Duo",
-   "benefitType": "bill_credits",
-   "category": "T/I",
-   "title": null,
-   "lineActions": [
-    "NEW_NON_PORT"
-   ],
-   "lineActionRaw": "Offer-dependent",
-   "planTiers": [
-    {
-     "tier": 1,
-     "label": "High",
-     "planNames": [],
-     "credit": 1199.88,
-     "monthly": 22.23
-    },
-    {
-     "tier": 2,
-     "label": "Mid",
-     "planNames": [],
-     "credit": 1199.88,
-     "monthly": 29.73
-    },
-    {
-     "tier": 3,
-     "label": "Low",
-     "planNames": [],
-     "credit": null,
-     "monthly": null
-    }
-   ],
-   "headlineCredit": 1199.88,
-   "headlineMonthly": 22.23,
-   "retail": 2000.16,
-   "termMonths": 36,
-   "tradeIn": {
-    "required": true,
-    "anyCondition": false,
-    "generationTiers": []
-   },
-   "startDate": null,
-   "endDate": null,
-   "endDateUndetermined": false,
-   "followUp": null,
-   "crm": null,
-   "lineCharge": null,
-   "eligibilityNotes": [
-    "Extra 2.0 or higher: up to $930 credit",
-    "trade-in device amounts (public terms): $35 / $80 / $130 / $230",
-    "Direct AT&T Grid card and offer terms."
-   ],
-   "source": {
-    "type": "public_grid",
-    "url": "https://www.att.com/buy/phones/browse/apple/",
-    "label": "AT&T Apple phones"
-   },
-   "observedDate": "2026-11-01",
-   "confidence": "High",
-   "rawText": "Quick view Apple Rated3.9out of 5 stars with7reviews fill= #1d2329 3.9 7 iPhone Duo Price was $55.56 per month, now As low as $22.23 per month As low as $22.23 /mo. $55.56 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
-   "evidence": null,
-   "unknownFields": [
-    "crm",
-    "followUp",
-    "lineActions.new_vs_aal",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.planNames",
-    "tradeIn.generationTiers"
-   ],
-   "legacy": {
-    "offerId": "9330728b325eddcf",
-    "mechanic": "Trade-in",
-    "plan": "Extra 2.0 or higher: up to $930 credit",
-    "lineAction": "Offer-dependent",
-    "headline": "$1,200 off",
-    "tiv": "$35 / $80 / $130 / $230",
-    "eligibleGenerations": null,
-    "portIn": null,
-    "status": "Live direct",
-    "tradeInAnchors": [],
-    "picksRequired": null
-   },
-   "observedPeriod": {
-    "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-11-01",
-    "status": "stale_source",
-    "periods": [
-     {
-      "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-11-01"
-     }
-    ],
-    "seeded": true,
-    "source": "observed_daily_runs"
-   }
-  },
-  {
-   "id": "att-b1df94a702d21a9a",
+   "id": "att-b9d97809655eafd3",
    "carrier": "AT&T",
    "brand": "Apple",
    "queryModels": [
@@ -124,31 +20,37 @@
    "headlineModel": "iPhone 18 Pro",
    "benefitModel": "iPhone 18 Pro",
    "benefitType": "bill_credits",
-   "category": "T/I",
+   "category": "EIP",
    "title": null,
    "lineActions": [
     "NEW_NON_PORT"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "New line",
    "planTiers": [
     {
      "tier": 1,
      "label": "High",
-     "planNames": [],
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
      "credit": 1200.24,
      "monthly": 0.0
     },
     {
      "tier": 2,
      "label": "Mid",
-     "planNames": [],
-     "credit": 1200.24,
-     "monthly": 7.51
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 3,
      "label": "Low",
-     "planNames": [],
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
      "credit": null,
      "monthly": null
     }
@@ -158,7 +60,7 @@
    "retail": 1200.24,
    "termMonths": 36,
    "tradeIn": {
-    "required": true,
+    "required": false,
     "anyCondition": false,
     "generationTiers": []
    },
@@ -169,8 +71,8 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Extra 2.0 or higher: up to $930 credit",
-    "trade-in device amounts (public terms): $35 / $80 / $130 / $230",
+    "Eligible unlimited plan",
+    "trade-in device amounts (public terms): $35",
     "Direct AT&T Grid card and offer terms."
    ],
    "source": {
@@ -178,9 +80,9 @@
     "url": "https://www.att.com/buy/phones/browse/apple/",
     "label": "AT&T Apple phones"
    },
-   "observedDate": "2026-11-01",
+   "observedDate": "2026-12-19",
    "confidence": "High",
-   "rawText": "Quick view Apple Rated4.1out of 5 stars with1272reviews fill= #1d2329 4.1 1K iPhone 18 Pro Price was $33.34 per month, now As low as $0.00 per month As low as $0.00 /mo. $33.34 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Apple Rated4.1out of 5 stars with2955reviews 4.1 2K iPhone 18 Pro Price was $33.34 per month, now $0.00 per month $0.00 /mo. $33.34 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -188,33 +90,43 @@
     "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
-    "planTiers.planNames",
-    "tradeIn.generationTiers"
+    "planTiers.mid"
    ],
    "legacy": {
-    "offerId": "b1df94a702d21a9a",
-    "mechanic": "Trade-in",
-    "plan": "Extra 2.0 or higher: up to $930 credit",
-    "lineAction": "Offer-dependent",
+    "offerId": "b9d97809655eafd3",
+    "mechanic": "EIP",
+    "plan": "Eligible unlimited plan",
+    "lineAction": "New line",
     "headline": "$1,200 off",
-    "tiv": "$35 / $80 / $130 / $230",
+    "tiv": "$35",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-11-01",
-    "status": "stale_source",
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-11-01"
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
      }
     ],
-    "seeded": true,
+    "seeded": false,
     "source": "observed_daily_runs"
    }
   },
@@ -238,21 +150,27 @@
     {
      "tier": 1,
      "label": "High",
-     "planNames": [],
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
      "credit": 1200.24,
      "monthly": 2.78
     },
     {
      "tier": 2,
      "label": "Mid",
-     "planNames": [],
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
      "credit": 1200.24,
      "monthly": 10.29
     },
     {
      "tier": 3,
      "label": "Low",
-     "planNames": [],
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
      "credit": null,
      "monthly": null
     }
@@ -274,7 +192,7 @@
    "lineCharge": null,
    "eligibilityNotes": [
     "Extra 2.0 or higher: up to $930 credit",
-    "trade-in device amounts (public terms): $35 / $80 / $130 / $230",
+    "trade-in device amounts (public terms): $35 / $80 / $130 / $180",
     "Direct AT&T Grid card and offer terms."
    ],
    "source": {
@@ -282,9 +200,9 @@
     "url": "https://www.att.com/buy/phones/browse/apple/",
     "label": "AT&T Apple phones"
    },
-   "observedDate": "2026-11-01",
+   "observedDate": "2026-12-19",
    "confidence": "High",
-   "rawText": "Quick view Apple Rated3out of 5 stars with3329reviews fill= #1d2329 3.0 3K iPhone 18 Pro Max Price was $36.12 per month, now As low as $2.78 per month As low as $2.78 /mo. $36.12 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Apple Rated3.5out of 5 stars with6125reviews 3.5 6K iPhone 18 Pro Max Price was $36.12 per month, now As low as $2.78 per month As low as $2.78 /mo. $36.12 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -292,7 +210,6 @@
     "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
-    "planTiers.planNames",
     "tradeIn.generationTiers"
    ],
    "legacy": {
@@ -301,21 +218,32 @@
     "plan": "Extra 2.0 or higher: up to $930 credit",
     "lineAction": "Offer-dependent",
     "headline": "$1,200 off",
-    "tiv": "$35 / $80 / $130 / $230",
+    "tiv": "$35 / $80 / $130 / $180",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-11-01",
-    "status": "stale_source",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-11-01"
+      "lastSeenDate": "2026-12-19"
      }
     ],
     "seeded": true,
@@ -323,7 +251,127 @@
    }
   },
   {
-   "id": "att-70106a1224519974",
+   "id": "att-9330728b325eddcf",
+   "carrier": "AT&T",
+   "brand": "Apple",
+   "queryModels": [
+    "iPhone Duo"
+   ],
+   "headlineModel": "iPhone Duo",
+   "benefitModel": "iPhone Duo",
+   "benefitType": "bill_credits",
+   "category": "T/I",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 1199.88,
+     "monthly": 22.23
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": 1199.88,
+     "monthly": 29.73
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1199.88,
+   "headlineMonthly": 22.23,
+   "retail": 2000.16,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": true,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Extra 2.0 or higher: up to $930 credit",
+    "trade-in device amounts (public terms): $35 / $80 / $130 / $180",
+    "Direct AT&T Grid card and offer terms."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.att.com/buy/phones/browse/apple/",
+    "label": "AT&T Apple phones"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Quick view Apple Rated4out of 5 stars with2065reviews 4.0 2K iPhone Duo Price was $55.56 per month, now As low as $22.23 per month As low as $22.23 /mo. $55.56 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal",
+    "lineCharge",
+    "planTiers.low",
+    "tradeIn.generationTiers"
+   ],
+   "legacy": {
+    "offerId": "9330728b325eddcf",
+    "mechanic": "Trade-in",
+    "plan": "Extra 2.0 or higher: up to $930 credit",
+    "lineAction": "Offer-dependent",
+    "headline": "$1,200 off",
+    "tiv": "$35 / $80 / $130 / $180",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
+    "picksRequired": null
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-11-01",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-11-01",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "att-dbe9edfce598e2bf",
    "carrier": "AT&T",
    "brand": "Apple",
    "queryModels": [
@@ -342,27 +390,33 @@
     {
      "tier": 1,
      "label": "High",
-     "planNames": [],
-     "credit": 560.52,
-     "monthly": 14.99
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 740.52,
+     "monthly": 9.99
     },
     {
      "tier": 2,
      "label": "Mid",
-     "planNames": [],
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
      "credit": null,
      "monthly": null
     },
     {
      "tier": 3,
      "label": "Low",
-     "planNames": [],
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
      "credit": null,
      "monthly": null
     }
    ],
-   "headlineCredit": 560.52,
-   "headlineMonthly": 14.99,
+   "headlineCredit": null,
+   "headlineMonthly": 9.99,
    "retail": 1100.16,
    "termMonths": 36,
    "tradeIn": {
@@ -379,55 +433,67 @@
    "eligibilityNotes": [
     "Eligible unlimited plan",
     "trade-in device amounts (public terms): $35",
-    "Direct AT&T Grid card and offer terms."
+    "Direct AT&T Grid card and offer terms.",
+    "headline credit unresolved: card states an additional monthly bill credit that may already be inside the advertised monthly (double-count guard); monthly kept, credit not published until detail terms resolve it"
    ],
    "source": {
     "type": "public_grid",
     "url": "https://www.att.com/buy/phones/browse/apple/",
     "label": "AT&T Apple phones"
    },
-   "observedDate": "2026-11-01",
+   "observedDate": "2026-12-19",
    "confidence": "High",
-   "rawText": "Quick view Apple Rated4.1out of 5 stars with12594reviews fill= #1d2329 4.1 12K iPhone 17 Pro Price was $30.56 per month, now $14.99 per month $14.99 /mo. $30.56 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Includes additional $5.56/mo. bill credit for 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Apple Rated4.1out of 5 stars with12921reviews 4.1 12K iPhone 17 Pro Price was $30.56 per month, now $9.99 per month $9.99 /mo. $30.56 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Includes additional $5.56/mo. bill credit for 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
     "followUp",
+    "headlineCredit(double-count-unresolved)",
     "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
-    "planTiers.mid",
-    "planTiers.planNames"
+    "planTiers.mid"
    ],
    "legacy": {
-    "offerId": "70106a1224519974",
+    "offerId": "dbe9edfce598e2bf",
     "mechanic": "EIP",
     "plan": "Eligible unlimited plan",
     "lineAction": "New line",
-    "headline": "$561 off",
+    "headline": "$741 off",
     "tiv": "$35",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-11-01",
-    "status": "stale_source",
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-11-01"
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
      }
     ],
-    "seeded": true,
+    "seeded": false,
     "source": "observed_daily_runs"
    }
   },
   {
-   "id": "att-2aa25b8449005ce1",
+   "id": "att-3bb4afe856772bd8",
    "carrier": "AT&T",
    "brand": "Apple",
    "queryModels": [
@@ -446,27 +512,33 @@
     {
      "tier": 1,
      "label": "High",
-     "planNames": [],
-     "credit": 480.6,
-     "monthly": 19.99
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 660.6,
+     "monthly": 14.99
     },
     {
      "tier": 2,
      "label": "Mid",
-     "planNames": [],
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
      "credit": null,
      "monthly": null
     },
     {
      "tier": 3,
      "label": "Low",
-     "planNames": [],
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
      "credit": null,
      "monthly": null
     }
    ],
-   "headlineCredit": 480.6,
-   "headlineMonthly": 19.99,
+   "headlineCredit": null,
+   "headlineMonthly": 14.99,
    "retail": 1200.24,
    "termMonths": 36,
    "tradeIn": {
@@ -483,50 +555,62 @@
    "eligibilityNotes": [
     "Eligible unlimited plan",
     "trade-in device amounts (public terms): $35",
-    "Direct AT&T Grid card and offer terms."
+    "Direct AT&T Grid card and offer terms.",
+    "headline credit unresolved: card states an additional monthly bill credit that may already be inside the advertised monthly (double-count guard); monthly kept, credit not published until detail terms resolve it"
    ],
    "source": {
     "type": "public_grid",
     "url": "https://www.att.com/buy/phones/browse/apple/",
     "label": "AT&T Apple phones"
    },
-   "observedDate": "2026-11-01",
+   "observedDate": "2026-12-19",
    "confidence": "High",
-   "rawText": "Quick view Apple Rated4.1out of 5 stars with27416reviews fill= #1d2329 4.1 27K iPhone 17 Pro Max Price was $33.34 per month, now $19.99 per month $19.99 /mo. $33.34 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Includes additional $5.56/mo. bill credit for 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Apple Rated4.1out of 5 stars with27756reviews 4.1 27K iPhone 17 Pro Max Price was $33.34 per month, now $14.99 per month $14.99 /mo. $33.34 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Includes additional $5.56/mo. bill credit for 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
     "followUp",
+    "headlineCredit(double-count-unresolved)",
     "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
-    "planTiers.mid",
-    "planTiers.planNames"
+    "planTiers.mid"
    ],
    "legacy": {
-    "offerId": "2aa25b8449005ce1",
+    "offerId": "3bb4afe856772bd8",
     "mechanic": "EIP",
     "plan": "Eligible unlimited plan",
     "lineAction": "New line",
-    "headline": "$481 off",
+    "headline": "$661 off",
     "tiv": "$35",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-11-01",
-    "status": "stale_source",
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-11-01"
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
      }
     ],
-    "seeded": true,
+    "seeded": false,
     "source": "observed_daily_runs"
    }
   },
@@ -550,21 +634,27 @@
     {
      "tier": 1,
      "label": "High",
-     "planNames": [],
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
      "credit": 1199.88,
      "monthly": 5.56
     },
     {
      "tier": 2,
      "label": "Mid",
-     "planNames": [],
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
      "credit": null,
      "monthly": null
     },
     {
      "tier": 3,
      "label": "Low",
-     "planNames": [],
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
      "credit": null,
      "monthly": null
     }
@@ -586,7 +676,7 @@
    "lineCharge": null,
    "eligibilityNotes": [
     "Eligible unlimited plan",
-    "trade-in device amounts (public terms): $35 / $60 / $68 / $80 / $95 / $500",
+    "trade-in device amounts (public terms): $35 / $60 / $80 / $95",
     "Direct AT&T Grid card and offer terms."
    ],
    "source": {
@@ -594,9 +684,9 @@
     "url": "https://www.att.com/buy/phones/browse/samsung/",
     "label": "AT&T Samsung phones"
    },
-   "observedDate": "2026-11-01",
+   "observedDate": "2026-12-19",
    "confidence": "High",
-   "rawText": "Quick view Samsung Rated4.7out of 5 stars with23719reviews fill= #1d2329 4.7 23K Galaxy S26 Ultra Price was $38.89 per month, now As low as $5.56 per month As low as $5.56 /mo. $38.89 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Samsung Rated4.7out of 5 stars with25290reviews 4.7 25K Galaxy S26 Ultra Price was $38.89 per month, now As low as $5.56 per month As low as $5.56 /mo. $38.89 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -605,7 +695,6 @@
     "lineCharge",
     "planTiers.low",
     "planTiers.mid",
-    "planTiers.planNames",
     "tradeIn.generationTiers"
    ],
    "legacy": {
@@ -614,21 +703,32 @@
     "plan": "Eligible unlimited plan",
     "lineAction": "Offer-dependent",
     "headline": "$1,200 off",
-    "tiv": "$35 / $60 / $68 / $80 / $95 / $500",
+    "tiv": "$35 / $60 / $80 / $95",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-11-01",
-    "status": "stale_source",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-11-01"
+      "lastSeenDate": "2026-12-19"
      }
     ],
     "seeded": true,
@@ -636,7 +736,7 @@
    }
   },
   {
-   "id": "att-d691fab9bc52302f",
+   "id": "att-5c16014a6d18870f",
    "carrier": "AT&T",
    "brand": "Samsung",
    "queryModels": [
@@ -655,27 +755,33 @@
     {
      "tier": 1,
      "label": "High",
-     "planNames": [],
-     "credit": 592.56,
-     "monthly": 2.99
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 700.2,
+     "monthly": 0.0
     },
     {
      "tier": 2,
      "label": "Mid",
-     "planNames": [],
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
      "credit": null,
      "monthly": null
     },
     {
      "tier": 3,
      "label": "Low",
-     "planNames": [],
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
      "credit": null,
      "monthly": null
     }
    ],
-   "headlineCredit": 592.56,
-   "headlineMonthly": 2.99,
+   "headlineCredit": 700.2,
+   "headlineMonthly": 0.0,
    "retail": 700.2,
    "termMonths": 36,
    "tradeIn": {
@@ -691,7 +797,7 @@
    "lineCharge": null,
    "eligibilityNotes": [
     "Eligible unlimited plan",
-    "trade-in device amounts (public terms): $35",
+    "trade-in device amounts (public terms): $35 / $699",
     "Direct AT&T Grid card and offer terms."
    ],
    "source": {
@@ -699,9 +805,9 @@
     "url": "https://www.att.com/buy/phones/browse/samsung/",
     "label": "AT&T Samsung phones"
    },
-   "observedDate": "2026-11-01",
+   "observedDate": "2026-12-19",
    "confidence": "High",
-   "rawText": "Quick view Samsung Rated4.8out of 5 stars with513reviews fill= #1d2329 4.8 513 Galaxy S26 FE Price was $19.45 per month, now $2.99 per month $2.99 /mo. $19.45 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Includes additional $5.56/mo. bill credit for 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Samsung Rated4.7out of 5 stars with681reviews 4.7 681 Galaxy S26 FE Price was $19.45 per month, now $0.00 per month $0.00 /mo. $19.45 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -709,38 +815,48 @@
     "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
-    "planTiers.mid",
-    "planTiers.planNames"
+    "planTiers.mid"
    ],
    "legacy": {
-    "offerId": "d691fab9bc52302f",
+    "offerId": "5c16014a6d18870f",
     "mechanic": "EIP",
     "plan": "Eligible unlimited plan",
     "lineAction": "New line",
-    "headline": "$593 off",
-    "tiv": "$35",
+    "headline": "$700 off",
+    "tiv": "$35 / $699",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-11-01",
-    "status": "stale_source",
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-11-01"
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
      }
     ],
-    "seeded": true,
+    "seeded": false,
     "source": "observed_daily_runs"
    }
   },
   {
-   "id": "att-afad2cc27815c85d",
+   "id": "att-fdc2a8eb1bc4ebd6",
    "carrier": "AT&T",
    "brand": "Samsung",
    "queryModels": [
@@ -759,27 +875,33 @@
     {
      "tier": 1,
      "label": "High",
-     "planNames": [],
-     "credit": 1199.88,
-     "monthly": 19.45
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 1900.08,
+     "monthly": 0.0
     },
     {
      "tier": 2,
      "label": "Mid",
-     "planNames": [],
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
      "credit": null,
      "monthly": null
     },
     {
      "tier": 3,
      "label": "Low",
-     "planNames": [],
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
      "credit": null,
      "monthly": null
     }
    ],
-   "headlineCredit": 1199.88,
-   "headlineMonthly": 19.45,
+   "headlineCredit": 1900.08,
+   "headlineMonthly": 0.0,
    "retail": 1900.08,
    "termMonths": 36,
    "tradeIn": {
@@ -795,7 +917,7 @@
    "lineCharge": null,
    "eligibilityNotes": [
     "Eligible unlimited plan",
-    "trade-in device amounts (public terms): $35 / $60 / $80 / $95",
+    "trade-in device amounts (public terms): $35 / $60 / $80 / $95 / $290",
     "Direct AT&T Grid card and offer terms."
    ],
    "source": {
@@ -803,9 +925,9 @@
     "url": "https://www.att.com/buy/phones/browse/samsung/",
     "label": "AT&T Samsung phones"
    },
-   "observedDate": "2026-11-01",
+   "observedDate": "2026-12-19",
    "confidence": "High",
-   "rawText": "Quick view Samsung Rated4.8out of 5 stars with3485reviews fill= #1d2329 4.8 3K Galaxy Z Fold8 Price was $52.78 per month, now As low as $19.45 per month As low as $19.45 /mo. $52.78 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Samsung Rated4.8out of 5 stars with3784reviews 4.8 3K Galaxy Z Fold8 Price was $52.78 per month, now As low as $0.00 per month As low as $0.00 /mo. $52.78 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -814,38 +936,48 @@
     "lineCharge",
     "planTiers.low",
     "planTiers.mid",
-    "planTiers.planNames",
     "tradeIn.generationTiers"
    ],
    "legacy": {
-    "offerId": "afad2cc27815c85d",
+    "offerId": "fdc2a8eb1bc4ebd6",
     "mechanic": "Trade-in",
     "plan": "Eligible unlimited plan",
     "lineAction": "Offer-dependent",
-    "headline": "$1,200 off",
-    "tiv": "$35 / $60 / $80 / $95",
+    "headline": "$1,900 off",
+    "tiv": "$35 / $60 / $80 / $95 / $290",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-11-01",
-    "status": "stale_source",
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-11-01"
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
      }
     ],
-    "seeded": true,
+    "seeded": false,
     "source": "observed_daily_runs"
    }
   },
   {
-   "id": "att-a2e863fe2f4a5356",
+   "id": "att-fbb69ba2cf14e722",
    "carrier": "AT&T",
    "brand": "Samsung",
    "queryModels": [
@@ -864,27 +996,33 @@
     {
      "tier": 1,
      "label": "High",
-     "planNames": [],
-     "credit": 1200.24,
-     "monthly": 25.0
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 1900.08,
+     "monthly": 5.56
     },
     {
      "tier": 2,
      "label": "Mid",
-     "planNames": [],
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
      "credit": null,
      "monthly": null
     },
     {
      "tier": 3,
      "label": "Low",
-     "planNames": [],
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
      "credit": null,
      "monthly": null
     }
    ],
-   "headlineCredit": 1200.24,
-   "headlineMonthly": 25.0,
+   "headlineCredit": 1900.08,
+   "headlineMonthly": 5.56,
    "retail": 2100.24,
    "termMonths": 36,
    "tradeIn": {
@@ -900,7 +1038,7 @@
    "lineCharge": null,
    "eligibilityNotes": [
     "Eligible unlimited plan",
-    "trade-in device amounts (public terms): $35 / $60 / $80 / $95",
+    "trade-in device amounts (public terms): $35 / $60 / $80 / $95 / $290",
     "Direct AT&T Grid card and offer terms."
    ],
    "source": {
@@ -908,9 +1046,9 @@
     "url": "https://www.att.com/buy/phones/browse/samsung/",
     "label": "AT&T Samsung phones"
    },
-   "observedDate": "2026-11-01",
+   "observedDate": "2026-12-19",
    "confidence": "High",
-   "rawText": "Quick view Samsung Rated4.8out of 5 stars with3383reviews fill= #1d2329 4.8 3K Galaxy Z Fold8 Ultra Price was $58.34 per month, now As low as $25.00 per month As low as $25.00 /mo. $58.34 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Samsung Rated4.8out of 5 stars with3742reviews 4.8 3K Galaxy Z Fold8 Ultra Price was $58.34 per month, now As low as $5.56 per month As low as $5.56 /mo. $58.34 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -919,33 +1057,43 @@
     "lineCharge",
     "planTiers.low",
     "planTiers.mid",
-    "planTiers.planNames",
     "tradeIn.generationTiers"
    ],
    "legacy": {
-    "offerId": "a2e863fe2f4a5356",
+    "offerId": "fbb69ba2cf14e722",
     "mechanic": "Trade-in",
     "plan": "Eligible unlimited plan",
     "lineAction": "Offer-dependent",
-    "headline": "$1,200 off",
-    "tiv": "$35 / $60 / $80 / $95",
+    "headline": "$1,900 off",
+    "tiv": "$35 / $60 / $80 / $95 / $290",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-11-01",
-    "status": "stale_source",
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-11-01"
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
      }
     ],
-    "seeded": true,
+    "seeded": false,
     "source": "observed_daily_runs"
    }
   },
@@ -969,21 +1117,27 @@
     {
      "tier": 1,
      "label": "High",
-     "planNames": [],
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
      "credit": 1000.08,
      "monthly": 0.0
     },
     {
      "tier": 2,
      "label": "Mid",
-     "planNames": [],
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
      "credit": null,
      "monthly": null
     },
     {
      "tier": 3,
      "label": "Low",
-     "planNames": [],
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
      "credit": null,
      "monthly": null
     }
@@ -1005,7 +1159,7 @@
    "lineCharge": null,
    "eligibilityNotes": [
     "Eligible unlimited plan",
-    "trade-in device amounts (public terms): $35 / $60 / $68 / $80 / $95 / $500",
+    "trade-in device amounts (public terms): $35 / $60 / $80 / $95",
     "Direct AT&T Grid card and offer terms."
    ],
    "source": {
@@ -1013,9 +1167,9 @@
     "url": "https://www.att.com/buy/phones/browse/samsung/",
     "label": "AT&T Samsung phones"
    },
-   "observedDate": "2026-11-01",
+   "observedDate": "2026-12-19",
    "confidence": "High",
-   "rawText": "Quick view Samsung Rated4.6out of 5 stars with2586reviews fill= #1d2329 4.6 2K Galaxy S26 Price was $27.78 per month, now As low as $0.00 per month As low as $0.00 /mo. $27.78 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Samsung Rated4.6out of 5 stars with2856reviews 4.6 2K Galaxy S26 Price was $27.78 per month, now As low as $0.00 per month As low as $0.00 /mo. $27.78 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -1024,7 +1178,6 @@
     "lineCharge",
     "planTiers.low",
     "planTiers.mid",
-    "planTiers.planNames",
     "tradeIn.generationTiers"
    ],
    "legacy": {
@@ -1033,21 +1186,32 @@
     "plan": "Eligible unlimited plan",
     "lineAction": "Offer-dependent",
     "headline": "$1,000 off",
-    "tiv": "$35 / $60 / $68 / $80 / $95 / $500",
+    "tiv": "$35 / $60 / $80 / $95",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-11-01",
-    "status": "stale_source",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-11-01"
+      "lastSeenDate": "2026-12-19"
      }
     ],
     "seeded": true,
@@ -1074,21 +1238,27 @@
     {
      "tier": 1,
      "label": "High",
-     "planNames": [],
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
      "credit": 1150.2,
      "monthly": 0.0
     },
     {
      "tier": 2,
      "label": "Mid",
-     "planNames": [],
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
      "credit": 1150.2,
-     "monthly": 0.01
+     "monthly": 0.0
     },
     {
      "tier": 3,
      "label": "Low",
-     "planNames": [],
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
      "credit": null,
      "monthly": null
     }
@@ -1109,8 +1279,8 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Extra 2.0 or higher: up to $1,150 credit",
-    "trade-in device amounts (public terms): $35 / $60 / $95 / $200",
+    "Extra 2.0 or higher: up to $1,350 credit",
+    "trade-in device amounts (public terms): $35 / $60 / $95",
     "Direct AT&T Grid card and offer terms."
    ],
    "source": {
@@ -1118,9 +1288,9 @@
     "url": "https://www.att.com/buy/phones/browse/google/",
     "label": "AT&T Google phones"
    },
-   "observedDate": "2026-11-01",
+   "observedDate": "2026-12-19",
    "confidence": "High",
-   "rawText": "Quick view Google Rated3.8out of 5 stars with67reviews fill= #1d2329 3.8 67 Pixel 11 Pro Price was $31.95 per month, now As low as $0.00 per month As low as $0.00 /mo. $31.95 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Google Rated3.8out of 5 stars with93reviews 3.8 93 Pixel 11 Pro Price was $31.95 per month, now As low as $0.00 per month As low as $0.00 /mo. $31.95 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -1128,30 +1298,40 @@
     "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
-    "planTiers.planNames",
     "tradeIn.generationTiers"
    ],
    "legacy": {
     "offerId": "57cb18ef0a70c5f2",
     "mechanic": "Trade-in",
-    "plan": "Extra 2.0 or higher: up to $1,150 credit",
+    "plan": "Extra 2.0 or higher: up to $1,350 credit",
     "lineAction": "Offer-dependent",
     "headline": "$1,150 off",
-    "tiv": "$35 / $60 / $95 / $200",
+    "tiv": "$35 / $60 / $95",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-11-01",
-    "status": "stale_source",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-11-01"
+      "lastSeenDate": "2026-12-19"
      }
     ],
     "seeded": true,
@@ -1178,21 +1358,27 @@
     {
      "tier": 1,
      "label": "High",
-     "planNames": [],
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
      "credit": 1350.0,
      "monthly": 0.0
     },
     {
      "tier": 2,
      "label": "Mid",
-     "planNames": [],
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
      "credit": 1350.0,
-     "monthly": 5.56
+     "monthly": 0.0
     },
     {
      "tier": 3,
      "label": "Low",
-     "planNames": [],
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
      "credit": null,
      "monthly": null
     }
@@ -1213,8 +1399,8 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Extra 2.0 or higher: up to $1,150 credit",
-    "trade-in device amounts (public terms): $200",
+    "Extra 2.0 or higher: up to $1,350 credit",
+    "trade-in device amounts (public terms): $35 / $60 / $95",
     "Direct AT&T Grid card and offer terms."
    ],
    "source": {
@@ -1222,9 +1408,9 @@
     "url": "https://www.att.com/buy/phones/browse/google/",
     "label": "AT&T Google phones"
    },
-   "observedDate": "2026-11-01",
+   "observedDate": "2026-12-19",
    "confidence": "High",
-   "rawText": "Quick view Google Rated4.3out of 5 stars with55reviews fill= #1d2329 4.3 55 Pixel 11 Pro XL Price was $37.50 per month, now As low as $0.00 per month As low as $0.00 /mo. $37.50 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Google Rated4.1out of 5 stars with75reviews 4.1 75 Pixel 11 Pro XL Price was $37.50 per month, now As low as $0.00 per month As low as $0.00 /mo. $37.50 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -1232,30 +1418,40 @@
     "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
-    "planTiers.planNames",
     "tradeIn.generationTiers"
    ],
    "legacy": {
     "offerId": "161875dab936e2ff",
     "mechanic": "Trade-in",
-    "plan": "Extra 2.0 or higher: up to $1,150 credit",
+    "plan": "Extra 2.0 or higher: up to $1,350 credit",
     "lineAction": "Offer-dependent",
     "headline": "$1,350 off",
-    "tiv": "$200",
+    "tiv": "$35 / $60 / $95",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-11-01",
-    "status": "stale_source",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-11-01"
+      "lastSeenDate": "2026-12-19"
      }
     ],
     "seeded": true,
@@ -1263,7 +1459,7 @@
    }
   },
   {
-   "id": "att-0e58af319274c4ac",
+   "id": "att-3d4be8b4ab5a3d38",
    "carrier": "AT&T",
    "brand": "Google",
    "queryModels": [
@@ -1282,27 +1478,33 @@
     {
      "tier": 1,
      "label": "High",
-     "planNames": [],
-     "credit": 544.68,
-     "monthly": 10.99
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 940.32,
+     "monthly": 0.0
     },
     {
      "tier": 2,
      "label": "Mid",
-     "planNames": [],
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
      "credit": null,
      "monthly": null
     },
     {
      "tier": 3,
      "label": "Low",
-     "planNames": [],
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
      "credit": null,
      "monthly": null
     }
    ],
-   "headlineCredit": 544.68,
-   "headlineMonthly": 10.99,
+   "headlineCredit": 940.32,
+   "headlineMonthly": 0.0,
    "retail": 940.32,
    "termMonths": 36,
    "tradeIn": {
@@ -1318,6 +1520,7 @@
    "lineCharge": null,
    "eligibilityNotes": [
     "Eligible unlimited plan",
+    "trade-in device amounts (public terms): $35 / $939",
     "Direct AT&T Grid card and offer terms."
    ],
    "source": {
@@ -1325,9 +1528,9 @@
     "url": "https://www.att.com/buy/phones/browse/google/",
     "label": "AT&T Google phones"
    },
-   "observedDate": "2026-11-01",
+   "observedDate": "2026-12-19",
    "confidence": "High",
-   "rawText": "Quick view Google Rated3.5out of 5 stars with11reviews fill= #1d2329 3.5 11 Pixel 11 Price was $26.12 per month, now $10.99 per month $10.99 /mo. $26.12 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Includes additional $5.56/mo. bill credit for 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Google Rated3.8out of 5 stars with13reviews 3.8 13 Pixel 11 Price was $26.12 per month, now $0.00 per month $0.00 /mo. $26.12 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -1335,33 +1538,43 @@
     "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
-    "planTiers.mid",
-    "planTiers.planNames"
+    "planTiers.mid"
    ],
    "legacy": {
-    "offerId": "0e58af319274c4ac",
+    "offerId": "3d4be8b4ab5a3d38",
     "mechanic": "EIP",
     "plan": "Eligible unlimited plan",
     "lineAction": "New line",
-    "headline": "$545 off",
-    "tiv": null,
+    "headline": "$940 off",
+    "tiv": "$35 / $939",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-11-01",
-    "status": "stale_source",
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-11-01"
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
      }
     ],
-    "seeded": true,
+    "seeded": false,
     "source": "observed_daily_runs"
    }
   },
@@ -1385,21 +1598,27 @@
     {
      "tier": 1,
      "label": "High",
-     "planNames": [],
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
      "credit": 301.68,
      "monthly": 8.99
     },
     {
      "tier": 2,
      "label": "Mid",
-     "planNames": [],
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
      "credit": null,
      "monthly": null
     },
     {
      "tier": 3,
      "label": "Low",
-     "planNames": [],
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
      "credit": null,
      "monthly": null
     }
@@ -1429,9 +1648,9 @@
     "url": "https://www.att.com/buy/phones/browse/google/",
     "label": "AT&T Google phones"
    },
-   "observedDate": "2026-11-01",
+   "observedDate": "2026-12-19",
    "confidence": "High",
-   "rawText": "Quick view Google Rated3.7out of 5 stars with66reviews fill= #1d2329 3.7 66 Pixel 10a Price was $17.37 per month, now $8.99 per month $8.99 /mo. $17.37 /mo. Requires eligible plan. Price after credits over 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Google Rated3.7out of 5 stars with69reviews 3.7 69 Pixel 10a Price was $17.37 per month, now $8.99 per month $8.99 /mo. $17.37 /mo. Requires eligible plan. Price after credits over 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -1439,8 +1658,7 @@
     "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
-    "planTiers.mid",
-    "planTiers.planNames"
+    "planTiers.mid"
    ],
    "legacy": {
     "offerId": "6b6a2138701e4e18",
@@ -1453,16 +1671,27 @@
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-11-01",
-    "status": "stale_source",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-11-01"
+      "lastSeenDate": "2026-12-19"
      }
     ],
     "seeded": true,
@@ -1489,26 +1718,32 @@
     {
      "tier": 1,
      "label": "High",
-     "planNames": [],
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
      "credit": 314.64,
      "monthly": 5.99
     },
     {
      "tier": 2,
      "label": "Mid",
-     "planNames": [],
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
      "credit": null,
      "monthly": null
     },
     {
      "tier": 3,
      "label": "Low",
-     "planNames": [],
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
      "credit": null,
      "monthly": null
     }
    ],
-   "headlineCredit": 314.64,
+   "headlineCredit": null,
    "headlineMonthly": 5.99,
    "retail": 530.28,
    "termMonths": 36,
@@ -1526,25 +1761,26 @@
    "eligibilityNotes": [
     "Eligible unlimited plan",
     "trade-in device amounts (public terms): $35",
-    "Direct AT&T Grid card and offer terms."
+    "Direct AT&T Grid card and offer terms.",
+    "headline credit unresolved: card states an additional monthly bill credit that may already be inside the advertised monthly (double-count guard); monthly kept, credit not published until detail terms resolve it"
    ],
    "source": {
     "type": "public_grid",
     "url": "https://www.att.com/buy/phones/browse/motorola/",
     "label": "AT&T Motorola phones"
    },
-   "observedDate": "2026-11-01",
+   "observedDate": "2026-12-19",
    "confidence": "High",
-   "rawText": "Quick view Motorola Rated3out of 5 stars with16reviews fill= #1d2329 3.0 16 edge 2026 Price was $14.73 per month, now $5.99 per month $5.99 /mo. $14.73 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Includes additional $5.56/mo. bill credit for 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Motorola Rated3.2out of 5 stars with22reviews 3.2 22 edge 2026 Price was $14.73 per month, now $5.99 per month $5.99 /mo. $14.73 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Includes additional $5.56/mo. bill credit for 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
     "followUp",
+    "headlineCredit(double-count-unresolved)",
     "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
-    "planTiers.mid",
-    "planTiers.planNames"
+    "planTiers.mid"
    ],
    "legacy": {
     "offerId": "61322a1dfdb32a00",
@@ -1557,16 +1793,27 @@
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-11-01",
-    "status": "stale_source",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-11-01"
+      "lastSeenDate": "2026-12-19"
      }
     ],
     "seeded": true,
@@ -1593,21 +1840,27 @@
     {
      "tier": 1,
      "label": "High",
-     "planNames": [],
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
      "credit": 263.16,
      "monthly": 0.0
     },
     {
      "tier": 2,
      "label": "Mid",
-     "planNames": [],
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
      "credit": null,
      "monthly": null
     },
     {
      "tier": 3,
      "label": "Low",
-     "planNames": [],
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
      "credit": null,
      "monthly": null
     }
@@ -1637,9 +1890,9 @@
     "url": "https://www.att.com/buy/phones/browse/motorola/",
     "label": "AT&T Motorola phones"
    },
-   "observedDate": "2026-11-01",
+   "observedDate": "2026-12-19",
    "confidence": "High",
-   "rawText": "Quick view Motorola Rated3.3out of 5 stars with23reviews fill= #1d2329 3.3 23 moto g - 2026 Price was $7.31 per month, now $0.00 per month $0.00 /mo. $7.31 /mo. Req’s new line & elig. unlimited svc (speed restr's apply). Price after credits over 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Motorola Rated3.3out of 5 stars with31reviews 3.3 31 moto g - 2026 Price was $7.31 per month, now $0.00 per month $0.00 /mo. $7.31 /mo. Req’s new line & elig. unlimited svc (speed restr's apply). Price after credits over 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -1647,8 +1900,7 @@
     "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
-    "planTiers.mid",
-    "planTiers.planNames"
+    "planTiers.mid"
    ],
    "legacy": {
     "offerId": "22ce4ec4b7a36d05",
@@ -1661,16 +1913,27 @@
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-11-01",
-    "status": "stale_source",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-11-01"
+      "lastSeenDate": "2026-12-19"
      }
     ],
     "seeded": true,
@@ -1697,21 +1960,27 @@
     {
      "tier": 1,
      "label": "High",
-     "planNames": [],
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
      "credit": 1320.12,
      "monthly": 0.0
     },
     {
      "tier": 2,
      "label": "Mid",
-     "planNames": [],
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
      "credit": 1320.12,
      "monthly": 0.0
     },
     {
      "tier": 3,
      "label": "Low",
-     "planNames": [],
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
      "credit": null,
      "monthly": null
     }
@@ -1741,9 +2010,9 @@
     "url": "https://www.att.com/buy/phones/browse/motorola/",
     "label": "AT&T Motorola phones"
    },
-   "observedDate": "2026-11-01",
+   "observedDate": "2026-12-19",
    "confidence": "High",
-   "rawText": "Quick view Motorola Rated3.6out of 5 stars with144reviews fill= #1d2329 3.6 144 razr ultra - 2025 Price was $36.67 per month, now As low as $0.00 per month As low as $0.00 /mo. $36.67 /mo. with eligible trade-in Req's elig. unlimited & trade-in. Price after 36 mo. credits. Speed restr's & other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Motorola Rated3.6out of 5 stars with152reviews 3.6 152 razr ultra - 2025 Price was $36.67 per month, now As low as $0.00 per month As low as $0.00 /mo. $36.67 /mo. with eligible trade-in Req's elig. unlimited & trade-in. Price after 36 mo. credits. Speed restr's & other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -1751,7 +2020,6 @@
     "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
-    "planTiers.planNames",
     "tradeIn.generationTiers"
    ],
    "legacy": {
@@ -1765,19 +2033,326 @@
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-11-01",
-    "status": "stale_source",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-11-01"
+      "lastSeenDate": "2026-12-19"
      }
     ],
     "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "att-etc-switch",
+   "carrier": "AT&T",
+   "brand": "AT&T",
+   "queryModels": [
+    "Switch/port-in reward card"
+   ],
+   "headlineModel": "Switch/port-in reward card",
+   "benefitModel": "Switch/port-in reward card",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": "Switch/port-in reward card",
+   "lineActions": [
+    "NEW_PORT"
+   ],
+   "lineActionRaw": "Switch/port-in reward card",
+   "planTiers": [],
+   "headlineCredit": 800.0,
+   "headlineMonthly": null,
+   "retail": null,
+   "termMonths": null,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "parsed live from https://www.att.com/wireless/switch-and-save/"
+   ],
+   "source": {
+    "type": "public_terms",
+    "url": "https://www.att.com/wireless/switch-and-save/",
+    "label": "AT&T public terms/offers page"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [
+    "followUp",
+    "crm",
+    "lineCharge",
+    "planTiers(not_applicable-etc)"
+   ],
+   "legacy": {
+    "promotionId": "att-etc-switch",
+    "etcKind": "switch",
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    }
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "att-etc-appreciation",
+   "carrier": "AT&T",
+   "brand": "AT&T",
+   "queryModels": [
+    "Appreciation discount (military/teachers/responders)"
+   ],
+   "headlineModel": "Appreciation discount (military/teachers/responders)",
+   "benefitModel": "Appreciation discount (military/teachers/responders)",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": "Appreciation discount (military/teachers/responders)",
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Appreciation discount (military/teachers/responders)",
+   "planTiers": [],
+   "headlineCredit": null,
+   "headlineMonthly": null,
+   "retail": null,
+   "termMonths": null,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "parsed live from https://www.att.com/offers/discount-program/appreciation/"
+   ],
+   "source": {
+    "type": "public_terms",
+    "url": "https://www.att.com/offers/discount-program/appreciation/",
+    "label": "AT&T public terms/offers page"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [
+    "followUp",
+    "crm",
+    "lineCharge",
+    "planTiers(not_applicable-etc)"
+   ],
+   "legacy": {
+    "promotionId": "att-etc-appreciation",
+    "etcKind": "appreciation",
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
+    "premiumPct": 20.0,
+    "extraPct": 15.0,
+    "valuePct": 10.0
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "att-etc-bundle",
+   "carrier": "AT&T",
+   "brand": "AT&T",
+   "queryModels": [
+    "Wireless + fiber bundle"
+   ],
+   "headlineModel": "Wireless + fiber bundle",
+   "benefitModel": "Wireless + fiber bundle",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": "Wireless + fiber bundle",
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Wireless + fiber bundle",
+   "planTiers": [],
+   "headlineCredit": null,
+   "headlineMonthly": 25.0,
+   "retail": null,
+   "termMonths": null,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "parsed live from https://www.att.com/bundles/",
+    "record both wordings when page states annual and monthly variants"
+   ],
+   "source": {
+    "type": "public_terms",
+    "url": "https://www.att.com/bundles/",
+    "label": "AT&T public terms/offers page"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [
+    "followUp",
+    "crm",
+    "lineCharge",
+    "planTiers(not_applicable-etc)"
+   ],
+   "legacy": {
+    "promotionId": "att-etc-bundle",
+    "etcKind": "bundle",
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    }
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "att-etc-autopay",
+   "carrier": "AT&T",
+   "brand": "AT&T",
+   "queryModels": [
+    "AutoPay/paperless discount"
+   ],
+   "headlineModel": "AutoPay/paperless discount",
+   "benefitModel": "AutoPay/paperless discount",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": "AutoPay/paperless discount",
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "AutoPay/paperless discount",
+   "planTiers": [],
+   "headlineCredit": null,
+   "headlineMonthly": 5.0,
+   "retail": null,
+   "termMonths": null,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "parsed live from https://www.att.com/plans/unlimited-data-plans/"
+   ],
+   "source": {
+    "type": "public_terms",
+    "url": "https://www.att.com/plans/unlimited-data-plans/",
+    "label": "AT&T public terms/offers page"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [
+    "followUp",
+    "crm",
+    "lineCharge",
+    "planTiers(not_applicable-etc)"
+   ],
+   "legacy": {
+    "promotionId": "att-etc-autopay",
+    "etcKind": "autopay",
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    }
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
     "source": "observed_daily_runs"
    }
   }

@@ -2949,12 +2949,12 @@
       "date": "2026-12-19",
       "source": "public/data/tmobile-snapshot.json",
       "quality": "Direct automated T-Mobile collection",
-      "trackedOffers": 31,
+      "trackedOffers": 36,
       "maxCredit": 1200.0,
-      "freeOffers": 13,
+      "freeOffers": 17,
       "mechanics": {
-        "EIP": 21,
-        "Trade-in": 10,
+        "EIP": 20,
+        "Trade-in": 16,
         "BYOD+": 0
       },
       "brands": {
@@ -2964,16 +2964,16 @@
       },
       "brandMetrics": {
         "Apple": {
-          "offers": 8,
-          "free": 4
+          "offers": 10,
+          "free": 5
         },
         "Google": {
           "offers": 10,
           "free": 5
         },
         "Samsung": {
-          "offers": 13,
-          "free": 4
+          "offers": 16,
+          "free": 7
         }
       }
     }
@@ -3003,9 +3003,9 @@
     {
       "metric": "Tracked offers",
       "from": 28,
-      "to": 31,
+      "to": 36,
       "unit": "count",
-      "interpretation": "Tracked offer count moved from 28 to 31."
+      "interpretation": "Tracked offer count moved from 28 to 36."
     }
   ]
 }

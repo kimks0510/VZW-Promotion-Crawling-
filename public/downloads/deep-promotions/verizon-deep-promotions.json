@@ -6,7 +6,7 @@
   "market": "US",
   "verification": "public sources only; no login / no personal info; unknown fields are null + unknownFields (미확인)",
   "counting": "entity: one record per promotionId; queryModels lists every attached model (bundles count once)",
-  "byModelRecords": 701
+  "byModelRecords": 720
  },
  "promotions": [
   {
@@ -95,6 +95,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4402749",
     "promoType": "BIC",
     "campaignIds": [
@@ -224,6 +229,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4402754",
     "promoType": "BIC",
     "campaignIds": [
@@ -366,6 +376,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4402755",
     "promoType": "BIC",
     "campaignIds": [
@@ -493,6 +508,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4402759",
     "promoType": "BIC",
     "campaignIds": [
@@ -620,6 +640,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4402764",
     "promoType": "BIC",
     "campaignIds": [
@@ -747,6 +772,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4402767",
     "promoType": "BIC",
     "campaignIds": [
@@ -874,6 +904,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4402769",
     "promoType": "BIC",
     "campaignIds": [
@@ -1001,6 +1036,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4402920",
     "promoType": "BIC",
     "campaignIds": [
@@ -1128,6 +1168,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4402922",
     "promoType": "BIC",
     "campaignIds": [
@@ -1255,6 +1300,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4402927",
     "promoType": "BIC",
     "campaignIds": [
@@ -1334,6 +1384,7 @@
     "Galaxy S25 Ultra (Certified Pre-Owned)",
     "Galaxy S25+ (Certified Pre-Owned)",
     "Galaxy Z Flip6 (Certified Pre-Owned)",
+    "Galaxy Z Fold6 (Certified Pre-Owned)",
     "Google Pixel 8 (Certified Pre-Owned)",
     "Google Pixel 8 Pro (Certified Pre-Owned)",
     "Google Pixel 8a (Certified Pre-Owned)",
@@ -1342,8 +1393,8 @@
     "Google Pixel 9 Pro XL (Certified Pre-Owned)",
     "Google Pixel 9a (Certified Pre-Owned)"
    ],
-   "headlineModel": "40개 모델 공통",
-   "benefitModel": "Apple iPhone 14 (Certified Pre-Owned)",
+   "headlineModel": "41개 모델 공통",
+   "benefitModel": "Apple iPhone 14 Pro (Certified Pre-Owned)",
    "benefitType": "bill_credits",
    "category": "EIP",
    "title": null,
@@ -1353,7 +1404,7 @@
     "NEW_PORT",
     "NEW_NON_PORT"
    ],
-   "lineActionRaw": "AAL/NSE (Save $415.99. New line req'd.)",
+   "lineActionRaw": "AAL/NSE (Save $379.99. New line req'd.)",
    "planTiers": [
     {
      "tier": 1,
@@ -1405,16 +1456,16 @@
     "sedOfferId=486130",
     "isPortInRestricted=False",
     "plan-tier ladder via prospect getEligiblePlanPricePromotions (BIC NEW/AAL)",
-    "entity view: 1 promotion attached to 40 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 41 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4403843&deviceId=dev21410625&skuId=sku5780621&flow=NSE&loanTerm=36",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4403843&deviceId=dev21410629&skuId=sku5780675&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2026-12-19",
    "confidence": "High",
-   "rawText": "Save $415.99. New line req'd.",
+   "rawText": "Save $379.99. New line req'd.",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -1424,6 +1475,11 @@
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4403843",
     "promoType": "BIC",
     "campaignIds": [
@@ -1439,57 +1495,64 @@
      "AAL",
      "NSE"
     ],
-    "storage": "512 GB",
-    "productId": "dev21410625",
+    "storage": "128 GB",
+    "productId": "dev21410629",
     "sedOfferId": "486130",
     "isPortInRestricted": false,
-    "canonicalUrl": "smartphones/apple-iphone-14-certified-pre-owned/",
-    "sorId": "OCPO1AAPL14512R",
-    "defaultSkuId": "sku5780621",
-    "modelCount": 40,
+    "canonicalUrl": "smartphones/apple-iphone-14-pro-certified-pre-owned/",
+    "sorId": "OCPO1AAPL14P128DP",
+    "defaultSkuId": "sku5780675",
+    "modelCount": 41,
     "byModelRecordIds": [
+     "verizon-dev21410629-promo4403843",
      "verizon-dev21410625-promo4403843",
-     "verizon-dev21410546-promo4403843",
      "verizon-dev20120031-promo4403843",
+     "verizon-dev21410546-promo4403843",
      "verizon-dev21410631-promo4403843",
      "verizon-dev21410627-promo4403843",
-     "verizon-dev21410629-promo4403843",
      "verizon-dev21412432-promo4403843",
+     "verizon-dev21412513-promo4403843",
      "verizon-dev21413866-promo4403843",
      "verizon-dev21413865-promo4403843",
      "verizon-dev21411858-promo4403843",
      "verizon-dev21413823-promo4403843",
      "verizon-dev21412703-promo4403843",
      "verizon-dev21412383-promo4403843",
-     "verizon-dev20720077-promo4403843",
      "verizon-dev21412244-promo4403843",
      "verizon-dev21412397-promo4403843",
      "verizon-dev21412512-promo4403843",
      "verizon-dev21412702-promo4403843",
      "verizon-dev21412704-promo4403843",
      "verizon-dev20120028-promo4403843",
+     "verizon-dev21412898-promo4403843",
      "verizon-dev21412246-promo4403843",
-     "verizon-dev21413897-promo4403843",
-     "verizon-dev21412513-promo4403843",
      "verizon-dev21412384-promo4403843",
      "verizon-dev21412242-promo4403843",
-     "verizon-dev21412898-promo4403843",
      "verizon-dev21413864-promo4403843",
      "verizon-dev21412782-promo4403843",
+     "verizon-dev21413882-promo4403843",
      "verizon-dev21412875-promo4403843",
+     "verizon-dev20720077-promo4403843",
      "verizon-dev20120030-promo4403843",
      "verizon-dev21413279-promo4403843",
+     "verizon-dev21413897-promo4403843",
      "verizon-dev21414894-promo4403843",
      "verizon-dev20760018-promo4403843",
      "verizon-dev21413821-promo4403843",
+     "verizon-dev21412876-promo4403843",
      "verizon-dev21413863-promo4403843",
      "verizon-dev21412566-promo4403843",
-     "verizon-dev21412876-promo4403843",
      "verizon-dev21412897-promo4403843",
      "verizon-dev21412874-promo4403843",
      "verizon-dev21414653-promo4403843"
     ],
     "modelVariants": [
+     {
+      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
+      "credit": 379.99,
+      "monthly": 0,
+      "retail": 379.99
+     },
      {
       "model": "Apple iPhone 14 (Certified Pre-Owned)",
       "credit": 415.99,
@@ -1497,16 +1560,16 @@
       "retail": 415.99
      },
      {
-      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
-      "credit": 281.99,
-      "monthly": 0,
-      "retail": 281.99
-     },
-     {
       "model": "Apple iPhone 13 Pro (Certified Pre-Owned)",
       "credit": 362.99,
       "monthly": 0,
       "retail": 362.99
+     },
+     {
+      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
+      "credit": 273.99,
+      "monthly": 0,
+      "retail": 273.99
      },
      {
       "model": "Galaxy S23 (Certified Pre-Owned)",
@@ -1521,16 +1584,16 @@
       "retail": 116.99
      },
      {
-      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
-      "credit": 420.99,
-      "monthly": 0,
-      "retail": 420.99
-     },
-     {
       "model": "Galaxy S23+ (Certified Pre-Owned)",
       "credit": 250.99,
       "monthly": 0,
       "retail": 250.99
+     },
+     {
+      "model": "Galaxy S23 FE (Certified Pre-Owned)",
+      "credit": 215.99,
+      "monthly": 0,
+      "retail": 215.99
      },
      {
       "model": "Galaxy S25+ (Certified Pre-Owned)",
@@ -1558,21 +1621,15 @@
      },
      {
       "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
-      "credit": 740.99,
+      "credit": 760.99,
       "monthly": 0,
-      "retail": 740.99
+      "retail": 760.99
      },
      {
       "model": "Galaxy S24 (Certified Pre-Owned)",
       "credit": 330.99,
       "monthly": 0,
       "retail": 330.99
-     },
-     {
-      "model": "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
-      "credit": 418.99,
-      "monthly": 0,
-      "retail": 418.99
      },
      {
       "model": "Apple iPhone 15 Pro Max (Certified Pre-Owned)",
@@ -1611,22 +1668,16 @@
       "retail": 280.99
      },
      {
+      "model": "Google Pixel 8 (Certified Pre-Owned)",
+      "credit": 206.99,
+      "monthly": 0,
+      "retail": 206.99
+     },
+     {
       "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
-      "credit": 382.99,
+      "credit": 412.99,
       "monthly": 0,
-      "retail": 382.99
-     },
-     {
-      "model": "Apple iPhone 16e (Certified Pre-Owned)",
-      "credit": 604.99,
-      "monthly": 0,
-      "retail": 604.99
-     },
-     {
-      "model": "Galaxy S23 FE (Certified Pre-Owned)",
-      "credit": 215.99,
-      "monthly": 0,
-      "retail": 215.99
+      "retail": 412.99
      },
      {
       "model": "Galaxy S23 Ultra (Certified Pre-Owned)",
@@ -1641,12 +1692,6 @@
       "retail": 484.99
      },
      {
-      "model": "Google Pixel 8 (Certified Pre-Owned)",
-      "credit": 206.99,
-      "monthly": 0,
-      "retail": 206.99
-     },
-     {
       "model": "Galaxy S25 Ultra (Certified Pre-Owned)",
       "credit": 629.99,
       "monthly": 0,
@@ -1654,15 +1699,27 @@
      },
      {
       "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
-      "credit": 515.99,
+      "credit": 716.99,
       "monthly": 0,
-      "retail": 515.99
+      "retail": 716.99
+     },
+     {
+      "model": "Galaxy Z Fold6 (Certified Pre-Owned)",
+      "credit": 606.99,
+      "monthly": 0,
+      "retail": 606.99
      },
      {
       "model": "Google Pixel 8 Pro (Certified Pre-Owned)",
       "credit": 284.99,
       "monthly": 0,
       "retail": 284.99
+     },
+     {
+      "model": "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
+      "credit": 418.99,
+      "monthly": 0,
+      "retail": 418.99
      },
      {
       "model": "Apple iPhone 13 mini (Certified Pre-Owned)",
@@ -1675,6 +1732,12 @@
       "credit": 379.99,
       "monthly": 0,
       "retail": 379.99
+     },
+     {
+      "model": "Apple iPhone 16e (Certified Pre-Owned)",
+      "credit": 405.99,
+      "monthly": 0,
+      "retail": 405.99
      },
      {
       "model": "Google Pixel 9a (Certified Pre-Owned)",
@@ -1695,6 +1758,12 @@
       "retail": 369.99
      },
      {
+      "model": "Google Pixel 9 Pro (Certified Pre-Owned)",
+      "credit": 419.99,
+      "monthly": 0,
+      "retail": 419.99
+     },
+     {
       "model": "Galaxy S25 Edge (Certified Pre-Owned)",
       "credit": 458.99,
       "monthly": 0,
@@ -1705,12 +1774,6 @@
       "credit": 535.99,
       "monthly": 0,
       "retail": 535.99
-     },
-     {
-      "model": "Google Pixel 9 Pro (Certified Pre-Owned)",
-      "credit": 419.99,
-      "monthly": 0,
-      "retail": 419.99
      },
      {
       "model": "Google Pixel 8a (Certified Pre-Owned)",
@@ -1836,6 +1899,11 @@
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "unknown"
+    },
     "promotionId": "promo4406197",
     "promoType": "BIC",
     "campaignIds": [
@@ -1977,6 +2045,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "unknown"
+    },
     "promotionId": "promo4406206",
     "promoType": "BIC",
     "campaignIds": [
@@ -2103,6 +2176,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
     "promotionId": "promo4406219",
     "promoType": "BIC",
     "campaignIds": [
@@ -2228,6 +2306,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
     "promotionId": "promo4406223",
     "promoType": "BIC",
     "campaignIds": [
@@ -2353,6 +2436,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
     "promotionId": "promo4406237",
     "promoType": "BIC",
     "campaignIds": [
@@ -2478,6 +2566,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "unknown"
+    },
     "promotionId": "promo4406251",
     "promoType": "BIC",
     "campaignIds": [
@@ -2584,7 +2677,7 @@
     "campaignIds=['123790']",
     "sedOfferId=494182",
     "isPortInRestricted=False",
-    "UPG Mid via getSeoDetails EUP preselect rotation; UPG Low not on any public route (미확인)"
+    "UPG Mid via getSeoDetails EUP preselect rotation sibling"
    ],
    "source": {
     "type": "public_grid",
@@ -2599,9 +2692,14 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low"
+    "planTiers.low(entity-ineligible-sibling-unknown)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
     "promotionId": "promo4406310",
     "promoType": "BIC",
     "campaignIds": [
@@ -2706,7 +2804,7 @@
     "campaignIds=['123790']",
     "sedOfferId=494208",
     "isPortInRestricted=False",
-    "UPG Mid via getSeoDetails EUP preselect rotation; UPG Low not on any public route (미확인)"
+    "UPG Mid via getSeoDetails EUP preselect rotation sibling"
    ],
    "source": {
     "type": "public_grid",
@@ -2721,9 +2819,14 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low"
+    "planTiers.low(entity-ineligible-sibling-unknown)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
     "promotionId": "promo4406311",
     "promoType": "BIC",
     "campaignIds": [
@@ -2828,7 +2931,7 @@
     "campaignIds=['123790']",
     "sedOfferId=494180",
     "isPortInRestricted=False",
-    "UPG Mid via getSeoDetails EUP preselect rotation; UPG Low not on any public route (미확인)"
+    "UPG Mid via getSeoDetails EUP preselect rotation sibling"
    ],
    "source": {
     "type": "public_grid",
@@ -2843,9 +2946,14 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low"
+    "planTiers.low(entity-ineligible-sibling-unknown)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
     "promotionId": "promo4406314",
     "promoType": "BIC",
     "campaignIds": [
@@ -2952,7 +3060,7 @@
     "campaignIds=['123790']",
     "sedOfferId=494170",
     "isPortInRestricted=False",
-    "UPG Mid via getSeoDetails EUP preselect rotation; UPG Low not on any public route (미확인)",
+    "UPG Mid via getSeoDetails EUP preselect rotation sibling",
     "entity view: 1 promotion attached to 3 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
@@ -2969,10 +3077,15 @@
     "followUp",
     "headlineMonthly(varies-by-model; see legacy.modelVariants)",
     "lineCharge",
-    "planTiers.low",
+    "planTiers.low(entity-ineligible-sibling-unknown)",
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
     "promotionId": "promo4406318",
     "promoType": "BIC",
     "campaignIds": [
@@ -3101,7 +3214,7 @@
     "campaignIds=['123790']",
     "sedOfferId=494142",
     "isPortInRestricted=False",
-    "UPG Mid via getSeoDetails EUP preselect rotation; UPG Low not on any public route (미확인)",
+    "UPG Mid via getSeoDetails EUP preselect rotation sibling",
     "entity view: 1 promotion attached to 3 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
@@ -3118,10 +3231,15 @@
     "followUp",
     "headlineMonthly(varies-by-model; see legacy.modelVariants)",
     "lineCharge",
-    "planTiers.low",
+    "planTiers.low(entity-ineligible-sibling-unknown)",
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
     "promotionId": "promo4406324",
     "promoType": "BIC",
     "campaignIds": [
@@ -3264,6 +3382,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4406327",
     "promoType": "BIC",
     "campaignIds": [
@@ -3345,8 +3468,8 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 300.0,
+     "monthly": 11.11
     }
    ],
    "headlineCredit": 700,
@@ -3369,7 +3492,8 @@
     "promoType=BIC",
     "campaignIds=['123790']",
     "sedOfferId=494214",
-    "isPortInRestricted=False"
+    "isPortInRestricted=False",
+    "UPG Low via getSeoDetails EUP preselect rotation sibling"
    ],
    "source": {
     "type": "public_grid",
@@ -3383,10 +3507,14 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
-    "planTiers.low"
+    "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4406330",
     "promoType": "BIC",
     "campaignIds": [
@@ -3492,7 +3620,7 @@
     "campaignIds=['123790']",
     "sedOfferId=494146",
     "isPortInRestricted=False",
-    "UPG Mid via getSeoDetails EUP preselect rotation; UPG Low not on any public route (미확인)"
+    "UPG Mid via getSeoDetails EUP preselect rotation sibling"
    ],
    "source": {
     "type": "public_grid",
@@ -3507,9 +3635,14 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low"
+    "planTiers.low(entity-ineligible-sibling-unknown)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
     "promotionId": "promo4406331",
     "promoType": "BIC",
     "campaignIds": [
@@ -3589,8 +3722,8 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 420.0,
+     "monthly": 7.77
     }
    ],
    "headlineCredit": 700,
@@ -3613,7 +3746,8 @@
     "promoType=BIC",
     "campaignIds=['123790']",
     "sedOfferId=494172",
-    "isPortInRestricted=False"
+    "isPortInRestricted=False",
+    "UPG Low via getSeoDetails EUP preselect rotation sibling"
    ],
    "source": {
     "type": "public_grid",
@@ -3627,10 +3761,14 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
-    "planTiers.low"
+    "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4406337",
     "promoType": "BIC",
     "campaignIds": [
@@ -3737,7 +3875,7 @@
     "campaignIds=['123790']",
     "sedOfferId=494148",
     "isPortInRestricted=False",
-    "UPG Mid via getSeoDetails EUP preselect rotation; UPG Low not on any public route (미확인)",
+    "UPG Mid via getSeoDetails EUP preselect rotation sibling",
     "entity view: 1 promotion attached to 2 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
@@ -3753,9 +3891,14 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low"
+    "planTiers.low(entity-ineligible-sibling-unknown)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
     "promotionId": "promo4406342",
     "promoType": "BIC",
     "campaignIds": [
@@ -3880,7 +4023,7 @@
     "campaignIds=['123790']",
     "sedOfferId=494206",
     "isPortInRestricted=False",
-    "UPG Mid via getSeoDetails EUP preselect rotation; UPG Low not on any public route (미확인)",
+    "UPG Mid via getSeoDetails EUP preselect rotation sibling",
     "entity view: 1 promotion attached to 6 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
@@ -3897,10 +4040,15 @@
     "followUp",
     "headlineMonthly(varies-by-model; see legacy.modelVariants)",
     "lineCharge",
-    "planTiers.low",
+    "planTiers.low(entity-ineligible-sibling-unknown)",
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
     "promotionId": "promo4406344",
     "promoType": "BIC",
     "campaignIds": [
@@ -4053,7 +4201,7 @@
     "campaignIds=['123790']",
     "sedOfferId=494156",
     "isPortInRestricted=False",
-    "UPG Mid via getSeoDetails EUP preselect rotation; UPG Low not on any public route (미확인)",
+    "UPG Mid via getSeoDetails EUP preselect rotation sibling",
     "entity view: 1 promotion attached to 6 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
@@ -4070,10 +4218,15 @@
     "followUp",
     "headlineMonthly(varies-by-model; see legacy.modelVariants)",
     "lineCharge",
-    "planTiers.low",
+    "planTiers.low(entity-ineligible-sibling-unknown)",
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
     "promotionId": "promo4406352",
     "promoType": "BIC",
     "campaignIds": [
@@ -4196,8 +4349,8 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 420.0,
+     "monthly": 1.94
     }
    ],
    "headlineCredit": 490,
@@ -4220,7 +4373,8 @@
     "promoType=BIC",
     "campaignIds=['123790']",
     "sedOfferId=494166",
-    "isPortInRestricted=False"
+    "isPortInRestricted=False",
+    "UPG Low via getSeoDetails EUP preselect rotation sibling"
    ],
    "source": {
     "type": "public_grid",
@@ -4234,10 +4388,14 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
-    "planTiers.low"
+    "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4406354",
     "promoType": "BIC",
     "campaignIds": [
@@ -4359,6 +4517,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4406362",
     "promoType": "BIC",
     "campaignIds": [
@@ -4485,6 +4648,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
     "promotionId": "promo4406635",
     "promoType": "BIC",
     "campaignIds": [
@@ -4583,6 +4751,11 @@
     "planTiers(simplicity-outside-high-mid-low)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
     "promotionId": "promo4406744",
     "promoType": "SIMPLE",
     "campaignIds": [
@@ -4684,6 +4857,11 @@
     "planTiers(simplicity-outside-high-mid-low)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
     "promotionId": "promo4406745",
     "promoType": "SIMPLE",
     "campaignIds": [
@@ -4785,6 +4963,11 @@
     "planTiers(simplicity-outside-high-mid-low)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
     "promotionId": "promo4406839",
     "promoType": "SIMPLE",
     "campaignIds": [
@@ -4888,6 +5071,11 @@
     "planTiers(simplicity-outside-high-mid-low)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
     "promotionId": "promo4406841",
     "promoType": "SIMPLE",
     "campaignIds": [
@@ -5004,6 +5192,11 @@
     "planTiers(simplicity-outside-high-mid-low)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
     "promotionId": "promo4406860",
     "promoType": "SIMPLE",
     "campaignIds": [
@@ -5105,6 +5298,11 @@
     "planTiers(simplicity-outside-high-mid-low)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
     "promotionId": "promo4406875",
     "promoType": "SIMPLE",
     "campaignIds": [
@@ -5206,6 +5404,11 @@
     "planTiers(simplicity-outside-high-mid-low)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
     "promotionId": "promo4406877",
     "promoType": "SIMPLE",
     "campaignIds": [
@@ -5307,6 +5510,11 @@
     "planTiers(simplicity-outside-high-mid-low)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
     "promotionId": "promo4406883",
     "promoType": "SIMPLE",
     "campaignIds": [
@@ -5408,6 +5616,11 @@
     "planTiers(simplicity-outside-high-mid-low)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
     "promotionId": "promo4406886",
     "promoType": "SIMPLE",
     "campaignIds": [
@@ -5509,6 +5722,11 @@
     "planTiers(simplicity-outside-high-mid-low)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
     "promotionId": "promo4406891",
     "promoType": "SIMPLE",
     "campaignIds": [
@@ -5610,6 +5828,11 @@
     "planTiers(simplicity-outside-high-mid-low)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
     "promotionId": "promo4406897",
     "promoType": "SIMPLE",
     "campaignIds": [
@@ -5711,6 +5934,11 @@
     "planTiers(simplicity-outside-high-mid-low)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
     "promotionId": "promo4406915",
     "promoType": "SIMPLE",
     "campaignIds": [
@@ -5839,6 +6067,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
     "promotionId": "promo4407049",
     "promoType": "BIC",
     "campaignIds": [
@@ -5964,6 +6197,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
     "promotionId": "promo4407056",
     "promoType": "BIC",
     "campaignIds": [
@@ -6094,6 +6332,11 @@
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
     "promotionId": "promo4407068",
     "promoType": "BIC",
     "campaignIds": [
@@ -6245,6 +6488,11 @@
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
     "promotionId": "promo4407073",
     "promoType": "BIC",
     "campaignIds": [
@@ -6358,6 +6606,11 @@
     "planTiers(simplicity-outside-high-mid-low)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
     "promotionId": "promo4407258",
     "promoType": "SIMPLE",
     "campaignIds": [
@@ -6459,6 +6712,11 @@
     "planTiers(simplicity-outside-high-mid-low)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
     "promotionId": "promo4407263",
     "promoType": "SIMPLE",
     "campaignIds": [
@@ -6587,6 +6845,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4407289",
     "promoType": "BIC",
     "campaignIds": [
@@ -6714,6 +6977,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4407293",
     "promoType": "BIC",
     "campaignIds": [
@@ -6841,6 +7109,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4407299",
     "promoType": "BIC",
     "campaignIds": [
@@ -6968,6 +7241,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4407302",
     "promoType": "BIC",
     "campaignIds": [
@@ -7095,6 +7373,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4407306",
     "promoType": "BIC",
     "campaignIds": [
@@ -7222,6 +7505,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4407310",
     "promoType": "BIC",
     "campaignIds": [
@@ -7460,6 +7748,11 @@
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4404675",
     "promoType": "BICBMSM",
     "campaignIds": [
@@ -7484,28 +7777,27 @@
      "verizon-dev21416584-promo4404675",
      "verizon-dev21416618-promo4404675",
      "verizon-dev21414360-promo4404675",
+     "verizon-dev21410629-promo4404675",
      "verizon-dev21410625-promo4404675",
      "verizon-dev21412086-promo4404675",
+     "verizon-dev20120031-promo4404675",
      "verizon-dev21413633-promo4404675",
+     "verizon-dev21410546-promo4404675",
      "verizon-dev21413626-promo4404675",
      "verizon-dev21413629-promo4404675",
-     "verizon-dev21410546-promo4404675",
-     "verizon-dev20120031-promo4404675",
      "verizon-dev21410694-promo4404675",
      "verizon-dev21413628-promo4404675",
      "verizon-dev21412082-promo4404675",
      "verizon-dev21412084-promo4404675",
-     "verizon-dev21410696-promo4404675",
      "verizon-dev21410627-promo4404675",
+     "verizon-dev21410696-promo4404675",
      "verizon-dev21412544-promo4404675",
      "verizon-dev21412089-promo4404675",
-     "verizon-dev21410629-promo4404675",
+     "verizon-dev21414482-promo4404675",
      "verizon-dev21411858-promo4404675",
      "verizon-dev21413823-promo4404675",
-     "verizon-dev21414481-promo4404675",
      "verizon-dev21412703-promo4404675",
-     "verizon-dev20720077-promo4404675",
-     "verizon-dev21414482-promo4404675",
+     "verizon-dev21414481-promo4404675",
      "verizon-dev21412244-promo4404675",
      "verizon-dev21412702-promo4404675",
      "verizon-dev21412704-promo4404675",
@@ -7513,10 +7805,11 @@
      "verizon-dev21412246-promo4404675",
      "verizon-dev21414654-promo4404675",
      "verizon-dev21414480-promo4404675",
-     "verizon-dev21413897-promo4404675",
      "verizon-dev21412242-promo4404675",
      "verizon-dev21412782-promo4404675",
-     "verizon-dev20120030-promo4404675"
+     "verizon-dev20720077-promo4404675",
+     "verizon-dev20120030-promo4404675",
+     "verizon-dev21413897-promo4404675"
     ],
     "modelVariants": [
      {
@@ -7544,6 +7837,12 @@
       "retail": 699.99
      },
      {
+      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 3.61,
+      "retail": 379.99
+     },
+     {
       "model": "Apple iPhone 14 (Certified Pre-Owned)",
       "credit": 250,
       "monthly": 4.61,
@@ -7556,10 +7855,22 @@
       "retail": 829.99
      },
      {
+      "model": "Apple iPhone 13 Pro (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 3.14,
+      "retail": 362.99
+     },
+     {
       "model": "Apple iPhone 17 Pro",
       "credit": 250,
       "monthly": 23.61,
       "retail": 1099.99
+     },
+     {
+      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 0.67,
+      "retail": 273.99
      },
      {
       "model": "Apple iPhone 17",
@@ -7572,18 +7883,6 @@
       "credit": 250,
       "monthly": 26.39,
       "retail": 1199.99
-     },
-     {
-      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 0.89,
-      "retail": 281.99
-     },
-     {
-      "model": "Apple iPhone 13 Pro (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 3.14,
-      "retail": 362.99
      },
      {
       "model": "Apple iPhone 15",
@@ -7610,16 +7909,16 @@
       "retail": 1099.99
      },
      {
-      "model": "Apple iPhone 15 Pro Max",
-      "credit": 250,
-      "monthly": 23.61,
-      "retail": 1099.99
-     },
-     {
       "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
       "credit": 250,
       "monthly": 0,
       "retail": 116.99
+     },
+     {
+      "model": "Apple iPhone 15 Pro Max",
+      "credit": 250,
+      "monthly": 23.61,
+      "retail": 1099.99
      },
      {
       "model": "Apple iPhone 16e",
@@ -7634,10 +7933,10 @@
       "retail": 899.99
      },
      {
-      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
+      "model": "Apple iPhone 17 (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 4.75,
-      "retail": 420.99
+      "monthly": 13.33,
+      "retail": 729.99
      },
      {
       "model": "Apple iPhone 14 Pro Max (Certified Pre-Owned)",
@@ -7652,28 +7951,16 @@
       "retail": 348.99
      },
      {
-      "model": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 21.53,
-      "retail": 1024.99
-     },
-     {
       "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 13.64,
-      "retail": 740.99
+      "monthly": 14.19,
+      "retail": 760.99
      },
      {
-      "model": "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
+      "model": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 4.69,
-      "retail": 418.99
-     },
-     {
-      "model": "Apple iPhone 17 (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 16.47,
-      "retail": 842.99
+      "monthly": 22.08,
+      "retail": 1044.99
      },
      {
       "model": "Apple iPhone 15 Pro Max (Certified Pre-Owned)",
@@ -7702,8 +7989,8 @@
      {
       "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 3.69,
-      "retail": 382.99
+      "monthly": 4.53,
+      "retail": 412.99
      },
      {
       "model": "Apple iPhone Air (Certified Pre-Owned)",
@@ -7718,12 +8005,6 @@
       "retail": 966.99
      },
      {
-      "model": "Apple iPhone 16e (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 9.86,
-      "retail": 604.99
-     },
-     {
       "model": "Apple iPhone 15 Pro (Certified Pre-Owned)",
       "credit": 250,
       "monthly": 6.53,
@@ -7732,14 +8013,26 @@
      {
       "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 7.39,
-      "retail": 515.99
+      "monthly": 12.97,
+      "retail": 716.99
+     },
+     {
+      "model": "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 4.69,
+      "retail": 418.99
      },
      {
       "model": "Apple iPhone 13 mini (Certified Pre-Owned)",
       "credit": 250,
       "monthly": 0,
       "retail": 213.99
+     },
+     {
+      "model": "Apple iPhone 16e (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 4.33,
+      "retail": 405.99
      }
     ]
    },
@@ -7764,6 +8057,7 @@
    "queryModels": [
     "Galaxy A15 5G (Certified Pre-Owned)",
     "Galaxy A16 5G",
+    "Galaxy A16 5G (Certified Pre-Owned)",
     "Galaxy A17 5G",
     "Galaxy A36 5G",
     "Galaxy A36 5G (Certified Pre-Owned)",
@@ -7800,6 +8094,7 @@
     "Galaxy Z Flip7 (Certified Pre-Owned)",
     "Galaxy Z Fold5",
     "Galaxy Z Fold6",
+    "Galaxy Z Fold6 (Certified Pre-Owned)",
     "Galaxy Z Fold7",
     "Galaxy Z Fold8",
     "Galaxy Z Fold8 Ultra",
@@ -7836,7 +8131,7 @@
     "Motorola razr+ 2026",
     "Orbic Trophy 5G"
    ],
-   "headlineModel": "Smartwatch (외 72개 모델 공통)",
+   "headlineModel": "Smartwatch (외 74개 모델 공통)",
    "benefitModel": "Smartwatch",
    "benefitType": "discount",
    "category": "ETC",
@@ -7900,7 +8195,7 @@
     "sedOfferId=487298",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 73 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 75 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -7919,6 +8214,11 @@
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4404686",
     "promoType": "BICBMSM",
     "campaignIds": [
@@ -7937,7 +8237,7 @@
     "canonicalUrl": "smartphones/motorola-razr-2026-crystals-by-swarovski/",
     "sorId": "MOTXT2657VB",
     "defaultSkuId": "sku6052069",
-    "modelCount": 73,
+    "modelCount": 75,
     "byModelRecordIds": [
      "verizon-dev21416660-promo4404686",
      "verizon-dev21416106-promo4404686",
@@ -7959,10 +8259,10 @@
      "verizon-dev21414993-promo4404686",
      "verizon-dev21414218-promo4404686",
      "verizon-dev21414171-promo4404686",
+     "verizon-dev21410631-promo4404686",
      "verizon-dev21412290-promo4404686",
      "verizon-dev21412944-promo4404686",
      "verizon-dev21413074-promo4404686",
-     "verizon-dev21410631-promo4404686",
      "verizon-dev21410277-promo4404686",
      "verizon-dev21410437-promo4404686",
      "verizon-dev21412394-promo4404686",
@@ -7990,25 +8290,27 @@
      "verizon-dev21415976-promo4404686",
      "verizon-dev21416235-promo4404686",
      "verizon-dev21412432-promo4404686",
+     "verizon-dev21412513-promo4404686",
      "verizon-dev21413866-promo4404686",
      "verizon-dev21413865-promo4404686",
      "verizon-dev21412383-promo4404686",
      "verizon-dev21412397-promo4404686",
      "verizon-dev21412512-promo4404686",
-     "verizon-dev21412513-promo4404686",
-     "verizon-dev21412384-promo4404686",
      "verizon-dev21412898-promo4404686",
+     "verizon-dev21412384-promo4404686",
      "verizon-dev21413864-promo4404686",
+     "verizon-dev21413882-promo4404686",
      "verizon-dev21412875-promo4404686",
      "verizon-dev21413279-promo4404686",
      "verizon-dev21414894-promo4404686",
      "verizon-dev20760018-promo4404686",
      "verizon-dev21413821-promo4404686",
+     "verizon-dev21412876-promo4404686",
      "verizon-dev21413863-promo4404686",
      "verizon-dev21412566-promo4404686",
      "verizon-dev21412396-promo4404686",
-     "verizon-dev21412876-promo4404686",
      "verizon-dev21412897-promo4404686",
+     "verizon-dev21413885-promo4404686",
      "verizon-dev21412874-promo4404686",
      "verizon-dev21413874-promo4404686",
      "verizon-dev21414653-promo4404686"
@@ -8135,6 +8437,12 @@
       "retail": 599.99
      },
      {
+      "model": "Galaxy S23 (Certified Pre-Owned)",
+      "credit": 430,
+      "monthly": 0,
+      "retail": 266.99
+     },
+     {
       "model": "Orbic Trophy 5G",
       "credit": 430,
       "monthly": 0,
@@ -8151,12 +8459,6 @@
       "credit": 430,
       "monthly": 18.61,
       "retail": 1099.99
-     },
-     {
-      "model": "Galaxy S23 (Certified Pre-Owned)",
-      "credit": 430,
-      "monthly": 0,
-      "retail": 266.99
      },
      {
       "model": "Kyocera DuraForce PRO 3",
@@ -8321,6 +8623,12 @@
       "retail": 250.99
      },
      {
+      "model": "Galaxy S23 FE (Certified Pre-Owned)",
+      "credit": 430,
+      "monthly": 0,
+      "retail": 215.99
+     },
+     {
       "model": "Galaxy S25+ (Certified Pre-Owned)",
       "credit": 430,
       "monthly": 2.08,
@@ -8351,10 +8659,10 @@
       "retail": 349.99
      },
      {
-      "model": "Galaxy S23 FE (Certified Pre-Owned)",
+      "model": "Google Pixel 8 (Certified Pre-Owned)",
       "credit": 430,
       "monthly": 0,
-      "retail": 215.99
+      "retail": 206.99
      },
      {
       "model": "Galaxy S23 Ultra (Certified Pre-Owned)",
@@ -8363,16 +8671,16 @@
       "retail": 420.99
      },
      {
-      "model": "Google Pixel 8 (Certified Pre-Owned)",
-      "credit": 430,
-      "monthly": 0,
-      "retail": 206.99
-     },
-     {
       "model": "Galaxy S25 Ultra (Certified Pre-Owned)",
       "credit": 430,
       "monthly": 5.55,
       "retail": 629.99
+     },
+     {
+      "model": "Galaxy Z Fold6 (Certified Pre-Owned)",
+      "credit": 430,
+      "monthly": 4.92,
+      "retail": 606.99
      },
      {
       "model": "Google Pixel 8 Pro (Certified Pre-Owned)",
@@ -8405,6 +8713,12 @@
       "retail": 369.99
      },
      {
+      "model": "Google Pixel 9 Pro (Certified Pre-Owned)",
+      "credit": 430,
+      "monthly": 0,
+      "retail": 419.99
+     },
+     {
       "model": "Galaxy S25 Edge (Certified Pre-Owned)",
       "credit": 430,
       "monthly": 0.8,
@@ -8423,16 +8737,16 @@
       "retail": 139.99
      },
      {
-      "model": "Google Pixel 9 Pro (Certified Pre-Owned)",
-      "credit": 430,
-      "monthly": 0,
-      "retail": 419.99
-     },
-     {
       "model": "Google Pixel 8a (Certified Pre-Owned)",
       "credit": 430,
       "monthly": 0,
       "retail": 219.99
+     },
+     {
+      "model": "Galaxy A16 5G (Certified Pre-Owned)",
+      "credit": 430,
+      "monthly": 0,
+      "retail": 151.99
      },
      {
       "model": "Google Pixel 9 Pro XL (Certified Pre-Owned)",
@@ -8475,6 +8789,7 @@
    "queryModels": [
     "Galaxy A15 5G (Certified Pre-Owned)",
     "Galaxy A16 5G",
+    "Galaxy A16 5G (Certified Pre-Owned)",
     "Galaxy A17 5G",
     "Galaxy A36 5G",
     "Galaxy A36 5G (Certified Pre-Owned)",
@@ -8511,6 +8826,7 @@
     "Galaxy Z Flip7 (Certified Pre-Owned)",
     "Galaxy Z Fold5",
     "Galaxy Z Fold6",
+    "Galaxy Z Fold6 (Certified Pre-Owned)",
     "Galaxy Z Fold7",
     "Galaxy Z Fold8",
     "Galaxy Z Fold8 Ultra",
@@ -8547,7 +8863,7 @@
     "Motorola razr+ 2026",
     "Orbic Trophy 5G"
    ],
-   "headlineModel": "moto watch ultra (외 72개 모델 공통)",
+   "headlineModel": "moto watch ultra (외 74개 모델 공통)",
    "benefitModel": "moto watch ultra",
    "benefitType": "discount",
    "category": "ETC",
@@ -8611,7 +8927,7 @@
     "sedOfferId=487310",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 73 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 75 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -8630,6 +8946,11 @@
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4404691",
     "promoType": "BICBMSM",
     "campaignIds": [
@@ -8648,7 +8969,7 @@
     "canonicalUrl": "smartphones/motorola-razr-2026-crystals-by-swarovski/",
     "sorId": "MOTXT2657VB",
     "defaultSkuId": "sku6052069",
-    "modelCount": 73,
+    "modelCount": 75,
     "byModelRecordIds": [
      "verizon-dev21416660-promo4404691",
      "verizon-dev21416106-promo4404691",
@@ -8670,10 +8991,10 @@
      "verizon-dev21414993-promo4404691",
      "verizon-dev21414218-promo4404691",
      "verizon-dev21414171-promo4404691",
+     "verizon-dev21410631-promo4404691",
      "verizon-dev21412290-promo4404691",
      "verizon-dev21412944-promo4404691",
      "verizon-dev21413074-promo4404691",
-     "verizon-dev21410631-promo4404691",
      "verizon-dev21410277-promo4404691",
      "verizon-dev21410437-promo4404691",
      "verizon-dev21412394-promo4404691",
@@ -8701,25 +9022,27 @@
      "verizon-dev21415976-promo4404691",
      "verizon-dev21416235-promo4404691",
      "verizon-dev21412432-promo4404691",
+     "verizon-dev21412513-promo4404691",
      "verizon-dev21413866-promo4404691",
      "verizon-dev21413865-promo4404691",
      "verizon-dev21412383-promo4404691",
      "verizon-dev21412397-promo4404691",
      "verizon-dev21412512-promo4404691",
-     "verizon-dev21412513-promo4404691",
-     "verizon-dev21412384-promo4404691",
      "verizon-dev21412898-promo4404691",
+     "verizon-dev21412384-promo4404691",
      "verizon-dev21413864-promo4404691",
+     "verizon-dev21413882-promo4404691",
      "verizon-dev21412875-promo4404691",
      "verizon-dev21413279-promo4404691",
      "verizon-dev21414894-promo4404691",
      "verizon-dev20760018-promo4404691",
      "verizon-dev21413821-promo4404691",
+     "verizon-dev21412876-promo4404691",
      "verizon-dev21413863-promo4404691",
      "verizon-dev21412566-promo4404691",
      "verizon-dev21412396-promo4404691",
-     "verizon-dev21412876-promo4404691",
      "verizon-dev21412897-promo4404691",
+     "verizon-dev21413885-promo4404691",
      "verizon-dev21412874-promo4404691",
      "verizon-dev21413874-promo4404691",
      "verizon-dev21414653-promo4404691"
@@ -8846,6 +9169,12 @@
       "retail": 599.99
      },
      {
+      "model": "Galaxy S23 (Certified Pre-Owned)",
+      "credit": 350,
+      "monthly": 0,
+      "retail": 266.99
+     },
+     {
       "model": "Orbic Trophy 5G",
       "credit": 350,
       "monthly": 0.27,
@@ -8862,12 +9191,6 @@
       "credit": 350,
       "monthly": 20.83,
       "retail": 1099.99
-     },
-     {
-      "model": "Galaxy S23 (Certified Pre-Owned)",
-      "credit": 350,
-      "monthly": 0,
-      "retail": 266.99
      },
      {
       "model": "Kyocera DuraForce PRO 3",
@@ -9032,6 +9355,12 @@
       "retail": 250.99
      },
      {
+      "model": "Galaxy S23 FE (Certified Pre-Owned)",
+      "credit": 350,
+      "monthly": 0,
+      "retail": 215.99
+     },
+     {
       "model": "Galaxy S25+ (Certified Pre-Owned)",
       "credit": 350,
       "monthly": 4.3,
@@ -9062,10 +9391,10 @@
       "retail": 349.99
      },
      {
-      "model": "Galaxy S23 FE (Certified Pre-Owned)",
+      "model": "Google Pixel 8 (Certified Pre-Owned)",
       "credit": 350,
       "monthly": 0,
-      "retail": 215.99
+      "retail": 206.99
      },
      {
       "model": "Galaxy S23 Ultra (Certified Pre-Owned)",
@@ -9074,16 +9403,16 @@
       "retail": 420.99
      },
      {
-      "model": "Google Pixel 8 (Certified Pre-Owned)",
-      "credit": 350,
-      "monthly": 0,
-      "retail": 206.99
-     },
-     {
       "model": "Galaxy S25 Ultra (Certified Pre-Owned)",
       "credit": 350,
       "monthly": 7.77,
       "retail": 629.99
+     },
+     {
+      "model": "Galaxy Z Fold6 (Certified Pre-Owned)",
+      "credit": 350,
+      "monthly": 7.14,
+      "retail": 606.99
      },
      {
       "model": "Google Pixel 8 Pro (Certified Pre-Owned)",
@@ -9116,6 +9445,12 @@
       "retail": 369.99
      },
      {
+      "model": "Google Pixel 9 Pro (Certified Pre-Owned)",
+      "credit": 350,
+      "monthly": 1.94,
+      "retail": 419.99
+     },
+     {
       "model": "Galaxy S25 Edge (Certified Pre-Owned)",
       "credit": 350,
       "monthly": 3.02,
@@ -9134,16 +9469,16 @@
       "retail": 139.99
      },
      {
-      "model": "Google Pixel 9 Pro (Certified Pre-Owned)",
-      "credit": 350,
-      "monthly": 1.94,
-      "retail": 419.99
-     },
-     {
       "model": "Google Pixel 8a (Certified Pre-Owned)",
       "credit": 350,
       "monthly": 0,
       "retail": 219.99
+     },
+     {
+      "model": "Galaxy A16 5G (Certified Pre-Owned)",
+      "credit": 350,
+      "monthly": 0,
+      "retail": 151.99
      },
      {
       "model": "Google Pixel 9 Pro XL (Certified Pre-Owned)",
@@ -9186,6 +9521,7 @@
    "queryModels": [
     "Galaxy A15 5G (Certified Pre-Owned)",
     "Galaxy A16 5G",
+    "Galaxy A16 5G (Certified Pre-Owned)",
     "Galaxy A17 5G",
     "Galaxy A36 5G",
     "Galaxy A36 5G (Certified Pre-Owned)",
@@ -9222,6 +9558,7 @@
     "Galaxy Z Flip7 (Certified Pre-Owned)",
     "Galaxy Z Fold5",
     "Galaxy Z Fold6",
+    "Galaxy Z Fold6 (Certified Pre-Owned)",
     "Galaxy Z Fold7",
     "Galaxy Z Fold8",
     "Galaxy Z Fold8 Ultra",
@@ -9258,7 +9595,7 @@
     "Motorola razr+ 2026",
     "Orbic Trophy 5G"
    ],
-   "headlineModel": "Pixel Watch 5 (외 72개 모델 공통)",
+   "headlineModel": "Pixel Watch 5 (외 74개 모델 공통)",
    "benefitModel": "Pixel Watch 5",
    "benefitType": "discount",
    "category": "ETC",
@@ -9322,7 +9659,7 @@
     "sedOfferId=487296",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 73 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 75 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -9341,6 +9678,11 @@
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4404692",
     "promoType": "BICBMSM",
     "campaignIds": [
@@ -9359,7 +9701,7 @@
     "canonicalUrl": "smartphones/motorola-razr-2026-crystals-by-swarovski/",
     "sorId": "MOTXT2657VB",
     "defaultSkuId": "sku6052069",
-    "modelCount": 73,
+    "modelCount": 75,
     "byModelRecordIds": [
      "verizon-dev21416660-promo4404692",
      "verizon-dev21416106-promo4404692",
@@ -9381,10 +9723,10 @@
      "verizon-dev21414993-promo4404692",
      "verizon-dev21414218-promo4404692",
      "verizon-dev21414171-promo4404692",
+     "verizon-dev21410631-promo4404692",
      "verizon-dev21412290-promo4404692",
      "verizon-dev21412944-promo4404692",
      "verizon-dev21413074-promo4404692",
-     "verizon-dev21410631-promo4404692",
      "verizon-dev21410277-promo4404692",
      "verizon-dev21410437-promo4404692",
      "verizon-dev21412394-promo4404692",
@@ -9412,25 +9754,27 @@
      "verizon-dev21415976-promo4404692",
      "verizon-dev21416235-promo4404692",
      "verizon-dev21412432-promo4404692",
+     "verizon-dev21412513-promo4404692",
      "verizon-dev21413866-promo4404692",
      "verizon-dev21413865-promo4404692",
      "verizon-dev21412383-promo4404692",
      "verizon-dev21412397-promo4404692",
      "verizon-dev21412512-promo4404692",
-     "verizon-dev21412513-promo4404692",
-     "verizon-dev21412384-promo4404692",
      "verizon-dev21412898-promo4404692",
+     "verizon-dev21412384-promo4404692",
      "verizon-dev21413864-promo4404692",
+     "verizon-dev21413882-promo4404692",
      "verizon-dev21412875-promo4404692",
      "verizon-dev21413279-promo4404692",
      "verizon-dev21414894-promo4404692",
      "verizon-dev20760018-promo4404692",
      "verizon-dev21413821-promo4404692",
+     "verizon-dev21412876-promo4404692",
      "verizon-dev21413863-promo4404692",
      "verizon-dev21412566-promo4404692",
      "verizon-dev21412396-promo4404692",
-     "verizon-dev21412876-promo4404692",
      "verizon-dev21412897-promo4404692",
+     "verizon-dev21413885-promo4404692",
      "verizon-dev21412874-promo4404692",
      "verizon-dev21413874-promo4404692",
      "verizon-dev21414653-promo4404692"
@@ -9557,6 +9901,12 @@
       "retail": 599.99
      },
      {
+      "model": "Galaxy S23 (Certified Pre-Owned)",
+      "credit": 500,
+      "monthly": 0,
+      "retail": 266.99
+     },
+     {
       "model": "Orbic Trophy 5G",
       "credit": 500,
       "monthly": 0,
@@ -9573,12 +9923,6 @@
       "credit": 500,
       "monthly": 16.66,
       "retail": 1099.99
-     },
-     {
-      "model": "Galaxy S23 (Certified Pre-Owned)",
-      "credit": 500,
-      "monthly": 0,
-      "retail": 266.99
      },
      {
       "model": "Kyocera DuraForce PRO 3",
@@ -9743,6 +10087,12 @@
       "retail": 250.99
      },
      {
+      "model": "Galaxy S23 FE (Certified Pre-Owned)",
+      "credit": 500,
+      "monthly": 0,
+      "retail": 215.99
+     },
+     {
       "model": "Galaxy S25+ (Certified Pre-Owned)",
       "credit": 500,
       "monthly": 0.13,
@@ -9773,10 +10123,10 @@
       "retail": 349.99
      },
      {
-      "model": "Galaxy S23 FE (Certified Pre-Owned)",
+      "model": "Google Pixel 8 (Certified Pre-Owned)",
       "credit": 500,
       "monthly": 0,
-      "retail": 215.99
+      "retail": 206.99
      },
      {
       "model": "Galaxy S23 Ultra (Certified Pre-Owned)",
@@ -9785,16 +10135,16 @@
       "retail": 420.99
      },
      {
-      "model": "Google Pixel 8 (Certified Pre-Owned)",
-      "credit": 500,
-      "monthly": 0,
-      "retail": 206.99
-     },
-     {
       "model": "Galaxy S25 Ultra (Certified Pre-Owned)",
       "credit": 500,
       "monthly": 3.6,
       "retail": 629.99
+     },
+     {
+      "model": "Galaxy Z Fold6 (Certified Pre-Owned)",
+      "credit": 500,
+      "monthly": 2.97,
+      "retail": 606.99
      },
      {
       "model": "Google Pixel 8 Pro (Certified Pre-Owned)",
@@ -9827,6 +10177,12 @@
       "retail": 369.99
      },
      {
+      "model": "Google Pixel 9 Pro (Certified Pre-Owned)",
+      "credit": 500,
+      "monthly": 0,
+      "retail": 419.99
+     },
+     {
       "model": "Galaxy S25 Edge (Certified Pre-Owned)",
       "credit": 500,
       "monthly": 0,
@@ -9845,16 +10201,16 @@
       "retail": 139.99
      },
      {
-      "model": "Google Pixel 9 Pro (Certified Pre-Owned)",
-      "credit": 500,
-      "monthly": 0,
-      "retail": 419.99
-     },
-     {
       "model": "Google Pixel 8a (Certified Pre-Owned)",
       "credit": 500,
       "monthly": 0,
       "retail": 219.99
+     },
+     {
+      "model": "Galaxy A16 5G (Certified Pre-Owned)",
+      "credit": 500,
+      "monthly": 0,
+      "retail": 151.99
      },
      {
       "model": "Google Pixel 9 Pro XL (Certified Pre-Owned)",
@@ -10011,6 +10367,11 @@
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4405952",
     "promoType": "BICBMSM",
     "campaignIds": [
@@ -10394,6 +10755,11 @@
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4405953",
     "promoType": "BICBMSM",
     "campaignIds": [
@@ -10782,6 +11148,11 @@
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4405954",
     "promoType": "BICBMSM",
     "campaignIds": [
@@ -10806,28 +11177,27 @@
      "verizon-dev21416584-promo4405954",
      "verizon-dev21416618-promo4405954",
      "verizon-dev21414360-promo4405954",
+     "verizon-dev21410629-promo4405954",
      "verizon-dev21410625-promo4405954",
      "verizon-dev21412086-promo4405954",
+     "verizon-dev20120031-promo4405954",
      "verizon-dev21413633-promo4405954",
+     "verizon-dev21410546-promo4405954",
      "verizon-dev21413626-promo4405954",
      "verizon-dev21413629-promo4405954",
-     "verizon-dev21410546-promo4405954",
-     "verizon-dev20120031-promo4405954",
      "verizon-dev21410694-promo4405954",
      "verizon-dev21413628-promo4405954",
      "verizon-dev21412082-promo4405954",
      "verizon-dev21412084-promo4405954",
-     "verizon-dev21410696-promo4405954",
      "verizon-dev21410627-promo4405954",
+     "verizon-dev21410696-promo4405954",
      "verizon-dev21412544-promo4405954",
      "verizon-dev21412089-promo4405954",
-     "verizon-dev21410629-promo4405954",
+     "verizon-dev21414482-promo4405954",
      "verizon-dev21411858-promo4405954",
      "verizon-dev21413823-promo4405954",
-     "verizon-dev21414481-promo4405954",
      "verizon-dev21412703-promo4405954",
-     "verizon-dev20720077-promo4405954",
-     "verizon-dev21414482-promo4405954",
+     "verizon-dev21414481-promo4405954",
      "verizon-dev21412244-promo4405954",
      "verizon-dev21412702-promo4405954",
      "verizon-dev21412704-promo4405954",
@@ -10835,10 +11205,11 @@
      "verizon-dev21412246-promo4405954",
      "verizon-dev21414654-promo4405954",
      "verizon-dev21414480-promo4405954",
-     "verizon-dev21413897-promo4405954",
      "verizon-dev21412242-promo4405954",
      "verizon-dev21412782-promo4405954",
-     "verizon-dev20120030-promo4405954"
+     "verizon-dev20720077-promo4405954",
+     "verizon-dev20120030-promo4405954",
+     "verizon-dev21413897-promo4405954"
     ],
     "modelVariants": [
      {
@@ -10866,6 +11237,12 @@
       "retail": 699.99
      },
      {
+      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
+      "credit": 600,
+      "monthly": 0,
+      "retail": 379.99
+     },
+     {
       "model": "Apple iPhone 14 (Certified Pre-Owned)",
       "credit": 600,
       "monthly": 0,
@@ -10878,10 +11255,22 @@
       "retail": 829.99
      },
      {
+      "model": "Apple iPhone 13 Pro (Certified Pre-Owned)",
+      "credit": 600,
+      "monthly": 0,
+      "retail": 362.99
+     },
+     {
       "model": "Apple iPhone 17 Pro",
       "credit": 600,
       "monthly": 13.88,
       "retail": 1099.99
+     },
+     {
+      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
+      "credit": 600,
+      "monthly": 0,
+      "retail": 273.99
      },
      {
       "model": "Apple iPhone 17",
@@ -10894,18 +11283,6 @@
       "credit": 600,
       "monthly": 16.66,
       "retail": 1199.99
-     },
-     {
-      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
-      "credit": 600,
-      "monthly": 0,
-      "retail": 281.99
-     },
-     {
-      "model": "Apple iPhone 13 Pro (Certified Pre-Owned)",
-      "credit": 600,
-      "monthly": 0,
-      "retail": 362.99
      },
      {
       "model": "Apple iPhone 15",
@@ -10932,16 +11309,16 @@
       "retail": 1099.99
      },
      {
-      "model": "Apple iPhone 15 Pro Max",
-      "credit": 600,
-      "monthly": 13.88,
-      "retail": 1099.99
-     },
-     {
       "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
       "credit": 600,
       "monthly": 0,
       "retail": 116.99
+     },
+     {
+      "model": "Apple iPhone 15 Pro Max",
+      "credit": 600,
+      "monthly": 13.88,
+      "retail": 1099.99
      },
      {
       "model": "Apple iPhone 16e",
@@ -10956,10 +11333,10 @@
       "retail": 899.99
      },
      {
-      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
+      "model": "Apple iPhone 17 (Certified Pre-Owned)",
       "credit": 600,
-      "monthly": 0,
-      "retail": 420.99
+      "monthly": 3.6,
+      "retail": 729.99
      },
      {
       "model": "Apple iPhone 14 Pro Max (Certified Pre-Owned)",
@@ -10974,28 +11351,16 @@
       "retail": 348.99
      },
      {
-      "model": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
-      "credit": 600,
-      "monthly": 11.8,
-      "retail": 1024.99
-     },
-     {
       "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
       "credit": 600,
-      "monthly": 3.91,
-      "retail": 740.99
+      "monthly": 4.46,
+      "retail": 760.99
      },
      {
-      "model": "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
+      "model": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
       "credit": 600,
-      "monthly": 0,
-      "retail": 418.99
-     },
-     {
-      "model": "Apple iPhone 17 (Certified Pre-Owned)",
-      "credit": 600,
-      "monthly": 6.74,
-      "retail": 842.99
+      "monthly": 12.35,
+      "retail": 1044.99
      },
      {
       "model": "Apple iPhone 15 Pro Max (Certified Pre-Owned)",
@@ -11025,7 +11390,7 @@
       "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
       "credit": 600,
       "monthly": 0,
-      "retail": 382.99
+      "retail": 412.99
      },
      {
       "model": "Apple iPhone Air (Certified Pre-Owned)",
@@ -11040,12 +11405,6 @@
       "retail": 966.99
      },
      {
-      "model": "Apple iPhone 16e (Certified Pre-Owned)",
-      "credit": 600,
-      "monthly": 0.13,
-      "retail": 604.99
-     },
-     {
       "model": "Apple iPhone 15 Pro (Certified Pre-Owned)",
       "credit": 600,
       "monthly": 0,
@@ -11054,14 +11413,26 @@
      {
       "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
       "credit": 600,
+      "monthly": 3.24,
+      "retail": 716.99
+     },
+     {
+      "model": "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
+      "credit": 600,
       "monthly": 0,
-      "retail": 515.99
+      "retail": 418.99
      },
      {
       "model": "Apple iPhone 13 mini (Certified Pre-Owned)",
       "credit": 600,
       "monthly": 0,
       "retail": 213.99
+     },
+     {
+      "model": "Apple iPhone 16e (Certified Pre-Owned)",
+      "credit": 600,
+      "monthly": 0,
+      "retail": 405.99
      }
     ]
    },
@@ -11205,6 +11576,11 @@
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4405960",
     "promoType": "BICBMSM",
     "campaignIds": [
@@ -11229,28 +11605,27 @@
      "verizon-dev21416584-promo4405960",
      "verizon-dev21416618-promo4405960",
      "verizon-dev21414360-promo4405960",
+     "verizon-dev21410629-promo4405960",
      "verizon-dev21410625-promo4405960",
      "verizon-dev21412086-promo4405960",
+     "verizon-dev20120031-promo4405960",
      "verizon-dev21413633-promo4405960",
+     "verizon-dev21410546-promo4405960",
      "verizon-dev21413626-promo4405960",
      "verizon-dev21413629-promo4405960",
-     "verizon-dev21410546-promo4405960",
-     "verizon-dev20120031-promo4405960",
      "verizon-dev21410694-promo4405960",
      "verizon-dev21413628-promo4405960",
      "verizon-dev21412082-promo4405960",
      "verizon-dev21412084-promo4405960",
-     "verizon-dev21410696-promo4405960",
      "verizon-dev21410627-promo4405960",
+     "verizon-dev21410696-promo4405960",
      "verizon-dev21412544-promo4405960",
      "verizon-dev21412089-promo4405960",
-     "verizon-dev21410629-promo4405960",
+     "verizon-dev21414482-promo4405960",
      "verizon-dev21411858-promo4405960",
      "verizon-dev21413823-promo4405960",
-     "verizon-dev21414481-promo4405960",
      "verizon-dev21412703-promo4405960",
-     "verizon-dev20720077-promo4405960",
-     "verizon-dev21414482-promo4405960",
+     "verizon-dev21414481-promo4405960",
      "verizon-dev21412244-promo4405960",
      "verizon-dev21412702-promo4405960",
      "verizon-dev21412704-promo4405960",
@@ -11258,10 +11633,11 @@
      "verizon-dev21412246-promo4405960",
      "verizon-dev21414654-promo4405960",
      "verizon-dev21414480-promo4405960",
-     "verizon-dev21413897-promo4405960",
      "verizon-dev21412242-promo4405960",
      "verizon-dev21412782-promo4405960",
-     "verizon-dev20120030-promo4405960"
+     "verizon-dev20720077-promo4405960",
+     "verizon-dev20120030-promo4405960",
+     "verizon-dev21413897-promo4405960"
     ],
     "modelVariants": [
      {
@@ -11289,6 +11665,12 @@
       "retail": 699.99
      },
      {
+      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 3.61,
+      "retail": 379.99
+     },
+     {
       "model": "Apple iPhone 14 (Certified Pre-Owned)",
       "credit": 250,
       "monthly": 4.61,
@@ -11301,10 +11683,22 @@
       "retail": 829.99
      },
      {
+      "model": "Apple iPhone 13 Pro (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 3.14,
+      "retail": 362.99
+     },
+     {
       "model": "Apple iPhone 17 Pro",
       "credit": 250,
       "monthly": 23.61,
       "retail": 1099.99
+     },
+     {
+      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 0.67,
+      "retail": 273.99
      },
      {
       "model": "Apple iPhone 17",
@@ -11317,18 +11711,6 @@
       "credit": 250,
       "monthly": 26.39,
       "retail": 1199.99
-     },
-     {
-      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 0.89,
-      "retail": 281.99
-     },
-     {
-      "model": "Apple iPhone 13 Pro (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 3.14,
-      "retail": 362.99
      },
      {
       "model": "Apple iPhone 15",
@@ -11355,16 +11737,16 @@
       "retail": 1099.99
      },
      {
-      "model": "Apple iPhone 15 Pro Max",
-      "credit": 250,
-      "monthly": 23.61,
-      "retail": 1099.99
-     },
-     {
       "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
       "credit": 250,
       "monthly": 0,
       "retail": 116.99
+     },
+     {
+      "model": "Apple iPhone 15 Pro Max",
+      "credit": 250,
+      "monthly": 23.61,
+      "retail": 1099.99
      },
      {
       "model": "Apple iPhone 16e",
@@ -11379,10 +11761,10 @@
       "retail": 899.99
      },
      {
-      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
+      "model": "Apple iPhone 17 (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 4.75,
-      "retail": 420.99
+      "monthly": 13.33,
+      "retail": 729.99
      },
      {
       "model": "Apple iPhone 14 Pro Max (Certified Pre-Owned)",
@@ -11397,28 +11779,16 @@
       "retail": 348.99
      },
      {
-      "model": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 21.53,
-      "retail": 1024.99
-     },
-     {
       "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 13.64,
-      "retail": 740.99
+      "monthly": 14.19,
+      "retail": 760.99
      },
      {
-      "model": "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
+      "model": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 4.69,
-      "retail": 418.99
-     },
-     {
-      "model": "Apple iPhone 17 (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 16.47,
-      "retail": 842.99
+      "monthly": 22.08,
+      "retail": 1044.99
      },
      {
       "model": "Apple iPhone 15 Pro Max (Certified Pre-Owned)",
@@ -11447,8 +11817,8 @@
      {
       "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 3.69,
-      "retail": 382.99
+      "monthly": 4.53,
+      "retail": 412.99
      },
      {
       "model": "Apple iPhone Air (Certified Pre-Owned)",
@@ -11463,12 +11833,6 @@
       "retail": 966.99
      },
      {
-      "model": "Apple iPhone 16e (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 9.86,
-      "retail": 604.99
-     },
-     {
       "model": "Apple iPhone 15 Pro (Certified Pre-Owned)",
       "credit": 250,
       "monthly": 6.53,
@@ -11477,14 +11841,26 @@
      {
       "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 7.39,
-      "retail": 515.99
+      "monthly": 12.97,
+      "retail": 716.99
+     },
+     {
+      "model": "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 4.69,
+      "retail": 418.99
      },
      {
       "model": "Apple iPhone 13 mini (Certified Pre-Owned)",
       "credit": 250,
       "monthly": 0,
       "retail": 213.99
+     },
+     {
+      "model": "Apple iPhone 16e (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 4.33,
+      "retail": 405.99
      }
     ]
    },
@@ -11509,6 +11885,7 @@
    "queryModels": [
     "Galaxy A15 5G (Certified Pre-Owned)",
     "Galaxy A16 5G",
+    "Galaxy A16 5G (Certified Pre-Owned)",
     "Galaxy A17 5G",
     "Galaxy A36 5G",
     "Galaxy A36 5G (Certified Pre-Owned)",
@@ -11545,11 +11922,12 @@
     "Galaxy Z Flip7 (Certified Pre-Owned)",
     "Galaxy Z Fold5",
     "Galaxy Z Fold6",
+    "Galaxy Z Fold6 (Certified Pre-Owned)",
     "Galaxy Z Fold7",
     "Galaxy Z Fold8",
     "Galaxy Z Fold8 Ultra"
    ],
-   "headlineModel": "Galaxy Tab A11+ 5G (외 40개 모델 공통)",
+   "headlineModel": "Galaxy Tab A11+ 5G (외 42개 모델 공통)",
    "benefitModel": "Galaxy Tab A11+ 5G",
    "benefitType": "discount",
    "category": "ETC",
@@ -11613,7 +11991,7 @@
     "sedOfferId=493854",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 41 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 43 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -11632,6 +12010,11 @@
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4406062",
     "promoType": "BICBMSM",
     "campaignIds": [
@@ -11650,7 +12033,7 @@
     "canonicalUrl": "smartphones/samsung-galaxy-z-fold8/",
     "sorId": "SMF971ULVV",
     "defaultSkuId": "sku6049305",
-    "modelCount": 41,
+    "modelCount": 43,
     "byModelRecordIds": [
      "verizon-dev21415577-promo4406062",
      "verizon-dev21416287-promo4406062",
@@ -11660,8 +12043,8 @@
      "verizon-dev21414266-promo4406062",
      "verizon-dev21414268-promo4406062",
      "verizon-dev21414584-promo4406062",
-     "verizon-dev21413074-promo4406062",
      "verizon-dev21410631-promo4406062",
+     "verizon-dev21413074-promo4406062",
      "verizon-dev21410437-promo4406062",
      "verizon-dev21412394-promo4406062",
      "verizon-dev21411188-promo4406062",
@@ -11679,19 +12062,21 @@
      "verizon-dev21415976-promo4406062",
      "verizon-dev21416235-promo4406062",
      "verizon-dev21412432-promo4406062",
+     "verizon-dev21412513-promo4406062",
      "verizon-dev21413866-promo4406062",
      "verizon-dev21413865-promo4406062",
      "verizon-dev21412383-promo4406062",
      "verizon-dev21412397-promo4406062",
      "verizon-dev21412512-promo4406062",
-     "verizon-dev21412513-promo4406062",
      "verizon-dev21412384-promo4406062",
      "verizon-dev21413864-promo4406062",
+     "verizon-dev21413882-promo4406062",
      "verizon-dev20760018-promo4406062",
      "verizon-dev21413821-promo4406062",
      "verizon-dev21413863-promo4406062",
      "verizon-dev21412566-promo4406062",
      "verizon-dev21412396-promo4406062",
+     "verizon-dev21413885-promo4406062",
      "verizon-dev21414653-promo4406062"
     ],
     "modelVariants": [
@@ -11744,16 +12129,16 @@
       "retail": 489.99
      },
      {
-      "model": "Galaxy Z Flip7",
-      "credit": 330,
-      "monthly": 21.38,
-      "retail": 1099.99
-     },
-     {
       "model": "Galaxy S23 (Certified Pre-Owned)",
       "credit": 330,
       "monthly": 0,
       "retail": 266.99
+     },
+     {
+      "model": "Galaxy Z Flip7",
+      "credit": 330,
+      "monthly": 21.38,
+      "retail": 1099.99
      },
      {
       "model": "Galaxy Z Flip5",
@@ -11858,6 +12243,12 @@
       "retail": 250.99
      },
      {
+      "model": "Galaxy S23 FE (Certified Pre-Owned)",
+      "credit": 330,
+      "monthly": 0,
+      "retail": 215.99
+     },
+     {
       "model": "Galaxy S25+ (Certified Pre-Owned)",
       "credit": 330,
       "monthly": 4.85,
@@ -11888,12 +12279,6 @@
       "retail": 349.99
      },
      {
-      "model": "Galaxy S23 FE (Certified Pre-Owned)",
-      "credit": 330,
-      "monthly": 0,
-      "retail": 215.99
-     },
-     {
       "model": "Galaxy S23 Ultra (Certified Pre-Owned)",
       "credit": 330,
       "monthly": 2.52,
@@ -11904,6 +12289,12 @@
       "credit": 330,
       "monthly": 8.32,
       "retail": 629.99
+     },
+     {
+      "model": "Galaxy Z Fold6 (Certified Pre-Owned)",
+      "credit": 330,
+      "monthly": 7.69,
+      "retail": 606.99
      },
      {
       "model": "Galaxy S22 (Certified Pre-Owned)",
@@ -11936,6 +12327,12 @@
       "retail": 139.99
      },
      {
+      "model": "Galaxy A16 5G (Certified Pre-Owned)",
+      "credit": 330,
+      "monthly": 0,
+      "retail": 151.99
+     },
+     {
       "model": "Galaxy A36 5G (Certified Pre-Owned)",
       "credit": 330,
       "monthly": 0,
@@ -11964,6 +12361,7 @@
    "queryModels": [
     "Galaxy A15 5G (Certified Pre-Owned)",
     "Galaxy A16 5G",
+    "Galaxy A16 5G (Certified Pre-Owned)",
     "Galaxy A17 5G",
     "Galaxy A36 5G",
     "Galaxy A36 5G (Certified Pre-Owned)",
@@ -12000,11 +12398,12 @@
     "Galaxy Z Flip7 (Certified Pre-Owned)",
     "Galaxy Z Fold5",
     "Galaxy Z Fold6",
+    "Galaxy Z Fold6 (Certified Pre-Owned)",
     "Galaxy Z Fold7",
     "Galaxy Z Fold8",
     "Galaxy Z Fold8 Ultra"
    ],
-   "headlineModel": "Tablet (외 40개 모델 공통)",
+   "headlineModel": "Tablet (외 42개 모델 공통)",
    "benefitModel": "Tablet",
    "benefitType": "discount",
    "category": "ETC",
@@ -12068,7 +12467,7 @@
     "sedOfferId=493856",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 41 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 43 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -12087,6 +12486,11 @@
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4406070",
     "promoType": "BICBMSM",
     "campaignIds": [
@@ -12105,7 +12509,7 @@
     "canonicalUrl": "smartphones/samsung-galaxy-z-fold8/",
     "sorId": "SMF971ULVV",
     "defaultSkuId": "sku6049305",
-    "modelCount": 41,
+    "modelCount": 43,
     "byModelRecordIds": [
      "verizon-dev21415577-promo4406070",
      "verizon-dev21416287-promo4406070",
@@ -12115,8 +12519,8 @@
      "verizon-dev21414266-promo4406070",
      "verizon-dev21414268-promo4406070",
      "verizon-dev21414584-promo4406070",
-     "verizon-dev21413074-promo4406070",
      "verizon-dev21410631-promo4406070",
+     "verizon-dev21413074-promo4406070",
      "verizon-dev21410437-promo4406070",
      "verizon-dev21412394-promo4406070",
      "verizon-dev21411188-promo4406070",
@@ -12134,19 +12538,21 @@
      "verizon-dev21415976-promo4406070",
      "verizon-dev21416235-promo4406070",
      "verizon-dev21412432-promo4406070",
+     "verizon-dev21412513-promo4406070",
      "verizon-dev21413866-promo4406070",
      "verizon-dev21413865-promo4406070",
      "verizon-dev21412383-promo4406070",
      "verizon-dev21412397-promo4406070",
      "verizon-dev21412512-promo4406070",
-     "verizon-dev21412513-promo4406070",
      "verizon-dev21412384-promo4406070",
      "verizon-dev21413864-promo4406070",
+     "verizon-dev21413882-promo4406070",
      "verizon-dev20760018-promo4406070",
      "verizon-dev21413821-promo4406070",
      "verizon-dev21413863-promo4406070",
      "verizon-dev21412566-promo4406070",
      "verizon-dev21412396-promo4406070",
+     "verizon-dev21413885-promo4406070",
      "verizon-dev21414653-promo4406070"
     ],
     "modelVariants": [
@@ -12199,16 +12605,16 @@
       "retail": 489.99
      },
      {
-      "model": "Galaxy Z Flip7",
-      "credit": 650,
-      "monthly": 12.49,
-      "retail": 1099.99
-     },
-     {
       "model": "Galaxy S23 (Certified Pre-Owned)",
       "credit": 650,
       "monthly": 0,
       "retail": 266.99
+     },
+     {
+      "model": "Galaxy Z Flip7",
+      "credit": 650,
+      "monthly": 12.49,
+      "retail": 1099.99
      },
      {
       "model": "Galaxy Z Flip5",
@@ -12313,6 +12719,12 @@
       "retail": 250.99
      },
      {
+      "model": "Galaxy S23 FE (Certified Pre-Owned)",
+      "credit": 650,
+      "monthly": 0,
+      "retail": 215.99
+     },
+     {
       "model": "Galaxy S25+ (Certified Pre-Owned)",
       "credit": 650,
       "monthly": 0,
@@ -12343,12 +12755,6 @@
       "retail": 349.99
      },
      {
-      "model": "Galaxy S23 FE (Certified Pre-Owned)",
-      "credit": 650,
-      "monthly": 0,
-      "retail": 215.99
-     },
-     {
       "model": "Galaxy S23 Ultra (Certified Pre-Owned)",
       "credit": 650,
       "monthly": 0,
@@ -12359,6 +12765,12 @@
       "credit": 650,
       "monthly": 0,
       "retail": 629.99
+     },
+     {
+      "model": "Galaxy Z Fold6 (Certified Pre-Owned)",
+      "credit": 650,
+      "monthly": 0,
+      "retail": 606.99
      },
      {
       "model": "Galaxy S22 (Certified Pre-Owned)",
@@ -12389,6 +12801,12 @@
       "credit": 650,
       "monthly": 0,
       "retail": 139.99
+     },
+     {
+      "model": "Galaxy A16 5G (Certified Pre-Owned)",
+      "credit": 650,
+      "monthly": 0,
+      "retail": 151.99
      },
      {
       "model": "Galaxy A36 5G (Certified Pre-Owned)",
@@ -12538,6 +12956,11 @@
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4406589",
     "promoType": "BICBMSM",
     "campaignIds": [
@@ -12562,28 +12985,27 @@
      "verizon-dev21416584-promo4406589",
      "verizon-dev21416618-promo4406589",
      "verizon-dev21414360-promo4406589",
+     "verizon-dev21410629-promo4406589",
      "verizon-dev21410625-promo4406589",
      "verizon-dev21412086-promo4406589",
+     "verizon-dev20120031-promo4406589",
      "verizon-dev21413633-promo4406589",
+     "verizon-dev21410546-promo4406589",
      "verizon-dev21413626-promo4406589",
      "verizon-dev21413629-promo4406589",
-     "verizon-dev21410546-promo4406589",
-     "verizon-dev20120031-promo4406589",
      "verizon-dev21410694-promo4406589",
      "verizon-dev21413628-promo4406589",
      "verizon-dev21412082-promo4406589",
      "verizon-dev21412084-promo4406589",
-     "verizon-dev21410696-promo4406589",
      "verizon-dev21410627-promo4406589",
+     "verizon-dev21410696-promo4406589",
      "verizon-dev21412544-promo4406589",
      "verizon-dev21412089-promo4406589",
-     "verizon-dev21410629-promo4406589",
+     "verizon-dev21414482-promo4406589",
      "verizon-dev21411858-promo4406589",
      "verizon-dev21413823-promo4406589",
-     "verizon-dev21414481-promo4406589",
      "verizon-dev21412703-promo4406589",
-     "verizon-dev20720077-promo4406589",
-     "verizon-dev21414482-promo4406589",
+     "verizon-dev21414481-promo4406589",
      "verizon-dev21412244-promo4406589",
      "verizon-dev21412702-promo4406589",
      "verizon-dev21412704-promo4406589",
@@ -12591,10 +13013,11 @@
      "verizon-dev21412246-promo4406589",
      "verizon-dev21414654-promo4406589",
      "verizon-dev21414480-promo4406589",
-     "verizon-dev21413897-promo4406589",
      "verizon-dev21412242-promo4406589",
      "verizon-dev21412782-promo4406589",
-     "verizon-dev20120030-promo4406589"
+     "verizon-dev20720077-promo4406589",
+     "verizon-dev20120030-promo4406589",
+     "verizon-dev21413897-promo4406589"
     ],
     "modelVariants": [
      {
@@ -12622,6 +13045,12 @@
       "retail": 699.99
      },
      {
+      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
+      "credit": 300,
+      "monthly": 2.22,
+      "retail": 379.99
+     },
+     {
       "model": "Apple iPhone 14 (Certified Pre-Owned)",
       "credit": 300,
       "monthly": 3.22,
@@ -12634,10 +13063,22 @@
       "retail": 829.99
      },
      {
+      "model": "Apple iPhone 13 Pro (Certified Pre-Owned)",
+      "credit": 300,
+      "monthly": 1.75,
+      "retail": 362.99
+     },
+     {
       "model": "Apple iPhone 17 Pro",
       "credit": 300,
       "monthly": 22.22,
       "retail": 1099.99
+     },
+     {
+      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
+      "credit": 300,
+      "monthly": 0,
+      "retail": 273.99
      },
      {
       "model": "Apple iPhone 17",
@@ -12650,18 +13091,6 @@
       "credit": 300,
       "monthly": 25,
       "retail": 1199.99
-     },
-     {
-      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
-      "credit": 300,
-      "monthly": 0,
-      "retail": 281.99
-     },
-     {
-      "model": "Apple iPhone 13 Pro (Certified Pre-Owned)",
-      "credit": 300,
-      "monthly": 1.75,
-      "retail": 362.99
      },
      {
       "model": "Apple iPhone 15",
@@ -12688,16 +13117,16 @@
       "retail": 1099.99
      },
      {
-      "model": "Apple iPhone 15 Pro Max",
-      "credit": 300,
-      "monthly": 22.22,
-      "retail": 1099.99
-     },
-     {
       "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
       "credit": 300,
       "monthly": 0,
       "retail": 116.99
+     },
+     {
+      "model": "Apple iPhone 15 Pro Max",
+      "credit": 300,
+      "monthly": 22.22,
+      "retail": 1099.99
      },
      {
       "model": "Apple iPhone 16e",
@@ -12712,10 +13141,10 @@
       "retail": 899.99
      },
      {
-      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
+      "model": "Apple iPhone 17 (Certified Pre-Owned)",
       "credit": 300,
-      "monthly": 3.36,
-      "retail": 420.99
+      "monthly": 11.94,
+      "retail": 729.99
      },
      {
       "model": "Apple iPhone 14 Pro Max (Certified Pre-Owned)",
@@ -12730,28 +13159,16 @@
       "retail": 348.99
      },
      {
-      "model": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
-      "credit": 300,
-      "monthly": 20.14,
-      "retail": 1024.99
-     },
-     {
       "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
       "credit": 300,
-      "monthly": 12.25,
-      "retail": 740.99
+      "monthly": 12.8,
+      "retail": 760.99
      },
      {
-      "model": "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
+      "model": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
       "credit": 300,
-      "monthly": 3.3,
-      "retail": 418.99
-     },
-     {
-      "model": "Apple iPhone 17 (Certified Pre-Owned)",
-      "credit": 300,
-      "monthly": 15.08,
-      "retail": 842.99
+      "monthly": 20.69,
+      "retail": 1044.99
      },
      {
       "model": "Apple iPhone 15 Pro Max (Certified Pre-Owned)",
@@ -12780,8 +13197,8 @@
      {
       "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
       "credit": 300,
-      "monthly": 2.3,
-      "retail": 382.99
+      "monthly": 3.14,
+      "retail": 412.99
      },
      {
       "model": "Apple iPhone Air (Certified Pre-Owned)",
@@ -12796,12 +13213,6 @@
       "retail": 966.99
      },
      {
-      "model": "Apple iPhone 16e (Certified Pre-Owned)",
-      "credit": 300,
-      "monthly": 8.47,
-      "retail": 604.99
-     },
-     {
       "model": "Apple iPhone 15 Pro (Certified Pre-Owned)",
       "credit": 300,
       "monthly": 5.14,
@@ -12810,14 +13221,26 @@
      {
       "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
       "credit": 300,
-      "monthly": 6,
-      "retail": 515.99
+      "monthly": 11.58,
+      "retail": 716.99
+     },
+     {
+      "model": "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
+      "credit": 300,
+      "monthly": 3.3,
+      "retail": 418.99
      },
      {
       "model": "Apple iPhone 13 mini (Certified Pre-Owned)",
       "credit": 300,
       "monthly": 0,
       "retail": 213.99
+     },
+     {
+      "model": "Apple iPhone 16e (Certified Pre-Owned)",
+      "credit": 300,
+      "monthly": 2.94,
+      "retail": 405.99
      }
     ]
    },
@@ -12832,6 +13255,642 @@
      }
     ],
     "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "verizon-entity-verizon-etc-accessory_bundle",
+   "carrier": "Verizon",
+   "brand": "Verizon",
+   "queryModels": [
+    "Accessory bundle discount"
+   ],
+   "headlineModel": "Accessory bundle discount",
+   "benefitModel": "Accessory bundle discount",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": "Accessory bundle discount",
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Accessory bundle discount",
+   "planTiers": [],
+   "headlineCredit": null,
+   "headlineMonthly": null,
+   "retail": null,
+   "termMonths": null,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "parsed live from https://www.verizon.com/accessories/: {'pct3': 20.0, 'pct5': 30.0}",
+    "seasonal; tracked via observedPeriod"
+   ],
+   "source": {
+    "type": "public_terms",
+    "url": "https://www.verizon.com/accessories/",
+    "label": "Verizon public terms/offers page"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [
+    "followUp",
+    "crm",
+    "lineCharge",
+    "planTiers(not_applicable-etc)"
+   ],
+   "legacy": {
+    "promotionId": "verizon-etc-accessory_bundle",
+    "etcKind": "accessory_bundle",
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
+    "pct3": 20.0,
+    "pct5": 30.0,
+    "modelCount": 1,
+    "byModelRecordIds": [
+     "verizon-etc-accessory_bundle"
+    ]
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "verizon-entity-verizon-etc-activation_fee",
+   "carrier": "Verizon",
+   "brand": "Verizon",
+   "queryModels": [
+    "Activation/Upgrade fee (one-time, per line)"
+   ],
+   "headlineModel": "Activation/Upgrade fee (one-time, per line)",
+   "benefitModel": "Activation/Upgrade fee (one-time, per line)",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": "Activation/Upgrade fee (one-time, per line)",
+   "lineActions": [
+    "NEW",
+    "AAL",
+    "UPG"
+   ],
+   "lineActionRaw": "Activation/Upgrade fee (one-time, per line)",
+   "planTiers": [],
+   "headlineCredit": null,
+   "headlineMonthly": null,
+   "retail": null,
+   "termMonths": null,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "parsed live from https://www.verizon.com/support/important-plan-information/: {'fee': 40.0}",
+    "one-time fee, not monthly lineCharge; waived for Verizon Loyalty members per support page"
+   ],
+   "source": {
+    "type": "public_terms",
+    "url": "https://www.verizon.com/support/important-plan-information/",
+    "label": "Verizon public terms/offers page"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [
+    "followUp",
+    "crm",
+    "lineCharge",
+    "planTiers(not_applicable-etc)"
+   ],
+   "legacy": {
+    "promotionId": "verizon-etc-activation_fee",
+    "etcKind": "activation_fee",
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
+    "fee": 40.0,
+    "activationFee": 40.0,
+    "modelCount": 1,
+    "byModelRecordIds": [
+     "verizon-etc-activation_fee"
+    ]
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "verizon-entity-verizon-etc-autopay",
+   "carrier": "Verizon",
+   "brand": "Verizon",
+   "queryModels": [
+    "AutoPay discount (per line)"
+   ],
+   "headlineModel": "AutoPay discount (per line)",
+   "benefitModel": "AutoPay discount (per line)",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": "AutoPay discount (per line)",
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "AutoPay discount (per line)",
+   "planTiers": [],
+   "headlineCredit": null,
+   "headlineMonthly": 10.0,
+   "retail": null,
+   "termMonths": null,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "parsed live from https://www.verizon.com/support/auto-pay-faqs/: {'monthly': 10.0}"
+   ],
+   "source": {
+    "type": "public_terms",
+    "url": "https://www.verizon.com/support/auto-pay-faqs/",
+    "label": "Verizon public terms/offers page"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [
+    "followUp",
+    "crm",
+    "lineCharge",
+    "planTiers(not_applicable-etc)"
+   ],
+   "legacy": {
+    "promotionId": "verizon-etc-autopay",
+    "etcKind": "autopay",
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
+    "monthly": 10.0,
+    "modelCount": 1,
+    "byModelRecordIds": [
+     "verizon-etc-autopay"
+    ]
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "verizon-entity-verizon-etc-bring_a_number",
+   "carrier": "Verizon",
+   "brand": "Verizon",
+   "queryModels": [
+    "Bring a Number discount"
+   ],
+   "headlineModel": "Bring a Number discount",
+   "benefitModel": "Bring a Number discount",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": "Bring a Number discount",
+   "lineActions": [
+    "NEW_PORT"
+   ],
+   "lineActionRaw": "Bring a Number discount",
+   "planTiers": [],
+   "headlineCredit": null,
+   "headlineMonthly": 15.0,
+   "retail": null,
+   "termMonths": null,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "parsed live from https://www.verizon.com/support/bring-a-number-discount-faqs/: {'monthly': 15.0}",
+    "Simplicity; only one switch-type discount per line"
+   ],
+   "source": {
+    "type": "public_terms",
+    "url": "https://www.verizon.com/support/bring-a-number-discount-faqs/",
+    "label": "Verizon public terms/offers page"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [
+    "followUp",
+    "crm",
+    "lineCharge",
+    "planTiers(not_applicable-etc)"
+   ],
+   "legacy": {
+    "promotionId": "verizon-etc-bring_a_number",
+    "etcKind": "bring_a_number",
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
+    "monthly": 15.0,
+    "modelCount": 1,
+    "byModelRecordIds": [
+     "verizon-etc-bring_a_number"
+    ]
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "verizon-entity-verizon-etc-group-student",
+   "carrier": "Verizon",
+   "brand": "Verizon",
+   "queryModels": [
+    "Group discount (student)"
+   ],
+   "headlineModel": "Group discount (student)",
+   "benefitModel": "Group discount (student)",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": "Group discount (student)",
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Group discount (student)",
+   "planTiers": [],
+   "headlineCredit": null,
+   "headlineMonthly": null,
+   "retail": null,
+   "termMonths": null,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "public program; ID.me verification; one per account"
+   ],
+   "source": {
+    "type": "public_terms",
+    "url": "https://www.verizon.com/support/college-students-discount-faqs/",
+    "label": "Verizon public terms/offers page"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [
+    "followUp",
+    "crm",
+    "lineCharge",
+    "planTiers(not_applicable-etc)"
+   ],
+   "legacy": {
+    "promotionId": "verizon-etc-group-student",
+    "etcKind": "group_discount",
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
+    "segment": "student",
+    "simplicityPct": 10.0,
+    "unlimitedOneLine": 10.0,
+    "unlimitedMultiLine": 25.0,
+    "modelCount": 1,
+    "byModelRecordIds": [
+     "verizon-etc-group-student"
+    ]
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "verizon-entity-verizon-etc-loyalty",
+   "carrier": "Verizon",
+   "brand": "Verizon",
+   "queryModels": [
+    "Verizon Loyalty (Verizon Dollars)"
+   ],
+   "headlineModel": "Verizon Loyalty (Verizon Dollars)",
+   "benefitModel": "Verizon Loyalty (Verizon Dollars)",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": "Verizon Loyalty (Verizon Dollars)",
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Verizon Loyalty (Verizon Dollars)",
+   "planTiers": [],
+   "headlineCredit": null,
+   "headlineMonthly": null,
+   "retail": null,
+   "termMonths": null,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "parsed live from https://www.verizon.com/loyalty/: {'pct': 3.0}"
+   ],
+   "source": {
+    "type": "public_terms",
+    "url": "https://www.verizon.com/loyalty/",
+    "label": "Verizon public terms/offers page"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [
+    "followUp",
+    "crm",
+    "lineCharge",
+    "planTiers(not_applicable-etc)"
+   ],
+   "legacy": {
+    "promotionId": "verizon-etc-loyalty",
+    "etcKind": "loyalty",
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
+    "pct": 3.0,
+    "modelCount": 1,
+    "byModelRecordIds": [
+     "verizon-etc-loyalty"
+    ]
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "verizon-entity-verizon-etc-mobile_home",
+   "carrier": "Verizon",
+   "brand": "Verizon",
+   "queryModels": [
+    "Mobile + Home discount"
+   ],
+   "headlineModel": "Mobile + Home discount",
+   "benefitModel": "Mobile + Home discount",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": "Mobile + Home discount",
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Mobile + Home discount",
+   "planTiers": [],
+   "headlineCredit": null,
+   "headlineMonthly": 15.0,
+   "retail": null,
+   "termMonths": null,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "parsed live from https://www.verizon.com/support/mobile-home-discount-legal/: {'monthly': 15.0, 'perk': 10.0}"
+   ],
+   "source": {
+    "type": "public_terms",
+    "url": "https://www.verizon.com/support/mobile-home-discount-legal/",
+    "label": "Verizon public terms/offers page"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [
+    "followUp",
+    "crm",
+    "lineCharge",
+    "planTiers(not_applicable-etc)"
+   ],
+   "legacy": {
+    "promotionId": "verizon-etc-mobile_home",
+    "etcKind": "mobile_home",
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
+    "monthly": 15.0,
+    "perk": 10.0,
+    "modelCount": 1,
+    "byModelRecordIds": [
+     "verizon-etc-mobile_home"
+    ]
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "verizon-entity-verizon-etc-switch_save",
+   "carrier": "Verizon",
+   "brand": "Verizon",
+   "queryModels": [
+    "Switch & Save discount"
+   ],
+   "headlineModel": "Switch & Save discount",
+   "benefitModel": "Switch & Save discount",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": "Switch & Save discount",
+   "lineActions": [
+    "NEW_PORT"
+   ],
+   "lineActionRaw": "Switch & Save discount",
+   "planTiers": [],
+   "headlineCredit": null,
+   "headlineMonthly": 15.0,
+   "retail": null,
+   "termMonths": null,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "parsed live from https://www.verizon.com/support/switcher-discount-faqs/: {'monthly': 15.0}",
+    "Simplicity; only one switch-type discount per line"
+   ],
+   "source": {
+    "type": "public_terms",
+    "url": "https://www.verizon.com/support/switcher-discount-faqs/",
+    "label": "Verizon public terms/offers page"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [
+    "followUp",
+    "crm",
+    "lineCharge",
+    "planTiers(not_applicable-etc)"
+   ],
+   "legacy": {
+    "promotionId": "verizon-etc-switch_save",
+    "etcKind": "switch_save",
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
+    "monthly": 15.0,
+    "modelCount": 1,
+    "byModelRecordIds": [
+     "verizon-etc-switch_save"
+    ]
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
     "source": "observed_daily_runs"
    }
   },
@@ -12972,6 +14031,391 @@
        null
       ],
       "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "older generation (complementary UPG entity device map)",
+      "eligibleDevices": [
+       "Alcatel 30 LE",
+       "Alcatel 30 V 5G",
+       "Apple iPhone 11",
+       "Apple iPhone 11 Pro",
+       "Apple iPhone 11 Pro Max",
+       "Apple iPhone 12",
+       "Apple iPhone 12 Pro",
+       "Apple iPhone 12 Pro Max",
+       "Apple iPhone 12 mini",
+       "Apple iPhone 13",
+       "Apple iPhone 13 Pro 5G",
+       "Apple iPhone 13 Pro Max 5G",
+       "Apple iPhone 13 mini",
+       "Apple iPhone 4",
+       "Apple iPhone 4S",
+       "Apple iPhone 5",
+       "Apple iPhone 5C",
+       "Apple iPhone 5S",
+       "Apple iPhone 6",
+       "Apple iPhone 6 Plus",
+       "Apple iPhone 6 Prepaid",
+       "Apple iPhone 6S",
+       "Apple iPhone 6S Plus",
+       "Apple iPhone 6S Plus Prepaid",
+       "Apple iPhone 6S Prepaid",
+       "Apple iPhone 7",
+       "Apple iPhone 7 Plus",
+       "Apple iPhone 8",
+       "Apple iPhone 8 Plus",
+       "Apple iPhone SE (1st Gen)",
+       "Apple iPhone SE (2nd Gen)",
+       "Apple iPhone SE 5G (3rd Gen)",
+       "Apple iPhone SE Prepaid (1st Gen)",
+       "Apple iPhone X",
+       "Apple iPhone XR",
+       "Apple iPhone XS",
+       "Apple iPhone XS Max",
+       "Google Pixel",
+       "Google Pixel 2",
+       "Google Pixel 2 XL",
+       "Google Pixel 3",
+       "Google Pixel 3 XL",
+       "Google Pixel 3a",
+       "Google Pixel 3a XL",
+       "Google Pixel 4",
+       "Google Pixel 4 XL",
+       "Google Pixel 4a",
+       "Google Pixel 4a 5G",
+       "Google Pixel 5",
+       "Google Pixel 6",
+       "Google Pixel 6 Pro",
+       "Google Pixel XL",
+       "HMD Nokia 8 V 5G",
+       "Kyocera DuraForce Pro 3",
+       "Kyocera DuraForce Ultra",
+       "Kyocera DuraSport 5G UW",
+       "LG G7 ThinQ",
+       "LG G8 ThinQ",
+       "LG Stylo 6",
+       "LG V30",
+       "LG V40 ThinQ",
+       "LG V50 ThinQ",
+       "LG V60 ThinQ",
+       "LG Velvet 5G UW",
+       "LG Wing 5G",
+       "Motorola Droid Maxx",
+       "Motorola Droid Maxx 2",
+       "Motorola Droid RAZR HD",
+       "Motorola Droid Turbo",
+       "Motorola Droid Turbo 2",
+       "Motorola Edge 30",
+       "Motorola Edge 30 Fusion",
+       "Motorola G 5G",
+       "Motorola Moto E (2020)",
+       "Motorola Moto E20",
+       "Motorola Moto E4",
+       "Motorola Moto E5 Cruise",
+       "Motorola Moto E5 Go",
+       "Motorola Moto E5 Play",
+       "Motorola Moto E5 Plus",
+       "Motorola Moto E5 Supra",
+       "Motorola Moto E6",
+       "Motorola Moto E6s",
+       "Motorola Moto E7 Power",
+       "Motorola Moto G (2025)",
+       "Motorola Moto G (2025) Prepaid",
+       "Motorola Moto G (2026)",
+       "Motorola Moto G 5G 2024",
+       "Motorola Moto G Go",
+       "Motorola Moto G Play (2021)",
+       "Motorola Moto G Play (2023)",
+       "Motorola Moto G Play (2024)",
+       "Motorola Moto G Play (2026)",
+       "Motorola Moto G Play Prepaid (2021)",
+       "Motorola Moto G Play Prepaid (2023)",
+       "Motorola Moto G Power",
+       "Motorola Moto G Power (2024)",
+       "Motorola Moto G Power (2025)",
+       "Motorola Moto G Power (2025) Prepaid",
+       "Motorola Moto G Power (2026)",
+       "Motorola Moto G Power 2021",
+       "Motorola Moto G Power 2021 (Prepaid)",
+       "Motorola Moto G Power 2022",
+       "Motorola Moto G Power 2022 (Prepaid)",
+       "Motorola Moto G Power 5G",
+       "Motorola Moto G Pure",
+       "Motorola Moto G Pure (Prepaid)",
+       "Motorola Moto G Stylus 2020",
+       "Motorola Moto G Stylus 5G 2022",
+       "Motorola Moto G Stylus 5G 2024",
+       "Motorola Moto G Stylus 5G 2025",
+       "Motorola Moto G6",
+       "Motorola Moto G6 Play",
+       "Motorola Moto G6 Plus",
+       "Motorola Moto G6 Plus TV",
+       "Motorola Moto G7",
+       "Motorola Moto G7 Optimo",
+       "Motorola Moto G7 Play",
+       "Motorola Moto G7 Plus",
+       "Motorola Moto G7 Power",
+       "Motorola Moto G7 Power TV",
+       "Motorola Moto G8 Play",
+       "Motorola Moto G8 Power",
+       "Motorola Moto Z",
+       "Motorola Moto Z Droid",
+       "Motorola Moto Z Force Droid",
+       "Motorola Moto Z Play Droid",
+       "Motorola Moto Z2 Force",
+       "Motorola Moto Z2 Play",
+       "Motorola Moto Z3",
+       "Motorola Moto Z3 Play",
+       "Motorola Moto Z4",
+       "Motorola Moto edge",
+       "Motorola Moto edge 5G UW",
+       "Motorola Moto edge+",
+       "Motorola Moto edge+ 5G 2023",
+       "Motorola Moto edge+ 5G UW",
+       "Motorola Moto razr",
+       "Motorola Moto razr 5G",
+       "Motorola One 5G Ace",
+       "Motorola One 5G UW Ace",
+       "Motorola One 5G UW Ace Prepaid",
+       "Motorola Revvlry+",
+       "Motorola edge - 2022",
+       "Motorola edge - 2023",
+       "Motorola moto edge 2025",
+       "Motorola one 5G",
+       "ODI Device Surface Duo 1",
+       "ODI Device Surface Duo 2",
+       "OnePlus 8",
+       "OnePlus 8 5G",
+       "OnePlus 8 Pro",
+       "OnePlus 8T",
+       "OnePlus 8T+",
+       "Quality One Wireless Hydrogen One",
+       "Reliance Communications Fun",
+       "Reliance Communications Joy",
+       "Reliance Communications Joy 2 Prepaid",
+       "Reliance Communications Maui",
+       "Reliance Communications Myra 5G",
+       "Reliance Communications Trophy 5G",
+       "Reliance Communications Wonder",
+       "Samsung ATIV Odyssey",
+       "Samsung ATIV SE",
+       "Samsung Continuum",
+       "Samsung Droid Charge",
+       "Samsung Fascinate",
+       "Samsung Galaxy A01",
+       "Samsung Galaxy A01 Core",
+       "Samsung Galaxy A02s",
+       "Samsung Galaxy A03s",
+       "Samsung Galaxy A03s Prepaid",
+       "Samsung Galaxy A10",
+       "Samsung Galaxy A10e",
+       "Samsung Galaxy A10s",
+       "Samsung Galaxy A11",
+       "Samsung Galaxy A12",
+       "Samsung Galaxy A13",
+       "Samsung Galaxy A13 Prepaid",
+       "Samsung Galaxy A14",
+       "Samsung Galaxy A15",
+       "Samsung Galaxy A15 5G Prepaid",
+       "Samsung Galaxy A16",
+       "Samsung Galaxy A16 5G",
+       "Samsung Galaxy A16 5G Prepaid",
+       "Samsung Galaxy A17 5G",
+       "Samsung Galaxy A20",
+       "Samsung Galaxy A20e",
+       "Samsung Galaxy A20s",
+       "Samsung Galaxy A21",
+       "Samsung Galaxy A21s",
+       "Samsung Galaxy A23",
+       "Samsung Galaxy A23 5G UW",
+       "Samsung Galaxy A30",
+       "Samsung Galaxy A30s",
+       "Samsung Galaxy A31",
+       "Samsung Galaxy A36",
+       "Samsung Galaxy A42",
+       "Samsung Galaxy A50",
+       "Samsung Galaxy A50s",
+       "Samsung Galaxy A51",
+       "Samsung Galaxy A51 5G",
+       "Samsung Galaxy A53 5G",
+       "Samsung Galaxy A54 5G",
+       "Samsung Galaxy A71",
+       "Samsung Galaxy A71 5G",
+       "Samsung Galaxy A9 Pro",
+       "Samsung Galaxy Amp 2",
+       "Samsung Galaxy Amp Prime",
+       "Samsung Galaxy Amp Prime 2",
+       "Samsung Galaxy Amp Prime 3",
+       "Samsung Galaxy Core",
+       "Samsung Galaxy Core 2",
+       "Samsung Galaxy Core Lite",
+       "Samsung Galaxy Core Plus",
+       "Samsung Galaxy Core Prime",
+       "Samsung Galaxy Express 3",
+       "Samsung Galaxy Express Prime 2",
+       "Samsung Galaxy Express Prime 3",
+       "Samsung Galaxy Halo",
+       "Samsung Galaxy J1",
+       "Samsung Galaxy J1 (2016)",
+       "Samsung Galaxy J1 Ace",
+       "Samsung Galaxy J2",
+       "Samsung Galaxy J2 (2018)",
+       "Samsung Galaxy J2 Dash",
+       "Samsung Galaxy J2 Prime",
+       "Samsung Galaxy J2 Pro (2018)",
+       "Samsung Galaxy J2 Pure",
+       "Samsung Galaxy J3",
+       "Samsung Galaxy J3 (2017)",
+       "Samsung Galaxy J3 3rd Gen",
+       "Samsung Galaxy J3 Achieve",
+       "Samsung Galaxy J3 Aura",
+       "Samsung Galaxy J3 Eclipse",
+       "Samsung Galaxy J3 Emerge",
+       "Samsung Galaxy J3 Luna Pro",
+       "Samsung Galaxy J3 Mission",
+       "Samsung Galaxy J3 Orbit",
+       "Samsung Galaxy J3 POP",
+       "Samsung Galaxy J3 Prime",
+       "Samsung Galaxy J3 Sky",
+       "Samsung Galaxy J3 Star",
+       "Samsung Galaxy J3 Top",
+       "Samsung Galaxy J3 V",
+       "Samsung Galaxy J3 V 3rd Gen",
+       "Samsung Galaxy J4",
+       "Samsung Galaxy J5",
+       "Samsung Galaxy J5 (2016)",
+       "Samsung Galaxy J5 (2017)",
+       "Samsung Galaxy J5 Pro (2017)",
+       "Samsung Galaxy J6+",
+       "Samsung Galaxy J7",
+       "Samsung Galaxy J7 (2016)",
+       "Samsung Galaxy J7 (2017)",
+       "Samsung Galaxy J7 (2018)",
+       "Samsung Galaxy J7 2nd Gen",
+       "Samsung Galaxy J7 Aura",
+       "Samsung Galaxy J7 Crown",
+       "Samsung Galaxy J7 Max (On Max)",
+       "Samsung Galaxy J7 Metal",
+       "Samsung Galaxy J7 Neo",
+       "Samsung Galaxy J7 Perx",
+       "Samsung Galaxy J7 Prime (2016)",
+       "Samsung Galaxy J7 Prime (2017)",
+       "Samsung Galaxy J7 Pro",
+       "Samsung Galaxy J7 Refine",
+       "Samsung Galaxy J7 Sky Pro",
+       "Samsung Galaxy J7 Star",
+       "Samsung Galaxy J7 V",
+       "Samsung Galaxy J7 V 2nd Gen",
+       "Samsung Galaxy J8",
+       "Samsung Galaxy Legend",
+       "Samsung Galaxy Metrix",
+       "Samsung Galaxy Nexus",
+       "Samsung Galaxy Note 10",
+       "Samsung Galaxy Note 10 5G",
+       "Samsung Galaxy Note 10 Lite",
+       "Samsung Galaxy Note 10+",
+       "Samsung Galaxy Note 10+ 5G",
+       "Samsung Galaxy Note 20 4G",
+       "Samsung Galaxy Note 20 5G",
+       "Samsung Galaxy Note 20 Ultra 4G",
+       "Samsung Galaxy Note 20 Ultra 5G",
+       "Samsung Galaxy Note 3",
+       "Samsung Galaxy Note 3 Neo",
+       "Samsung Galaxy Note 4",
+       "Samsung Galaxy Note 4 Prime",
+       "Samsung Galaxy Note 4 S",
+       "Samsung Galaxy Note 5",
+       "Samsung Galaxy Note 8",
+       "Samsung Galaxy Note 9",
+       "Samsung Galaxy Note Edge",
+       "Samsung Galaxy Note II",
+       "Samsung Galaxy On Nxt",
+       "Samsung Galaxy On6",
+       "Samsung Galaxy On8",
+       "Samsung Galaxy Prevail LTE",
+       "Samsung Galaxy S",
+       "Samsung Galaxy S 10",
+       "Samsung Galaxy S 10 5G",
+       "Samsung Galaxy S 10+",
+       "Samsung Galaxy S 10e",
+       "Samsung Galaxy S 20",
+       "Samsung Galaxy S 20 5G",
+       "Samsung Galaxy S 20 FE 4G",
+       "Samsung Galaxy S 20 FE 5G",
+       "Samsung Galaxy S 20 Ultra 5G",
+       "Samsung Galaxy S 20 Ultra LTE",
+       "Samsung Galaxy S 20+",
+       "Samsung Galaxy S 20+ 5G",
+       "Samsung Galaxy S 21 5G",
+       "Samsung Galaxy S 21 FE 5G",
+       "Samsung Galaxy S 21 Ultra 5G",
+       "Samsung Galaxy S 21+ 5G",
+       "Samsung Galaxy S 4",
+       "Samsung Galaxy S 4 Active",
+       "Samsung Galaxy S 4 Duos",
+       "Samsung Galaxy S 4 Mini",
+       "Samsung Galaxy S 4 TriBand",
+       "Samsung Galaxy S 4 Zoom",
+       "Samsung Galaxy S 5",
+       "Samsung Galaxy S 5 Active",
+       "Samsung Galaxy S 5 Mini",
+       "Samsung Galaxy S 5 Neo",
+       "Samsung Galaxy S 5 Prime",
+       "Samsung Galaxy S 5 Sport",
+       "Samsung Galaxy S 6",
+       "Samsung Galaxy S 6 Active",
+       "Samsung Galaxy S 6 Edge",
+       "Samsung Galaxy S 6 Edge +",
+       "Samsung Galaxy S 6 Edge TD",
+       "Samsung Galaxy S 7",
+       "Samsung Galaxy S 7 Active",
+       "Samsung Galaxy S 7 Edge",
+       "Samsung Galaxy S 8",
+       "Samsung Galaxy S 8 Active",
+       "Samsung Galaxy S 8+",
+       "Samsung Galaxy S 9",
+       "Samsung Galaxy S 9+",
+       "Samsung Galaxy S III",
+       "Samsung Galaxy S III Alpha",
+       "Samsung Galaxy S III Mini",
+       "Samsung Galaxy S III Mini VE",
+       "Samsung Galaxy S III Neo",
+       "Samsung Galaxy S III Neo+",
+       "Samsung Galaxy Sol",
+       "Samsung Galaxy Sol 2",
+       "Samsung Galaxy Sol 3",
+       "Samsung Galaxy Stellar",
+       "Samsung Galaxy Stratosphere",
+       "Samsung Galaxy Stratosphere II",
+       "Samsung Galaxy XCover 7 Pro",
+       "Samsung Galaxy XCover FieldPro",
+       "Samsung Galaxy XCover Pro",
+       "Samsung Galaxy XCover6 Pro",
+       "Samsung Galaxy Z Flip3 5G",
+       "Samsung Galaxy Z Fold2",
+       "Samsung Galaxy Z Fold3 5G",
+       "Samsung Gem",
+       "Samsung Illusion",
+       "Samsung Illusion (Employee Edition)",
+       "Samsung Illusion (Platinum)",
+       "Samsung Mesmerize",
+       "Samsung Omnia",
+       "Samsung Omnia II",
+       "Samsung SCH-I760",
+       "Samsung SCH-i830",
+       "Samsung Saga",
+       "Samsung Showcase",
+       "TCL 50 LE Prepaid",
+       "TCL 50 XE 5G Prepaid",
+       "TCL 50 XL NXTPAPER 5G Prepaid"
+      ],
+      "amountsByPlanTier": [
+       270.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
      }
     ]
    },
@@ -12988,7 +14432,7 @@
     "sedOfferId=484174",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)"
+    "older-gen UPG amount from complementary 373-device-class UPG T/I entity"
    ],
    "source": {
     "type": "public_grid",
@@ -13003,11 +14447,15 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
     "promotionId": "promo4402974",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -13199,7 +14647,7 @@
     "sedOfferId=484172",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)"
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)"
    ],
    "source": {
     "type": "public_grid",
@@ -13214,10 +14662,15 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "tradeIn.generationTiers.olderUpg(ineligible-no-older-entity)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
     "promotionId": "promo4402989",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -13710,7 +15163,7 @@
     "sedOfferId=484212",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)"
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)"
    ],
    "source": {
     "type": "public_grid",
@@ -13725,11 +15178,16 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)",
+    "tradeIn.generationTiers.olderUpg(ineligible-no-older-entity)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
     "promotionId": "promo4402991",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -13921,7 +15379,7 @@
     "sedOfferId=484258",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)"
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)"
    ],
    "source": {
     "type": "public_grid",
@@ -13936,11 +15394,16 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)",
+    "tradeIn.generationTiers.olderUpg(ineligible-no-older-entity)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
     "promotionId": "promo4403019",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -14132,7 +15595,7 @@
     "sedOfferId=484282",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)"
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)"
    ],
    "source": {
     "type": "public_grid",
@@ -14147,11 +15610,16 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)",
+    "tradeIn.generationTiers.olderUpg(ineligible-no-older-entity)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
     "promotionId": "promo4403020",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -14343,7 +15811,7 @@
     "sedOfferId=484586",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)"
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)"
    ],
    "source": {
     "type": "public_grid",
@@ -14358,11 +15826,16 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)",
+    "tradeIn.generationTiers.olderUpg(ineligible-no-older-entity)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
     "promotionId": "promo4403035",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -14556,7 +16029,7 @@
     "sedOfferId=484590",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)",
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)",
     "entity view: 1 promotion attached to 3 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
@@ -14573,12 +16046,17 @@
     "followUp",
     "headlineMonthly(varies-by-model; see legacy.modelVariants)",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)",
     "retail(varies-by-model; see legacy.modelVariants)",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "tradeIn.generationTiers.olderUpg(ineligible-no-older-entity)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
     "promotionId": "promo4403046",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -14793,7 +16271,7 @@
     "sedOfferId=486584",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)",
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)",
     "entity view: 1 promotion attached to 2 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
@@ -14809,11 +16287,16 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)",
+    "tradeIn.generationTiers.olderUpg(ineligible-no-older-entity)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
     "promotionId": "promo4404170",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -15025,7 +16508,7 @@
     "sedOfferId=486574",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)",
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)",
     "entity view: 1 promotion attached to 6 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
@@ -15042,12 +16525,17 @@
     "followUp",
     "headlineMonthly(varies-by-model; see legacy.modelVariants)",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)",
     "retail(varies-by-model; see legacy.modelVariants)",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "tradeIn.generationTiers.olderUpg(ineligible-no-older-entity)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
     "promotionId": "promo4404173",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -15282,7 +16770,7 @@
     "sedOfferId=493592",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)"
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)"
    ],
    "source": {
     "type": "public_grid",
@@ -15297,11 +16785,16 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)",
+    "tradeIn.generationTiers.olderUpg(ineligible-no-older-entity)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
     "promotionId": "promo4405880",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -15477,6 +16970,391 @@
        null
       ],
       "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "older generation (complementary UPG entity device map)",
+      "eligibleDevices": [
+       "Alcatel 30 LE",
+       "Alcatel 30 V 5G",
+       "Apple iPhone 11",
+       "Apple iPhone 11 Pro",
+       "Apple iPhone 11 Pro Max",
+       "Apple iPhone 12",
+       "Apple iPhone 12 Pro",
+       "Apple iPhone 12 Pro Max",
+       "Apple iPhone 12 mini",
+       "Apple iPhone 13",
+       "Apple iPhone 13 Pro 5G",
+       "Apple iPhone 13 Pro Max 5G",
+       "Apple iPhone 13 mini",
+       "Apple iPhone 4",
+       "Apple iPhone 4S",
+       "Apple iPhone 5",
+       "Apple iPhone 5C",
+       "Apple iPhone 5S",
+       "Apple iPhone 6",
+       "Apple iPhone 6 Plus",
+       "Apple iPhone 6 Prepaid",
+       "Apple iPhone 6S",
+       "Apple iPhone 6S Plus",
+       "Apple iPhone 6S Plus Prepaid",
+       "Apple iPhone 6S Prepaid",
+       "Apple iPhone 7",
+       "Apple iPhone 7 Plus",
+       "Apple iPhone 8",
+       "Apple iPhone 8 Plus",
+       "Apple iPhone SE (1st Gen)",
+       "Apple iPhone SE (2nd Gen)",
+       "Apple iPhone SE 5G (3rd Gen)",
+       "Apple iPhone SE Prepaid (1st Gen)",
+       "Apple iPhone X",
+       "Apple iPhone XR",
+       "Apple iPhone XS",
+       "Apple iPhone XS Max",
+       "Google Pixel",
+       "Google Pixel 2",
+       "Google Pixel 2 XL",
+       "Google Pixel 3",
+       "Google Pixel 3 XL",
+       "Google Pixel 3a",
+       "Google Pixel 3a XL",
+       "Google Pixel 4",
+       "Google Pixel 4 XL",
+       "Google Pixel 4a",
+       "Google Pixel 4a 5G",
+       "Google Pixel 5",
+       "Google Pixel 6",
+       "Google Pixel 6 Pro",
+       "Google Pixel XL",
+       "HMD Nokia 8 V 5G",
+       "Kyocera DuraForce Pro 3",
+       "Kyocera DuraForce Ultra",
+       "Kyocera DuraSport 5G UW",
+       "LG G7 ThinQ",
+       "LG G8 ThinQ",
+       "LG Stylo 6",
+       "LG V30",
+       "LG V40 ThinQ",
+       "LG V50 ThinQ",
+       "LG V60 ThinQ",
+       "LG Velvet 5G UW",
+       "LG Wing 5G",
+       "Motorola Droid Maxx",
+       "Motorola Droid Maxx 2",
+       "Motorola Droid RAZR HD",
+       "Motorola Droid Turbo",
+       "Motorola Droid Turbo 2",
+       "Motorola Edge 30",
+       "Motorola Edge 30 Fusion",
+       "Motorola G 5G",
+       "Motorola Moto E (2020)",
+       "Motorola Moto E20",
+       "Motorola Moto E4",
+       "Motorola Moto E5 Cruise",
+       "Motorola Moto E5 Go",
+       "Motorola Moto E5 Play",
+       "Motorola Moto E5 Plus",
+       "Motorola Moto E5 Supra",
+       "Motorola Moto E6",
+       "Motorola Moto E6s",
+       "Motorola Moto E7 Power",
+       "Motorola Moto G (2025)",
+       "Motorola Moto G (2025) Prepaid",
+       "Motorola Moto G (2026)",
+       "Motorola Moto G 5G 2024",
+       "Motorola Moto G Go",
+       "Motorola Moto G Play (2021)",
+       "Motorola Moto G Play (2023)",
+       "Motorola Moto G Play (2024)",
+       "Motorola Moto G Play (2026)",
+       "Motorola Moto G Play Prepaid (2021)",
+       "Motorola Moto G Play Prepaid (2023)",
+       "Motorola Moto G Power",
+       "Motorola Moto G Power (2024)",
+       "Motorola Moto G Power (2025)",
+       "Motorola Moto G Power (2025) Prepaid",
+       "Motorola Moto G Power (2026)",
+       "Motorola Moto G Power 2021",
+       "Motorola Moto G Power 2021 (Prepaid)",
+       "Motorola Moto G Power 2022",
+       "Motorola Moto G Power 2022 (Prepaid)",
+       "Motorola Moto G Power 5G",
+       "Motorola Moto G Pure",
+       "Motorola Moto G Pure (Prepaid)",
+       "Motorola Moto G Stylus 2020",
+       "Motorola Moto G Stylus 5G 2022",
+       "Motorola Moto G Stylus 5G 2024",
+       "Motorola Moto G Stylus 5G 2025",
+       "Motorola Moto G6",
+       "Motorola Moto G6 Play",
+       "Motorola Moto G6 Plus",
+       "Motorola Moto G6 Plus TV",
+       "Motorola Moto G7",
+       "Motorola Moto G7 Optimo",
+       "Motorola Moto G7 Play",
+       "Motorola Moto G7 Plus",
+       "Motorola Moto G7 Power",
+       "Motorola Moto G7 Power TV",
+       "Motorola Moto G8 Play",
+       "Motorola Moto G8 Power",
+       "Motorola Moto Z",
+       "Motorola Moto Z Droid",
+       "Motorola Moto Z Force Droid",
+       "Motorola Moto Z Play Droid",
+       "Motorola Moto Z2 Force",
+       "Motorola Moto Z2 Play",
+       "Motorola Moto Z3",
+       "Motorola Moto Z3 Play",
+       "Motorola Moto Z4",
+       "Motorola Moto edge",
+       "Motorola Moto edge 5G UW",
+       "Motorola Moto edge+",
+       "Motorola Moto edge+ 5G 2023",
+       "Motorola Moto edge+ 5G UW",
+       "Motorola Moto razr",
+       "Motorola Moto razr 5G",
+       "Motorola One 5G Ace",
+       "Motorola One 5G UW Ace",
+       "Motorola One 5G UW Ace Prepaid",
+       "Motorola Revvlry+",
+       "Motorola edge - 2022",
+       "Motorola edge - 2023",
+       "Motorola moto edge 2025",
+       "Motorola one 5G",
+       "ODI Device Surface Duo 1",
+       "ODI Device Surface Duo 2",
+       "OnePlus 8",
+       "OnePlus 8 5G",
+       "OnePlus 8 Pro",
+       "OnePlus 8T",
+       "OnePlus 8T+",
+       "Quality One Wireless Hydrogen One",
+       "Reliance Communications Fun",
+       "Reliance Communications Joy",
+       "Reliance Communications Joy 2 Prepaid",
+       "Reliance Communications Maui",
+       "Reliance Communications Myra 5G",
+       "Reliance Communications Trophy 5G",
+       "Reliance Communications Wonder",
+       "Samsung ATIV Odyssey",
+       "Samsung ATIV SE",
+       "Samsung Continuum",
+       "Samsung Droid Charge",
+       "Samsung Fascinate",
+       "Samsung Galaxy A01",
+       "Samsung Galaxy A01 Core",
+       "Samsung Galaxy A02s",
+       "Samsung Galaxy A03s",
+       "Samsung Galaxy A03s Prepaid",
+       "Samsung Galaxy A10",
+       "Samsung Galaxy A10e",
+       "Samsung Galaxy A10s",
+       "Samsung Galaxy A11",
+       "Samsung Galaxy A12",
+       "Samsung Galaxy A13",
+       "Samsung Galaxy A13 Prepaid",
+       "Samsung Galaxy A14",
+       "Samsung Galaxy A15",
+       "Samsung Galaxy A15 5G Prepaid",
+       "Samsung Galaxy A16",
+       "Samsung Galaxy A16 5G",
+       "Samsung Galaxy A16 5G Prepaid",
+       "Samsung Galaxy A17 5G",
+       "Samsung Galaxy A20",
+       "Samsung Galaxy A20e",
+       "Samsung Galaxy A20s",
+       "Samsung Galaxy A21",
+       "Samsung Galaxy A21s",
+       "Samsung Galaxy A23",
+       "Samsung Galaxy A23 5G UW",
+       "Samsung Galaxy A30",
+       "Samsung Galaxy A30s",
+       "Samsung Galaxy A31",
+       "Samsung Galaxy A36",
+       "Samsung Galaxy A42",
+       "Samsung Galaxy A50",
+       "Samsung Galaxy A50s",
+       "Samsung Galaxy A51",
+       "Samsung Galaxy A51 5G",
+       "Samsung Galaxy A53 5G",
+       "Samsung Galaxy A54 5G",
+       "Samsung Galaxy A71",
+       "Samsung Galaxy A71 5G",
+       "Samsung Galaxy A9 Pro",
+       "Samsung Galaxy Amp 2",
+       "Samsung Galaxy Amp Prime",
+       "Samsung Galaxy Amp Prime 2",
+       "Samsung Galaxy Amp Prime 3",
+       "Samsung Galaxy Core",
+       "Samsung Galaxy Core 2",
+       "Samsung Galaxy Core Lite",
+       "Samsung Galaxy Core Plus",
+       "Samsung Galaxy Core Prime",
+       "Samsung Galaxy Express 3",
+       "Samsung Galaxy Express Prime 2",
+       "Samsung Galaxy Express Prime 3",
+       "Samsung Galaxy Halo",
+       "Samsung Galaxy J1",
+       "Samsung Galaxy J1 (2016)",
+       "Samsung Galaxy J1 Ace",
+       "Samsung Galaxy J2",
+       "Samsung Galaxy J2 (2018)",
+       "Samsung Galaxy J2 Dash",
+       "Samsung Galaxy J2 Prime",
+       "Samsung Galaxy J2 Pro (2018)",
+       "Samsung Galaxy J2 Pure",
+       "Samsung Galaxy J3",
+       "Samsung Galaxy J3 (2017)",
+       "Samsung Galaxy J3 3rd Gen",
+       "Samsung Galaxy J3 Achieve",
+       "Samsung Galaxy J3 Aura",
+       "Samsung Galaxy J3 Eclipse",
+       "Samsung Galaxy J3 Emerge",
+       "Samsung Galaxy J3 Luna Pro",
+       "Samsung Galaxy J3 Mission",
+       "Samsung Galaxy J3 Orbit",
+       "Samsung Galaxy J3 POP",
+       "Samsung Galaxy J3 Prime",
+       "Samsung Galaxy J3 Sky",
+       "Samsung Galaxy J3 Star",
+       "Samsung Galaxy J3 Top",
+       "Samsung Galaxy J3 V",
+       "Samsung Galaxy J3 V 3rd Gen",
+       "Samsung Galaxy J4",
+       "Samsung Galaxy J5",
+       "Samsung Galaxy J5 (2016)",
+       "Samsung Galaxy J5 (2017)",
+       "Samsung Galaxy J5 Pro (2017)",
+       "Samsung Galaxy J6+",
+       "Samsung Galaxy J7",
+       "Samsung Galaxy J7 (2016)",
+       "Samsung Galaxy J7 (2017)",
+       "Samsung Galaxy J7 (2018)",
+       "Samsung Galaxy J7 2nd Gen",
+       "Samsung Galaxy J7 Aura",
+       "Samsung Galaxy J7 Crown",
+       "Samsung Galaxy J7 Max (On Max)",
+       "Samsung Galaxy J7 Metal",
+       "Samsung Galaxy J7 Neo",
+       "Samsung Galaxy J7 Perx",
+       "Samsung Galaxy J7 Prime (2016)",
+       "Samsung Galaxy J7 Prime (2017)",
+       "Samsung Galaxy J7 Pro",
+       "Samsung Galaxy J7 Refine",
+       "Samsung Galaxy J7 Sky Pro",
+       "Samsung Galaxy J7 Star",
+       "Samsung Galaxy J7 V",
+       "Samsung Galaxy J7 V 2nd Gen",
+       "Samsung Galaxy J8",
+       "Samsung Galaxy Legend",
+       "Samsung Galaxy Metrix",
+       "Samsung Galaxy Nexus",
+       "Samsung Galaxy Note 10",
+       "Samsung Galaxy Note 10 5G",
+       "Samsung Galaxy Note 10 Lite",
+       "Samsung Galaxy Note 10+",
+       "Samsung Galaxy Note 10+ 5G",
+       "Samsung Galaxy Note 20 4G",
+       "Samsung Galaxy Note 20 5G",
+       "Samsung Galaxy Note 20 Ultra 4G",
+       "Samsung Galaxy Note 20 Ultra 5G",
+       "Samsung Galaxy Note 3",
+       "Samsung Galaxy Note 3 Neo",
+       "Samsung Galaxy Note 4",
+       "Samsung Galaxy Note 4 Prime",
+       "Samsung Galaxy Note 4 S",
+       "Samsung Galaxy Note 5",
+       "Samsung Galaxy Note 8",
+       "Samsung Galaxy Note 9",
+       "Samsung Galaxy Note Edge",
+       "Samsung Galaxy Note II",
+       "Samsung Galaxy On Nxt",
+       "Samsung Galaxy On6",
+       "Samsung Galaxy On8",
+       "Samsung Galaxy Prevail LTE",
+       "Samsung Galaxy S",
+       "Samsung Galaxy S 10",
+       "Samsung Galaxy S 10 5G",
+       "Samsung Galaxy S 10+",
+       "Samsung Galaxy S 10e",
+       "Samsung Galaxy S 20",
+       "Samsung Galaxy S 20 5G",
+       "Samsung Galaxy S 20 FE 4G",
+       "Samsung Galaxy S 20 FE 5G",
+       "Samsung Galaxy S 20 Ultra 5G",
+       "Samsung Galaxy S 20 Ultra LTE",
+       "Samsung Galaxy S 20+",
+       "Samsung Galaxy S 20+ 5G",
+       "Samsung Galaxy S 21 5G",
+       "Samsung Galaxy S 21 FE 5G",
+       "Samsung Galaxy S 21 Ultra 5G",
+       "Samsung Galaxy S 21+ 5G",
+       "Samsung Galaxy S 4",
+       "Samsung Galaxy S 4 Active",
+       "Samsung Galaxy S 4 Duos",
+       "Samsung Galaxy S 4 Mini",
+       "Samsung Galaxy S 4 TriBand",
+       "Samsung Galaxy S 4 Zoom",
+       "Samsung Galaxy S 5",
+       "Samsung Galaxy S 5 Active",
+       "Samsung Galaxy S 5 Mini",
+       "Samsung Galaxy S 5 Neo",
+       "Samsung Galaxy S 5 Prime",
+       "Samsung Galaxy S 5 Sport",
+       "Samsung Galaxy S 6",
+       "Samsung Galaxy S 6 Active",
+       "Samsung Galaxy S 6 Edge",
+       "Samsung Galaxy S 6 Edge +",
+       "Samsung Galaxy S 6 Edge TD",
+       "Samsung Galaxy S 7",
+       "Samsung Galaxy S 7 Active",
+       "Samsung Galaxy S 7 Edge",
+       "Samsung Galaxy S 8",
+       "Samsung Galaxy S 8 Active",
+       "Samsung Galaxy S 8+",
+       "Samsung Galaxy S 9",
+       "Samsung Galaxy S 9+",
+       "Samsung Galaxy S III",
+       "Samsung Galaxy S III Alpha",
+       "Samsung Galaxy S III Mini",
+       "Samsung Galaxy S III Mini VE",
+       "Samsung Galaxy S III Neo",
+       "Samsung Galaxy S III Neo+",
+       "Samsung Galaxy Sol",
+       "Samsung Galaxy Sol 2",
+       "Samsung Galaxy Sol 3",
+       "Samsung Galaxy Stellar",
+       "Samsung Galaxy Stratosphere",
+       "Samsung Galaxy Stratosphere II",
+       "Samsung Galaxy XCover 7 Pro",
+       "Samsung Galaxy XCover FieldPro",
+       "Samsung Galaxy XCover Pro",
+       "Samsung Galaxy XCover6 Pro",
+       "Samsung Galaxy Z Flip3 5G",
+       "Samsung Galaxy Z Fold2",
+       "Samsung Galaxy Z Fold3 5G",
+       "Samsung Gem",
+       "Samsung Illusion",
+       "Samsung Illusion (Employee Edition)",
+       "Samsung Illusion (Platinum)",
+       "Samsung Mesmerize",
+       "Samsung Omnia",
+       "Samsung Omnia II",
+       "Samsung SCH-I760",
+       "Samsung SCH-i830",
+       "Samsung Saga",
+       "Samsung Showcase",
+       "TCL 50 LE Prepaid",
+       "TCL 50 XE 5G Prepaid",
+       "TCL 50 XL NXTPAPER 5G Prepaid"
+      ],
+      "amountsByPlanTier": [
+       700.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
      }
     ]
    },
@@ -15493,7 +17371,7 @@
     "sedOfferId=493604",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)"
+    "older-gen UPG amount from complementary 373-device-class UPG T/I entity"
    ],
    "source": {
     "type": "public_grid",
@@ -15508,11 +17386,15 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
     "promotionId": "promo4405888",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -15706,7 +17588,7 @@
     "sedOfferId=493652",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)",
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)",
     "entity view: 1 promotion attached to 3 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
@@ -15723,12 +17605,17 @@
     "followUp",
     "headlineMonthly(varies-by-model; see legacy.modelVariants)",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)",
     "retail(varies-by-model; see legacy.modelVariants)",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "tradeIn.generationTiers.olderUpg(ineligible-no-older-entity)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
     "promotionId": "promo4405895",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -15942,7 +17829,7 @@
     "sedOfferId=493654",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)"
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)"
    ],
    "source": {
     "type": "public_grid",
@@ -15957,11 +17844,16 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)",
+    "tradeIn.generationTiers.olderUpg(ineligible-no-older-entity)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
     "promotionId": "promo4405896",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -16158,7 +18050,7 @@
     "sedOfferId=493740",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)",
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)",
     "entity view: 1 promotion attached to 6 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
@@ -16175,12 +18067,17 @@
     "followUp",
     "headlineMonthly(varies-by-model; see legacy.modelVariants)",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)",
     "retail(varies-by-model; see legacy.modelVariants)",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "tradeIn.generationTiers.olderUpg(ineligible-no-older-entity)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
     "promotionId": "promo4405989",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -16416,7 +18313,7 @@
     "sedOfferId=493738",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)",
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)",
     "entity view: 1 promotion attached to 2 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
@@ -16432,11 +18329,16 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)",
+    "tradeIn.generationTiers.olderUpg(ineligible-no-older-entity)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
     "promotionId": "promo4405990",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -16943,7 +18845,7 @@
     "sedOfferId=493838",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)"
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)"
    ],
    "source": {
     "type": "public_grid",
@@ -16958,9 +18860,14 @@
     "crm",
     "followUp",
     "lineCharge",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "tradeIn.generationTiers.olderUpg(ineligible-no-older-entity)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4406039",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -17138,6 +19045,391 @@
        null
       ],
       "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "older generation (complementary UPG entity device map)",
+      "eligibleDevices": [
+       "Alcatel 30 LE",
+       "Alcatel 30 V 5G",
+       "Apple iPhone 11",
+       "Apple iPhone 11 Pro",
+       "Apple iPhone 11 Pro Max",
+       "Apple iPhone 12",
+       "Apple iPhone 12 Pro",
+       "Apple iPhone 12 Pro Max",
+       "Apple iPhone 12 mini",
+       "Apple iPhone 13",
+       "Apple iPhone 13 Pro 5G",
+       "Apple iPhone 13 Pro Max 5G",
+       "Apple iPhone 13 mini",
+       "Apple iPhone 4",
+       "Apple iPhone 4S",
+       "Apple iPhone 5",
+       "Apple iPhone 5C",
+       "Apple iPhone 5S",
+       "Apple iPhone 6",
+       "Apple iPhone 6 Plus",
+       "Apple iPhone 6 Prepaid",
+       "Apple iPhone 6S",
+       "Apple iPhone 6S Plus",
+       "Apple iPhone 6S Plus Prepaid",
+       "Apple iPhone 6S Prepaid",
+       "Apple iPhone 7",
+       "Apple iPhone 7 Plus",
+       "Apple iPhone 8",
+       "Apple iPhone 8 Plus",
+       "Apple iPhone SE (1st Gen)",
+       "Apple iPhone SE (2nd Gen)",
+       "Apple iPhone SE 5G (3rd Gen)",
+       "Apple iPhone SE Prepaid (1st Gen)",
+       "Apple iPhone X",
+       "Apple iPhone XR",
+       "Apple iPhone XS",
+       "Apple iPhone XS Max",
+       "Google Pixel",
+       "Google Pixel 2",
+       "Google Pixel 2 XL",
+       "Google Pixel 3",
+       "Google Pixel 3 XL",
+       "Google Pixel 3a",
+       "Google Pixel 3a XL",
+       "Google Pixel 4",
+       "Google Pixel 4 XL",
+       "Google Pixel 4a",
+       "Google Pixel 4a 5G",
+       "Google Pixel 5",
+       "Google Pixel 6",
+       "Google Pixel 6 Pro",
+       "Google Pixel XL",
+       "HMD Nokia 8 V 5G",
+       "Kyocera DuraForce Pro 3",
+       "Kyocera DuraForce Ultra",
+       "Kyocera DuraSport 5G UW",
+       "LG G7 ThinQ",
+       "LG G8 ThinQ",
+       "LG Stylo 6",
+       "LG V30",
+       "LG V40 ThinQ",
+       "LG V50 ThinQ",
+       "LG V60 ThinQ",
+       "LG Velvet 5G UW",
+       "LG Wing 5G",
+       "Motorola Droid Maxx",
+       "Motorola Droid Maxx 2",
+       "Motorola Droid RAZR HD",
+       "Motorola Droid Turbo",
+       "Motorola Droid Turbo 2",
+       "Motorola Edge 30",
+       "Motorola Edge 30 Fusion",
+       "Motorola G 5G",
+       "Motorola Moto E (2020)",
+       "Motorola Moto E20",
+       "Motorola Moto E4",
+       "Motorola Moto E5 Cruise",
+       "Motorola Moto E5 Go",
+       "Motorola Moto E5 Play",
+       "Motorola Moto E5 Plus",
+       "Motorola Moto E5 Supra",
+       "Motorola Moto E6",
+       "Motorola Moto E6s",
+       "Motorola Moto E7 Power",
+       "Motorola Moto G (2025)",
+       "Motorola Moto G (2025) Prepaid",
+       "Motorola Moto G (2026)",
+       "Motorola Moto G 5G 2024",
+       "Motorola Moto G Go",
+       "Motorola Moto G Play (2021)",
+       "Motorola Moto G Play (2023)",
+       "Motorola Moto G Play (2024)",
+       "Motorola Moto G Play (2026)",
+       "Motorola Moto G Play Prepaid (2021)",
+       "Motorola Moto G Play Prepaid (2023)",
+       "Motorola Moto G Power",
+       "Motorola Moto G Power (2024)",
+       "Motorola Moto G Power (2025)",
+       "Motorola Moto G Power (2025) Prepaid",
+       "Motorola Moto G Power (2026)",
+       "Motorola Moto G Power 2021",
+       "Motorola Moto G Power 2021 (Prepaid)",
+       "Motorola Moto G Power 2022",
+       "Motorola Moto G Power 2022 (Prepaid)",
+       "Motorola Moto G Power 5G",
+       "Motorola Moto G Pure",
+       "Motorola Moto G Pure (Prepaid)",
+       "Motorola Moto G Stylus 2020",
+       "Motorola Moto G Stylus 5G 2022",
+       "Motorola Moto G Stylus 5G 2024",
+       "Motorola Moto G Stylus 5G 2025",
+       "Motorola Moto G6",
+       "Motorola Moto G6 Play",
+       "Motorola Moto G6 Plus",
+       "Motorola Moto G6 Plus TV",
+       "Motorola Moto G7",
+       "Motorola Moto G7 Optimo",
+       "Motorola Moto G7 Play",
+       "Motorola Moto G7 Plus",
+       "Motorola Moto G7 Power",
+       "Motorola Moto G7 Power TV",
+       "Motorola Moto G8 Play",
+       "Motorola Moto G8 Power",
+       "Motorola Moto Z",
+       "Motorola Moto Z Droid",
+       "Motorola Moto Z Force Droid",
+       "Motorola Moto Z Play Droid",
+       "Motorola Moto Z2 Force",
+       "Motorola Moto Z2 Play",
+       "Motorola Moto Z3",
+       "Motorola Moto Z3 Play",
+       "Motorola Moto Z4",
+       "Motorola Moto edge",
+       "Motorola Moto edge 5G UW",
+       "Motorola Moto edge+",
+       "Motorola Moto edge+ 5G 2023",
+       "Motorola Moto edge+ 5G UW",
+       "Motorola Moto razr",
+       "Motorola Moto razr 5G",
+       "Motorola One 5G Ace",
+       "Motorola One 5G UW Ace",
+       "Motorola One 5G UW Ace Prepaid",
+       "Motorola Revvlry+",
+       "Motorola edge - 2022",
+       "Motorola edge - 2023",
+       "Motorola moto edge 2025",
+       "Motorola one 5G",
+       "ODI Device Surface Duo 1",
+       "ODI Device Surface Duo 2",
+       "OnePlus 8",
+       "OnePlus 8 5G",
+       "OnePlus 8 Pro",
+       "OnePlus 8T",
+       "OnePlus 8T+",
+       "Quality One Wireless Hydrogen One",
+       "Reliance Communications Fun",
+       "Reliance Communications Joy",
+       "Reliance Communications Joy 2 Prepaid",
+       "Reliance Communications Maui",
+       "Reliance Communications Myra 5G",
+       "Reliance Communications Trophy 5G",
+       "Reliance Communications Wonder",
+       "Samsung ATIV Odyssey",
+       "Samsung ATIV SE",
+       "Samsung Continuum",
+       "Samsung Droid Charge",
+       "Samsung Fascinate",
+       "Samsung Galaxy A01",
+       "Samsung Galaxy A01 Core",
+       "Samsung Galaxy A02s",
+       "Samsung Galaxy A03s",
+       "Samsung Galaxy A03s Prepaid",
+       "Samsung Galaxy A10",
+       "Samsung Galaxy A10e",
+       "Samsung Galaxy A10s",
+       "Samsung Galaxy A11",
+       "Samsung Galaxy A12",
+       "Samsung Galaxy A13",
+       "Samsung Galaxy A13 Prepaid",
+       "Samsung Galaxy A14",
+       "Samsung Galaxy A15",
+       "Samsung Galaxy A15 5G Prepaid",
+       "Samsung Galaxy A16",
+       "Samsung Galaxy A16 5G",
+       "Samsung Galaxy A16 5G Prepaid",
+       "Samsung Galaxy A17 5G",
+       "Samsung Galaxy A20",
+       "Samsung Galaxy A20e",
+       "Samsung Galaxy A20s",
+       "Samsung Galaxy A21",
+       "Samsung Galaxy A21s",
+       "Samsung Galaxy A23",
+       "Samsung Galaxy A23 5G UW",
+       "Samsung Galaxy A30",
+       "Samsung Galaxy A30s",
+       "Samsung Galaxy A31",
+       "Samsung Galaxy A36",
+       "Samsung Galaxy A42",
+       "Samsung Galaxy A50",
+       "Samsung Galaxy A50s",
+       "Samsung Galaxy A51",
+       "Samsung Galaxy A51 5G",
+       "Samsung Galaxy A53 5G",
+       "Samsung Galaxy A54 5G",
+       "Samsung Galaxy A71",
+       "Samsung Galaxy A71 5G",
+       "Samsung Galaxy A9 Pro",
+       "Samsung Galaxy Amp 2",
+       "Samsung Galaxy Amp Prime",
+       "Samsung Galaxy Amp Prime 2",
+       "Samsung Galaxy Amp Prime 3",
+       "Samsung Galaxy Core",
+       "Samsung Galaxy Core 2",
+       "Samsung Galaxy Core Lite",
+       "Samsung Galaxy Core Plus",
+       "Samsung Galaxy Core Prime",
+       "Samsung Galaxy Express 3",
+       "Samsung Galaxy Express Prime 2",
+       "Samsung Galaxy Express Prime 3",
+       "Samsung Galaxy Halo",
+       "Samsung Galaxy J1",
+       "Samsung Galaxy J1 (2016)",
+       "Samsung Galaxy J1 Ace",
+       "Samsung Galaxy J2",
+       "Samsung Galaxy J2 (2018)",
+       "Samsung Galaxy J2 Dash",
+       "Samsung Galaxy J2 Prime",
+       "Samsung Galaxy J2 Pro (2018)",
+       "Samsung Galaxy J2 Pure",
+       "Samsung Galaxy J3",
+       "Samsung Galaxy J3 (2017)",
+       "Samsung Galaxy J3 3rd Gen",
+       "Samsung Galaxy J3 Achieve",
+       "Samsung Galaxy J3 Aura",
+       "Samsung Galaxy J3 Eclipse",
+       "Samsung Galaxy J3 Emerge",
+       "Samsung Galaxy J3 Luna Pro",
+       "Samsung Galaxy J3 Mission",
+       "Samsung Galaxy J3 Orbit",
+       "Samsung Galaxy J3 POP",
+       "Samsung Galaxy J3 Prime",
+       "Samsung Galaxy J3 Sky",
+       "Samsung Galaxy J3 Star",
+       "Samsung Galaxy J3 Top",
+       "Samsung Galaxy J3 V",
+       "Samsung Galaxy J3 V 3rd Gen",
+       "Samsung Galaxy J4",
+       "Samsung Galaxy J5",
+       "Samsung Galaxy J5 (2016)",
+       "Samsung Galaxy J5 (2017)",
+       "Samsung Galaxy J5 Pro (2017)",
+       "Samsung Galaxy J6+",
+       "Samsung Galaxy J7",
+       "Samsung Galaxy J7 (2016)",
+       "Samsung Galaxy J7 (2017)",
+       "Samsung Galaxy J7 (2018)",
+       "Samsung Galaxy J7 2nd Gen",
+       "Samsung Galaxy J7 Aura",
+       "Samsung Galaxy J7 Crown",
+       "Samsung Galaxy J7 Max (On Max)",
+       "Samsung Galaxy J7 Metal",
+       "Samsung Galaxy J7 Neo",
+       "Samsung Galaxy J7 Perx",
+       "Samsung Galaxy J7 Prime (2016)",
+       "Samsung Galaxy J7 Prime (2017)",
+       "Samsung Galaxy J7 Pro",
+       "Samsung Galaxy J7 Refine",
+       "Samsung Galaxy J7 Sky Pro",
+       "Samsung Galaxy J7 Star",
+       "Samsung Galaxy J7 V",
+       "Samsung Galaxy J7 V 2nd Gen",
+       "Samsung Galaxy J8",
+       "Samsung Galaxy Legend",
+       "Samsung Galaxy Metrix",
+       "Samsung Galaxy Nexus",
+       "Samsung Galaxy Note 10",
+       "Samsung Galaxy Note 10 5G",
+       "Samsung Galaxy Note 10 Lite",
+       "Samsung Galaxy Note 10+",
+       "Samsung Galaxy Note 10+ 5G",
+       "Samsung Galaxy Note 20 4G",
+       "Samsung Galaxy Note 20 5G",
+       "Samsung Galaxy Note 20 Ultra 4G",
+       "Samsung Galaxy Note 20 Ultra 5G",
+       "Samsung Galaxy Note 3",
+       "Samsung Galaxy Note 3 Neo",
+       "Samsung Galaxy Note 4",
+       "Samsung Galaxy Note 4 Prime",
+       "Samsung Galaxy Note 4 S",
+       "Samsung Galaxy Note 5",
+       "Samsung Galaxy Note 8",
+       "Samsung Galaxy Note 9",
+       "Samsung Galaxy Note Edge",
+       "Samsung Galaxy Note II",
+       "Samsung Galaxy On Nxt",
+       "Samsung Galaxy On6",
+       "Samsung Galaxy On8",
+       "Samsung Galaxy Prevail LTE",
+       "Samsung Galaxy S",
+       "Samsung Galaxy S 10",
+       "Samsung Galaxy S 10 5G",
+       "Samsung Galaxy S 10+",
+       "Samsung Galaxy S 10e",
+       "Samsung Galaxy S 20",
+       "Samsung Galaxy S 20 5G",
+       "Samsung Galaxy S 20 FE 4G",
+       "Samsung Galaxy S 20 FE 5G",
+       "Samsung Galaxy S 20 Ultra 5G",
+       "Samsung Galaxy S 20 Ultra LTE",
+       "Samsung Galaxy S 20+",
+       "Samsung Galaxy S 20+ 5G",
+       "Samsung Galaxy S 21 5G",
+       "Samsung Galaxy S 21 FE 5G",
+       "Samsung Galaxy S 21 Ultra 5G",
+       "Samsung Galaxy S 21+ 5G",
+       "Samsung Galaxy S 4",
+       "Samsung Galaxy S 4 Active",
+       "Samsung Galaxy S 4 Duos",
+       "Samsung Galaxy S 4 Mini",
+       "Samsung Galaxy S 4 TriBand",
+       "Samsung Galaxy S 4 Zoom",
+       "Samsung Galaxy S 5",
+       "Samsung Galaxy S 5 Active",
+       "Samsung Galaxy S 5 Mini",
+       "Samsung Galaxy S 5 Neo",
+       "Samsung Galaxy S 5 Prime",
+       "Samsung Galaxy S 5 Sport",
+       "Samsung Galaxy S 6",
+       "Samsung Galaxy S 6 Active",
+       "Samsung Galaxy S 6 Edge",
+       "Samsung Galaxy S 6 Edge +",
+       "Samsung Galaxy S 6 Edge TD",
+       "Samsung Galaxy S 7",
+       "Samsung Galaxy S 7 Active",
+       "Samsung Galaxy S 7 Edge",
+       "Samsung Galaxy S 8",
+       "Samsung Galaxy S 8 Active",
+       "Samsung Galaxy S 8+",
+       "Samsung Galaxy S 9",
+       "Samsung Galaxy S 9+",
+       "Samsung Galaxy S III",
+       "Samsung Galaxy S III Alpha",
+       "Samsung Galaxy S III Mini",
+       "Samsung Galaxy S III Mini VE",
+       "Samsung Galaxy S III Neo",
+       "Samsung Galaxy S III Neo+",
+       "Samsung Galaxy Sol",
+       "Samsung Galaxy Sol 2",
+       "Samsung Galaxy Sol 3",
+       "Samsung Galaxy Stellar",
+       "Samsung Galaxy Stratosphere",
+       "Samsung Galaxy Stratosphere II",
+       "Samsung Galaxy XCover 7 Pro",
+       "Samsung Galaxy XCover FieldPro",
+       "Samsung Galaxy XCover Pro",
+       "Samsung Galaxy XCover6 Pro",
+       "Samsung Galaxy Z Flip3 5G",
+       "Samsung Galaxy Z Fold2",
+       "Samsung Galaxy Z Fold3 5G",
+       "Samsung Gem",
+       "Samsung Illusion",
+       "Samsung Illusion (Employee Edition)",
+       "Samsung Illusion (Platinum)",
+       "Samsung Mesmerize",
+       "Samsung Omnia",
+       "Samsung Omnia II",
+       "Samsung SCH-I760",
+       "Samsung SCH-i830",
+       "Samsung Saga",
+       "Samsung Showcase",
+       "TCL 50 LE Prepaid",
+       "TCL 50 XE 5G Prepaid",
+       "TCL 50 XL NXTPAPER 5G Prepaid"
+      ],
+      "amountsByPlanTier": [
+       490.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
      }
     ]
    },
@@ -17154,7 +19446,7 @@
     "sedOfferId=493822",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)"
+    "older-gen UPG amount from complementary 373-device-class UPG T/I entity"
    ],
    "source": {
     "type": "public_grid",
@@ -17168,10 +19460,14 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4406048",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -17665,7 +19961,7 @@
     "sedOfferId=493848",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)"
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)"
    ],
    "source": {
     "type": "public_grid",
@@ -17680,11 +19976,16 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)",
+    "tradeIn.generationTiers.olderUpg(ineligible-no-older-entity)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
     "promotionId": "promo4406061",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -18281,6 +20582,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "unknown"
+    },
     "promotionId": "promo4406122",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -18881,6 +21187,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "unknown"
+    },
     "promotionId": "promo4406124",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -19501,6 +21812,11 @@
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "unknown"
+    },
     "promotionId": "promo4406126",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -20135,6 +22451,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4406128",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -20734,6 +23055,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4406136",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -21333,6 +23659,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "unknown"
+    },
     "promotionId": "promo4406169",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -21935,6 +24266,11 @@
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "unknown"
+    },
     "promotionId": "promo4406182",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -22548,6 +24884,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "unknown"
+    },
     "promotionId": "promo4406186",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -23146,6 +25487,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4406189",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -23745,6 +26091,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "unknown"
+    },
     "promotionId": "promo4406191",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -24343,6 +26694,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "unknown"
+    },
     "promotionId": "promo4406204",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -24537,7 +26893,7 @@
     "sedOfferId=494588",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)",
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)",
     "entity view: 1 promotion attached to 2 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
@@ -24553,11 +26909,16 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)",
+    "tradeIn.generationTiers.olderUpg(ineligible-no-older-entity)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
     "promotionId": "promo4406605",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -24764,7 +27125,7 @@
     "sedOfferId=494590",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)"
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)"
    ],
    "source": {
     "type": "public_grid",
@@ -24779,11 +27140,16 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)",
+    "tradeIn.generationTiers.olderUpg(ineligible-no-older-entity)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
     "promotionId": "promo4406610",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -24978,7 +27344,7 @@
     "sedOfferId=494586",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)",
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)",
     "entity view: 1 promotion attached to 4 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
@@ -24995,12 +27361,17 @@
     "followUp",
     "headlineMonthly(varies-by-model; see legacy.modelVariants)",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)",
     "retail(varies-by-model; see legacy.modelVariants)",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "tradeIn.generationTiers.olderUpg(ineligible-no-older-entity)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
     "promotionId": "promo4406616",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -25626,6 +27997,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4406964",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -26225,6 +28601,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4406980",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -26419,7 +28800,7 @@
     "sedOfferId=495456",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices are eligible in the public device map; older-gen UPG amount is not published (미확인)"
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)"
    ],
    "source": {
     "type": "public_grid",
@@ -26434,10 +28815,15 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low",
-    "tradeIn.generationTiers.olderUpgAmount"
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "tradeIn.generationTiers.olderUpg(ineligible-no-older-entity)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
     "promotionId": "promo4407065",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -27055,6 +29441,11 @@
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4407291",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -27678,6 +30069,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4407300",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -28292,6 +30688,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4407303",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -28891,6 +31292,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
     "promotionId": "promo4407308",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -29490,6 +31896,11 @@
     "lineCharge"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
     "promotionId": "promo4407357",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [
@@ -30091,6 +32502,11 @@
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
     "promotionId": "promo4407366",
     "promoType": "TRADEIN_PROMO",
     "campaignIds": [

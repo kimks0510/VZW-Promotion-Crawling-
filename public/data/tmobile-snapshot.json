@@ -116,6 +116,42 @@
       "detailText": "Get iPhone 18 Pro Max for under $100.\n\nContact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,299.99 \u2013 iPhone 18 Pro Max 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new line, service ($95+/mo. plan w/AutoPay; plus taxes/fees), & port-in (AT&T, Verizon, or another eligible carrier, see complete list at T-Mobile.com/port) required. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. If you have cancelled lines in past 90 days, you may need to reactivate them first. $1,200 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
     },
     {
+      "id": "tmobile-03b8648cecdfbd6c",
+      "offerId": "03b8648cecdfbd6c",
+      "carrier": "T-Mobile",
+      "brand": "Apple",
+      "model": "iPhone Duo",
+      "mechanic": "Trade-in",
+      "internalShorthand": "$22.22 / N/C / N/C",
+      "anyCondition": true,
+      "tiv": "$1,200: iPhone 16 / $930: iPhone 14 / $500: iPhone 1",
+      "eligibleGenerations": null,
+      "tierLadder": {
+        "low": null,
+        "mid": null,
+        "high": 22.22
+      },
+      "headline": "A new way to iPhone. Get yours when you trade in an eligible phone in any condition on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
+      "verizonDisplay": "$22.22/mo after 36-month bill credits",
+      "rawText": "Save $1200 on the all-new iPhone Duo. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,999.99 \u2013 Apple iPhone Duo 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, eligible upgrade, and qualifying service ($95+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in in any condition (e.g., Save $1,200: iPhone 16; Save $930: iPhone 14; Save $500: iPhone 1) required. Trade-in terms and conditions apply. $35 device connection charge applies. If you don\u2019t satisfy offer requirements we will return your Picks; other device promos may not be available. Up to $1,200 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+      "credit": 1200.0,
+      "monthly": 22.22,
+      "retail": 1999.99,
+      "plan": "$95+/mo. plan w/AutoPay",
+      "lineAction": "Upgrade",
+      "tradeIn": true,
+      "portIn": null,
+      "term": 36,
+      "confidence": "High",
+      "status": "Live direct",
+      "source": "https://www.t-mobile.com/offers/apple-iphone-deals",
+      "sourceLabel": "T-Mobile Apple offers",
+      "observed": "2026-12-19",
+      "note": "Direct T-Mobile offer card and full-terms modal.",
+      "detailScreenshot": "./tmobile-evidence/details/03b8648cecdfbd6c.jpg",
+      "detailText": "Save $1200 on the all-new iPhone Duo.\n\nContact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,999.99 \u2013 Apple iPhone Duo 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, eligible upgrade, and qualifying service ($95+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in in any condition (e.g., Save $1,200: iPhone 16; Save $930: iPhone 14; Save $500: iPhone 1) required. Trade-in terms and conditions apply. $35 device connection charge applies. If you don\u2019t satisfy offer requirements we will return your Picks; other device promos may not be available. Up to $1,200 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
+    },
+    {
       "id": "tmobile-b8bffa7b59af5623",
       "offerId": "b8bffa7b59af5623",
       "carrier": "T-Mobile",
@@ -152,15 +188,51 @@
       "detailText": "Get iPhone 17 On Us.\n\nContact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $929.99 \u2013 iPhone 17 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale.\u202fLimited-time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, service ($75+/mo. plan w/AutoPay; plus taxes/fees), and port-in (AT&T, Verizon, or another eligible carrier, see complete list at T-Mobile.com/port) required.\u202fIf you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. Up to $930 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
     },
     {
-      "id": "tmobile-9513a2e74e132a92",
-      "offerId": "9513a2e74e132a92",
+      "id": "tmobile-f72f3cf1f6c7202e",
+      "offerId": "f72f3cf1f6c7202e",
+      "carrier": "T-Mobile",
+      "brand": "Apple",
+      "model": "iPhone 18 Pro",
+      "mechanic": "Trade-in",
+      "internalShorthand": "free / N/C / N/C",
+      "anyCondition": true,
+      "tiv": "$1,200: iPhone 16 / $930: iPhone 14 / $500: iPhone 1",
+      "eligibleGenerations": null,
+      "tierLadder": {
+        "low": null,
+        "mid": null,
+        "high": 0.0
+      },
+      "headline": "Get yours when you trade in an eligible phone in any condition on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
+      "verizonDisplay": "$0/mo after 36-month bill credits",
+      "rawText": "This holiday, choose iPhone 18 Pro On Us. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,199.99 \u2013 iPhone 18 Pro 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, eligible upgrade, and qualifying service ($95+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in in any condition (e.g., Save $1,200: iPhone 16; Save $930: iPhone 14; Save $500: iPhone 1) required. Trade-in terms and conditions apply. If you don\u2019t satisfy offer requirements we will return your Picks; other device promos may not be available. Up to $1,200 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+      "credit": 1199.99,
+      "monthly": 0.0,
+      "retail": 1199.99,
+      "plan": "$95+/mo. plan w/AutoPay",
+      "lineAction": "Upgrade",
+      "tradeIn": true,
+      "portIn": null,
+      "term": 36,
+      "confidence": "High",
+      "status": "Live direct",
+      "source": "https://www.t-mobile.com/offers/apple-iphone-deals",
+      "sourceLabel": "T-Mobile Apple offers",
+      "observed": "2026-12-19",
+      "note": "Direct T-Mobile offer card and full-terms modal.",
+      "detailScreenshot": "./tmobile-evidence/details/f72f3cf1f6c7202e.jpg",
+      "detailText": "This holiday, choose iPhone 18 Pro On Us.\n\nContact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,199.99 \u2013 iPhone 18 Pro 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, eligible upgrade, and qualifying service ($95+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in in any condition (e.g., Save $1,200: iPhone 16; Save $930: iPhone 14; Save $500: iPhone 1) required. Trade-in terms and conditions apply. If you don\u2019t satisfy offer requirements we will return your Picks; other device promos may not be available. Up to $1,200 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
+    },
+    {
+      "id": "tmobile-f78580f555b4ab11",
+      "offerId": "f78580f555b4ab11",
       "carrier": "T-Mobile",
       "brand": "Apple",
       "model": "iPhone Air",
-      "mechanic": "EIP",
+      "mechanic": "Trade-in",
       "internalShorthand": "free / N/C / N/C",
       "anyCondition": true,
-      "tiv": null,
+      "tiv": "$1,100: iPhone 16 / $930: iPhone 14 / $500: iPhone 1",
       "eligibleGenerations": null,
       "tierLadder": {
         "low": null,
@@ -175,7 +247,7 @@
       "retail": 1099.99,
       "plan": "$95+/mo. plan w/AutoPay",
       "lineAction": "Upgrade",
-      "tradeIn": false,
+      "tradeIn": true,
       "portIn": null,
       "term": 36,
       "confidence": "High",
@@ -184,7 +256,7 @@
       "sourceLabel": "T-Mobile Apple offers",
       "observed": "2026-12-19",
       "note": "Direct T-Mobile offer card and full-terms modal.",
-      "detailScreenshot": "./tmobile-evidence/details/9513a2e74e132a92.jpg",
+      "detailScreenshot": "./tmobile-evidence/details/f78580f555b4ab11.jpg",
       "detailText": "Get iPhone Air On Us.\n\nContact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,099.99 \u2013 iPhone Air 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, eligible upgrade, and qualifying service ($95+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in in any condition (e.g., Save $1,100: iPhone 16; Save $930: iPhone 14; Save $500: iPhone 1) required. Trade-in terms and conditions apply. If you don\u2019t satisfy offer requirements we will return your Picks; other device promos may not be available. Up to $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
     },
     {
@@ -260,15 +332,15 @@
       "detailText": "iPhone 17e. Get up to 50% off.\n\nContact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $699.99 \u2013 iPhone 17e 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 1 Pick for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, and service ($55+/mo. plan w/AutoPay; plus taxes/fees) required. If you don\u2019t satisfy offer requirements we will return your Pick; other device promos may not be available. If you have cancelled lines in past 90 days, you may need to reactivate them first. $35 device connection charge due at sale. $350 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
     },
     {
-      "id": "tmobile-68bf90b65c3b83b6",
-      "offerId": "68bf90b65c3b83b6",
+      "id": "tmobile-9f252a710c501c53",
+      "offerId": "9f252a710c501c53",
       "carrier": "T-Mobile",
       "brand": "Apple",
       "model": "iPhone 17 Pro Max",
-      "mechanic": "EIP",
+      "mechanic": "Trade-in",
       "internalShorthand": "free / N/C / N/C",
       "anyCondition": true,
-      "tiv": null,
+      "tiv": "$1,200: iPhone 16 / $930: iPhone 14 / $500: iPhone 1",
       "eligibleGenerations": null,
       "tierLadder": {
         "low": null,
@@ -283,7 +355,7 @@
       "retail": 1199.99,
       "plan": "$95+/mo. plan w/AutoPay",
       "lineAction": "Upgrade",
-      "tradeIn": false,
+      "tradeIn": true,
       "portIn": null,
       "term": 36,
       "confidence": "High",
@@ -292,8 +364,44 @@
       "sourceLabel": "T-Mobile Apple offers",
       "observed": "2026-12-19",
       "note": "Direct T-Mobile offer card and full-terms modal.",
-      "detailScreenshot": "./tmobile-evidence/details/68bf90b65c3b83b6.jpg",
+      "detailScreenshot": "./tmobile-evidence/details/9f252a710c501c53.jpg",
       "detailText": "Get iPhone 17 Pro Max On Us.\n\nContact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,199.99 \u2013 iPhone 17 Pro Max 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, eligible upgrade, and qualifying service ($95+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in in any condition (e.g., Save $1,200: iPhone 16; Save $930: iPhone 14; Save $500: iPhone 1) required. Trade-in terms and conditions apply. If you don\u2019t satisfy offer requirements we will return your Picks; other device promos may not be available. Up to $1,200 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
+    },
+    {
+      "id": "tmobile-093e629be9bd2b1e",
+      "offerId": "093e629be9bd2b1e",
+      "carrier": "T-Mobile",
+      "brand": "Samsung",
+      "model": "Galaxy S26+",
+      "mechanic": "EIP",
+      "internalShorthand": "free / N/C / N/C",
+      "anyCondition": false,
+      "tiv": null,
+      "eligibleGenerations": null,
+      "tierLadder": {
+        "low": null,
+        "mid": null,
+        "high": 0.0
+      },
+      "headline": "With up to 36 monthly bill credits. For well-qualified customers; plus taxes & $35 device connection charge. Get full terms",
+      "verizonDisplay": "$0/mo after 36-month bill credits",
+      "rawText": "Stack more merry with Galaxy S26+ On Us. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,199.99 \u2013 Samsung Galaxy S26+ 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, and service ($95+/mo. plan w/AutoPay; plus taxes/fees) required. If you don\u2019t satisfy offer requirements we will return your Picks; other device promos may not be available. If you have cancelled lines in past 90 days, you may need to reactivate them first. Up to $1,200 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+      "credit": 1199.99,
+      "monthly": 0.0,
+      "retail": 1199.99,
+      "plan": "$95+/mo. plan w/AutoPay",
+      "lineAction": "New line",
+      "tradeIn": false,
+      "portIn": null,
+      "term": 36,
+      "confidence": "High",
+      "status": "Live direct",
+      "source": "https://www.t-mobile.com/offers/samsung-phone-deals",
+      "sourceLabel": "T-Mobile Samsung offers",
+      "observed": "2026-12-19",
+      "note": "Direct T-Mobile offer card and full-terms modal.",
+      "detailScreenshot": "./tmobile-evidence/details/093e629be9bd2b1e.jpg",
+      "detailText": "Stack more merry with Galaxy S26+ On Us.\n\nContact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,199.99 \u2013 Samsung Galaxy S26+ 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, and service ($95+/mo. plan w/AutoPay; plus taxes/fees) required. If you don\u2019t satisfy offer requirements we will return your Picks; other device promos may not be available. If you have cancelled lines in past 90 days, you may need to reactivate them first. Up to $1,200 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
     },
     {
       "id": "tmobile-2a1bf6edb68bc8d0",
@@ -304,7 +412,7 @@
       "mechanic": "Trade-in",
       "internalShorthand": "$19.44 / N/C / N/C",
       "anyCondition": false,
-      "tiv": "$600: Samsung Galaxy A14",
+      "tiv": "$1,200: Samsung Galaxy S20 / $600: Samsung Galaxy A14",
       "eligibleGenerations": null,
       "tierLadder": {
         "low": null,
@@ -376,7 +484,7 @@
       "mechanic": "Trade-in",
       "internalShorthand": "free / free / N/C",
       "anyCondition": false,
-      "tiv": "$500: Samsung Galaxy A14",
+      "tiv": "$1,200: Samsung Galaxy S20 / $500: Samsung Galaxy A14",
       "eligibleGenerations": null,
       "tierLadder": {
         "low": null,
@@ -448,7 +556,7 @@
       "mechanic": "Trade-in",
       "internalShorthand": "$25 / $25 / N/C",
       "anyCondition": false,
-      "tiv": "$500: Samsung Galaxy A14",
+      "tiv": "$1,200: Samsung Galaxy S20 / $500: Samsung Galaxy A14",
       "eligibleGenerations": null,
       "tierLadder": {
         "low": null,
@@ -476,6 +584,42 @@
       "detailText": "Up to $1200 off Galaxy Z Fold8 Ultra with trade.\n\nContact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $2,099.99\u2013 Galaxy Z Fold8 Ultra 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, service ($75+/mo. plan w/AutoPay; plus taxes/fees), and trade-in (e.g., Save: $1,200: Samsung Galaxy S20; Save $500: Samsung Galaxy A14) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. Up to $1,200 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
     },
     {
+      "id": "tmobile-05ef5b7e8a45514a",
+      "offerId": "05ef5b7e8a45514a",
+      "carrier": "T-Mobile",
+      "brand": "Samsung",
+      "model": "Galaxy S26",
+      "mechanic": "Trade-in",
+      "internalShorthand": "free / free / N/C",
+      "anyCondition": false,
+      "tiv": "$1,000: Samsung Galaxy S20 / $500: Samsung Galaxy A14",
+      "eligibleGenerations": null,
+      "tierLadder": {
+        "low": null,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "headline": "Smart assistance right at your fingertips with Galaxy AI. Get yours when you activate a new line or trade in an eligible phone on a qualifying T-Mix plan. With ",
+      "verizonDisplay": "$0/mo after 36-month bill credits",
+      "rawText": "Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $999.99 \u2013 Samsung Galaxy S26 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, service ($75+/mo. plan w/AutoPay; plus taxes/fees), and trade-in (e.g., Save: $1,000: Samsung Galaxy S20; Save $500: Samsung Galaxy A14) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. Up to $1,000 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+      "credit": 999.99,
+      "monthly": 0.0,
+      "retail": 999.99,
+      "plan": "$75+/mo. plan w/AutoPay",
+      "lineAction": "Upgrade (trade-in, existing line)",
+      "tradeIn": true,
+      "portIn": null,
+      "term": 36,
+      "confidence": "High",
+      "status": "Live direct",
+      "source": "https://www.t-mobile.com/offers/samsung-phone-deals",
+      "sourceLabel": "T-Mobile Samsung offers",
+      "observed": "2026-12-19",
+      "note": "Direct T-Mobile offer card and full-terms modal.",
+      "detailScreenshot": null,
+      "detailText": null
+    },
+    {
       "id": "tmobile-5033833c19008c52",
       "offerId": "5033833c19008c52",
       "carrier": "T-Mobile",
@@ -493,7 +637,7 @@
       },
       "headline": "Smart assistance right at your fingertips with Galaxy AI. Get yours when you activate a new line or trade in an eligible phone on a qualifying T-Mix plan. With ",
       "verizonDisplay": "$0/mo after 36-month bill credits",
-      "rawText": "Choose Galaxy S26 On Us with new line or trade. New Line Offer: Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $999.99 \u2013 Samsung Galaxy S26 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited-time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, and service ($75+/mo. plan w/AutoPay; plus taxes/fees) required. If you have cancelled lines in past 90 days, you may need to reactivate them first. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,000 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions. Trade Offer: Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $999.99 \u2013 Samsung Galaxy S26 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, service ($75+/mo. plan w/AutoPay; plus taxes/fees), and trade-in (e.g., Save: $1,000: Samsung Galaxy S20; Save $500: Samsung Galaxy A14) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. Up to $1,000 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+      "rawText": "Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $999.99 \u2013 Samsung Galaxy S26 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited-time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, and service ($75+/mo. plan w/AutoPay; plus taxes/fees) required. If you have cancelled lines in past 90 days, you may need to reactivate them first. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,000 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
       "credit": 999.99,
       "monthly": 0.0,
       "retail": 999.99,
@@ -548,15 +692,15 @@
       "detailText": "$1200 off the new Galaxy Z Fold8.\n\nContact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,899.99 \u2013 Samsung Galaxy Z Fold8 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, and service ($95+/mo. plan w/AutoPay; plus taxes/fees) required. If you don\u2019t satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. If you have cancelled lines in past 90 days, you may need to reactivate them first. Up to $1,200 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
     },
     {
-      "id": "tmobile-4d4dbc7b2989c08f",
-      "offerId": "4d4dbc7b2989c08f",
+      "id": "tmobile-4fc96cbe176c3321",
+      "offerId": "4fc96cbe176c3321",
       "carrier": "T-Mobile",
       "brand": "Samsung",
-      "model": "Galaxy A14",
-      "mechanic": "EIP",
+      "model": "Galaxy S26+",
+      "mechanic": "Trade-in",
       "internalShorthand": "free / N/C / N/C",
       "anyCondition": false,
-      "tiv": null,
+      "tiv": "$1,200: Samsung Galaxy S20 / $600: Samsung Galaxy A14",
       "eligibleGenerations": null,
       "tierLadder": {
         "low": null,
@@ -566,12 +710,12 @@
       "headline": "Get yours when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
       "verizonDisplay": "$0/mo after 36-month bill credits",
       "rawText": "Stack more merry with Galaxy S26+ On Us. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,199.99\u2013 Samsung Galaxy S26+ 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($95+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save: $1,200: Samsung Galaxy S20; Save $600: Samsung Galaxy A14) required. Trade-in terms and conditions apply. If you don\u2019t satisfy offer requirements we will return your Picks; other device promos may not be available. Up to $1,200 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
-      "credit": 600.0,
+      "credit": 1199.99,
       "monthly": 0.0,
-      "retail": 600.0,
+      "retail": 1199.99,
       "plan": "$95+/mo. plan w/AutoPay",
-      "lineAction": "Offer-dependent",
-      "tradeIn": false,
+      "lineAction": "Upgrade (trade-in, existing line)",
+      "tradeIn": true,
       "portIn": null,
       "term": 36,
       "confidence": "High",
@@ -580,7 +724,7 @@
       "sourceLabel": "T-Mobile Samsung offers",
       "observed": "2026-12-19",
       "note": "Direct T-Mobile offer card and full-terms modal.",
-      "detailScreenshot": "./tmobile-evidence/details/4d4dbc7b2989c08f.jpg",
+      "detailScreenshot": "./tmobile-evidence/details/4fc96cbe176c3321.jpg",
       "detailText": "Stack more merry with Galaxy S26+ On Us.\n\nContact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,199.99\u2013 Samsung Galaxy S26+ 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($95+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save: $1,200: Samsung Galaxy S20; Save $600: Samsung Galaxy A14) required. Trade-in terms and conditions apply. If you don\u2019t satisfy offer requirements we will return your Picks; other device promos may not be available. Up to $1,200 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
     },
     {
@@ -592,7 +736,7 @@
       "mechanic": "Trade-in",
       "internalShorthand": "$5.56 / N/C / N/C",
       "anyCondition": false,
-      "tiv": "$600: Samsung Galaxy A14",
+      "tiv": "$1,200: Samsung Galaxy S20 / $600: Samsung Galaxy A14",
       "eligibleGenerations": null,
       "tierLadder": {
         "low": null,
@@ -726,6 +870,42 @@
       "note": "Direct T-Mobile offer card and full-terms modal.",
       "detailScreenshot": "./tmobile-evidence/details/d4ba1f46795b43bc.jpg",
       "detailText": "Get the new Galaxy Watch9 On Us.\n\nIf you cancel entire account before receiving all bill credits, credits stop and balance on required finance agreements for all devices is due (e.g., $429.99 - Samsung Galaxy Watch9 40mm). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit & wearable service ($15+/mo. plan w/AutoPay; plus taxes & fees) required. If you have canceled wearable lines in past 90 days, you may need to reactivate them first. $430 via bill credits; line on promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
+    },
+    {
+      "id": "tmobile-690dd98bd0a4cf35",
+      "offerId": "690dd98bd0a4cf35",
+      "carrier": "T-Mobile",
+      "brand": "Samsung",
+      "model": "Galaxy Tab A11+ 5G",
+      "mechanic": "EIP",
+      "internalShorthand": "free / N/C / N/C",
+      "anyCondition": false,
+      "tiv": null,
+      "eligibleGenerations": null,
+      "tierLadder": {
+        "low": null,
+        "mid": null,
+        "high": 0.0
+      },
+      "headline": "On Us with up to 36 monthly bill credits when you add a line on a qualifying plan. For well-qualified customers; plus tax & $35 device connection charge. Get fu",
+      "verizonDisplay": "$0/mo after 36-month bill credits",
+      "rawText": "Get a new Galaxy Tab A11+ 5G On Us. If you cancel wireless account before receiving all bill credits, credits stop and balance on required finance agreement is due (e.g., $339.99 - Samsung Galaxy Tab A11+ 5G 128GB). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit and mobile internet line of service ($60 w/AutoPay before account discount, $20 after account discount; plus taxes & fees) required. If you have cancelled mobile lines in past 90 days, you may need to reactivate them first. Up to $339.99 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+      "credit": 339.99,
+      "monthly": 0.0,
+      "retail": 339.99,
+      "plan": "Eligible T-Mobile plan",
+      "lineAction": "Offer-dependent",
+      "tradeIn": false,
+      "portIn": null,
+      "term": 36,
+      "confidence": "High",
+      "status": "Live direct",
+      "source": "https://www.t-mobile.com/offers/samsung-phone-deals",
+      "sourceLabel": "T-Mobile Samsung offers",
+      "observed": "2026-12-19",
+      "note": "Direct T-Mobile offer card and full-terms modal.",
+      "detailScreenshot": "./tmobile-evidence/details/690dd98bd0a4cf35.jpg",
+      "detailText": "Get a new Galaxy Tab A11+ 5G On Us.\n\nIf you cancel wireless account before receiving all bill credits, credits stop and balance on required finance agreement is due (e.g., $339.99 - Samsung Galaxy Tab A11+ 5G 128GB). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit and mobile internet line of service ($60 w/AutoPay before account discount, $20 after account discount; plus taxes & fees) required. If you have cancelled mobile lines in past 90 days, you may need to reactivate them first. Up to $339.99 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
     },
     {
       "id": "tmobile-b1b2a269f3237794",
@@ -1124,19 +1304,323 @@
       "detailText": "Get Pixel Watch 5 On Us.\n\nIf you cancel entire account before receiving all bill credits, credits stop and balance on required finance agreement is due (e.g., $499.99 - Google Pixel Watch 5 41mm). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit, add a new line & wearable service ($15+/mo. w/ AutoPay; plus taxes/fees) required. If you have cancelled wearable lines in past 90 days, you may need to reactivate them first. Up to $500 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
     }
   ],
+  "etcRecords": [
+    {
+      "id": "tmobile-etc-switch_payoff",
+      "carrier": "T-Mobile",
+      "brand": "T-Mobile",
+      "queryModels": [
+        "Switch payoff (per line)"
+      ],
+      "headlineModel": "Switch payoff (per line)",
+      "benefitModel": "Switch payoff (per line)",
+      "benefitType": "discount",
+      "category": "ETC",
+      "title": "Switch payoff (per line)",
+      "lineActions": [
+        "NEW_PORT"
+      ],
+      "lineActionRaw": "Switch payoff (per line)",
+      "planTiers": [],
+      "headlineCredit": 800.0,
+      "headlineMonthly": null,
+      "retail": null,
+      "termMonths": null,
+      "tradeIn": {
+        "required": false,
+        "anyCondition": null,
+        "generationTiers": []
+      },
+      "startDate": null,
+      "endDate": null,
+      "endDateUndetermined": false,
+      "followUp": null,
+      "crm": null,
+      "lineCharge": null,
+      "eligibilityNotes": [
+        "parsed live from https://www.t-mobile.com/offers card text; full terms in modal"
+      ],
+      "source": {
+        "type": "public_terms",
+        "url": "https://www.t-mobile.com/offers",
+        "label": "T-Mobile public terms/offers page"
+      },
+      "observedDate": "2026-12-19",
+      "confidence": "High",
+      "rawText": null,
+      "evidence": null,
+      "unknownFields": [
+        "followUp",
+        "crm",
+        "lineCharge",
+        "planTiers(not_applicable-etc)"
+      ],
+      "legacy": {
+        "promotionId": "tmobile-etc-switch_payoff",
+        "etcKind": "switch_payoff",
+        "tierStatus": {
+          "high": "not_applicable",
+          "mid": "not_applicable",
+          "low": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "tmobile-etc-byod_saver",
+      "carrier": "T-Mobile",
+      "brand": "T-Mobile",
+      "queryModels": [
+        "BYOD Saver plan credit"
+      ],
+      "headlineModel": "BYOD Saver plan credit",
+      "benefitModel": "BYOD Saver plan credit",
+      "benefitType": "discount",
+      "category": "ETC",
+      "title": "BYOD Saver plan credit",
+      "lineActions": [
+        "NEW_PORT"
+      ],
+      "lineActionRaw": "BYOD Saver plan credit",
+      "planTiers": [],
+      "headlineCredit": 540.0,
+      "headlineMonthly": null,
+      "retail": null,
+      "termMonths": 36,
+      "tradeIn": {
+        "required": false,
+        "anyCondition": null,
+        "generationTiers": []
+      },
+      "startDate": null,
+      "endDate": null,
+      "endDateUndetermined": false,
+      "followUp": null,
+      "crm": null,
+      "lineCharge": null,
+      "eligibilityNotes": [
+        "parsed live from https://www.t-mobile.com/offers card text; full terms in modal"
+      ],
+      "source": {
+        "type": "public_terms",
+        "url": "https://www.t-mobile.com/offers",
+        "label": "T-Mobile public terms/offers page"
+      },
+      "observedDate": "2026-12-19",
+      "confidence": "High",
+      "rawText": null,
+      "evidence": null,
+      "unknownFields": [
+        "followUp",
+        "crm",
+        "lineCharge",
+        "planTiers(not_applicable-etc)"
+      ],
+      "legacy": {
+        "promotionId": "tmobile-etc-byod_saver",
+        "etcKind": "byod_saver",
+        "tierStatus": {
+          "high": "not_applicable",
+          "mid": "not_applicable",
+          "low": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "tmobile-etc-internet_bundle",
+      "carrier": "T-Mobile",
+      "brand": "T-Mobile",
+      "queryModels": [
+        "Home Internet bundle discount"
+      ],
+      "headlineModel": "Home Internet bundle discount",
+      "benefitModel": "Home Internet bundle discount",
+      "benefitType": "discount",
+      "category": "ETC",
+      "title": "Home Internet bundle discount",
+      "lineActions": [
+        "AAL"
+      ],
+      "lineActionRaw": "Home Internet bundle discount",
+      "planTiers": [],
+      "headlineCredit": null,
+      "headlineMonthly": 15.0,
+      "retail": null,
+      "termMonths": null,
+      "tradeIn": {
+        "required": false,
+        "anyCondition": null,
+        "generationTiers": []
+      },
+      "startDate": null,
+      "endDate": null,
+      "endDateUndetermined": false,
+      "followUp": null,
+      "crm": null,
+      "lineCharge": null,
+      "eligibilityNotes": [
+        "parsed live from https://www.t-mobile.com/offers card text; full terms in modal"
+      ],
+      "source": {
+        "type": "public_terms",
+        "url": "https://www.t-mobile.com/offers",
+        "label": "T-Mobile public terms/offers page"
+      },
+      "observedDate": "2026-12-19",
+      "confidence": "High",
+      "rawText": null,
+      "evidence": null,
+      "unknownFields": [
+        "followUp",
+        "crm",
+        "lineCharge",
+        "planTiers(not_applicable-etc)"
+      ],
+      "legacy": {
+        "promotionId": "tmobile-etc-internet_bundle",
+        "etcKind": "internet_bundle",
+        "tierStatus": {
+          "high": "not_applicable",
+          "mid": "not_applicable",
+          "low": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "tmobile-etc-multiline_bogo",
+      "carrier": "T-Mobile",
+      "brand": "T-Mobile",
+      "queryModels": [
+        "Multi-line BOGO (4 lines)"
+      ],
+      "headlineModel": "Multi-line BOGO (4 lines)",
+      "benefitModel": "Multi-line BOGO (4 lines)",
+      "benefitType": "discount",
+      "category": "ETC",
+      "title": "Multi-line BOGO (4 lines)",
+      "lineActions": [
+        "NEW_PORT"
+      ],
+      "lineActionRaw": "Multi-line BOGO (4 lines)",
+      "planTiers": [],
+      "headlineCredit": null,
+      "headlineMonthly": null,
+      "retail": null,
+      "termMonths": null,
+      "tradeIn": {
+        "required": false,
+        "anyCondition": null,
+        "generationTiers": []
+      },
+      "startDate": null,
+      "endDate": null,
+      "endDateUndetermined": false,
+      "followUp": null,
+      "crm": null,
+      "lineCharge": null,
+      "eligibilityNotes": [
+        "parsed live from https://www.t-mobile.com/offers card text; full terms in modal"
+      ],
+      "source": {
+        "type": "public_terms",
+        "url": "https://www.t-mobile.com/offers",
+        "label": "T-Mobile public terms/offers page"
+      },
+      "observedDate": "2026-12-19",
+      "confidence": "High",
+      "rawText": null,
+      "evidence": null,
+      "unknownFields": [
+        "followUp",
+        "crm",
+        "lineCharge",
+        "planTiers(not_applicable-etc)"
+      ],
+      "legacy": {
+        "promotionId": "tmobile-etc-multiline_bogo",
+        "etcKind": "multiline_bogo",
+        "tierStatus": {
+          "high": "not_applicable",
+          "mid": "not_applicable",
+          "low": "not_applicable"
+        }
+      }
+    },
+    {
+      "id": "tmobile-etc-accessory",
+      "carrier": "T-Mobile",
+      "brand": "T-Mobile",
+      "queryModels": [
+        "Accessory bundle discount"
+      ],
+      "headlineModel": "Accessory bundle discount",
+      "benefitModel": "Accessory bundle discount",
+      "benefitType": "discount",
+      "category": "ETC",
+      "title": "Accessory bundle discount",
+      "lineActions": [
+        "UNKNOWN"
+      ],
+      "lineActionRaw": "Accessory bundle discount",
+      "planTiers": [],
+      "headlineCredit": null,
+      "headlineMonthly": null,
+      "retail": null,
+      "termMonths": null,
+      "tradeIn": {
+        "required": false,
+        "anyCondition": null,
+        "generationTiers": []
+      },
+      "startDate": null,
+      "endDate": null,
+      "endDateUndetermined": false,
+      "followUp": null,
+      "crm": null,
+      "lineCharge": null,
+      "eligibilityNotes": [
+        "parsed live from https://www.t-mobile.com/offers card text; full terms in modal"
+      ],
+      "source": {
+        "type": "public_terms",
+        "url": "https://www.t-mobile.com/offers",
+        "label": "T-Mobile public terms/offers page"
+      },
+      "observedDate": "2026-12-19",
+      "confidence": "High",
+      "rawText": null,
+      "evidence": null,
+      "unknownFields": [
+        "followUp",
+        "crm",
+        "lineCharge",
+        "planTiers(not_applicable-etc)"
+      ],
+      "legacy": {
+        "promotionId": "tmobile-etc-accessory",
+        "etcKind": "accessory",
+        "tierStatus": {
+          "high": "not_applicable",
+          "mid": "not_applicable",
+          "low": "not_applicable"
+        },
+        "minItems": 3,
+        "pct": 25.0
+      }
+    }
+  ],
   "plans": [],
   "targets": [
     {
       "label": "T-Mobile Apple",
       "url": "https://www.t-mobile.com/offers/apple-iphone-deals",
       "priority": "P0",
-      "capture": "8 direct offer cards"
+      "capture": "10 direct offer cards"
     },
     {
       "label": "T-Mobile Samsung",
       "url": "https://www.t-mobile.com/offers/samsung-phone-deals",
       "priority": "P0",
-      "capture": "13 direct offer cards"
+      "capture": "16 direct offer cards"
     },
     {
       "label": "T-Mobile Google",
