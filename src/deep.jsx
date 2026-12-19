@@ -1,0 +1,229 @@
+import React, { useMemo, useState } from "react";
+import { AlertTriangle, Check, Clock3, Database, ExternalLink, Search, ShieldCheck } from "lucide-react";
+
+// Deep-data dashboard: renders schema-conforming deep promotion records
+// (public/data/*-deep-promotions*.json, mirrored under
+// public/downloads/deep-promotions/). Unknown values stay 미확인;
+// ineligible / not-applicable tier states are distinguished, never estimated.
+
+const CATEGORIES = ["T/I", "EIP", "CRM", "ETC"];
+const CARRIERS = ["Verizon", "T-Mobile", "AT&T"];
+const LINE_LABELS = {
+  NEW_PORT: "NEW Port", NEW_NON_PORT: "NEW Non-Port", NEW: "NEW",
+  AAL_PORT: "AAL Port", AAL_NON_PORT: "AAL Non-Port", AAL: "AAL",
+  UPG: "UPG", UPG_NON_HPU: "UPG (Non-HPU)", BYOD_PLUS: "BYOD+",
+  PORT_IN: "Port-in", UNKNOWN: "미확인",
+};
+
+function money(v, digits = 0) {
+  if (v === null || v === undefined) return "미확인";
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: digits, minimumFractionDigits: digits }).format(v);
+}
+function norm(s = "") { return s.toLowerCase().replace(/apple|samsung|google|motorola/g, "").replace(/[^a-z0-9]/g, ""); }
+
+function tierState(record, label) {
+  const key = `planTiers.${label.toLowerCase()}`;
+  const hit = (record.unknownFields || []).find((u) => u.startsWith(key));
+  if (!hit) return "filled";
+  if (hit.includes("ineligible")) return "ineligible";
+  if (hit.includes("not_applicable") || hit.includes("not-applicable")) return "not_applicable";
+  return "unknown";
+}
+function tierCell(record, tier) {
+  if (!tier || tier.credit === null || tier.credit === undefined) {
+    const st = tierState(record, tier?.label || "");
+    if (st === "ineligible") return { text: "자격없음", cls: "ineligible" };
+    if (st === "not_applicable") return { text: "해당없음", cls: "na" };
+    if ((record.unknownFields || []).some((u) => u.includes("simplicity"))) return { text: "Simplicity", cls: "na" };
+    return { text: "미확인", cls: "unknown" };
+  }
+  if (tier.monthly === 0) return { text: "ON US", cls: "free" };
+  return { text: money(tier.credit), cls: "paid" };
+}
+
+// Expand entity records to per-model rows (by-model view) using queryModels;
+// per-model amounts come from legacy.modelVariants when present.
+function expand(records) {
+  const rows = [];
+  for (const r of records || []) {
+    const models = r.queryModels?.length ? r.queryModels : [r.headlineModel || r.benefitModel || "미확인"];
+    for (const model of models) {
+      const variant = (r.legacy?.modelVariants || []).find((v) => norm(v.model) === norm(model) || norm(v.model).endsWith(norm(model)));
+      rows.push({
+        ...r,
+        _model: model,
+        _credit: variant?.credit ?? r.headlineCredit,
+        _monthly: variant?.monthly ?? r.headlineMonthly,
+        _retail: variant?.retail ?? r.retail,
+        _rowId: `${r.id}::${model}`,
+      });
+    }
+  }
+  return rows;
+}
+
+function periodText(r) {
+  const p = r.observedPeriod;
+  if (!p) return "미확인";
+  const end = p.status === "ongoing" ? "진행중" : p.status === "stale_source" ? "보존본" : `종료 관측 ${p.lastSeenDate}`;
+  return `${p.firstSeenDate} ~ ${end} (관측)${p.seeded ? " · seeded" : ""}`;
+}
+
+export function DeepView({ deep, status, lang }) {
+  const [carrier, setCarrier] = useState("Verizon");
+  const [category, setCategory] = useState("All");
+  const [brand, setBrand] = useState("All");
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState(null);
+
+  const payload = deep?.[carrier];
+  const records = payload?.promotions || [];
+  const rows = useMemo(() => expand(records), [records]);
+  const brands = useMemo(() => ["All", ...new Set(rows.map((r) => r.brand).filter(Boolean))], [rows]);
+
+  const filtered = rows.filter((r) => {
+    const q = query.trim().toLowerCase();
+    return (category === "All" || r.category === category)
+      && (brand === "All" || r.brand === brand)
+      && (!q || `${r._model} ${r.benefitModel || ""} ${r.title || ""} ${r.brand}`.toLowerCase().includes(q));
+  });
+
+  const byModel = useMemo(() => {
+    const map = new Map();
+    for (const r of filtered) {
+      if (!map.has(r._model)) map.set(r._model, []);
+      map.get(r._model).push(r);
+    }
+    const catRank = { "T/I": 0, EIP: 1, CRM: 2, ETC: 3 };
+    for (const list of map.values()) list.sort((a, b) => (catRank[a.category] ?? 9) - (catRank[b.category] ?? 9) || (b._credit || 0) - (a._credit || 0));
+    return [...map.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+  }, [filtered]);
+
+  const catCounts = Object.fromEntries(CATEGORIES.map((c) => [c, records.filter((r) => r.category === c).length]));
+  const stale = payload?.meta?.stale;
+  const cov = status?.[carrier === "AT&T" ? "at&t" : carrier.toLowerCase()]?.coverage
+    || status?.[carrier.toLowerCase()]?.coverageEntities;
+
+  if (!deep) return <div className="overview-loading">딥 데이터 로딩 중…</div>;
+  if (!payload) return <div className="overview-loading">{carrier} 딥 데이터 파일이 아직 없습니다 (다음 수집 후 표시).</div>;
+
+  return <>
+    <section className="deep-carrier-strip">
+      {CARRIERS.map((c) => {
+        const p = deep[c];
+        const recs = p?.promotions || [];
+        return <button key={c} className={`deep-carrier-card ${carrier === c ? "active" : ""}`} onClick={() => { setCarrier(c); setSelected(null); setCategory("All"); setBrand("All"); }}>
+          <strong>{c}</strong>
+          <span>{p ? `${p.meta?.snapshotDate || "미확인"} 수집` : "데이터 없음"}{p?.meta?.stale && <em className="stale-badge">STALE 보존본</em>}</span>
+          <small>{CATEGORIES.map((cat) => `${cat} ${recs.filter((r) => r.category === cat).length}`).join(" · ")}</small>
+          <small>실체 {recs.length}건{p?.meta?.byModelRecords ? ` · 모델별 ${p.meta.byModelRecords}건` : ""}</small>
+        </button>;
+      })}
+      <div className="deep-coverage">
+        <p>COVERAGE {status?.generatedDate ? `· ${status.generatedDate}` : ""}</p>
+        {cov ? <ul>
+          <li>티어 금액 H/M/L: {cov.planTierCreditFilled?.high}/{cov.planTierCreditFilled?.mid}/{cov.planTierCreditFilled?.low} of {cov.records}</li>
+          <li>세대 티어 {cov.generationTiersFilled} · 라인액션 {cov.lineActionKnown} · Port 분리 {cov.portSplitKnown}</li>
+          <li>CRM {cov.crmFilled} · 후속 {cov.followUpFilled} · Line Charge {cov.lineChargeFilled}</li>
+        </ul> : <p>미확인</p>}
+      </div>
+    </section>
+
+    {stale && <div className="deep-stale-banner"><AlertTriangle size={15} /> {carrier}는 {payload.meta.snapshotDate} 보존본입니다. 현재 데이터가 아닙니다{payload.meta.disclaimer ? ` — ${payload.meta.disclaimer}` : ""}</div>}
+
+    <section className="deep-workspace">
+      <div className="deep-list-pane">
+        <div className="filters deep-filters">
+          <div className="segmented">{["All", ...CATEGORIES].map((c) => <button key={c} className={category === c ? "active" : ""} onClick={() => setCategory(c)}>{c}{c !== "All" ? ` ${catCounts[c]}` : ""}</button>)}</div>
+          <div className="segmented">{brands.map((b) => <button key={b} className={brand === b ? "active" : ""} onClick={() => setBrand(b)}>{b}</button>)}</div>
+          <label className="global-search deep-search"><Search size={15} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="모델 검색 (예: S26 Ultra)" /></label>
+          <span className="deep-count">{filtered.length}건 · {byModel.length}개 모델</span>
+        </div>
+        <div className="deep-model-scroll">
+          {byModel.slice(0, 80).map(([model, list]) => <section key={model} className="deep-model-group">
+            <header>
+              <strong>{model}</strong>
+              <span>{list.length}건 · {CATEGORIES.map((c) => `${c} ${list.filter((r) => r.category === c).length}`).join(" · ")}</span>
+              <small>출고가 {money(list.find((r) => r._retail != null)?._retail, 2)}</small>
+            </header>
+            {CATEGORIES.filter((c) => list.some((r) => r.category === c)).map((c) => <div key={c} className="deep-cat-block">
+              <h4>□ {c}{c === "T/I" ? " (Trade-in)" : c === "EIP" ? " (월 할부)" : ""}</h4>
+              {list.filter((r) => r.category === c).map((r) => <button key={r._rowId} className={`deep-offer-row ${selected?._rowId === r._rowId ? "selected" : ""}`} onClick={() => setSelected(r)}>
+                <span className="deep-line">{r.lineActions.map((a) => LINE_LABELS[a] || a).join("·")}</span>
+                <span className="tier-ladder deep-ladder">{(r.planTiers || []).map((t) => { const cell = tierCell(r, t); return <span key={t.label} className={cell.cls} title={`${t.label}: ${(t.planNames || []).join(", ") || "요금제명 미확인"}`}><b>{t.label[0]}</b>{cell.text}</span>; })}</span>
+                <span className="deep-monthly">{r._monthly === 0 ? "$0/mo" : r._monthly != null ? `${money(r._monthly, 2)}/mo` : "미확인"}</span>
+                <span className="deep-benefit">{r.benefitModel && norm(r.benefitModel) !== norm(model) ? `→ ${r.benefitModel}` : r.title || ""}</span>
+                <span className="deep-period">{periodText(r)}</span>
+              </button>)}
+            </div>)}
+          </section>)}
+          {byModel.length > 80 && <p className="empty">상위 80개 모델만 표시 중 — 검색으로 좁혀보세요. (전체 {byModel.length}개 모델)</p>}
+          {!byModel.length && <p className="empty">조건에 맞는 프로모션이 없습니다.</p>}
+        </div>
+      </div>
+      <DeepDetail record={selected} carrier={carrier} />
+    </section>
+  </>;
+}
+
+function DeepDetail({ record: r, carrier }) {
+  if (!r) return <aside className="evidence-pane empty-evidence">프로모션을 선택하면 딥 상세가 표시됩니다.</aside>;
+  const legacy = r.legacy || {};
+  const feeEntries = Object.entries(legacy).filter(([k, v]) => /fee|charge/i.test(k) && v !== null && typeof v !== "object");
+  return <aside className="evidence-pane deep-detail">
+    <div className="evidence-header"><div><p>{carrier.toUpperCase()} · {r.category} · DEEP RECORD</p><h2>{r._model}</h2></div>
+      {r.source?.url && <a href={r.source.url} target="_blank" rel="noreferrer" aria-label="Open source"><ExternalLink size={17} /></a>}</div>
+    <div className="headline-block">
+      <div className="headline-labels"><span className="brand-tag">{r.brand}</span>{r._monthly === 0 && <span className="on-us-badge">ON US</span>}</div>
+      <strong>{r.title || `${money(r._credit)} off`}</strong>
+      <p>{r.benefitModel && norm(r.benefitModel) !== norm(r._model) ? `혜택 모델: ${r.benefitModel}` : ""} {r.benefitType ? `· ${r.benefitType}` : ""}</p>
+    </div>
+
+    <section className="deep-section"><h3>요금제 티어 (High/Mid/Low)</h3>
+      <div className="deep-tier-table">
+        {(r.planTiers || []).map((t) => { const cell = tierCell(r, t); return <article key={t.label} className={cell.cls}>
+          <span>{t.label}</span><strong>{cell.text === "ON US" ? "$0/mo" : t.credit != null ? money(t.credit) : cell.text}</strong>
+          <small>{(t.planNames || []).join(", ") || "요금제명 미확인"}{t.monthly != null ? ` · ${money(t.monthly, 2)}/mo` : ""}</small>
+        </article>; })}
+      </div>
+    </section>
+
+    <dl className="evidence-facts">
+      <div><dt>라인액션</dt><dd>{r.lineActions.map((a) => LINE_LABELS[a] || a).join(" · ")}{r.lineActionRaw ? ` (${r.lineActionRaw})` : ""}</dd></div>
+      <div><dt>출고가 / 월액</dt><dd>{money(r._retail, 2)} / {r._monthly != null ? `${money(r._monthly, 2)}/mo` : "미확인"}</dd></div>
+      <div><dt>지원금</dt><dd className="red">{money(r._credit, 2)}</dd></div>
+      <div><dt>기간 (term)</dt><dd>{r.termMonths ? `${r.termMonths}개월` : "미확인"}</dd></div>
+      <div><dt>관측 기간</dt><dd>{periodText(r)}</dd></div>
+      <div><dt>사이트 표기 기간</dt><dd>{r.startDate || r.endDate ? `${r.startDate || "?"} ~ ${r.endDate || (r.endDateUndetermined ? "미정" : "?")}` : "미확인 (사이트 미표기)"}</dd></div>
+      <div><dt>Line Charge</dt><dd>{r.lineCharge != null ? `${money(r.lineCharge, 2)}/mo` : "미확인"}</dd></div>
+      {feeEntries.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{String(v)}</dd></div>)}
+      <div><dt>CRM</dt><dd>{r.crm ? JSON.stringify(r.crm) : "미확인 (비공개 · 내부 캘린더 import 대기)"}</dd></div>
+      <div><dt>후속 계획</dt><dd>{r.followUp ? JSON.stringify(r.followUp) : "미확인 (비공개)"}</dd></div>
+      <div><dt>수집일</dt><dd>{r.observedDate || "미확인"}</dd></div>
+      <div><dt>출처</dt><dd>{r.source?.type || "미확인"}{r.source?.label ? ` · ${r.source.label}` : ""}</dd></div>
+    </dl>
+
+    {r.tradeIn?.required !== undefined && <section className="deep-section"><h3>Trade-in</h3>
+      <p className="deep-note">필수 여부: {r.tradeIn.required ? "필수" : "불필요"} · Any Condition: {r.tradeIn.anyCondition === null || r.tradeIn.anyCondition === undefined ? "미확인" : r.tradeIn.anyCondition ? "예 (AC)" : "아니오"}</p>
+      {(r.tradeIn.generationTiers || []).length ? <div className="deep-gen-table">
+        {r.tradeIn.generationTiers.map((g, i) => <article key={i}>
+          <strong>{g.label} <small>{g.generationRule || ""}</small></strong>
+          <span>{(g.amountsByPlanTier || []).map((a) => a === null || a === undefined ? "미확인" : money(a)).join(" / ")} <small>(H/M/L)</small></span>
+          <small>{(g.eligibleDevices || []).length}종: {(g.eligibleDevices || []).slice(0, 12).join(", ")}{(g.eligibleDevices || []).length > 12 ? ` 외 ${g.eligibleDevices.length - 12}종` : ""}</small>
+        </article>)}
+      </div> : <p className="deep-note">세대 티어: 미확인</p>}
+    </section>}
+
+    {(r.eligibilityNotes || []).length > 0 && <section className="deep-section"><h3>자격 조건</h3>
+      <ul className="deep-notes">{r.eligibilityNotes.map((n, i) => <li key={i}>{n}</li>)}</ul></section>}
+
+    {(r.queryModels || []).length > 1 && <section className="deep-section"><h3>적용 모델 ({r.queryModels.length}개)</h3>
+      <p className="deep-note">{r.queryModels.slice(0, 30).join(", ")}{r.queryModels.length > 30 ? ` 외 ${r.queryModels.length - 30}개` : ""}</p></section>}
+
+    {(r.unknownFields || []).length > 0 && <section className="deep-section"><h3>미확인 필드</h3>
+      <div className="deep-unknown-chips">{r.unknownFields.map((u) => <span key={u}>{u}</span>)}</div></section>}
+
+    {r.rawText && <section className="raw-evidence"><div><Database size={15} /><strong>수집 원문</strong></div><blockquote>{r.rawText}</blockquote></section>}
+    <p className="deep-note"><ShieldCheck size={12} /> 공개 소스만 수집 · 미확인은 추정하지 않음 · <Clock3 size={12} /> 기간은 일일 실행 관측 기준</p>
+  </aside>;
+}
