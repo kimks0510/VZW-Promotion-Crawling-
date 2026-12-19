@@ -18,6 +18,20 @@ benefit model, promoId/campaignIds, and eligibility notes.
 | `public/data/deep-promotions-status.json` | Per-carrier counts / source status |
 | `public/data/deep-promotions-history.json` | Observed periods per promotion entity (first/last seen across runs) |
 | `public/reports/deep/*.md` | NAx-style per-flagship-model reports |
+| `public/downloads/deep-promotions/` | Mirror of all of the above (see Scheduling) |
+
+## Scheduling (no workflow edit needed)
+
+The scheduled workflow (`.github/workflows/collect-verizon.yml`) runs
+daily and already invokes `scripts/update_history.py` after all three
+collectors; that script now also runs the deep collector
+(failure-isolated). The workflow's commit step predates the deep files
+and the GitHub App cannot edit workflow files (403), so deep outputs
+are mirrored into `public/downloads/deep-promotions/`, which the
+existing commit step already adds wholesale — that is also how the
+observed-period history persists across runs. If the workflow diff
+from PR #3 is ever applied manually, remove the hook in
+`update_history.py` and the mirror in `collect_deep_promotions.py`.
 
 ## Counting rule (read this before quoting a total)
 
