@@ -27,10 +27,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from vzw_promo_tracker.deep_promotions import (  # noqa: E402
-    VERIZON_GRID_URL, attach_observed_period, empty_history, envelope,
-    fetch_json, group_entities, legacy_records, render_report, summarize,
-    update_observed_history, utc_today, validate_envelope, verizon_records,
+    VERIZON_GRID_URL, attach_observed_period, coverage, empty_history,
+    enrich_verizon, envelope, fetch_json, group_entities, legacy_records,
+    render_report, summarize, update_observed_history, utc_today,
+    validate_envelope, verizon_records,
 )
+from vzw_promo_tracker import internal_calendar, verizon_prospect  # noqa: E402
 
 DATA = ROOT / "public" / "data"
 REPORTS = ROOT / "public" / "reports" / "deep"
@@ -94,6 +96,14 @@ def collect_verizon(date: str, status: dict, history: dict) -> None:
                              "preservedPrevious": True}
         return
     records, skipped = verizon_records(payload, date)
+    # Prospect enrichment: Mid/Low ladders, generation tiers, UPG Mid,
+    # BYOD+/port plan offer. Failure-isolated; Grid records stand alone.
+    session = verizon_prospect.ProspectSession()
+    enrich_stats = enrich_verizon(records, session)
+    byod = verizon_prospect.byod_plan_offer(session, date)
+    if byod:
+        records.append(byod)
+    status.setdefault("verizonEnrichment", enrich_stats)
     if not records:
         print("Verizon deep collection FAILED (0 records); keeping previous files.")
         status["verizon"] = {"ok": False, "httpStatus": code,
@@ -102,6 +112,7 @@ def collect_verizon(date: str, status: dict, history: dict) -> None:
     # Observed period: fold today's successful run into history first,
     # then attach first/last-seen to both views and the reports.
     update_observed_history(history, "Verizon", records, date, collection_ok=True)
+    merge_internal(records, date, status)
     attach_observed_period(records, history)
     entities = group_entities(records)
     attach_observed_period(entities, history)
@@ -109,7 +120,7 @@ def collect_verizon(date: str, status: dict, history: dict) -> None:
     by_model_env = envelope(
         "Verizon", date, label, records,
         counting="by-model: one record per model x promotion",
-        productsWithPromotions=len({r['legacy']['productId'] for r in records}),
+        productsWithPromotions=len({r['legacy'].get('productId') for r in records} - {None}),
         productsSkipped=len(skipped))
     entity_env = envelope(
         "Verizon", date, label, entities,
@@ -122,6 +133,8 @@ def collect_verizon(date: str, status: dict, history: dict) -> None:
     status["verizon"] = {"ok": ok, "httpStatus": code, "date": date,
                          "byModel": summarize(records),
                          "entities": summarize(entities),
+                         "coverageByModel": coverage(records),
+                         "coverageEntities": coverage(entities),
                          "productsSkipped": len(skipped), "reports": reports}
     print(f"Verizon deep: {len(records)} by-model records, "
           f"{len(entities)} entities, {len(skipped)} products skipped")
@@ -151,6 +164,7 @@ def collect_legacy(carrier: str, snapshot_name: str, out_name: str,
     update_observed_history(history, carrier, records, snap_date,
                             collection_ok=not stale, stale_source=stale)
     attach_observed_period(records, history)
+    merge_internal(records, snap_date, status)
     label = f"{carrier} 공개 스냅샷 ({snapshot_name}, {snap_date} 기준)"
     env = envelope(carrier, snap_date, label, records,
                    counting="by-model: one record per model x promotion",
@@ -162,9 +176,30 @@ def collect_legacy(carrier: str, snapshot_name: str, out_name: str,
     ok = write_envelope(DATA / out_name, env)
     reports = write_reports(carrier, records, snap_date, label) if ok else []
     status[key] = {"ok": ok, "date": snap_date, "stale": stale,
-                   **summarize(records), "reports": reports}
+                   **summarize(records), "coverage": coverage(records),
+                   "reports": reports}
     print(f"{carrier} deep: {len(records)} records from {snapshot_name} "
           f"({snap_date}{' stale' if stale else ''})")
+
+
+def merge_internal(records: list[dict], date: str, status: dict) -> None:
+    """Merge internal-calendar CRM/follow-up/Line Charge if present.
+
+    CRM/follow-up are not public data; the user drops
+    public/data/internal-calendar.csv|json (template in docs/) and it
+    fills those fields. Absent file = fields stay 미확인, no failure.
+    """
+    for name in ("internal-calendar.csv", "internal-calendar.json"):
+        path = DATA / name
+        if path.exists():
+            try:
+                rows = internal_calendar.load_calendar(path)
+                stats = internal_calendar.merge_calendar(records, rows, date)
+                status.setdefault("internalCalendar", {})[name] = stats
+                print(f"internal calendar {name}: {stats}")
+            except Exception as exc:
+                print(f"internal calendar {name} FAILED ({exc}); skipped.")
+            return
 
 
 def main() -> int:

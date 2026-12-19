@@ -69,7 +69,7 @@ class VerizonDeepTests(unittest.TestCase):
         self.assertEqual(tiers["Mid"]["credit"], 800)
         self.assertIsNone(tiers["Low"]["credit"])  # not evidenced -> 미확인
         self.assertIn("planTiers.low", ti["unknownFields"])
-        self.assertEqual(ti["lineActions"], ["NEW", "AAL"])
+        self.assertEqual(ti["lineActions"], ["NEW_PORT", "NEW_NON_PORT", "AAL_PORT", "AAL_NON_PORT"])
         self.assertIn("tradeIn.generationTiers", ti["unknownFields"])
         self.assertIn("crm", ti["unknownFields"])
         self.assertIn("followUp", ti["unknownFields"])
@@ -135,7 +135,7 @@ class LegacyDeepTests(unittest.TestCase):
         self.assertEqual(rec["category"], "T/I")
         self.assertEqual(rec["lineActions"], ["NEW_PORT"])
         tiers = {t["label"]: t for t in rec["planTiers"]}
-        self.assertEqual(tiers["High"]["planNames"], ["Experience Beyond"])
+        self.assertEqual(tiers["High"]["planNames"], ["T-Mix Loaded"])
         self.assertEqual(tiers["Mid"]["monthly"], 5.56)
         self.assertIsNone(tiers["Low"]["monthly"])
         self.assertIn("planTiers.low", rec["unknownFields"])

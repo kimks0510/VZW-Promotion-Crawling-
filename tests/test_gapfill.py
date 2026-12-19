@@ -1,0 +1,142 @@
+"""Gap-fill tests: prospect ladders/generation tiers, T-Mix thresholds,
+line actions, internal-calendar CRM merge. Synthetic fixtures only."""
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from vzw_promo_tracker import internal_calendar, verizon_prospect as vp
+from vzw_promo_tracker.deep_promotions import coverage, legacy_records
+from vzw_promo_tracker.tmobile_collector import qualifying_tiers
+
+
+class FakeSession:
+    seeded = True
+
+    def __init__(self, responses):
+        self.responses = responses
+
+    def post(self, path, payload, referer=""):
+        for key, value in self.responses.items():
+            if key in path:
+                return value
+        return None
+
+    def get_text(self, url):
+        return self.responses.get("byod_html")
+
+
+class VerizonProspectTest(unittest.TestCase):
+    def test_plan_ladder(self):
+        session = FakeSession({"getEligiblePlanPricePromotions": {
+            "eligiblePlanPromotions": {
+                "74500": {"discountAmount": 1200.0, "promotionId": "p1"},
+                "63217": {"discountAmount": 1020.0, "promotionId": "p2"},
+                "63215": {"discountAmount": 840.0, "promotionId": "p3"}}}})
+        ladder = vp.plan_ladder(session, model_name="Galaxy Example",
+                                brand="Samsung", sor_id="SOR1",
+                                promo_type="BIC", promotion_id="p1",
+                                sed_offer_id="1")
+        self.assertEqual([ladder[t]["credit"] for t in (1, 2, 3)],
+                         [1200.0, 1020.0, 840.0])
+
+    def test_generation_tiers(self):
+        device_map = {"Phone New": 1200.0, "Phone Old": 600.0}
+        ladder = {1: {"credit": 1200.0}, 2: {"credit": 1200.0},
+                  3: {"credit": 840.0}}
+        tiers = vp.generation_tiers(device_map, ladder, {1: 600.0, 2: 600.0, 3: 420.0})
+        self.assertEqual(tiers[0]["amountsByPlanTier"], [1200.0, 1200.0, 840.0])
+        self.assertEqual(tiers[1]["amountsByPlanTier"], [600.0, 600.0, 420.0])
+        self.assertEqual(tiers[1]["eligibleDevices"], ["Phone Old"])
+
+    def test_byod_offer_parsed_from_fine_print(self):
+        session = FakeSession({"byod_html":
+                               "Bring your own phone $30/month per line after "
+                               "AutoPay and $15/mo switch discount. $15/mo "
+                               "Switch discount requires port-in."})
+        offer = vp.byod_plan_offer(session, "2026-01-01")
+        self.assertEqual(offer["lineCharge"], 15.0)
+        self.assertIn("BYOD_PLUS", offer["lineActions"])
+
+
+def tmobile_snapshot(detail, mechanic="EIP", trade=False):
+    return {"meta": {"snapshotDate": "2026-01-01"}, "promotions": [{
+        "id": "tmobile-x", "offerId": "x", "brand": "Samsung",
+        "model": "Galaxy Example", "mechanic": mechanic, "credit": 1000,
+        "monthly": 5.56, "retail": 1200, "term": 36, "tradeIn": trade,
+        "anyCondition": False, "plan": "$75+/mo. plan w/AutoPay",
+        "lineAction": "Offer-dependent", "headline": "Example offer",
+        "rawText": detail, "detailText": detail, "tiv": None,
+        "tierLadder": {"high": 5.56, "mid": None, "low": None},
+        "source": "https://example.invalid", "sourceLabel": "synthetic",
+        "confidence": "High"}]}
+
+
+class TMobileGapfillTest(unittest.TestCase):
+    def test_threshold_tiers(self):
+        self.assertEqual(qualifying_tiers("service ($95+/mo. plan)"), {"high"})
+        self.assertEqual(qualifying_tiers("service ($75+/mo. plan)"),
+                         {"high", "mid"})
+        self.assertEqual(qualifying_tiers("service ($55+/mo. plan)"),
+                         {"high", "mid", "low"})
+
+    def test_legacy_tiers_line_action_anchors(self):
+        detail = ("Requires 2 Picks, service ($75+/mo. plan w/AutoPay), "
+                  "new voice line. Trade-in (e.g., Save $1,000: Galaxy S20 / "
+                  "Save: $500: Galaxy A14).")
+        records = legacy_records(
+            tmobile_snapshot(detail, mechanic="Trade-in", trade=True),
+            "T-Mobile")
+        rec = records[0]
+        self.assertEqual([t["monthly"] for t in rec["planTiers"]],
+                         [5.56, 5.56, None])
+        self.assertIn("planTiers.low(ineligible-below-threshold)",
+                      rec["unknownFields"])
+        self.assertEqual(rec["lineActions"], ["NEW_NON_PORT"])
+        self.assertEqual(rec["legacy"]["picksRequired"], 2)
+        tiers = rec["tradeIn"]["generationTiers"]
+        self.assertEqual([t["amountsByPlanTier"][0] for t in tiers],
+                         [1000.0, 500.0])
+        self.assertNotIn("tradeIn.generationTiers", rec["unknownFields"])
+
+    def test_port_and_trade_only_upg(self):
+        port = legacy_records(tmobile_snapshot(
+            "new voice line, port-in (Verizon or another eligible carrier), "
+            "service ($95+/mo. plan)"), "T-Mobile")[0]
+        self.assertEqual(port["lineActions"], ["NEW_PORT"])
+        upg = legacy_records(tmobile_snapshot(
+            "service ($95+/mo. plan). Trade-in (e.g., Save $900: Phone X).",
+            mechanic="Trade-in", trade=True), "T-Mobile")[0]
+        self.assertEqual(upg["lineActions"], ["UPG"])
+
+
+class InternalCalendarTest(unittest.TestCase):
+    def test_merge_creates_crm_and_enriches(self):
+        records = legacy_records(tmobile_snapshot(
+            "new voice line, service ($95+/mo. plan)"), "T-Mobile")
+        rows = [
+            {"carrier": "T-Mobile", "model": "Galaxy Example",
+             "category": "CRM", "lineAction": "UPG",
+             "segmentLabel": "예시 세그먼트", "targetSizeMillions": "0.0",
+             "targetSizeRaw": "대상 0.0M", "lineCharge": "0",
+             "creditHigh": "0", "creditMid": "0", "creditLow": "0",
+             "termMonths": "36"},
+            {"carrier": "T-Mobile", "model": "Galaxy Example",
+             "category": "EIP", "lineCharge": "0",
+             "followUpStartDate": "2027-01-01", "followUpHigh": "0",
+             "followUpMid": "0", "followUpLow": "0"},
+        ]
+        stats = internal_calendar.merge_calendar(records, rows, "2026-01-01")
+        self.assertEqual(stats["created"], 1)
+        crm = next(r for r in records if r["category"] == "CRM")
+        self.assertEqual(crm["crm"]["segmentLabel"], "예시 세그먼트")
+        self.assertNotIn("crm", crm["unknownFields"])
+        eip = next(r for r in records if r["category"] == "EIP")
+        self.assertIsNotNone(eip["followUp"])
+        self.assertEqual(coverage(records)["crmFilled"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
