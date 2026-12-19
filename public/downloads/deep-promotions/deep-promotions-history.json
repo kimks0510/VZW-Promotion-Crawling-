@@ -3,7 +3,7 @@
   "description": "Observed promotion periods from daily collection runs. firstSeenDate is the first day we observed the promotion (seeded entries may have started earlier); ended_observed means absent from a later successful collection.",
   "seeding": "Aggregate history files carry no per-promotion keys, so tracking starts at the first deep run; entries present then are seeded=true.",
   "updatedDate": "2026-12-19",
-  "entities": 153
+  "entities": 158
  },
  "entities": {
   "Verizon:promo4407073": {
@@ -2604,6 +2604,91 @@
     {
      "firstSeenDate": "2026-11-01",
      "lastSeenDate": "2026-11-01"
+    }
+   ]
+  },
+  "Verizon:byod-switch-discount": {
+   "carrier": "Verizon",
+   "promotionId": "byod-switch-discount",
+   "category": "ETC",
+   "benefitModel": "Simplicity Plan (BYOD)",
+   "headlineModel": "BYOD (bring your own device)",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:2a1bf6edb68bc8d0": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy Z Fold8",
+   "headlineModel": "Galaxy Z Fold8",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:10509f3de98bdc9a": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy Z Flip8",
+   "headlineModel": "Galaxy Z Flip8",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:87fe3157b14f0ec9": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy Z Fold8 Ultra",
+   "headlineModel": "Galaxy Z Fold8 Ultra",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:60790e87878bf349": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy S26 Ultra",
+   "headlineModel": "Galaxy S26 Ultra",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
     }
    ]
   }

@@ -31,7 +31,7 @@
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 1199.99,
      "monthly": 0.0
@@ -40,7 +40,7 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
      "credit": null,
      "monthly": null
@@ -49,7 +49,7 @@
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -87,8 +87,8 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "planTiers.low(ineligible-below-threshold)",
+    "planTiers.mid(ineligible-below-threshold)"
    ],
    "legacy": {
     "offerId": "b7820af927513044",
@@ -99,7 +99,9 @@
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": 3
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -136,7 +138,7 @@
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 1200.0,
      "monthly": 22.22
@@ -145,7 +147,7 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
      "credit": null,
      "monthly": null
@@ -154,7 +156,7 @@
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -192,8 +194,8 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "planTiers.low(ineligible-below-threshold)",
+    "planTiers.mid(ineligible-below-threshold)"
    ],
    "legacy": {
     "offerId": "fbca6b51956a5721",
@@ -204,7 +206,9 @@
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": 3
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -241,7 +245,7 @@
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 1200.0,
      "monthly": 2.78
@@ -250,7 +254,7 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
      "credit": null,
      "monthly": null
@@ -259,7 +263,7 @@
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -297,8 +301,8 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "planTiers.low(ineligible-below-threshold)",
+    "planTiers.mid(ineligible-below-threshold)"
    ],
    "legacy": {
     "offerId": "92dae5ecfe29d22e",
@@ -309,7 +313,9 @@
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": 3
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -346,7 +352,7 @@
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 929.99,
      "monthly": 0.0
@@ -355,16 +361,16 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 929.99,
+     "monthly": 0.0
     },
     {
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -402,8 +408,7 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
     "offerId": "b8bffa7b59af5623",
@@ -414,7 +419,9 @@
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": 2
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -443,15 +450,15 @@
    "category": "EIP",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "UPG"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "Upgrade",
    "planTiers": [
     {
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 1099.99,
      "monthly": 0.0
@@ -460,7 +467,7 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
      "credit": null,
      "monthly": null
@@ -469,7 +476,7 @@
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -506,22 +513,22 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "planTiers.low(ineligible-below-threshold)",
+    "planTiers.mid(ineligible-below-threshold)"
    ],
    "legacy": {
     "offerId": "9513a2e74e132a92",
     "mechanic": "EIP",
     "plan": "$95+/mo. plan w/AutoPay",
-    "lineAction": "Offer-dependent",
+    "lineAction": "Upgrade",
     "headline": "Incredibly light and thin. Get yours when you trade in an eligible phone in any condition on a qualifying T-Mix plan. With 36 monthly bill credits. Get full ter",
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": 3
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -550,15 +557,15 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "UPG"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "Upgrade",
    "planTiers": [
     {
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 930.0,
      "monthly": 4.72
@@ -567,16 +574,16 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 930.0,
+     "monthly": 4.72
     },
     {
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -589,7 +596,47 @@
    "tradeIn": {
     "required": true,
     "anyCondition": false,
-    "generationTiers": []
+    "generationTiers": [
+     {
+      "label": "Tier1",
+      "generationRule": "full-anchor device",
+      "eligibleDevices": [
+       "iPhone 16"
+      ],
+      "amountsByPlanTier": [
+       930.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
+       "iPhone 14"
+      ],
+      "amountsByPlanTier": [
+       730.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier3",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
+       "iPhone 1"
+      ],
+      "amountsByPlanTier": [
+       400.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     }
+    ]
    },
    "startDate": null,
    "endDate": null,
@@ -614,23 +661,34 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
-    "tradeIn.generationTiers"
+    "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
     "offerId": "15641ff64e97ed2b",
     "mechanic": "Trade-in",
     "plan": "$75+/mo. plan w/AutoPay",
-    "lineAction": "Offer-dependent",
+    "lineAction": "Upgrade",
     "headline": "Go all out pro. Save up to $930 when you trade in an eligible phone in good condition on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
     "tiv": "$930: iPhone 16 / $730: iPhone 14 / $400: iPhone 1",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [
+     {
+      "device": "iPhone 16",
+      "credit": 930.0
+     },
+     {
+      "device": "iPhone 14",
+      "credit": 730.0
+     },
+     {
+      "device": "iPhone 1",
+      "credit": 400.0
+     }
+    ],
+    "picksRequired": 2
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -659,15 +717,15 @@
    "category": "EIP",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "NEW_NON_PORT"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "New line",
    "planTiers": [
     {
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 350.0,
      "monthly": 9.72
@@ -676,19 +734,19 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 350.0,
+     "monthly": 9.72
     },
     {
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 350.0,
+     "monthly": 9.72
     }
    ],
    "headlineCredit": 350.0,
@@ -722,22 +780,21 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineActions.new_vs_aal",
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "a3031902d25073b1",
     "mechanic": "EIP",
     "plan": "$55+/mo. plan w/AutoPay",
-    "lineAction": "Offer-dependent",
+    "lineAction": "New line",
     "headline": "Browse and binge movies for hours on end with an all-day battery life. Get up to $350 off when you activate a new line on a qualifying T-Mix plan. With 36 month",
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -766,15 +823,15 @@
    "category": "EIP",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "UPG"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "Upgrade",
    "planTiers": [
     {
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 1199.99,
      "monthly": 0.0
@@ -783,7 +840,7 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
      "credit": null,
      "monthly": null
@@ -792,7 +849,7 @@
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -829,22 +886,22 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "planTiers.low(ineligible-below-threshold)",
+    "planTiers.mid(ineligible-below-threshold)"
    ],
    "legacy": {
     "offerId": "68bf90b65c3b83b6",
     "mechanic": "EIP",
     "plan": "$95+/mo. plan w/AutoPay",
-    "lineAction": "Offer-dependent",
+    "lineAction": "Upgrade",
     "headline": "Built for Apple Intelligence. Get yours when you trade in an eligible phone in any condition on a qualifying T-Mix plan. With 36 monthly bill credits. Get full ",
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": 3
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -861,7 +918,7 @@
    }
   },
   {
-   "id": "tmobile-26618766b334dbfb",
+   "id": "tmobile-2a1bf6edb68bc8d0",
    "carrier": "T-Mobile",
    "brand": "Samsung",
    "queryModels": [
@@ -870,18 +927,18 @@
    "headlineModel": "Galaxy Z Fold8",
    "benefitModel": "Galaxy Z Fold8",
    "benefitType": "bill_credits",
-   "category": "EIP",
+   "category": "T/I",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "UPG"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "Upgrade (trade-in, existing line)",
    "planTiers": [
     {
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 1200.0,
      "monthly": 19.44
@@ -890,7 +947,7 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
      "credit": null,
      "monthly": null
@@ -899,7 +956,7 @@
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -910,9 +967,23 @@
    "retail": 1899.99,
    "termMonths": 36,
    "tradeIn": {
-    "required": false,
+    "required": true,
     "anyCondition": false,
-    "generationTiers": []
+    "generationTiers": [
+     {
+      "label": "Tier1",
+      "generationRule": "full-anchor device",
+      "eligibleDevices": [
+       "Samsung Galaxy A14"
+      ],
+      "amountsByPlanTier": [
+       600.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     }
+    ]
    },
    "startDate": null,
    "endDate": null,
@@ -922,6 +993,7 @@
    "lineCharge": null,
    "eligibilityNotes": [
     "$95+/mo. plan w/AutoPay",
+    "trade-in device amounts (public terms): $600: Samsung Galaxy A14",
     "Direct T-Mobile offer card and full-terms modal."
    ],
    "source": {
@@ -936,22 +1008,28 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.upg_inferred_from_trade_only",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "planTiers.low(ineligible-below-threshold)",
+    "planTiers.mid(ineligible-below-threshold)"
    ],
    "legacy": {
-    "offerId": "26618766b334dbfb",
-    "mechanic": "EIP",
+    "offerId": "2a1bf6edb68bc8d0",
+    "mechanic": "Trade-in",
     "plan": "$95+/mo. plan w/AutoPay",
-    "lineAction": "Offer-dependent",
+    "lineAction": "Upgrade (trade-in, existing line)",
     "headline": "With 36 monthly bill credits. For well-qualified customers; plus taxes. Get full terms",
-    "tiv": null,
+    "tiv": "$600: Samsung Galaxy A14",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [
+     {
+      "device": "Samsung Galaxy A14",
+      "credit": 600.0
+     }
+    ],
+    "picksRequired": 3
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -963,7 +1041,7 @@
       "lastSeenDate": "2026-12-19"
      }
     ],
-    "seeded": true,
+    "seeded": false,
     "source": "observed_daily_runs"
    }
   },
@@ -980,15 +1058,15 @@
    "category": "EIP",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "NEW_NON_PORT"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "New line",
    "planTiers": [
     {
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 1200.0,
      "monthly": 5.56
@@ -997,7 +1075,7 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
      "credit": null,
      "monthly": null
@@ -1006,7 +1084,7 @@
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -1043,22 +1121,23 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.new_vs_aal",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "planTiers.low(ineligible-below-threshold)",
+    "planTiers.mid(ineligible-below-threshold)"
    ],
    "legacy": {
     "offerId": "f4f28a1a62105225",
     "mechanic": "EIP",
     "plan": "$95+/mo. plan w/AutoPay",
-    "lineAction": "Offer-dependent",
+    "lineAction": "New line",
     "headline": "With 36 monthly bill credits. For well-qualified customers; plus taxes. Get full terms",
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": 3
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -1075,7 +1154,7 @@
    }
   },
   {
-   "id": "tmobile-e8ed67c6138447c4",
+   "id": "tmobile-10509f3de98bdc9a",
    "carrier": "T-Mobile",
    "brand": "Samsung",
    "queryModels": [
@@ -1084,18 +1163,18 @@
    "headlineModel": "Galaxy Z Flip8",
    "benefitModel": "Galaxy Z Flip8",
    "benefitType": "bill_credits",
-   "category": "EIP",
+   "category": "T/I",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "UPG"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "Upgrade (trade-in, existing line)",
    "planTiers": [
     {
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 1199.99,
      "monthly": 0.0
@@ -1104,16 +1183,16 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1199.99,
+     "monthly": 0.0
     },
     {
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -1124,9 +1203,23 @@
    "retail": 1199.99,
    "termMonths": 36,
    "tradeIn": {
-    "required": false,
+    "required": true,
     "anyCondition": false,
-    "generationTiers": []
+    "generationTiers": [
+     {
+      "label": "Tier1",
+      "generationRule": "full-anchor device",
+      "eligibleDevices": [
+       "Samsung Galaxy A14"
+      ],
+      "amountsByPlanTier": [
+       500.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     }
+    ]
    },
    "startDate": null,
    "endDate": null,
@@ -1136,6 +1229,7 @@
    "lineCharge": null,
    "eligibilityNotes": [
     "$75+/mo. plan w/AutoPay",
+    "trade-in device amounts (public terms): $500: Samsung Galaxy A14",
     "Direct T-Mobile offer card and full-terms modal."
    ],
    "source": {
@@ -1150,22 +1244,27 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.upg_inferred_from_trade_only",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
-    "offerId": "e8ed67c6138447c4",
-    "mechanic": "EIP",
+    "offerId": "10509f3de98bdc9a",
+    "mechanic": "Trade-in",
     "plan": "$75+/mo. plan w/AutoPay",
-    "lineAction": "Offer-dependent",
+    "lineAction": "Upgrade (trade-in, existing line)",
     "headline": "World’s lightest and thinnest flip. Get yours when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
-    "tiv": null,
+    "tiv": "$500: Samsung Galaxy A14",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [
+     {
+      "device": "Samsung Galaxy A14",
+      "credit": 500.0
+     }
+    ],
+    "picksRequired": 3
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -1177,7 +1276,7 @@
       "lastSeenDate": "2026-12-19"
      }
     ],
-    "seeded": true,
+    "seeded": false,
     "source": "observed_daily_runs"
    }
   },
@@ -1194,15 +1293,15 @@
    "category": "EIP",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "NEW_NON_PORT"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "New line",
    "planTiers": [
     {
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 600.0,
      "monthly": 2.78
@@ -1211,19 +1310,19 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 600.0,
+     "monthly": 2.78
     },
     {
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 600.0,
+     "monthly": 2.78
     }
    ],
    "headlineCredit": 600.0,
@@ -1257,22 +1356,21 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineActions.new_vs_aal",
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "ec18b955c553b303",
     "mechanic": "EIP",
     "plan": "$55+/mo. plan w/AutoPay",
-    "lineAction": "Offer-dependent",
+    "lineAction": "New line",
     "headline": "Fast. Smart. Powerful. Get yours when you activate a new line on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -1289,7 +1387,7 @@
    }
   },
   {
-   "id": "tmobile-31f2989dcfd80d84",
+   "id": "tmobile-87fe3157b14f0ec9",
    "carrier": "T-Mobile",
    "brand": "Samsung",
    "queryModels": [
@@ -1298,18 +1396,18 @@
    "headlineModel": "Galaxy Z Fold8 Ultra",
    "benefitModel": "Galaxy Z Fold8 Ultra",
    "benefitType": "bill_credits",
-   "category": "EIP",
+   "category": "T/I",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "UPG"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "Upgrade (trade-in, existing line)",
    "planTiers": [
     {
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 1200.0,
      "monthly": 25.0
@@ -1318,16 +1416,16 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1200.0,
+     "monthly": 25.0
     },
     {
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -1338,9 +1436,23 @@
    "retail": 2099.99,
    "termMonths": 36,
    "tradeIn": {
-    "required": false,
+    "required": true,
     "anyCondition": false,
-    "generationTiers": []
+    "generationTiers": [
+     {
+      "label": "Tier1",
+      "generationRule": "full-anchor device",
+      "eligibleDevices": [
+       "Samsung Galaxy A14"
+      ],
+      "amountsByPlanTier": [
+       500.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     }
+    ]
    },
    "startDate": null,
    "endDate": null,
@@ -1350,6 +1462,7 @@
    "lineCharge": null,
    "eligibilityNotes": [
     "$75+/mo. plan w/AutoPay",
+    "trade-in device amounts (public terms): $500: Samsung Galaxy A14",
     "Direct T-Mobile offer card and full-terms modal."
    ],
    "source": {
@@ -1364,22 +1477,27 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.upg_inferred_from_trade_only",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
-    "offerId": "31f2989dcfd80d84",
-    "mechanic": "EIP",
+    "offerId": "87fe3157b14f0ec9",
+    "mechanic": "Trade-in",
     "plan": "$75+/mo. plan w/AutoPay",
-    "lineAction": "Offer-dependent",
+    "lineAction": "Upgrade (trade-in, existing line)",
     "headline": "Ultra-sized battery, finally in a foldable. Get yours when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full ter",
-    "tiv": null,
+    "tiv": "$500: Samsung Galaxy A14",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [
+     {
+      "device": "Samsung Galaxy A14",
+      "credit": 500.0
+     }
+    ],
+    "picksRequired": 3
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -1391,7 +1509,7 @@
       "lastSeenDate": "2026-12-19"
      }
     ],
-    "seeded": true,
+    "seeded": false,
     "source": "observed_daily_runs"
    }
   },
@@ -1408,15 +1526,15 @@
    "category": "EIP",
    "title": null,
    "lineActions": [
-    "NEW"
+    "NEW_NON_PORT"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "New line",
    "planTiers": [
     {
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 999.99,
      "monthly": 0.0
@@ -1425,16 +1543,16 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 999.99,
+     "monthly": 0.0
     },
     {
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -1471,21 +1589,130 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.port_vs_non_port",
+    "lineActions.new_vs_aal",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
     "offerId": "5033833c19008c52",
     "mechanic": "EIP",
     "plan": "$75+/mo. plan w/AutoPay",
-    "lineAction": "Offer-dependent",
+    "lineAction": "New line",
     "headline": "Smart assistance right at your fingertips with Galaxy AI. Get yours when you activate a new line or trade in an eligible phone on a qualifying T-Mix plan. With ",
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": 2
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-26618766b334dbfb",
+   "carrier": "T-Mobile",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy Z Fold8"
+   ],
+   "headlineModel": "Galaxy Z Fold8",
+   "benefitModel": "Galaxy Z Fold8",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "New line",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "T-Mix Loaded"
+     ],
+     "credit": 1200.0,
+     "monthly": 19.44
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "T-Mix More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "T-Mix Standard"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1200.0,
+   "headlineMonthly": 19.44,
+   "retail": 1899.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$95+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/samsung-phone-deals",
+    "label": "T-Mobile Samsung offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "$1200 off the new Galaxy Z Fold8. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,899.99 – Samsung Galaxy Z Fold8 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, and service ($95+/mo. plan w/AutoPay; plus taxes/fees) required. If you don’t satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. If you have cancelled lines in past 90 days, you may need to reactivate them first. Up to $1,200 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal",
+    "lineCharge",
+    "planTiers.low(ineligible-below-threshold)",
+    "planTiers.mid(ineligible-below-threshold)"
+   ],
+   "legacy": {
+    "offerId": "26618766b334dbfb",
+    "mechanic": "EIP",
+    "plan": "$95+/mo. plan w/AutoPay",
+    "lineAction": "New line",
+    "headline": "More screen. More to stream. Get yours when you activate a new line on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": 3
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -1514,7 +1741,7 @@
    "category": "EIP",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "UPG"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -1522,7 +1749,7 @@
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 600.0,
      "monthly": 0.0
@@ -1531,7 +1758,7 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
      "credit": null,
      "monthly": null
@@ -1540,7 +1767,7 @@
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -1577,11 +1804,10 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.upg_inferred_from_trade_only",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "planTiers.low(ineligible-below-threshold)",
+    "planTiers.mid(ineligible-below-threshold)"
    ],
    "legacy": {
     "offerId": "4d4dbc7b2989c08f",
@@ -1592,7 +1818,245 @@
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": 3
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-60790e87878bf349",
+   "carrier": "T-Mobile",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy S26 Ultra"
+   ],
+   "headlineModel": "Galaxy S26 Ultra",
+   "benefitModel": "Galaxy S26 Ultra",
+   "benefitType": "bill_credits",
+   "category": "T/I",
+   "title": null,
+   "lineActions": [
+    "UPG"
+   ],
+   "lineActionRaw": "Upgrade (trade-in, existing line)",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "T-Mix Loaded"
+     ],
+     "credit": 1200.0,
+     "monthly": 5.56
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "T-Mix More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "T-Mix Standard"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1200.0,
+   "headlineMonthly": 5.56,
+   "retail": 1399.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": true,
+    "anyCondition": false,
+    "generationTiers": [
+     {
+      "label": "Tier1",
+      "generationRule": "full-anchor device",
+      "eligibleDevices": [
+       "Samsung Galaxy A14"
+      ],
+      "amountsByPlanTier": [
+       600.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     }
+    ]
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$95+/mo. plan w/AutoPay",
+    "trade-in device amounts (public terms): $600: Samsung Galaxy A14",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/samsung-phone-deals",
+    "label": "T-Mobile Samsung offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Galaxy S26 Ultra for under $200 with trade. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,399.99– Samsung Galaxy S26 Ultra 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($95+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save: $1,200: Samsung Galaxy S20; Save $600: Samsung Galaxy A14) required. Trade-in terms and conditions apply. If you don’t satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. Up to $1,200 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.upg_inferred_from_trade_only",
+    "lineCharge",
+    "planTiers.low(ineligible-below-threshold)",
+    "planTiers.mid(ineligible-below-threshold)"
+   ],
+   "legacy": {
+    "offerId": "60790e87878bf349",
+    "mechanic": "Trade-in",
+    "plan": "$95+/mo. plan w/AutoPay",
+    "lineAction": "Upgrade (trade-in, existing line)",
+    "headline": "Experience the world’s first phone with built-in privacy display. Get yours when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill",
+    "tiv": "$600: Samsung Galaxy A14",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tradeInAnchors": [
+     {
+      "device": "Samsung Galaxy A14",
+      "credit": 600.0
+     }
+    ],
+    "picksRequired": 3
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-31f2989dcfd80d84",
+   "carrier": "T-Mobile",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy Z Fold8 Ultra"
+   ],
+   "headlineModel": "Galaxy Z Fold8 Ultra",
+   "benefitModel": "Galaxy Z Fold8 Ultra",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "New line",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "T-Mix Loaded"
+     ],
+     "credit": 1200.0,
+     "monthly": 25.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "T-Mix More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "T-Mix Standard"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1200.0,
+   "headlineMonthly": 25.0,
+   "retail": 2099.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$95+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/samsung-phone-deals",
+    "label": "T-Mobile Samsung offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Get $1200 off Galaxy Z Fold8 Ultra. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $2,099.99 – Samsung Galaxy Z Fold8 Ultra 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, and service ($95+/mo. plan w/AutoPay; plus taxes/fees) required. If you don’t satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. If you have cancelled lines in past 90 days, you may need to reactivate them first. Up to $1,200 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal",
+    "lineCharge",
+    "planTiers.low(ineligible-below-threshold)",
+    "planTiers.mid(ineligible-below-threshold)"
+   ],
+   "legacy": {
+    "offerId": "31f2989dcfd80d84",
+    "mechanic": "EIP",
+    "plan": "$95+/mo. plan w/AutoPay",
+    "lineAction": "New line",
+    "headline": "Ultra-sized battery, finally in a foldable. Get yours when you activate a new line on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": 3
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -1629,7 +2093,7 @@
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 430.0,
      "monthly": 7.5
@@ -1638,7 +2102,7 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
      "credit": null,
      "monthly": null
@@ -1647,7 +2111,7 @@
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -1685,7 +2149,6 @@
     "crm",
     "followUp",
     "lineActions",
-    "lineActions.port_vs_non_port",
     "lineCharge",
     "planTiers.low",
     "planTiers.mid"
@@ -1699,7 +2162,9 @@
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -1736,7 +2201,7 @@
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 429.99,
      "monthly": 0.0
@@ -1745,7 +2210,7 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
      "credit": null,
      "monthly": null
@@ -1754,7 +2219,7 @@
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -1792,7 +2257,6 @@
     "crm",
     "followUp",
     "lineActions",
-    "lineActions.port_vs_non_port",
     "lineCharge",
     "planTiers.low",
     "planTiers.mid"
@@ -1806,7 +2270,9 @@
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -1843,7 +2309,7 @@
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 0.0,
      "monthly": 16.67
@@ -1852,7 +2318,7 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
      "credit": null,
      "monthly": null
@@ -1861,7 +2327,7 @@
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -1899,7 +2365,6 @@
     "crm",
     "followUp",
     "lineActions",
-    "lineActions.port_vs_non_port",
     "lineCharge",
     "planTiers.low",
     "planTiers.mid"
@@ -1913,7 +2378,9 @@
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -1942,15 +2409,15 @@
    "category": "EIP",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "NEW_NON_PORT"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "New line",
    "planTiers": [
     {
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 1099.99,
      "monthly": 0.0
@@ -1959,16 +2426,16 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1099.99,
+     "monthly": 0.0
     },
     {
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -2005,22 +2472,22 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.new_vs_aal",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
     "offerId": "caad11e5196b7353",
     "mechanic": "EIP",
     "plan": "$75+/mo. plan w/AutoPay",
-    "lineAction": "Offer-dependent",
+    "lineAction": "New line",
     "headline": "With 36 monthly bill credits. For well-qualified customers; plus taxes & $35 device connection charge. Get full terms",
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": 2
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -2049,15 +2516,15 @@
    "category": "EIP",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "NEW_NON_PORT"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "New line",
    "planTiers": [
     {
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 899.99,
      "monthly": 0.0
@@ -2066,19 +2533,19 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 899.99,
+     "monthly": 0.0
     },
     {
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 899.99,
+     "monthly": 0.0
     }
    ],
    "headlineCredit": 899.99,
@@ -2112,22 +2579,21 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineActions.new_vs_aal",
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "0d46fad31088b437",
     "mechanic": "EIP",
     "plan": "$55+/mo. plan w/AutoPay",
-    "lineAction": "Offer-dependent",
+    "lineAction": "New line",
     "headline": "With 36 monthly bill credits. For well-qualified customers; plus taxes & $35 device connection charge. Get full terms",
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -2156,15 +2622,15 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "UPG"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "Upgrade (trade-in, existing line)",
    "planTiers": [
     {
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 1100.0,
      "monthly": 5.56
@@ -2173,16 +2639,16 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1100.0,
+     "monthly": 5.56
     },
     {
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -2195,7 +2661,34 @@
    "tradeIn": {
     "required": true,
     "anyCondition": false,
-    "generationTiers": []
+    "generationTiers": [
+     {
+      "label": "Tier1",
+      "generationRule": "full-anchor device",
+      "eligibleDevices": [
+       "Pixel 9"
+      ],
+      "amountsByPlanTier": [
+       1100.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
+       "Pixel 4"
+      ],
+      "amountsByPlanTier": [
+       550.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     }
+    ]
    },
    "startDate": null,
    "endDate": null,
@@ -2220,23 +2713,31 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.upg_inferred_from_trade_only",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
-    "tradeIn.generationTiers"
+    "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
     "offerId": "aba457c52db85286",
     "mechanic": "Trade-in",
     "plan": "$75+/mo. plan w/AutoPay",
-    "lineAction": "Offer-dependent",
+    "lineAction": "Upgrade (trade-in, existing line)",
     "headline": "Save $1,100 when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
     "tiv": "$1,100: Pixel 9 / $550: Pixel 4",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [
+     {
+      "device": "Pixel 9",
+      "credit": 1100.0
+     },
+     {
+      "device": "Pixel 4",
+      "credit": 550.0
+     }
+    ],
+    "picksRequired": 2
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -2265,15 +2766,15 @@
    "category": "EIP",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "NEW_NON_PORT"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "New line",
    "planTiers": [
     {
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 900.0,
      "monthly": 27.78
@@ -2282,19 +2783,19 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 900.0,
+     "monthly": 27.78
     },
     {
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 900.0,
+     "monthly": 27.78
     }
    ],
    "headlineCredit": 900.0,
@@ -2328,22 +2829,21 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineActions.new_vs_aal",
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "fc7690512f442d74",
     "mechanic": "EIP",
     "plan": "$55+/mo. plan w/AutoPay",
-    "lineAction": "Offer-dependent",
+    "lineAction": "New line",
     "headline": "Eye-opening performance. Get yours when you activate a new line on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -2372,15 +2872,15 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "UPG"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "Upgrade (trade-in, existing line)",
    "planTiers": [
     {
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 1099.99,
      "monthly": 0.0
@@ -2389,16 +2889,16 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1099.99,
+     "monthly": 0.0
     },
     {
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -2411,7 +2911,21 @@
    "tradeIn": {
     "required": true,
     "anyCondition": false,
-    "generationTiers": []
+    "generationTiers": [
+     {
+      "label": "Tier1",
+      "generationRule": "full-anchor device",
+      "eligibleDevices": [
+       "Google Pixel 4"
+      ],
+      "amountsByPlanTier": [
+       1100.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     }
+    ]
    },
    "startDate": null,
    "endDate": null,
@@ -2436,23 +2950,27 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.upg_inferred_from_trade_only",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
-    "tradeIn.generationTiers"
+    "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
     "offerId": "577f7b7f2c942b87",
     "mechanic": "Trade-in",
     "plan": "$75+/mo. plan w/AutoPay",
-    "lineAction": "Offer-dependent",
+    "lineAction": "Upgrade (trade-in, existing line)",
     "headline": "Designed for Gemini Intelligence. On Us when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
     "tiv": "$1,100: Google Pixel 4",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [
+     {
+      "device": "Google Pixel 4",
+      "credit": 1100.0
+     }
+    ],
+    "picksRequired": 2
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -2481,15 +2999,15 @@
    "category": "EIP",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "NEW_NON_PORT"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "New line",
    "planTiers": [
     {
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 1100.0,
      "monthly": 5.56
@@ -2498,16 +3016,16 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1100.0,
+     "monthly": 5.56
     },
     {
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -2544,22 +3062,22 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.new_vs_aal",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
     "offerId": "58b2e9c00546c0d2",
     "mechanic": "EIP",
     "plan": "$75+/mo. plan w/AutoPay",
-    "lineAction": "Offer-dependent",
+    "lineAction": "New line",
     "headline": "Exceptional feels effortless. Get yours when you activate a new line on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": 2
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -2588,15 +3106,15 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "UPG"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "Upgrade (trade-in, existing line)",
    "planTiers": [
     {
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 899.99,
      "monthly": 0.0
@@ -2605,16 +3123,16 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 899.99,
+     "monthly": 0.0
     },
     {
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -2627,7 +3145,21 @@
    "tradeIn": {
     "required": true,
     "anyCondition": false,
-    "generationTiers": []
+    "generationTiers": [
+     {
+      "label": "Tier1",
+      "generationRule": "full-anchor device",
+      "eligibleDevices": [
+       "Google Pixel 4"
+      ],
+      "amountsByPlanTier": [
+       900.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     }
+    ]
    },
    "startDate": null,
    "endDate": null,
@@ -2652,23 +3184,27 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.upg_inferred_from_trade_only",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
-    "tradeIn.generationTiers"
+    "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
     "offerId": "655e5bb5a7c7ab26",
     "mechanic": "Trade-in",
     "plan": "$75+/mo. plan w/AutoPay",
-    "lineAction": "Offer-dependent",
+    "lineAction": "Upgrade (trade-in, existing line)",
     "headline": "Anything but ordinary. Get yours when you trade in an eligible phone on a qualifying T-Mix plan. Find out how. With 36 monthly bill credits. Get full terms",
     "tiv": "$900: Google Pixel 4",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [
+     {
+      "device": "Google Pixel 4",
+      "credit": 900.0
+     }
+    ],
+    "picksRequired": 2
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -2697,15 +3233,15 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "UPG"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "Upgrade (trade-in, existing line)",
    "planTiers": [
     {
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 500.0,
      "monthly": 5.56
@@ -2714,19 +3250,19 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 500.0,
+     "monthly": 5.56
     },
     {
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 500.0,
+     "monthly": 5.56
     }
    ],
    "headlineCredit": 500.0,
@@ -2736,7 +3272,34 @@
    "tradeIn": {
     "required": true,
     "anyCondition": false,
-    "generationTiers": []
+    "generationTiers": [
+     {
+      "label": "Tier1",
+      "generationRule": "full-anchor device",
+      "eligibleDevices": [
+       "moto razr 2025"
+      ],
+      "amountsByPlanTier": [
+       500.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
+       "moto razr 2023"
+      ],
+      "amountsByPlanTier": [
+       250.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     }
+    ]
    },
    "startDate": null,
    "endDate": null,
@@ -2761,23 +3324,30 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
-    "tradeIn.generationTiers"
+    "lineActions.upg_inferred_from_trade_only",
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "e82f528f4b8fcca1",
     "mechanic": "Trade-in",
     "plan": "$55+/mo. plan w/AutoPay",
-    "lineAction": "Offer-dependent",
+    "lineAction": "Upgrade (trade-in, existing line)",
     "headline": "Use 1 Pick. With 36 monthly bill credits when you trade in an eligible device on a qualifying T-Mix plan. Get full terms",
     "tiv": "$500: moto razr 2025 / $250: moto razr 2023",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [
+     {
+      "device": "moto razr 2025",
+      "credit": 500.0
+     },
+     {
+      "device": "moto razr 2023",
+      "credit": 250.0
+     }
+    ],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -2806,15 +3376,15 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "UPG"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "Upgrade (trade-in, existing line)",
    "planTiers": [
     {
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 1100.0,
      "monthly": 22.22
@@ -2823,16 +3393,16 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1100.0,
+     "monthly": 22.22
     },
     {
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -2845,7 +3415,21 @@
    "tradeIn": {
     "required": true,
     "anyCondition": false,
-    "generationTiers": []
+    "generationTiers": [
+     {
+      "label": "Tier1",
+      "generationRule": "full-anchor device",
+      "eligibleDevices": [
+       "Google Pixel 4"
+      ],
+      "amountsByPlanTier": [
+       1100.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     }
+    ]
    },
    "startDate": null,
    "endDate": null,
@@ -2870,23 +3454,27 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.upg_inferred_from_trade_only",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
-    "tradeIn.generationTiers"
+    "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
     "offerId": "ceba38e8e5a9ec7d",
     "mechanic": "Trade-in",
     "plan": "$75+/mo. plan w/AutoPay",
-    "lineAction": "Offer-dependent",
+    "lineAction": "Upgrade (trade-in, existing line)",
     "headline": "Eye-opening performance. Save up to $1,100 when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
     "tiv": "$1,100: Google Pixel 4",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [
+     {
+      "device": "Google Pixel 4",
+      "credit": 1100.0
+     }
+    ],
+    "picksRequired": 2
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -2917,13 +3505,13 @@
    "lineActions": [
     "AAL"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "New line",
    "planTiers": [
     {
      "tier": 1,
      "label": "High",
      "planNames": [
-      "Experience Beyond"
+      "T-Mix Loaded"
      ],
      "credit": 499.99,
      "monthly": 0.0
@@ -2932,7 +3520,7 @@
      "tier": 2,
      "label": "Mid",
      "planNames": [
-      "Experience More"
+      "T-Mix More"
      ],
      "credit": null,
      "monthly": null
@@ -2941,7 +3529,7 @@
      "tier": 3,
      "label": "Low",
      "planNames": [
-      "Essentials"
+      "T-Mix Standard"
      ],
      "credit": null,
      "monthly": null
@@ -2978,7 +3566,6 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.port_vs_non_port",
     "lineCharge",
     "planTiers.low",
     "planTiers.mid"
@@ -2987,12 +3574,14 @@
     "offerId": "ef684c32d03d8a2c",
     "mechanic": "EIP",
     "plan": "Eligible T-Mobile plan",
-    "lineAction": "Offer-dependent",
+    "lineAction": "New line",
     "headline": "With up to 36 monthly bill credits when you add a new line on an qualifying wearable plan. Get full terms",
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",

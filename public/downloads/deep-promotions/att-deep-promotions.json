@@ -23,7 +23,7 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "NEW_NON_PORT"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -81,8 +81,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
     "planTiers.planNames",
@@ -97,7 +96,9 @@
     "tiv": "$35 / $80 / $130 / $230",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
@@ -126,7 +127,7 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "NEW_NON_PORT"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -184,8 +185,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
     "planTiers.planNames",
@@ -200,7 +200,9 @@
     "tiv": "$35 / $80 / $130 / $230",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
@@ -229,7 +231,7 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "NEW_NON_PORT"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -287,8 +289,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
     "planTiers.planNames",
@@ -303,7 +304,9 @@
     "tiv": "$35 / $80 / $130 / $230",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
@@ -332,7 +335,7 @@
    "category": "EIP",
    "title": null,
    "lineActions": [
-    "NEW"
+    "NEW_NON_PORT"
    ],
    "lineActionRaw": "New line",
    "planTiers": [
@@ -390,7 +393,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.port_vs_non_port",
+    "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
     "planTiers.mid",
@@ -405,7 +408,9 @@
     "tiv": "$35",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
@@ -434,7 +439,7 @@
    "category": "EIP",
    "title": null,
    "lineActions": [
-    "NEW"
+    "NEW_NON_PORT"
    ],
    "lineActionRaw": "New line",
    "planTiers": [
@@ -492,7 +497,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.port_vs_non_port",
+    "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
     "planTiers.mid",
@@ -507,7 +512,9 @@
     "tiv": "$35",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
@@ -536,7 +543,7 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "NEW_NON_PORT"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -594,8 +601,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
     "planTiers.mid",
@@ -611,7 +617,9 @@
     "tiv": "$35 / $60 / $68 / $80 / $95 / $500",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
@@ -640,7 +648,7 @@
    "category": "EIP",
    "title": null,
    "lineActions": [
-    "NEW"
+    "NEW_NON_PORT"
    ],
    "lineActionRaw": "New line",
    "planTiers": [
@@ -698,7 +706,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.port_vs_non_port",
+    "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
     "planTiers.mid",
@@ -713,7 +721,9 @@
     "tiv": "$35",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
@@ -742,7 +752,7 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "NEW_NON_PORT"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -800,8 +810,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
     "planTiers.mid",
@@ -817,7 +826,9 @@
     "tiv": "$35 / $60 / $80 / $95",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
@@ -846,7 +857,7 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "NEW_NON_PORT"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -904,8 +915,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
     "planTiers.mid",
@@ -921,7 +931,9 @@
     "tiv": "$35 / $60 / $80 / $95",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
@@ -950,7 +962,7 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "NEW_NON_PORT"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -1008,8 +1020,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
     "planTiers.mid",
@@ -1025,7 +1036,9 @@
     "tiv": "$35 / $60 / $68 / $80 / $95 / $500",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
@@ -1054,7 +1067,7 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "NEW_NON_PORT"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -1112,8 +1125,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
     "planTiers.planNames",
@@ -1128,7 +1140,9 @@
     "tiv": "$35 / $60 / $95 / $200",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
@@ -1157,7 +1171,7 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "NEW_NON_PORT"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -1215,8 +1229,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
     "planTiers.planNames",
@@ -1231,7 +1244,9 @@
     "tiv": "$200",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
@@ -1260,7 +1275,7 @@
    "category": "EIP",
    "title": null,
    "lineActions": [
-    "NEW"
+    "NEW_NON_PORT"
    ],
    "lineActionRaw": "New line",
    "planTiers": [
@@ -1317,7 +1332,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.port_vs_non_port",
+    "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
     "planTiers.mid",
@@ -1332,7 +1347,9 @@
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
@@ -1361,7 +1378,7 @@
    "category": "EIP",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "NEW_NON_PORT"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -1419,8 +1436,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
     "planTiers.mid",
@@ -1435,7 +1451,9 @@
     "tiv": "$35",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
@@ -1464,7 +1482,7 @@
    "category": "EIP",
    "title": null,
    "lineActions": [
-    "NEW"
+    "NEW_NON_PORT"
    ],
    "lineActionRaw": "New line",
    "planTiers": [
@@ -1522,7 +1540,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.port_vs_non_port",
+    "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
     "planTiers.mid",
@@ -1537,7 +1555,9 @@
     "tiv": "$35",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
@@ -1566,7 +1586,7 @@
    "category": "EIP",
    "title": null,
    "lineActions": [
-    "NEW"
+    "NEW_NON_PORT"
    ],
    "lineActionRaw": "New line",
    "planTiers": [
@@ -1624,7 +1644,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.port_vs_non_port",
+    "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
     "planTiers.mid",
@@ -1639,7 +1659,9 @@
     "tiv": "$35 / $262",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
@@ -1668,7 +1690,7 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "NEW_NON_PORT"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -1726,8 +1748,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineActions.port_vs_non_port",
+    "lineActions.new_vs_aal",
     "lineCharge",
     "planTiers.low",
     "planTiers.planNames",
@@ -1742,7 +1763,9 @@
     "tiv": "$35 / $95",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct"
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "picksRequired": null
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
