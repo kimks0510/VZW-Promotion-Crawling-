@@ -121,3 +121,35 @@ rendering, and — when `jsonschema` is available — full validation against
   import: `public/data/internal-calendar.csv|json`에 파일을 넣으면 병합됨
   (템플릿 `docs/internal-calendar-template.csv`, 합성 예시만 포함).
   실제 내부 수치는 공유 브랜치에 커밋하지 말 것.
+
+## Exhaust integration (2026-12-19 investigations)
+
+- **Tier status** is explicit per record (`legacy.tierStatus` +
+  `unknownFields` suffixes): `filled` / `ineligible` (자격없음) /
+  `not_applicable` (해당없음: Verizon SIMPLE, T-Mobile
+  wearable/accessory, ETC) / `unknown` (미확인). Coverage denominators
+  exclude not_applicable; status counts ride in
+  `deep-promotions-status.json`.
+- **Verizon UPG BIC rotation** generalizes: EUP preselect returns the
+  sibling one tier below the entity's minimum (Ultimate-only -> Mid,
+  Plus+Ultimate -> Low). Ultimate-only Low and targeted CRM are
+  proven not public; they stay ineligible-sibling-unknown / unknown,
+  never estimated. Older-gen UPG T/I resolves via complementary
+  device-map entities, else classified ineligible (Medium).
+- **Public ETC/fee records** (`public_offers.py`) are parsed live each
+  run per carrier (switch, group/appreciation, autopay, bundles,
+  accessory, loyalty, fees); a parse failure omits the record.
+  One-time fees live in `legacy`, not monthly `lineCharge`
+  (T-Mobile's up-to-$35 device connection charge is the exception).
+- **T-Mobile** trade detection covers `Save: $X:` / any-condition
+  variants, anchors parse unconditionally, the canonical model comes
+  from the price parenthetical (never anchor text), and NEW-vs-AAL
+  stays unknown for single-line offers (terms do not separate them).
+- **AT&T** fetching is budget/robots/spacing-aware (<=15 GET/day,
+  >=2s, identifiable UA, max one spaced 403 retry, per-brand
+  preservation). Live collection works from some egress but not the
+  GitHub runner; the workflow leg stays preserve-on-403 until a
+  VM/residential runner is approved. `source.type` gains
+  `third_party_aggregator` (enum only; no aggregator data ingested).
+  AT&T Thanks/&More perks are app/account-only, not publicly
+  collectable.

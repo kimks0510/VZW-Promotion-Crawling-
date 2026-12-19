@@ -444,6 +444,7 @@
         "public_pdp",
         "public_grid",
         "public_terms",
+        "third_party_aggregator",
         "internal_calendar",
         "manual",
         "unknown"

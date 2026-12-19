@@ -159,7 +159,9 @@ class LegacyDeepTests(unittest.TestCase):
             "observed": "2026-01-01", "confidence": "High"}]}
         (rec,) = legacy_records(snap, "AT&T")
         self.assertEqual(rec["lineActions"], ["UNKNOWN"])
-        self.assertIn("planTiers.planNames", rec["unknownFields"])
+        # AT&T 2.0 tier plan names are evidenced now (Premium/Extra/Value).
+        self.assertNotIn("planTiers.planNames", rec["unknownFields"])
+        self.assertEqual(rec["planTiers"][0]["planNames"], ["AT&T Premium 2.0"])
 
     def test_report_rendering_marks_unknown(self):
         records, _ = verizon_records(PAYLOAD, "2026-01-01")
