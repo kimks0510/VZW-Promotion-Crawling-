@@ -56,9 +56,12 @@ CARRIER_TIER_PLANS = {
     "Verizon": {1: ("High", ["Unlimited Ultimate"]),
                 2: ("Mid", ["Unlimited Plus"]),
                 3: ("Low", ["Unlimited Welcome"])},
-    "T-Mobile": {1: ("High", ["Experience Beyond"]),
-                 2: ("Mid", ["Experience More"]),
-                 3: ("Low", ["Essentials"])},
+    # T-Mix replaced Experience Beyond/More/Essentials (late Oct 2026):
+    # Loaded $95+/3 Picks, More $75+/2 Picks, Standard $55+/1 Pick.
+    # Saver $45 sits outside the ladder (like Verizon Simplicity).
+    "T-Mobile": {1: ("High", ["T-Mix Loaded"]),
+                 2: ("Mid", ["T-Mix More"]),
+                 3: ("Low", ["T-Mix Standard"])},
     # AT&T tier plan names are not evidenced in the public snapshot.
     "AT&T": {1: ("High", []), 2: ("Mid", []), 3: ("Low", [])},
 }
@@ -68,8 +71,10 @@ PROMO_CATEGORY = {"TRADEIN_PROMO": "T/I", "BIC": "EIP", "SIMPLE": "EIP",
 # Fields no public source states; always unknown in this collector.
 # startDate/endDate are site-stated dates only; the promotion period is
 # derived from daily-run observation (observedPeriod), not a gap item.
-ALWAYS_UNKNOWN = ["lineCharge", "followUp", "crm",
-                  "lineActions.port_vs_non_port"]
+# lineCharge/followUp/crm are internal-calendar fields (see
+# internal_calendar.py); public collection leaves them unknown and the
+# import merge fills them when the user drops an internal file in.
+ALWAYS_UNKNOWN = ["lineCharge", "followUp", "crm"]
 
 
 def utc_today() -> str:
@@ -147,6 +152,19 @@ def verizon_records(payload: dict, observed: str) -> tuple[list[dict], list[dict
             tiers, unknown = _verizon_plan_tiers(promo, credit, monthly)
             flows = promo.get("eligibleFlows") or []
             actions = [FLOW_ACTION[f] for f in flows if f in FLOW_ACTION] or ["UNKNOWN"]
+            if promo.get("isPortInRestricted") is False:
+                # No device-credit port split exists publicly (696/696
+                # promos unrestricted): Port and Non-Port are the same
+                # amount, so both actions are stated, not unknown.
+                expanded = []
+                for action in actions:
+                    if action == "NEW":
+                        expanded += ["NEW_PORT", "NEW_NON_PORT"]
+                    elif action == "AAL":
+                        expanded += ["AAL_PORT", "AAL_NON_PORT"]
+                    else:
+                        expanded.append(action)
+                actions = expanded
             if actions == ["UNKNOWN"]:
                 unknown.append("lineActions")
             badge_msg = (promo.get("promoBadgeMessages") or [{}])[0]
@@ -209,6 +227,10 @@ def verizon_records(payload: dict, observed: str) -> tuple[list[dict], list[dict
                            "eligibleFlows": flows,
                            "storage": product.get("skuStorage"),
                            "productId": product.get("productId"),
+                           "sedOfferId": promo.get("sedOfferId"),
+                           "isPortInRestricted": promo.get("isPortInRestricted"),
+                           "canonicalUrl": product.get("canonicalUrl"),
+                           "sorId": product.get("defaultSkuId"),
                            "defaultSkuId": product.get("defaultObjSkuId")},
             })
     return records, skipped
@@ -273,32 +295,98 @@ def group_entities(records: list[dict]) -> list[dict]:
 _DATE_RE = re.compile(r"\b(?:through|ends?|until)\s+(\d{1,2})/(\d{1,2})/(\d{4})\b", re.I)
 
 
-def _legacy_line_actions(promo: dict) -> tuple[list[str], list[str]]:
-    """Line action from the collector's field, else strict terms phrases.
+def _legacy_line_actions(promo: dict, carrier: str = "") -> tuple[list[str], list[str]]:
+    """Line action from requirement phrasing in the full-terms text.
 
-    Detail-modal boilerplate mentions "upgrade fee" / "early upgrade may
-    stop credits" on nearly every offer, so a bare "upgrade" match would
-    mislabel everything UPG; only requirement phrasing counts.
+    Boilerplate ("upgrade fee", "early upgrade may stop credits") appears
+    on nearly every offer, so only requirement phrasing counts. Trade-in
+    with no new-line wording is an existing-line upgrade (flagged as
+    inference in eligibilityNotes by the caller via legacy flag).
     """
     field = str(promo.get("lineAction") or "").lower()
     text = " ".join(str(promo.get(k) or "") for k in
                     ("headline", "rawText", "detailText")).lower()
     actions, unknown = [], []
-    if "port-in" in field or re.search(r"port-in required", text):
+    port = "port-in" in text and bool(re.search(
+        r"port-in\s*(?:\(|required|from|your)", text))
+    new_line = bool(re.search(r"new (?:voice )?line", text)) or "new line" in field
+    if port and new_line:
         actions.append("NEW_PORT")
-    if "upgrade" in field or re.search(
-            r"upgrade (?:required|an existing|your existing)", text):
-        actions.append("UPG")
-    if re.search(r"add a (?:new )?line", text):
+    elif re.search(r"add a (?:new )?line", text):
         actions.append("AAL")
-    if not actions and ("new line" in field or re.search(
-            r"(?:requires?|qualifying credit,) new line|new line (?:required|req|offer)"
-            r"|with new line", text)):
-        actions.append("NEW")
-        unknown.append("lineActions.port_vs_non_port")
+    elif new_line:
+        # Terms say "new voice line" for both brand-new and add-a-line;
+        # port is not required, so Non-Port is stated, NEW-vs-AAL is not.
+        actions.append("NEW_NON_PORT")
+        unknown.append("lineActions.new_vs_aal")
+    if re.search(r"eligible upgrade|upgrade (?:required|an existing|your existing)", text) \
+            or field == "upgrade":
+        actions.append("UPG")
+    trade_text = bool(re.search(r"with trade\b|trade in an eligible", text))
+    if not actions and (promo.get("tradeIn") or trade_text) and carrier == "T-Mobile":
+        actions.append("UPG")
+        unknown.append("lineActions.upg_inferred_from_trade_only")
     if not actions:
         actions, unknown = ["UNKNOWN"], ["lineActions"]
     return actions, unknown
+
+
+_THRESHOLD_RE = re.compile(r"\$(\d+)\+/mo\.? plan", re.I)
+_PICKS_RE = re.compile(r"requires? (\d+) picks", re.I)
+_ANCHOR_RE = re.compile(
+    r"Save:?\s*\$([\d,]+(?:\.\d{2})?):\s*([A-Za-z0-9][A-Za-z0-9 ]*?)"
+    r"(?:\s*/|\)|$)", re.I)
+
+
+def _tmobile_tiers(promo: dict, unknown: list[str]) -> list[dict]:
+    """T-Mix ladder from the plan-price threshold in the terms.
+
+    $95+ = Loaded only, $75+ = More+Loaded, $55+ = all three, same
+    advertised amount for every qualifying tier. A tier below the
+    threshold is ineligible for that offer (자격없음), not 미확인 --
+    no reduced lower-tier amount is published. Picks are separate
+    (pool grows with line count; Picks != tier).
+    """
+    text = " ".join(str(promo.get(k) or "") for k in
+                    ("headline", "rawText", "detailText"))
+    match = _THRESHOLD_RE.search(text)
+    if match and int(match.group(1)) not in (55, 75, 95):
+        match = None  # legacy/other threshold: keep snapshot ladder
+    ladder = promo.get("tierLadder") or {}
+    tiers = []
+    for tier, key in ((1, "high"), (2, "mid"), (3, "low")):
+        label, names = CARRIER_TIER_PLANS["T-Mobile"][tier]
+        monthly = ladder.get(key)
+        if match:
+            threshold = int(match.group(1))
+            qualifies = threshold <= {1: 95, 2: 75, 3: 55}[tier]
+            monthly = promo.get("monthly") if qualifies else None
+            if not qualifies:
+                unknown.append(f"planTiers.{label.lower()}(ineligible-below-threshold)")
+        elif monthly is None:
+            unknown.append(f"planTiers.{label.lower()}")
+        tiers.append({"tier": tier, "label": label, "planNames": names,
+                      "credit": promo.get("credit") if monthly is not None else None,
+                      "monthly": monthly})
+    return tiers
+
+
+def _trade_anchors(promo: dict) -> list[dict]:
+    """Structured anchor amounts from terms ("Save $X: <device>").
+
+    T-Mobile's split is flagship-vs-budget, not a generation cut, so
+    anchors are recorded as-is; no N-4/N-5 tiers are fabricated.
+    """
+    text = " ".join(str(promo.get(k) or "") for k in ("rawText", "detailText"))
+    anchors, seen = [], set()
+    for amount, device in _ANCHOR_RE.findall(text):
+        device = device.strip()
+        key = (amount, device.lower())
+        if device and key not in seen:
+            seen.add(key)
+            anchors.append({"device": device,
+                            "credit": float(amount.replace(",", ""))})
+    return anchors[:6]
 
 
 def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
@@ -308,17 +396,20 @@ def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
     records = []
     for promo in snapshot.get("promotions") or []:
         category = {"Trade-in": "T/I", "EIP": "EIP"}.get(promo.get("mechanic"), "ETC")
-        actions, unknown = _legacy_line_actions(promo)
-        ladder = promo.get("tierLadder") or {}
-        tiers = []
-        for tier, key in ((1, "high"), (2, "mid"), (3, "low")):
-            label, names = CARRIER_TIER_PLANS[carrier][tier]
-            monthly = ladder.get(key)
-            tiers.append({"tier": tier, "label": label, "planNames": names,
-                          "credit": promo.get("credit") if monthly is not None else None,
-                          "monthly": monthly})
-            if monthly is None:
-                unknown.append(f"planTiers.{label.lower()}")
+        actions, unknown = _legacy_line_actions(promo, carrier)
+        if carrier == "T-Mobile":
+            tiers = _tmobile_tiers(promo, unknown)
+        else:
+            ladder = promo.get("tierLadder") or {}
+            tiers = []
+            for tier, key in ((1, "high"), (2, "mid"), (3, "low")):
+                label, names = CARRIER_TIER_PLANS[carrier][tier]
+                monthly = ladder.get(key)
+                tiers.append({"tier": tier, "label": label, "planNames": names,
+                              "credit": promo.get("credit") if monthly is not None else None,
+                              "monthly": monthly})
+                if monthly is None:
+                    unknown.append(f"planTiers.{label.lower()}")
         if carrier == "AT&T":
             unknown.append("planTiers.planNames")
         end_date = None
@@ -326,10 +417,25 @@ def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
                                 + " " + str(promo.get("detailText") or ""))
         if match:
             end_date = f"{match.group(3)}-{int(match.group(1)):02d}-{int(match.group(2)):02d}"
-        unknown += [f for f in ALWAYS_UNKNOWN
-                    if not (f == "lineActions.port_vs_non_port"
-                            and "NEW_PORT" in actions)]
-        if category == "T/I":
+        unknown += ALWAYS_UNKNOWN
+        anchors = _trade_anchors(promo) if category == "T/I" else []
+        generation_tiers = []
+        if anchors:
+            # Anchor tiers: full-anchor vs reduced-anchor devices, amounts
+            # as stated in terms (High tier; lower tiers share the offer
+            # amount only where the plan threshold qualifies them).
+            by_amount: dict[float, list[str]] = {}
+            for anchor in anchors:
+                by_amount.setdefault(anchor["credit"], []).append(anchor["device"])
+            for idx, amount in enumerate(sorted(by_amount, reverse=True)):
+                generation_tiers.append({
+                    "label": f"Tier{idx + 1}",
+                    "generationRule": ("full-anchor device" if idx == 0
+                                       else "reduced-anchor device"),
+                    "eligibleDevices": sorted(by_amount[amount]),
+                    "amountsByPlanTier": [amount, None, None],
+                    "amountUnit": "credit_total"})
+        elif category == "T/I":
             unknown.append("tradeIn.generationTiers")
         notes = [x for x in [
             promo.get("plan"),
@@ -356,7 +462,7 @@ def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
             "termMonths": promo.get("term"),
             "tradeIn": {"required": bool(promo.get("tradeIn")),
                         "anyCondition": promo.get("anyCondition"),
-                        "generationTiers": []},
+                        "generationTiers": generation_tiers},
             "startDate": None, "endDate": end_date, "endDateUndetermined": False,
             "followUp": None, "crm": None, "lineCharge": None,
             "eligibilityNotes": notes,
@@ -369,9 +475,13 @@ def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
             "rawText": promo.get("rawText"),
             "evidence": None,
             "unknownFields": sorted(set(unknown)),
-            "legacy": {k: promo.get(k) for k in
-                       ("offerId", "mechanic", "plan", "lineAction", "headline",
-                        "tiv", "eligibleGenerations", "portIn", "status")},
+            "legacy": {**{k: promo.get(k) for k in
+                          ("offerId", "mechanic", "plan", "lineAction", "headline",
+                           "tiv", "eligibleGenerations", "portIn", "status")},
+                       "tradeInAnchors": anchors,
+                       "picksRequired": (int(m.group(1)) if (m := _PICKS_RE.search(
+                           " ".join(str(promo.get(k) or "") for k in
+                                    ("rawText", "detailText")))) else None)},
         })
     return records
 
@@ -616,3 +726,172 @@ def render_report(records: list[dict], carrier: str, model: str,
     lines.append("")
     lines.append(f"출처: {source_label}")
     return "\n".join(lines) + "\n"
+
+
+# ------------------------------------------------- Verizon prospect enrich
+
+def _monthly_from_credit(retail, credit, term):
+    if retail is None or credit is None or not term:
+        return None
+    # Verizon floors the monthly to the cent ($199.99/36 -> $5.55).
+    import math
+    return math.floor(max(0.0, float(retail) - float(credit))
+                      / int(term) * 100) / 100
+
+
+def enrich_verizon(records: list[dict], session=None) -> dict:
+    """Fill Mid/Low tiers, generation tiers, UPG Mid via prospect APIs.
+
+    Failure-isolated per model: any endpoint failure leaves that model's
+    Grid-only record as-is. Returns enrichment stats for the status file.
+    """
+    from . import verizon_prospect as vp
+
+    stats = {"modelsEnriched": 0, "ladders": 0, "generationTierRecords": 0,
+             "upgMidFilled": 0, "failures": 0}
+    if session is None:
+        session = vp.ProspectSession()
+    if not session.seeded:
+        stats["failures"] += 1
+        return stats
+    by_model: dict[str, list[dict]] = defaultdict(list)
+    for rec in records:
+        by_model[rec["headlineModel"]].append(rec)
+    # Parallel per model (own cookie-jar session per worker); sequential
+    # prospect calls for ~109 models would take several minutes.
+    from concurrent.futures import ThreadPoolExecutor
+    import threading
+    lock = threading.Lock()
+    device_map_cache: dict[str, dict | None] = {}
+
+    def work(group):
+        worker_session = vp.ProspectSession()
+        if not worker_session.seeded:
+            with lock:
+                stats["failures"] += 1
+            return
+        local = {"ladders": 0, "generationTierRecords": 0, "upgMidFilled": 0}
+        try:
+            _enrich_model(group, worker_session, vp, local, device_map_cache)
+            with lock:
+                stats["modelsEnriched"] += 1
+                for key in local:
+                    stats[key] += local[key]
+        except Exception:
+            with lock:
+                stats["failures"] += 1
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(work, by_model.values()))
+    return stats
+
+
+def _enrich_model(group, session, vp, stats, device_map_cache) -> None:
+    ladders: dict[str, dict] = {}
+    for promo_type, category in (("BIC", "EIP"), ("TRADEIN_PROMO", "T/I")):
+        seed = next((r for r in group if r["category"] == category
+                     and (r.get("legacy") or {}).get("promoType") == promo_type
+                     and "NEW_PORT" in r["lineActions"]), None)
+        if seed is None:
+            continue
+        legacy = seed["legacy"]
+        ladder = vp.plan_ladder(
+            session, model_name=group[0]["headlineModel"],
+            brand=group[0]["brand"], sor_id=legacy.get("sorId") or "",
+            promo_type=promo_type, promotion_id=legacy.get("promotionId") or "",
+            sed_offer_id=legacy.get("sedOfferId") or "")
+        if ladder:
+            ladders[promo_type] = ladder
+            stats["ladders"] += 1
+    canonical = (group[0].get("legacy") or {}).get("canonicalUrl") or ""
+    seo_cache: list[dict] | None = None
+    for rec in group:
+        legacy = rec.get("legacy") or {}
+        promo_type = legacy.get("promoType")
+        ladder = ladders.get(promo_type)
+        if ladder and "NEW_PORT" in rec["lineActions"]:
+            for tier in rec["planTiers"]:
+                hit = ladder.get(tier["tier"])
+                if hit:
+                    tier["credit"] = hit["credit"]
+                    tier["monthly"] = _monthly_from_credit(
+                        rec.get("retail"), hit["credit"], rec.get("termMonths"))
+                    rec["unknownFields"] = [
+                        u for u in rec["unknownFields"]
+                        if u != f"planTiers.{tier['label'].lower()}"]
+            rec["eligibilityNotes"].append(
+                "plan-tier ladder via prospect getEligiblePlanPricePromotions "
+                f"({promo_type} NEW/AAL)")
+        if rec["category"] == "T/I":
+            marketing = str((legacy.get("campaignIds") or [""])[0])
+            flow = "EUP" if rec["lineActions"] == ["UPG"] else "NSE"
+            cache_key = f"{marketing}:{flow}"
+            if cache_key not in device_map_cache:
+                device_map_cache[cache_key] = vp.tradein_device_map(
+                    session, marketing_id=marketing,
+                    promotion_id=legacy.get("promotionId") or "",
+                    sku_id=legacy.get("defaultSkuId") or "", flow=flow)
+            device_map = device_map_cache[cache_key]
+            if device_map:
+                older = None
+                if flow == "NSE" and canonical:
+                    if seo_cache is None:
+                        seo_cache = vp.seo_promos(session, canonical)
+                    older = vp.older_tier_amounts(
+                        seo_cache, max(device_map.values())) or None
+                tiers = vp.generation_tiers(
+                    device_map, ladders.get("TRADEIN_PROMO")
+                    if flow == "NSE" else None, older)
+                if tiers:
+                    rec["tradeIn"]["generationTiers"] = tiers
+                    rec["unknownFields"] = [
+                        u for u in rec["unknownFields"]
+                        if u != "tradeIn.generationTiers"]
+                    stats["generationTierRecords"] += 1
+                    if flow == "EUP":
+                        rec["eligibilityNotes"].append(
+                            "UPG trade-in: only newer-generation devices are "
+                            "eligible in the public device map; older-gen "
+                            "UPG amount is not published (미확인)")
+                        if "tradeIn.generationTiers.olderUpgAmount" not in rec["unknownFields"]:
+                            rec["unknownFields"].append(
+                                "tradeIn.generationTiers.olderUpgAmount")
+        if (promo_type == "BIC" and rec["lineActions"] == ["UPG"]
+                and canonical):
+            mid = vp.upg_bic_mid(session, canonical,
+                                 legacy.get("sedOfferId") or "")
+            if mid is not None:
+                for tier in rec["planTiers"]:
+                    if tier["tier"] == 2:
+                        tier["credit"] = mid
+                        tier["monthly"] = _monthly_from_credit(
+                            rec.get("retail"), mid, rec.get("termMonths"))
+                rec["unknownFields"] = [
+                    u for u in rec["unknownFields"] if u != "planTiers.mid"]
+                rec["eligibilityNotes"].append(
+                    "UPG Mid via getSeoDetails EUP preselect rotation; "
+                    "UPG Low not on any public route (미확인)")
+                stats["upgMidFilled"] += 1
+
+
+def coverage(records: list[dict]) -> dict:
+    """Gap coverage counts for status/PR reporting."""
+    def filled_tier(tier_no):
+        return sum(1 for r in records for t in r.get("planTiers") or []
+                   if t["tier"] == tier_no and t.get("credit") is not None)
+    return {
+        "records": len(records),
+        "planTierCreditFilled": {label: filled_tier(n) for n, label in
+                                 ((1, "high"), (2, "mid"), (3, "low"))},
+        "generationTiersFilled": sum(
+            1 for r in records if (r.get("tradeIn") or {}).get("generationTiers")),
+        "lineActionKnown": sum(
+            1 for r in records if r.get("lineActions") != ["UNKNOWN"]),
+        "portSplitKnown": sum(
+            1 for r in records if any(a.endswith(("_PORT", "_NON_PORT"))
+                                      for a in r.get("lineActions") or [])),
+        "crmFilled": sum(1 for r in records if r.get("crm")),
+        "followUpFilled": sum(1 for r in records if r.get("followUp")),
+        "lineChargeFilled": sum(
+            1 for r in records if r.get("lineCharge") is not None),
+    }

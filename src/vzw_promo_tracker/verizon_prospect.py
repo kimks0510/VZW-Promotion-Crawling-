@@ -1,0 +1,301 @@
+"""Verizon public prospect (``nse``) endpoints: plan-tier ladders,
+trade-in generation tiers, UPG Mid amounts, port/BYOD plan offers.
+
+Discovered 2026-12-19 in Verizon's own public JS bundles; these are the
+site's prospect (not-logged-in) endpoints. No login, no personal info,
+no block bypass: one plain GET of a public PDP seeds a cookie jar (the
+endpoints hang without session cookies), then POSTs carry the site's
+own ``channelId: VZW-DOTCOM`` header. Every call is failure-isolated --
+a blocked/failed endpoint leaves the Grid-only record untouched.
+
+What this fills (evidence: workspace research 2026-12-19):
+  * NEW/AAL High/Mid/Low credits per model x promoType via
+    getEligiblePlanPricePromotions (S26 Ultra BIC 1200/1020/840,
+    T/I 1200/1200/840). The tier ladder is separate promo entities
+    with nested plan eligibility, which is why Grid allPromotions
+    (prioritized variant only) missed Mid/Low.
+  * Trade-in generation tiers via getTradeinDiscountDetails: exact
+    per-device amounts (446 devices for S26 Ultra NEW: 73 @ $1,200,
+    373 @ $600). Older-generation per-plan amounts come from the
+    getSeoDetails promo entities (Welcome older = $420 etc.).
+  * UPG BIC Mid via getSeoDetails flow=EUP preselect rotation
+    (S26 Ultra Mid $720). UPG Low and older-gen UPG T/I amounts are
+    not on any public route found; they stay 미확인.
+  * Port vs Non-Port: every Grid promo carries
+    ``isPortInRestricted=false`` -- there is no device-credit port
+    split to collect; NEW = NEW Port = NEW Non-Port at the same
+    amount. Port value is plan-level: $15/mo switch discount
+    (port-in required), parsed from the public BYOD page fine print
+    and emitted as a BYOD_PLUS plan offer record.
+"""
+from __future__ import annotations
+
+import http.cookiejar
+import json
+import re
+import urllib.request
+from urllib.error import HTTPError
+
+BASE = "https://www.verizon.com"
+PROSPECT = f"{BASE}/soe/digital/prospect"
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
+PLAN_ID_TIER = {74500: 1, 69185: 1, 63217: 2, 63215: 3}
+TIER_PLAN_ID = {1: 74500, 2: 63217, 3: 63215}
+
+
+class ProspectSession:
+    """Cookie-jar session seeded from one public page GET."""
+
+    def __init__(self, seed_url: str = f"{BASE}/smartphones/"):
+        self.jar = http.cookiejar.CookieJar()
+        self.opener = urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(self.jar))
+        self.seeded = False
+        try:
+            req = urllib.request.Request(seed_url, headers={"User-Agent": UA})
+            with self.opener.open(req, timeout=60) as resp:
+                resp.read(4096)
+            self.seeded = True
+        except Exception:
+            self.seeded = False
+
+    def post(self, path: str, payload: dict, referer: str = BASE + "/"):
+        """Return parsed JSON or None (failure-isolated, never bypass)."""
+        if not self.seeded:
+            return None
+        req = urllib.request.Request(
+            PROSPECT + path, data=json.dumps(payload).encode(),
+            headers={"User-Agent": UA, "Content-Type": "application/json",
+                     "Accept": "application/json", "channelId": "VZW-DOTCOM",
+                     "Referer": referer})
+        try:
+            with self.opener.open(req, timeout=60) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except (HTTPError, Exception):
+            return None
+
+    def get_text(self, url: str) -> str | None:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with self.opener.open(req, timeout=60) as resp:
+                return resp.read().decode("utf-8", "replace")
+        except Exception:
+            return None
+
+
+def plan_ladder(session: ProspectSession, *, model_name: str, brand: str,
+                sor_id: str, promo_type: str, promotion_id: str,
+                sed_offer_id: str) -> dict[int, dict] | None:
+    """NEW/AAL High/Mid/Low credits for one model x promoType (BIC/TRADEIN).
+
+    Returns {tier: {credit, promotionId}} or None on failure.
+    """
+    payload = {
+        "planPromotionRequest": {
+            "pageId": "Plan", "isNgdFlow": True, "modelName": model_name,
+            "brandName": brand,
+            "devicePromotion": [{
+                "preselectOfferId": None, "sorId": sor_id,
+                "deviceName": f"{brand} {model_name}",
+                "promotionType": promo_type,
+                "promoIntent": [{"promotionId": promotion_id,
+                                 "offerId": str(sed_offer_id),
+                                 "choiceOffer": False,
+                                 "strategicOffer": False}],
+                "flowType": "NSE", "promotionId": promotion_id}]},
+        "planPriceRequestData": {"selectedMtnPlanId": "", "lines": [{
+            "mtn": "newLine1",
+            "plansInfo": [{"planId": pid, "spoList": []}
+                          for pid in (74500, 63217, 63215)]}]},
+        "isCheckPlanRecommendation": True, "flowName": "NSE"}
+    data = session.post(
+        "/plansservice/nse/getEligiblePlanPricePromotions", payload)
+    eligible = (data or {}).get("eligiblePlanPromotions") or {}
+    ladder = {}
+    for plan_id, promo in eligible.items():
+        tier = PLAN_ID_TIER.get(int(plan_id))
+        if tier and promo.get("discountAmount") is not None:
+            ladder[tier] = {"credit": float(promo["discountAmount"]),
+                            "promotionId": promo.get("promotionId")}
+    return ladder or None
+
+
+def tradein_device_map(session: ProspectSession, *, marketing_id: str,
+                       promotion_id: str, sku_id: str,
+                       flow: str = "NSE") -> dict[str, float] | None:
+    """Exact per-device trade-in credit for one marketingId."""
+    data = session.post(
+        "/tradeinservice/tradein/nse/getTradeinDiscountDetails",
+        {"pageId": "PDP", "flow": flow, "tradeinMarketingId": str(marketing_id),
+         "promotionId": promotion_id, "skuId": sku_id})
+    devices = ((data or {}).get("data") or {}).get("allTradeinDiscountDevices")
+    if not devices:
+        return None
+    field = "eupDiscountPrice" if flow == "EUP" else "aalDiscountPrice"
+    return {name: float(amounts.get(field) or 0)
+            for name, amounts in devices.items()
+            if float(amounts.get(field) or 0) > 0} or None
+
+
+def generation_tiers(device_map: dict[str, float],
+                     ladder: dict[int, dict] | None,
+                     older_by_tier: dict[int, float] | None = None) -> list[dict]:
+    """Device map -> generation tiers with per-plan-tier amounts.
+
+    Newer tier amount per plan = the plan ladder; older tier amount per
+    plan comes from getSeoDetails entities when available, else the
+    device-map amount at High with other tiers null (never scaled by
+    guesswork).
+    """
+    amounts = sorted(set(device_map.values()), reverse=True)
+    if not amounts:
+        return []
+    tiers = []
+    for idx, amount in enumerate(amounts):
+        devices = sorted(n for n, a in device_map.items() if a == amount)
+        if idx == 0 and ladder:
+            by_plan = [ladder.get(t, {}).get("credit") for t in (1, 2, 3)]
+        elif older_by_tier:
+            by_plan = [older_by_tier.get(t) for t in (1, 2, 3)]
+        else:
+            by_plan = [amount, None, None]
+        tiers.append({
+            "label": f"Tier{idx + 1}",
+            "generationRule": ("newer generation (full credit)" if idx == 0
+                               else "older generation (reduced credit)"),
+            "eligibleDevices": devices,
+            "amountsByPlanTier": by_plan,
+            "amountUnit": "credit_total"})
+    return tiers
+
+
+def seo_promos(session: ProspectSession, canonical_url: str,
+               flow: str = "NSE", preselect_sed: str = "") -> list[dict]:
+    """allPromotions incl. hidden tier/generation variants (getSeoDetails)."""
+    data = session.post(
+        "/browseservice/nse/getSeoDetails",
+        {"data": {"seoUrlName": "/" + canonical_url.strip("/") + "/",
+                  "lightweightApi": False, "flow": flow,
+                  "isPromoPreSelectFlow": bool(preselect_sed),
+                  "selectedOfferId": str(preselect_sed or ""),
+                  "iconicFlags": {"retrieveWishList": True}}},
+        referer=f"{BASE}/{canonical_url.strip('/')}/")
+    if not data:
+        return []
+    found: list[dict] = []
+
+    def walk(node):
+        if isinstance(node, dict):
+            if node.get("promotionId") and node.get("promoType"):
+                found.append(node)
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    walk(data)
+    best: dict[str, dict] = {}
+    for promo in found:
+        current = best.get(promo["promotionId"])
+        # Badge stubs share the promotionId; keep the richest object.
+        if current is None or (current.get("discAmount") is None
+                               and promo.get("discAmount") is not None):
+            best[promo["promotionId"]] = promo
+    return list(best.values())
+
+
+def older_tier_amounts(seo: list[dict], newer_credit: float) -> dict[int, float]:
+    """Older-generation T/I amount per plan tier from SEO promo entities."""
+    # Per eligibility group, newer and older entities coexist (e.g.
+    # Welcome+ $840 newer / $420 older; Plus+Ult $1,200 / $600). The
+    # older amount is the group minimum, only when a distinct newer
+    # amount also exists in that group.
+    groups: dict[int, set[float]] = {2: set(), 3: set()}
+    for promo in seo:
+        if promo.get("promoType") != "TRADEIN_PROMO":
+            continue
+        amount = promo.get("discAmount")
+        if amount is None:
+            continue
+        tiers = {PLAN_ID_TIER[int(p)] for p in promo.get("planIds") or []
+                 if int(p) in PLAN_ID_TIER}
+        if 3 in tiers:
+            groups[3].add(float(amount))
+        elif 2 in tiers:
+            groups[2].add(float(amount))
+    older: dict[int, float] = {}
+    if len(groups[3]) > 1:
+        older[3] = min(groups[3])
+    if len(groups[2]) > 1:
+        older[2] = older[1] = min(groups[2])
+    return older
+
+
+def upg_bic_mid(session: ProspectSession, canonical_url: str,
+                upg_sed_offer_id: str) -> float | None:
+    """UPG BIC Mid credit via EUP preselect rotation (Low: not public)."""
+    for promo in seo_promos(session, canonical_url, flow="EUP",
+                            preselect_sed=upg_sed_offer_id):
+        if promo.get("promoType") != "BIC":
+            continue
+        tiers = {PLAN_ID_TIER[int(p)] for p in promo.get("planIds") or []
+                 if int(p) in PLAN_ID_TIER}
+        flows = promo.get("eligibleFlows") or []
+        upgrade = "EUP" in flows or "Upgrade" in str(promo.get("lineRequired") or "")
+        if 2 in tiers and 3 not in tiers and upgrade and promo.get("discAmount"):
+            return float(promo["discAmount"])
+    return None
+
+
+_SWITCH_RE = re.compile(r"\$(\d+(?:\.\d+)?)/mo\.?\s*switch discount", re.I)
+_BYOD_PRICE_RE = re.compile(r"\$(\d+(?:\.\d+)?)/month per line", re.I)
+
+
+def byod_plan_offer(session: ProspectSession, observed: str) -> dict | None:
+    """BYOD+/port-in plan-level offer parsed from public BYOD fine print."""
+    text = session.get_text(f"{BASE}/bring-your-own-device/")
+    if not text:
+        return None
+    plain = re.sub(r"<[^>]+>", " ", text)
+    switch = _SWITCH_RE.search(plain)
+    if not switch:
+        return None
+    price = _BYOD_PRICE_RE.search(plain)
+    return {
+        "id": "verizon-byod-switch-discount",
+        "carrier": "Verizon", "brand": "Verizon",
+        "queryModels": ["BYOD (bring your own device)"],
+        "headlineModel": "BYOD (bring your own device)",
+        "benefitModel": "Simplicity Plan (BYOD)",
+        "benefitType": "discount", "category": "ETC",
+        "title": "BYOD+ switch discount",
+        "lineActions": ["BYOD_PLUS", "NEW_PORT"],
+        "lineActionRaw": "BYOD + port-in (switch discount requires "
+                         "smartphone line port-in)",
+        "planTiers": [],
+        "headlineCredit": None,
+        "headlineMonthly": float(price.group(1)) if price else None,
+        "retail": None, "termMonths": None,
+        "tradeIn": {"required": False, "anyCondition": None,
+                    "generationTiers": []},
+        "startDate": None, "endDate": None, "endDateUndetermined": False,
+        "followUp": None, "crm": None,
+        "lineCharge": float(switch.group(1)),
+        "eligibilityNotes": [
+            f"${switch.group(1)}/mo switch discount requires smartphone "
+            "line port-in (excludes Verizon Prepaid) or eligible carrier "
+            "bill within 45 days; Simplicity Plan BYOD pricing after "
+            "AutoPay + switch discount (public BYOD page fine print). "
+            "No separate BYOD+ device credit is published; device promos "
+            "carry isPortInRestricted=false (Port = Non-Port amount)."],
+        "source": {"type": "public_terms",
+                   "url": f"{BASE}/bring-your-own-device/",
+                   "label": "Verizon BYOD page fine print"},
+        "observedDate": observed, "confidence": "High",
+        "rawText": None, "evidence": None,
+        "unknownFields": ["followUp", "crm"],
+        "legacy": {"promotionId": "byod-switch-discount",
+                   "promoType": "BYOD_PLAN"},
+    }

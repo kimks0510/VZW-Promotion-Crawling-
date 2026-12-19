@@ -23,7 +23,7 @@ PRICE_MODEL_PATTERN = re.compile(r"\$([\d,]+(?:\.\d{2})?)\s*.\s*([A-Za-z][A-Za-z
 # so "Up to" must be optional or plain-form offers parse as zero credit.
 CREDIT_PATTERN = re.compile(r"(?:Up to )?\$([\d,]+(?:\.\d{2})?) via bill credits", re.I)
 PLAN_PATTERN = re.compile(r"\$(\d+)\+/mo\.? plan", re.I)
-TRADE_IN_SAVE_PATTERN = re.compile(r"Save \$([\d,]+(?:\.\d{2})?):\s*([A-Za-z0-9 ]+?)(?:\s*/|\)|$)", re.I)
+TRADE_IN_SAVE_PATTERN = re.compile(r"Save:?\s*\$([\d,]+(?:\.\d{2})?):\s*([A-Za-z0-9 ]+?)(?:\s*/|\)|$)", re.I)
 # The credit term is stated on the offer card ("With 36 monthly bill
 # credits", sometimes "With up to 36 monthly bill credits"), not in the
 # detail modal. Parse it from the card/headline text; fall back to the
@@ -38,13 +38,23 @@ TERM_MONTHS = 24
 # unverified rather than assumed.
 QUALIFYING_SECTION_PATTERN = re.compile(r"^(.*?)Better Value", re.I | re.S)
 TIER_NAME_PATTERN = {
-    "low": re.compile(r"\bEssentials\b|\bGo5G\b(?!\s*Next)", re.I),
-    "mid": re.compile(r"Experience More", re.I),
-    "high": re.compile(r"Experience Beyond", re.I),
+    "low": re.compile(r"T-Mix Standard|\bEssentials\b|\bGo5G\b(?!\s*Next)", re.I),
+    "mid": re.compile(r"T-Mix More|Experience More", re.I),
+    "high": re.compile(r"T-Mix Loaded|Experience Beyond", re.I),
 }
+# Current ladder is T-Mix: Loaded $95+/3 Picks, More $75+/2, Standard
+# $55+/1 (Saver $45 outside). Terms state a minimum plan price; every
+# tier at/above it qualifies at the same advertised amount, tiers below
+# are ineligible (no reduced amount is published).
+TIER_THRESHOLD = {"high": 95, "mid": 75, "low": 55}
 
 
 def qualifying_tiers(detail_text: str) -> set[str]:
+    plan_match = PLAN_PATTERN.search(detail_text)
+    if plan_match and int(plan_match.group(1)) in TIER_THRESHOLD.values():
+        threshold = int(plan_match.group(1))
+        return {tier for tier, price in TIER_THRESHOLD.items()
+                if threshold <= price}
     match = QUALIFYING_SECTION_PATTERN.search(detail_text)
     section = match.group(1) if match else detail_text
     return {tier for tier, pattern in TIER_NAME_PATTERN.items() if pattern.search(section)}
@@ -67,6 +77,19 @@ def canonical_model(text: str) -> str | None:
 
 
 
+def _line_action(detail_text: str, trade_in: bool) -> str:
+    text = detail_text.lower()
+    if "port-in" in text and "new" in text and "line" in text:
+        return "New line / port-in"
+    if "eligible upgrade" in text:
+        return "Upgrade"
+    if "new voice line" in text or "new line" in text:
+        return "New line"
+    if trade_in:
+        return "Upgrade (trade-in, existing line)"
+    return "Offer-dependent"
+
+
 def parse_offer_detail(headline: str, detail_text: str, brand: str, source: str) -> dict | None:
     detail_text = clean(detail_text)
     price_match = PRICE_MODEL_PATTERN.search(detail_text)
@@ -86,7 +109,9 @@ def parse_offer_detail(headline: str, detail_text: str, brand: str, source: str)
     monthly = round(max(0.0, retail - credit) / term, 2)
 
     no_trade_in = bool(re.search(r"no trade-in needed", detail_text, re.I))
-    trade_in = not no_trade_in and bool(re.search(r"trade-in\s*\(e\.g\.,\s*Save \$", detail_text, re.I))
+    trade_in = not no_trade_in and bool(re.search(
+        r"trade-in\s*\(e\.g\.,\s*Save \$|with trade\b|trade in an eligible",
+        detail_text, re.I))
     mechanic = "Trade-in" if trade_in else "EIP"
 
     plan_match = PLAN_PATTERN.search(detail_text)
@@ -102,7 +127,8 @@ def parse_offer_detail(headline: str, detail_text: str, brand: str, source: str)
     offer_id = hashlib.sha256(f"T-Mobile|{brand}|{model}|{retail}|{mechanic}".encode()).hexdigest()[:16]
 
     tiers = qualifying_tiers(detail_text)
-    tiers.add("high")  # every offer's own advertised price is at least valid for the top tier
+    if not tiers:
+        tiers.add("high")  # no threshold/named plan stated: top tier only
     tier_ladder = {tier: (monthly if tier in tiers else None) for tier in ("low", "mid", "high")}
 
     def tier_text(value: float | None) -> str:
@@ -118,7 +144,7 @@ def parse_offer_detail(headline: str, detail_text: str, brand: str, source: str)
         "tierLadder": tier_ladder,
         "headline": clean(headline)[:160], "verizonDisplay": f"${monthly:g}/mo after {term}-month bill credits",
         "rawText": detail_text[:2400], "credit": credit, "monthly": monthly, "retail": retail,
-        "plan": plan, "lineAction": "New line / port-in" if "port-in" in detail_text.lower() else "Offer-dependent",
+        "plan": plan, "lineAction": _line_action(detail_text, trade_in),
         "tradeIn": trade_in, "portIn": None, "term": term, "confidence": "High",
         "status": "Live direct", "source": source, "sourceLabel": f"T-Mobile {brand} offers",
         "observed": datetime.now(timezone.utc).date().isoformat(),

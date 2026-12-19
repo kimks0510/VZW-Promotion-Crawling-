@@ -101,3 +101,23 @@ Records are structurally validated on every run
 grouping (including varying-amount entities), legacy conversion, report
 rendering, and — when `jsonschema` is available — full validation against
 `schema/promotion-schema.json`.
+
+## Gap-fill (2026-12-19)
+
+- **Verizon Mid/Low**: prospect `getEligiblePlanPricePromotions`로 모델×promoType
+  NEW/AAL 사다리 수집 (예: S26 Ultra BIC 1200/1020/840, T/I 1200/1200/840).
+  UPG BIC Mid는 `getSeoDetails` EUP preselect 회전으로 수집 (S26 Ultra $720);
+  UPG Low·구세대 UPG T/I 금액은 공개 경로에 없어 미확인 유지.
+- **Trade-in 세대 티어**: `getTradeinDiscountDetails` 기기별 정확한 금액
+  (S26 Ultra NEW 446종: 73종 $1,200 / 373종 $600), 구세대 요금제별 금액은
+  getSeoDetails 엔티티에서 (Welcome 구세대 $420).
+- **Port/Non-Port**: 전 프로모션 `isPortInRestricted=false` — 기기 크레딧
+  Port 분리는 존재하지 않음. NEW Port = NEW Non-Port 동일 금액으로 표기.
+  Port 가치는 요금제 레벨 $15/mo switch discount (BYOD+ 레코드로 수집).
+- **T-Mobile**: 현행 요금제는 T-Mix (Loaded $95/More $75/Standard $55).
+  약관 임계값으로 Mid/Low 자격 판정 (자격없음 ≠ 미확인), Picks 별도 기록,
+  라인액션 약관 파싱, trade-in 앵커 구조화 (세대 컷 날조 안 함).
+- **CRM/후속/Line Charge**: 비공개라 공개 수집 불가. 대신 내부 캘린더
+  import: `public/data/internal-calendar.csv|json`에 파일을 넣으면 병합됨
+  (템플릿 `docs/internal-calendar-template.csv`, 합성 예시만 포함).
+  실제 내부 수치는 공유 브랜치에 커밋하지 말 것.
