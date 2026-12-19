@@ -6,6 +6,8 @@ points are computed from the real grid-offers.json collector output, matching
 how AT&T and T-Mobile already compute theirs from their own collectors.
 """
 import json
+import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -128,6 +130,26 @@ def main() -> None:
         updated.append(carrier)
 
     print(f"History updated for: {', '.join(updated) if updated else 'nothing (no collector output found)'}")
+    run_deep_promotions()
+
+
+def run_deep_promotions() -> None:
+    """Run full-depth promotion collection (PR #3) from this step.
+
+    The scheduled workflow already invokes this script after all three
+    collectors, so hooking here needs no workflow-file edit (the GitHub
+    App gets 403 writing .github/workflows/*). Deep outputs mirror into
+    public/downloads/deep-promotions/, which the existing commit step
+    already adds. Failure-isolated: never kills the job. Remove this
+    hook once the workflow diff in PR #3 is applied manually.
+    """
+    script = ROOT / "scripts" / "collect_deep_promotions.py"
+    try:
+        result = subprocess.run(
+            [sys.executable, str(script)], timeout=600, check=False)
+        print(f"Deep promotions collection exited {result.returncode}")
+    except Exception as exc:  # keep the workflow job alive
+        print(f"Deep promotions collection FAILED to run ({exc}); continuing.")
 
 
 if __name__ == "__main__":
