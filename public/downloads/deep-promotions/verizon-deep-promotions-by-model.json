@@ -9932,7 +9932,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -11948,7 +11948,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -15737,7 +15737,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -24774,7 +24774,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -26250,7 +26250,7 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       600.0,
+       550.0,
        null,
        null
       ],
@@ -26974,7 +26974,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -29357,7 +29357,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -31356,7 +31356,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -44730,8 +44730,8 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": 840.0,
-     "monthly": 7.22
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 3,
@@ -44763,8 +44763,7 @@
     "promoType=BIC",
     "campaignIds=['123790']",
     "sedOfferId=494206",
-    "isPortInRestricted=False",
-    "UPG Mid via getSeoDetails EUP preselect rotation sibling"
+    "isPortInRestricted=False"
    ],
    "source": {
     "type": "public_grid",
@@ -44779,12 +44778,13 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)"
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "filled",
+     "mid": "ineligible",
      "low": "ineligible"
     },
     "promotionId": "promo4406344",
@@ -49012,7 +49012,7 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       600.0,
+       550.0,
        null,
        null
       ],
@@ -51299,7 +51299,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       930.0,
+       700.0,
        null,
        null
       ],
@@ -67670,7 +67670,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -69568,7 +69568,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -73966,7 +73966,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],

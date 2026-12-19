@@ -5,9 +5,9 @@
   "ladders": 102,
   "laddersFailed": 0,
   "generationTierRecords": 71,
-  "upgMidFilled": 24,
+  "upgMidFilled": 23,
   "upgRotationFilled": {
-   "mid": 24,
+   "mid": 23,
    "low": 3
   },
   "failures": 0
@@ -63,8 +63,8 @@
      "not_applicable": 24
     },
     "mid": {
-     "filled": 658,
-     "ineligible": 38,
+     "filled": 657,
+     "ineligible": 39,
      "not_applicable": 24
     },
     "low": {
@@ -75,7 +75,7 @@
    },
    "planTierCreditFilled": {
     "high": 696,
-    "mid": 658,
+    "mid": 657,
     "low": 632
    },
    "generationTiersFilled": 71,
@@ -110,7 +110,7 @@
    },
    "planTierCreditFilled": {
     "high": 93,
-    "mid": 75,
+    "mid": 74,
     "low": 64
    },
    "generationTiersFilled": 41,
