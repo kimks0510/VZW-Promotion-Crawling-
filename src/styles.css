@@ -143,6 +143,8 @@ footer { display: flex; gap: 7px; color: #8b95a1; font-size: 10px; line-height: 
 .panel-title h2 { display: flex; align-items: center; gap: 5px; }
 .info-tip { display: inline-flex; vertical-align: middle; color: #8b95a1; cursor: help; outline: none; }
 .tooltip-portal { position: fixed; z-index: 9999; width: 240px; padding: 9px 10px; border-radius: 6px; background: #191f28; color: #fff; font-size: 10px; font-weight: 500; line-height: 1.45; text-transform: none; transform: translateX(-50%); pointer-events: none; box-shadow: 0 6px 20px rgba(0,0,0,.24); }
+.week-tooltip { border: 1px solid #e5e8eb; border-radius: 8px; font-size: 12px; padding: 8px 10px; background: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.1); }
+.week-tooltip-dates { margin: 6px 0 0; font-size: 10px; color: #8b95a1; }
 .header-label { display: inline-flex; align-items: center; gap: 4px; }
 .capture-proof { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; margin: 10px 0; padding: 10px; border-radius: 6px; background: #eefbf4; color: #18864b; font-size: 9px; }
 .capture-proof code { grid-column: 1 / -1; margin: 3px 0 0; padding: 0; background: transparent; color: #4e5968; }
