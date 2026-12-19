@@ -1,0 +1,645 @@
+{
+ "$defs": {
+  "amount": {
+   "minimum": 0,
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "date": {
+   "format": "date",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+   "type": "string"
+  },
+  "followUp": {
+   "additionalProperties": false,
+   "description": "후속 계획. 예: 종료 다음 날부터 금액이 바뀌는 계획 구간.",
+   "properties": {
+    "description": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "endDate": {
+     "$ref": "#/$defs/nullableDate"
+    },
+    "lineCharge": {
+     "$ref": "#/$defs/amount"
+    },
+    "note": {
+     "examples": [
+      "월 부담 상승"
+     ],
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "planTiers": {
+     "items": {
+      "$ref": "#/$defs/planTier"
+     },
+     "type": "array"
+    },
+    "startDate": {
+     "$ref": "#/$defs/nullableDate"
+    }
+   },
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "generationTier": {
+   "additionalProperties": false,
+   "description": "Trade-in 기기 세대 티어. 예: Tier1(N-4↑), Tier2(N-5↓). amountsByPlanTier는 planTiers와 같은 순서의 3단계 금액.",
+   "properties": {
+    "amountUnit": {
+     "default": "credit_total",
+     "enum": [
+      "credit_total",
+      "monthly"
+     ],
+     "type": "string"
+    },
+    "amountsByPlanTier": {
+     "description": "요금제 티어별 크레딧(또는 맥락상 월액). 단위는 amountUnit으로 명시.",
+     "items": {
+      "$ref": "#/$defs/amount"
+     },
+     "type": "array"
+    },
+    "eligibleDevices": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "generationRule": {
+     "examples": [
+      "N-4↑",
+      "N-5↓",
+      "N-3/4"
+     ],
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "label": {
+     "examples": [
+      "Tier1",
+      "Tier2"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "label"
+   ],
+   "type": "object"
+  },
+  "meta": {
+   "additionalProperties": true,
+   "properties": {
+    "brandScope": {
+     "description": "예: 당사 프로모션만 조회",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "carrier": {
+     "examples": [
+      "Verizon",
+      "AT&T",
+      "T-Mobile"
+     ],
+     "type": "string"
+    },
+    "disclaimer": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "market": {
+     "examples": [
+      "US",
+      "US Consumer"
+     ],
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "round": {
+     "description": "수집/캘린더 회차. 최신 회차만 보고한다는 푸터 규칙의 근거.",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "snapshotDate": {
+     "$ref": "#/$defs/date"
+    },
+    "sourceLabel": {
+     "examples": [
+      "프로모션 캘린더",
+      "Verizon Samsung Grid API"
+     ],
+     "type": "string"
+    },
+    "timezone": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "verification": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "carrier",
+    "snapshotDate",
+    "sourceLabel"
+   ],
+   "type": "object"
+  },
+  "nullableDate": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/date"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "planTier": {
+   "additionalProperties": false,
+   "description": "요금제 티어 1단계. 보고의 3단계 금액($A/$B/$C)은 planTiers 배열 순서대로 렌더링한다.",
+   "properties": {
+    "credit": {
+     "$ref": "#/$defs/amount",
+     "description": "해당 티어 총 크레딧/할인액(USD). 모르면 null."
+    },
+    "label": {
+     "examples": [
+      "High",
+      "Mid",
+      "Low",
+      "Ultimate",
+      "Plus",
+      "Welcome"
+     ],
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "monthly": {
+     "$ref": "#/$defs/amount",
+     "description": "해당 티어 월 할부액(USD/mo). 모르면 null."
+    },
+    "planNames": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "tier": {
+     "maximum": 5,
+     "minimum": 1,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "tier"
+   ],
+   "type": "object"
+  },
+  "promotion": {
+   "additionalProperties": false,
+   "properties": {
+    "benefitModel": {
+     "description": "실제 혜택 기기. 예: S26 Ultra 조회 건에서 'S26+ On Us'면 benefitModel='Galaxy S26+'. 같으면 headlineModel과 동일하게 두거나 null.",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "benefitType": {
+     "enum": [
+      "on_us",
+      "discount",
+      "bill_credits",
+      "buyout",
+      "plan_included",
+      "other",
+      null
+     ],
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "brand": {
+     "examples": [
+      "Samsung",
+      "Apple",
+      "Google",
+      "Motorola"
+     ],
+     "type": "string"
+    },
+    "carrier": {
+     "type": "string"
+    },
+    "category": {
+     "enum": [
+      "T/I",
+      "EIP",
+      "CRM",
+      "ETC"
+     ],
+     "type": "string"
+    },
+    "confidence": {
+     "enum": [
+      "High",
+      "Medium",
+      "Low",
+      "Unknown"
+     ],
+     "type": "string"
+    },
+    "crm": {
+     "additionalProperties": false,
+     "properties": {
+      "segmentLabel": {
+       "description": "CRM 대상 세그먼트 명칭. 내부 데이터이므로 공유용 파일에는 넣지 않는다.",
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "targetSizeMillions": {
+       "minimum": 0,
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "targetSizeRaw": {
+       "description": "원문 표기. 예: '대상 0.0M' (예시)",
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "eligibilityNotes": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "endDate": {
+     "$ref": "#/$defs/nullableDate"
+    },
+    "endDateUndetermined": {
+     "default": false,
+     "description": "종료일이 '미정'으로 명시된 경우 true. 단순 미수집(null)과 구분한다. 헤더의 '종료일 미정 N건'은 endDate가 null인 건수로 센다.",
+     "type": "boolean"
+    },
+    "evidence": {
+     "additionalProperties": false,
+     "properties": {
+      "contentHash": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "screenshot": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "followUp": {
+     "$ref": "#/$defs/followUp"
+    },
+    "headlineCredit": {
+     "$ref": "#/$defs/amount"
+    },
+    "headlineModel": {
+     "description": "오퍼가 걸린 대표 모델(조회 모델).",
+     "type": "string"
+    },
+    "headlineMonthly": {
+     "$ref": "#/$defs/amount"
+    },
+    "id": {
+     "type": "string"
+    },
+    "legacy": {
+     "additionalProperties": true,
+     "description": "기존 공개 스냅샷 원본 필드 보존용. 매핑은 README 참조.",
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "lineActionRaw": {
+     "description": "원문 표기 그대로. 예: 'NEW Port·Non-Port / AAL Port'",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "lineActions": {
+     "description": "확장 가능 enum. 모르면 ['UNKNOWN'] 하나만 넣고 unknownFields에 lineActions를 기록한다.",
+     "items": {
+      "enum": [
+       "NEW_PORT",
+       "NEW_NON_PORT",
+       "NEW",
+       "UPG",
+       "UPG_NON_HPU",
+       "AAL_PORT",
+       "AAL_NON_PORT",
+       "AAL",
+       "BYOD_PLUS",
+       "PORT_IN",
+       "UNKNOWN"
+      ],
+      "type": "string"
+     },
+     "minItems": 1,
+     "type": "array"
+    },
+    "lineCharge": {
+     "$ref": "#/$defs/amount",
+     "description": "Line Charge(USD/mo). 없으면 null, 0과 구분."
+    },
+    "observedDate": {
+     "$ref": "#/$defs/date"
+    },
+    "planTiers": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/planTier"
+     },
+     "type": "array"
+    },
+    "queryModels": {
+     "description": "이 오퍼가 조회 대상이 되는 모델들. S26 Ultra 조회에 S26+ On Us 오퍼가 걸리는 경우처럼 headline/benefit 모델과 다를 수 있다.",
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "rawText": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "retail": {
+     "$ref": "#/$defs/amount"
+    },
+    "source": {
+     "additionalProperties": false,
+     "properties": {
+      "label": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "type": {
+       "enum": [
+        "public_pdp",
+        "public_grid",
+        "public_terms",
+        "internal_calendar",
+        "manual",
+        "unknown"
+       ],
+       "type": "string"
+      },
+      "url": {
+       "format": "uri",
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "type"
+     ],
+     "type": "object"
+    },
+    "startDate": {
+     "$ref": "#/$defs/nullableDate"
+    },
+    "termMonths": {
+     "examples": [
+      24,
+      36,
+      48
+     ],
+     "minimum": 1,
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "title": {
+     "examples": [
+      "CRM#1 HPU",
+      "Simplicity",
+      "UPG BYOD+"
+     ],
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "tradeIn": {
+     "additionalProperties": false,
+     "properties": {
+      "anyCondition": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      },
+      "generationTiers": {
+       "default": [],
+       "items": {
+        "$ref": "#/$defs/generationTier"
+       },
+       "type": "array"
+      },
+      "required": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      }
+     },
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "unknownFields": {
+     "default": [],
+     "description": "미확인이라 null/UNKNOWN으로 둔 필드 목록. 보고에서 '미확인' 표기의 근거.",
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "observedPeriod": {
+     "$ref": "#/$defs/observedPeriod"
+    }
+   },
+   "required": [
+    "id",
+    "carrier",
+    "brand",
+    "headlineModel",
+    "category",
+    "lineActions",
+    "source",
+    "observedDate",
+    "confidence"
+   ],
+   "type": "object"
+  },
+  "observedPeriod": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "description": "일별 수집 관측으로 도출한 기간. 사이트 표기 기간(startDate/endDate)과 구분한다. firstSeenDate는 처음 관측된 날(실제 시작일 이전일 수 있음, seeded 참조), lastSeenDate는 마지막으로 관측된 날, status=ended_observed는 성공한 수집에서 사라져 종료로 관측된 경우.",
+   "additionalProperties": false,
+   "properties": {
+    "firstSeenDate": {
+     "$ref": "#/$defs/date"
+    },
+    "lastSeenDate": {
+     "$ref": "#/$defs/date"
+    },
+    "status": {
+     "enum": [
+      "ongoing",
+      "ended_observed",
+      "stale_source"
+     ],
+     "type": "string"
+    },
+    "periods": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "firstSeenDate": {
+        "$ref": "#/$defs/date"
+       },
+       "lastSeenDate": {
+        "$ref": "#/$defs/date"
+       }
+      },
+      "required": [
+       "firstSeenDate",
+       "lastSeenDate"
+      ]
+     }
+    },
+    "seeded": {
+     "type": "boolean",
+     "description": "관측 시작 시점에 이미 있던 프로모션. firstSeenDate는 실제 시작일이 아닐 수 있다."
+    },
+    "source": {
+     "enum": [
+      "observed_daily_runs"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "firstSeenDate",
+    "lastSeenDate",
+    "status",
+    "source"
+   ]
+  }
+ },
+ "$id": "https://example.invalid/schemas/promotion-snapshot.json",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "description": "Envelope + promotion records matching internal NAx Hub reporting depth: category T/I/EIP/CRM/ETC, line action, plan-tier 3-step amounts, trade-in generation tiers, start/end dates, follow-up plans, CRM segment/target size, line charge, source provenance. Unknown values are null and listed in unknownFields; never invent values to fill the format.",
+ "properties": {
+  "meta": {
+   "$ref": "#/$defs/meta"
+  },
+  "promotions": {
+   "items": {
+    "$ref": "#/$defs/promotion"
+   },
+   "type": "array"
+  }
+ },
+ "required": [
+  "meta",
+  "promotions"
+ ],
+ "title": "Carrier Promotion Snapshot (NAx Hub depth)",
+ "type": "object",
+ "x-legacy-mapping": {
+  "brand": "brand",
+  "confidence": "confidence",
+  "credit": "headlineCredit",
+  "id": "id",
+  "lineAction": "legacy.lineAction 보존; 'Offer-dependent'는 lineActions=['UNKNOWN']",
+  "mechanic": "category: Trade-in→T/I, EIP→EIP, 그 외→ETC (CRM은 공개 데이터에 없음)",
+  "model": "headlineModel (+ queryModels=[model])",
+  "monthly": "headlineMonthly",
+  "observed": "observedDate",
+  "plan": "legacy.plan 보존; 요금제 티어 분해 전에는 planTiers에 넣지 않음",
+  "rawText/headline/verizonDisplay/internalShorthand/note/status/portIn": "legacy에 보존",
+  "retail": "retail",
+  "source/sourceLabel": "source.url / source.label, source.type=public_grid",
+  "term": "termMonths",
+  "tierLadder.high/mid/low": "planTiers[0..2].monthly (기존 tierLadder는 월액 기준, high만 채워진 경우 나머지는 null 유지)",
+  "tiv/eligibleGenerations": "tradeIn.generationTiers로 구조화 전까지 legacy에 보존",
+  "tradeIn/anyCondition": "tradeIn.required / tradeIn.anyCondition"
+ }
+}

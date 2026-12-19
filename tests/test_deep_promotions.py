@@ -1,0 +1,242 @@
+"""Synthetic fixtures only -- no internal figures."""
+import json
+import unittest
+from pathlib import Path
+
+from vzw_promo_tracker.deep_promotions import (
+    attach_observed_period, empty_history, envelope, group_entities,
+    legacy_records, render_report, update_observed_history,
+    validate_envelope, verizon_records,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def product(pid, name, brand, retail, promos):
+    return {"productId": pid, "displayName": name, "brandName": brand,
+            "skuStorage": "256GB", "defaultObjSkuId": f"sku-{pid}",
+            "price": {"FRP": {"originalPrice": retail},
+                      "DPP": {"contractTerm": 36,
+                              "promotion": {"price": {"allPromotions": promos}}}}}
+
+
+def promo(pid, ptype, credit, monthly, flows, plan_ids=None, req=None, badge=""):
+    return {"promotionId": pid, "promoType": ptype, "discAmount": credit,
+            "discountedPrice": monthly, "eligibleFlows": flows,
+            "planIds": plan_ids or [], "planReqmt": req,
+            "campaignIds": ["c1"], "sedOfferId": 1, "isPortInRestricted": False,
+            "promoBadgeMessages": [{"badgeText": badge,
+                                    "badgeToolTipUrl": f"/us/promotion/details?promoId={pid}"}]}
+
+
+PAYLOAD = {"productListById": {
+    "p1": product("p1", "Samsung Galaxy Example Ultra", "Samsung", 1000.0, [
+        promo("promo1", "TRADEIN_PROMO", 800, 5.55, ["NSE", "AAL"],
+              plan_ids=["69185", "63217"], req="Unlimited Plus or Ultimate plan required.",
+              badge="Save $800 with trade-in. New line req'd."),
+        promo("promo2", "BICBMSM", 300, 19.44, ["NSE", "AAL", "EUP"],
+              req="Any plan", badge="Save $300 on an Example Watch"),
+        promo("promo3", "SIMPLE", 200, 22.22, ["NSE"], req="Simplicity plan required."),
+    ]),
+    "p2": product("p2", "Apple iPhone Example", "Apple", 900.0, [
+        promo("promo2", "BICBMSM", 300, 16.66, ["NSE", "AAL", "EUP"],
+              req="Any plan", badge="Save $300 on an Example Watch"),
+        promo("promo4", "BIC", 450, 12.5, ["EUP"], plan_ids=["69185"],
+              req="Unlimited Ultimate plan required."),
+    ]),
+    "p3": {"productId": "p3", "displayName": "Unlocked Example",
+           "brandName": "Example", "price": {"FRP": {"originalPrice": 100}}},
+}}
+
+
+class VerizonDeepTests(unittest.TestCase):
+    def setUp(self):
+        self.records, self.skipped = verizon_records(PAYLOAD, "2026-01-01")
+
+    def test_all_promotions_kept_not_best_one(self):
+        self.assertEqual(len(self.records), 5)
+        self.assertEqual(len(self.skipped), 1)
+        cats = [r["category"] for r in self.records]
+        self.assertEqual(cats.count("T/I"), 1)
+        self.assertEqual(cats.count("ETC"), 2)
+        self.assertEqual(cats.count("EIP"), 2)
+
+    def test_tier_evidence_only(self):
+        ti = next(r for r in self.records if r["legacy"]["promotionId"] == "promo1")
+        tiers = {t["label"]: t for t in ti["planTiers"]}
+        self.assertEqual(tiers["High"]["credit"], 800)
+        self.assertEqual(tiers["High"]["planNames"], ["Unlimited Ultimate"])
+        self.assertEqual(tiers["Mid"]["credit"], 800)
+        self.assertIsNone(tiers["Low"]["credit"])  # not evidenced -> 미확인
+        self.assertIn("planTiers.low", ti["unknownFields"])
+        self.assertEqual(ti["lineActions"], ["NEW", "AAL"])
+        self.assertIn("tradeIn.generationTiers", ti["unknownFields"])
+        self.assertIn("crm", ti["unknownFields"])
+        self.assertIn("followUp", ti["unknownFields"])
+
+    def test_bundle_benefit_model_and_any_plan_tiers(self):
+        bundle = next(r for r in self.records
+                      if r["legacy"]["promotionId"] == "promo2"
+                      and r["headlineModel"].startswith("Galaxy"))
+        self.assertEqual(bundle["benefitModel"], "Example Watch")
+        self.assertTrue(all(t["credit"] == 300 for t in bundle["planTiers"]))
+        self.assertTrue(any("bundle:" in n for n in bundle["eligibilityNotes"]))
+
+    def test_simplicity_outside_ladder(self):
+        simple = next(r for r in self.records if r["legacy"]["promotionId"] == "promo3")
+        self.assertEqual(simple["planTiers"], [])
+        self.assertTrue(any("simplicity" in u for u in simple["unknownFields"]))
+
+    def test_entity_grouping_counts_bundle_once(self):
+        entities = group_entities(self.records)
+        self.assertEqual(len(entities), 4)  # promo2 grouped across 2 models
+        bundle = next(e for e in entities if e["legacy"]["promotionId"] == "promo2")
+        self.assertEqual(len(bundle["queryModels"]), 2)
+        self.assertEqual(bundle["headlineCredit"], 300)  # same on both models
+        # monthly/retail vary by model -> null at entity level, variants kept
+        self.assertIsNone(bundle["headlineMonthly"])
+        self.assertIsNone(bundle["retail"])
+        self.assertEqual(len(bundle["legacy"]["modelVariants"]), 2)
+
+    def test_envelope_validation_and_schema(self):
+        env = envelope("Verizon", "2026-01-01", "synthetic", self.records)
+        self.assertEqual(validate_envelope(env), [])
+        try:
+            import jsonschema
+        except ImportError:
+            self.skipTest("jsonschema not installed")
+        schema = json.loads((ROOT / "schema" / "promotion-schema.json")
+                            .read_text(encoding="utf-8"))
+        jsonschema.validate(env, schema)
+        jsonschema.validate(
+            envelope("Verizon", "2026-01-01", "synthetic",
+                     group_entities(self.records)), schema)
+
+
+class LegacyDeepTests(unittest.TestCase):
+    SNAPSHOT = {"meta": {"carrier": "T-Mobile", "snapshotDate": "2026-01-01"},
+                "promotions": [{
+                    "id": "tmobile-x", "offerId": "x", "brand": "Samsung",
+                    "model": "Galaxy Example Ultra", "mechanic": "Trade-in",
+                    "credit": 800, "monthly": 5.56, "retail": 1000.0, "term": 36,
+                    "tradeIn": True, "anyCondition": False,
+                    "tierLadder": {"high": 5.56, "mid": 5.56, "low": None},
+                    "plan": "$95+/mo. plan w/AutoPay",
+                    "lineAction": "New line / port-in",
+                    "headline": "Example On Us",
+                    "rawText": "Qualifying credit, new line, & port-in required. "
+                               "$800 via bill credits.",
+                    "tiv": "$800: Galaxy Example", "observed": "2026-01-01",
+                    "confidence": "High", "source": "https://example.invalid/",
+                    "sourceLabel": "T-Mobile Samsung offers"}]}
+
+    def test_tmobile_conversion(self):
+        (rec,) = legacy_records(self.SNAPSHOT, "T-Mobile")
+        self.assertEqual(rec["category"], "T/I")
+        self.assertEqual(rec["lineActions"], ["NEW_PORT"])
+        tiers = {t["label"]: t for t in rec["planTiers"]}
+        self.assertEqual(tiers["High"]["planNames"], ["Experience Beyond"])
+        self.assertEqual(tiers["Mid"]["monthly"], 5.56)
+        self.assertIsNone(tiers["Low"]["monthly"])
+        self.assertIn("planTiers.low", rec["unknownFields"])
+        self.assertTrue(any("trade-in device amounts" in n
+                            for n in rec["eligibilityNotes"]))
+        self.assertIsNone(rec["endDate"])  # not stated -> 미확인
+
+    def test_boilerplate_upgrade_fee_is_not_upg(self):
+        # Detail-modal boilerplate ("activation/upgrade fee", "early
+        # upgrade may stop credits") appears on nearly every offer and
+        # must not label the line action UPG.
+        snap = {"meta": {"snapshotDate": "2026-01-01"}, "promotions": [{
+            "id": "att-x", "brand": "Apple", "model": "iPhone Example",
+            "mechanic": "Trade-in", "credit": 100, "monthly": 0.0,
+            "retail": 100.0, "term": 36, "tradeIn": True,
+            "tierLadder": {"high": 0.0, "mid": None, "low": None},
+            "lineAction": "Offer-dependent", "headline": "Example",
+            "rawText": "with eligible trade-in",
+            "detailText": "Customers must pay an activation/upgrade fee of "
+                          "$35 per line. Early payoff or upgrade may stop credits.",
+            "observed": "2026-01-01", "confidence": "High"}]}
+        (rec,) = legacy_records(snap, "AT&T")
+        self.assertEqual(rec["lineActions"], ["UNKNOWN"])
+        self.assertIn("planTiers.planNames", rec["unknownFields"])
+
+    def test_report_rendering_marks_unknown(self):
+        records, _ = verizon_records(PAYLOAD, "2026-01-01")
+        text = render_report(records, "Verizon", "Galaxy Example Ultra",
+                             "2026-01-01", "synthetic source")
+        self.assertIn("3건, T/I 1건, EIP 1건, CRM 0건, ETC 1건", text)
+        self.assertIn("$800/800/미확인", text)
+        self.assertIn("기간 미확인", text)  # no history attached yet
+        self.assertIn("CRM", text)
+
+
+class ObservedPeriodTests(unittest.TestCase):
+    def records(self, *promo_ids):
+        payload = {"productListById": {"p1": product(
+            "p1", "Samsung Galaxy Example Ultra", "Samsung", 1000.0,
+            [promo(pid, "BIC", 100, 10.0, ["NSE"]) for pid in promo_ids])}}
+        return verizon_records(payload, "2026-01-01")[0]
+
+    def test_appear_disappear_reappear(self):
+        history = empty_history()
+        update_observed_history(history, "Verizon", self.records("promo1", "promo2"),
+                                "2026-01-01")
+        e1 = history["entities"]["Verizon:promo1"]
+        self.assertEqual((e1["firstSeenDate"], e1["lastSeenDate"], e1["status"]),
+                         ("2026-01-01", "2026-01-01", "ongoing"))
+        self.assertTrue(e1["seeded"])  # present at tracking start
+
+        # Day 2: promo2 disappears from a successful collection -> ended.
+        update_observed_history(history, "Verizon", self.records("promo1"),
+                                "2026-01-02")
+        e2 = history["entities"]["Verizon:promo2"]
+        self.assertEqual((e2["status"], e2["lastSeenDate"]),
+                         ("ended_observed", "2026-01-01"))
+        self.assertEqual(history["entities"]["Verizon:promo1"]["lastSeenDate"],
+                         "2026-01-02")
+
+        # Day 4: promo2 reappears -> new period, old period retained.
+        update_observed_history(history, "Verizon", self.records("promo1", "promo2"),
+                                "2026-01-04")
+        e2 = history["entities"]["Verizon:promo2"]
+        self.assertEqual(e2["status"], "ongoing")
+        self.assertEqual(e2["firstSeenDate"], "2026-01-04")
+        self.assertEqual(len(e2["periods"]), 2)
+        self.assertEqual(e2["periods"][0],
+                         {"firstSeenDate": "2026-01-01", "lastSeenDate": "2026-01-01"})
+
+    def test_failed_or_stale_run_never_ends_anything(self):
+        history = empty_history()
+        update_observed_history(history, "Verizon", self.records("promo1"),
+                                "2026-01-01")
+        update_observed_history(history, "Verizon", [], "2026-01-02",
+                                collection_ok=False)
+        self.assertEqual(history["entities"]["Verizon:promo1"]["status"], "ongoing")
+        update_observed_history(history, "AT&T", [], "2026-01-03",
+                                collection_ok=False, stale_source=True)
+        self.assertEqual(history["entities"]["Verizon:promo1"]["status"], "ongoing")
+
+    def test_report_shows_observed_period(self):
+        history = empty_history()
+        records = self.records("promo1")
+        update_observed_history(history, "Verizon", records, "2026-01-01")
+        attach_observed_period(records, history)
+        text = render_report(records, "Verizon", "Galaxy Example Ultra",
+                             "2026-01-01", "synthetic")
+        self.assertIn("1/1~진행중 (관측)", text)
+        self.assertIn("관측 진행중 1건", text)
+        # Observed period validates against the schema too.
+        env = envelope("Verizon", "2026-01-01", "synthetic", records)
+        self.assertEqual(validate_envelope(env), [])
+        try:
+            import jsonschema
+        except ImportError:
+            self.skipTest("jsonschema not installed")
+        schema = json.loads((ROOT / "schema" / "promotion-schema.json")
+                            .read_text(encoding="utf-8"))
+        jsonschema.validate(env, schema)
+
+
+if __name__ == "__main__":
+    unittest.main()

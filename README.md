@@ -39,6 +39,18 @@ python scripts/collect_tmobile.py
 and evidence under `public/tmobile-evidence/`. The scheduled GitHub workflow refreshes
 all three carriers.
 
+## Full-depth promotion records
+
+`scripts/collect_deep_promotions.py` writes NAx-schema records
+(`schema/promotion-schema.json`) split by category (T/I/EIP/CRM/ETC) and
+line action with High/Mid/Low plan tiers, for every Verizon model (Grid
+API `allPromotions`, no best-offer collapse) plus T-Mobile/AT&T converted
+from their public snapshots. Verizon is written in both counting views
+(entity vs by-model — see `docs/deep-promotions.md` before quoting a
+total), with per-flagship reports in `public/reports/deep/`. Unknown
+fields (CRM, follow-ups, dates, Port split, generation tiers, unevidenced
+Mid/Low) stay null and are marked 미확인, never estimated.
+
 ## GitHub Pages
 
 The workflow at `.github/workflows/deploy-pages.yml` builds and publishes the site
