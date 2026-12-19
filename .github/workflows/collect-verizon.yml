@@ -87,7 +87,7 @@ jobs:
           git add public/data/collection-status.json public/data/grid-offers.json public/data/snapshot.json public/data/att-snapshot.json public/data/tmobile-snapshot.json public/downloads/ public/screenshots/ public/grid-evidence/ public/att-evidence/ public/tmobile-evidence/
           git add public/data/history.json public/data/att-history.json public/data/tmobile-history.json
           git add public/data/scenario-results.json public/scenario-evidence/
-          git add public/data/*deep-promotions*.json public/reports/ public/data/internal-calendar.* 2>/dev/null || true
+          for f in public/data/*deep-promotions*.json public/reports public/data/internal-calendar.csv public/data/internal-calendar.json; do [ -e "$f" ] && git add "$f"; done || true
           git diff --cached --quiet || git commit -m "chore: update Verizon collection status"
           git pull --rebase origin main
           git push
