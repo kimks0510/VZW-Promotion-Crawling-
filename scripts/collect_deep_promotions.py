@@ -19,6 +19,7 @@ of overwriting it with empty data, and never kills the workflow job.
 """
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -33,6 +34,21 @@ from vzw_promo_tracker.deep_promotions import (  # noqa: E402
 
 DATA = ROOT / "public" / "data"
 REPORTS = ROOT / "public" / "reports" / "deep"
+# The scheduled workflow's commit step already adds public/downloads/
+# wholesale, but its explicit public/data list predates the deep files
+# and the GitHub App cannot edit .github/workflows/* (403). Mirroring
+# outputs here lets the existing workflow commit them (and lets the
+# observed-period history persist across runs) with no workflow edit.
+# Remove the mirror once the workflow diff in PR #3 is applied.
+MIRROR = ROOT / "public" / "downloads" / "deep-promotions"
+DEEP_FILES = [
+    "verizon-deep-promotions.json",
+    "verizon-deep-promotions-by-model.json",
+    "tmobile-deep-promotions.json",
+    "att-deep-promotions.json",
+    "deep-promotions-status.json",
+    "deep-promotions-history.json",
+]
 FLAGSHIP_MODELS = {
     "Verizon": ["Galaxy S26 Ultra", "Galaxy S26+", "Galaxy S26",
                 "Galaxy Z Fold8", "Galaxy Z Flip7",
@@ -155,6 +171,10 @@ def main() -> int:
     date = utc_today()
     status: dict = {"generatedDate": date}
     history_path = DATA / "deep-promotions-history.json"
+    if not history_path.exists() and (MIRROR / history_path.name).exists():
+        # Previous run's history was committed via the downloads mirror.
+        history_path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(MIRROR / history_path.name, history_path)
     history = empty_history()
     if history_path.exists():
         try:
@@ -184,7 +204,31 @@ def main() -> int:
     status["historyEntities"] = len(history.get("entities") or {})
     (DATA / "deep-promotions-status.json").write_text(
         json.dumps(status, ensure_ascii=False, indent=1), encoding="utf-8")
+    mirror_outputs()
     return 0
+
+
+def mirror_outputs() -> None:
+    """Copy deep outputs into public/downloads/deep-promotions/.
+
+    That directory is already committed by the scheduled workflow, so
+    deep data + observed-period history persist across runs without a
+    workflow-file edit (blocked for the GitHub App, 403). Best-effort:
+    a mirror failure never kills collection.
+    """
+    try:
+        MIRROR.mkdir(parents=True, exist_ok=True)
+        for name in DEEP_FILES:
+            src = DATA / name
+            if src.exists():
+                shutil.copyfile(src, MIRROR / name)
+        if REPORTS.exists():
+            dest = MIRROR / "reports"
+            dest.mkdir(parents=True, exist_ok=True)
+            for report in REPORTS.glob("*.md"):
+                shutil.copyfile(report, dest / report.name)
+    except OSError as exc:
+        print(f"deep promotions mirror FAILED ({exc}); primary outputs kept.")
 
 
 if __name__ == "__main__":
