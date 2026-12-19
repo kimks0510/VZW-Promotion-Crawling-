@@ -39,10 +39,16 @@ MIN_SPACING_SECONDS = 2.0
 class AttFetcher:
     """Budget/robots/spacing-aware AT&T fetcher (<=15 GET/day, >=2s apart)."""
 
-    def __init__(self, *, opener=urlopen, sleep=time.sleep,
+    def __init__(self, *, opener=None, sleep=time.sleep,
                  clock=time.monotonic, max_gets=MAX_GETS_PER_DAY,
                  spacing=MIN_SPACING_SECONDS):
-        self.opener, self.sleep, self.clock = opener, sleep, clock
+        # Resolve the module-level urlopen at construction time, not at
+        # class-definition time: a default of opener=urlopen captures the
+        # original function, so patching att_collector.urlopen in tests
+        # silently bypassed the mock and the "403" tests made real
+        # network calls (slow, and pass/fail depended on live AT&T).
+        self.opener = opener if opener is not None else urlopen
+        self.sleep, self.clock = sleep, clock
         self.max_gets, self.spacing = max_gets, spacing
         self.gets = 0
         self.last_at = None
@@ -416,8 +422,18 @@ def collect_att(output_path: Path, evidence_dir: Path,
             fetcher.get_text, datetime.now(timezone.utc).date().isoformat())
     except Exception as exc:  # ETC leg isolated from grid collection
         print(f"AT&T ETC collection failed: {exc}")
+    today = datetime.now(timezone.utc).date().isoformat()
+    fresh = [o for o in offers if o.get("observed") == today]
+    # A preserved snapshot keeps its own date: stamping today on
+    # 403-preserved records would present stale offers as current and
+    # make the deep layer treat them as a fresh observation (extending
+    # observed periods / ending absent entities). Only a run with at
+    # least one freshly collected device offer earns today's date;
+    # fresh ETC records carry their own observedDate either way.
+    snapshot_date = today if fresh else (
+        (previous.get("meta") or {}).get("snapshotDate") or today)
     payload = {
-        "meta": {"carrier": "AT&T", "market": "US", "snapshotDate": datetime.now(timezone.utc).date().isoformat(),
+        "meta": {"carrier": "AT&T", "market": "US", "snapshotDate": snapshot_date,
                  "zipCode": "Public national listing", "verification": "Direct AT&T brand Grid and offer details"},
         "promotions": offers, "etcRecords": etc_records,
         "plans": [], "targets": sources,
@@ -433,8 +449,6 @@ def collect_att(output_path: Path, evidence_dir: Path,
         if previous:
             return previous
         return payload
-    fresh = [o for o in offers
-             if o.get("observed") == payload["meta"]["snapshotDate"]]
     if fresh:
         (evidence_dir / "details").mkdir(parents=True, exist_ok=True)
         try:

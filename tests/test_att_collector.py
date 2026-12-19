@@ -85,21 +85,38 @@ class AttCollectorTests(unittest.TestCase):
 
     def test_fetch_html_returns_none_on_403(self):
         error = HTTPError("https://www.att.com/", 403, "Forbidden", hdrs=None, fp=None)
-        with patch.object(att_collector, "urlopen", side_effect=error):
+        with patch.object(att_collector, "urlopen", side_effect=error) as mock_open, \
+                patch.object(att_collector.time, "sleep", lambda seconds: None):
             self.assertIsNone(fetch_html("https://www.att.com/buy/phones/browse/apple/"))
+        # The mock must actually be reached: AttFetcher previously captured
+        # the original urlopen as a default argument, so this test made
+        # real network calls and only passed when live AT&T returned 403.
+        self.assertTrue(mock_open.called)
 
     def test_collect_att_preserves_previous_snapshot_on_403(self):
         previous = {"meta": {"carrier": "AT&T", "snapshotDate": "2026-11-01"},
-                    "promotions": [{"id": "att-existing"}], "plans": [], "targets": []}
+                    "promotions": [{"id": "att-existing", "brand": "Apple",
+                                    "observed": "2026-11-01"}],
+                    "plans": [], "targets": []}
+        error = HTTPError("https://www.att.com/", 403, "Forbidden", hdrs=None, fp=None)
+
+        def opener(request, timeout=None):
+            raise error
+
+        fetcher = att_collector.AttFetcher(
+            opener=opener, sleep=lambda seconds: None, spacing=0)
         with tempfile.TemporaryDirectory() as tmp:
             output_path = Path(tmp) / "att-snapshot.json"
             output_path.write_text(json.dumps(previous), encoding="utf-8")
-            error = HTTPError("https://www.att.com/", 403, "Forbidden", hdrs=None, fp=None)
-            with patch.object(att_collector, "urlopen", side_effect=error):
-                result = collect_att(output_path, Path(tmp) / "evidence")
-            # Previous snapshot is untouched and returned; no traceback.
-            self.assertEqual(json.loads(output_path.read_text(encoding="utf-8")), previous)
+            result = collect_att(output_path, Path(tmp) / "evidence",
+                                 fetcher=fetcher)
+            # Preserved offers keep their own snapshot date; stamping
+            # today would present stale data as current downstream.
+            self.assertEqual(result["meta"]["snapshotDate"], "2026-11-01")
             self.assertEqual(result["promotions"], previous["promotions"])
+            self.assertEqual(result["preservedBrands"], ["Apple"])
+            written = json.loads(output_path.read_text(encoding="utf-8"))
+            self.assertEqual(written["meta"]["snapshotDate"], "2026-11-01")
 
 
 if __name__ == "__main__":
