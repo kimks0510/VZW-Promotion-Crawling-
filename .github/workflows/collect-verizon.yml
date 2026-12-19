@@ -12,6 +12,7 @@ on:
       - "scripts/collect_tmobile.py"
       - "scripts/export_collection_status.py"
       - "scripts/update_history.py"
+      - "scripts/collect_deep_promotions.py"
       - "scripts/build_evidence_pack.py"
       - "src/vzw_promo_tracker/**"
       - "tests/**"
@@ -48,14 +49,18 @@ jobs:
       - name: Test promotion extraction rules
         run: PYTHONPATH=src python -m unittest discover -s tests -v
       - name: Crawl Verizon, AT&T and T-Mobile public pages
+        continue-on-error: true  # one blocked carrier must not stop the commit (AT&T 403 caused a 6-week gap)
         run: python scripts/crawl.py
       - name: Collect all-brand grid cards and Details
+        continue-on-error: true  # one blocked carrier must not stop the commit (AT&T 403 caused a 6-week gap)
         run: python scripts/collect_grid_offers.py
       - name: Build Verizon Matrix snapshot from Grid API data
         run: python scripts/build_verizon_snapshot.py
       - name: Collect AT&T brand cards and offer details
+        continue-on-error: true  # one blocked carrier must not stop the commit (AT&T 403 caused a 6-week gap)
         run: python scripts/collect_att.py
       - name: Collect T-Mobile brand cards and offer details
+        continue-on-error: true  # one blocked carrier must not stop the commit (AT&T 403 caused a 6-week gap)
         run: python scripts/collect_tmobile.py
       - name: Run verified PDP purchase scenarios
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_purchase_scenarios }}
@@ -64,6 +69,9 @@ jobs:
         run: python scripts/export_collection_status.py
       - name: Update per-carrier collection trend history
         run: python scripts/update_history.py
+      - name: Collect full-depth promotion records and observed periods
+        continue-on-error: true
+        run: python scripts/collect_deep_promotions.py
       - name: Build public review package
         run: python scripts/build_evidence_pack.py
       - name: Preserve raw evidence as a private workflow artifact
@@ -79,6 +87,7 @@ jobs:
           git add public/data/collection-status.json public/data/grid-offers.json public/data/snapshot.json public/data/att-snapshot.json public/data/tmobile-snapshot.json public/downloads/ public/screenshots/ public/grid-evidence/ public/att-evidence/ public/tmobile-evidence/
           git add public/data/history.json public/data/att-history.json public/data/tmobile-history.json
           git add public/data/scenario-results.json public/scenario-evidence/
+          for f in public/data/*deep-promotions*.json public/reports public/data/internal-calendar.csv public/data/internal-calendar.json; do [ -e "$f" ] && git add "$f"; done || true
           git diff --cached --quiet || git commit -m "chore: update Verizon collection status"
           git pull --rebase origin main
           git push

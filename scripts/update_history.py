@@ -130,7 +130,6 @@ def main() -> None:
         updated.append(carrier)
 
     print(f"History updated for: {', '.join(updated) if updated else 'nothing (no collector output found)'}")
-    run_deep_promotions()
 
 
 def run_deep_promotions() -> None:

@@ -69,7 +69,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$95+/mo. plan w/AutoPay",
     "Direct T-Mobile offer card and full-terms modal."
@@ -86,7 +86,6 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)",
     "planTiers.mid(ineligible-below-threshold)"
    ],
@@ -101,6 +100,19 @@
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 3
    },
    "observedPeriod": {
@@ -176,7 +188,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$95+/mo. plan w/AutoPay",
     "Direct T-Mobile offer card and full-terms modal."
@@ -193,7 +205,6 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)",
     "planTiers.mid(ineligible-below-threshold)"
    ],
@@ -208,6 +219,19 @@
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 3
    },
    "observedPeriod": {
@@ -283,7 +307,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$95+/mo. plan w/AutoPay",
     "Direct T-Mobile offer card and full-terms modal."
@@ -300,7 +324,6 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)",
     "planTiers.mid(ineligible-below-threshold)"
    ],
@@ -315,6 +338,19 @@
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 3
    },
    "observedPeriod": {
@@ -328,6 +364,182 @@
      }
     ],
     "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-03b8648cecdfbd6c",
+   "carrier": "T-Mobile",
+   "brand": "Apple",
+   "queryModels": [
+    "iPhone Duo"
+   ],
+   "headlineModel": "iPhone Duo",
+   "benefitModel": "iPhone Duo",
+   "benefitType": "bill_credits",
+   "category": "T/I",
+   "title": null,
+   "lineActions": [
+    "UPG"
+   ],
+   "lineActionRaw": "Upgrade",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "T-Mix Loaded"
+     ],
+     "credit": 1200.0,
+     "monthly": 22.22
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "T-Mix More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "T-Mix Standard"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1200.0,
+   "headlineMonthly": 22.22,
+   "retail": 1999.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": true,
+    "anyCondition": true,
+    "generationTiers": [
+     {
+      "label": "Tier1",
+      "generationRule": "full-anchor device",
+      "eligibleDevices": [
+       "iPhone 16"
+      ],
+      "amountsByPlanTier": [
+       1200.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
+       "iPhone 14"
+      ],
+      "amountsByPlanTier": [
+       930.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier3",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
+       "iPhone 1"
+      ],
+      "amountsByPlanTier": [
+       500.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     }
+    ]
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": 35.0,
+   "eligibilityNotes": [
+    "$95+/mo. plan w/AutoPay",
+    "trade-in device amounts (public terms): $1,200: iPhone 16 / $930: iPhone 14 / $500: iPhone 1",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/apple-iphone-deals",
+    "label": "T-Mobile Apple offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Save $1200 on the all-new iPhone Duo. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,999.99 – Apple iPhone Duo 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, eligible upgrade, and qualifying service ($95+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in in any condition (e.g., Save $1,200: iPhone 16; Save $930: iPhone 14; Save $500: iPhone 1) required. Trade-in terms and conditions apply. $35 device connection charge applies. If you don’t satisfy offer requirements we will return your Picks; other device promos may not be available. Up to $1,200 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "planTiers.low(ineligible-below-threshold)",
+    "planTiers.mid(ineligible-below-threshold)"
+   ],
+   "legacy": {
+    "offerId": "03b8648cecdfbd6c",
+    "mechanic": "Trade-in",
+    "plan": "$95+/mo. plan w/AutoPay",
+    "lineAction": "Upgrade",
+    "headline": "A new way to iPhone. Get yours when you trade in an eligible phone in any condition on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
+    "tiv": "$1,200: iPhone 16 / $930: iPhone 14 / $500: iPhone 1",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tradeInAnchors": [
+     {
+      "device": "iPhone 16",
+      "credit": 1200.0,
+      "deviceNameTruncated": false
+     },
+     {
+      "device": "iPhone 14",
+      "credit": 930.0,
+      "deviceNameTruncated": false
+     },
+     {
+      "device": "iPhone 1",
+      "credit": 500.0,
+      "deviceNameTruncated": true
+     }
+    ],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
+    "picksRequired": 3
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
     "source": "observed_daily_runs"
    }
   },
@@ -390,7 +602,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$75+/mo. plan w/AutoPay",
     "Direct T-Mobile offer card and full-terms modal."
@@ -407,7 +619,6 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
@@ -421,6 +632,19 @@
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 2
    },
    "observedPeriod": {
@@ -438,7 +662,183 @@
    }
   },
   {
-   "id": "tmobile-9513a2e74e132a92",
+   "id": "tmobile-f72f3cf1f6c7202e",
+   "carrier": "T-Mobile",
+   "brand": "Apple",
+   "queryModels": [
+    "iPhone 18 Pro"
+   ],
+   "headlineModel": "iPhone 18 Pro",
+   "benefitModel": "iPhone 18 Pro",
+   "benefitType": "bill_credits",
+   "category": "T/I",
+   "title": null,
+   "lineActions": [
+    "UPG"
+   ],
+   "lineActionRaw": "Upgrade",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "T-Mix Loaded"
+     ],
+     "credit": 1199.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "T-Mix More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "T-Mix Standard"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1199.99,
+   "headlineMonthly": 0.0,
+   "retail": 1199.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": true,
+    "anyCondition": true,
+    "generationTiers": [
+     {
+      "label": "Tier1",
+      "generationRule": "full-anchor device",
+      "eligibleDevices": [
+       "iPhone 16"
+      ],
+      "amountsByPlanTier": [
+       1200.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
+       "iPhone 14"
+      ],
+      "amountsByPlanTier": [
+       930.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier3",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
+       "iPhone 1"
+      ],
+      "amountsByPlanTier": [
+       500.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     }
+    ]
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": 35.0,
+   "eligibilityNotes": [
+    "$95+/mo. plan w/AutoPay",
+    "trade-in device amounts (public terms): $1,200: iPhone 16 / $930: iPhone 14 / $500: iPhone 1",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/apple-iphone-deals",
+    "label": "T-Mobile Apple offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "This holiday, choose iPhone 18 Pro On Us. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,199.99 – iPhone 18 Pro 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, eligible upgrade, and qualifying service ($95+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in in any condition (e.g., Save $1,200: iPhone 16; Save $930: iPhone 14; Save $500: iPhone 1) required. Trade-in terms and conditions apply. If you don’t satisfy offer requirements we will return your Picks; other device promos may not be available. Up to $1,200 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "planTiers.low(ineligible-below-threshold)",
+    "planTiers.mid(ineligible-below-threshold)"
+   ],
+   "legacy": {
+    "offerId": "f72f3cf1f6c7202e",
+    "mechanic": "Trade-in",
+    "plan": "$95+/mo. plan w/AutoPay",
+    "lineAction": "Upgrade",
+    "headline": "Get yours when you trade in an eligible phone in any condition on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
+    "tiv": "$1,200: iPhone 16 / $930: iPhone 14 / $500: iPhone 1",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tradeInAnchors": [
+     {
+      "device": "iPhone 16",
+      "credit": 1200.0,
+      "deviceNameTruncated": false
+     },
+     {
+      "device": "iPhone 14",
+      "credit": 930.0,
+      "deviceNameTruncated": false
+     },
+     {
+      "device": "iPhone 1",
+      "credit": 500.0,
+      "deviceNameTruncated": true
+     }
+    ],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
+    "picksRequired": 3
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-f78580f555b4ab11",
    "carrier": "T-Mobile",
    "brand": "Apple",
    "queryModels": [
@@ -447,7 +847,7 @@
    "headlineModel": "iPhone Air",
    "benefitModel": "iPhone Air",
    "benefitType": "bill_credits",
-   "category": "EIP",
+   "category": "T/I",
    "title": null,
    "lineActions": [
     "UPG"
@@ -487,18 +887,59 @@
    "retail": 1099.99,
    "termMonths": 36,
    "tradeIn": {
-    "required": false,
+    "required": true,
     "anyCondition": true,
-    "generationTiers": []
+    "generationTiers": [
+     {
+      "label": "Tier1",
+      "generationRule": "full-anchor device",
+      "eligibleDevices": [
+       "iPhone 16"
+      ],
+      "amountsByPlanTier": [
+       1100.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
+       "iPhone 14"
+      ],
+      "amountsByPlanTier": [
+       930.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier3",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
+       "iPhone 1"
+      ],
+      "amountsByPlanTier": [
+       500.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     }
+    ]
    },
    "startDate": null,
    "endDate": null,
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$95+/mo. plan w/AutoPay",
+    "trade-in device amounts (public terms): $1,100: iPhone 16 / $930: iPhone 14 / $500: iPhone 1",
     "Direct T-Mobile offer card and full-terms modal."
    ],
    "source": {
@@ -513,21 +954,49 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)",
     "planTiers.mid(ineligible-below-threshold)"
    ],
    "legacy": {
-    "offerId": "9513a2e74e132a92",
-    "mechanic": "EIP",
+    "offerId": "f78580f555b4ab11",
+    "mechanic": "Trade-in",
     "plan": "$95+/mo. plan w/AutoPay",
     "lineAction": "Upgrade",
     "headline": "Incredibly light and thin. Get yours when you trade in an eligible phone in any condition on a qualifying T-Mix plan. With 36 monthly bill credits. Get full ter",
-    "tiv": null,
+    "tiv": "$1,100: iPhone 16 / $930: iPhone 14 / $500: iPhone 1",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
-    "tradeInAnchors": [],
+    "tradeInAnchors": [
+     {
+      "device": "iPhone 16",
+      "credit": 1100.0,
+      "deviceNameTruncated": false
+     },
+     {
+      "device": "iPhone 14",
+      "credit": 930.0,
+      "deviceNameTruncated": false
+     },
+     {
+      "device": "iPhone 1",
+      "credit": 500.0,
+      "deviceNameTruncated": true
+     }
+    ],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 3
    },
    "observedPeriod": {
@@ -540,7 +1009,7 @@
       "lastSeenDate": "2026-12-19"
      }
     ],
-    "seeded": true,
+    "seeded": false,
     "source": "observed_daily_runs"
    }
   },
@@ -643,7 +1112,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$75+/mo. plan w/AutoPay",
     "trade-in device amounts (public terms): $930: iPhone 16 / $730: iPhone 14 / $400: iPhone 1",
@@ -661,7 +1130,6 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
@@ -677,17 +1145,33 @@
     "tradeInAnchors": [
      {
       "device": "iPhone 16",
-      "credit": 930.0
+      "credit": 930.0,
+      "deviceNameTruncated": false
      },
      {
       "device": "iPhone 14",
-      "credit": 730.0
+      "credit": 730.0,
+      "deviceNameTruncated": false
      },
      {
       "device": "iPhone 1",
-      "credit": 400.0
+      "credit": 400.0,
+      "deviceNameTruncated": true
      }
     ],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 2
    },
    "observedPeriod": {
@@ -763,7 +1247,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$55+/mo. plan w/AutoPay",
     "Direct T-Mobile offer card and full-terms modal."
@@ -780,8 +1264,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.new_vs_aal",
-    "lineCharge"
+    "lineActions.new_vs_aal"
    ],
    "legacy": {
     "offerId": "a3031902d25073b1",
@@ -794,6 +1277,19 @@
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
@@ -811,7 +1307,7 @@
    }
   },
   {
-   "id": "tmobile-68bf90b65c3b83b6",
+   "id": "tmobile-9f252a710c501c53",
    "carrier": "T-Mobile",
    "brand": "Apple",
    "queryModels": [
@@ -820,7 +1316,7 @@
    "headlineModel": "iPhone 17 Pro Max",
    "benefitModel": "iPhone 17 Pro Max",
    "benefitType": "bill_credits",
-   "category": "EIP",
+   "category": "T/I",
    "title": null,
    "lineActions": [
     "UPG"
@@ -860,18 +1356,59 @@
    "retail": 1199.99,
    "termMonths": 36,
    "tradeIn": {
-    "required": false,
+    "required": true,
     "anyCondition": true,
-    "generationTiers": []
+    "generationTiers": [
+     {
+      "label": "Tier1",
+      "generationRule": "full-anchor device",
+      "eligibleDevices": [
+       "iPhone 16"
+      ],
+      "amountsByPlanTier": [
+       1200.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
+       "iPhone 14"
+      ],
+      "amountsByPlanTier": [
+       930.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier3",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
+       "iPhone 1"
+      ],
+      "amountsByPlanTier": [
+       500.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     }
+    ]
    },
    "startDate": null,
    "endDate": null,
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$95+/mo. plan w/AutoPay",
+    "trade-in device amounts (public terms): $1,200: iPhone 16 / $930: iPhone 14 / $500: iPhone 1",
     "Direct T-Mobile offer card and full-terms modal."
    ],
    "source": {
@@ -886,21 +1423,49 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)",
     "planTiers.mid(ineligible-below-threshold)"
    ],
    "legacy": {
-    "offerId": "68bf90b65c3b83b6",
-    "mechanic": "EIP",
+    "offerId": "9f252a710c501c53",
+    "mechanic": "Trade-in",
     "plan": "$95+/mo. plan w/AutoPay",
     "lineAction": "Upgrade",
     "headline": "Built for Apple Intelligence. Get yours when you trade in an eligible phone in any condition on a qualifying T-Mix plan. With 36 monthly bill credits. Get full ",
-    "tiv": null,
+    "tiv": "$1,200: iPhone 16 / $930: iPhone 14 / $500: iPhone 1",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
-    "tradeInAnchors": [],
+    "tradeInAnchors": [
+     {
+      "device": "iPhone 16",
+      "credit": 1200.0,
+      "deviceNameTruncated": false
+     },
+     {
+      "device": "iPhone 14",
+      "credit": 930.0,
+      "deviceNameTruncated": false
+     },
+     {
+      "device": "iPhone 1",
+      "credit": 500.0,
+      "deviceNameTruncated": true
+     }
+    ],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 3
    },
    "observedPeriod": {
@@ -913,7 +1478,127 @@
       "lastSeenDate": "2026-12-19"
      }
     ],
-    "seeded": true,
+    "seeded": false,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-093e629be9bd2b1e",
+   "carrier": "T-Mobile",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy S26+"
+   ],
+   "headlineModel": "Galaxy S26+",
+   "benefitModel": "Galaxy S26+",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "New line",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "T-Mix Loaded"
+     ],
+     "credit": 1199.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "T-Mix More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "T-Mix Standard"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1199.99,
+   "headlineMonthly": 0.0,
+   "retail": 1199.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": 35.0,
+   "eligibilityNotes": [
+    "$95+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/samsung-phone-deals",
+    "label": "T-Mobile Samsung offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Stack more merry with Galaxy S26+ On Us. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,199.99 – Samsung Galaxy S26+ 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, and service ($95+/mo. plan w/AutoPay; plus taxes/fees) required. If you don’t satisfy offer requirements we will return your Picks; other device promos may not be available. If you have cancelled lines in past 90 days, you may need to reactivate them first. Up to $1,200 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal",
+    "planTiers.low(ineligible-below-threshold)",
+    "planTiers.mid(ineligible-below-threshold)"
+   ],
+   "legacy": {
+    "offerId": "093e629be9bd2b1e",
+    "mechanic": "EIP",
+    "plan": "$95+/mo. plan w/AutoPay",
+    "lineAction": "New line",
+    "headline": "With up to 36 monthly bill credits. For well-qualified customers; plus taxes & $35 device connection charge. Get full terms",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
+    "picksRequired": 3
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
     "source": "observed_daily_runs"
    }
   },
@@ -974,6 +1659,19 @@
       "label": "Tier1",
       "generationRule": "full-anchor device",
       "eligibleDevices": [
+       "Samsung Galaxy S20"
+      ],
+      "amountsByPlanTier": [
+       1200.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
        "Samsung Galaxy A14"
       ],
       "amountsByPlanTier": [
@@ -990,10 +1688,10 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$95+/mo. plan w/AutoPay",
-    "trade-in device amounts (public terms): $600: Samsung Galaxy A14",
+    "trade-in device amounts (public terms): $1,200: Samsung Galaxy S20 / $600: Samsung Galaxy A14",
     "Direct T-Mobile offer card and full-terms modal."
    ],
    "source": {
@@ -1009,7 +1707,6 @@
     "crm",
     "followUp",
     "lineActions.upg_inferred_from_trade_only",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)",
     "planTiers.mid(ineligible-below-threshold)"
    ],
@@ -1019,16 +1716,35 @@
     "plan": "$95+/mo. plan w/AutoPay",
     "lineAction": "Upgrade (trade-in, existing line)",
     "headline": "With 36 monthly bill credits. For well-qualified customers; plus taxes. Get full terms",
-    "tiv": "$600: Samsung Galaxy A14",
+    "tiv": "$1,200: Samsung Galaxy S20 / $600: Samsung Galaxy A14",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [
      {
+      "device": "Samsung Galaxy S20",
+      "credit": 1200.0,
+      "deviceNameTruncated": false
+     },
+     {
       "device": "Samsung Galaxy A14",
-      "credit": 600.0
+      "credit": 600.0,
+      "deviceNameTruncated": false
      }
     ],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 3
    },
    "observedPeriod": {
@@ -1104,7 +1820,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$95+/mo. plan w/AutoPay",
     "Direct T-Mobile offer card and full-terms modal."
@@ -1122,7 +1838,6 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)",
     "planTiers.mid(ineligible-below-threshold)"
    ],
@@ -1137,6 +1852,19 @@
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 3
    },
    "observedPeriod": {
@@ -1210,6 +1938,19 @@
       "label": "Tier1",
       "generationRule": "full-anchor device",
       "eligibleDevices": [
+       "Samsung Galaxy S20"
+      ],
+      "amountsByPlanTier": [
+       1200.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
        "Samsung Galaxy A14"
       ],
       "amountsByPlanTier": [
@@ -1226,10 +1967,10 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$75+/mo. plan w/AutoPay",
-    "trade-in device amounts (public terms): $500: Samsung Galaxy A14",
+    "trade-in device amounts (public terms): $1,200: Samsung Galaxy S20 / $500: Samsung Galaxy A14",
     "Direct T-Mobile offer card and full-terms modal."
    ],
    "source": {
@@ -1245,7 +1986,6 @@
     "crm",
     "followUp",
     "lineActions.upg_inferred_from_trade_only",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
@@ -1254,16 +1994,35 @@
     "plan": "$75+/mo. plan w/AutoPay",
     "lineAction": "Upgrade (trade-in, existing line)",
     "headline": "World’s lightest and thinnest flip. Get yours when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
-    "tiv": "$500: Samsung Galaxy A14",
+    "tiv": "$1,200: Samsung Galaxy S20 / $500: Samsung Galaxy A14",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [
      {
+      "device": "Samsung Galaxy S20",
+      "credit": 1200.0,
+      "deviceNameTruncated": false
+     },
+     {
       "device": "Samsung Galaxy A14",
-      "credit": 500.0
+      "credit": 500.0,
+      "deviceNameTruncated": false
      }
     ],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 3
    },
    "observedPeriod": {
@@ -1339,7 +2098,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$55+/mo. plan w/AutoPay",
     "Direct T-Mobile offer card and full-terms modal."
@@ -1356,8 +2115,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.new_vs_aal",
-    "lineCharge"
+    "lineActions.new_vs_aal"
    ],
    "legacy": {
     "offerId": "ec18b955c553b303",
@@ -1370,6 +2128,19 @@
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
@@ -1443,6 +2214,19 @@
       "label": "Tier1",
       "generationRule": "full-anchor device",
       "eligibleDevices": [
+       "Samsung Galaxy S20"
+      ],
+      "amountsByPlanTier": [
+       1200.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
        "Samsung Galaxy A14"
       ],
       "amountsByPlanTier": [
@@ -1459,10 +2243,10 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$75+/mo. plan w/AutoPay",
-    "trade-in device amounts (public terms): $500: Samsung Galaxy A14",
+    "trade-in device amounts (public terms): $1,200: Samsung Galaxy S20 / $500: Samsung Galaxy A14",
     "Direct T-Mobile offer card and full-terms modal."
    ],
    "source": {
@@ -1478,7 +2262,6 @@
     "crm",
     "followUp",
     "lineActions.upg_inferred_from_trade_only",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
@@ -1487,17 +2270,194 @@
     "plan": "$75+/mo. plan w/AutoPay",
     "lineAction": "Upgrade (trade-in, existing line)",
     "headline": "Ultra-sized battery, finally in a foldable. Get yours when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full ter",
-    "tiv": "$500: Samsung Galaxy A14",
+    "tiv": "$1,200: Samsung Galaxy S20 / $500: Samsung Galaxy A14",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [
      {
+      "device": "Samsung Galaxy S20",
+      "credit": 1200.0,
+      "deviceNameTruncated": false
+     },
+     {
       "device": "Samsung Galaxy A14",
-      "credit": 500.0
+      "credit": 500.0,
+      "deviceNameTruncated": false
      }
     ],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 3
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-05ef5b7e8a45514a",
+   "carrier": "T-Mobile",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy S26"
+   ],
+   "headlineModel": "Galaxy S26",
+   "benefitModel": "Galaxy S26",
+   "benefitType": "bill_credits",
+   "category": "T/I",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "Upgrade (trade-in, existing line)",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "T-Mix Loaded"
+     ],
+     "credit": 999.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "T-Mix More"
+     ],
+     "credit": 999.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "T-Mix Standard"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 999.99,
+   "headlineMonthly": 0.0,
+   "retail": 999.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": true,
+    "anyCondition": false,
+    "generationTiers": [
+     {
+      "label": "Tier1",
+      "generationRule": "full-anchor device",
+      "eligibleDevices": [
+       "Samsung Galaxy S20"
+      ],
+      "amountsByPlanTier": [
+       1000.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
+       "Samsung Galaxy A14"
+      ],
+      "amountsByPlanTier": [
+       500.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     }
+    ]
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": 35.0,
+   "eligibilityNotes": [
+    "$75+/mo. plan w/AutoPay",
+    "trade-in device amounts (public terms): $1,000: Samsung Galaxy S20 / $500: Samsung Galaxy A14",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/samsung-phone-deals",
+    "label": "T-Mobile Samsung offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $999.99 – Samsung Galaxy S26 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, service ($75+/mo. plan w/AutoPay; plus taxes/fees), and trade-in (e.g., Save: $1,000: Samsung Galaxy S20; Save $500: Samsung Galaxy A14) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. Up to $1,000 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal",
+    "planTiers.low(ineligible-below-threshold)"
+   ],
+   "legacy": {
+    "offerId": "05ef5b7e8a45514a",
+    "mechanic": "Trade-in",
+    "plan": "$75+/mo. plan w/AutoPay",
+    "lineAction": "Upgrade (trade-in, existing line)",
+    "headline": "Smart assistance right at your fingertips with Galaxy AI. Get yours when you activate a new line or trade in an eligible phone on a qualifying T-Mix plan. With ",
+    "tiv": "$1,000: Samsung Galaxy S20 / $500: Samsung Galaxy A14",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tradeInAnchors": [
+     {
+      "device": "Samsung Galaxy S20",
+      "credit": 1000.0,
+      "deviceNameTruncated": false
+     },
+     {
+      "device": "Samsung Galaxy A14",
+      "credit": 500.0,
+      "deviceNameTruncated": false
+     }
+    ],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
+    "picksRequired": 2
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -1523,7 +2483,7 @@
    "headlineModel": "Galaxy S26",
    "benefitModel": "Galaxy S26",
    "benefitType": "bill_credits",
-   "category": "EIP",
+   "category": "T/I",
    "title": null,
    "lineActions": [
     "NEW_NON_PORT"
@@ -1565,14 +2525,41 @@
    "tradeIn": {
     "required": false,
     "anyCondition": false,
-    "generationTiers": []
+    "generationTiers": [
+     {
+      "label": "Tier1",
+      "generationRule": "full-anchor device",
+      "eligibleDevices": [
+       "Samsung Galaxy S20"
+      ],
+      "amountsByPlanTier": [
+       1000.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
+       "Samsung Galaxy A14"
+      ],
+      "amountsByPlanTier": [
+       500.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     }
+    ]
    },
    "startDate": null,
    "endDate": null,
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$75+/mo. plan w/AutoPay",
     "Direct T-Mobile offer card and full-terms modal."
@@ -1584,13 +2571,12 @@
    },
    "observedDate": "2026-12-19",
    "confidence": "High",
-   "rawText": "Choose Galaxy S26 On Us with new line or trade. New Line Offer: Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $999.99 – Samsung Galaxy S26 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited-time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, and service ($75+/mo. plan w/AutoPay; plus taxes/fees) required. If you have cancelled lines in past 90 days, you may need to reactivate them first. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,000 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions. Trade Offer: Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $999.99 – Samsung Galaxy S26 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, service ($75+/mo. plan w/AutoPay; plus taxes/fees), and trade-in (e.g., Save: $1,000: Samsung Galaxy S20; Save $500: Samsung Galaxy A14) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. Up to $1,000 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "rawText": "Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $999.99 – Samsung Galaxy S26 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited-time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, and service ($75+/mo. plan w/AutoPay; plus taxes/fees) required. If you have cancelled lines in past 90 days, you may need to reactivate them first. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,000 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
    "evidence": null,
    "unknownFields": [
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
@@ -1603,7 +2589,31 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
-    "tradeInAnchors": [],
+    "tradeInAnchors": [
+     {
+      "device": "Samsung Galaxy S20",
+      "credit": 1000.0,
+      "deviceNameTruncated": false
+     },
+     {
+      "device": "Samsung Galaxy A14",
+      "credit": 500.0,
+      "deviceNameTruncated": false
+     }
+    ],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 2
    },
    "observedPeriod": {
@@ -1679,7 +2689,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$95+/mo. plan w/AutoPay",
     "Direct T-Mobile offer card and full-terms modal."
@@ -1697,7 +2707,6 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)",
     "planTiers.mid(ineligible-below-threshold)"
    ],
@@ -1712,6 +2721,19 @@
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 3
    },
    "observedPeriod": {
@@ -1729,21 +2751,21 @@
    }
   },
   {
-   "id": "tmobile-4d4dbc7b2989c08f",
+   "id": "tmobile-4fc96cbe176c3321",
    "carrier": "T-Mobile",
    "brand": "Samsung",
    "queryModels": [
-    "Galaxy A14"
+    "Galaxy S26+"
    ],
-   "headlineModel": "Galaxy A14",
-   "benefitModel": "Galaxy A14",
+   "headlineModel": "Galaxy S26+",
+   "benefitModel": "Galaxy S26+",
    "benefitType": "bill_credits",
-   "category": "EIP",
+   "category": "T/I",
    "title": null,
    "lineActions": [
     "UPG"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "Upgrade (trade-in, existing line)",
    "planTiers": [
     {
      "tier": 1,
@@ -1751,7 +2773,7 @@
      "planNames": [
       "T-Mix Loaded"
      ],
-     "credit": 600.0,
+     "credit": 1199.99,
      "monthly": 0.0
     },
     {
@@ -1773,23 +2795,51 @@
      "monthly": null
     }
    ],
-   "headlineCredit": 600.0,
+   "headlineCredit": 1199.99,
    "headlineMonthly": 0.0,
-   "retail": 600.0,
+   "retail": 1199.99,
    "termMonths": 36,
    "tradeIn": {
-    "required": false,
+    "required": true,
     "anyCondition": false,
-    "generationTiers": []
+    "generationTiers": [
+     {
+      "label": "Tier1",
+      "generationRule": "full-anchor device",
+      "eligibleDevices": [
+       "Samsung Galaxy S20"
+      ],
+      "amountsByPlanTier": [
+       1200.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
+       "Samsung Galaxy A14"
+      ],
+      "amountsByPlanTier": [
+       600.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     }
+    ]
    },
    "startDate": null,
    "endDate": null,
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$95+/mo. plan w/AutoPay",
+    "trade-in device amounts (public terms): $1,200: Samsung Galaxy S20 / $600: Samsung Galaxy A14",
     "Direct T-Mobile offer card and full-terms modal."
    ],
    "source": {
@@ -1805,21 +2855,44 @@
     "crm",
     "followUp",
     "lineActions.upg_inferred_from_trade_only",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)",
     "planTiers.mid(ineligible-below-threshold)"
    ],
    "legacy": {
-    "offerId": "4d4dbc7b2989c08f",
-    "mechanic": "EIP",
+    "offerId": "4fc96cbe176c3321",
+    "mechanic": "Trade-in",
     "plan": "$95+/mo. plan w/AutoPay",
-    "lineAction": "Offer-dependent",
+    "lineAction": "Upgrade (trade-in, existing line)",
     "headline": "Get yours when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
-    "tiv": null,
+    "tiv": "$1,200: Samsung Galaxy S20 / $600: Samsung Galaxy A14",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
-    "tradeInAnchors": [],
+    "tradeInAnchors": [
+     {
+      "device": "Samsung Galaxy S20",
+      "credit": 1200.0,
+      "deviceNameTruncated": false
+     },
+     {
+      "device": "Samsung Galaxy A14",
+      "credit": 600.0,
+      "deviceNameTruncated": false
+     }
+    ],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 3
    },
    "observedPeriod": {
@@ -1832,7 +2905,7 @@
       "lastSeenDate": "2026-12-19"
      }
     ],
-    "seeded": true,
+    "seeded": false,
     "source": "observed_daily_runs"
    }
   },
@@ -1893,6 +2966,19 @@
       "label": "Tier1",
       "generationRule": "full-anchor device",
       "eligibleDevices": [
+       "Samsung Galaxy S20"
+      ],
+      "amountsByPlanTier": [
+       1200.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
        "Samsung Galaxy A14"
       ],
       "amountsByPlanTier": [
@@ -1909,10 +2995,10 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$95+/mo. plan w/AutoPay",
-    "trade-in device amounts (public terms): $600: Samsung Galaxy A14",
+    "trade-in device amounts (public terms): $1,200: Samsung Galaxy S20 / $600: Samsung Galaxy A14",
     "Direct T-Mobile offer card and full-terms modal."
    ],
    "source": {
@@ -1928,7 +3014,6 @@
     "crm",
     "followUp",
     "lineActions.upg_inferred_from_trade_only",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)",
     "planTiers.mid(ineligible-below-threshold)"
    ],
@@ -1938,16 +3023,35 @@
     "plan": "$95+/mo. plan w/AutoPay",
     "lineAction": "Upgrade (trade-in, existing line)",
     "headline": "Experience the world’s first phone with built-in privacy display. Get yours when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill",
-    "tiv": "$600: Samsung Galaxy A14",
+    "tiv": "$1,200: Samsung Galaxy S20 / $600: Samsung Galaxy A14",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [
      {
+      "device": "Samsung Galaxy S20",
+      "credit": 1200.0,
+      "deviceNameTruncated": false
+     },
+     {
       "device": "Samsung Galaxy A14",
-      "credit": 600.0
+      "credit": 600.0,
+      "deviceNameTruncated": false
      }
     ],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 3
    },
    "observedPeriod": {
@@ -2023,7 +3127,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$95+/mo. plan w/AutoPay",
     "Direct T-Mobile offer card and full-terms modal."
@@ -2041,7 +3145,6 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)",
     "planTiers.mid(ineligible-below-threshold)"
    ],
@@ -2056,6 +3159,19 @@
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 3
    },
    "observedPeriod": {
@@ -2085,7 +3201,7 @@
    "category": "EIP",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "AAL"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -2095,8 +3211,8 @@
      "planNames": [
       "T-Mix Loaded"
      ],
-     "credit": 430.0,
-     "monthly": 7.5
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 2,
@@ -2131,7 +3247,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$15+/mo. plan w/AutoPay",
     "Direct T-Mobile offer card and full-terms modal."
@@ -2148,10 +3264,8 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineActions.wearable_inferred",
+    "planTiers(not_applicable-wearable-accessory)"
    ],
    "legacy": {
     "offerId": "e703c8ef1f7f2c7f",
@@ -2164,6 +3278,19 @@
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
@@ -2193,7 +3320,7 @@
    "category": "EIP",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "AAL"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -2203,8 +3330,8 @@
      "planNames": [
       "T-Mix Loaded"
      ],
-     "credit": 429.99,
-     "monthly": 0.0
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 2,
@@ -2239,7 +3366,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$15+/mo. plan w/AutoPay",
     "Direct T-Mobile offer card and full-terms modal."
@@ -2256,10 +3383,8 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineActions.wearable_inferred",
+    "planTiers(not_applicable-wearable-accessory)"
    ],
    "legacy": {
     "offerId": "d4ba1f46795b43bc",
@@ -2272,6 +3397,19 @@
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
@@ -2285,6 +3423,125 @@
      }
     ],
     "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-690dd98bd0a4cf35",
+   "carrier": "T-Mobile",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy Tab A11+ 5G"
+   ],
+   "headlineModel": "Galaxy Tab A11+ 5G",
+   "benefitModel": "Galaxy Tab A11+ 5G",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "AAL"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "T-Mix Loaded"
+     ],
+     "credit": 339.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "T-Mix More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "T-Mix Standard"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 339.99,
+   "headlineMonthly": 0.0,
+   "retail": 339.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": 35.0,
+   "eligibilityNotes": [
+    "Eligible T-Mobile plan",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/samsung-phone-deals",
+    "label": "T-Mobile Samsung offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Get a new Galaxy Tab A11+ 5G On Us. If you cancel wireless account before receiving all bill credits, credits stop and balance on required finance agreement is due (e.g., $339.99 - Samsung Galaxy Tab A11+ 5G 128GB). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit and mobile internet line of service ($60 w/AutoPay before account discount, $20 after account discount; plus taxes & fees) required. If you have cancelled mobile lines in past 90 days, you may need to reactivate them first. Up to $339.99 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "690dd98bd0a4cf35",
+    "mechanic": "EIP",
+    "plan": "Eligible T-Mobile plan",
+    "lineAction": "Offer-dependent",
+    "headline": "On Us with up to 36 monthly bill credits when you add a line on a qualifying plan. For well-qualified customers; plus tax & $35 device connection charge. Get fu",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
+    "picksRequired": null
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
     "source": "observed_daily_runs"
    }
   },
@@ -2311,8 +3568,8 @@
      "planNames": [
       "T-Mix Loaded"
      ],
-     "credit": 0.0,
-     "monthly": 16.67
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 2,
@@ -2347,7 +3604,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "Eligible T-Mobile plan",
     "Direct T-Mobile offer card and full-terms modal."
@@ -2364,10 +3621,8 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineActions(not_applicable-accessory)",
+    "planTiers(not_applicable-wearable-accessory)"
    ],
    "legacy": {
     "offerId": "b1b2a269f3237794",
@@ -2380,6 +3635,19 @@
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
@@ -2455,7 +3723,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$75+/mo. plan w/AutoPay",
     "Direct T-Mobile offer card and full-terms modal."
@@ -2473,7 +3741,6 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
@@ -2487,6 +3754,19 @@
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 2
    },
    "observedPeriod": {
@@ -2562,7 +3842,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$55+/mo. plan w/AutoPay",
     "Direct T-Mobile offer card and full-terms modal."
@@ -2579,8 +3859,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.new_vs_aal",
-    "lineCharge"
+    "lineActions.new_vs_aal"
    ],
    "legacy": {
     "offerId": "0d46fad31088b437",
@@ -2593,6 +3872,19 @@
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
@@ -2695,7 +3987,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$75+/mo. plan w/AutoPay",
     "trade-in device amounts (public terms): $1,100: Pixel 9 / $550: Pixel 4",
@@ -2714,7 +4006,6 @@
     "crm",
     "followUp",
     "lineActions.upg_inferred_from_trade_only",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
@@ -2730,13 +4021,28 @@
     "tradeInAnchors": [
      {
       "device": "Pixel 9",
-      "credit": 1100.0
+      "credit": 1100.0,
+      "deviceNameTruncated": true
      },
      {
       "device": "Pixel 4",
-      "credit": 550.0
+      "credit": 550.0,
+      "deviceNameTruncated": true
      }
     ],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 2
    },
    "observedPeriod": {
@@ -2812,7 +4118,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$55+/mo. plan w/AutoPay",
     "Direct T-Mobile offer card and full-terms modal."
@@ -2829,8 +4135,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.new_vs_aal",
-    "lineCharge"
+    "lineActions.new_vs_aal"
    ],
    "legacy": {
     "offerId": "fc7690512f442d74",
@@ -2843,6 +4148,19 @@
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
@@ -2932,7 +4250,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$75+/mo. plan w/AutoPay",
     "trade-in device amounts (public terms): $1,100: Google Pixel 4",
@@ -2951,7 +4269,6 @@
     "crm",
     "followUp",
     "lineActions.upg_inferred_from_trade_only",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
@@ -2967,9 +4284,23 @@
     "tradeInAnchors": [
      {
       "device": "Google Pixel 4",
-      "credit": 1100.0
+      "credit": 1100.0,
+      "deviceNameTruncated": true
      }
     ],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 2
    },
    "observedPeriod": {
@@ -3045,7 +4376,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$75+/mo. plan w/AutoPay",
     "Direct T-Mobile offer card and full-terms modal."
@@ -3063,7 +4394,6 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
@@ -3077,6 +4407,19 @@
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 2
    },
    "observedPeriod": {
@@ -3166,7 +4509,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$75+/mo. plan w/AutoPay",
     "trade-in device amounts (public terms): $900: Google Pixel 4",
@@ -3185,7 +4528,6 @@
     "crm",
     "followUp",
     "lineActions.upg_inferred_from_trade_only",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
@@ -3201,9 +4543,23 @@
     "tradeInAnchors": [
      {
       "device": "Google Pixel 4",
-      "credit": 900.0
+      "credit": 900.0,
+      "deviceNameTruncated": true
      }
     ],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 2
    },
    "observedPeriod": {
@@ -3306,7 +4662,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$55+/mo. plan w/AutoPay",
     "trade-in device amounts (public terms): $500: moto razr 2025 / $250: moto razr 2023",
@@ -3324,8 +4680,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.upg_inferred_from_trade_only",
-    "lineCharge"
+    "lineActions.upg_inferred_from_trade_only"
    ],
    "legacy": {
     "offerId": "e82f528f4b8fcca1",
@@ -3340,13 +4695,28 @@
     "tradeInAnchors": [
      {
       "device": "moto razr 2025",
-      "credit": 500.0
+      "credit": 500.0,
+      "deviceNameTruncated": false
      },
      {
       "device": "moto razr 2023",
-      "credit": 250.0
+      "credit": 250.0,
+      "deviceNameTruncated": false
      }
     ],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
@@ -3436,7 +4806,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "$75+/mo. plan w/AutoPay",
     "trade-in device amounts (public terms): $1,100: Google Pixel 4",
@@ -3455,7 +4825,6 @@
     "crm",
     "followUp",
     "lineActions.upg_inferred_from_trade_only",
-    "lineCharge",
     "planTiers.low(ineligible-below-threshold)"
    ],
    "legacy": {
@@ -3471,9 +4840,23 @@
     "tradeInAnchors": [
      {
       "device": "Google Pixel 4",
-      "credit": 1100.0
+      "credit": 1100.0,
+      "deviceNameTruncated": true
      }
     ],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "ineligible"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": 2
    },
    "observedPeriod": {
@@ -3513,8 +4896,8 @@
      "planNames": [
       "T-Mix Loaded"
      ],
-     "credit": 499.99,
-     "monthly": 0.0
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 2,
@@ -3549,7 +4932,7 @@
    "endDateUndetermined": false,
    "followUp": null,
    "crm": null,
-   "lineCharge": null,
+   "lineCharge": 35.0,
    "eligibilityNotes": [
     "Eligible T-Mobile plan",
     "Direct T-Mobile offer card and full-terms modal."
@@ -3566,9 +4949,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "planTiers(not_applicable-wearable-accessory)"
    ],
    "legacy": {
     "offerId": "ef684c32d03d8a2c",
@@ -3581,6 +4962,19 @@
     "portIn": null,
     "status": "Live direct",
     "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
     "picksRequired": null
    },
    "observedPeriod": {
@@ -3594,6 +4988,373 @@
      }
     ],
     "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-etc-switch_payoff",
+   "carrier": "T-Mobile",
+   "brand": "T-Mobile",
+   "queryModels": [
+    "Switch payoff (per line)"
+   ],
+   "headlineModel": "Switch payoff (per line)",
+   "benefitModel": "Switch payoff (per line)",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": "Switch payoff (per line)",
+   "lineActions": [
+    "NEW_PORT"
+   ],
+   "lineActionRaw": "Switch payoff (per line)",
+   "planTiers": [],
+   "headlineCredit": 800.0,
+   "headlineMonthly": null,
+   "retail": null,
+   "termMonths": null,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "parsed live from https://www.t-mobile.com/offers card text; full terms in modal"
+   ],
+   "source": {
+    "type": "public_terms",
+    "url": "https://www.t-mobile.com/offers",
+    "label": "T-Mobile public terms/offers page"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [
+    "followUp",
+    "crm",
+    "lineCharge",
+    "planTiers(not_applicable-etc)"
+   ],
+   "legacy": {
+    "promotionId": "tmobile-etc-switch_payoff",
+    "etcKind": "switch_payoff",
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    }
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-etc-byod_saver",
+   "carrier": "T-Mobile",
+   "brand": "T-Mobile",
+   "queryModels": [
+    "BYOD Saver plan credit"
+   ],
+   "headlineModel": "BYOD Saver plan credit",
+   "benefitModel": "BYOD Saver plan credit",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": "BYOD Saver plan credit",
+   "lineActions": [
+    "NEW_PORT"
+   ],
+   "lineActionRaw": "BYOD Saver plan credit",
+   "planTiers": [],
+   "headlineCredit": 540.0,
+   "headlineMonthly": null,
+   "retail": null,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "parsed live from https://www.t-mobile.com/offers card text; full terms in modal"
+   ],
+   "source": {
+    "type": "public_terms",
+    "url": "https://www.t-mobile.com/offers",
+    "label": "T-Mobile public terms/offers page"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [
+    "followUp",
+    "crm",
+    "lineCharge",
+    "planTiers(not_applicable-etc)"
+   ],
+   "legacy": {
+    "promotionId": "tmobile-etc-byod_saver",
+    "etcKind": "byod_saver",
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    }
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-etc-internet_bundle",
+   "carrier": "T-Mobile",
+   "brand": "T-Mobile",
+   "queryModels": [
+    "Home Internet bundle discount"
+   ],
+   "headlineModel": "Home Internet bundle discount",
+   "benefitModel": "Home Internet bundle discount",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": "Home Internet bundle discount",
+   "lineActions": [
+    "AAL"
+   ],
+   "lineActionRaw": "Home Internet bundle discount",
+   "planTiers": [],
+   "headlineCredit": null,
+   "headlineMonthly": 15.0,
+   "retail": null,
+   "termMonths": null,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "parsed live from https://www.t-mobile.com/offers card text; full terms in modal"
+   ],
+   "source": {
+    "type": "public_terms",
+    "url": "https://www.t-mobile.com/offers",
+    "label": "T-Mobile public terms/offers page"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [
+    "followUp",
+    "crm",
+    "lineCharge",
+    "planTiers(not_applicable-etc)"
+   ],
+   "legacy": {
+    "promotionId": "tmobile-etc-internet_bundle",
+    "etcKind": "internet_bundle",
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    }
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-etc-multiline_bogo",
+   "carrier": "T-Mobile",
+   "brand": "T-Mobile",
+   "queryModels": [
+    "Multi-line BOGO (4 lines)"
+   ],
+   "headlineModel": "Multi-line BOGO (4 lines)",
+   "benefitModel": "Multi-line BOGO (4 lines)",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": "Multi-line BOGO (4 lines)",
+   "lineActions": [
+    "NEW_PORT"
+   ],
+   "lineActionRaw": "Multi-line BOGO (4 lines)",
+   "planTiers": [],
+   "headlineCredit": null,
+   "headlineMonthly": null,
+   "retail": null,
+   "termMonths": null,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "parsed live from https://www.t-mobile.com/offers card text; full terms in modal"
+   ],
+   "source": {
+    "type": "public_terms",
+    "url": "https://www.t-mobile.com/offers",
+    "label": "T-Mobile public terms/offers page"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [
+    "followUp",
+    "crm",
+    "lineCharge",
+    "planTiers(not_applicable-etc)"
+   ],
+   "legacy": {
+    "promotionId": "tmobile-etc-multiline_bogo",
+    "etcKind": "multiline_bogo",
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    }
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-etc-accessory",
+   "carrier": "T-Mobile",
+   "brand": "T-Mobile",
+   "queryModels": [
+    "Accessory bundle discount"
+   ],
+   "headlineModel": "Accessory bundle discount",
+   "benefitModel": "Accessory bundle discount",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": "Accessory bundle discount",
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Accessory bundle discount",
+   "planTiers": [],
+   "headlineCredit": null,
+   "headlineMonthly": null,
+   "retail": null,
+   "termMonths": null,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "parsed live from https://www.t-mobile.com/offers card text; full terms in modal"
+   ],
+   "source": {
+    "type": "public_terms",
+    "url": "https://www.t-mobile.com/offers",
+    "label": "T-Mobile public terms/offers page"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [
+    "followUp",
+    "crm",
+    "lineCharge",
+    "planTiers(not_applicable-etc)"
+   ],
+   "legacy": {
+    "promotionId": "tmobile-etc-accessory",
+    "etcKind": "accessory",
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
+    "minItems": 3,
+    "pct": 25.0
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": false,
     "source": "observed_daily_runs"
    }
   }

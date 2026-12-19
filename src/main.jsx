@@ -110,35 +110,92 @@ function withinGroupFamily(brand, value) {
 function tierWithinGeneration(value) {
   if (value.includes("ultra") || value.includes("pro max")) return 0;
   if (value.includes("plus") || value.endsWith("+") || value.includes(" pro")) return 1;
-  if (value.includes("air") || value.includes("mini")) return 3;
+  if (value.includes("air") || value.includes("mini")) return 2;
   if (value.includes(" fe") || /\d+[ae]\b/.test(value)) return 4;
-  return 2;
+  return 3;
 }
-function modelGeneration(value) {
+function modelGeneration(value, fallback) {
   // Prefer a short (1-2 digit) generation number over a 4-digit year suffix,
   // e.g. Motorola "razr - 2026" should rank by the razr line, not "2026".
   const numbers = [...value.matchAll(/\d+/g)].map((m) => m[0]);
   const short = numbers.find((n) => n.length <= 2);
   // A currently-sold model with no number at all (e.g. "iPhone Air") is a
-  // premium variant of the newest line, not an unnumbered legacy device, so
-  // treat it as newest-generation rather than letting it sink to the bottom.
-  if (!short && !numbers[0]) return 999;
+  // variant of the current numbered line, not an unnumbered legacy device,
+  // so it shares that line's generation number rather than outranking it.
+  if (!short && !numbers[0]) return fallback ?? 0;
   return parseInt(short || numbers[0], 10);
 }
-function vendorFlagshipCompare(a, b) {
+// Highest numbered generation seen per brand, so unnumbered variants (iPhone
+// Air, Galaxy foldables without a digit, etc.) sort as part of that
+// generation instead of an arbitrary sentinel above or below every model.
+function maxGenerationByBrand(promotions) {
+  const max = {};
+  for (const offer of promotions || []) {
+    const value = offer.model.toLowerCase();
+    const numbers = [...value.matchAll(/\d+/g)].map((m) => m[0]);
+    if (!numbers.length) continue;
+    const short = numbers.find((n) => n.length <= 2);
+    const gen = parseInt(short || numbers[0], 10);
+    if (max[offer.brand] === undefined || gen > max[offer.brand]) max[offer.brand] = gen;
+  }
+  return max;
+}
+function vendorFlagshipCompare(a, b, maxGenByBrand = {}) {
   const vendorDelta = (brandOrder[a.brand] ?? 9) - (brandOrder[b.brand] ?? 9);
   if (vendorDelta) return vendorDelta;
   const valueA = a.model.toLowerCase();
   const valueB = b.model.toLowerCase();
   const groupDelta = familyGroup(a.brand, valueA) - familyGroup(b.brand, valueB);
   if (groupDelta) return groupDelta;
-  const genDelta = modelGeneration(valueB) - modelGeneration(valueA);
+  const fallback = maxGenByBrand[a.brand] ?? 999;
+  const genDelta = modelGeneration(valueB, fallback) - modelGeneration(valueA, fallback);
   if (genDelta) return genDelta;
   const withinDelta = withinGroupFamily(a.brand, valueA) - withinGroupFamily(b.brand, valueB);
   if (withinDelta) return withinDelta;
   const tierDelta = tierWithinGeneration(valueA) - tierWithinGeneration(valueB);
   if (tierDelta) return tierDelta;
   return a.model.localeCompare(b.model);
+}
+
+// ISO-8601 week key ("2026-W31") for a YYYY-MM-DD date string.
+function isoWeekKey(dateStr) {
+  const d = new Date(`${dateStr}T00:00:00Z`);
+  const target = new Date(d.valueOf());
+  const dayNr = (d.getUTCDay() + 6) % 7;
+  target.setUTCDate(target.getUTCDate() - dayNr + 3);
+  const firstThursday = new Date(Date.UTC(target.getUTCFullYear(), 0, 4));
+  const firstThursdayDayNr = (firstThursday.getUTCDay() + 6) % 7;
+  const week = 1 + Math.round(((target - firstThursday) / 86400000 - 3 + firstThursdayDayNr) / 7);
+  return `${target.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
+}
+function isoWeekNumber(weekKey) { return parseInt(weekKey.slice(6), 10); }
+// Collapse daily snapshots into one point per ISO week (most recent snapshot
+// in that week wins for each metric), keeping every date actually crawled
+// that week so the chart can footnote collection cadence instead of implying
+// a value was observed every single day.
+function weeklyTrend(snapshots, brandNames) {
+  const byWeek = new Map();
+  for (const snapshot of snapshots) {
+    const key = isoWeekKey(snapshot.date);
+    const bucket = byWeek.get(key) || { weekKey: key, dates: [] };
+    bucket.dates.push(snapshot.date);
+    bucket.trackedOffers = snapshot.trackedOffers;
+    brandNames.forEach((brand) => {
+      bucket[brand] = snapshot.brands?.[brand] ?? bucket[brand] ?? null;
+      bucket[`${brand}Free`] = snapshot.brandMetrics?.[brand]?.free ?? bucket[`${brand}Free`] ?? null;
+    });
+    byWeek.set(key, bucket);
+  }
+  return [...byWeek.values()].sort((a, b) => a.weekKey.localeCompare(b.weekKey));
+}
+function WeekTooltip({ active, payload, label, lang }) {
+  if (!active || !payload?.length) return null;
+  const point = payload[0]?.payload;
+  return <div className="week-tooltip">
+    <strong>{localize(lang, `${isoWeekNumber(label)}주차`, `Week ${isoWeekNumber(label)}`)}</strong>
+    {payload.map((entry) => <div key={entry.dataKey} style={{ color: entry.color }}>{entry.name}: {entry.value ?? "-"}</div>)}
+    {point?.dates && <p className="week-tooltip-dates">{localize(lang, `수집일: ${point.dates.join(", ")}`, `Crawled: ${point.dates.join(", ")}`)}</p>}
+  </div>;
 }
 
 function money(value, digits = 0) {
@@ -152,12 +209,12 @@ function isOnUs(value) { return value === 0; }
 function onUsBreadth(offer) { return Object.values(offer.tierLadder || {}).filter(isOnUs).length; }
 function lowestOnUsScore(offer) { if (isOnUs(offer.tierLadder?.low)) return 3; if (isOnUs(offer.tierLadder?.mid)) return 2; if (isOnUs(offer.tierLadder?.high)) return 1; return 0; }
 function onUsSummary(offer, lang, carrier="Verizon") { const count = onUsBreadth(offer); if (!count) return localize(lang,"확인된 On Us 요금제 없음","No confirmed On Us tier"); const names = carrier === "AT&T" ? {low:"Value 2.0",mid:"Extra 2.0",high:"Elite/Premium 2.0"} : carrier === "T-Mobile" ? {low:"Essentials/Go5G",mid:"Experience More",high:"Experience Beyond"} : {low:"Welcome",mid:"Plus",high:"Ultimate"}; const lowest = isOnUs(offer.tierLadder?.low) ? names.low : isOnUs(offer.tierLadder?.mid) ? names.mid : names.high; return localize(lang,`${count}개 요금제 On Us · ${lowest}까지`,`${count}-tier On Us · down to ${lowest}`); }
-function sortOffers(a, b, mode) {
+function sortOffers(a, b, mode, maxGenByBrand) {
   const retailA = a.retail ?? (mode === "retail_asc" ? Number.POSITIVE_INFINITY : -1);
   const retailB = b.retail ?? (mode === "retail_asc" ? Number.POSITIVE_INFINITY : -1);
   const modelFallback = modelRank(a.model) - modelRank(b.model) || a.model.localeCompare(b.model);
   if (mode === "retail_asc") return retailA - retailB || modelFallback;
-  if (mode === "manufacturer") return vendorFlagshipCompare(a, b);
+  if (mode === "manufacturer") return vendorFlagshipCompare(a, b, maxGenByBrand);
   if (mode === "on_us") return onUsBreadth(b) - onUsBreadth(a) || lowestOnUsScore(b) - lowestOnUsScore(a) || (b.credit || 0) - (a.credit || 0) || modelFallback;
   if (mode === "credit") return (b.credit || 0) - (a.credit || 0) || retailB - retailA || modelFallback;
   return retailB - retailA || modelFallback;
@@ -240,6 +297,7 @@ function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const maxGenByBrand = useMemo(() => maxGenerationByBrand(data?.promotions), [data]);
   const offers = useMemo(() => {
     if (!data) return [];
     const term = query.trim().toLowerCase();
@@ -249,7 +307,7 @@ function App() {
         && (mechanic === "All" || offer.mechanic === mechanic)
         && (!noTrade || offer.tradeIn === false)
         && (!term || haystack.includes(term));
-    }).sort((a, b) => sortOffers(a, b, sortMode));
+    }).sort((a, b) => sortOffers(a, b, sortMode, maxGenByBrand));
   }, [data, brand, mechanic, query, noTrade, sortMode]);
 
   useEffect(() => {
@@ -405,14 +463,7 @@ function CollectionTrendOverview({ carrier, history, collection, onOpenMatrix, l
   const brandNames = [...new Set(history.snapshots.flatMap((s) => Object.keys(s.brands || {})))]
     .sort((a, b) => (Object.keys(TREND_BRAND_COLORS).indexOf(a) - Object.keys(TREND_BRAND_COLORS).indexOf(b)) || a.localeCompare(b));
   const colorFor = (brand, index) => TREND_BRAND_COLORS[brand] || FALLBACK_TREND_COLORS[index % FALLBACK_TREND_COLORS.length];
-  const trend = history.snapshots.map((snapshot) => {
-    const entry = { date: snapshot.date, trackedOffers: snapshot.trackedOffers };
-    brandNames.forEach((brand) => {
-      entry[brand] = snapshot.brands?.[brand] ?? null;
-      entry[`${brand}Free`] = snapshot.brandMetrics?.[brand]?.free ?? null;
-    });
-    return entry;
-  });
+  const trend = weeklyTrend(history.snapshots, brandNames).map((bucket) => ({ ...bucket, date: bucket.weekKey }));
   const latest = history.snapshots[history.snapshots.length - 1];
   const previous = history.snapshots.length > 1 ? history.snapshots[history.snapshots.length - 2] : null;
 
@@ -422,9 +473,9 @@ function CollectionTrendOverview({ carrier, history, collection, onOpenMatrix, l
         <div className="panel-title"><div><p>{localize(lang,"벤더 프로모션 트렌드","VENDOR PROMOTION TREND")}</p><h2>{localize(lang,"벤더별 최대 확인 지원금","Best observed promo credit by vendor")} <InfoTip text={localize(lang,"각 수집 시점에서 벤더별로 확인된 최대 기기 지원금이며 포트폴리오 평균 할인율은 아닙니다.","For each collection run, this plots the highest verified device credit found for each vendor. It does not represent average portfolio discount.")} /></h2></div><button onClick={onOpenMatrix}>{localize(lang,"매트릭스 열기","Open offer matrix")} <ChevronRight size={15} /></button></div>
         <div className="chart-area short"><ResponsiveContainer width="100%" height="100%"><LineChart data={trend} margin={{top:8,right:18,left:0,bottom:0}}>
           <CartesianGrid stroke="#edf0f2" vertical={false} />
-          <XAxis dataKey="date" tick={{fontSize:11,fill:"#8b95a1"}} axisLine={false} tickLine={false} />
+          <XAxis dataKey="date" tick={{fontSize:11,fill:"#8b95a1"}} axisLine={false} tickLine={false} tickFormatter={(value) => localize(lang, `${isoWeekNumber(value)}주`, `W${isoWeekNumber(value)}`)} />
           <YAxis tick={{fontSize:10,fill:"#8b95a1"}} axisLine={false} tickLine={false} tickFormatter={(value) => `$${value}`} />
-          <Tooltip contentStyle={{border:"1px solid #e5e8eb",borderRadius:8,fontSize:12}} />
+          <Tooltip content={<WeekTooltip lang={lang} />} />
           <Legend wrapperStyle={{fontSize:11}} />
           {brandNames.map((brand, index) => <Line key={brand} type="monotone" dataKey={brand} stroke={colorFor(brand, index)} strokeWidth={2.5} dot={{r:4}} connectNulls />)}
         </LineChart></ResponsiveContainer></div>
@@ -434,9 +485,9 @@ function CollectionTrendOverview({ carrier, history, collection, onOpenMatrix, l
         <div className="panel-title"><div><p>{localize(lang,"벤더 On Us 트렌드","VENDOR ON US TREND")}</p><h2>{localize(lang,"벤더별 On Us 프로모션 수","On Us promotion count by vendor")} <InfoTip text={localize(lang,"각 수집 시점에서 요금제 크레딧 적용 후 월 기기값이 $0으로 확인된 프로모션 행 수입니다.","Number of promotion rows with a verified $0 monthly device payment after plan credits in each collection run.")} /></h2></div></div>
         <div className="chart-area short"><ResponsiveContainer width="100%" height="100%"><LineChart data={trend} margin={{top:8,right:18,left:0,bottom:0}}>
           <CartesianGrid stroke="#edf0f2" vertical={false} />
-          <XAxis dataKey="date" tick={{fontSize:11,fill:"#8b95a1"}} axisLine={false} tickLine={false} />
+          <XAxis dataKey="date" tick={{fontSize:11,fill:"#8b95a1"}} axisLine={false} tickLine={false} tickFormatter={(value) => localize(lang, `${isoWeekNumber(value)}주`, `W${isoWeekNumber(value)}`)} />
           <YAxis allowDecimals={false} tick={{fontSize:10,fill:"#8b95a1"}} axisLine={false} tickLine={false} />
-          <Tooltip contentStyle={{border:"1px solid #e5e8eb",borderRadius:8,fontSize:12}} />
+          <Tooltip content={<WeekTooltip lang={lang} />} />
           <Legend wrapperStyle={{fontSize:11}} />
           {brandNames.map((brand, index) => <Line key={brand} type="monotone" dataKey={`${brand}Free`} name={brand} stroke={colorFor(brand, index)} strokeWidth={2.5} dot={{r:4}} connectNulls />)}
         </LineChart></ResponsiveContainer></div>

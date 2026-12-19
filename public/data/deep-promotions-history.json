@@ -1,0 +1,3240 @@
+{
+ "meta": {
+  "description": "Observed promotion periods from daily collection runs. firstSeenDate is the first day we observed the promotion (seeded entries may have started earlier); ended_observed means absent from a later successful collection.",
+  "seeding": "Aggregate history files carry no per-promotion keys, so tracking starts at the first deep run; entries present then are seeded=true.",
+  "updatedDate": "2026-12-19",
+  "entities": 190
+ },
+ "entities": {
+  "Verizon:promo4407073": {
+   "carrier": "Verizon",
+   "promotionId": "promo4407073",
+   "category": "EIP",
+   "benefitModel": "Apple iPhone Duo",
+   "headlineModel": "Apple iPhone Duo",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406344": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406344",
+   "category": "EIP",
+   "benefitModel": "Apple iPhone Duo",
+   "headlineModel": "Apple iPhone Duo",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4405954": {
+   "carrier": "Verizon",
+   "promotionId": "promo4405954",
+   "category": "ETC",
+   "benefitModel": "Tablet",
+   "headlineModel": "Apple iPhone Duo",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406589": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406589",
+   "category": "ETC",
+   "benefitModel": "Smartwatch",
+   "headlineModel": "Apple iPhone Duo",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4405960": {
+   "carrier": "Verizon",
+   "promotionId": "promo4405960",
+   "category": "ETC",
+   "benefitModel": "Watch SE (2nd Gen)",
+   "headlineModel": "Apple iPhone Duo",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4404675": {
+   "carrier": "Verizon",
+   "promotionId": "promo4404675",
+   "category": "ETC",
+   "benefitModel": "Watch SE (2nd Gen)",
+   "headlineModel": "Apple iPhone Duo",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4407366": {
+   "carrier": "Verizon",
+   "promotionId": "promo4407366",
+   "category": "T/I",
+   "benefitModel": "Apple iPhone Duo",
+   "headlineModel": "Apple iPhone Duo",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406616": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406616",
+   "category": "T/I",
+   "benefitModel": "Apple iPhone Duo",
+   "headlineModel": "Apple iPhone Duo",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406318": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406318",
+   "category": "EIP",
+   "benefitModel": "Motorola razr 2026 - with Crystals by Swarovski®",
+   "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4405952": {
+   "carrier": "Verizon",
+   "promotionId": "promo4405952",
+   "category": "ETC",
+   "benefitModel": "Tablet",
+   "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406875": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406875",
+   "category": "EIP",
+   "benefitModel": "Motorola razr 2026 - with Crystals by Swarovski®",
+   "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4404692": {
+   "carrier": "Verizon",
+   "promotionId": "promo4404692",
+   "category": "ETC",
+   "benefitModel": "Pixel Watch 5",
+   "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4404686": {
+   "carrier": "Verizon",
+   "promotionId": "promo4404686",
+   "category": "ETC",
+   "benefitModel": "Smartwatch",
+   "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4404691": {
+   "carrier": "Verizon",
+   "promotionId": "promo4404691",
+   "category": "ETC",
+   "benefitModel": "moto watch ultra",
+   "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4405953": {
+   "carrier": "Verizon",
+   "promotionId": "promo4405953",
+   "category": "ETC",
+   "benefitModel": "Galaxy Tab A11+ 5G",
+   "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406169": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406169",
+   "category": "T/I",
+   "benefitModel": "Motorola razr 2026 - with Crystals by Swarovski®",
+   "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4403046": {
+   "carrier": "Verizon",
+   "promotionId": "promo4403046",
+   "category": "T/I",
+   "benefitModel": "Motorola razr 2026 - with Crystals by Swarovski®",
+   "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406877": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406877",
+   "category": "EIP",
+   "benefitModel": "Motorola razr fold 2026",
+   "headlineModel": "Motorola razr fold 2026",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406182": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406182",
+   "category": "T/I",
+   "benefitModel": "Motorola razr fold 2026",
+   "headlineModel": "Motorola razr fold 2026",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4407302": {
+   "carrier": "Verizon",
+   "promotionId": "promo4407302",
+   "category": "EIP",
+   "benefitModel": "Apple iPhone 18 Pro",
+   "headlineModel": "Apple iPhone 18 Pro",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4407300": {
+   "carrier": "Verizon",
+   "promotionId": "promo4407300",
+   "category": "T/I",
+   "benefitModel": "Apple iPhone 18 Pro",
+   "headlineModel": "Apple iPhone 18 Pro",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4407068": {
+   "carrier": "Verizon",
+   "promotionId": "promo4407068",
+   "category": "EIP",
+   "benefitModel": "Galaxy Z Fold8",
+   "headlineModel": "Galaxy Z Fold8",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406352": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406352",
+   "category": "EIP",
+   "benefitModel": "Galaxy Z Fold8",
+   "headlineModel": "Galaxy Z Fold8",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406070": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406070",
+   "category": "ETC",
+   "benefitModel": "Tablet",
+   "headlineModel": "Galaxy Z Fold8",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406883": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406883",
+   "category": "EIP",
+   "benefitModel": "Galaxy Z Fold8",
+   "headlineModel": "Galaxy Z Fold8",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406062": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406062",
+   "category": "ETC",
+   "benefitModel": "Galaxy Tab A11+ 5G",
+   "headlineModel": "Galaxy Z Fold8",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406126": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406126",
+   "category": "T/I",
+   "benefitModel": "Galaxy Z Fold8",
+   "headlineModel": "Galaxy Z Fold8",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4405989": {
+   "carrier": "Verizon",
+   "promotionId": "promo4405989",
+   "category": "T/I",
+   "benefitModel": "Galaxy Z Fold8",
+   "headlineModel": "Galaxy Z Fold8",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4404173": {
+   "carrier": "Verizon",
+   "promotionId": "promo4404173",
+   "category": "T/I",
+   "benefitModel": "Galaxy Z Fold8",
+   "headlineModel": "Galaxy Z Fold8",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406206": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406206",
+   "category": "EIP",
+   "benefitModel": "Galaxy S26 FE",
+   "headlineModel": "Galaxy S26 FE",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406337": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406337",
+   "category": "EIP",
+   "benefitModel": "Galaxy S26 FE",
+   "headlineModel": "Galaxy S26 FE",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406897": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406897",
+   "category": "EIP",
+   "benefitModel": "Galaxy S26 FE",
+   "headlineModel": "Galaxy S26 FE",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406980": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406980",
+   "category": "T/I",
+   "benefitModel": "Galaxy S26 FE",
+   "headlineModel": "Galaxy S26 FE",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4407065": {
+   "carrier": "Verizon",
+   "promotionId": "promo4407065",
+   "category": "T/I",
+   "benefitModel": "Galaxy S26 FE",
+   "headlineModel": "Galaxy S26 FE",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4402989": {
+   "carrier": "Verizon",
+   "promotionId": "promo4402989",
+   "category": "T/I",
+   "benefitModel": "Galaxy S26 FE",
+   "headlineModel": "Galaxy S26 FE",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4407299": {
+   "carrier": "Verizon",
+   "promotionId": "promo4407299",
+   "category": "EIP",
+   "benefitModel": "Google Pixel 11 Pro",
+   "headlineModel": "Google Pixel 11 Pro",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406324": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406324",
+   "category": "EIP",
+   "benefitModel": "Google Pixel 11 Pro",
+   "headlineModel": "Google Pixel 11 Pro",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406745": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406745",
+   "category": "EIP",
+   "benefitModel": "Google Pixel 11 Pro",
+   "headlineModel": "Google Pixel 11 Pro",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4407291": {
+   "carrier": "Verizon",
+   "promotionId": "promo4407291",
+   "category": "T/I",
+   "benefitModel": "Google Pixel 11 Pro",
+   "headlineModel": "Google Pixel 11 Pro",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4405895": {
+   "carrier": "Verizon",
+   "promotionId": "promo4405895",
+   "category": "T/I",
+   "benefitModel": "Google Pixel 11 Pro",
+   "headlineModel": "Google Pixel 11 Pro",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406886": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406886",
+   "category": "EIP",
+   "benefitModel": "Galaxy Z Fold8 Ultra",
+   "headlineModel": "Galaxy Z Fold8 Ultra",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406860": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406860",
+   "category": "EIP",
+   "benefitModel": "Motorola razr+ 2026",
+   "headlineModel": "Motorola razr+ 2026",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4407310": {
+   "carrier": "Verizon",
+   "promotionId": "promo4407310",
+   "category": "EIP",
+   "benefitModel": "Google Pixel 11",
+   "headlineModel": "Google Pixel 11",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406331": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406331",
+   "category": "EIP",
+   "benefitModel": "Google Pixel 11",
+   "headlineModel": "Google Pixel 11",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4407308": {
+   "carrier": "Verizon",
+   "promotionId": "promo4407308",
+   "category": "T/I",
+   "benefitModel": "Google Pixel 11",
+   "headlineModel": "Google Pixel 11",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4403019": {
+   "carrier": "Verizon",
+   "promotionId": "promo4403019",
+   "category": "T/I",
+   "benefitModel": "Google Pixel 11",
+   "headlineModel": "Google Pixel 11",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4405896": {
+   "carrier": "Verizon",
+   "promotionId": "promo4405896",
+   "category": "T/I",
+   "benefitModel": "Google Pixel 11",
+   "headlineModel": "Google Pixel 11",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4407289": {
+   "carrier": "Verizon",
+   "promotionId": "promo4407289",
+   "category": "EIP",
+   "benefitModel": "Google Pixel 11 Pro XL",
+   "headlineModel": "Google Pixel 11 Pro XL",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406744": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406744",
+   "category": "EIP",
+   "benefitModel": "Google Pixel 11 Pro XL",
+   "headlineModel": "Google Pixel 11 Pro XL",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406223": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406223",
+   "category": "EIP",
+   "benefitModel": "Google Pixel 11 Pro Fold",
+   "headlineModel": "Google Pixel 11 Pro Fold",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406251": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406251",
+   "category": "EIP",
+   "benefitModel": "Galaxy S26",
+   "headlineModel": "Galaxy S26",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406342": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406342",
+   "category": "EIP",
+   "benefitModel": "Galaxy S26",
+   "headlineModel": "Galaxy S26",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4407263": {
+   "carrier": "Verizon",
+   "promotionId": "promo4407263",
+   "category": "EIP",
+   "benefitModel": "Galaxy S26",
+   "headlineModel": "Galaxy S26",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406124": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406124",
+   "category": "T/I",
+   "benefitModel": "Galaxy S26",
+   "headlineModel": "Galaxy S26",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4405990": {
+   "carrier": "Verizon",
+   "promotionId": "promo4405990",
+   "category": "T/I",
+   "benefitModel": "Galaxy S26",
+   "headlineModel": "Galaxy S26",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4404170": {
+   "carrier": "Verizon",
+   "promotionId": "promo4404170",
+   "category": "T/I",
+   "benefitModel": "Galaxy S26",
+   "headlineModel": "Galaxy S26",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4402769": {
+   "carrier": "Verizon",
+   "promotionId": "promo4402769",
+   "category": "EIP",
+   "benefitModel": "Galaxy A17 5G",
+   "headlineModel": "Galaxy A17 5G",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406362": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406362",
+   "category": "EIP",
+   "benefitModel": "Galaxy A17 5G",
+   "headlineModel": "Galaxy A17 5G",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406136": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406136",
+   "category": "T/I",
+   "benefitModel": "Galaxy A17 5G",
+   "headlineModel": "Galaxy A17 5G",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406039": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406039",
+   "category": "T/I",
+   "benefitModel": "Galaxy A17 5G",
+   "headlineModel": "Galaxy A17 5G",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4402974": {
+   "carrier": "Verizon",
+   "promotionId": "promo4402974",
+   "category": "T/I",
+   "benefitModel": "Galaxy A17 5G",
+   "headlineModel": "Galaxy A17 5G",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406219": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406219",
+   "category": "EIP",
+   "benefitModel": "Galaxy S26+",
+   "headlineModel": "Galaxy S26+",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4407258": {
+   "carrier": "Verizon",
+   "promotionId": "promo4407258",
+   "category": "EIP",
+   "benefitModel": "Galaxy S26+",
+   "headlineModel": "Galaxy S26+",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406891": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406891",
+   "category": "EIP",
+   "benefitModel": "Galaxy S26 Ultra",
+   "headlineModel": "Galaxy S26 Ultra",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4402922": {
+   "carrier": "Verizon",
+   "promotionId": "promo4402922",
+   "category": "EIP",
+   "benefitModel": "Motorola moto g - 2026",
+   "headlineModel": "Motorola moto g - 2026",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406635": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406635",
+   "category": "EIP",
+   "benefitModel": "Motorola razr - 2026",
+   "headlineModel": "Motorola razr - 2026",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406314": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406314",
+   "category": "EIP",
+   "benefitModel": "Motorola razr - 2026",
+   "headlineModel": "Motorola razr - 2026",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406191": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406191",
+   "category": "T/I",
+   "benefitModel": "Motorola razr - 2026",
+   "headlineModel": "Motorola razr - 2026",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4403035": {
+   "carrier": "Verizon",
+   "promotionId": "promo4403035",
+   "category": "T/I",
+   "benefitModel": "Motorola razr - 2026",
+   "headlineModel": "Motorola razr - 2026",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4402767": {
+   "carrier": "Verizon",
+   "promotionId": "promo4402767",
+   "category": "EIP",
+   "benefitModel": "Galaxy A37 5G",
+   "headlineModel": "Galaxy A37 5G",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406354": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406354",
+   "category": "EIP",
+   "benefitModel": "Galaxy A37 5G",
+   "headlineModel": "Galaxy A37 5G",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406128": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406128",
+   "category": "T/I",
+   "benefitModel": "Galaxy A37 5G",
+   "headlineModel": "Galaxy A37 5G",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406048": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406048",
+   "category": "T/I",
+   "benefitModel": "Galaxy A37 5G",
+   "headlineModel": "Galaxy A37 5G",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4402991": {
+   "carrier": "Verizon",
+   "promotionId": "promo4402991",
+   "category": "T/I",
+   "benefitModel": "Galaxy A37 5G",
+   "headlineModel": "Galaxy A37 5G",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4402920": {
+   "carrier": "Verizon",
+   "promotionId": "promo4402920",
+   "category": "EIP",
+   "benefitModel": "Motorola edge - 2026",
+   "headlineModel": "Motorola edge - 2026",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406310": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406310",
+   "category": "EIP",
+   "benefitModel": "Motorola edge - 2026",
+   "headlineModel": "Motorola edge - 2026",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406915": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406915",
+   "category": "EIP",
+   "benefitModel": "Motorola edge - 2026",
+   "headlineModel": "Motorola edge - 2026",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406186": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406186",
+   "category": "T/I",
+   "benefitModel": "Motorola edge - 2026",
+   "headlineModel": "Motorola edge - 2026",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4403020": {
+   "carrier": "Verizon",
+   "promotionId": "promo4403020",
+   "category": "T/I",
+   "benefitModel": "Motorola edge - 2026",
+   "headlineModel": "Motorola edge - 2026",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4402749": {
+   "carrier": "Verizon",
+   "promotionId": "promo4402749",
+   "category": "EIP",
+   "benefitModel": "Apple iPhone 17e",
+   "headlineModel": "Apple iPhone 17e",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406330": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406330",
+   "category": "EIP",
+   "benefitModel": "Apple iPhone 17e",
+   "headlineModel": "Apple iPhone 17e",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406964": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406964",
+   "category": "T/I",
+   "benefitModel": "Apple iPhone 17e",
+   "headlineModel": "Apple iPhone 17e",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406061": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406061",
+   "category": "T/I",
+   "benefitModel": "Apple iPhone 17e",
+   "headlineModel": "Apple iPhone 17e",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4405888": {
+   "carrier": "Verizon",
+   "promotionId": "promo4405888",
+   "category": "T/I",
+   "benefitModel": "Apple iPhone 17e",
+   "headlineModel": "Apple iPhone 17e",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406841": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406841",
+   "category": "EIP",
+   "benefitModel": "Motorola razr FIFA World Cup 26™ Edition",
+   "headlineModel": "Motorola razr FIFA World Cup 26™ Edition",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4403843": {
+   "carrier": "Verizon",
+   "promotionId": "promo4403843",
+   "category": "EIP",
+   "benefitModel": "Apple iPhone 14 (Certified Pre-Owned)",
+   "headlineModel": "Apple iPhone 14 (Certified Pre-Owned)",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4402754": {
+   "carrier": "Verizon",
+   "promotionId": "promo4402754",
+   "category": "EIP",
+   "benefitModel": "Apple iPhone 16",
+   "headlineModel": "Apple iPhone 16",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4407293": {
+   "carrier": "Verizon",
+   "promotionId": "promo4407293",
+   "category": "EIP",
+   "benefitModel": "Apple iPhone 17 Pro",
+   "headlineModel": "Apple iPhone 17 Pro",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4407303": {
+   "carrier": "Verizon",
+   "promotionId": "promo4407303",
+   "category": "T/I",
+   "benefitModel": "Apple iPhone 17 Pro",
+   "headlineModel": "Apple iPhone 17 Pro",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406605": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406605",
+   "category": "T/I",
+   "benefitModel": "Apple iPhone 17 Pro",
+   "headlineModel": "Apple iPhone 17 Pro",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4402764": {
+   "carrier": "Verizon",
+   "promotionId": "promo4402764",
+   "category": "EIP",
+   "benefitModel": "Orbic Trophy 5G",
+   "headlineModel": "Orbic Trophy 5G",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406327": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406327",
+   "category": "EIP",
+   "benefitModel": "Orbic Trophy 5G",
+   "headlineModel": "Orbic Trophy 5G",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406839": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406839",
+   "category": "EIP",
+   "benefitModel": "Orbic Trophy 5G",
+   "headlineModel": "Orbic Trophy 5G",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406189": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406189",
+   "category": "T/I",
+   "benefitModel": "Orbic Trophy 5G",
+   "headlineModel": "Orbic Trophy 5G",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406237": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406237",
+   "category": "EIP",
+   "benefitModel": "Apple iPhone 17",
+   "headlineModel": "Apple iPhone 17",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406311": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406311",
+   "category": "EIP",
+   "benefitModel": "Apple iPhone 17",
+   "headlineModel": "Apple iPhone 17",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406204": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406204",
+   "category": "T/I",
+   "benefitModel": "Apple iPhone 17",
+   "headlineModel": "Apple iPhone 17",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4405880": {
+   "carrier": "Verizon",
+   "promotionId": "promo4405880",
+   "category": "T/I",
+   "benefitModel": "Apple iPhone 17",
+   "headlineModel": "Apple iPhone 17",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406610": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406610",
+   "category": "T/I",
+   "benefitModel": "Apple iPhone 17",
+   "headlineModel": "Apple iPhone 17",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4407306": {
+   "carrier": "Verizon",
+   "promotionId": "promo4407306",
+   "category": "EIP",
+   "benefitModel": "Apple iPhone 17 Pro Max",
+   "headlineModel": "Apple iPhone 17 Pro Max",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4407056": {
+   "carrier": "Verizon",
+   "promotionId": "promo4407056",
+   "category": "EIP",
+   "benefitModel": "Apple iPhone Air",
+   "headlineModel": "Apple iPhone Air",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4407357": {
+   "carrier": "Verizon",
+   "promotionId": "promo4407357",
+   "category": "T/I",
+   "benefitModel": "Apple iPhone Air",
+   "headlineModel": "Apple iPhone Air",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4402927": {
+   "carrier": "Verizon",
+   "promotionId": "promo4402927",
+   "category": "EIP",
+   "benefitModel": "Kyocera DuraForce PRO 3",
+   "headlineModel": "Kyocera DuraForce PRO 3",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4402755": {
+   "carrier": "Verizon",
+   "promotionId": "promo4402755",
+   "category": "EIP",
+   "benefitModel": "Galaxy S25",
+   "headlineModel": "Galaxy S25",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4407049": {
+   "carrier": "Verizon",
+   "promotionId": "promo4407049",
+   "category": "EIP",
+   "benefitModel": "Galaxy S25 Edge",
+   "headlineModel": "Galaxy S25 Edge",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406122": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406122",
+   "category": "T/I",
+   "benefitModel": "Galaxy S25 Edge",
+   "headlineModel": "Galaxy S25 Edge",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4406197": {
+   "carrier": "Verizon",
+   "promotionId": "promo4406197",
+   "category": "EIP",
+   "benefitModel": "Galaxy S25 Ultra",
+   "headlineModel": "Galaxy S25 Ultra",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:promo4402759": {
+   "carrier": "Verizon",
+   "promotionId": "promo4402759",
+   "category": "EIP",
+   "benefitModel": "Apple iPhone 16e",
+   "headlineModel": "Apple iPhone 16e",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:b7820af927513044": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "iPhone 18 Pro",
+   "headlineModel": "iPhone 18 Pro",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:fbca6b51956a5721": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "iPhone Duo",
+   "headlineModel": "iPhone Duo",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:92dae5ecfe29d22e": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "iPhone 18 Pro Max",
+   "headlineModel": "iPhone 18 Pro Max",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:b8bffa7b59af5623": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "iPhone 17",
+   "headlineModel": "iPhone 17",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:9513a2e74e132a92": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "iPhone Air",
+   "headlineModel": "iPhone Air",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:15641ff64e97ed2b": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "iPhone 17 Pro",
+   "headlineModel": "iPhone 17 Pro",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:a3031902d25073b1": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "iPhone 17e",
+   "headlineModel": "iPhone 17e",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:68bf90b65c3b83b6": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "iPhone 17 Pro Max",
+   "headlineModel": "iPhone 17 Pro Max",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:26618766b334dbfb": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy Z Fold8",
+   "headlineModel": "Galaxy Z Fold8",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:f4f28a1a62105225": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy S26 Ultra",
+   "headlineModel": "Galaxy S26 Ultra",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:e8ed67c6138447c4": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy Z Flip8",
+   "headlineModel": "Galaxy Z Flip8",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:ec18b955c553b303": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy S26 FE",
+   "headlineModel": "Galaxy S26 FE",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:31f2989dcfd80d84": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy Z Fold8 Ultra",
+   "headlineModel": "Galaxy Z Fold8 Ultra",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:5033833c19008c52": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy S26",
+   "headlineModel": "Galaxy S26",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:4d4dbc7b2989c08f": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy A14",
+   "headlineModel": "Galaxy A14",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:e703c8ef1f7f2c7f": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy Watch Ultra2 47mm",
+   "headlineModel": "Galaxy Watch Ultra2 47mm",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:d4ba1f46795b43bc": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy Watch9 40mm",
+   "headlineModel": "Galaxy Watch9 40mm",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:b1b2a269f3237794": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy Ring",
+   "headlineModel": "Galaxy Ring",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:caad11e5196b7353": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Pixel 11 Pro",
+   "headlineModel": "Pixel 11 Pro",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:0d46fad31088b437": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Pixel 11",
+   "headlineModel": "Pixel 11",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:aba457c52db85286": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Pixel 11 Pro XL",
+   "headlineModel": "Pixel 11 Pro XL",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:fc7690512f442d74": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Pixel 11 Pro Fold",
+   "headlineModel": "Pixel 11 Pro Fold",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:577f7b7f2c942b87": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Pixel 11 Pro",
+   "headlineModel": "Pixel 11 Pro",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:58b2e9c00546c0d2": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Pixel 11 Pro XL",
+   "headlineModel": "Pixel 11 Pro XL",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:655e5bb5a7c7ab26": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Pixel 11",
+   "headlineModel": "Pixel 11",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:e82f528f4b8fcca1": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Pixel 10",
+   "headlineModel": "Pixel 10",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:ceba38e8e5a9ec7d": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Pixel 11 Pro Fold",
+   "headlineModel": "Pixel 11 Pro Fold",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:ef684c32d03d8a2c": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Pixel Watch 5 41mm",
+   "headlineModel": "Pixel Watch 5 41mm",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "AT&T:9330728b325eddcf": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "iPhone Duo",
+   "headlineModel": "iPhone Duo",
+   "firstSeenDate": "2026-11-01",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-11-01",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "AT&T:b1df94a702d21a9a": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "iPhone 18 Pro",
+   "headlineModel": "iPhone 18 Pro",
+   "firstSeenDate": "2026-11-01",
+   "lastSeenDate": "2026-11-01",
+   "status": "stale_source",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-11-01",
+     "lastSeenDate": "2026-11-01"
+    }
+   ]
+  },
+  "AT&T:4f29c7a0d7bf83f2": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "iPhone 18 Pro Max",
+   "headlineModel": "iPhone 18 Pro Max",
+   "firstSeenDate": "2026-11-01",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-11-01",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "AT&T:70106a1224519974": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "iPhone 17 Pro",
+   "headlineModel": "iPhone 17 Pro",
+   "firstSeenDate": "2026-11-01",
+   "lastSeenDate": "2026-11-01",
+   "status": "stale_source",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-11-01",
+     "lastSeenDate": "2026-11-01"
+    }
+   ]
+  },
+  "AT&T:2aa25b8449005ce1": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "iPhone 17 Pro Max",
+   "headlineModel": "iPhone 17 Pro Max",
+   "firstSeenDate": "2026-11-01",
+   "lastSeenDate": "2026-11-01",
+   "status": "stale_source",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-11-01",
+     "lastSeenDate": "2026-11-01"
+    }
+   ]
+  },
+  "AT&T:fe90cc44bf76509a": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy S26 Ultra",
+   "headlineModel": "Galaxy S26 Ultra",
+   "firstSeenDate": "2026-11-01",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-11-01",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "AT&T:d691fab9bc52302f": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy S26 FE",
+   "headlineModel": "Galaxy S26 FE",
+   "firstSeenDate": "2026-11-01",
+   "lastSeenDate": "2026-11-01",
+   "status": "stale_source",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-11-01",
+     "lastSeenDate": "2026-11-01"
+    }
+   ]
+  },
+  "AT&T:afad2cc27815c85d": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy Z Fold8",
+   "headlineModel": "Galaxy Z Fold8",
+   "firstSeenDate": "2026-11-01",
+   "lastSeenDate": "2026-11-01",
+   "status": "stale_source",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-11-01",
+     "lastSeenDate": "2026-11-01"
+    }
+   ]
+  },
+  "AT&T:a2e863fe2f4a5356": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy Z Fold8 Ultra",
+   "headlineModel": "Galaxy Z Fold8 Ultra",
+   "firstSeenDate": "2026-11-01",
+   "lastSeenDate": "2026-11-01",
+   "status": "stale_source",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-11-01",
+     "lastSeenDate": "2026-11-01"
+    }
+   ]
+  },
+  "AT&T:f18c49f44f454ff3": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy S26",
+   "headlineModel": "Galaxy S26",
+   "firstSeenDate": "2026-11-01",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-11-01",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "AT&T:57cb18ef0a70c5f2": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Pixel 11 Pro",
+   "headlineModel": "Pixel 11 Pro",
+   "firstSeenDate": "2026-11-01",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-11-01",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "AT&T:161875dab936e2ff": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Pixel 11 Pro XL",
+   "headlineModel": "Pixel 11 Pro XL",
+   "firstSeenDate": "2026-11-01",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-11-01",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "AT&T:0e58af319274c4ac": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Pixel 11",
+   "headlineModel": "Pixel 11",
+   "firstSeenDate": "2026-11-01",
+   "lastSeenDate": "2026-11-01",
+   "status": "stale_source",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-11-01",
+     "lastSeenDate": "2026-11-01"
+    }
+   ]
+  },
+  "AT&T:6b6a2138701e4e18": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Pixel 10a",
+   "headlineModel": "Pixel 10a",
+   "firstSeenDate": "2026-11-01",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-11-01",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "AT&T:61322a1dfdb32a00": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "edge 2026",
+   "headlineModel": "edge 2026",
+   "firstSeenDate": "2026-11-01",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-11-01",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "AT&T:22ce4ec4b7a36d05": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "moto g - 2026",
+   "headlineModel": "moto g - 2026",
+   "firstSeenDate": "2026-11-01",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-11-01",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "AT&T:a29c41599e4c8e8c": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "razr ultra - 2025",
+   "headlineModel": "razr ultra - 2025",
+   "firstSeenDate": "2026-11-01",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": true,
+   "periods": [
+    {
+     "firstSeenDate": "2026-11-01",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:byod-switch-discount": {
+   "carrier": "Verizon",
+   "promotionId": "byod-switch-discount",
+   "category": "ETC",
+   "benefitModel": "Simplicity Plan (BYOD)",
+   "headlineModel": "BYOD (bring your own device)",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:2a1bf6edb68bc8d0": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy Z Fold8",
+   "headlineModel": "Galaxy Z Fold8",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:10509f3de98bdc9a": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy Z Flip8",
+   "headlineModel": "Galaxy Z Flip8",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:87fe3157b14f0ec9": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy Z Fold8 Ultra",
+   "headlineModel": "Galaxy Z Fold8 Ultra",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:60790e87878bf349": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy S26 Ultra",
+   "headlineModel": "Galaxy S26 Ultra",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:verizon-etc-activation_fee": {
+   "carrier": "Verizon",
+   "promotionId": "verizon-etc-activation_fee",
+   "category": "ETC",
+   "benefitModel": "Activation/Upgrade fee (one-time, per line)",
+   "headlineModel": "Activation/Upgrade fee (one-time, per line)",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:verizon-etc-switch_save": {
+   "carrier": "Verizon",
+   "promotionId": "verizon-etc-switch_save",
+   "category": "ETC",
+   "benefitModel": "Switch & Save discount",
+   "headlineModel": "Switch & Save discount",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:verizon-etc-bring_a_number": {
+   "carrier": "Verizon",
+   "promotionId": "verizon-etc-bring_a_number",
+   "category": "ETC",
+   "benefitModel": "Bring a Number discount",
+   "headlineModel": "Bring a Number discount",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:verizon-etc-autopay": {
+   "carrier": "Verizon",
+   "promotionId": "verizon-etc-autopay",
+   "category": "ETC",
+   "benefitModel": "AutoPay discount (per line)",
+   "headlineModel": "AutoPay discount (per line)",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:verizon-etc-mobile_home": {
+   "carrier": "Verizon",
+   "promotionId": "verizon-etc-mobile_home",
+   "category": "ETC",
+   "benefitModel": "Mobile + Home discount",
+   "headlineModel": "Mobile + Home discount",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:verizon-etc-accessory_bundle": {
+   "carrier": "Verizon",
+   "promotionId": "verizon-etc-accessory_bundle",
+   "category": "ETC",
+   "benefitModel": "Accessory bundle discount",
+   "headlineModel": "Accessory bundle discount",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:verizon-etc-loyalty": {
+   "carrier": "Verizon",
+   "promotionId": "verizon-etc-loyalty",
+   "category": "ETC",
+   "benefitModel": "Verizon Loyalty (Verizon Dollars)",
+   "headlineModel": "Verizon Loyalty (Verizon Dollars)",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "Verizon:verizon-etc-group-student": {
+   "carrier": "Verizon",
+   "promotionId": "verizon-etc-group-student",
+   "category": "ETC",
+   "benefitModel": "Group discount (student)",
+   "headlineModel": "Group discount (student)",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:03b8648cecdfbd6c": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "iPhone Duo",
+   "headlineModel": "iPhone Duo",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:f72f3cf1f6c7202e": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "iPhone 18 Pro",
+   "headlineModel": "iPhone 18 Pro",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:f78580f555b4ab11": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "iPhone Air",
+   "headlineModel": "iPhone Air",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:9f252a710c501c53": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "iPhone 17 Pro Max",
+   "headlineModel": "iPhone 17 Pro Max",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:093e629be9bd2b1e": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy S26+",
+   "headlineModel": "Galaxy S26+",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:05ef5b7e8a45514a": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy S26",
+   "headlineModel": "Galaxy S26",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:4fc96cbe176c3321": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy S26+",
+   "headlineModel": "Galaxy S26+",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:690dd98bd0a4cf35": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy Tab A11+ 5G",
+   "headlineModel": "Galaxy Tab A11+ 5G",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:tmobile-etc-switch_payoff": {
+   "carrier": "T-Mobile",
+   "promotionId": "tmobile-etc-switch_payoff",
+   "category": "ETC",
+   "benefitModel": "Switch payoff (per line)",
+   "headlineModel": "Switch payoff (per line)",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:tmobile-etc-byod_saver": {
+   "carrier": "T-Mobile",
+   "promotionId": "tmobile-etc-byod_saver",
+   "category": "ETC",
+   "benefitModel": "BYOD Saver plan credit",
+   "headlineModel": "BYOD Saver plan credit",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:tmobile-etc-internet_bundle": {
+   "carrier": "T-Mobile",
+   "promotionId": "tmobile-etc-internet_bundle",
+   "category": "ETC",
+   "benefitModel": "Home Internet bundle discount",
+   "headlineModel": "Home Internet bundle discount",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:tmobile-etc-multiline_bogo": {
+   "carrier": "T-Mobile",
+   "promotionId": "tmobile-etc-multiline_bogo",
+   "category": "ETC",
+   "benefitModel": "Multi-line BOGO (4 lines)",
+   "headlineModel": "Multi-line BOGO (4 lines)",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "T-Mobile:tmobile-etc-accessory": {
+   "carrier": "T-Mobile",
+   "promotionId": "tmobile-etc-accessory",
+   "category": "ETC",
+   "benefitModel": "Accessory bundle discount",
+   "headlineModel": "Accessory bundle discount",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "AT&T:b9d97809655eafd3": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "iPhone 18 Pro",
+   "headlineModel": "iPhone 18 Pro",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "AT&T:dbe9edfce598e2bf": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "iPhone 17 Pro",
+   "headlineModel": "iPhone 17 Pro",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "AT&T:3bb4afe856772bd8": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "iPhone 17 Pro Max",
+   "headlineModel": "iPhone 17 Pro Max",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "AT&T:5c16014a6d18870f": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy S26 FE",
+   "headlineModel": "Galaxy S26 FE",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "AT&T:fdc2a8eb1bc4ebd6": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy Z Fold8",
+   "headlineModel": "Galaxy Z Fold8",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "AT&T:fbb69ba2cf14e722": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy Z Fold8 Ultra",
+   "headlineModel": "Galaxy Z Fold8 Ultra",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "AT&T:3d4be8b4ab5a3d38": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Pixel 11",
+   "headlineModel": "Pixel 11",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "AT&T:att-etc-switch": {
+   "carrier": "AT&T",
+   "promotionId": "att-etc-switch",
+   "category": "ETC",
+   "benefitModel": "Switch/port-in reward card",
+   "headlineModel": "Switch/port-in reward card",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "AT&T:att-etc-appreciation": {
+   "carrier": "AT&T",
+   "promotionId": "att-etc-appreciation",
+   "category": "ETC",
+   "benefitModel": "Appreciation discount (military/teachers/responders)",
+   "headlineModel": "Appreciation discount (military/teachers/responders)",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "AT&T:att-etc-bundle": {
+   "carrier": "AT&T",
+   "promotionId": "att-etc-bundle",
+   "category": "ETC",
+   "benefitModel": "Wireless + fiber bundle",
+   "headlineModel": "Wireless + fiber bundle",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  },
+  "AT&T:att-etc-autopay": {
+   "carrier": "AT&T",
+   "promotionId": "att-etc-autopay",
+   "category": "ETC",
+   "benefitModel": "AutoPay/paperless discount",
+   "headlineModel": "AutoPay/paperless discount",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-19",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-19"
+    }
+   ]
+  }
+ }
+}
