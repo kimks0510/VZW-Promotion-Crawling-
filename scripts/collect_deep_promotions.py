@@ -1,0 +1,163 @@
+"""Collect full-depth (NAx-schema) promotion records for all carriers.
+
+Outputs (public/data/):
+  verizon-deep-promotions.json          entity view (bundles grouped as 1)
+  verizon-deep-promotions-by-model.json by-model view (model x promotion)
+  tmobile-deep-promotions.json          from tmobile-snapshot.json
+  att-deep-promotions.json              from att-snapshot.json (stale-dated
+                                        while AT&T live collection is
+                                        403-blocked; never shown as current)
+  deep-promotions-status.json           counts / source status per carrier
+Reports: public/reports/deep/<carrier>-<model>.md for flagship models.
+
+Failure isolation (same pattern as the other collectors): a blocked or
+failed source logs the failure, preserves the previous deep file instead
+of overwriting it with empty data, and never kills the workflow job.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from vzw_promo_tracker.deep_promotions import (  # noqa: E402
+    VERIZON_GRID_URL, envelope, fetch_json, group_entities, legacy_records,
+    render_report, summarize, utc_today, validate_envelope, verizon_records,
+)
+
+DATA = ROOT / "public" / "data"
+REPORTS = ROOT / "public" / "reports" / "deep"
+FLAGSHIP_MODELS = {
+    "Verizon": ["Galaxy S26 Ultra", "Galaxy S26+", "Galaxy S26",
+                "Galaxy Z Fold8", "Galaxy Z Flip7",
+                "Apple iPhone 18 Pro Max", "Apple iPhone 18 Pro"],
+    "T-Mobile": ["Galaxy S26 Ultra", "Galaxy Z Fold8", "iPhone 18 Pro"],
+}
+
+
+def write_envelope(path: Path, env: dict) -> bool:
+    errors = validate_envelope(env)
+    if errors:
+        print(f"deep promotions validation FAILED for {path.name}: {errors[:5]}; "
+              "keeping the previous file instead of overwriting it.")
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(env, ensure_ascii=False, indent=1), encoding="utf-8")
+    return True
+
+
+def slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower().replace("+", "-plus")).strip("-")
+
+
+def write_reports(carrier: str, records: list[dict], date: str, label: str) -> list[str]:
+    written = []
+    for model in FLAGSHIP_MODELS.get(carrier, []):
+        if not any(model in (r.get("queryModels") or []) for r in records):
+            continue
+        path = REPORTS / f"{slug(carrier)}-{slug(model)}.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(render_report(records, carrier, model, date, label),
+                        encoding="utf-8")
+        written.append(str(path.relative_to(ROOT)))
+    return written
+
+
+def collect_verizon(date: str, status: dict) -> None:
+    code, payload, error = fetch_json(VERIZON_GRID_URL)
+    if payload is None:
+        print(f"Verizon deep collection FAILED ({error}); keeping previous "
+              "verizon-deep-promotions*.json instead of overwriting it.")
+        status["verizon"] = {"ok": False, "httpStatus": code, "error": error,
+                             "preservedPrevious": True}
+        return
+    records, skipped = verizon_records(payload, date)
+    if not records:
+        print("Verizon deep collection FAILED (0 records); keeping previous files.")
+        status["verizon"] = {"ok": False, "httpStatus": code,
+                             "error": "0 records", "preservedPrevious": True}
+        return
+    entities = group_entities(records)
+    label = "Verizon 공개 Grid API allPromotions 전 모델"
+    by_model_env = envelope(
+        "Verizon", date, label, records,
+        counting="by-model: one record per model x promotion",
+        productsWithPromotions=len({r['legacy']['productId'] for r in records}),
+        productsSkipped=len(skipped))
+    entity_env = envelope(
+        "Verizon", date, label, entities,
+        counting="entity: one record per promotionId; queryModels lists every "
+                 "attached model (bundles count once)",
+        byModelRecords=len(records))
+    ok = write_envelope(DATA / "verizon-deep-promotions-by-model.json", by_model_env)
+    ok = write_envelope(DATA / "verizon-deep-promotions.json", entity_env) and ok
+    reports = write_reports("Verizon", records, date, label) if ok else []
+    status["verizon"] = {"ok": ok, "httpStatus": code, "date": date,
+                         "byModel": summarize(records),
+                         "entities": summarize(entities),
+                         "productsSkipped": len(skipped), "reports": reports}
+    print(f"Verizon deep: {len(records)} by-model records, "
+          f"{len(entities)} entities, {len(skipped)} products skipped")
+
+
+def collect_legacy(carrier: str, snapshot_name: str, out_name: str,
+                   status: dict) -> None:
+    key = carrier.lower().replace("-", "")
+    snapshot_path = DATA / snapshot_name
+    if not snapshot_path.exists():
+        print(f"{carrier} deep: {snapshot_name} missing; skipping (previous "
+              f"{out_name} preserved).")
+        status[key] = {"ok": False, "error": f"{snapshot_name} missing",
+                       "preservedPrevious": True}
+        return
+    snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+    snap_date = (snapshot.get("meta") or {}).get("snapshotDate") or utc_today()
+    records = legacy_records(snapshot, carrier)
+    if not records:
+        print(f"{carrier} deep: 0 records in {snapshot_name}; keeping previous {out_name}.")
+        status[key] = {"ok": False, "error": "0 records", "preservedPrevious": True,
+                       "snapshotDate": snap_date}
+        return
+    stale = snap_date != utc_today()
+    label = f"{carrier} 공개 스냅샷 ({snapshot_name}, {snap_date} 기준)"
+    env = envelope(carrier, snap_date, label, records,
+                   counting="by-model: one record per model x promotion",
+                   stale=stale,
+                   disclaimer=("AT&T live collection is blocked (HTTP 403 from "
+                               "datacenter IPs); this is the preserved "
+                               f"{snap_date} snapshot, not current data."
+                               if carrier == "AT&T" and stale else None))
+    ok = write_envelope(DATA / out_name, env)
+    reports = write_reports(carrier, records, snap_date, label) if ok else []
+    status[key] = {"ok": ok, "date": snap_date, "stale": stale,
+                   **summarize(records), "reports": reports}
+    print(f"{carrier} deep: {len(records)} records from {snapshot_name} "
+          f"({snap_date}{' stale' if stale else ''})")
+
+
+def main() -> int:
+    date = utc_today()
+    status: dict = {"generatedDate": date}
+    # Each carrier is its own failure boundary; none may kill the job.
+    for name, fn in [
+        ("verizon", lambda: collect_verizon(date, status)),
+        ("tmobile", lambda: collect_legacy(
+            "T-Mobile", "tmobile-snapshot.json", "tmobile-deep-promotions.json", status)),
+        ("att", lambda: collect_legacy(
+            "AT&T", "att-snapshot.json", "att-deep-promotions.json", status)),
+    ]:
+        try:
+            fn()
+        except Exception as exc:  # preserve previous outputs, keep job alive
+            print(f"deep promotions {name} FAILED ({exc}); previous files preserved.")
+            status[name] = {"ok": False, "error": str(exc), "preservedPrevious": True}
+    DATA.mkdir(parents=True, exist_ok=True)
+    (DATA / "deep-promotions-status.json").write_text(
+        json.dumps(status, ensure_ascii=False, indent=1), encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
