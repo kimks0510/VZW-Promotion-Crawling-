@@ -4,7 +4,8 @@ import unittest
 from pathlib import Path
 
 from vzw_promo_tracker.deep_promotions import (
-    envelope, group_entities, legacy_records, render_report,
+    attach_observed_period, empty_history, envelope, group_entities,
+    legacy_records, render_report, update_observed_history,
     validate_envelope, verizon_records,
 )
 
@@ -166,8 +167,75 @@ class LegacyDeepTests(unittest.TestCase):
                              "2026-01-01", "synthetic source")
         self.assertIn("3건, T/I 1건, EIP 1건, CRM 0건, ETC 1건", text)
         self.assertIn("$800/800/미확인", text)
-        self.assertIn("기간 미확인", text)
+        self.assertIn("기간 미확인", text)  # no history attached yet
         self.assertIn("CRM", text)
+
+
+class ObservedPeriodTests(unittest.TestCase):
+    def records(self, *promo_ids):
+        payload = {"productListById": {"p1": product(
+            "p1", "Samsung Galaxy Example Ultra", "Samsung", 1000.0,
+            [promo(pid, "BIC", 100, 10.0, ["NSE"]) for pid in promo_ids])}}
+        return verizon_records(payload, "2026-01-01")[0]
+
+    def test_appear_disappear_reappear(self):
+        history = empty_history()
+        update_observed_history(history, "Verizon", self.records("promo1", "promo2"),
+                                "2026-01-01")
+        e1 = history["entities"]["Verizon:promo1"]
+        self.assertEqual((e1["firstSeenDate"], e1["lastSeenDate"], e1["status"]),
+                         ("2026-01-01", "2026-01-01", "ongoing"))
+        self.assertTrue(e1["seeded"])  # present at tracking start
+
+        # Day 2: promo2 disappears from a successful collection -> ended.
+        update_observed_history(history, "Verizon", self.records("promo1"),
+                                "2026-01-02")
+        e2 = history["entities"]["Verizon:promo2"]
+        self.assertEqual((e2["status"], e2["lastSeenDate"]),
+                         ("ended_observed", "2026-01-01"))
+        self.assertEqual(history["entities"]["Verizon:promo1"]["lastSeenDate"],
+                         "2026-01-02")
+
+        # Day 4: promo2 reappears -> new period, old period retained.
+        update_observed_history(history, "Verizon", self.records("promo1", "promo2"),
+                                "2026-01-04")
+        e2 = history["entities"]["Verizon:promo2"]
+        self.assertEqual(e2["status"], "ongoing")
+        self.assertEqual(e2["firstSeenDate"], "2026-01-04")
+        self.assertEqual(len(e2["periods"]), 2)
+        self.assertEqual(e2["periods"][0],
+                         {"firstSeenDate": "2026-01-01", "lastSeenDate": "2026-01-01"})
+
+    def test_failed_or_stale_run_never_ends_anything(self):
+        history = empty_history()
+        update_observed_history(history, "Verizon", self.records("promo1"),
+                                "2026-01-01")
+        update_observed_history(history, "Verizon", [], "2026-01-02",
+                                collection_ok=False)
+        self.assertEqual(history["entities"]["Verizon:promo1"]["status"], "ongoing")
+        update_observed_history(history, "AT&T", [], "2026-01-03",
+                                collection_ok=False, stale_source=True)
+        self.assertEqual(history["entities"]["Verizon:promo1"]["status"], "ongoing")
+
+    def test_report_shows_observed_period(self):
+        history = empty_history()
+        records = self.records("promo1")
+        update_observed_history(history, "Verizon", records, "2026-01-01")
+        attach_observed_period(records, history)
+        text = render_report(records, "Verizon", "Galaxy Example Ultra",
+                             "2026-01-01", "synthetic")
+        self.assertIn("1/1~진행중 (관측)", text)
+        self.assertIn("관측 진행중 1건", text)
+        # Observed period validates against the schema too.
+        env = envelope("Verizon", "2026-01-01", "synthetic", records)
+        self.assertEqual(validate_envelope(env), [])
+        try:
+            import jsonschema
+        except ImportError:
+            self.skipTest("jsonschema not installed")
+        schema = json.loads((ROOT / "schema" / "promotion-schema.json")
+                            .read_text(encoding="utf-8"))
+        jsonschema.validate(env, schema)
 
 
 if __name__ == "__main__":

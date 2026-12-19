@@ -66,7 +66,9 @@ FLOW_ACTION = {"NSE": "NEW", "AAL": "AAL", "EUP": "UPG"}
 PROMO_CATEGORY = {"TRADEIN_PROMO": "T/I", "BIC": "EIP", "SIMPLE": "EIP",
                   "BICBMSM": "ETC"}
 # Fields no public source states; always unknown in this collector.
-ALWAYS_UNKNOWN = ["startDate", "endDate", "lineCharge", "followUp", "crm",
+# startDate/endDate are site-stated dates only; the promotion period is
+# derived from daily-run observation (observedPeriod), not a gap item.
+ALWAYS_UNKNOWN = ["lineCharge", "followUp", "crm",
                   "lineActions.port_vs_non_port"]
 
 
@@ -325,9 +327,8 @@ def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
         if match:
             end_date = f"{match.group(3)}-{int(match.group(1)):02d}-{int(match.group(2)):02d}"
         unknown += [f for f in ALWAYS_UNKNOWN
-                    if not (f == "endDate" and end_date)
-                    and not (f == "lineActions.port_vs_non_port"
-                             and "NEW_PORT" in actions)]
+                    if not (f == "lineActions.port_vs_non_port"
+                            and "NEW_PORT" in actions)]
         if category == "T/I":
             unknown.append("tradeIn.generationTiers")
         notes = [x for x in [
@@ -426,6 +427,97 @@ def summarize(records: list[dict]) -> dict:
             "byBrand": dict(Counter(r["brand"] for r in records))}
 
 
+# ------------------------------------------------------- observed period
+# Sites do not state promotion periods, so the period is derived from our
+# own daily runs: first seen = observed start, absent from a successful
+# collection = observed end (last seen date), present = ongoing. This is
+# kept strictly separate from site-stated startDate/endDate;
+# endDateUndetermined is only for a stated-as-undecided end date.
+
+def entity_key(record: dict) -> str:
+    legacy = record.get("legacy") or {}
+    promo_id = legacy.get("promotionId") or legacy.get("offerId") or record["id"]
+    return f"{record['carrier']}:{promo_id}"
+
+
+def empty_history() -> dict:
+    return {"meta": {"description": "Observed promotion periods from daily "
+                     "collection runs. firstSeenDate is the first day we "
+                     "observed the promotion (seeded entries may have "
+                     "started earlier); ended_observed means absent from a "
+                     "later successful collection.",
+                     "seeding": "Aggregate history files carry no per-promotion "
+                     "keys, so tracking starts at the first deep run; entries "
+                     "present then are seeded=true."},
+            "entities": {}}
+
+
+def update_observed_history(history: dict, carrier: str, records: list[dict],
+                            run_date: str, collection_ok: bool = True,
+                            stale_source: bool = False) -> dict:
+    """Fold one carrier run into the persistent observed-period history.
+
+    A failed/preserved collection (collection_ok=False) and a stale source
+    (e.g. AT&T's preserved snapshot) never end anything: absence is only
+    evidence when that carrier was actually collected that day.
+    """
+    entities = history.setdefault("entities", {})
+    seen = {}
+    for rec in records:
+        seen.setdefault(entity_key(rec), rec)
+    first_run_for_carrier = not any(
+        e.get("carrier") == carrier for e in entities.values())
+    for key, rec in seen.items():
+        entry = entities.get(key)
+        if entry is None:
+            entities[key] = {
+                "carrier": carrier,
+                "promotionId": (rec.get("legacy") or {}).get("promotionId"),
+                "category": rec.get("category"),
+                "benefitModel": rec.get("benefitModel"),
+                "headlineModel": rec.get("headlineModel"),
+                "firstSeenDate": run_date, "lastSeenDate": run_date,
+                "status": "stale_source" if stale_source else "ongoing",
+                "seeded": first_run_for_carrier,
+                "periods": [{"firstSeenDate": run_date, "lastSeenDate": run_date}],
+            }
+            continue
+        if stale_source:
+            continue  # preserved snapshot is not a fresh observation
+        if entry.get("status") == "ended_observed":
+            # Reappearance starts a new observed period; history is kept.
+            entry.setdefault("periods", []).append(
+                {"firstSeenDate": run_date, "lastSeenDate": run_date})
+            entry["firstSeenDate"] = run_date
+        entry["lastSeenDate"] = run_date
+        entry["status"] = "ongoing"
+        if entry.get("periods"):
+            entry["periods"][-1]["lastSeenDate"] = run_date
+    if collection_ok and not stale_source:
+        for key, entry in entities.items():
+            if (entry.get("carrier") == carrier and key not in seen
+                    and entry.get("status") == "ongoing"
+                    and entry.get("lastSeenDate", "") < run_date):
+                entry["status"] = "ended_observed"
+    return history
+
+
+def attach_observed_period(records: list[dict], history: dict) -> list[dict]:
+    entities = history.get("entities") or {}
+    for rec in records:
+        entry = entities.get(entity_key(rec))
+        if entry:
+            rec["observedPeriod"] = {
+                "firstSeenDate": entry["firstSeenDate"],
+                "lastSeenDate": entry["lastSeenDate"],
+                "status": entry["status"],
+                "periods": entry.get("periods") or [],
+                "seeded": bool(entry.get("seeded")),
+                "source": "observed_daily_runs",
+            }
+    return records
+
+
 # ----------------------------------------------------------------- report
 
 SECTION_TITLES = {"T/I": "□ T/I (Trade-in)", "EIP": "□ EIP (월 할부)",
@@ -450,6 +542,11 @@ def _tier_amounts(tiers: list[dict], field: str) -> str | None:
         return None
     return "/".join(_fmt_amount(v).lstrip("$") if v is not None else "미확인"
                     for v in vals)
+
+
+def _short_date(iso: str) -> str:
+    _, month, day = iso.split("-")
+    return f"{int(month)}/{int(day)}"
 
 
 def _offer_line(p: dict) -> str:
@@ -477,7 +574,19 @@ def _offer_line(p: dict) -> str:
     if p.get("lineCharge") is not None:
         parts.append(f"(Line Charge {_fmt_amount(p['lineCharge'])})")
     if p.get("startDate") or p.get("endDate"):
+        # Site-stated period (rare); distinct from observed period below.
         parts.append(f"{p.get('startDate') or '미확인'}~{p.get('endDate') or '미정'}")
+    elif p.get("observedPeriod"):
+        obs = p["observedPeriod"]
+        first = _short_date(obs["firstSeenDate"])
+        if obs["status"] == "ongoing":
+            parts.append(f"{first}~진행중 (관측)")
+        elif obs["status"] == "ended_observed":
+            parts.append(f"{first}~{_short_date(obs['lastSeenDate'])} 종료 (관측)")
+        else:
+            parts.append(f"{first}~{_short_date(obs['lastSeenDate'])} (관측, 소스 stale)")
+        if len(obs.get("periods") or []) > 1:
+            parts[-1] += " · 재등장"
     else:
         parts.append("기간 미확인")
     return "- " + ", ".join(x for x in parts if x)
@@ -489,12 +598,13 @@ def render_report(records: list[dict], carrier: str, model: str,
     sel = [r for r in records
            if r.get("carrier") == carrier and model in (r.get("queryModels") or [])]
     counts = Counter(r["category"] for r in sel)
-    undetermined = sum(1 for r in sel if not r.get("endDate"))
+    ongoing = sum(1 for r in sel
+                  if (r.get("observedPeriod") or {}).get("status") == "ongoing")
     _, month, day = report_date.split("-")
     lines = [f"미국 {carrier} {model} 프로모션은 {int(month)}/{int(day)} 기준 "
              f"{len(sel)}건, T/I {counts['T/I']}건, EIP {counts['EIP']}건, "
              f"CRM {counts['CRM']}건, ETC {counts['ETC']}건 "
-             f"(종료일 미정 {undetermined}건)", ""]
+             f"(관측 진행중 {ongoing}건)", ""]
     for category in CATEGORIES:
         lines.append(SECTION_TITLES[category])
         offers = [r for r in sel if r["category"] == category]

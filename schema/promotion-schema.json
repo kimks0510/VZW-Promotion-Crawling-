@@ -524,6 +524,9 @@
       "type": "string"
      },
      "type": "array"
+    },
+    "observedPeriod": {
+     "$ref": "#/$defs/observedPeriod"
     }
    },
    "required": [
@@ -538,6 +541,65 @@
     "confidence"
    ],
    "type": "object"
+  },
+  "observedPeriod": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "description": "일별 수집 관측으로 도출한 기간. 사이트 표기 기간(startDate/endDate)과 구분한다. firstSeenDate는 처음 관측된 날(실제 시작일 이전일 수 있음, seeded 참조), lastSeenDate는 마지막으로 관측된 날, status=ended_observed는 성공한 수집에서 사라져 종료로 관측된 경우.",
+   "additionalProperties": false,
+   "properties": {
+    "firstSeenDate": {
+     "$ref": "#/$defs/date"
+    },
+    "lastSeenDate": {
+     "$ref": "#/$defs/date"
+    },
+    "status": {
+     "enum": [
+      "ongoing",
+      "ended_observed",
+      "stale_source"
+     ],
+     "type": "string"
+    },
+    "periods": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "firstSeenDate": {
+        "$ref": "#/$defs/date"
+       },
+       "lastSeenDate": {
+        "$ref": "#/$defs/date"
+       }
+      },
+      "required": [
+       "firstSeenDate",
+       "lastSeenDate"
+      ]
+     }
+    },
+    "seeded": {
+     "type": "boolean",
+     "description": "관측 시작 시점에 이미 있던 프로모션. firstSeenDate는 실제 시작일이 아닐 수 있다."
+    },
+    "source": {
+     "enum": [
+      "observed_daily_runs"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "firstSeenDate",
+    "lastSeenDate",
+    "status",
+    "source"
+   ]
   }
  },
  "$id": "https://example.invalid/schemas/promotion-snapshot.json",

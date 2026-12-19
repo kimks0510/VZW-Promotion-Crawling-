@@ -8,6 +8,9 @@ Outputs (public/data/):
                                         while AT&T live collection is
                                         403-blocked; never shown as current)
   deep-promotions-status.json           counts / source status per carrier
+  deep-promotions-history.json          observed periods (first/last seen
+                                        per promotion entity, across runs;
+                                        sites do not state periods)
 Reports: public/reports/deep/<carrier>-<model>.md for flagship models.
 
 Failure isolation (same pattern as the other collectors): a blocked or
@@ -23,8 +26,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from vzw_promo_tracker.deep_promotions import (  # noqa: E402
-    VERIZON_GRID_URL, envelope, fetch_json, group_entities, legacy_records,
-    render_report, summarize, utc_today, validate_envelope, verizon_records,
+    VERIZON_GRID_URL, attach_observed_period, empty_history, envelope,
+    fetch_json, group_entities, legacy_records, render_report, summarize,
+    update_observed_history, utc_today, validate_envelope, verizon_records,
 )
 
 DATA = ROOT / "public" / "data"
@@ -65,7 +69,7 @@ def write_reports(carrier: str, records: list[dict], date: str, label: str) -> l
     return written
 
 
-def collect_verizon(date: str, status: dict) -> None:
+def collect_verizon(date: str, status: dict, history: dict) -> None:
     code, payload, error = fetch_json(VERIZON_GRID_URL)
     if payload is None:
         print(f"Verizon deep collection FAILED ({error}); keeping previous "
@@ -79,7 +83,12 @@ def collect_verizon(date: str, status: dict) -> None:
         status["verizon"] = {"ok": False, "httpStatus": code,
                              "error": "0 records", "preservedPrevious": True}
         return
+    # Observed period: fold today's successful run into history first,
+    # then attach first/last-seen to both views and the reports.
+    update_observed_history(history, "Verizon", records, date, collection_ok=True)
+    attach_observed_period(records, history)
     entities = group_entities(records)
+    attach_observed_period(entities, history)
     label = "Verizon 공개 Grid API allPromotions 전 모델"
     by_model_env = envelope(
         "Verizon", date, label, records,
@@ -103,7 +112,7 @@ def collect_verizon(date: str, status: dict) -> None:
 
 
 def collect_legacy(carrier: str, snapshot_name: str, out_name: str,
-                   status: dict) -> None:
+                   status: dict, history: dict) -> None:
     key = carrier.lower().replace("-", "")
     snapshot_path = DATA / snapshot_name
     if not snapshot_path.exists():
@@ -121,6 +130,11 @@ def collect_legacy(carrier: str, snapshot_name: str, out_name: str,
                        "snapshotDate": snap_date}
         return
     stale = snap_date != utc_today()
+    # A stale snapshot (AT&T 403-preserved) is not a fresh observation and
+    # must not end or extend anything; fresh snapshots update normally.
+    update_observed_history(history, carrier, records, snap_date,
+                            collection_ok=not stale, stale_source=stale)
+    attach_observed_period(records, history)
     label = f"{carrier} 공개 스냅샷 ({snapshot_name}, {snap_date} 기준)"
     env = envelope(carrier, snap_date, label, records,
                    counting="by-model: one record per model x promotion",
@@ -140,13 +154,22 @@ def collect_legacy(carrier: str, snapshot_name: str, out_name: str,
 def main() -> int:
     date = utc_today()
     status: dict = {"generatedDate": date}
+    history_path = DATA / "deep-promotions-history.json"
+    history = empty_history()
+    if history_path.exists():
+        try:
+            history = json.loads(history_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"deep history unreadable ({exc}); starting fresh (seeded).")
     # Each carrier is its own failure boundary; none may kill the job.
     for name, fn in [
-        ("verizon", lambda: collect_verizon(date, status)),
+        ("verizon", lambda: collect_verizon(date, status, history)),
         ("tmobile", lambda: collect_legacy(
-            "T-Mobile", "tmobile-snapshot.json", "tmobile-deep-promotions.json", status)),
+            "T-Mobile", "tmobile-snapshot.json", "tmobile-deep-promotions.json",
+            status, history)),
         ("att", lambda: collect_legacy(
-            "AT&T", "att-snapshot.json", "att-deep-promotions.json", status)),
+            "AT&T", "att-snapshot.json", "att-deep-promotions.json",
+            status, history)),
     ]:
         try:
             fn()
@@ -154,6 +177,11 @@ def main() -> int:
             print(f"deep promotions {name} FAILED ({exc}); previous files preserved.")
             status[name] = {"ok": False, "error": str(exc), "preservedPrevious": True}
     DATA.mkdir(parents=True, exist_ok=True)
+    history["meta"] = {**history.get("meta", {}), "updatedDate": date,
+                       "entities": len(history.get("entities") or {})}
+    history_path.write_text(json.dumps(history, ensure_ascii=False, indent=1),
+                            encoding="utf-8")
+    status["historyEntities"] = len(history.get("entities") or {})
     (DATA / "deep-promotions-status.json").write_text(
         json.dumps(status, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
