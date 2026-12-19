@@ -1555,9 +1555,9 @@
      },
      {
       "model": "Apple iPhone 14 (Certified Pre-Owned)",
-      "credit": 415.99,
+      "credit": 283.99,
       "monthly": 0,
-      "retail": 415.99
+      "retail": 283.99
      },
      {
       "model": "Apple iPhone 13 Pro (Certified Pre-Owned)",
@@ -7784,20 +7784,20 @@
      "verizon-dev21413633-promo4404675",
      "verizon-dev21410546-promo4404675",
      "verizon-dev21413626-promo4404675",
+     "verizon-dev21410627-promo4404675",
      "verizon-dev21413629-promo4404675",
      "verizon-dev21410694-promo4404675",
      "verizon-dev21413628-promo4404675",
      "verizon-dev21412082-promo4404675",
-     "verizon-dev21412084-promo4404675",
-     "verizon-dev21410627-promo4404675",
-     "verizon-dev21410696-promo4404675",
      "verizon-dev21412544-promo4404675",
+     "verizon-dev21412084-promo4404675",
+     "verizon-dev21410696-promo4404675",
      "verizon-dev21412089-promo4404675",
      "verizon-dev21414482-promo4404675",
      "verizon-dev21411858-promo4404675",
      "verizon-dev21413823-promo4404675",
-     "verizon-dev21412703-promo4404675",
      "verizon-dev21414481-promo4404675",
+     "verizon-dev21412703-promo4404675",
      "verizon-dev21412244-promo4404675",
      "verizon-dev21412702-promo4404675",
      "verizon-dev21412704-promo4404675",
@@ -7845,8 +7845,8 @@
      {
       "model": "Apple iPhone 14 (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 4.61,
-      "retail": 415.99
+      "monthly": 0.94,
+      "retail": 283.99
      },
      {
       "model": "Apple iPhone 16",
@@ -7879,6 +7879,12 @@
       "retail": 929.99
      },
      {
+      "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 0,
+      "retail": 116.99
+     },
+     {
       "model": "Apple iPhone 17 Pro Max",
       "credit": 250,
       "monthly": 26.39,
@@ -7903,28 +7909,22 @@
       "retail": 829.99
      },
      {
+      "model": "Apple iPhone 16e",
+      "credit": 250,
+      "monthly": 9.72,
+      "retail": 599.99
+     },
+     {
       "model": "Apple iPhone 16 Pro Max",
       "credit": 250,
       "monthly": 23.61,
       "retail": 1099.99
      },
      {
-      "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 0,
-      "retail": 116.99
-     },
-     {
       "model": "Apple iPhone 15 Pro Max",
       "credit": 250,
       "monthly": 23.61,
       "retail": 1099.99
-     },
-     {
-      "model": "Apple iPhone 16e",
-      "credit": 250,
-      "monthly": 9.72,
-      "retail": 599.99
      },
      {
       "model": "Apple iPhone 16 Pro",
@@ -7951,16 +7951,16 @@
       "retail": 348.99
      },
      {
-      "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 14.19,
-      "retail": 760.99
-     },
-     {
       "model": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
       "credit": 250,
       "monthly": 22.08,
       "retail": 1044.99
+     },
+     {
+      "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 14.19,
+      "retail": 760.99
      },
      {
       "model": "Apple iPhone 15 Pro Max (Certified Pre-Owned)",
@@ -11184,20 +11184,20 @@
      "verizon-dev21413633-promo4405954",
      "verizon-dev21410546-promo4405954",
      "verizon-dev21413626-promo4405954",
+     "verizon-dev21410627-promo4405954",
      "verizon-dev21413629-promo4405954",
      "verizon-dev21410694-promo4405954",
      "verizon-dev21413628-promo4405954",
      "verizon-dev21412082-promo4405954",
-     "verizon-dev21412084-promo4405954",
-     "verizon-dev21410627-promo4405954",
-     "verizon-dev21410696-promo4405954",
      "verizon-dev21412544-promo4405954",
+     "verizon-dev21412084-promo4405954",
+     "verizon-dev21410696-promo4405954",
      "verizon-dev21412089-promo4405954",
      "verizon-dev21414482-promo4405954",
      "verizon-dev21411858-promo4405954",
      "verizon-dev21413823-promo4405954",
-     "verizon-dev21412703-promo4405954",
      "verizon-dev21414481-promo4405954",
+     "verizon-dev21412703-promo4405954",
      "verizon-dev21412244-promo4405954",
      "verizon-dev21412702-promo4405954",
      "verizon-dev21412704-promo4405954",
@@ -11246,7 +11246,7 @@
       "model": "Apple iPhone 14 (Certified Pre-Owned)",
       "credit": 600,
       "monthly": 0,
-      "retail": 415.99
+      "retail": 283.99
      },
      {
       "model": "Apple iPhone 16",
@@ -11279,6 +11279,12 @@
       "retail": 929.99
      },
      {
+      "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
+      "credit": 600,
+      "monthly": 0,
+      "retail": 116.99
+     },
+     {
       "model": "Apple iPhone 17 Pro Max",
       "credit": 600,
       "monthly": 16.66,
@@ -11303,28 +11309,22 @@
       "retail": 829.99
      },
      {
+      "model": "Apple iPhone 16e",
+      "credit": 600,
+      "monthly": 0,
+      "retail": 599.99
+     },
+     {
       "model": "Apple iPhone 16 Pro Max",
       "credit": 600,
       "monthly": 13.88,
       "retail": 1099.99
      },
      {
-      "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
-      "credit": 600,
-      "monthly": 0,
-      "retail": 116.99
-     },
-     {
       "model": "Apple iPhone 15 Pro Max",
       "credit": 600,
       "monthly": 13.88,
       "retail": 1099.99
-     },
-     {
-      "model": "Apple iPhone 16e",
-      "credit": 600,
-      "monthly": 0,
-      "retail": 599.99
      },
      {
       "model": "Apple iPhone 16 Pro",
@@ -11351,16 +11351,16 @@
       "retail": 348.99
      },
      {
-      "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
-      "credit": 600,
-      "monthly": 4.46,
-      "retail": 760.99
-     },
-     {
       "model": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
       "credit": 600,
       "monthly": 12.35,
       "retail": 1044.99
+     },
+     {
+      "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
+      "credit": 600,
+      "monthly": 4.46,
+      "retail": 760.99
      },
      {
       "model": "Apple iPhone 15 Pro Max (Certified Pre-Owned)",
@@ -11612,20 +11612,20 @@
      "verizon-dev21413633-promo4405960",
      "verizon-dev21410546-promo4405960",
      "verizon-dev21413626-promo4405960",
+     "verizon-dev21410627-promo4405960",
      "verizon-dev21413629-promo4405960",
      "verizon-dev21410694-promo4405960",
      "verizon-dev21413628-promo4405960",
      "verizon-dev21412082-promo4405960",
-     "verizon-dev21412084-promo4405960",
-     "verizon-dev21410627-promo4405960",
-     "verizon-dev21410696-promo4405960",
      "verizon-dev21412544-promo4405960",
+     "verizon-dev21412084-promo4405960",
+     "verizon-dev21410696-promo4405960",
      "verizon-dev21412089-promo4405960",
      "verizon-dev21414482-promo4405960",
      "verizon-dev21411858-promo4405960",
      "verizon-dev21413823-promo4405960",
-     "verizon-dev21412703-promo4405960",
      "verizon-dev21414481-promo4405960",
+     "verizon-dev21412703-promo4405960",
      "verizon-dev21412244-promo4405960",
      "verizon-dev21412702-promo4405960",
      "verizon-dev21412704-promo4405960",
@@ -11673,8 +11673,8 @@
      {
       "model": "Apple iPhone 14 (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 4.61,
-      "retail": 415.99
+      "monthly": 0.94,
+      "retail": 283.99
      },
      {
       "model": "Apple iPhone 16",
@@ -11707,6 +11707,12 @@
       "retail": 929.99
      },
      {
+      "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 0,
+      "retail": 116.99
+     },
+     {
       "model": "Apple iPhone 17 Pro Max",
       "credit": 250,
       "monthly": 26.39,
@@ -11731,28 +11737,22 @@
       "retail": 829.99
      },
      {
+      "model": "Apple iPhone 16e",
+      "credit": 250,
+      "monthly": 9.72,
+      "retail": 599.99
+     },
+     {
       "model": "Apple iPhone 16 Pro Max",
       "credit": 250,
       "monthly": 23.61,
       "retail": 1099.99
      },
      {
-      "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 0,
-      "retail": 116.99
-     },
-     {
       "model": "Apple iPhone 15 Pro Max",
       "credit": 250,
       "monthly": 23.61,
       "retail": 1099.99
-     },
-     {
-      "model": "Apple iPhone 16e",
-      "credit": 250,
-      "monthly": 9.72,
-      "retail": 599.99
      },
      {
       "model": "Apple iPhone 16 Pro",
@@ -11779,16 +11779,16 @@
       "retail": 348.99
      },
      {
-      "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 14.19,
-      "retail": 760.99
-     },
-     {
       "model": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
       "credit": 250,
       "monthly": 22.08,
       "retail": 1044.99
+     },
+     {
+      "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 14.19,
+      "retail": 760.99
      },
      {
       "model": "Apple iPhone 15 Pro Max (Certified Pre-Owned)",
@@ -12992,20 +12992,20 @@
      "verizon-dev21413633-promo4406589",
      "verizon-dev21410546-promo4406589",
      "verizon-dev21413626-promo4406589",
+     "verizon-dev21410627-promo4406589",
      "verizon-dev21413629-promo4406589",
      "verizon-dev21410694-promo4406589",
      "verizon-dev21413628-promo4406589",
      "verizon-dev21412082-promo4406589",
-     "verizon-dev21412084-promo4406589",
-     "verizon-dev21410627-promo4406589",
-     "verizon-dev21410696-promo4406589",
      "verizon-dev21412544-promo4406589",
+     "verizon-dev21412084-promo4406589",
+     "verizon-dev21410696-promo4406589",
      "verizon-dev21412089-promo4406589",
      "verizon-dev21414482-promo4406589",
      "verizon-dev21411858-promo4406589",
      "verizon-dev21413823-promo4406589",
-     "verizon-dev21412703-promo4406589",
      "verizon-dev21414481-promo4406589",
+     "verizon-dev21412703-promo4406589",
      "verizon-dev21412244-promo4406589",
      "verizon-dev21412702-promo4406589",
      "verizon-dev21412704-promo4406589",
@@ -13053,8 +13053,8 @@
      {
       "model": "Apple iPhone 14 (Certified Pre-Owned)",
       "credit": 300,
-      "monthly": 3.22,
-      "retail": 415.99
+      "monthly": 0,
+      "retail": 283.99
      },
      {
       "model": "Apple iPhone 16",
@@ -13087,6 +13087,12 @@
       "retail": 929.99
      },
      {
+      "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
+      "credit": 300,
+      "monthly": 0,
+      "retail": 116.99
+     },
+     {
       "model": "Apple iPhone 17 Pro Max",
       "credit": 300,
       "monthly": 25,
@@ -13111,28 +13117,22 @@
       "retail": 829.99
      },
      {
+      "model": "Apple iPhone 16e",
+      "credit": 300,
+      "monthly": 8.33,
+      "retail": 599.99
+     },
+     {
       "model": "Apple iPhone 16 Pro Max",
       "credit": 300,
       "monthly": 22.22,
       "retail": 1099.99
      },
      {
-      "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
-      "credit": 300,
-      "monthly": 0,
-      "retail": 116.99
-     },
-     {
       "model": "Apple iPhone 15 Pro Max",
       "credit": 300,
       "monthly": 22.22,
       "retail": 1099.99
-     },
-     {
-      "model": "Apple iPhone 16e",
-      "credit": 300,
-      "monthly": 8.33,
-      "retail": 599.99
      },
      {
       "model": "Apple iPhone 16 Pro",
@@ -13159,16 +13159,16 @@
       "retail": 348.99
      },
      {
-      "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
-      "credit": 300,
-      "monthly": 12.8,
-      "retail": 760.99
-     },
-     {
       "model": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
       "credit": 300,
       "monthly": 20.69,
       "retail": 1044.99
+     },
+     {
+      "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
+      "credit": 300,
+      "monthly": 12.8,
+      "retail": 760.99
      },
      {
       "model": "Apple iPhone 15 Pro Max (Certified Pre-Owned)",
@@ -16749,7 +16749,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       930.0,
        null,
        null
       ],
@@ -23017,7 +23017,7 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       550.0,
+       600.0,
        null,
        null
       ],
@@ -25449,7 +25449,7 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       550.0,
+       600.0,
        null,
        null
       ],

@@ -26250,7 +26250,7 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       550.0,
+       600.0,
        null,
        null
       ],
@@ -42737,7 +42737,7 @@
    ],
    "headlineCredit": 600,
    "headlineMonthly": 0,
-   "retail": 415.99,
+   "retail": 283.99,
    "termMonths": 36,
    "tradeIn": {
     "required": false,
@@ -42760,7 +42760,7 @@
    ],
    "source": {
     "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405954&deviceId=dev21410625&skuId=sku5780621&flow=NSE&loanTerm=36",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405954&deviceId=dev21410625&skuId=sku5780646&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2026-12-19",
@@ -42789,141 +42789,13 @@
      "EUP",
      "NSE"
     ],
-    "storage": "512 GB",
+    "storage": "128 GB",
     "productId": "dev21410625",
     "sedOfferId": "493786",
     "isPortInRestricted": false,
     "canonicalUrl": "smartphones/apple-iphone-14-certified-pre-owned/",
-    "sorId": "OCPO1AAPL14512R",
-    "defaultSkuId": "sku5780621"
-   },
-   "observedPeriod": {
-    "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-19",
-    "status": "ongoing",
-    "periods": [
-     {
-      "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-19"
-     }
-    ],
-    "seeded": true,
-    "source": "observed_daily_runs"
-   }
-  },
-  {
-   "id": "verizon-dev21410625-promo4403843",
-   "carrier": "Verizon",
-   "brand": "Apple",
-   "queryModels": [
-    "Apple iPhone 14 (Certified Pre-Owned)"
-   ],
-   "headlineModel": "Apple iPhone 14 (Certified Pre-Owned)",
-   "benefitModel": "Apple iPhone 14 (Certified Pre-Owned)",
-   "benefitType": "bill_credits",
-   "category": "EIP",
-   "title": null,
-   "lineActions": [
-    "AAL_PORT",
-    "AAL_NON_PORT",
-    "NEW_PORT",
-    "NEW_NON_PORT"
-   ],
-   "lineActionRaw": "AAL/NSE (Save $415.99. New line req'd.)",
-   "planTiers": [
-    {
-     "tier": 1,
-     "label": "High",
-     "planNames": [
-      "Unlimited Ultimate"
-     ],
-     "credit": 415.99,
-     "monthly": 0.0
-    },
-    {
-     "tier": 2,
-     "label": "Mid",
-     "planNames": [
-      "Unlimited Plus"
-     ],
-     "credit": 415.99,
-     "monthly": 0.0
-    },
-    {
-     "tier": 3,
-     "label": "Low",
-     "planNames": [
-      "Unlimited Welcome"
-     ],
-     "credit": 415.99,
-     "monthly": 0.0
-    }
-   ],
-   "headlineCredit": 415.99,
-   "headlineMonthly": 0,
-   "retail": 415.99,
-   "termMonths": 36,
-   "tradeIn": {
-    "required": false,
-    "anyCondition": null,
-    "generationTiers": []
-   },
-   "startDate": null,
-   "endDate": null,
-   "endDateUndetermined": false,
-   "followUp": null,
-   "crm": null,
-   "lineCharge": null,
-   "eligibilityNotes": [
-    "Unlimited Welcome, Unlimited Plus or Unlimited Ultimate plans required.",
-    "promoType=BIC",
-    "campaignIds=['123028']",
-    "sedOfferId=486130",
-    "isPortInRestricted=False",
-    "plan-tier ladder via prospect getEligiblePlanPricePromotions (BIC NEW/AAL)"
-   ],
-   "source": {
-    "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4403843&deviceId=dev21410625&skuId=sku5780621&flow=NSE&loanTerm=36",
-    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
-   },
-   "observedDate": "2026-12-19",
-   "confidence": "High",
-   "rawText": "Save $415.99. New line req'd.",
-   "evidence": null,
-   "unknownFields": [
-    "crm",
-    "followUp",
-    "lineCharge"
-   ],
-   "legacy": {
-    "tierStatus": {
-     "high": "filled",
-     "mid": "filled",
-     "low": "filled"
-    },
-    "promotionId": "promo4403843",
-    "promoType": "BIC",
-    "campaignIds": [
-     "123028"
-    ],
-    "planIds": [
-     "63215",
-     "63217",
-     "69185",
-     "74500"
-    ],
-    "eligibleFlows": [
-     "AAL",
-     "NSE"
-    ],
-    "storage": "512 GB",
-    "productId": "dev21410625",
-    "sedOfferId": "486130",
-    "isPortInRestricted": false,
-    "canonicalUrl": "smartphones/apple-iphone-14-certified-pre-owned/",
-    "sorId": "OCPO1AAPL14512R",
-    "defaultSkuId": "sku5780621"
+    "sorId": "OCPO1AAPL14128MN",
+    "defaultSkuId": "sku5780646"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -42967,7 +42839,7 @@
       "Unlimited Ultimate"
      ],
      "credit": 300,
-     "monthly": 3.22
+     "monthly": 0
     },
     {
      "tier": 2,
@@ -42976,7 +42848,7 @@
       "Unlimited Plus"
      ],
      "credit": 300,
-     "monthly": 3.22
+     "monthly": 0
     },
     {
      "tier": 3,
@@ -42985,12 +42857,12 @@
       "Unlimited Welcome"
      ],
      "credit": 300,
-     "monthly": 3.22
+     "monthly": 0
     }
    ],
    "headlineCredit": 300,
-   "headlineMonthly": 3.22,
-   "retail": 415.99,
+   "headlineMonthly": 0,
+   "retail": 283.99,
    "termMonths": 36,
    "tradeIn": {
     "required": false,
@@ -43013,7 +42885,7 @@
    ],
    "source": {
     "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406589&deviceId=dev21410625&skuId=sku5780621&flow=NSE&loanTerm=36",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406589&deviceId=dev21410625&skuId=sku5780646&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2026-12-19",
@@ -43042,13 +42914,141 @@
      "EUP",
      "NSE"
     ],
-    "storage": "512 GB",
+    "storage": "128 GB",
     "productId": "dev21410625",
     "sedOfferId": "494648",
     "isPortInRestricted": false,
     "canonicalUrl": "smartphones/apple-iphone-14-certified-pre-owned/",
-    "sorId": "OCPO1AAPL14512R",
-    "defaultSkuId": "sku5780621"
+    "sorId": "OCPO1AAPL14128MN",
+    "defaultSkuId": "sku5780646"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "verizon-dev21410625-promo4403843",
+   "carrier": "Verizon",
+   "brand": "Apple",
+   "queryModels": [
+    "Apple iPhone 14 (Certified Pre-Owned)"
+   ],
+   "headlineModel": "Apple iPhone 14 (Certified Pre-Owned)",
+   "benefitModel": "Apple iPhone 14 (Certified Pre-Owned)",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "AAL_PORT",
+    "AAL_NON_PORT",
+    "NEW_PORT",
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "AAL/NSE (Save $283.99. New line req'd.)",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Unlimited Ultimate"
+     ],
+     "credit": 283.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Unlimited Plus"
+     ],
+     "credit": 283.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Unlimited Welcome"
+     ],
+     "credit": 283.99,
+     "monthly": 0.0
+    }
+   ],
+   "headlineCredit": 283.99,
+   "headlineMonthly": 0,
+   "retail": 283.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Unlimited Welcome, Unlimited Plus or Unlimited Ultimate plans required.",
+    "promoType=BIC",
+    "campaignIds=['123028']",
+    "sedOfferId=486130",
+    "isPortInRestricted=False",
+    "plan-tier ladder via prospect getEligiblePlanPricePromotions (BIC NEW/AAL)"
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4403843&deviceId=dev21410625&skuId=sku5780646&flow=NSE&loanTerm=36",
+    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Save $283.99. New line req'd.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge"
+   ],
+   "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "promotionId": "promo4403843",
+    "promoType": "BIC",
+    "campaignIds": [
+     "123028"
+    ],
+    "planIds": [
+     "63215",
+     "63217",
+     "69185",
+     "74500"
+    ],
+    "eligibleFlows": [
+     "AAL",
+     "NSE"
+    ],
+    "storage": "128 GB",
+    "productId": "dev21410625",
+    "sedOfferId": "486130",
+    "isPortInRestricted": false,
+    "canonicalUrl": "smartphones/apple-iphone-14-certified-pre-owned/",
+    "sorId": "OCPO1AAPL14128MN",
+    "defaultSkuId": "sku5780646"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -43092,7 +43092,7 @@
       "Unlimited Ultimate"
      ],
      "credit": 250,
-     "monthly": 4.61
+     "monthly": 0.94
     },
     {
      "tier": 2,
@@ -43101,7 +43101,7 @@
       "Unlimited Plus"
      ],
      "credit": 250,
-     "monthly": 4.61
+     "monthly": 0.94
     },
     {
      "tier": 3,
@@ -43110,12 +43110,12 @@
       "Unlimited Welcome"
      ],
      "credit": 250,
-     "monthly": 4.61
+     "monthly": 0.94
     }
    ],
    "headlineCredit": 250,
-   "headlineMonthly": 4.61,
-   "retail": 415.99,
+   "headlineMonthly": 0.94,
+   "retail": 283.99,
    "termMonths": 36,
    "tradeIn": {
     "required": false,
@@ -43138,7 +43138,7 @@
    ],
    "source": {
     "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405960&deviceId=dev21410625&skuId=sku5780621&flow=NSE&loanTerm=36",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405960&deviceId=dev21410625&skuId=sku5780646&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2026-12-19",
@@ -43167,13 +43167,13 @@
      "EUP",
      "NSE"
     ],
-    "storage": "512 GB",
+    "storage": "128 GB",
     "productId": "dev21410625",
     "sedOfferId": "493808",
     "isPortInRestricted": false,
     "canonicalUrl": "smartphones/apple-iphone-14-certified-pre-owned/",
-    "sorId": "OCPO1AAPL14512R",
-    "defaultSkuId": "sku5780621"
+    "sorId": "OCPO1AAPL14128MN",
+    "defaultSkuId": "sku5780646"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -43217,7 +43217,7 @@
       "Unlimited Ultimate"
      ],
      "credit": 250,
-     "monthly": 4.61
+     "monthly": 0.94
     },
     {
      "tier": 2,
@@ -43226,7 +43226,7 @@
       "Unlimited Plus"
      ],
      "credit": 250,
-     "monthly": 4.61
+     "monthly": 0.94
     },
     {
      "tier": 3,
@@ -43235,12 +43235,12 @@
       "Unlimited Welcome"
      ],
      "credit": 250,
-     "monthly": 4.61
+     "monthly": 0.94
     }
    ],
    "headlineCredit": 250,
-   "headlineMonthly": 4.61,
-   "retail": 415.99,
+   "headlineMonthly": 0.94,
+   "retail": 283.99,
    "termMonths": 36,
    "tradeIn": {
     "required": false,
@@ -43263,7 +43263,7 @@
    ],
    "source": {
     "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4404675&deviceId=dev21410625&skuId=sku5780621&flow=NSE&loanTerm=36",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4404675&deviceId=dev21410625&skuId=sku5780646&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2026-12-19",
@@ -43292,13 +43292,13 @@
      "EUP",
      "NSE"
     ],
-    "storage": "512 GB",
+    "storage": "128 GB",
     "productId": "dev21410625",
     "sedOfferId": "487300",
     "isPortInRestricted": false,
     "canonicalUrl": "smartphones/apple-iphone-14-certified-pre-owned/",
-    "sorId": "OCPO1AAPL14512R",
-    "defaultSkuId": "sku5780621"
+    "sorId": "OCPO1AAPL14128MN",
+    "defaultSkuId": "sku5780646"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -49012,7 +49012,7 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       550.0,
+       600.0,
        null,
        null
       ],
@@ -51299,7 +51299,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       930.0,
        null,
        null
       ],
@@ -51576,6 +51576,634 @@
     "canonicalUrl": "smartphones/apple-iphone-17/",
     "sorId": "MG494LL/A",
     "defaultSkuId": "sku6037251"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "verizon-dev21410627-promo4405954",
+   "carrier": "Verizon",
+   "brand": "Apple",
+   "queryModels": [
+    "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)"
+   ],
+   "headlineModel": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
+   "benefitModel": "Tablet",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": null,
+   "lineActions": [
+    "AAL_PORT",
+    "AAL_NON_PORT",
+    "UPG",
+    "NEW_PORT",
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "AAL/EUP/NSE (Save up to $600 on a Tablet)",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Unlimited Ultimate"
+     ],
+     "credit": 600,
+     "monthly": 0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Unlimited Plus"
+     ],
+     "credit": 600,
+     "monthly": 0
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Unlimited Welcome"
+     ],
+     "credit": 600,
+     "monthly": 0
+    }
+   ],
+   "headlineCredit": 600,
+   "headlineMonthly": 0,
+   "retail": 116.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Any plan.",
+    "promoType=BICBMSM",
+    "campaignIds=['122698']",
+    "sedOfferId=493786",
+    "isPortInRestricted=False",
+    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405954&deviceId=dev21410627&skuId=sku6001239&flow=NSE&loanTerm=36",
+    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Save up to $600 on a Tablet",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge"
+   ],
+   "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "promotionId": "promo4405954",
+    "promoType": "BICBMSM",
+    "campaignIds": [
+     "122698"
+    ],
+    "planIds": null,
+    "eligibleFlows": [
+     "AAL",
+     "EUP",
+     "NSE"
+    ],
+    "storage": "64 GB",
+    "productId": "dev21410627",
+    "sedOfferId": "493786",
+    "isPortInRestricted": false,
+    "canonicalUrl": "smartphones/apple-iphone-se-3rd-gen-certified-pre-owned/",
+    "sorId": "OCPO1CAPLSE364MN",
+    "defaultSkuId": "sku6001239"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "verizon-dev21410627-promo4406589",
+   "carrier": "Verizon",
+   "brand": "Apple",
+   "queryModels": [
+    "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)"
+   ],
+   "headlineModel": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
+   "benefitModel": "Smartwatch",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": null,
+   "lineActions": [
+    "AAL_PORT",
+    "AAL_NON_PORT",
+    "UPG",
+    "NEW_PORT",
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "AAL/EUP/NSE (Save up to $300 on a Smartwatch)",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Unlimited Ultimate"
+     ],
+     "credit": 300,
+     "monthly": 0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Unlimited Plus"
+     ],
+     "credit": 300,
+     "monthly": 0
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Unlimited Welcome"
+     ],
+     "credit": 300,
+     "monthly": 0
+    }
+   ],
+   "headlineCredit": 300,
+   "headlineMonthly": 0,
+   "retail": 116.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Any plan.",
+    "promoType=BICBMSM",
+    "campaignIds=['123236']",
+    "sedOfferId=494648",
+    "isPortInRestricted=False",
+    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406589&deviceId=dev21410627&skuId=sku6001239&flow=NSE&loanTerm=36",
+    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Save up to $300 on a Smartwatch",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge"
+   ],
+   "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "promotionId": "promo4406589",
+    "promoType": "BICBMSM",
+    "campaignIds": [
+     "123236"
+    ],
+    "planIds": null,
+    "eligibleFlows": [
+     "AAL",
+     "EUP",
+     "NSE"
+    ],
+    "storage": "64 GB",
+    "productId": "dev21410627",
+    "sedOfferId": "494648",
+    "isPortInRestricted": false,
+    "canonicalUrl": "smartphones/apple-iphone-se-3rd-gen-certified-pre-owned/",
+    "sorId": "OCPO1CAPLSE364MN",
+    "defaultSkuId": "sku6001239"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "verizon-dev21410627-promo4405960",
+   "carrier": "Verizon",
+   "brand": "Apple",
+   "queryModels": [
+    "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)"
+   ],
+   "headlineModel": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
+   "benefitModel": "Watch SE (2nd Gen)",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": null,
+   "lineActions": [
+    "AAL_PORT",
+    "AAL_NON_PORT",
+    "UPG",
+    "NEW_PORT",
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "AAL/EUP/NSE (Save up to $250 on a Watch SE (2nd Gen))",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Unlimited Ultimate"
+     ],
+     "credit": 250,
+     "monthly": 0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Unlimited Plus"
+     ],
+     "credit": 250,
+     "monthly": 0
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Unlimited Welcome"
+     ],
+     "credit": 250,
+     "monthly": 0
+    }
+   ],
+   "headlineCredit": 250,
+   "headlineMonthly": 0,
+   "retail": 116.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Any plan.",
+    "promoType=BICBMSM",
+    "campaignIds=['123236']",
+    "sedOfferId=493808",
+    "isPortInRestricted=False",
+    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405960&deviceId=dev21410627&skuId=sku6001239&flow=NSE&loanTerm=36",
+    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Save up to $250 on a Watch SE (2nd Gen)",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge"
+   ],
+   "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "promotionId": "promo4405960",
+    "promoType": "BICBMSM",
+    "campaignIds": [
+     "123236"
+    ],
+    "planIds": null,
+    "eligibleFlows": [
+     "AAL",
+     "EUP",
+     "NSE"
+    ],
+    "storage": "64 GB",
+    "productId": "dev21410627",
+    "sedOfferId": "493808",
+    "isPortInRestricted": false,
+    "canonicalUrl": "smartphones/apple-iphone-se-3rd-gen-certified-pre-owned/",
+    "sorId": "OCPO1CAPLSE364MN",
+    "defaultSkuId": "sku6001239"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "verizon-dev21410627-promo4404675",
+   "carrier": "Verizon",
+   "brand": "Apple",
+   "queryModels": [
+    "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)"
+   ],
+   "headlineModel": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
+   "benefitModel": "Watch SE (2nd Gen)",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": null,
+   "lineActions": [
+    "AAL_PORT",
+    "AAL_NON_PORT",
+    "UPG",
+    "NEW_PORT",
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "AAL/EUP/NSE (Save up to $250 on a Watch SE (2nd Gen))",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Unlimited Ultimate"
+     ],
+     "credit": 250,
+     "monthly": 0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Unlimited Plus"
+     ],
+     "credit": 250,
+     "monthly": 0
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Unlimited Welcome"
+     ],
+     "credit": 250,
+     "monthly": 0
+    }
+   ],
+   "headlineCredit": 250,
+   "headlineMonthly": 0,
+   "retail": 116.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Any plan.",
+    "promoType=BICBMSM",
+    "campaignIds=['123236']",
+    "sedOfferId=487300",
+    "isPortInRestricted=False",
+    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4404675&deviceId=dev21410627&skuId=sku6001239&flow=NSE&loanTerm=36",
+    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Save up to $250 on a Watch SE (2nd Gen)",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge"
+   ],
+   "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "promotionId": "promo4404675",
+    "promoType": "BICBMSM",
+    "campaignIds": [
+     "123236"
+    ],
+    "planIds": null,
+    "eligibleFlows": [
+     "AAL",
+     "EUP",
+     "NSE"
+    ],
+    "storage": "64 GB",
+    "productId": "dev21410627",
+    "sedOfferId": "487300",
+    "isPortInRestricted": false,
+    "canonicalUrl": "smartphones/apple-iphone-se-3rd-gen-certified-pre-owned/",
+    "sorId": "OCPO1CAPLSE364MN",
+    "defaultSkuId": "sku6001239"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "verizon-dev21410627-promo4403843",
+   "carrier": "Verizon",
+   "brand": "Apple",
+   "queryModels": [
+    "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)"
+   ],
+   "headlineModel": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
+   "benefitModel": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "AAL_PORT",
+    "AAL_NON_PORT",
+    "NEW_PORT",
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "AAL/NSE (Save $116.99. New line req'd.)",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Unlimited Ultimate"
+     ],
+     "credit": 116.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Unlimited Plus"
+     ],
+     "credit": 116.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Unlimited Welcome"
+     ],
+     "credit": 116.99,
+     "monthly": 0.0
+    }
+   ],
+   "headlineCredit": 116.99,
+   "headlineMonthly": 0,
+   "retail": 116.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Unlimited Welcome, Unlimited Plus or Unlimited Ultimate plans required.",
+    "promoType=BIC",
+    "campaignIds=['123028']",
+    "sedOfferId=486130",
+    "isPortInRestricted=False",
+    "plan-tier ladder via prospect getEligiblePlanPricePromotions (BIC NEW/AAL)"
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4403843&deviceId=dev21410627&skuId=sku6001239&flow=NSE&loanTerm=36",
+    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Save $116.99. New line req'd.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge"
+   ],
+   "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "promotionId": "promo4403843",
+    "promoType": "BIC",
+    "campaignIds": [
+     "123028"
+    ],
+    "planIds": [
+     "63215",
+     "63217",
+     "69185",
+     "74500"
+    ],
+    "eligibleFlows": [
+     "AAL",
+     "NSE"
+    ],
+    "storage": "64 GB",
+    "productId": "dev21410627",
+    "sedOfferId": "486130",
+    "isPortInRestricted": false,
+    "canonicalUrl": "smartphones/apple-iphone-se-3rd-gen-certified-pre-owned/",
+    "sorId": "OCPO1CAPLSE364MN",
+    "defaultSkuId": "sku6001239"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -57845,6 +58473,634 @@
    }
   },
   {
+   "id": "verizon-dev21412544-promo4402759",
+   "carrier": "Verizon",
+   "brand": "Apple",
+   "queryModels": [
+    "Apple iPhone 16e"
+   ],
+   "headlineModel": "Apple iPhone 16e",
+   "benefitModel": "Apple iPhone 16e",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "AAL_PORT",
+    "AAL_NON_PORT",
+    "NEW_PORT",
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "AAL/NSE (Save $600. New line req'd.)",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Unlimited Ultimate"
+     ],
+     "credit": 600.0,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Unlimited Plus"
+     ],
+     "credit": 600.0,
+     "monthly": 0.0
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Unlimited Welcome"
+     ],
+     "credit": 600.0,
+     "monthly": 0.0
+    }
+   ],
+   "headlineCredit": 600,
+   "headlineMonthly": 0,
+   "retail": 599.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Unlimited Welcome, Unlimited Plus or Unlimited Ultimate plans required.",
+    "promoType=BIC",
+    "campaignIds=['122432']",
+    "sedOfferId=482762",
+    "isPortInRestricted=False",
+    "plan-tier ladder via prospect getEligiblePlanPricePromotions (BIC NEW/AAL)"
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4402759&deviceId=dev21412544&skuId=sku6021671&flow=NSE&loanTerm=36",
+    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Save $600. New line req'd.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge"
+   ],
+   "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "promotionId": "promo4402759",
+    "promoType": "BIC",
+    "campaignIds": [
+     "122432"
+    ],
+    "planIds": [
+     "63215",
+     "63217",
+     "69185",
+     "74500"
+    ],
+    "eligibleFlows": [
+     "AAL",
+     "NSE"
+    ],
+    "storage": "128 GB",
+    "productId": "dev21412544",
+    "sedOfferId": "482762",
+    "isPortInRestricted": false,
+    "canonicalUrl": "smartphones/apple-iphone-16e/",
+    "sorId": "MD0E4LL/A",
+    "defaultSkuId": "sku6021671"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "verizon-dev21412544-promo4405954",
+   "carrier": "Verizon",
+   "brand": "Apple",
+   "queryModels": [
+    "Apple iPhone 16e"
+   ],
+   "headlineModel": "Apple iPhone 16e",
+   "benefitModel": "Tablet",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": null,
+   "lineActions": [
+    "AAL_PORT",
+    "AAL_NON_PORT",
+    "UPG",
+    "NEW_PORT",
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "AAL/EUP/NSE (Save up to $600 on a Tablet)",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Unlimited Ultimate"
+     ],
+     "credit": 600,
+     "monthly": 0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Unlimited Plus"
+     ],
+     "credit": 600,
+     "monthly": 0
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Unlimited Welcome"
+     ],
+     "credit": 600,
+     "monthly": 0
+    }
+   ],
+   "headlineCredit": 600,
+   "headlineMonthly": 0,
+   "retail": 599.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Any plan.",
+    "promoType=BICBMSM",
+    "campaignIds=['122698']",
+    "sedOfferId=493786",
+    "isPortInRestricted=False",
+    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405954&deviceId=dev21412544&skuId=sku6021671&flow=NSE&loanTerm=36",
+    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Save up to $600 on a Tablet",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge"
+   ],
+   "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "promotionId": "promo4405954",
+    "promoType": "BICBMSM",
+    "campaignIds": [
+     "122698"
+    ],
+    "planIds": null,
+    "eligibleFlows": [
+     "AAL",
+     "EUP",
+     "NSE"
+    ],
+    "storage": "128 GB",
+    "productId": "dev21412544",
+    "sedOfferId": "493786",
+    "isPortInRestricted": false,
+    "canonicalUrl": "smartphones/apple-iphone-16e/",
+    "sorId": "MD0E4LL/A",
+    "defaultSkuId": "sku6021671"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "verizon-dev21412544-promo4406589",
+   "carrier": "Verizon",
+   "brand": "Apple",
+   "queryModels": [
+    "Apple iPhone 16e"
+   ],
+   "headlineModel": "Apple iPhone 16e",
+   "benefitModel": "Smartwatch",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": null,
+   "lineActions": [
+    "AAL_PORT",
+    "AAL_NON_PORT",
+    "UPG",
+    "NEW_PORT",
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "AAL/EUP/NSE (Save up to $300 on a Smartwatch)",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Unlimited Ultimate"
+     ],
+     "credit": 300,
+     "monthly": 8.33
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Unlimited Plus"
+     ],
+     "credit": 300,
+     "monthly": 8.33
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Unlimited Welcome"
+     ],
+     "credit": 300,
+     "monthly": 8.33
+    }
+   ],
+   "headlineCredit": 300,
+   "headlineMonthly": 8.33,
+   "retail": 599.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Any plan.",
+    "promoType=BICBMSM",
+    "campaignIds=['123236']",
+    "sedOfferId=494648",
+    "isPortInRestricted=False",
+    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406589&deviceId=dev21412544&skuId=sku6021671&flow=NSE&loanTerm=36",
+    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Save up to $300 on a Smartwatch",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge"
+   ],
+   "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "promotionId": "promo4406589",
+    "promoType": "BICBMSM",
+    "campaignIds": [
+     "123236"
+    ],
+    "planIds": null,
+    "eligibleFlows": [
+     "AAL",
+     "EUP",
+     "NSE"
+    ],
+    "storage": "128 GB",
+    "productId": "dev21412544",
+    "sedOfferId": "494648",
+    "isPortInRestricted": false,
+    "canonicalUrl": "smartphones/apple-iphone-16e/",
+    "sorId": "MD0E4LL/A",
+    "defaultSkuId": "sku6021671"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "verizon-dev21412544-promo4405960",
+   "carrier": "Verizon",
+   "brand": "Apple",
+   "queryModels": [
+    "Apple iPhone 16e"
+   ],
+   "headlineModel": "Apple iPhone 16e",
+   "benefitModel": "Watch SE (2nd Gen)",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": null,
+   "lineActions": [
+    "AAL_PORT",
+    "AAL_NON_PORT",
+    "UPG",
+    "NEW_PORT",
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "AAL/EUP/NSE (Save up to $250 on a Watch SE (2nd Gen))",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Unlimited Ultimate"
+     ],
+     "credit": 250,
+     "monthly": 9.72
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Unlimited Plus"
+     ],
+     "credit": 250,
+     "monthly": 9.72
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Unlimited Welcome"
+     ],
+     "credit": 250,
+     "monthly": 9.72
+    }
+   ],
+   "headlineCredit": 250,
+   "headlineMonthly": 9.72,
+   "retail": 599.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Any plan.",
+    "promoType=BICBMSM",
+    "campaignIds=['123236']",
+    "sedOfferId=493808",
+    "isPortInRestricted=False",
+    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405960&deviceId=dev21412544&skuId=sku6021671&flow=NSE&loanTerm=36",
+    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Save up to $250 on a Watch SE (2nd Gen)",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge"
+   ],
+   "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "promotionId": "promo4405960",
+    "promoType": "BICBMSM",
+    "campaignIds": [
+     "123236"
+    ],
+    "planIds": null,
+    "eligibleFlows": [
+     "AAL",
+     "EUP",
+     "NSE"
+    ],
+    "storage": "128 GB",
+    "productId": "dev21412544",
+    "sedOfferId": "493808",
+    "isPortInRestricted": false,
+    "canonicalUrl": "smartphones/apple-iphone-16e/",
+    "sorId": "MD0E4LL/A",
+    "defaultSkuId": "sku6021671"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "verizon-dev21412544-promo4404675",
+   "carrier": "Verizon",
+   "brand": "Apple",
+   "queryModels": [
+    "Apple iPhone 16e"
+   ],
+   "headlineModel": "Apple iPhone 16e",
+   "benefitModel": "Watch SE (2nd Gen)",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": null,
+   "lineActions": [
+    "AAL_PORT",
+    "AAL_NON_PORT",
+    "UPG",
+    "NEW_PORT",
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "AAL/EUP/NSE (Save up to $250 on a Watch SE (2nd Gen))",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Unlimited Ultimate"
+     ],
+     "credit": 250,
+     "monthly": 9.72
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Unlimited Plus"
+     ],
+     "credit": 250,
+     "monthly": 9.72
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Unlimited Welcome"
+     ],
+     "credit": 250,
+     "monthly": 9.72
+    }
+   ],
+   "headlineCredit": 250,
+   "headlineMonthly": 9.72,
+   "retail": 599.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Any plan.",
+    "promoType=BICBMSM",
+    "campaignIds=['123236']",
+    "sedOfferId=487300",
+    "isPortInRestricted=False",
+    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4404675&deviceId=dev21412544&skuId=sku6021671&flow=NSE&loanTerm=36",
+    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Save up to $250 on a Watch SE (2nd Gen)",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge"
+   ],
+   "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "promotionId": "promo4404675",
+    "promoType": "BICBMSM",
+    "campaignIds": [
+     "123236"
+    ],
+    "planIds": null,
+    "eligibleFlows": [
+     "AAL",
+     "EUP",
+     "NSE"
+    ],
+    "storage": "128 GB",
+    "productId": "dev21412544",
+    "sedOfferId": "487300",
+    "isPortInRestricted": false,
+    "canonicalUrl": "smartphones/apple-iphone-16e/",
+    "sorId": "MD0E4LL/A",
+    "defaultSkuId": "sku6021671"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
    "id": "verizon-dev21412084-promo4405954",
    "carrier": "Verizon",
    "brand": "Apple",
@@ -62207,634 +63463,6 @@
     "canonicalUrl": "smartphones/google-pixel-9-pro/",
     "sorId": "GA05158-US",
     "defaultSkuId": "sku6014664"
-   },
-   "observedPeriod": {
-    "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-19",
-    "status": "ongoing",
-    "periods": [
-     {
-      "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-19"
-     }
-    ],
-    "seeded": true,
-    "source": "observed_daily_runs"
-   }
-  },
-  {
-   "id": "verizon-dev21410627-promo4405954",
-   "carrier": "Verizon",
-   "brand": "Apple",
-   "queryModels": [
-    "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)"
-   ],
-   "headlineModel": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
-   "benefitModel": "Tablet",
-   "benefitType": "discount",
-   "category": "ETC",
-   "title": null,
-   "lineActions": [
-    "AAL_PORT",
-    "AAL_NON_PORT",
-    "UPG",
-    "NEW_PORT",
-    "NEW_NON_PORT"
-   ],
-   "lineActionRaw": "AAL/EUP/NSE (Save up to $600 on a Tablet)",
-   "planTiers": [
-    {
-     "tier": 1,
-     "label": "High",
-     "planNames": [
-      "Unlimited Ultimate"
-     ],
-     "credit": 600,
-     "monthly": 0
-    },
-    {
-     "tier": 2,
-     "label": "Mid",
-     "planNames": [
-      "Unlimited Plus"
-     ],
-     "credit": 600,
-     "monthly": 0
-    },
-    {
-     "tier": 3,
-     "label": "Low",
-     "planNames": [
-      "Unlimited Welcome"
-     ],
-     "credit": 600,
-     "monthly": 0
-    }
-   ],
-   "headlineCredit": 600,
-   "headlineMonthly": 0,
-   "retail": 116.99,
-   "termMonths": 36,
-   "tradeIn": {
-    "required": false,
-    "anyCondition": null,
-    "generationTiers": []
-   },
-   "startDate": null,
-   "endDate": null,
-   "endDateUndetermined": false,
-   "followUp": null,
-   "crm": null,
-   "lineCharge": null,
-   "eligibilityNotes": [
-    "Any plan.",
-    "promoType=BICBMSM",
-    "campaignIds=['122698']",
-    "sedOfferId=493786",
-    "isPortInRestricted=False",
-    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
-   ],
-   "source": {
-    "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405954&deviceId=dev21410627&skuId=sku6001239&flow=NSE&loanTerm=36",
-    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
-   },
-   "observedDate": "2026-12-19",
-   "confidence": "High",
-   "rawText": "Save up to $600 on a Tablet",
-   "evidence": null,
-   "unknownFields": [
-    "crm",
-    "followUp",
-    "lineCharge"
-   ],
-   "legacy": {
-    "tierStatus": {
-     "high": "filled",
-     "mid": "filled",
-     "low": "filled"
-    },
-    "promotionId": "promo4405954",
-    "promoType": "BICBMSM",
-    "campaignIds": [
-     "122698"
-    ],
-    "planIds": null,
-    "eligibleFlows": [
-     "AAL",
-     "EUP",
-     "NSE"
-    ],
-    "storage": "64 GB",
-    "productId": "dev21410627",
-    "sedOfferId": "493786",
-    "isPortInRestricted": false,
-    "canonicalUrl": "smartphones/apple-iphone-se-3rd-gen-certified-pre-owned/",
-    "sorId": "OCPO1CAPLSE364MN",
-    "defaultSkuId": "sku6001239"
-   },
-   "observedPeriod": {
-    "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-19",
-    "status": "ongoing",
-    "periods": [
-     {
-      "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-19"
-     }
-    ],
-    "seeded": true,
-    "source": "observed_daily_runs"
-   }
-  },
-  {
-   "id": "verizon-dev21410627-promo4406589",
-   "carrier": "Verizon",
-   "brand": "Apple",
-   "queryModels": [
-    "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)"
-   ],
-   "headlineModel": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
-   "benefitModel": "Smartwatch",
-   "benefitType": "discount",
-   "category": "ETC",
-   "title": null,
-   "lineActions": [
-    "AAL_PORT",
-    "AAL_NON_PORT",
-    "UPG",
-    "NEW_PORT",
-    "NEW_NON_PORT"
-   ],
-   "lineActionRaw": "AAL/EUP/NSE (Save up to $300 on a Smartwatch)",
-   "planTiers": [
-    {
-     "tier": 1,
-     "label": "High",
-     "planNames": [
-      "Unlimited Ultimate"
-     ],
-     "credit": 300,
-     "monthly": 0
-    },
-    {
-     "tier": 2,
-     "label": "Mid",
-     "planNames": [
-      "Unlimited Plus"
-     ],
-     "credit": 300,
-     "monthly": 0
-    },
-    {
-     "tier": 3,
-     "label": "Low",
-     "planNames": [
-      "Unlimited Welcome"
-     ],
-     "credit": 300,
-     "monthly": 0
-    }
-   ],
-   "headlineCredit": 300,
-   "headlineMonthly": 0,
-   "retail": 116.99,
-   "termMonths": 36,
-   "tradeIn": {
-    "required": false,
-    "anyCondition": null,
-    "generationTiers": []
-   },
-   "startDate": null,
-   "endDate": null,
-   "endDateUndetermined": false,
-   "followUp": null,
-   "crm": null,
-   "lineCharge": null,
-   "eligibilityNotes": [
-    "Any plan.",
-    "promoType=BICBMSM",
-    "campaignIds=['123236']",
-    "sedOfferId=494648",
-    "isPortInRestricted=False",
-    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
-   ],
-   "source": {
-    "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406589&deviceId=dev21410627&skuId=sku6001239&flow=NSE&loanTerm=36",
-    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
-   },
-   "observedDate": "2026-12-19",
-   "confidence": "High",
-   "rawText": "Save up to $300 on a Smartwatch",
-   "evidence": null,
-   "unknownFields": [
-    "crm",
-    "followUp",
-    "lineCharge"
-   ],
-   "legacy": {
-    "tierStatus": {
-     "high": "filled",
-     "mid": "filled",
-     "low": "filled"
-    },
-    "promotionId": "promo4406589",
-    "promoType": "BICBMSM",
-    "campaignIds": [
-     "123236"
-    ],
-    "planIds": null,
-    "eligibleFlows": [
-     "AAL",
-     "EUP",
-     "NSE"
-    ],
-    "storage": "64 GB",
-    "productId": "dev21410627",
-    "sedOfferId": "494648",
-    "isPortInRestricted": false,
-    "canonicalUrl": "smartphones/apple-iphone-se-3rd-gen-certified-pre-owned/",
-    "sorId": "OCPO1CAPLSE364MN",
-    "defaultSkuId": "sku6001239"
-   },
-   "observedPeriod": {
-    "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-19",
-    "status": "ongoing",
-    "periods": [
-     {
-      "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-19"
-     }
-    ],
-    "seeded": true,
-    "source": "observed_daily_runs"
-   }
-  },
-  {
-   "id": "verizon-dev21410627-promo4405960",
-   "carrier": "Verizon",
-   "brand": "Apple",
-   "queryModels": [
-    "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)"
-   ],
-   "headlineModel": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
-   "benefitModel": "Watch SE (2nd Gen)",
-   "benefitType": "discount",
-   "category": "ETC",
-   "title": null,
-   "lineActions": [
-    "AAL_PORT",
-    "AAL_NON_PORT",
-    "UPG",
-    "NEW_PORT",
-    "NEW_NON_PORT"
-   ],
-   "lineActionRaw": "AAL/EUP/NSE (Save up to $250 on a Watch SE (2nd Gen))",
-   "planTiers": [
-    {
-     "tier": 1,
-     "label": "High",
-     "planNames": [
-      "Unlimited Ultimate"
-     ],
-     "credit": 250,
-     "monthly": 0
-    },
-    {
-     "tier": 2,
-     "label": "Mid",
-     "planNames": [
-      "Unlimited Plus"
-     ],
-     "credit": 250,
-     "monthly": 0
-    },
-    {
-     "tier": 3,
-     "label": "Low",
-     "planNames": [
-      "Unlimited Welcome"
-     ],
-     "credit": 250,
-     "monthly": 0
-    }
-   ],
-   "headlineCredit": 250,
-   "headlineMonthly": 0,
-   "retail": 116.99,
-   "termMonths": 36,
-   "tradeIn": {
-    "required": false,
-    "anyCondition": null,
-    "generationTiers": []
-   },
-   "startDate": null,
-   "endDate": null,
-   "endDateUndetermined": false,
-   "followUp": null,
-   "crm": null,
-   "lineCharge": null,
-   "eligibilityNotes": [
-    "Any plan.",
-    "promoType=BICBMSM",
-    "campaignIds=['123236']",
-    "sedOfferId=493808",
-    "isPortInRestricted=False",
-    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
-   ],
-   "source": {
-    "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405960&deviceId=dev21410627&skuId=sku6001239&flow=NSE&loanTerm=36",
-    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
-   },
-   "observedDate": "2026-12-19",
-   "confidence": "High",
-   "rawText": "Save up to $250 on a Watch SE (2nd Gen)",
-   "evidence": null,
-   "unknownFields": [
-    "crm",
-    "followUp",
-    "lineCharge"
-   ],
-   "legacy": {
-    "tierStatus": {
-     "high": "filled",
-     "mid": "filled",
-     "low": "filled"
-    },
-    "promotionId": "promo4405960",
-    "promoType": "BICBMSM",
-    "campaignIds": [
-     "123236"
-    ],
-    "planIds": null,
-    "eligibleFlows": [
-     "AAL",
-     "EUP",
-     "NSE"
-    ],
-    "storage": "64 GB",
-    "productId": "dev21410627",
-    "sedOfferId": "493808",
-    "isPortInRestricted": false,
-    "canonicalUrl": "smartphones/apple-iphone-se-3rd-gen-certified-pre-owned/",
-    "sorId": "OCPO1CAPLSE364MN",
-    "defaultSkuId": "sku6001239"
-   },
-   "observedPeriod": {
-    "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-19",
-    "status": "ongoing",
-    "periods": [
-     {
-      "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-19"
-     }
-    ],
-    "seeded": true,
-    "source": "observed_daily_runs"
-   }
-  },
-  {
-   "id": "verizon-dev21410627-promo4404675",
-   "carrier": "Verizon",
-   "brand": "Apple",
-   "queryModels": [
-    "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)"
-   ],
-   "headlineModel": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
-   "benefitModel": "Watch SE (2nd Gen)",
-   "benefitType": "discount",
-   "category": "ETC",
-   "title": null,
-   "lineActions": [
-    "AAL_PORT",
-    "AAL_NON_PORT",
-    "UPG",
-    "NEW_PORT",
-    "NEW_NON_PORT"
-   ],
-   "lineActionRaw": "AAL/EUP/NSE (Save up to $250 on a Watch SE (2nd Gen))",
-   "planTiers": [
-    {
-     "tier": 1,
-     "label": "High",
-     "planNames": [
-      "Unlimited Ultimate"
-     ],
-     "credit": 250,
-     "monthly": 0
-    },
-    {
-     "tier": 2,
-     "label": "Mid",
-     "planNames": [
-      "Unlimited Plus"
-     ],
-     "credit": 250,
-     "monthly": 0
-    },
-    {
-     "tier": 3,
-     "label": "Low",
-     "planNames": [
-      "Unlimited Welcome"
-     ],
-     "credit": 250,
-     "monthly": 0
-    }
-   ],
-   "headlineCredit": 250,
-   "headlineMonthly": 0,
-   "retail": 116.99,
-   "termMonths": 36,
-   "tradeIn": {
-    "required": false,
-    "anyCondition": null,
-    "generationTiers": []
-   },
-   "startDate": null,
-   "endDate": null,
-   "endDateUndetermined": false,
-   "followUp": null,
-   "crm": null,
-   "lineCharge": null,
-   "eligibilityNotes": [
-    "Any plan.",
-    "promoType=BICBMSM",
-    "campaignIds=['123236']",
-    "sedOfferId=487300",
-    "isPortInRestricted=False",
-    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
-   ],
-   "source": {
-    "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4404675&deviceId=dev21410627&skuId=sku6001239&flow=NSE&loanTerm=36",
-    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
-   },
-   "observedDate": "2026-12-19",
-   "confidence": "High",
-   "rawText": "Save up to $250 on a Watch SE (2nd Gen)",
-   "evidence": null,
-   "unknownFields": [
-    "crm",
-    "followUp",
-    "lineCharge"
-   ],
-   "legacy": {
-    "tierStatus": {
-     "high": "filled",
-     "mid": "filled",
-     "low": "filled"
-    },
-    "promotionId": "promo4404675",
-    "promoType": "BICBMSM",
-    "campaignIds": [
-     "123236"
-    ],
-    "planIds": null,
-    "eligibleFlows": [
-     "AAL",
-     "EUP",
-     "NSE"
-    ],
-    "storage": "64 GB",
-    "productId": "dev21410627",
-    "sedOfferId": "487300",
-    "isPortInRestricted": false,
-    "canonicalUrl": "smartphones/apple-iphone-se-3rd-gen-certified-pre-owned/",
-    "sorId": "OCPO1CAPLSE364MN",
-    "defaultSkuId": "sku6001239"
-   },
-   "observedPeriod": {
-    "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-19",
-    "status": "ongoing",
-    "periods": [
-     {
-      "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-19"
-     }
-    ],
-    "seeded": true,
-    "source": "observed_daily_runs"
-   }
-  },
-  {
-   "id": "verizon-dev21410627-promo4403843",
-   "carrier": "Verizon",
-   "brand": "Apple",
-   "queryModels": [
-    "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)"
-   ],
-   "headlineModel": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
-   "benefitModel": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
-   "benefitType": "bill_credits",
-   "category": "EIP",
-   "title": null,
-   "lineActions": [
-    "AAL_PORT",
-    "AAL_NON_PORT",
-    "NEW_PORT",
-    "NEW_NON_PORT"
-   ],
-   "lineActionRaw": "AAL/NSE (Save $116.99. New line req'd.)",
-   "planTiers": [
-    {
-     "tier": 1,
-     "label": "High",
-     "planNames": [
-      "Unlimited Ultimate"
-     ],
-     "credit": 116.99,
-     "monthly": 0.0
-    },
-    {
-     "tier": 2,
-     "label": "Mid",
-     "planNames": [
-      "Unlimited Plus"
-     ],
-     "credit": 116.99,
-     "monthly": 0.0
-    },
-    {
-     "tier": 3,
-     "label": "Low",
-     "planNames": [
-      "Unlimited Welcome"
-     ],
-     "credit": 116.99,
-     "monthly": 0.0
-    }
-   ],
-   "headlineCredit": 116.99,
-   "headlineMonthly": 0,
-   "retail": 116.99,
-   "termMonths": 36,
-   "tradeIn": {
-    "required": false,
-    "anyCondition": null,
-    "generationTiers": []
-   },
-   "startDate": null,
-   "endDate": null,
-   "endDateUndetermined": false,
-   "followUp": null,
-   "crm": null,
-   "lineCharge": null,
-   "eligibilityNotes": [
-    "Unlimited Welcome, Unlimited Plus or Unlimited Ultimate plans required.",
-    "promoType=BIC",
-    "campaignIds=['123028']",
-    "sedOfferId=486130",
-    "isPortInRestricted=False",
-    "plan-tier ladder via prospect getEligiblePlanPricePromotions (BIC NEW/AAL)"
-   ],
-   "source": {
-    "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4403843&deviceId=dev21410627&skuId=sku6001239&flow=NSE&loanTerm=36",
-    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
-   },
-   "observedDate": "2026-12-19",
-   "confidence": "High",
-   "rawText": "Save $116.99. New line req'd.",
-   "evidence": null,
-   "unknownFields": [
-    "crm",
-    "followUp",
-    "lineCharge"
-   ],
-   "legacy": {
-    "tierStatus": {
-     "high": "filled",
-     "mid": "filled",
-     "low": "filled"
-    },
-    "promotionId": "promo4403843",
-    "promoType": "BIC",
-    "campaignIds": [
-     "123028"
-    ],
-    "planIds": [
-     "63215",
-     "63217",
-     "69185",
-     "74500"
-    ],
-    "eligibleFlows": [
-     "AAL",
-     "NSE"
-    ],
-    "storage": "64 GB",
-    "productId": "dev21410627",
-    "sedOfferId": "486130",
-    "isPortInRestricted": false,
-    "canonicalUrl": "smartphones/apple-iphone-se-3rd-gen-certified-pre-owned/",
-    "sorId": "OCPO1CAPLSE364MN",
-    "defaultSkuId": "sku6001239"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -69005,634 +69633,6 @@
     "canonicalUrl": "smartphones/samsung-galaxy-s25-ultra/",
     "sorId": "SMS938UZBV",
     "defaultSkuId": "sku6019387"
-   },
-   "observedPeriod": {
-    "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-19",
-    "status": "ongoing",
-    "periods": [
-     {
-      "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-19"
-     }
-    ],
-    "seeded": true,
-    "source": "observed_daily_runs"
-   }
-  },
-  {
-   "id": "verizon-dev21412544-promo4402759",
-   "carrier": "Verizon",
-   "brand": "Apple",
-   "queryModels": [
-    "Apple iPhone 16e"
-   ],
-   "headlineModel": "Apple iPhone 16e",
-   "benefitModel": "Apple iPhone 16e",
-   "benefitType": "bill_credits",
-   "category": "EIP",
-   "title": null,
-   "lineActions": [
-    "AAL_PORT",
-    "AAL_NON_PORT",
-    "NEW_PORT",
-    "NEW_NON_PORT"
-   ],
-   "lineActionRaw": "AAL/NSE (Save $600. New line req'd.)",
-   "planTiers": [
-    {
-     "tier": 1,
-     "label": "High",
-     "planNames": [
-      "Unlimited Ultimate"
-     ],
-     "credit": 600.0,
-     "monthly": 0.0
-    },
-    {
-     "tier": 2,
-     "label": "Mid",
-     "planNames": [
-      "Unlimited Plus"
-     ],
-     "credit": 600.0,
-     "monthly": 0.0
-    },
-    {
-     "tier": 3,
-     "label": "Low",
-     "planNames": [
-      "Unlimited Welcome"
-     ],
-     "credit": 600.0,
-     "monthly": 0.0
-    }
-   ],
-   "headlineCredit": 600,
-   "headlineMonthly": 0,
-   "retail": 599.99,
-   "termMonths": 36,
-   "tradeIn": {
-    "required": false,
-    "anyCondition": null,
-    "generationTiers": []
-   },
-   "startDate": null,
-   "endDate": null,
-   "endDateUndetermined": false,
-   "followUp": null,
-   "crm": null,
-   "lineCharge": null,
-   "eligibilityNotes": [
-    "Unlimited Welcome, Unlimited Plus or Unlimited Ultimate plans required.",
-    "promoType=BIC",
-    "campaignIds=['122432']",
-    "sedOfferId=482762",
-    "isPortInRestricted=False",
-    "plan-tier ladder via prospect getEligiblePlanPricePromotions (BIC NEW/AAL)"
-   ],
-   "source": {
-    "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4402759&deviceId=dev21412544&skuId=sku6021671&flow=NSE&loanTerm=36",
-    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
-   },
-   "observedDate": "2026-12-19",
-   "confidence": "High",
-   "rawText": "Save $600. New line req'd.",
-   "evidence": null,
-   "unknownFields": [
-    "crm",
-    "followUp",
-    "lineCharge"
-   ],
-   "legacy": {
-    "tierStatus": {
-     "high": "filled",
-     "mid": "filled",
-     "low": "filled"
-    },
-    "promotionId": "promo4402759",
-    "promoType": "BIC",
-    "campaignIds": [
-     "122432"
-    ],
-    "planIds": [
-     "63215",
-     "63217",
-     "69185",
-     "74500"
-    ],
-    "eligibleFlows": [
-     "AAL",
-     "NSE"
-    ],
-    "storage": "128 GB",
-    "productId": "dev21412544",
-    "sedOfferId": "482762",
-    "isPortInRestricted": false,
-    "canonicalUrl": "smartphones/apple-iphone-16e/",
-    "sorId": "MD0E4LL/A",
-    "defaultSkuId": "sku6021671"
-   },
-   "observedPeriod": {
-    "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-19",
-    "status": "ongoing",
-    "periods": [
-     {
-      "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-19"
-     }
-    ],
-    "seeded": true,
-    "source": "observed_daily_runs"
-   }
-  },
-  {
-   "id": "verizon-dev21412544-promo4405954",
-   "carrier": "Verizon",
-   "brand": "Apple",
-   "queryModels": [
-    "Apple iPhone 16e"
-   ],
-   "headlineModel": "Apple iPhone 16e",
-   "benefitModel": "Tablet",
-   "benefitType": "discount",
-   "category": "ETC",
-   "title": null,
-   "lineActions": [
-    "AAL_PORT",
-    "AAL_NON_PORT",
-    "UPG",
-    "NEW_PORT",
-    "NEW_NON_PORT"
-   ],
-   "lineActionRaw": "AAL/EUP/NSE (Save up to $600 on a Tablet)",
-   "planTiers": [
-    {
-     "tier": 1,
-     "label": "High",
-     "planNames": [
-      "Unlimited Ultimate"
-     ],
-     "credit": 600,
-     "monthly": 0
-    },
-    {
-     "tier": 2,
-     "label": "Mid",
-     "planNames": [
-      "Unlimited Plus"
-     ],
-     "credit": 600,
-     "monthly": 0
-    },
-    {
-     "tier": 3,
-     "label": "Low",
-     "planNames": [
-      "Unlimited Welcome"
-     ],
-     "credit": 600,
-     "monthly": 0
-    }
-   ],
-   "headlineCredit": 600,
-   "headlineMonthly": 0,
-   "retail": 599.99,
-   "termMonths": 36,
-   "tradeIn": {
-    "required": false,
-    "anyCondition": null,
-    "generationTiers": []
-   },
-   "startDate": null,
-   "endDate": null,
-   "endDateUndetermined": false,
-   "followUp": null,
-   "crm": null,
-   "lineCharge": null,
-   "eligibilityNotes": [
-    "Any plan.",
-    "promoType=BICBMSM",
-    "campaignIds=['122698']",
-    "sedOfferId=493786",
-    "isPortInRestricted=False",
-    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
-   ],
-   "source": {
-    "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405954&deviceId=dev21412544&skuId=sku6021671&flow=NSE&loanTerm=36",
-    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
-   },
-   "observedDate": "2026-12-19",
-   "confidence": "High",
-   "rawText": "Save up to $600 on a Tablet",
-   "evidence": null,
-   "unknownFields": [
-    "crm",
-    "followUp",
-    "lineCharge"
-   ],
-   "legacy": {
-    "tierStatus": {
-     "high": "filled",
-     "mid": "filled",
-     "low": "filled"
-    },
-    "promotionId": "promo4405954",
-    "promoType": "BICBMSM",
-    "campaignIds": [
-     "122698"
-    ],
-    "planIds": null,
-    "eligibleFlows": [
-     "AAL",
-     "EUP",
-     "NSE"
-    ],
-    "storage": "128 GB",
-    "productId": "dev21412544",
-    "sedOfferId": "493786",
-    "isPortInRestricted": false,
-    "canonicalUrl": "smartphones/apple-iphone-16e/",
-    "sorId": "MD0E4LL/A",
-    "defaultSkuId": "sku6021671"
-   },
-   "observedPeriod": {
-    "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-19",
-    "status": "ongoing",
-    "periods": [
-     {
-      "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-19"
-     }
-    ],
-    "seeded": true,
-    "source": "observed_daily_runs"
-   }
-  },
-  {
-   "id": "verizon-dev21412544-promo4406589",
-   "carrier": "Verizon",
-   "brand": "Apple",
-   "queryModels": [
-    "Apple iPhone 16e"
-   ],
-   "headlineModel": "Apple iPhone 16e",
-   "benefitModel": "Smartwatch",
-   "benefitType": "discount",
-   "category": "ETC",
-   "title": null,
-   "lineActions": [
-    "AAL_PORT",
-    "AAL_NON_PORT",
-    "UPG",
-    "NEW_PORT",
-    "NEW_NON_PORT"
-   ],
-   "lineActionRaw": "AAL/EUP/NSE (Save up to $300 on a Smartwatch)",
-   "planTiers": [
-    {
-     "tier": 1,
-     "label": "High",
-     "planNames": [
-      "Unlimited Ultimate"
-     ],
-     "credit": 300,
-     "monthly": 8.33
-    },
-    {
-     "tier": 2,
-     "label": "Mid",
-     "planNames": [
-      "Unlimited Plus"
-     ],
-     "credit": 300,
-     "monthly": 8.33
-    },
-    {
-     "tier": 3,
-     "label": "Low",
-     "planNames": [
-      "Unlimited Welcome"
-     ],
-     "credit": 300,
-     "monthly": 8.33
-    }
-   ],
-   "headlineCredit": 300,
-   "headlineMonthly": 8.33,
-   "retail": 599.99,
-   "termMonths": 36,
-   "tradeIn": {
-    "required": false,
-    "anyCondition": null,
-    "generationTiers": []
-   },
-   "startDate": null,
-   "endDate": null,
-   "endDateUndetermined": false,
-   "followUp": null,
-   "crm": null,
-   "lineCharge": null,
-   "eligibilityNotes": [
-    "Any plan.",
-    "promoType=BICBMSM",
-    "campaignIds=['123236']",
-    "sedOfferId=494648",
-    "isPortInRestricted=False",
-    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
-   ],
-   "source": {
-    "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406589&deviceId=dev21412544&skuId=sku6021671&flow=NSE&loanTerm=36",
-    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
-   },
-   "observedDate": "2026-12-19",
-   "confidence": "High",
-   "rawText": "Save up to $300 on a Smartwatch",
-   "evidence": null,
-   "unknownFields": [
-    "crm",
-    "followUp",
-    "lineCharge"
-   ],
-   "legacy": {
-    "tierStatus": {
-     "high": "filled",
-     "mid": "filled",
-     "low": "filled"
-    },
-    "promotionId": "promo4406589",
-    "promoType": "BICBMSM",
-    "campaignIds": [
-     "123236"
-    ],
-    "planIds": null,
-    "eligibleFlows": [
-     "AAL",
-     "EUP",
-     "NSE"
-    ],
-    "storage": "128 GB",
-    "productId": "dev21412544",
-    "sedOfferId": "494648",
-    "isPortInRestricted": false,
-    "canonicalUrl": "smartphones/apple-iphone-16e/",
-    "sorId": "MD0E4LL/A",
-    "defaultSkuId": "sku6021671"
-   },
-   "observedPeriod": {
-    "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-19",
-    "status": "ongoing",
-    "periods": [
-     {
-      "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-19"
-     }
-    ],
-    "seeded": true,
-    "source": "observed_daily_runs"
-   }
-  },
-  {
-   "id": "verizon-dev21412544-promo4405960",
-   "carrier": "Verizon",
-   "brand": "Apple",
-   "queryModels": [
-    "Apple iPhone 16e"
-   ],
-   "headlineModel": "Apple iPhone 16e",
-   "benefitModel": "Watch SE (2nd Gen)",
-   "benefitType": "discount",
-   "category": "ETC",
-   "title": null,
-   "lineActions": [
-    "AAL_PORT",
-    "AAL_NON_PORT",
-    "UPG",
-    "NEW_PORT",
-    "NEW_NON_PORT"
-   ],
-   "lineActionRaw": "AAL/EUP/NSE (Save up to $250 on a Watch SE (2nd Gen))",
-   "planTiers": [
-    {
-     "tier": 1,
-     "label": "High",
-     "planNames": [
-      "Unlimited Ultimate"
-     ],
-     "credit": 250,
-     "monthly": 9.72
-    },
-    {
-     "tier": 2,
-     "label": "Mid",
-     "planNames": [
-      "Unlimited Plus"
-     ],
-     "credit": 250,
-     "monthly": 9.72
-    },
-    {
-     "tier": 3,
-     "label": "Low",
-     "planNames": [
-      "Unlimited Welcome"
-     ],
-     "credit": 250,
-     "monthly": 9.72
-    }
-   ],
-   "headlineCredit": 250,
-   "headlineMonthly": 9.72,
-   "retail": 599.99,
-   "termMonths": 36,
-   "tradeIn": {
-    "required": false,
-    "anyCondition": null,
-    "generationTiers": []
-   },
-   "startDate": null,
-   "endDate": null,
-   "endDateUndetermined": false,
-   "followUp": null,
-   "crm": null,
-   "lineCharge": null,
-   "eligibilityNotes": [
-    "Any plan.",
-    "promoType=BICBMSM",
-    "campaignIds=['123236']",
-    "sedOfferId=493808",
-    "isPortInRestricted=False",
-    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
-   ],
-   "source": {
-    "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405960&deviceId=dev21412544&skuId=sku6021671&flow=NSE&loanTerm=36",
-    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
-   },
-   "observedDate": "2026-12-19",
-   "confidence": "High",
-   "rawText": "Save up to $250 on a Watch SE (2nd Gen)",
-   "evidence": null,
-   "unknownFields": [
-    "crm",
-    "followUp",
-    "lineCharge"
-   ],
-   "legacy": {
-    "tierStatus": {
-     "high": "filled",
-     "mid": "filled",
-     "low": "filled"
-    },
-    "promotionId": "promo4405960",
-    "promoType": "BICBMSM",
-    "campaignIds": [
-     "123236"
-    ],
-    "planIds": null,
-    "eligibleFlows": [
-     "AAL",
-     "EUP",
-     "NSE"
-    ],
-    "storage": "128 GB",
-    "productId": "dev21412544",
-    "sedOfferId": "493808",
-    "isPortInRestricted": false,
-    "canonicalUrl": "smartphones/apple-iphone-16e/",
-    "sorId": "MD0E4LL/A",
-    "defaultSkuId": "sku6021671"
-   },
-   "observedPeriod": {
-    "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-19",
-    "status": "ongoing",
-    "periods": [
-     {
-      "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-19"
-     }
-    ],
-    "seeded": true,
-    "source": "observed_daily_runs"
-   }
-  },
-  {
-   "id": "verizon-dev21412544-promo4404675",
-   "carrier": "Verizon",
-   "brand": "Apple",
-   "queryModels": [
-    "Apple iPhone 16e"
-   ],
-   "headlineModel": "Apple iPhone 16e",
-   "benefitModel": "Watch SE (2nd Gen)",
-   "benefitType": "discount",
-   "category": "ETC",
-   "title": null,
-   "lineActions": [
-    "AAL_PORT",
-    "AAL_NON_PORT",
-    "UPG",
-    "NEW_PORT",
-    "NEW_NON_PORT"
-   ],
-   "lineActionRaw": "AAL/EUP/NSE (Save up to $250 on a Watch SE (2nd Gen))",
-   "planTiers": [
-    {
-     "tier": 1,
-     "label": "High",
-     "planNames": [
-      "Unlimited Ultimate"
-     ],
-     "credit": 250,
-     "monthly": 9.72
-    },
-    {
-     "tier": 2,
-     "label": "Mid",
-     "planNames": [
-      "Unlimited Plus"
-     ],
-     "credit": 250,
-     "monthly": 9.72
-    },
-    {
-     "tier": 3,
-     "label": "Low",
-     "planNames": [
-      "Unlimited Welcome"
-     ],
-     "credit": 250,
-     "monthly": 9.72
-    }
-   ],
-   "headlineCredit": 250,
-   "headlineMonthly": 9.72,
-   "retail": 599.99,
-   "termMonths": 36,
-   "tradeIn": {
-    "required": false,
-    "anyCondition": null,
-    "generationTiers": []
-   },
-   "startDate": null,
-   "endDate": null,
-   "endDateUndetermined": false,
-   "followUp": null,
-   "crm": null,
-   "lineCharge": null,
-   "eligibilityNotes": [
-    "Any plan.",
-    "promoType=BICBMSM",
-    "campaignIds=['123236']",
-    "sedOfferId=487300",
-    "isPortInRestricted=False",
-    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
-   ],
-   "source": {
-    "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4404675&deviceId=dev21412544&skuId=sku6021671&flow=NSE&loanTerm=36",
-    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
-   },
-   "observedDate": "2026-12-19",
-   "confidence": "High",
-   "rawText": "Save up to $250 on a Watch SE (2nd Gen)",
-   "evidence": null,
-   "unknownFields": [
-    "crm",
-    "followUp",
-    "lineCharge"
-   ],
-   "legacy": {
-    "tierStatus": {
-     "high": "filled",
-     "mid": "filled",
-     "low": "filled"
-    },
-    "promotionId": "promo4404675",
-    "promoType": "BICBMSM",
-    "campaignIds": [
-     "123236"
-    ],
-    "planIds": null,
-    "eligibleFlows": [
-     "AAL",
-     "EUP",
-     "NSE"
-    ],
-    "storage": "128 GB",
-    "productId": "dev21412544",
-    "sedOfferId": "487300",
-    "isPortInRestricted": false,
-    "canonicalUrl": "smartphones/apple-iphone-16e/",
-    "sorId": "MD0E4LL/A",
-    "defaultSkuId": "sku6021671"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -84315,6 +84315,506 @@
    }
   },
   {
+   "id": "verizon-dev21414481-promo4405954",
+   "carrier": "Verizon",
+   "brand": "Apple",
+   "queryModels": [
+    "Apple iPhone 17 Pro Max (Certified Pre-Owned)"
+   ],
+   "headlineModel": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
+   "benefitModel": "Tablet",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": null,
+   "lineActions": [
+    "AAL_PORT",
+    "AAL_NON_PORT",
+    "UPG",
+    "NEW_PORT",
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "AAL/EUP/NSE (Save up to $600 on a Tablet)",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Unlimited Ultimate"
+     ],
+     "credit": 600,
+     "monthly": 12.35
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Unlimited Plus"
+     ],
+     "credit": 600,
+     "monthly": 12.35
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Unlimited Welcome"
+     ],
+     "credit": 600,
+     "monthly": 12.35
+    }
+   ],
+   "headlineCredit": 600,
+   "headlineMonthly": 12.35,
+   "retail": 1044.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Any plan.",
+    "promoType=BICBMSM",
+    "campaignIds=['122698']",
+    "sedOfferId=493786",
+    "isPortInRestricted=False",
+    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405954&deviceId=dev21414481&skuId=sku6045403&flow=NSE&loanTerm=36",
+    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Save up to $600 on a Tablet",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge"
+   ],
+   "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "promotionId": "promo4405954",
+    "promoType": "BICBMSM",
+    "campaignIds": [
+     "122698"
+    ],
+    "planIds": null,
+    "eligibleFlows": [
+     "AAL",
+     "EUP",
+     "NSE"
+    ],
+    "storage": "256 GB",
+    "productId": "dev21414481",
+    "sedOfferId": "493786",
+    "isPortInRestricted": false,
+    "canonicalUrl": "smartphones/apple-iphone-17-pro-max-certified-pre-owned/",
+    "sorId": "OCPO1BAPL17PM256S",
+    "defaultSkuId": "sku6045403"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "verizon-dev21414481-promo4406589",
+   "carrier": "Verizon",
+   "brand": "Apple",
+   "queryModels": [
+    "Apple iPhone 17 Pro Max (Certified Pre-Owned)"
+   ],
+   "headlineModel": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
+   "benefitModel": "Smartwatch",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": null,
+   "lineActions": [
+    "AAL_PORT",
+    "AAL_NON_PORT",
+    "UPG",
+    "NEW_PORT",
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "AAL/EUP/NSE (Save up to $300 on a Smartwatch)",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Unlimited Ultimate"
+     ],
+     "credit": 300,
+     "monthly": 20.69
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Unlimited Plus"
+     ],
+     "credit": 300,
+     "monthly": 20.69
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Unlimited Welcome"
+     ],
+     "credit": 300,
+     "monthly": 20.69
+    }
+   ],
+   "headlineCredit": 300,
+   "headlineMonthly": 20.69,
+   "retail": 1044.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Any plan.",
+    "promoType=BICBMSM",
+    "campaignIds=['123236']",
+    "sedOfferId=494648",
+    "isPortInRestricted=False",
+    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406589&deviceId=dev21414481&skuId=sku6045403&flow=NSE&loanTerm=36",
+    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Save up to $300 on a Smartwatch",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge"
+   ],
+   "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "promotionId": "promo4406589",
+    "promoType": "BICBMSM",
+    "campaignIds": [
+     "123236"
+    ],
+    "planIds": null,
+    "eligibleFlows": [
+     "AAL",
+     "EUP",
+     "NSE"
+    ],
+    "storage": "256 GB",
+    "productId": "dev21414481",
+    "sedOfferId": "494648",
+    "isPortInRestricted": false,
+    "canonicalUrl": "smartphones/apple-iphone-17-pro-max-certified-pre-owned/",
+    "sorId": "OCPO1BAPL17PM256S",
+    "defaultSkuId": "sku6045403"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "verizon-dev21414481-promo4405960",
+   "carrier": "Verizon",
+   "brand": "Apple",
+   "queryModels": [
+    "Apple iPhone 17 Pro Max (Certified Pre-Owned)"
+   ],
+   "headlineModel": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
+   "benefitModel": "Watch SE (2nd Gen)",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": null,
+   "lineActions": [
+    "AAL_PORT",
+    "AAL_NON_PORT",
+    "UPG",
+    "NEW_PORT",
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "AAL/EUP/NSE (Save up to $250 on a Watch SE (2nd Gen))",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Unlimited Ultimate"
+     ],
+     "credit": 250,
+     "monthly": 22.08
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Unlimited Plus"
+     ],
+     "credit": 250,
+     "monthly": 22.08
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Unlimited Welcome"
+     ],
+     "credit": 250,
+     "monthly": 22.08
+    }
+   ],
+   "headlineCredit": 250,
+   "headlineMonthly": 22.08,
+   "retail": 1044.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Any plan.",
+    "promoType=BICBMSM",
+    "campaignIds=['123236']",
+    "sedOfferId=493808",
+    "isPortInRestricted=False",
+    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405960&deviceId=dev21414481&skuId=sku6045403&flow=NSE&loanTerm=36",
+    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Save up to $250 on a Watch SE (2nd Gen)",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge"
+   ],
+   "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "promotionId": "promo4405960",
+    "promoType": "BICBMSM",
+    "campaignIds": [
+     "123236"
+    ],
+    "planIds": null,
+    "eligibleFlows": [
+     "AAL",
+     "EUP",
+     "NSE"
+    ],
+    "storage": "256 GB",
+    "productId": "dev21414481",
+    "sedOfferId": "493808",
+    "isPortInRestricted": false,
+    "canonicalUrl": "smartphones/apple-iphone-17-pro-max-certified-pre-owned/",
+    "sorId": "OCPO1BAPL17PM256S",
+    "defaultSkuId": "sku6045403"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "verizon-dev21414481-promo4404675",
+   "carrier": "Verizon",
+   "brand": "Apple",
+   "queryModels": [
+    "Apple iPhone 17 Pro Max (Certified Pre-Owned)"
+   ],
+   "headlineModel": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
+   "benefitModel": "Watch SE (2nd Gen)",
+   "benefitType": "discount",
+   "category": "ETC",
+   "title": null,
+   "lineActions": [
+    "AAL_PORT",
+    "AAL_NON_PORT",
+    "UPG",
+    "NEW_PORT",
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "AAL/EUP/NSE (Save up to $250 on a Watch SE (2nd Gen))",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Unlimited Ultimate"
+     ],
+     "credit": 250,
+     "monthly": 22.08
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Unlimited Plus"
+     ],
+     "credit": 250,
+     "monthly": 22.08
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Unlimited Welcome"
+     ],
+     "credit": 250,
+     "monthly": 22.08
+    }
+   ],
+   "headlineCredit": 250,
+   "headlineMonthly": 22.08,
+   "retail": 1044.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Any plan.",
+    "promoType=BICBMSM",
+    "campaignIds=['123236']",
+    "sedOfferId=487300",
+    "isPortInRestricted=False",
+    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4404675&deviceId=dev21414481&skuId=sku6045403&flow=NSE&loanTerm=36",
+    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Save up to $250 on a Watch SE (2nd Gen)",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge"
+   ],
+   "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "promotionId": "promo4404675",
+    "promoType": "BICBMSM",
+    "campaignIds": [
+     "123236"
+    ],
+    "planIds": null,
+    "eligibleFlows": [
+     "AAL",
+     "EUP",
+     "NSE"
+    ],
+    "storage": "256 GB",
+    "productId": "dev21414481",
+    "sedOfferId": "487300",
+    "isPortInRestricted": false,
+    "canonicalUrl": "smartphones/apple-iphone-17-pro-max-certified-pre-owned/",
+    "sorId": "OCPO1BAPL17PM256S",
+    "defaultSkuId": "sku6045403"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
    "id": "verizon-dev21412703-promo4403843",
    "carrier": "Verizon",
    "brand": "Apple",
@@ -84927,506 +85427,6 @@
     "canonicalUrl": "smartphones/apple-iphone-16-pro-max-certified-pre-owned/",
     "sorId": "OCPO1BAPL16PM256BK",
     "defaultSkuId": "sku6020844"
-   },
-   "observedPeriod": {
-    "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-19",
-    "status": "ongoing",
-    "periods": [
-     {
-      "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-19"
-     }
-    ],
-    "seeded": true,
-    "source": "observed_daily_runs"
-   }
-  },
-  {
-   "id": "verizon-dev21414481-promo4405954",
-   "carrier": "Verizon",
-   "brand": "Apple",
-   "queryModels": [
-    "Apple iPhone 17 Pro Max (Certified Pre-Owned)"
-   ],
-   "headlineModel": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
-   "benefitModel": "Tablet",
-   "benefitType": "discount",
-   "category": "ETC",
-   "title": null,
-   "lineActions": [
-    "AAL_PORT",
-    "AAL_NON_PORT",
-    "UPG",
-    "NEW_PORT",
-    "NEW_NON_PORT"
-   ],
-   "lineActionRaw": "AAL/EUP/NSE (Save up to $600 on a Tablet)",
-   "planTiers": [
-    {
-     "tier": 1,
-     "label": "High",
-     "planNames": [
-      "Unlimited Ultimate"
-     ],
-     "credit": 600,
-     "monthly": 12.35
-    },
-    {
-     "tier": 2,
-     "label": "Mid",
-     "planNames": [
-      "Unlimited Plus"
-     ],
-     "credit": 600,
-     "monthly": 12.35
-    },
-    {
-     "tier": 3,
-     "label": "Low",
-     "planNames": [
-      "Unlimited Welcome"
-     ],
-     "credit": 600,
-     "monthly": 12.35
-    }
-   ],
-   "headlineCredit": 600,
-   "headlineMonthly": 12.35,
-   "retail": 1044.99,
-   "termMonths": 36,
-   "tradeIn": {
-    "required": false,
-    "anyCondition": null,
-    "generationTiers": []
-   },
-   "startDate": null,
-   "endDate": null,
-   "endDateUndetermined": false,
-   "followUp": null,
-   "crm": null,
-   "lineCharge": null,
-   "eligibilityNotes": [
-    "Any plan.",
-    "promoType=BICBMSM",
-    "campaignIds=['122698']",
-    "sedOfferId=493786",
-    "isPortInRestricted=False",
-    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
-   ],
-   "source": {
-    "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405954&deviceId=dev21414481&skuId=sku6045403&flow=NSE&loanTerm=36",
-    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
-   },
-   "observedDate": "2026-12-19",
-   "confidence": "High",
-   "rawText": "Save up to $600 on a Tablet",
-   "evidence": null,
-   "unknownFields": [
-    "crm",
-    "followUp",
-    "lineCharge"
-   ],
-   "legacy": {
-    "tierStatus": {
-     "high": "filled",
-     "mid": "filled",
-     "low": "filled"
-    },
-    "promotionId": "promo4405954",
-    "promoType": "BICBMSM",
-    "campaignIds": [
-     "122698"
-    ],
-    "planIds": null,
-    "eligibleFlows": [
-     "AAL",
-     "EUP",
-     "NSE"
-    ],
-    "storage": "256 GB",
-    "productId": "dev21414481",
-    "sedOfferId": "493786",
-    "isPortInRestricted": false,
-    "canonicalUrl": "smartphones/apple-iphone-17-pro-max-certified-pre-owned/",
-    "sorId": "OCPO1BAPL17PM256S",
-    "defaultSkuId": "sku6045403"
-   },
-   "observedPeriod": {
-    "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-19",
-    "status": "ongoing",
-    "periods": [
-     {
-      "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-19"
-     }
-    ],
-    "seeded": true,
-    "source": "observed_daily_runs"
-   }
-  },
-  {
-   "id": "verizon-dev21414481-promo4406589",
-   "carrier": "Verizon",
-   "brand": "Apple",
-   "queryModels": [
-    "Apple iPhone 17 Pro Max (Certified Pre-Owned)"
-   ],
-   "headlineModel": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
-   "benefitModel": "Smartwatch",
-   "benefitType": "discount",
-   "category": "ETC",
-   "title": null,
-   "lineActions": [
-    "AAL_PORT",
-    "AAL_NON_PORT",
-    "UPG",
-    "NEW_PORT",
-    "NEW_NON_PORT"
-   ],
-   "lineActionRaw": "AAL/EUP/NSE (Save up to $300 on a Smartwatch)",
-   "planTiers": [
-    {
-     "tier": 1,
-     "label": "High",
-     "planNames": [
-      "Unlimited Ultimate"
-     ],
-     "credit": 300,
-     "monthly": 20.69
-    },
-    {
-     "tier": 2,
-     "label": "Mid",
-     "planNames": [
-      "Unlimited Plus"
-     ],
-     "credit": 300,
-     "monthly": 20.69
-    },
-    {
-     "tier": 3,
-     "label": "Low",
-     "planNames": [
-      "Unlimited Welcome"
-     ],
-     "credit": 300,
-     "monthly": 20.69
-    }
-   ],
-   "headlineCredit": 300,
-   "headlineMonthly": 20.69,
-   "retail": 1044.99,
-   "termMonths": 36,
-   "tradeIn": {
-    "required": false,
-    "anyCondition": null,
-    "generationTiers": []
-   },
-   "startDate": null,
-   "endDate": null,
-   "endDateUndetermined": false,
-   "followUp": null,
-   "crm": null,
-   "lineCharge": null,
-   "eligibilityNotes": [
-    "Any plan.",
-    "promoType=BICBMSM",
-    "campaignIds=['123236']",
-    "sedOfferId=494648",
-    "isPortInRestricted=False",
-    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
-   ],
-   "source": {
-    "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406589&deviceId=dev21414481&skuId=sku6045403&flow=NSE&loanTerm=36",
-    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
-   },
-   "observedDate": "2026-12-19",
-   "confidence": "High",
-   "rawText": "Save up to $300 on a Smartwatch",
-   "evidence": null,
-   "unknownFields": [
-    "crm",
-    "followUp",
-    "lineCharge"
-   ],
-   "legacy": {
-    "tierStatus": {
-     "high": "filled",
-     "mid": "filled",
-     "low": "filled"
-    },
-    "promotionId": "promo4406589",
-    "promoType": "BICBMSM",
-    "campaignIds": [
-     "123236"
-    ],
-    "planIds": null,
-    "eligibleFlows": [
-     "AAL",
-     "EUP",
-     "NSE"
-    ],
-    "storage": "256 GB",
-    "productId": "dev21414481",
-    "sedOfferId": "494648",
-    "isPortInRestricted": false,
-    "canonicalUrl": "smartphones/apple-iphone-17-pro-max-certified-pre-owned/",
-    "sorId": "OCPO1BAPL17PM256S",
-    "defaultSkuId": "sku6045403"
-   },
-   "observedPeriod": {
-    "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-19",
-    "status": "ongoing",
-    "periods": [
-     {
-      "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-19"
-     }
-    ],
-    "seeded": true,
-    "source": "observed_daily_runs"
-   }
-  },
-  {
-   "id": "verizon-dev21414481-promo4405960",
-   "carrier": "Verizon",
-   "brand": "Apple",
-   "queryModels": [
-    "Apple iPhone 17 Pro Max (Certified Pre-Owned)"
-   ],
-   "headlineModel": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
-   "benefitModel": "Watch SE (2nd Gen)",
-   "benefitType": "discount",
-   "category": "ETC",
-   "title": null,
-   "lineActions": [
-    "AAL_PORT",
-    "AAL_NON_PORT",
-    "UPG",
-    "NEW_PORT",
-    "NEW_NON_PORT"
-   ],
-   "lineActionRaw": "AAL/EUP/NSE (Save up to $250 on a Watch SE (2nd Gen))",
-   "planTiers": [
-    {
-     "tier": 1,
-     "label": "High",
-     "planNames": [
-      "Unlimited Ultimate"
-     ],
-     "credit": 250,
-     "monthly": 22.08
-    },
-    {
-     "tier": 2,
-     "label": "Mid",
-     "planNames": [
-      "Unlimited Plus"
-     ],
-     "credit": 250,
-     "monthly": 22.08
-    },
-    {
-     "tier": 3,
-     "label": "Low",
-     "planNames": [
-      "Unlimited Welcome"
-     ],
-     "credit": 250,
-     "monthly": 22.08
-    }
-   ],
-   "headlineCredit": 250,
-   "headlineMonthly": 22.08,
-   "retail": 1044.99,
-   "termMonths": 36,
-   "tradeIn": {
-    "required": false,
-    "anyCondition": null,
-    "generationTiers": []
-   },
-   "startDate": null,
-   "endDate": null,
-   "endDateUndetermined": false,
-   "followUp": null,
-   "crm": null,
-   "lineCharge": null,
-   "eligibilityNotes": [
-    "Any plan.",
-    "promoType=BICBMSM",
-    "campaignIds=['123236']",
-    "sedOfferId=493808",
-    "isPortInRestricted=False",
-    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
-   ],
-   "source": {
-    "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405960&deviceId=dev21414481&skuId=sku6045403&flow=NSE&loanTerm=36",
-    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
-   },
-   "observedDate": "2026-12-19",
-   "confidence": "High",
-   "rawText": "Save up to $250 on a Watch SE (2nd Gen)",
-   "evidence": null,
-   "unknownFields": [
-    "crm",
-    "followUp",
-    "lineCharge"
-   ],
-   "legacy": {
-    "tierStatus": {
-     "high": "filled",
-     "mid": "filled",
-     "low": "filled"
-    },
-    "promotionId": "promo4405960",
-    "promoType": "BICBMSM",
-    "campaignIds": [
-     "123236"
-    ],
-    "planIds": null,
-    "eligibleFlows": [
-     "AAL",
-     "EUP",
-     "NSE"
-    ],
-    "storage": "256 GB",
-    "productId": "dev21414481",
-    "sedOfferId": "493808",
-    "isPortInRestricted": false,
-    "canonicalUrl": "smartphones/apple-iphone-17-pro-max-certified-pre-owned/",
-    "sorId": "OCPO1BAPL17PM256S",
-    "defaultSkuId": "sku6045403"
-   },
-   "observedPeriod": {
-    "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-19",
-    "status": "ongoing",
-    "periods": [
-     {
-      "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-19"
-     }
-    ],
-    "seeded": true,
-    "source": "observed_daily_runs"
-   }
-  },
-  {
-   "id": "verizon-dev21414481-promo4404675",
-   "carrier": "Verizon",
-   "brand": "Apple",
-   "queryModels": [
-    "Apple iPhone 17 Pro Max (Certified Pre-Owned)"
-   ],
-   "headlineModel": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
-   "benefitModel": "Watch SE (2nd Gen)",
-   "benefitType": "discount",
-   "category": "ETC",
-   "title": null,
-   "lineActions": [
-    "AAL_PORT",
-    "AAL_NON_PORT",
-    "UPG",
-    "NEW_PORT",
-    "NEW_NON_PORT"
-   ],
-   "lineActionRaw": "AAL/EUP/NSE (Save up to $250 on a Watch SE (2nd Gen))",
-   "planTiers": [
-    {
-     "tier": 1,
-     "label": "High",
-     "planNames": [
-      "Unlimited Ultimate"
-     ],
-     "credit": 250,
-     "monthly": 22.08
-    },
-    {
-     "tier": 2,
-     "label": "Mid",
-     "planNames": [
-      "Unlimited Plus"
-     ],
-     "credit": 250,
-     "monthly": 22.08
-    },
-    {
-     "tier": 3,
-     "label": "Low",
-     "planNames": [
-      "Unlimited Welcome"
-     ],
-     "credit": 250,
-     "monthly": 22.08
-    }
-   ],
-   "headlineCredit": 250,
-   "headlineMonthly": 22.08,
-   "retail": 1044.99,
-   "termMonths": 36,
-   "tradeIn": {
-    "required": false,
-    "anyCondition": null,
-    "generationTiers": []
-   },
-   "startDate": null,
-   "endDate": null,
-   "endDateUndetermined": false,
-   "followUp": null,
-   "crm": null,
-   "lineCharge": null,
-   "eligibilityNotes": [
-    "Any plan.",
-    "promoType=BICBMSM",
-    "campaignIds=['123236']",
-    "sedOfferId=487300",
-    "isPortInRestricted=False",
-    "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel"
-   ],
-   "source": {
-    "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4404675&deviceId=dev21414481&skuId=sku6045403&flow=NSE&loanTerm=36",
-    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
-   },
-   "observedDate": "2026-12-19",
-   "confidence": "High",
-   "rawText": "Save up to $250 on a Watch SE (2nd Gen)",
-   "evidence": null,
-   "unknownFields": [
-    "crm",
-    "followUp",
-    "lineCharge"
-   ],
-   "legacy": {
-    "tierStatus": {
-     "high": "filled",
-     "mid": "filled",
-     "low": "filled"
-    },
-    "promotionId": "promo4404675",
-    "promoType": "BICBMSM",
-    "campaignIds": [
-     "123236"
-    ],
-    "planIds": null,
-    "eligibleFlows": [
-     "AAL",
-     "EUP",
-     "NSE"
-    ],
-    "storage": "256 GB",
-    "productId": "dev21414481",
-    "sedOfferId": "487300",
-    "isPortInRestricted": false,
-    "canonicalUrl": "smartphones/apple-iphone-17-pro-max-certified-pre-owned/",
-    "sorId": "OCPO1BAPL17PM256S",
-    "defaultSkuId": "sku6045403"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
