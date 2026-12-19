@@ -1,0 +1,3012 @@
+{
+ "meta": {
+  "carrier": "T-Mobile",
+  "snapshotDate": "2026-12-19",
+  "sourceLabel": "T-Mobile 공개 스냅샷 (tmobile-snapshot.json, 2026-12-19 기준)",
+  "market": "US",
+  "verification": "public sources only; no login / no personal info; unknown fields are null + unknownFields (미확인)",
+  "counting": "by-model: one record per model x promotion",
+  "stale": false,
+  "disclaimer": null
+ },
+ "promotions": [
+  {
+   "id": "tmobile-b7820af927513044",
+   "carrier": "T-Mobile",
+   "brand": "Apple",
+   "queryModels": [
+    "iPhone 18 Pro"
+   ],
+   "headlineModel": "iPhone 18 Pro",
+   "benefitModel": "iPhone 18 Pro",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "NEW_PORT"
+   ],
+   "lineActionRaw": "New line / port-in",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 1199.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1199.99,
+   "headlineMonthly": 0.0,
+   "retail": 1199.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$95+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/apple-iphone-deals",
+    "label": "T-Mobile Apple offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "This holiday, choose iPhone 18 Pro On Us. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,199.99 – iPhone 18 Pro 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new line, service ($95+/mo. plan w/AutoPay; plus taxes/fees), & port-in (AT&T, Verizon, or another eligible carrier, see complete list at T-Mobile.com/port) required. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. If you have cancelled lines in past 90 days, you may need to reactivate them first. $1,200 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "b7820af927513044",
+    "mechanic": "EIP",
+    "plan": "$95+/mo. plan w/AutoPay",
+    "lineAction": "New line / port-in",
+    "headline": "With 36 monthly bill credits. For well-qualified customers; plus taxes & $35 device connection charge. Get full terms",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-fbca6b51956a5721",
+   "carrier": "T-Mobile",
+   "brand": "Apple",
+   "queryModels": [
+    "iPhone Duo"
+   ],
+   "headlineModel": "iPhone Duo",
+   "benefitModel": "iPhone Duo",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "NEW_PORT"
+   ],
+   "lineActionRaw": "New line / port-in",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 1200.0,
+     "monthly": 22.22
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1200.0,
+   "headlineMonthly": 22.22,
+   "retail": 1999.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$95+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/apple-iphone-deals",
+    "label": "T-Mobile Apple offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Get $1200 off the all-new iPhone Duo. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,999.99 – iPhone Duo 256GB). Bill credits end if you pay off device early. Tax on precredit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new line, service ($95+/mo. plan w/AutoPay; plus taxes/fees), & port-in (AT&T, Verizon, or another eligible carrier, see complete list at T-Mobile.com/port) required. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. If you have cancelled lines in past 90 days, you may need to reactivate them first. $1,200 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "fbca6b51956a5721",
+    "mechanic": "EIP",
+    "plan": "$95+/mo. plan w/AutoPay",
+    "lineAction": "New line / port-in",
+    "headline": "With 36 monthly bill credits. For well-qualified customers; plus taxes. Get full terms",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-92dae5ecfe29d22e",
+   "carrier": "T-Mobile",
+   "brand": "Apple",
+   "queryModels": [
+    "iPhone 18 Pro Max"
+   ],
+   "headlineModel": "iPhone 18 Pro Max",
+   "benefitModel": "iPhone 18 Pro Max",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "NEW_PORT"
+   ],
+   "lineActionRaw": "New line / port-in",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 1200.0,
+     "monthly": 2.78
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1200.0,
+   "headlineMonthly": 2.78,
+   "retail": 1299.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$95+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/apple-iphone-deals",
+    "label": "T-Mobile Apple offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Get iPhone 18 Pro Max for under $100. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,299.99 – iPhone 18 Pro Max 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new line, service ($95+/mo. plan w/AutoPay; plus taxes/fees), & port-in (AT&T, Verizon, or another eligible carrier, see complete list at T-Mobile.com/port) required. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. If you have cancelled lines in past 90 days, you may need to reactivate them first. $1,200 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "92dae5ecfe29d22e",
+    "mechanic": "EIP",
+    "plan": "$95+/mo. plan w/AutoPay",
+    "lineAction": "New line / port-in",
+    "headline": "Pro further. Get yours when you switch to T-Mobile and bring your number on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-b8bffa7b59af5623",
+   "carrier": "T-Mobile",
+   "brand": "Apple",
+   "queryModels": [
+    "iPhone 17"
+   ],
+   "headlineModel": "iPhone 17",
+   "benefitModel": "iPhone 17",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "NEW_PORT"
+   ],
+   "lineActionRaw": "New line / port-in",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 929.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 929.99,
+   "headlineMonthly": 0.0,
+   "retail": 929.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$75+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/apple-iphone-deals",
+    "label": "T-Mobile Apple offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Get iPhone 17 On Us. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $929.99 – iPhone 17 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited-time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, service ($75+/mo. plan w/AutoPay; plus taxes/fees), and port-in (AT&T, Verizon, or another eligible carrier, see complete list at T-Mobile.com/port) required. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. Up to $930 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "b8bffa7b59af5623",
+    "mechanic": "EIP",
+    "plan": "$75+/mo. plan w/AutoPay",
+    "lineAction": "New line / port-in",
+    "headline": "More delightful. More durable. Get yours when you switch to T-Mobile and bring your number on a qualifying T-Mix plan. With 36 monthly bill credits. Get full te",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-9513a2e74e132a92",
+   "carrier": "T-Mobile",
+   "brand": "Apple",
+   "queryModels": [
+    "iPhone Air"
+   ],
+   "headlineModel": "iPhone Air",
+   "benefitModel": "iPhone Air",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 1099.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1099.99,
+   "headlineMonthly": 0.0,
+   "retail": 1099.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": true,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$95+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/apple-iphone-deals",
+    "label": "T-Mobile Apple offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Get iPhone Air On Us. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,099.99 – iPhone Air 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, eligible upgrade, and qualifying service ($95+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in in any condition (e.g., Save $1,100: iPhone 16; Save $930: iPhone 14; Save $500: iPhone 1) required. Trade-in terms and conditions apply. If you don’t satisfy offer requirements we will return your Picks; other device promos may not be available. Up to $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "9513a2e74e132a92",
+    "mechanic": "EIP",
+    "plan": "$95+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "Incredibly light and thin. Get yours when you trade in an eligible phone in any condition on a qualifying T-Mix plan. With 36 monthly bill credits. Get full ter",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-15641ff64e97ed2b",
+   "carrier": "T-Mobile",
+   "brand": "Apple",
+   "queryModels": [
+    "iPhone 17 Pro"
+   ],
+   "headlineModel": "iPhone 17 Pro",
+   "benefitModel": "iPhone 17 Pro",
+   "benefitType": "bill_credits",
+   "category": "T/I",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 930.0,
+     "monthly": 4.72
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 930.0,
+   "headlineMonthly": 4.72,
+   "retail": 1099.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": true,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$75+/mo. plan w/AutoPay",
+    "trade-in device amounts (public terms): $930: iPhone 16 / $730: iPhone 14 / $400: iPhone 1",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/apple-iphone-deals",
+    "label": "T-Mobile Apple offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Get $930 off iPhone 17 Pro. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,099.99 – iPhone 17 Pro 256GB). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, eligible upgrade, and qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $930: iPhone 16 / Save $730: iPhone 14 / Save $400: iPhone 1) required. Trade-in terms and conditions apply. $35 device connection charge applies. If you don’t satisfy offer requirements we will return your Picks; other device promos may not be available. Up to $930 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid",
+    "tradeIn.generationTiers"
+   ],
+   "legacy": {
+    "offerId": "15641ff64e97ed2b",
+    "mechanic": "Trade-in",
+    "plan": "$75+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "Go all out pro. Save up to $930 when you trade in an eligible phone in good condition on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
+    "tiv": "$930: iPhone 16 / $730: iPhone 14 / $400: iPhone 1",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-a3031902d25073b1",
+   "carrier": "T-Mobile",
+   "brand": "Apple",
+   "queryModels": [
+    "iPhone 17e"
+   ],
+   "headlineModel": "iPhone 17e",
+   "benefitModel": "iPhone 17e",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 350.0,
+     "monthly": 9.72
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 350.0,
+   "headlineMonthly": 9.72,
+   "retail": 699.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$55+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/apple-iphone-deals",
+    "label": "T-Mobile Apple offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "iPhone 17e. Get up to 50% off. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $699.99 – iPhone 17e 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 1 Pick for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, and service ($55+/mo. plan w/AutoPay; plus taxes/fees) required. If you don’t satisfy offer requirements we will return your Pick; other device promos may not be available. If you have cancelled lines in past 90 days, you may need to reactivate them first. $35 device connection charge due at sale. $350 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "a3031902d25073b1",
+    "mechanic": "EIP",
+    "plan": "$55+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "Browse and binge movies for hours on end with an all-day battery life. Get up to $350 off when you activate a new line on a qualifying T-Mix plan. With 36 month",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-68bf90b65c3b83b6",
+   "carrier": "T-Mobile",
+   "brand": "Apple",
+   "queryModels": [
+    "iPhone 17 Pro Max"
+   ],
+   "headlineModel": "iPhone 17 Pro Max",
+   "benefitModel": "iPhone 17 Pro Max",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 1199.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1199.99,
+   "headlineMonthly": 0.0,
+   "retail": 1199.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": true,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$95+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/apple-iphone-deals",
+    "label": "T-Mobile Apple offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Get iPhone 17 Pro Max On Us. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,199.99 – iPhone 17 Pro Max 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, eligible upgrade, and qualifying service ($95+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in in any condition (e.g., Save $1,200: iPhone 16; Save $930: iPhone 14; Save $500: iPhone 1) required. Trade-in terms and conditions apply. If you don’t satisfy offer requirements we will return your Picks; other device promos may not be available. Up to $1,200 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "68bf90b65c3b83b6",
+    "mechanic": "EIP",
+    "plan": "$95+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "Built for Apple Intelligence. Get yours when you trade in an eligible phone in any condition on a qualifying T-Mix plan. With 36 monthly bill credits. Get full ",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-26618766b334dbfb",
+   "carrier": "T-Mobile",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy Z Fold8"
+   ],
+   "headlineModel": "Galaxy Z Fold8",
+   "benefitModel": "Galaxy Z Fold8",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 1200.0,
+     "monthly": 19.44
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1200.0,
+   "headlineMonthly": 19.44,
+   "retail": 1899.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$95+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/samsung-phone-deals",
+    "label": "T-Mobile Samsung offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Save up to $1200 on the Galaxy Z Fold8 with trade. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,899.99– Galaxy Z Fold8 256GB). Bill credits end if you pay off device early. Tax on pre credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($95+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save: $1,200: Samsung Galaxy S20; Save $600: Samsung Galaxy A14) required. Trade-in terms and conditions apply. If you don’t satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. Up to $1,200 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "26618766b334dbfb",
+    "mechanic": "EIP",
+    "plan": "$95+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "With 36 monthly bill credits. For well-qualified customers; plus taxes. Get full terms",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-f4f28a1a62105225",
+   "carrier": "T-Mobile",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy S26 Ultra"
+   ],
+   "headlineModel": "Galaxy S26 Ultra",
+   "benefitModel": "Galaxy S26 Ultra",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 1200.0,
+     "monthly": 5.56
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1200.0,
+   "headlineMonthly": 5.56,
+   "retail": 1399.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$95+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/samsung-phone-deals",
+    "label": "T-Mobile Samsung offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Get Galaxy S26 Ultra for under $200. No trade-in needed. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,399.99 – Samsung Galaxy S26 Ultra 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, and service ($95+/mo. plan w/AutoPay; plus taxes/fees) required. If you don’t satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. If you have cancelled lines in past 90 days, you may need to reactivate them first. Up to $1,200 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "f4f28a1a62105225",
+    "mechanic": "EIP",
+    "plan": "$95+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "With 36 monthly bill credits. For well-qualified customers; plus taxes. Get full terms",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-e8ed67c6138447c4",
+   "carrier": "T-Mobile",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy Z Flip8"
+   ],
+   "headlineModel": "Galaxy Z Flip8",
+   "benefitModel": "Galaxy Z Flip8",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 1199.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1199.99,
+   "headlineMonthly": 0.0,
+   "retail": 1199.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$75+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/samsung-phone-deals",
+    "label": "T-Mobile Samsung offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Galaxy Z Flip8 On Us with trade. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,199.99– Galaxy Z Flip8 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, service ($75+/mo. plan w/AutoPay; plus taxes/fees), and trade-in (e.g., Save: $1,200: Samsung Galaxy S20; Save $500: Samsung Galaxy A14) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. Up to $1,200 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "e8ed67c6138447c4",
+    "mechanic": "EIP",
+    "plan": "$75+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "World’s lightest and thinnest flip. Get yours when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-ec18b955c553b303",
+   "carrier": "T-Mobile",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy S26 FE"
+   ],
+   "headlineModel": "Galaxy S26 FE",
+   "benefitModel": "Galaxy S26 FE",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 600.0,
+     "monthly": 2.78
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 600.0,
+   "headlineMonthly": 2.78,
+   "retail": 699.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$55+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/samsung-phone-deals",
+    "label": "T-Mobile Samsung offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Galaxy S26 FE. Under $100. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $699.99 – Samsung Galaxy S26 FE 128GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 1 Pick for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, and service ($55+/mo. plan w/AutoPay; plus taxes/fees) required. If you don’t satisfy offer requirements we will return your Pick; other device promos may not be available. If you have cancelled lines in past 90 days, you may need to reactivate them first. $35 device connection charge due at sale. $600 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "ec18b955c553b303",
+    "mechanic": "EIP",
+    "plan": "$55+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "Fast. Smart. Powerful. Get yours when you activate a new line on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-31f2989dcfd80d84",
+   "carrier": "T-Mobile",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy Z Fold8 Ultra"
+   ],
+   "headlineModel": "Galaxy Z Fold8 Ultra",
+   "benefitModel": "Galaxy Z Fold8 Ultra",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 1200.0,
+     "monthly": 25.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1200.0,
+   "headlineMonthly": 25.0,
+   "retail": 2099.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$75+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/samsung-phone-deals",
+    "label": "T-Mobile Samsung offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Up to $1200 off Galaxy Z Fold8 Ultra with trade. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $2,099.99– Galaxy Z Fold8 Ultra 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, service ($75+/mo. plan w/AutoPay; plus taxes/fees), and trade-in (e.g., Save: $1,200: Samsung Galaxy S20; Save $500: Samsung Galaxy A14) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. Up to $1,200 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "31f2989dcfd80d84",
+    "mechanic": "EIP",
+    "plan": "$75+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "Ultra-sized battery, finally in a foldable. Get yours when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full ter",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-5033833c19008c52",
+   "carrier": "T-Mobile",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy S26"
+   ],
+   "headlineModel": "Galaxy S26",
+   "benefitModel": "Galaxy S26",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "NEW"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 999.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 999.99,
+   "headlineMonthly": 0.0,
+   "retail": 999.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$75+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/samsung-phone-deals",
+    "label": "T-Mobile Samsung offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Choose Galaxy S26 On Us with new line or trade. New Line Offer: Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $999.99 – Samsung Galaxy S26 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited-time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, and service ($75+/mo. plan w/AutoPay; plus taxes/fees) required. If you have cancelled lines in past 90 days, you may need to reactivate them first. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,000 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions. Trade Offer: Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $999.99 – Samsung Galaxy S26 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, service ($75+/mo. plan w/AutoPay; plus taxes/fees), and trade-in (e.g., Save: $1,000: Samsung Galaxy S20; Save $500: Samsung Galaxy A14) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. Up to $1,000 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "5033833c19008c52",
+    "mechanic": "EIP",
+    "plan": "$75+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "Smart assistance right at your fingertips with Galaxy AI. Get yours when you activate a new line or trade in an eligible phone on a qualifying T-Mix plan. With ",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-4d4dbc7b2989c08f",
+   "carrier": "T-Mobile",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy A14"
+   ],
+   "headlineModel": "Galaxy A14",
+   "benefitModel": "Galaxy A14",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 600.0,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 600.0,
+   "headlineMonthly": 0.0,
+   "retail": 600.0,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$95+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/samsung-phone-deals",
+    "label": "T-Mobile Samsung offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Stack more merry with Galaxy S26+ On Us. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,199.99– Samsung Galaxy S26+ 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 3 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($95+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save: $1,200: Samsung Galaxy S20; Save $600: Samsung Galaxy A14) required. Trade-in terms and conditions apply. If you don’t satisfy offer requirements we will return your Picks; other device promos may not be available. Up to $1,200 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "4d4dbc7b2989c08f",
+    "mechanic": "EIP",
+    "plan": "$95+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "Get yours when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-e703c8ef1f7f2c7f",
+   "carrier": "T-Mobile",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy Watch Ultra2 47mm"
+   ],
+   "headlineModel": "Galaxy Watch Ultra2 47mm",
+   "benefitModel": "Galaxy Watch Ultra2 47mm",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 430.0,
+     "monthly": 7.5
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 430.0,
+   "headlineMonthly": 7.5,
+   "retail": 699.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$15+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/samsung-phone-deals",
+    "label": "T-Mobile Samsung offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Get the Galaxy Watch Ultra2 for $269.99. If you cancel entire account before receiving all bill credits, credits stop and balance on required finance agreements for all devices is due (e.g., $699.99 - Samsung Galaxy Watch Ultra2 47mm). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit & wearable service ($15+/mo. plan w/AutoPay; plus taxes & fees) required. If you have canceled wearable lines in past 90 days, you may need to reactivate them first. $430 via bill credits; line on promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "e703c8ef1f7f2c7f",
+    "mechanic": "EIP",
+    "plan": "$15+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "With up to 36 monthly bill credits. For well-qualified customers; plus tax & $35 device connection charge. Bill credits end if you pay off device early. Get ful",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-d4ba1f46795b43bc",
+   "carrier": "T-Mobile",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy Watch9 40mm"
+   ],
+   "headlineModel": "Galaxy Watch9 40mm",
+   "benefitModel": "Galaxy Watch9 40mm",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 429.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 429.99,
+   "headlineMonthly": 0.0,
+   "retail": 429.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$15+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/samsung-phone-deals",
+    "label": "T-Mobile Samsung offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Get the new Galaxy Watch9 On Us. If you cancel entire account before receiving all bill credits, credits stop and balance on required finance agreements for all devices is due (e.g., $429.99 - Samsung Galaxy Watch9 40mm). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit & wearable service ($15+/mo. plan w/AutoPay; plus taxes & fees) required. If you have canceled wearable lines in past 90 days, you may need to reactivate them first. $430 via bill credits; line on promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "d4ba1f46795b43bc",
+    "mechanic": "EIP",
+    "plan": "$15+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "With up to 36 monthly bill credits. Bill credits end if you pay off device early. Get full terms",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-b1b2a269f3237794",
+   "carrier": "T-Mobile",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy Ring"
+   ],
+   "headlineModel": "Galaxy Ring",
+   "benefitModel": "Galaxy Ring",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 0.0,
+     "monthly": 16.67
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 0.0,
+   "headlineMonthly": 16.67,
+   "retail": 399.99,
+   "termMonths": 24,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Eligible T-Mobile plan",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/samsung-phone-deals",
+    "label": "T-Mobile Samsung offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Get $0 down. Samsung Galaxy Ring. If you cancel account, balance on required finance agreement is due (e.g., $399.99–Samsung Galaxy Ring). Limited time offer; subject to change. Tax on full price due at sale. Qualifying credit and service req'd. While supplies last. Not valid on prior purchases or in combination with other offers/discounts for this accessory.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "b1b2a269f3237794",
+    "mechanic": "EIP",
+    "plan": "Eligible T-Mobile plan",
+    "lineAction": "Offer-dependent",
+    "headline": "For well-qualified customers; plus tax. Get full terms",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-caad11e5196b7353",
+   "carrier": "T-Mobile",
+   "brand": "Google",
+   "queryModels": [
+    "Pixel 11 Pro"
+   ],
+   "headlineModel": "Pixel 11 Pro",
+   "benefitModel": "Pixel 11 Pro",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 1099.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1099.99,
+   "headlineMonthly": 0.0,
+   "retail": 1099.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$75+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/google-phone-deals",
+    "label": "T-Mobile Google offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Deck the halls with Pixel 11 Pro On Us. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,099.99 – Pixel 11 Pro 256 GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited-time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, and service ($75+/mo. plan w/AutoPay; plus taxes/fees) required. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. If you have cancelled lines in past 90 days, you may need to reactivate them first. $1,100 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "caad11e5196b7353",
+    "mechanic": "EIP",
+    "plan": "$75+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "With 36 monthly bill credits. For well-qualified customers; plus taxes & $35 device connection charge. Get full terms",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-0d46fad31088b437",
+   "carrier": "T-Mobile",
+   "brand": "Google",
+   "queryModels": [
+    "Pixel 11"
+   ],
+   "headlineModel": "Pixel 11",
+   "benefitModel": "Pixel 11",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 899.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 899.99,
+   "headlineMonthly": 0.0,
+   "retail": 899.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$55+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/google-phone-deals",
+    "label": "T-Mobile Google offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Get Pixel 11 On Us. No trade-in needed. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $899.99 – Google Pixel 11 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited-time; subject to change. Requires 1 Pick for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, service ($55+/mo. plan w/AutoPay; plus taxes/fees) required. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. If you have cancelled lines in past 90 days, you may need to reactivate them first. Up to $900 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "0d46fad31088b437",
+    "mechanic": "EIP",
+    "plan": "$55+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "With 36 monthly bill credits. For well-qualified customers; plus taxes & $35 device connection charge. Get full terms",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-aba457c52db85286",
+   "carrier": "T-Mobile",
+   "brand": "Google",
+   "queryModels": [
+    "Pixel 11 Pro XL"
+   ],
+   "headlineModel": "Pixel 11 Pro XL",
+   "benefitModel": "Pixel 11 Pro XL",
+   "benefitType": "bill_credits",
+   "category": "T/I",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 1100.0,
+     "monthly": 5.56
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1100.0,
+   "headlineMonthly": 5.56,
+   "retail": 1299.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": true,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$75+/mo. plan w/AutoPay",
+    "trade-in device amounts (public terms): $1,100: Pixel 9 / $550: Pixel 4",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/google-phone-deals",
+    "label": "T-Mobile Google offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Upgrade to Pixel 11 Pro XL for under $200 with trade. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,299.99 – Google Pixel 11 Pro XL 256 GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, and service ($75+/mo. plan w/AutoPay; plus taxes/fees), and trade-in (e.g., Save $1,100: Pixel 9 / Save $550: Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. Up to $1,100 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid",
+    "tradeIn.generationTiers"
+   ],
+   "legacy": {
+    "offerId": "aba457c52db85286",
+    "mechanic": "Trade-in",
+    "plan": "$75+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "Save $1,100 when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
+    "tiv": "$1,100: Pixel 9 / $550: Pixel 4",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-fc7690512f442d74",
+   "carrier": "T-Mobile",
+   "brand": "Google",
+   "queryModels": [
+    "Pixel 11 Pro Fold"
+   ],
+   "headlineModel": "Pixel 11 Pro Fold",
+   "benefitModel": "Pixel 11 Pro Fold",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 900.0,
+     "monthly": 27.78
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 900.0,
+   "headlineMonthly": 27.78,
+   "retail": 1899.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$55+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/google-phone-deals",
+    "label": "T-Mobile Google offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "$900 off Pixel 11 Pro Fold. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,899.99 – Google Pixel 11 Pro Fold 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited-time; subject to change. Requires 1 Pick for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, service ($55+/mo. plan w/AutoPay; plus taxes/fees) required. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. If you have cancelled lines in past 90 days, you may need to reactivate them first. Up to $900 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "fc7690512f442d74",
+    "mechanic": "EIP",
+    "plan": "$55+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "Eye-opening performance. Get yours when you activate a new line on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-577f7b7f2c942b87",
+   "carrier": "T-Mobile",
+   "brand": "Google",
+   "queryModels": [
+    "Pixel 11 Pro"
+   ],
+   "headlineModel": "Pixel 11 Pro",
+   "benefitModel": "Pixel 11 Pro",
+   "benefitType": "bill_credits",
+   "category": "T/I",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 1099.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1099.99,
+   "headlineMonthly": 0.0,
+   "retail": 1099.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": true,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$75+/mo. plan w/AutoPay",
+    "trade-in device amounts (public terms): $1,100: Google Pixel 4",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/google-phone-deals",
+    "label": "T-Mobile Google offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Upgrade to Pixel 11 Pro On Us. Find out how to use your Picks for new phones. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,099.99 – Google Pixel 11 Pro 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $1,100: Google Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid",
+    "tradeIn.generationTiers"
+   ],
+   "legacy": {
+    "offerId": "577f7b7f2c942b87",
+    "mechanic": "Trade-in",
+    "plan": "$75+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "Designed for Gemini Intelligence. On Us when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
+    "tiv": "$1,100: Google Pixel 4",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-58b2e9c00546c0d2",
+   "carrier": "T-Mobile",
+   "brand": "Google",
+   "queryModels": [
+    "Pixel 11 Pro XL"
+   ],
+   "headlineModel": "Pixel 11 Pro XL",
+   "benefitModel": "Pixel 11 Pro XL",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 1100.0,
+     "monthly": 5.56
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1100.0,
+   "headlineMonthly": 5.56,
+   "retail": 1299.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$75+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/google-phone-deals",
+    "label": "T-Mobile Google offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Pixel 11 Pro XL under $200. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,299.99 – Pixel 11 Pro XL 256 GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited-time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, and service ($75+/mo. plan w/AutoPay; plus taxes/fees) required. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. If you have cancelled lines in past 90 days, you may need to reactivate them first. $1,100 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "58b2e9c00546c0d2",
+    "mechanic": "EIP",
+    "plan": "$75+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "Exceptional feels effortless. Get yours when you activate a new line on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-655e5bb5a7c7ab26",
+   "carrier": "T-Mobile",
+   "brand": "Google",
+   "queryModels": [
+    "Pixel 11"
+   ],
+   "headlineModel": "Pixel 11",
+   "benefitModel": "Pixel 11",
+   "benefitType": "bill_credits",
+   "category": "T/I",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 899.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 899.99,
+   "headlineMonthly": 0.0,
+   "retail": 899.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": true,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$75+/mo. plan w/AutoPay",
+    "trade-in device amounts (public terms): $900: Google Pixel 4",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/google-phone-deals",
+    "label": "T-Mobile Google offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Upgrade to Pixel 11 On Us with trade. Find out how to use your Picks for new phones. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $899.99 – Google Pixel 11 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $900: Google Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $900 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid",
+    "tradeIn.generationTiers"
+   ],
+   "legacy": {
+    "offerId": "655e5bb5a7c7ab26",
+    "mechanic": "Trade-in",
+    "plan": "$75+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "Anything but ordinary. Get yours when you trade in an eligible phone on a qualifying T-Mix plan. Find out how. With 36 monthly bill credits. Get full terms",
+    "tiv": "$900: Google Pixel 4",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-e82f528f4b8fcca1",
+   "carrier": "T-Mobile",
+   "brand": "Google",
+   "queryModels": [
+    "Pixel 10"
+   ],
+   "headlineModel": "Pixel 10",
+   "benefitModel": "Pixel 10",
+   "benefitType": "bill_credits",
+   "category": "T/I",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 500.0,
+     "monthly": 5.56
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 500.0,
+   "headlineMonthly": 5.56,
+   "retail": 699.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": true,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$55+/mo. plan w/AutoPay",
+    "trade-in device amounts (public terms): $500: moto razr 2025 / $250: moto razr 2023",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/google-phone-deals",
+    "label": "T-Mobile Google offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Trade in your phone and get $500 off Pixel 10. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $699.99 – Google Pixel 10 128 GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 1 Pick for duration of finance agreement, subject to Pick rules. Qualifying credit, service ($55+/mo. plan w/AutoPay; plus taxes/fees), and trade-in (e.g., Save $500: moto razr 2025 / Save $250: moto razr 2023) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. Up to $500 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid",
+    "tradeIn.generationTiers"
+   ],
+   "legacy": {
+    "offerId": "e82f528f4b8fcca1",
+    "mechanic": "Trade-in",
+    "plan": "$55+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "Use 1 Pick. With 36 monthly bill credits when you trade in an eligible device on a qualifying T-Mix plan. Get full terms",
+    "tiv": "$500: moto razr 2025 / $250: moto razr 2023",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-ceba38e8e5a9ec7d",
+   "carrier": "T-Mobile",
+   "brand": "Google",
+   "queryModels": [
+    "Pixel 11 Pro Fold"
+   ],
+   "headlineModel": "Pixel 11 Pro Fold",
+   "benefitModel": "Pixel 11 Pro Fold",
+   "benefitType": "bill_credits",
+   "category": "T/I",
+   "title": null,
+   "lineActions": [
+    "UNKNOWN"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 1100.0,
+     "monthly": 22.22
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1100.0,
+   "headlineMonthly": 22.22,
+   "retail": 1899.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": true,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "$75+/mo. plan w/AutoPay",
+    "trade-in device amounts (public terms): $1,100: Google Pixel 4",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/google-phone-deals",
+    "label": "T-Mobile Google offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Get $1,100 off Pixel 11 Pro Fold. Find out how to use your Picks for new phones. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,899.99 – Pixel 11 Pro Fold 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $1,100: Google Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid",
+    "tradeIn.generationTiers"
+   ],
+   "legacy": {
+    "offerId": "ceba38e8e5a9ec7d",
+    "mechanic": "Trade-in",
+    "plan": "$75+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "Eye-opening performance. Save up to $1,100 when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
+    "tiv": "$1,100: Google Pixel 4",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  },
+  {
+   "id": "tmobile-ef684c32d03d8a2c",
+   "carrier": "T-Mobile",
+   "brand": "Google",
+   "queryModels": [
+    "Pixel Watch 5 41mm"
+   ],
+   "headlineModel": "Pixel Watch 5 41mm",
+   "benefitModel": "Pixel Watch 5 41mm",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "AAL"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Experience Beyond"
+     ],
+     "credit": 499.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Experience More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Essentials"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 499.99,
+   "headlineMonthly": 0.0,
+   "retail": 499.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Eligible T-Mobile plan",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/google-phone-deals",
+    "label": "T-Mobile Google offers"
+   },
+   "observedDate": "2026-12-19",
+   "confidence": "High",
+   "rawText": "Get Pixel Watch 5 On Us. If you cancel entire account before receiving all bill credits, credits stop and balance on required finance agreement is due (e.g., $499.99 - Google Pixel Watch 5 41mm). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit, add a new line & wearable service ($15+/mo. w/ AutoPay; plus taxes/fees) required. If you have cancelled wearable lines in past 90 days, you may need to reactivate them first. Up to $500 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.port_vs_non_port",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "ef684c32d03d8a2c",
+    "mechanic": "EIP",
+    "plan": "Eligible T-Mobile plan",
+    "lineAction": "Offer-dependent",
+    "headline": "With up to 36 monthly bill credits when you add a new line on an qualifying wearable plan. Get full terms",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-19",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-19"
+     }
+    ],
+    "seeded": true,
+    "source": "observed_daily_runs"
+   }
+  }
+ ]
+}

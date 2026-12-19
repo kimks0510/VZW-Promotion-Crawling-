@@ -1,0 +1,88 @@
+{
+ "generatedDate": "2026-12-19",
+ "verizon": {
+  "ok": true,
+  "httpStatus": 200,
+  "date": "2026-12-19",
+  "byModel": {
+   "records": 696,
+   "byCategory": {
+    "EIP": 116,
+    "ETC": 509,
+    "T/I": 71
+   },
+   "byBrand": {
+    "Apple": 199,
+    "Motorola": 79,
+    "Samsung": 282,
+    "Google": 111,
+    "Orbic": 9,
+    "Kyocera": 16
+   }
+  },
+  "entities": {
+   "records": 108,
+   "byCategory": {
+    "EIP": 56,
+    "ETC": 11,
+    "T/I": 41
+   },
+   "byBrand": {
+    "Apple": 29,
+    "Samsung": 38,
+    "Orbic": 4,
+    "Motorola": 23,
+    "Kyocera": 1,
+    "Google": 13
+   }
+  },
+  "productsSkipped": 19,
+  "reports": [
+   "public/reports/deep/verizon-galaxy-s26-ultra.md",
+   "public/reports/deep/verizon-galaxy-s26-plus.md",
+   "public/reports/deep/verizon-galaxy-s26.md",
+   "public/reports/deep/verizon-galaxy-z-fold8.md",
+   "public/reports/deep/verizon-galaxy-z-flip7.md",
+   "public/reports/deep/verizon-apple-iphone-18-pro-max.md",
+   "public/reports/deep/verizon-apple-iphone-18-pro.md"
+  ]
+ },
+ "tmobile": {
+  "ok": true,
+  "date": "2026-12-19",
+  "stale": false,
+  "records": 28,
+  "byCategory": {
+   "EIP": 22,
+   "T/I": 6
+  },
+  "byBrand": {
+   "Apple": 8,
+   "Samsung": 10,
+   "Google": 10
+  },
+  "reports": [
+   "public/reports/deep/t-mobile-galaxy-s26-ultra.md",
+   "public/reports/deep/t-mobile-galaxy-z-fold8.md",
+   "public/reports/deep/t-mobile-iphone-18-pro.md"
+  ]
+ },
+ "at&t": {
+  "ok": true,
+  "date": "2026-11-01",
+  "stale": true,
+  "records": 17,
+  "byCategory": {
+   "T/I": 10,
+   "EIP": 7
+  },
+  "byBrand": {
+   "Apple": 5,
+   "Samsung": 5,
+   "Google": 4,
+   "Motorola": 3
+  },
+  "reports": []
+ },
+ "historyEntities": 153
+}
