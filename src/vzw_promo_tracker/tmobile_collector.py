@@ -17,13 +17,18 @@ MODEL_PATTERN = re.compile(
 # "$X <dash> <Brand Model Storage>)" inside a parenthetical, e.g.
 # "(e.g., $1,899.99 - Samsung Galaxy Z Fold8 256GB)". The dash glyph varies
 # (en dash / em dash), so match any single separator character.
-PRICE_MODEL_PATTERN = re.compile(r"\$([\d,]+(?:\.\d{2})?)\s*.\s*([A-Za-z][A-Za-z0-9 ]{2,50}?)\)")
+# Separator is a dash variant only: a loose "." also matched the
+# trade-in anchor "$550: Galaxy A14)" and (with "+" models failing the
+# old character class) labeled Galaxy S26+ On Us as "Galaxy A14".
+PRICE_MODEL_PATTERN = re.compile(
+    r"\$([\d,]+(?:\.\d{2})?)\s*[-–—]\s*([A-Za-z][A-Za-z0-9 +]{2,50}?)\)")
 # Offer terms state the credit either as "Up to $X via bill credits" or
 # plainly as "$X via bill credits"; both forms appear in the same snapshot,
 # so "Up to" must be optional or plain-form offers parse as zero credit.
 CREDIT_PATTERN = re.compile(r"(?:Up to )?\$([\d,]+(?:\.\d{2})?) via bill credits", re.I)
 PLAN_PATTERN = re.compile(r"\$(\d+)\+/mo\.? plan", re.I)
-TRADE_IN_SAVE_PATTERN = re.compile(r"Save:?\s*\$([\d,]+(?:\.\d{2})?):\s*([A-Za-z0-9 ]+?)(?:\s*/|\)|$)", re.I)
+TRADE_IN_SAVE_PATTERN = re.compile(
+    r"(?:Save:?\s*|/\s*)\$([\d,]+(?:\.\d{2})?):\s*([A-Za-z0-9 +]+?)(?=\s*/|\)|;|$)", re.I)
 # The credit term is stated on the offer card ("With 36 monthly bill
 # credits", sometimes "With up to 36 monthly bill credits"), not in the
 # detail modal. Parse it from the card/headline text; fall back to the
@@ -69,10 +74,36 @@ def strip_storage(model_text: str) -> str:
 
 
 def canonical_model(text: str) -> str | None:
+    # Model comes from the price parenthetical ONLY -- never from
+    # trade-in anchor text (that mislabeled Galaxy S26+ On Us as
+    # "Galaxy A14", its reduced-anchor device).
     matches = list(MODEL_PATTERN.finditer(text))
     if not matches:
         return None
     return clean(strip_storage(clean(matches[-1].group(1))))
+
+
+def detect_trade(detail_text: str) -> bool:
+    """Trade detection across all wording variants in the terms.
+
+    The old regex required "trade-in (e.g., Save $..." and missed
+    "Save: $X:" (Samsung), "eligible trade-in in any condition
+    (e.g., Save..." and "trade-in (e.g., Save:..." -- 7 of 28 records
+    were misclassified EIP and lost their anchors.
+    """
+    if re.search(r"no trade-?in needed", detail_text, re.I):
+        return False
+    return bool(TRADE_IN_SAVE_PATTERN.search(detail_text)) or bool(re.search(
+        r"eligible trade-in|trade in an eligible|with trade\b|trade-in \(e\.g\.",
+        detail_text, re.I))
+
+
+def split_dual_offer(detail_text: str) -> list[str]:
+    """Split "New Line Offer: ... Trade Offer: ..." modals into variants."""
+    parts = re.split(r"(?:New Line Offer|Trade Offer)\s*:", detail_text,
+                     flags=re.I)
+    variants = [part.strip() for part in parts[1:] if part.strip()]
+    return variants if len(variants) >= 2 else [detail_text]
 
 
 
@@ -108,17 +139,14 @@ def parse_offer_detail(headline: str, detail_text: str, brand: str, source: str)
         term = TERM_MONTHS
     monthly = round(max(0.0, retail - credit) / term, 2)
 
-    no_trade_in = bool(re.search(r"no trade-in needed", detail_text, re.I))
-    trade_in = not no_trade_in and bool(re.search(
-        r"trade-in\s*\(e\.g\.,\s*Save \$|with trade\b|trade in an eligible",
-        detail_text, re.I))
+    trade_in = detect_trade(detail_text)
     mechanic = "Trade-in" if trade_in else "EIP"
 
     plan_match = PLAN_PATTERN.search(detail_text)
     plan = f"${plan_match.group(1)}+/mo. plan w/AutoPay" if plan_match else "Eligible T-Mobile plan"
 
     tiv = None
-    if trade_in:
+    if True:  # anchors whenever present, never gated on category
         save_values = TRADE_IN_SAVE_PATTERN.findall(detail_text)
         if save_values:
             tiv = " / ".join(f"${value}: {clean(name)}" for value, name in save_values[:3])
@@ -153,6 +181,16 @@ def parse_offer_detail(headline: str, detail_text: str, brand: str, source: str)
     }
 
 
+def parse_offer_details(headline: str, detail_text: str, brand: str,
+                        source: str) -> list[dict]:
+    offers = []
+    for variant in split_dual_offer(clean(detail_text)):
+        offer = parse_offer_detail(headline, variant, brand, source)
+        if offer:
+            offers.append(offer)
+    return offers
+
+
 def collect_brand(page, brand: str, url: str, evidence_dir: Path) -> list[dict]:
     try:
         page.goto(url, wait_until="domcontentloaded", timeout=90000)
@@ -184,7 +222,12 @@ def collect_brand(page, brand: str, url: str, evidence_dir: Path) -> list[dict]:
             visible_dialog = next((dialog for dialog in dialogs.all() if dialog.is_visible()), None)
             if visible_dialog:
                 detail_text = visible_dialog.inner_text(timeout=5000)
-                offer = parse_offer_detail(headline, detail_text, brand, url)
+                parsed = parse_offer_details(headline, detail_text, brand, url)
+                offer = parsed[0] if parsed else None
+                for extra in parsed[1:]:
+                    if extra["id"] not in seen:
+                        offers.append(extra)
+                        seen.add(extra["id"])
                 if offer and offer["id"] not in seen:
                     filename = f"{offer['offerId']}.jpg"
                     (evidence_dir / "details").mkdir(parents=True, exist_ok=True)
@@ -224,10 +267,26 @@ def collect_tmobile(output_path: Path, evidence_dir: Path) -> dict:
             sources.append({"label": f"T-Mobile {brand}", "url": url, "priority": "P0", "capture": capture})
         browser.close()
 
+    etc_records = []
+    try:
+        from .public_offers import tmobile_etc_records
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            page = browser.new_page()
+            page.goto("https://www.t-mobile.com/offers",
+                      wait_until="domcontentloaded", timeout=90000)
+            page.wait_for_timeout(5000)
+            etc_records = tmobile_etc_records(
+                page.inner_text("body"),
+                datetime.now(timezone.utc).date().isoformat())
+            browser.close()
+    except Exception as exc:  # ETC leg never kills device collection
+        print(f"T-Mobile /offers ETC capture failed: {exc}")
     payload = {
         "meta": {"carrier": "T-Mobile", "market": "US", "snapshotDate": datetime.now(timezone.utc).date().isoformat(),
                  "zipCode": "Public national listing", "verification": "Direct T-Mobile offer cards and full-terms modal"},
-        "promotions": offers, "plans": [], "targets": sources,
+        "promotions": offers, "etcRecords": etc_records,
+        "plans": [], "targets": sources,
     }
     # Same preservation pattern as grid/AT&T: never overwrite the last
     # verified snapshot with an empty (blocked/errored) run.

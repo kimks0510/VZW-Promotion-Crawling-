@@ -1,9 +1,11 @@
 import hashlib
 import json
 import re
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 from bs4 import BeautifulSoup
@@ -25,17 +27,90 @@ def clean(value: str) -> str:
     return re.sub(r"\s+", " ", value).strip()
 
 
+# Identifiable research UA, one consistent identity: no UA rotation,
+# no proxy/CAPTCHA evasion. AT&T live works from some egress (Muse VM)
+# and 403s from datacenter runners; a 403 is recorded and isolated,
+# with at most ONE spaced retry after the other brands.
+USER_AGENT = "Mozilla/5.0 (compatible; VZW-Promotion-Crawling-research/1.0)"
+MAX_GETS_PER_DAY = 15
+MIN_SPACING_SECONDS = 2.0
+
+
+class AttFetcher:
+    """Budget/robots/spacing-aware AT&T fetcher (<=15 GET/day, >=2s apart)."""
+
+    def __init__(self, *, opener=urlopen, sleep=time.sleep,
+                 clock=time.monotonic, max_gets=MAX_GETS_PER_DAY,
+                 spacing=MIN_SPACING_SECONDS):
+        self.opener, self.sleep, self.clock = opener, sleep, clock
+        self.max_gets, self.spacing = max_gets, spacing
+        self.gets = 0
+        self.last_at = None
+        self.disallowed: list[str] = []
+        self._robots_checked = False
+        self.evidence: list[dict] = []
+
+    def _get(self, url: str):
+        if self.gets >= self.max_gets:
+            self.evidence.append({"url": url, "status": None,
+                                  "error": "daily GET budget exhausted"})
+            return None, None
+        if self.last_at is not None:
+            wait = self.spacing - (self.clock() - self.last_at)
+            if wait > 0:
+                self.sleep(wait)
+        self.gets += 1
+        self.last_at = self.clock()
+        request = Request(url, headers={
+            "User-Agent": USER_AGENT, "Accept": "text/html,*/*",
+            "Accept-Language": "en-US,en;q=0.9"})
+        try:
+            with self.opener(request, timeout=60) as response:
+                return response.status, response.read().decode(
+                    "utf-8", errors="replace")
+        except HTTPError as exc:
+            return exc.code, None
+        except (URLError, TimeoutError, OSError) as exc:
+            print(f"AT&T fetch failed for {url}: {exc}")
+            return None, None
+
+    def _check_robots(self) -> None:
+        if self._robots_checked:
+            return
+        self._robots_checked = True
+        status, text = self._get("https://www.att.com/robots.txt")
+        if status != 200 or not text:
+            return
+        agent = None
+        for line in text.splitlines():
+            line = line.strip()
+            if line.lower().startswith("user-agent:"):
+                agent = line.split(":", 1)[1].strip()
+            elif line.lower().startswith("disallow:") and agent == "*":
+                path = line.split(":", 1)[1].strip()
+                if path:
+                    self.disallowed.append(path)
+
+    def fetch(self, url: str):
+        """(status, html|None); robots-disallowed paths are never fetched."""
+        self._check_robots()
+        path = urlparse(url).path
+        if any(path.startswith(prefix) for prefix in self.disallowed):
+            self.evidence.append({"url": url, "status": None,
+                                  "error": "robots-disallowed"})
+            return None, None
+        status, html = self._get(url)
+        self.evidence.append({"url": url, "status": status})
+        return status, html
+
+    def get_text(self, url: str) -> str | None:
+        status, html = self.fetch(url)
+        return html if status == 200 else None
+
+
 def fetch_html(url: str) -> str | None:
-    request = Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US,en;q=0.9"})
-    try:
-        with urlopen(request, timeout=60) as response:
-            return response.read().decode("utf-8", errors="replace")
-    except (HTTPError, URLError, TimeoutError, OSError) as exc:
-        # AT&T (Akamai) may block datacenter/runner IPs with HTTP 403.
-        # That must not kill the whole collect job: log it, skip this
-        # brand, and let the other carriers / commit steps continue.
-        print(f"AT&T fetch failed for {url}: {exc}")
-        return None
+    status, html = AttFetcher().fetch(url)
+    return html if status == 200 else None
 
 
 def parse_card_text(text: str, brand: str, source: str) -> dict | None:
@@ -53,6 +128,12 @@ def parse_card_text(text: str, brand: str, source: str) -> dict | None:
     monthly = float(price_match.group(2).replace(",", ""))
     retail = round(regular * 36, 2)
     credit = round((regular - monthly) * 36, 2)
+    # Double-count guard: "Includes additional $X/mo. bill credit" may
+    # already be inside the advertised monthly (iPhone 17 Pro anomaly:
+    # $9.99 incl. $5.56 online credit). Flag unresolved; deep layer
+    # withholds the derived credit instead of publishing it as fact.
+    additional = re.search(
+        r"Includes additional \$([0-9,.]+)/mo\.? bill credit", text, re.I)
     trade_in = bool(re.search(r"eligible trade-in|with trade-in|trade-in req", text, re.I))
     new_line = bool(re.search(r"new line|new lines only", text, re.I))
     mechanic = "Trade-in" if trade_in else "EIP"
@@ -69,6 +150,9 @@ def parse_card_text(text: str, brand: str, source: str) -> dict | None:
         "status": "Live direct", "source": source, "sourceLabel": f"AT&T {brand} phones",
         "observed": datetime.now(timezone.utc).date().isoformat(),
         "note": "Direct AT&T Grid card and offer terms.", "detailScreenshot": None, "detailText": None,
+        "creditUnresolved": bool(additional),
+        "additionalMonthlyCredit": (float(additional.group(1).replace(",", ""))
+                                    if additional else None),
     }
 
 
@@ -278,40 +362,85 @@ def capture_brand_evidence(offers: list[dict], output_dir: Path) -> None:
         browser.close()
 
 
-def collect_att(output_path: Path, evidence_dir: Path) -> dict:
-    offers = []
-    sources = []
+def collect_att(output_path: Path, evidence_dir: Path,
+                fetcher: AttFetcher | None = None) -> dict:
+    fetcher = fetcher or AttFetcher()
+    previous = {}
+    if output_path.exists():
+        try:
+            previous = json.loads(output_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            previous = {}
+    prev_by_brand: dict[str, list[dict]] = {}
+    for promo in previous.get("promotions") or []:
+        prev_by_brand.setdefault(promo.get("brand"), []).append(promo)
+
+    offers, sources, failed = [], [], []
     for brand, url in BRAND_URLS.items():
-        raw_html = fetch_html(url)
-        if raw_html is None:
-            sources.append({"label": f"AT&T {brand}", "url": url, "priority": "P0",
-                            "capture": "fetch failed (blocked/error)"})
+        status, raw_html = fetcher.fetch(url)
+        brand_offers = (parse_brand_page(raw_html, brand, url)
+                        if status == 200 and raw_html else [])
+        if brand_offers:
+            offers.extend(brand_offers)
+            capture = f"{len(brand_offers)} direct offer cards"
+        else:
+            failed.append((brand, url, status))
+            capture = f"fetch failed (HTTP {status}); retry/preserve pending"
+        sources.append({"label": f"AT&T {brand}", "url": url,
+                        "priority": "P0", "capture": capture})
+    # At most one spaced retry per failed brand, after the others.
+    still_failed = []
+    for brand, url, status in failed:
+        if status != 403:
+            still_failed.append(brand)
             continue
-        brand_offers = parse_brand_page(raw_html, brand, url)
-        offers.extend(brand_offers)
-        sources.append({"label": f"AT&T {brand}", "url": url, "priority": "P0", "capture": f"{len(brand_offers)} direct offer cards"})
+        retry_status, raw_html = fetcher.fetch(url)
+        brand_offers = (parse_brand_page(raw_html, brand, url)
+                        if retry_status == 200 and raw_html else [])
+        if brand_offers:
+            offers.extend(brand_offers)
+        else:
+            still_failed.append(brand)
+    # Per-brand preservation: a blocked brand keeps its previous
+    # snapshot records (with their own observed dates), never empty.
+    preserved = []
+    for brand in still_failed:
+        kept = prev_by_brand.get(brand) or []
+        offers.extend(kept)
+        if kept:
+            preserved.append(brand)
+    etc_records = []
+    try:
+        from .public_offers import att_etc_records
+        etc_records = att_etc_records(
+            fetcher.get_text, datetime.now(timezone.utc).date().isoformat())
+    except Exception as exc:  # ETC leg isolated from grid collection
+        print(f"AT&T ETC collection failed: {exc}")
     payload = {
         "meta": {"carrier": "AT&T", "market": "US", "snapshotDate": datetime.now(timezone.utc).date().isoformat(),
                  "zipCode": "Public national listing", "verification": "Direct AT&T brand Grid and offer details"},
-        "promotions": offers, "plans": [], "targets": sources,
+        "promotions": offers, "etcRecords": etc_records,
+        "plans": [], "targets": sources,
+        "collectionEvidence": fetcher.evidence,
+        "preservedBrands": preserved,
     }
-    # A failed run (blocked/errored source fetch) must not erase the last
-    # verified snapshot; a run producing zero offers is never legitimate.
-    # Same preservation pattern as grid_collector.collect_grid().
     if not offers:
         payload["runFailed"] = True
         print(
             "AT&T collection FAILED (no offers collected; fetch blocked/error); "
             "keeping the previous att-snapshot.json instead of overwriting it."
         )
-        if output_path.exists():
-            try:
-                return json.loads(output_path.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
-                pass
+        if previous:
+            return previous
         return payload
-    (evidence_dir / "details").mkdir(parents=True, exist_ok=True)
-    capture_brand_evidence(offers, evidence_dir)
+    fresh = [o for o in offers
+             if o.get("observed") == payload["meta"]["snapshotDate"]]
+    if fresh:
+        (evidence_dir / "details").mkdir(parents=True, exist_ok=True)
+        try:
+            capture_brand_evidence(fresh, evidence_dir)
+        except Exception as exc:  # evidence is best-effort
+            print(f"AT&T evidence capture failed: {exc}")
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     return payload

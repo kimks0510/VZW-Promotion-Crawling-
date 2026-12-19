@@ -103,6 +103,14 @@ def collect_verizon(date: str, status: dict, history: dict) -> None:
     byod = verizon_prospect.byod_plan_offer(session, date)
     if byod:
         records.append(byod)
+    # Public ETC/fee records (switch, group, autopay, Mobile+Home,
+    # accessory, loyalty, activation fee): parsed live, each page
+    # failure-isolated inside verizon_public_records.
+    try:
+        from vzw_promo_tracker.public_offers import verizon_public_records
+        records.extend(verizon_public_records(session.get_text, date))
+    except Exception as exc:
+        print(f"Verizon public ETC records FAILED ({exc}); continuing.")
     status.setdefault("verizonEnrichment", enrich_stats)
     if not records:
         print("Verizon deep collection FAILED (0 records); keeping previous files.")

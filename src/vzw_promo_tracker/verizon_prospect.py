@@ -40,6 +40,10 @@ BASE = "https://www.verizon.com"
 PROSPECT = f"{BASE}/soe/digital/prospect"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
+# Deep-schema tier numbering (1=High Ultimate, 2=Mid Plus, 3=Low
+# Welcome), evidenced by Grid planReqmt x planIds: Ultimate-only
+# entities carry {69185,74500}, Plus+Ultimate adds 63217, Welcome+
+# adds 63215 (exhaust evidence grid_classification.json).
 PLAN_ID_TIER = {74500: 1, 69185: 1, 63217: 2, 63215: 3}
 TIER_PLAN_ID = {1: 74500, 2: 63217, 3: 63215}
 
@@ -207,11 +211,14 @@ def seo_promos(session: ProspectSession, canonical_url: str,
 
 
 def older_tier_amounts(seo: list[dict], newer_credit: float) -> dict[int, float]:
-    """Older-generation T/I amount per plan tier from SEO promo entities."""
-    # Per eligibility group, newer and older entities coexist (e.g.
-    # Welcome+ $840 newer / $420 older; Plus+Ult $1,200 / $600). The
-    # older amount is the group minimum, only when a distinct newer
-    # amount also exists in that group.
+    """Older-generation T/I amount per plan tier from SEO promo entities.
+
+    Entities are grouped by their lowest eligible tier (max tier number:
+    Welcome+ = 3, Plus+ = 2, Ultimate-only = 1). Within a group newer
+    and older entities coexist (e.g. Welcome+ $840 newer / $420 older);
+    the older amount is the group minimum, only when a distinct newer
+    amount also exists in that group.
+    """
     groups: dict[int, set[float]] = {2: set(), 3: set()}
     for promo in seo:
         if promo.get("promoType") != "TRADEIN_PROMO":
@@ -221,10 +228,8 @@ def older_tier_amounts(seo: list[dict], newer_credit: float) -> dict[int, float]
             continue
         tiers = {PLAN_ID_TIER[int(p)] for p in promo.get("planIds") or []
                  if int(p) in PLAN_ID_TIER}
-        if 3 in tiers:
-            groups[3].add(float(amount))
-        elif 2 in tiers:
-            groups[2].add(float(amount))
+        if tiers and max(tiers) in groups:
+            groups[max(tiers)].add(float(amount))
     older: dict[int, float] = {}
     if len(groups[3]) > 1:
         older[3] = min(groups[3])
@@ -233,9 +238,21 @@ def older_tier_amounts(seo: list[dict], newer_credit: float) -> dict[int, float]
     return older
 
 
-def upg_bic_mid(session: ProspectSession, canonical_url: str,
-                upg_sed_offer_id: str) -> float | None:
-    """UPG BIC Mid credit via EUP preselect rotation (Low: not public)."""
+def upg_bic_rotation(session: ProspectSession, canonical_url: str,
+                     upg_sed_offer_id: str) -> dict[int, float]:
+    """UPG BIC sibling credits via EUP preselect rotation.
+
+    Rotation returns the sibling one tier below the preselected
+    entity's minimum tier: Ultimate-only -> Mid sibling; Plus+Ultimate
+    -> Low (Welcome+) sibling (verified 2026-12-19: iPhone 17e Low
+    $300, Galaxy S26 FE / A37 Low $420). Ultimate-only Low is on no
+    public route (rotation only toggles Ultimate<->Mid) and stays
+    entity-ineligible/sibling-unknown -- never estimated. Returns
+    {tier: credit} keyed by the sibling's minimum eligible tier;
+    empty on failure (no retry; next daily run retries naturally).
+    Tier numbering is deep-schema (1=High, 2=Mid, 3=Low).
+    """
+    siblings: dict[int, float] = {}
     for promo in seo_promos(session, canonical_url, flow="EUP",
                             preselect_sed=upg_sed_offer_id):
         if promo.get("promoType") != "BIC":
@@ -244,9 +261,16 @@ def upg_bic_mid(session: ProspectSession, canonical_url: str,
                  if int(p) in PLAN_ID_TIER}
         flows = promo.get("eligibleFlows") or []
         upgrade = "EUP" in flows or "Upgrade" in str(promo.get("lineRequired") or "")
-        if 2 in tiers and 3 not in tiers and upgrade and promo.get("discAmount"):
-            return float(promo["discAmount"])
-    return None
+        if tiers and upgrade and promo.get("discAmount"):
+            # Sibling tier = its lowest eligible plan (Welcome+ -> Low).
+            siblings.setdefault(max(tiers), float(promo["discAmount"]))
+    return siblings
+
+
+def upg_bic_mid(session: ProspectSession, canonical_url: str,
+                upg_sed_offer_id: str) -> float | None:
+    """Back-compat wrapper: Mid sibling credit only."""
+    return upg_bic_rotation(session, canonical_url, upg_sed_offer_id).get(2)
 
 
 _SWITCH_RE = re.compile(r"\$(\d+(?:\.\d+)?)/mo\.?\s*switch discount", re.I)
