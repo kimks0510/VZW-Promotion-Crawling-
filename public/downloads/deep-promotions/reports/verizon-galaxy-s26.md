@@ -1,4 +1,4 @@
-미국 Verizon Galaxy S26 프로모션은 12/19 기준 11건, T/I 3건, EIP 3건, CRM 0건, ETC 5건 (관측 진행중 11건)
+미국 Verizon Galaxy S26 프로모션은 12/20 기준 11건, T/I 3건, EIP 3건, CRM 0건, ETC 5건 (관측 진행중 11건)
 
 □ T/I (Trade-in)
 - AAL Port·AAL Non-Port·NEW Port·NEW Non-Port, $1,000/1,000/840, 36개월, 12/19~진행중 (관측)
