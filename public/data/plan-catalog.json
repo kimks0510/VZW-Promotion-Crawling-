@@ -31,7 +31,7 @@
      "premiumData": "Unlimited high-speed, can't slow by usage",
      "priceNote": "1 line AutoPay; 4 lines $50/line",
      "priceWithoutAutopay": 100,
-     "promoEligibility": "Top trade-in tier (e.g. iPhone up to $1,200); Elite qualifies at same tier, no Elite bonus found",
+     "promoEligibility": "Top standard tier for max trade-in credit (Extra 2.0+ wording)",
      "status": "current",
      "streaming": "4K UHD available",
      "tier": "High"
@@ -48,7 +48,7 @@
      "premiumData": "100GB high-speed, then may slow when busy",
      "priceNote": "1 line AutoPay; 4 lines $40/line",
      "priceWithoutAutopay": 80,
-     "promoEligibility": "Reduced trade-in cap vs Premium (iPhone example $930 vs $1,200); some devices equal (Pixel example)",
+     "promoEligibility": "Extra 2.0 or higher = max-credit threshold in many offers",
      "status": "current",
      "streaming": "Standard definition",
      "tier": "Mid"
@@ -65,7 +65,7 @@
      "premiumData": "5GB high-speed, then may slow when busy",
      "priceNote": "1 line AutoPay; 4 lines $30/line",
      "priceWithoutAutopay": 60,
-     "promoEligibility": "Lowest trade-in cap (example $500); plan page warns selecting may reduce trade-in value",
+     "promoEligibility": "Eligible-unlimited floor in some offers; reduced credit vs Extra+",
      "status": "current",
      "streaming": "Standard definition",
      "tier": "Low"
@@ -91,7 +91,7 @@
      "premiumData": "Unlimited premium",
      "priceNote": "1 line AutoPay +taxes/fees; 4 lines $60/line",
      "priceWithoutAutopay": 105,
-     "promoEligibility": "$95+/mo + 3 Picks: top credits (e.g. up to $1,200); Picks locked during credit term",
+     "promoEligibility": "$95+/mo threshold tier: top trade-in credits",
      "status": "current",
      "streaming": "Up to 4K UHD",
      "tier": "High"
@@ -108,7 +108,7 @@
      "premiumData": "Unlimited premium",
      "priceNote": "1 line AutoPay +taxes/fees; 4 lines $45/line",
      "priceWithoutAutopay": 85,
-     "promoEligibility": "$75+/mo + 2 Picks: mid credits; Picks locked during credit term",
+     "promoEligibility": "$75+/mo threshold tier",
      "status": "current",
      "streaming": "Up to 4K UHD",
      "tier": "Mid"
@@ -157,9 +157,9 @@
      "name": "T-Mix segment variants (55+/Military/First Responder/Student)",
      "perks": "Picks per base tier",
      "premiumData": "Same as base T-Mix tier",
-     "priceNote": "55+/Student 1 line AutoPay: Saver $30/Standard $50/More $65/Loaded $85; Military/First Responder: Standard $45/More $60/Loaded $80 (no Saver); segment discount may limit device offers, $95/$75 threshold basis (pre/post discount) 미확인",
+     "priceNote": "55+ 1 line AutoPay reported: Saver $30 / Standard $50 / More $65 / Loaded $85; other segments 미확인",
      "priceWithoutAutopay": null,
-     "promoEligibility": "Picks + threshold structure; segment plans may have limited device offers; threshold judged pre/post discount 미확인",
+     "promoEligibility": "Recorded distinctly in matchedPlans, never collapsed into base tier",
      "status": "segment",
      "streaming": "Same as base tier",
      "tier": null
@@ -174,7 +174,7 @@
      "name": "Legacy: Experience Beyond/More, Go5G Next/Plus, Essentials",
      "perks": "Guaranteed perks (T-Satellite, Apple TV etc. on Experience) vs T-Mix Picks",
      "premiumData": null,
-     "priceNote": "Experience Beyond $100/More $85, Essentials $60/Saver $50, Go5G Next $100/Plus $90 (1 line AutoPay, existing customers; Go5G taxes included)",
+     "priceNote": "Existing customers only; replaced by T-Mix 2026-11-05",
      "priceWithoutAutopay": null,
      "promoEligibility": "Literal legacy names in terms kept as legacy, never relabeled T-Mix",
      "status": "legacy",

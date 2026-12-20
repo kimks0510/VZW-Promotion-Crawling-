@@ -1,7 +1,7 @@
 {
  "generatedDate": "2026-12-20",
  "verizonEnrichment": {
-  "modelsEnriched": 112,
+  "modelsEnriched": 111,
   "ladders": 102,
   "laddersFailed": 0,
   "generationTierRecords": 71,
@@ -17,16 +17,16 @@
   "httpStatus": 200,
   "date": "2026-12-20",
   "byModel": {
-   "records": 720,
+   "records": 715,
    "byCategory": {
     "EIP": 117,
-    "ETC": 532,
+    "ETC": 527,
     "T/I": 71
    },
    "byBrand": {
     "Apple": 203,
     "Motorola": 79,
-    "Samsung": 293,
+    "Samsung": 288,
     "Google": 111,
     "Orbic": 9,
     "Kyocera": 16,
@@ -51,36 +51,36 @@
    }
   },
   "coverageByModel": {
-   "records": 720,
+   "records": 715,
    "planTierDenominator": {
-    "high": 696,
-    "mid": 696,
-    "low": 696
+    "high": 691,
+    "mid": 691,
+    "low": 691
    },
    "planTierStatus": {
     "high": {
-     "filled": 696,
+     "filled": 691,
      "not_applicable": 24
     },
     "mid": {
-     "filled": 658,
+     "filled": 653,
      "ineligible": 38,
      "not_applicable": 24
     },
     "low": {
-     "filled": 632,
+     "filled": 627,
      "ineligible": 64,
      "not_applicable": 24
     }
    },
    "planTierCreditFilled": {
-    "high": 696,
-    "mid": 658,
-    "low": 632
+    "high": 691,
+    "mid": 653,
+    "low": 627
    },
    "generationTiersFilled": 71,
-   "lineActionKnown": 715,
-   "portSplitKnown": 643,
+   "lineActionKnown": 710,
+   "portSplitKnown": 638,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 1,
