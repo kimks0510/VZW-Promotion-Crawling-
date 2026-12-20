@@ -360,3 +360,24 @@ footer { display: flex; gap: 7px; color: #8b95a1; font-size: 10px; line-height: 
 [data-theme="dark"] .holistic-card{background:#161a20;border-color:#2a3038}
 [data-theme="dark"] .holistic-card dd{color:#d1d6db}[data-theme="dark"] .holistic-diff{background:#12161c}
 [data-theme="dark"] .deep-econ-table article{border-color:#2a3038}
+/* Deep offer rows: plan price + briefing right in the list (mobile-first) */
+.deep-offer{padding:7px 8px;border-radius:7px}
+.deep-offer:hover{background:#f7faff}.deep-offer.selected{background:#edf6ff;box-shadow:inset 3px 0 #3182f6}
+.deep-offer-head{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;border:0;background:transparent;padding:0 0 6px;cursor:pointer;font-size:11px;color:#4e5968}
+.deep-offer-head .deep-benefit{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.deep-tier-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.deep-tier-chip{border:0;border-radius:7px;padding:7px 6px;display:grid;gap:1px;justify-items:center;text-align:center;cursor:pointer;font-family:inherit}
+.deep-tier-chip b{font-size:9px;font-weight:800;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.deep-tier-chip strong{font-size:13px;line-height:1.15}
+.deep-tier-chip small{font-size:9px;opacity:.85;white-space:nowrap}
+.deep-tier-chip.free{color:#18864b;background:#e9f9f0}.deep-tier-chip.paid{color:#c40000;background:#fff0f0}
+.deep-tier-chip.ineligible{color:#8a6200;background:#fff8e6}.deep-tier-chip.na,.deep-tier-chip.unknown{color:#6b7684;background:#f2f4f6}
+.deep-tier-chip.open{outline:2px solid #3182f6;outline-offset:-2px}
+.deep-tier-chip.deep-no-tier{grid-column:1/-1;cursor:default}
+.deep-tier-chip.deep-no-tier small{white-space:normal;line-height:1.4}
+.deep-tier-briefing{margin-top:6px;background:#f7f9fb;border:1px solid #e5e8eb;border-radius:8px;padding:9px 11px;display:grid;gap:3px}
+.deep-tier-briefing p{margin:0;font-size:11px;line-height:1.55;color:#4e5968}
+.deep-tier-briefing .brief-head{font-weight:800;color:#191f28}
+[data-theme="dark"] .deep-tier-briefing{background:#20262e;border-color:#2a3038}
+[data-theme="dark"] .deep-tier-briefing .brief-head{color:#f2f4f6}
+@media(max-width:640px){.deep-period{display:none}.deep-tier-chip strong{font-size:12px}}

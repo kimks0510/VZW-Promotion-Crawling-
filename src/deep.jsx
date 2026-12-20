@@ -105,6 +105,34 @@ function expand(records) {
   return rows;
 }
 
+// Compact plan name for tier chips: "AT&T Premium 2.0" -> "Premium 2.0",
+// "Unlimited Ultimate" -> "Ultimate"; T-Mix names stay as-is.
+export function shortPlanName(name = "") {
+  return name.replace(/^AT&T\s+/, "").replace(/^Unlimited\s+/, "").trim() || "요금제명 미확인";
+}
+
+// One-line briefing for a tier: plan price, core support, difference vs
+// adjacent tier, credit structure and net economics vs Low. Only fields
+// present in catalog/record are shown; unknowns stay 미확인.
+export function tierBriefing(record, tier, econ) {
+  const cell = tierCell(record, tier);
+  const plan = econ?.plan;
+  const lines = [];
+  const head = [`${(tier.planNames || []).join(", ") || "요금제명 미확인"}${econ?.planMonthly != null ? ` ${money(econ.planMonthly)}/mo (1회선 AutoPay)` : " 요금제 가격 미확인"}`];
+  if (tier.credit != null) head.push(`크레딧 ${money(tier.credit)}${econ?.monthlyCredit != null ? ` (${money(econ.monthlyCredit, 2)}/mo × ${econ.termMonths}개월)` : ""}`);
+  else head.push(cell.text);
+  if (econ?.deviceMonthly != null) head.push(`기기 ${money(econ.deviceMonthly, 2)}/mo`);
+  if (econ?.totalMonthly != null) head.push(`총 ${money(econ.totalMonthly, 2)}/mo`);
+  lines.push(head.join(" · "));
+  if (tier.credit == null && tier.monthly !== 0) lines.push(cell.reason);
+  const core = [plan?.premiumData, plan?.hotspot && `핫스팟 ${plan.hotspot}`,
+    plan?.streaming, plan?.perks].filter(Boolean);
+  if (core.length) lines.push(`핵심: ${core.join(" · ")}`);
+  if (plan?.differentiator) lines.push(`차이: ${plan.differentiator}`);
+  if (econ?.vsLow) lines.push(`Low 대비 요금제 +${money(econ.vsLow.planDeltaMonthly)}/mo (기간 +${money(econ.vsLow.planDeltaTerm)}), 크레딧 이득 +${money(econ.vsLow.creditGain)}, 순차이 ${econ.vsLow.netDeltaTerm >= 0 ? "+" : ""}${money(econ.vsLow.netDeltaTerm)}`);
+  return lines;
+}
+
 function periodText(r) {
   const p = r.observedPeriod;
   if (!p) return "미확인";
@@ -120,9 +148,10 @@ export function DeepView({ deep, status, catalog, lang, carrier, onCarrierChange
   const [brand, setBrand] = useState("All");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(null);
+  const [expandedTier, setExpandedTier] = useState(null); // `${rowId}|${label}`
 
   useEffect(() => {
-    setSelected(null); setCategory("All"); setBrand("All"); setQuery("");
+    setSelected(null); setExpandedTier(null); setCategory("All"); setBrand("All"); setQuery("");
   }, [carrier]);
 
   const payload = deep?.[carrier];
@@ -199,7 +228,7 @@ export function DeepView({ deep, status, catalog, lang, carrier, onCarrierChange
           <div className="segmented">{brands.map((b) => <button key={b} className={brand === b ? "active" : ""} onClick={() => setBrand(b)}>{b}</button>)}</div>
           <label className="global-search deep-search"><Search size={15} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="모델 검색 (예: S26 Ultra)" /></label>
           <span className="deep-count">{filtered.length}건 · {byModel.length}개 모델</span>
-          <span className="deep-legend">H/M/L 표기: <b className="ineligible">미적용</b> 해당 요금제에서 이 오퍼 적용 안 됨 · <b className="na">해당 없음</b> 티어 무관/티어 외 · <b className="unknown">미확인</b> 금액이 공개 소스에서 확인 안 됨 (셀에 마우스를 올리면 사유 표시)</span>
+          <span className="deep-legend">H/M/L 표기: <b className="ineligible">미적용</b> 해당 요금제에서 이 오퍼 적용 안 됨 · <b className="na">해당 없음</b> 티어 무관/티어 외 · <b className="unknown">미확인</b> 금액이 공개 소스에서 확인 안 됨 티어 칩을 누르면 요금제 가격·핵심 혜택·차이·순경제성 브리핑이 펼쳐짐 (총 = 요금제+기기, 1회선 AutoPay)</span>
         </div>
         <div className="deep-model-scroll">
           {byModel.slice(0, 80).map(([model, list]) => <section key={model} className="deep-model-group">
@@ -210,13 +239,35 @@ export function DeepView({ deep, status, catalog, lang, carrier, onCarrierChange
             </header>
             {CATEGORIES.filter((c) => list.some((r) => r.category === c)).map((c) => <div key={c} className="deep-cat-block">
               <h4>□ {c}{c === "T/I" ? " (Trade-in)" : c === "EIP" ? " (월 할부)" : ""}</h4>
-              {list.filter((r) => r.category === c).map((r) => <button key={r._rowId} className={`deep-offer-row ${selected?._rowId === r._rowId ? "selected" : ""}`} onClick={() => setSelected(r)}>
-                <span className="deep-line">{r.lineActions.map((a) => LINE_LABELS[a] || a).join("·")}</span>
-                <span className="tier-ladder deep-ladder">{(r.planTiers || []).length ? (r.planTiers || []).map((t) => { const cell = tierCell(r, t); return <span key={t.label} className={cell.cls} title={`${t.label} (${(t.planNames || []).join(", ") || "요금제명 미확인"}): ${cell.reason}`}><b>{t.label[0]}</b>{cell.text}</span>; }) : (() => { const cell = noTierCell(r); return <span className={`${cell.cls} deep-no-tier`} title={cell.reason}>{cell.text}</span>; })()}</span>
-                <span className="deep-monthly">{r._monthly === 0 ? "$0/mo" : r._monthly != null ? `${money(r._monthly, 2)}/mo` : "미확인"}</span>
-                <span className="deep-benefit">{r.benefitModel && norm(r.benefitModel) !== norm(model) ? `→ ${r.benefitModel}` : r.title || ""}</span>
-                <span className="deep-period">{periodText(r)}</span>
-              </button>)}
+              {list.filter((r) => r.category === c).map((r) => {
+                const econ = tierEconomics({ ...r, retail: r._retail ?? r.retail }, catalog, carrier);
+                const openTier = (r.planTiers || []).find((t) => expandedTier === `${r._rowId}|${t.label}`);
+                return <div key={r._rowId} className={`deep-offer ${selected?._rowId === r._rowId ? "selected" : ""}`}>
+                  <button className="deep-offer-head" onClick={() => setSelected(r)}>
+                    <span className="deep-line">{r.lineActions.map((a) => LINE_LABELS[a] || a).join("·")}</span>
+                    <span className="deep-monthly">{r._monthly === 0 ? "$0/mo" : r._monthly != null ? `${money(r._monthly, 2)}/mo` : "미확인"}</span>
+                    <span className="deep-benefit">{r.benefitModel && norm(r.benefitModel) !== norm(model) ? `→ ${r.benefitModel}` : r.title || ""}</span>
+                    <span className="deep-period">{periodText(r)}</span>
+                  </button>
+                  {(r.planTiers || []).length ? <div className="deep-tier-chips">
+                    {(r.planTiers || []).map((t, i) => { const cell = tierCell(r, t); const e = econ[i];
+                      const key = `${r._rowId}|${t.label}`;
+                      return <button key={t.label} className={`deep-tier-chip ${cell.cls} ${expandedTier === key ? "open" : ""}`}
+                        aria-expanded={expandedTier === key}
+                        title={`${t.label} (${(t.planNames || []).join(", ") || "요금제명 미확인"}): ${cell.reason}`}
+                        onClick={() => { setSelected(r); setExpandedTier(expandedTier === key ? null : key); }}>
+                        <b>{t.label[0]} · {shortPlanName((t.planNames || [])[0])}</b>
+                        <strong>{cell.text}</strong>
+                        <small>{e?.planMonthly != null ? `요금제 ${money(e.planMonthly)}/mo` : "요금제 미확인"}</small>
+                        <small>{e?.totalMonthly != null ? `총 ${money(e.totalMonthly, 2)}/mo` : e?.deviceMonthly != null ? `기기 ${money(e.deviceMonthly, 2)}/mo` : "총부담 미확인"}</small>
+                      </button>; })}
+                  </div> : (() => { const cell = noTierCell(r); return <div className="deep-tier-chips"><span className={`deep-tier-chip ${cell.cls} deep-no-tier`} title={cell.reason}><strong>{cell.text}</strong><small>{cell.reason}</small></span></div>; })()}
+                  {openTier && <div className="deep-tier-briefing">
+                    {tierBriefing(r, openTier, econ[(r.planTiers || []).indexOf(openTier)]).map((line, i) =>
+                      <p key={i} className={i === 0 ? "brief-head" : ""}>{line}</p>)}
+                  </div>}
+                </div>;
+              })}
             </div>)}
           </section>)}
           {byModel.length > 80 && <p className="empty">상위 80개 모델만 표시 중 — 검색으로 좁혀보세요. (전체 {byModel.length}개 모델)</p>}
