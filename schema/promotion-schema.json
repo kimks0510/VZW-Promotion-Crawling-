@@ -550,6 +550,13 @@
          "null"
         ]
        },
+       "status": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "current|legacy|segment|off-ladder|segment-off-ladder|wearable|tablet|unresolved-variant|unmapped|unknown"
+       },
        "planIds": {
         "default": [],
         "items": {

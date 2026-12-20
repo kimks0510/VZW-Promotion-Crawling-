@@ -226,7 +226,7 @@ function DeepDetail({ record: r, carrier }) {
       {(() => { const matched = (r.matchedPlans || []).length ? r.matchedPlans
         : (r.planTiers || []).filter((t) => t.credit != null || t.monthly != null)
             .map((t) => ({ name: (t.planNames || []).join(", "), tier: t.label }));
-        return matched.length ? <ul className="deep-notes">{matched.map((m, i) => <li key={i}><b>{m.name}</b>{m.tier ? ` (${m.tier})` : ""}{m.requirement && m.requirement !== m.name ? ` — ${m.requirement}` : ""}{m.planIds?.length ? ` · planId ${m.planIds.join(", ")}` : ""}</li>)}</ul>
+        return matched.length ? <ul className="deep-notes">{matched.map((m, i) => <li key={i}><b>{m.name}</b>{m.tier ? ` (${m.tier})` : ""}{m.status && m.status !== "current" ? ` [${m.status}]` : ""}{m.requirement && m.requirement !== m.name ? ` — ${m.requirement}` : ""}{m.planIds?.length ? ` · planId ${m.planIds.join(", ")}` : ""}</li>)}</ul>
           : <p className="deep-note">요금제 조건 없는 혜택 (요금제 무관)</p>; })()}
     </section>
 

@@ -282,7 +282,7 @@ class MatchedPlansTest(unittest.TestCase):
         simplicity = {"planTiers": [], "eligibilityNotes": ["Simplicity Plan required."],
                       "unknownFields": ["planTiers(simplicity-outside-high-mid-low)"],
                       "legacy": {"planIds": ["73293"]}}
-        self.assertEqual(matched_plans_of(simplicity)[0]["name"], "Simplicity Plan")
+        self.assertEqual(matched_plans_of(simplicity)[0]["name"], "Simplicity Plan (planId 73293, 변형 미확인)")
         self.assertEqual(matched_plans_of(simplicity)[0]["planIds"], ["73293"])
         wearable = {"planTiers": [{"tier": 1, "label": "High", "planNames": ["T-Mix Loaded"],
                                    "credit": None, "monthly": None}],
@@ -310,3 +310,40 @@ class MatchedPlansTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PlanTaxonomyAuditTest(unittest.TestCase):
+    def test_all_plan_ids_accounted_unmapped_kept(self):
+        ids = ["17993", "63217", "69185", "74500", "99231"]
+        rec = {"carrier": "Verizon", "category": "T/I",
+               "legacy": {"planIds": ids},
+               "eligibilityNotes": ["Unlimited Plus or Ultimate plan required."],
+               "planTiers": [], "unknownFields": []}
+        matched = matched_plans_of(rec)
+        self.assertEqual(sorted(m["planIds"][0] for m in matched), sorted(ids))
+        self.assertEqual(sum(m["status"] == "unmapped" for m in matched), 2)
+
+    def test_simplicity_variants_not_lumped(self):
+        rec = {"carrier": "Verizon", "legacy": {"planIds": ["73293", "75730"]},
+               "eligibilityNotes": [], "planTiers": [], "unknownFields": []}
+        matched = matched_plans_of(rec)
+        self.assertEqual(len(matched), 2)
+        self.assertTrue(all(m["status"] == "off-ladder" for m in matched))
+
+    def test_tmobile_legacy_and_segment_distinct(self):
+        rec = {"carrier": "T-Mobile", "legacy": {"plan": "$95+/mo. plan"},
+               "eligibilityNotes": [
+                   "Experience Beyond or T-Mix Loaded w/ Military Savings "
+                   "plan required."],
+               "planTiers": [], "unknownFields": []}
+        by_name = {m["name"]: m["status"] for m in matched_plans_of(rec)}
+        self.assertEqual(by_name["Experience Beyond"], "legacy")
+        self.assertEqual(
+            by_name["T-Mix Loaded w/ Military Savings"], "segment")
+
+    def test_wearable_15_resolves_watch_plan_plus(self):
+        rec = {"carrier": "T-Mobile", "legacy": {},
+               "eligibilityNotes": ["$15+/mo. wearable plan required."],
+               "planTiers": [], "unknownFields": []}
+        self.assertIn("Watch Plan Plus 3.0",
+                      [m["name"] for m in matched_plans_of(rec)])

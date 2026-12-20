@@ -40,6 +40,10 @@ from datetime import datetime, timezone
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
+from .plan_catalog import (
+    VERIZON_PLAN_ID_TIER as _CATALOG_TIER, tmobile_plans_in_text,
+    verizon_plan_entry)
+
 VERIZON_BASE = "https://www.verizon.com"
 VERIZON_GRID_URL = f"{VERIZON_BASE}/us/json/smartphones"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -51,7 +55,7 @@ LINE_ACTIONS = ("NEW_PORT", "NEW_NON_PORT", "NEW", "UPG", "UPG_NON_HPU",
                 "UNKNOWN")
 
 # Verizon planId -> tier; verified from the promotion-detail shell mapping.
-VERIZON_PLAN_ID_TIER = {"69185": 1, "74500": 1, "63217": 2, "63215": 3}
+VERIZON_PLAN_ID_TIER = _CATALOG_TIER
 CARRIER_TIER_PLANS = {
     "Verizon": {1: ("High", ["Unlimited Ultimate"]),
                 2: ("Mid", ["Unlimited Plus"]),
@@ -123,43 +127,76 @@ def tier_status_of(rec: dict) -> dict:
 
 
 def matched_plans_of(rec: dict) -> list[dict]:
-    """Plans this offer provably matches, with the stated requirement.
+    """Plans this offer provably matches, from eligibility evidence.
 
-    Every device offer matches some plan(s); that matching must never be
-    blank just because the plan sits outside the High/Mid/Low ladder
-    (Verizon Simplicity, T-Mobile wearable $15+/mo) or because per-tier
-    amounts are unpublished (AT&T eligible-unlimited floor). Derived
-    only from collected evidence: filled tiers, planIds, the snapshot's
-    plan requirement text, and eligibility notes. ETC records with no
-    plan condition return [] (plan-agnostic, stated as such in the UI).
+    Eligibility, not filled amounts: a sibling-filled tier amount does
+    not make that tier matched. Every legacy.planId appears exactly
+    once (catalog name, off-ladder Simplicity variant, or explicit
+    unmapped legacy entry -- never dropped, never lumped). Literal
+    T-Mobile plan names in terms keep current/legacy/segment status.
+    Wearable $15+/mo resolves to Watch Plan Plus 3.0 (verified live
+    2026-12-20); generic eligible-plan text stays raw + 미확인.
     """
     legacy = rec.get("legacy") or {}
     notes = rec.get("eligibilityNotes") or []
-    unknown = rec.get("unknownFields") or []
     requirement = next((n for n in notes if re.search(
         r"plan required|\+/mo\.? plan|eligible .*plan", n, re.I)), None) \
         or legacy.get("plan")
-    matched = []
-    for tier in rec.get("planTiers") or []:
-        if tier.get("credit") is not None or tier.get("monthly") is not None:
-            matched.append({
-                "name": ", ".join(tier.get("planNames") or []),
-                "tier": tier.get("label"),
-                "requirement": requirement,
-                "planIds": [str(p) for p in legacy.get("planIds") or []
-                            if VERIZON_PLAN_ID_TIER.get(str(p)) == tier.get("tier")],
-            })
+    matched, seen_ids = [], set()
+    for pid in legacy.get("planIds") or []:
+        if str(pid) in seen_ids:
+            continue
+        seen_ids.add(str(pid))
+        entry = verizon_plan_entry(str(pid))
+        entry["requirement"] = requirement
+        matched.append(entry)
+    text = " ".join(str(x or "") for x in (
+        rec.get("title"), requirement, " ".join(notes),
+        legacy.get("rawText"), legacy.get("detailText")))
+    if rec.get("carrier") == "T-Mobile":
+        known = {m["name"].lower() for m in matched}
+        for entry in tmobile_plans_in_text(text):
+            if entry["name"].lower() not in known:
+                entry["requirement"] = requirement
+                matched.append(entry)
+        if re.search(r"\$15\+/mo", text) and not any(
+                "Watch Plan" in m["name"] for m in matched):
+            matched.append({"name": "Watch Plan Plus 3.0", "tier": None,
+                            "status": "wearable",
+                            "requirement": requirement, "planIds": []})
+        if (legacy.get("etcKind") == "byod_saver" or
+                "BYOD Saver" in str(rec.get("title") or "")) and not any(
+                "Saver" in m["name"] for m in matched):
+            matched.append({"name": "T-Mix Saver", "tier": None,
+                            "status": "off-ladder",
+                            "requirement": requirement, "planIds": []})
+        if legacy.get("etcKind") == "segment_plan" and legacy.get("plan"):
+            name = legacy["plan"]
+            if not any(m["name"].lower() == name.lower() for m in matched):
+                matched.extend(tmobile_plans_in_text(name) or
+                               [{"name": name, "tier": None,
+                                 "status": "segment",
+                                 "requirement": requirement, "planIds": []}])
     if matched:
         return matched
-    if any("simplicity" in u for u in unknown) or \
+    # No planId/literal name: filled tiers are the only evidence left
+    # (AT&T eligible-unlimited floor etc.), labeled as such.
+    for tier in rec.get("planTiers") or []:
+        if tier.get("credit") is not None or tier.get("monthly") is not None:
+            for name in tier.get("planNames") or []:
+                matched.append({"name": name, "tier": tier.get("label"),
+                                "status": "current",
+                                "requirement": requirement, "planIds": []})
+    if matched:
+        return matched
+    if any("simplicity" in u.lower() for u in rec.get("unknownFields") or []) or \
             any("Simplicity" in n for n in notes):
         return [{"name": "Simplicity Plan", "tier": None,
+                 "status": "off-ladder",
                  "requirement": requirement or "Simplicity Plan required.",
-                 "planIds": [str(p) for p in legacy.get("planIds") or []]}]
+                 "planIds": []}]
     if requirement:
-        # Wearable/accessory and eligible-plan offers: the requirement
-        # text itself is the matched-plan evidence.
-        return [{"name": requirement, "tier": None,
+        return [{"name": requirement, "tier": None, "status": "unknown",
                  "requirement": requirement, "planIds": []}]
     return []
 
@@ -167,6 +204,13 @@ def matched_plans_of(rec: dict) -> list[dict]:
 def attach_matched_plans(records: list[dict]) -> None:
     for rec in records:
         rec["matchedPlans"] = matched_plans_of(rec)
+        unmapped = [m["planIds"][0] for m in rec["matchedPlans"]
+                    if m.get("status") == "unmapped" and m.get("planIds")]
+        unknown = rec.setdefault("unknownFields", [])
+        for pid in unmapped:
+            tag = f"matchedPlans.planId.{pid}(unmapped)"
+            if tag not in unknown:
+                unknown.append(tag)
 
 
 def _verizon_plan_tiers(promo: dict, credit, monthly, actions=()):
@@ -694,6 +738,15 @@ def validate_envelope(envelope: dict) -> list[str]:
         for tier in rec.get("planTiers") or []:
             if tier.get("tier") not in (1, 2, 3, 4, 5):
                 errors.append(f"{rid}: bad tier {tier.get('tier')}")
+        # Invariant: every legacy.planId accounted for exactly once in
+        # matchedPlans (catalog/off-ladder/unmapped) -- never dropped.
+        plan_ids = [str(x) for x in
+                    (rec.get("legacy") or {}).get("planIds") or []]
+        matched_ids = [str(x) for m in rec.get("matchedPlans") or []
+                       for x in m.get("planIds") or []]
+        if sorted(plan_ids) != sorted(matched_ids):
+            errors.append(f"{rid}: planIds {plan_ids} != matchedPlans "
+                          f"planIds {matched_ids}")
     return errors
 
 
@@ -704,6 +757,7 @@ def envelope(carrier: str, date: str, source_label: str,
             "verification": "public sources only; no login / no personal info; "
                             "unknown fields are null + unknownFields (미확인)"}
     meta.update(meta_extra)
+    attach_matched_plans(records)
     return {"meta": meta, "promotions": records}
 
 
@@ -1154,4 +1208,9 @@ def coverage(records: list[dict]) -> dict:
         "followUpFilled": sum(1 for r in records if r.get("followUp")),
         "lineChargeFilled": sum(
             1 for r in records if r.get("lineCharge") is not None),
+        "unmappedPlanIds": sum(
+            1 for r in records for m in r.get("matchedPlans") or []
+            if m.get("status") == "unmapped"),
+        "matchedPlansEmpty": sum(
+            1 for r in records if not r.get("matchedPlans")),
     }

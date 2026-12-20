@@ -63,8 +63,11 @@ of magnitude because most by-model records are repeated ETC bundles.
   headline phone's DPP monthly from the API while `headlineCredit`
   applies to `benefitModel` — flagged in `eligibilityNotes`.
 - **T-Mobile**: existing public snapshot converted to the same schema.
-  Tier ladder High=Experience Beyond / Mid=Experience More /
-  Low=Essentials, filled only for tiers the offer terms name; line
+  Tier ladder High=T-Mix Loaded $95 / Mid=T-Mix More $75 /
+  Low=T-Mix Standard $55 (Saver $45 off-ladder; segment variants and
+  legacy Experience/Go5G/Essentials names in terms recorded literally
+  with status, never relabeled as T-Mix), filled only for tiers the
+  offer terms evidence; line
   action parsed from the public terms (port-in / new line / upgrade);
   trade-in device amounts kept in `eligibilityNotes`/`legacy.tiv`.
 - **AT&T**: live collection remains **403-blocked** from datacenter IPs
@@ -153,3 +156,28 @@ rendering, and — when `jsonschema` is available — full validation against
   `third_party_aggregator` (enum only; no aggregator data ingested).
   AT&T Thanks/&More perks are app/account-only, not publicly
   collectable.
+
+## Plan taxonomy audit (2026-12-20)
+
+Canonical principle: internal Verizon depth/consistency is the
+reference (정본); same consistency extends to other models/carriers
+without collapsing plan taxonomy. `plan_catalog.py` is the single
+taxonomy. Every Verizon `legacy.planId` is accounted for exactly once
+in `matchedPlans` (validated): catalog name, Simplicity variant by
+planId (73293/75730/75731/75769, variant name 미확인), Ultimate
+variant 69185 distinct from 74500, or explicit unmapped legacy entry.
+matchedPlans is built from eligibility evidence, not filled amounts.
+
+Verified live 2026-12-20: T-Mix Loaded/More/Standard/Saver
+$95/$75/$55/$45 (1 line AutoPay); segment T-Mix variants for
+55+/Student/Military/First Responder; Go5G/Experience grandfathered.
+Verizon Simplicity $45/line, $30 with $15 Switch & Save; myPlan BYOD
+switcher credit up to $400 is a distinct offer; legacy BYOD+ was a
+separate add-a-line promo (past tense in FAQ) -- the old UI $75/60/50
+discounted-price ladder was stale and removed. T-Mobile wearable
+$15+/mo = Watch Plan Plus 3.0 ($15; Watch Plan 3.0 $10); tablet
+Essentials/Unlimited/Unlimited Plus 3.0 $15/$20/$25. Generic
+"Eligible T-Mobile plan" text stays raw + 미확인.
+Sources: t-mobile.com/news/un-carrier/t-mobile-introduces-tmix,
+t-mobile.com/cell-phone-plans, verizon.com/support/verizon-simplicity-faqs,
+verizon.com/plans/unlimited, verizon.com/bring-your-own-device.

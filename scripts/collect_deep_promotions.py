@@ -125,6 +125,7 @@ def collect_verizon(date: str, status: dict, history: dict) -> None:
     attach_observed_period(records, history)
     attach_matched_plans(records)
     entities = group_entities(records)
+    attach_matched_plans(entities)
     attach_observed_period(entities, history)
     label = "Verizon 공개 Grid API allPromotions 전 모델"
     by_model_env = envelope(
@@ -174,8 +175,8 @@ def collect_legacy(carrier: str, snapshot_name: str, out_name: str,
     update_observed_history(history, carrier, records, snap_date,
                             collection_ok=not stale, stale_source=stale)
     attach_observed_period(records, history)
-    attach_matched_plans(records)
     merge_internal(records, snap_date, status)
+    attach_matched_plans(records)
     label = f"{carrier} 공개 스냅샷 ({snapshot_name}, {snap_date} 기준)"
     env = envelope(carrier, snap_date, label, records,
                    counting="by-model: one record per model x promotion",
