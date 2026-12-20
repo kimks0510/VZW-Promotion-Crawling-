@@ -339,3 +339,6 @@ footer { display: flex; gap: 7px; color: #8b95a1; font-size: 10px; line-height: 
 [data-theme="dark"] .deep-carrier-card,[data-theme="dark"] .deep-workspace{background:#161a20;border-color:#2a3038}
 [data-theme="dark"] .deep-coverage,[data-theme="dark"] .deep-tier-table article,[data-theme="dark"] .deep-gen-table article{background:#20262e}
 [data-theme="dark"] .deep-line,[data-theme="dark"] .deep-model-group>header strong{color:#f2f4f6}
+.deep-legend{flex-basis:100%;font-size:10px;color:#8b95a1;line-height:1.5}.deep-legend b{padding:1px 5px;border-radius:4px;font-size:9px}.deep-legend .ineligible{color:#8a6200;background:#fff8e6}.deep-legend .na{color:#8b95a1;background:#f2f4f6}.deep-legend .unknown{color:#6b7684;background:#f2f4f6}
+.tier-ladder .deep-no-tier{grid-column:1/-1}
+.deep-tier-reason{margin-top:6px}.deep-tier-table article.ineligible{background:#fff8e6}.deep-tier-table article.na,.deep-tier-table article.unknown{background:#f2f4f6}

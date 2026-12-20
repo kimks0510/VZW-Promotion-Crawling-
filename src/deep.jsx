@@ -21,24 +21,66 @@ function money(v, digits = 0) {
 }
 function norm(s = "") { return s.toLowerCase().replace(/apple|samsung|google|motorola/g, "").replace(/[^a-z0-9]/g, ""); }
 
-function tierState(record, label) {
-  const key = `planTiers.${label.toLowerCase()}`;
+// Plan-tier absence taxonomy (from unknownFields reason suffixes):
+// - ineligible-below-threshold (T-Mobile): terms require a $X+/mo plan;
+//   this tier is below the threshold and no reduced amount is published.
+// - entity-ineligible-sibling-unknown (Verizon UPG): this offer entity
+//   does not apply at this tier; a sibling offer may exist, amount unknown.
+// - not_applicable: ETC / wearable-accessory / Simplicity — outside or
+//   unrelated to the High/Mid/Low voice-plan ladder.
+// - unknown: amount not confirmed in public sources; NOT proof of
+//   non-applicability. Reasons are shown only where the record supports them.
+function tierReasonCode(record, label) {
+  const key = `planTiers.${(label || "").toLowerCase()}`;
   const hit = (record.unknownFields || []).find((u) => u.startsWith(key));
-  if (!hit) return "filled";
-  if (hit.includes("ineligible")) return "ineligible";
-  if (hit.includes("not_applicable") || hit.includes("not-applicable")) return "not_applicable";
-  return "unknown";
-}
-function tierCell(record, tier) {
-  if (!tier || tier.credit === null || tier.credit === undefined) {
-    const st = tierState(record, tier?.label || "");
-    if (st === "ineligible") return { text: "자격없음", cls: "ineligible" };
-    if (st === "not_applicable") return { text: "해당없음", cls: "na" };
-    if ((record.unknownFields || []).some((u) => u.includes("simplicity"))) return { text: "Simplicity", cls: "na" };
-    return { text: "미확인", cls: "unknown" };
+  if (hit) {
+    const m = hit.match(/\(([^)]+)\)/);
+    if (m) return m[1];
+    return "unknown";
   }
-  if (tier.monthly === 0) return { text: "ON US", cls: "free" };
-  return { text: money(tier.credit), cls: "paid" };
+  const global = (record.unknownFields || []).find((u) => u.startsWith("planTiers("));
+  if (global) return global.match(/\(([^)]+)\)/)?.[1] || "not_applicable";
+  return null;
+}
+export function tierCell(record, tier) {
+  const plans = (tier?.planNames || []).join(", ");
+  if (tier && tier.monthly === 0) return { text: "ON US", cls: "free", reason: `${plans} 적용 시 월 기기값 $0 (bill credits 후)` };
+  if (tier && tier.credit !== null && tier.credit !== undefined) {
+    return { text: money(tier.credit), cls: "paid", reason: `${plans} 적용 지원금 ${money(tier.credit)}${tier.monthly != null ? ` · ${money(tier.monthly, 2)}/mo` : ""}` };
+  }
+  const code = tierReasonCode(record, tier?.label);
+  const notes = (record.eligibilityNotes || []).join(" ");
+  if (code === "ineligible-below-threshold") {
+    const th = notes.match(/\$(\d+)\+\/mo/)?.[1];
+    return { text: "미적용", cls: "ineligible",
+      reason: `요금제 조건 미충족${th ? `: $${th}+/mo 요금제 필요` : ""} — ${plans}는 기준 미만이며, 감액된 금액은 공개되지 않음` };
+  }
+  if (code === "entity-ineligible-sibling-unknown") {
+    const req = (record.eligibilityNotes || []).find((n) => /plan required/i.test(n));
+    return { text: "미적용", cls: "ineligible",
+      reason: `이 오퍼는 ${plans} 미적용${req ? ` (${req.replace(/\.$/, "")})` : ""}. 별도 오퍼의 존재·금액은 미확인` };
+  }
+  if (code && code.includes("ineligible")) {
+    return { text: "미적용", cls: "ineligible", reason: `해당 요금제(${plans})에는 이 오퍼가 적용되지 않음` };
+  }
+  if (code === "simplicity-outside-high-mid-low") {
+    return { text: "Simplicity 전용", cls: "na", reason: "Simplicity Plan 전용 오퍼로 High/Mid/Low 티어 외" };
+  }
+  if (code === "not_applicable-wearable-accessory") {
+    return { text: "해당 없음", cls: "na", reason: "웨어러블/액세서리 오퍼로 음성 요금제 티어(High/Mid/Low) 해당 없음" };
+  }
+  if (code && code.includes("not_applicable")) {
+    return { text: "해당 없음", cls: "na", reason: "요금제 티어와 무관한 혜택으로 High/Mid/Low 해당 없음" };
+  }
+  return { text: "미확인", cls: "unknown",
+    reason: `금액 미확인: ${plans || "해당 요금제"} 적용 금액이 공개 소스에서 확인되지 않음 (미적용이라는 뜻은 아님)` };
+}
+// Records with no planTiers at all (ETC, Simplicity): one explanatory chip
+// instead of an empty ladder.
+export function noTierCell(record) {
+  const code = tierReasonCode(record, "");
+  if (code === "simplicity-outside-high-mid-low") return { text: "Simplicity 전용", cls: "na", reason: "Simplicity Plan 전용 오퍼로 High/Mid/Low 티어 외" };
+  return { text: "티어 해당 없음", cls: "na", reason: "요금제 티어와 무관한 혜택으로 High/Mid/Low 해당 없음" };
 }
 
 // Expand entity records to per-model rows (by-model view) using queryModels;
@@ -138,6 +180,7 @@ export function DeepView({ deep, status, lang }) {
           <div className="segmented">{brands.map((b) => <button key={b} className={brand === b ? "active" : ""} onClick={() => setBrand(b)}>{b}</button>)}</div>
           <label className="global-search deep-search"><Search size={15} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="모델 검색 (예: S26 Ultra)" /></label>
           <span className="deep-count">{filtered.length}건 · {byModel.length}개 모델</span>
+          <span className="deep-legend">H/M/L 표기: <b className="ineligible">미적용</b> 해당 요금제에서 이 오퍼 적용 안 됨 · <b className="na">해당 없음</b> 티어 무관/티어 외 · <b className="unknown">미확인</b> 금액이 공개 소스에서 확인 안 됨 (셀에 마우스를 올리면 사유 표시)</span>
         </div>
         <div className="deep-model-scroll">
           {byModel.slice(0, 80).map(([model, list]) => <section key={model} className="deep-model-group">
@@ -150,7 +193,7 @@ export function DeepView({ deep, status, lang }) {
               <h4>□ {c}{c === "T/I" ? " (Trade-in)" : c === "EIP" ? " (월 할부)" : ""}</h4>
               {list.filter((r) => r.category === c).map((r) => <button key={r._rowId} className={`deep-offer-row ${selected?._rowId === r._rowId ? "selected" : ""}`} onClick={() => setSelected(r)}>
                 <span className="deep-line">{r.lineActions.map((a) => LINE_LABELS[a] || a).join("·")}</span>
-                <span className="tier-ladder deep-ladder">{(r.planTiers || []).map((t) => { const cell = tierCell(r, t); return <span key={t.label} className={cell.cls} title={`${t.label}: ${(t.planNames || []).join(", ") || "요금제명 미확인"}`}><b>{t.label[0]}</b>{cell.text}</span>; })}</span>
+                <span className="tier-ladder deep-ladder">{(r.planTiers || []).length ? (r.planTiers || []).map((t) => { const cell = tierCell(r, t); return <span key={t.label} className={cell.cls} title={`${t.label} (${(t.planNames || []).join(", ") || "요금제명 미확인"}): ${cell.reason}`}><b>{t.label[0]}</b>{cell.text}</span>; }) : (() => { const cell = noTierCell(r); return <span className={`${cell.cls} deep-no-tier`} title={cell.reason}>{cell.text}</span>; })()}</span>
                 <span className="deep-monthly">{r._monthly === 0 ? "$0/mo" : r._monthly != null ? `${money(r._monthly, 2)}/mo` : "미확인"}</span>
                 <span className="deep-benefit">{r.benefitModel && norm(r.benefitModel) !== norm(model) ? `→ ${r.benefitModel}` : r.title || ""}</span>
                 <span className="deep-period">{periodText(r)}</span>
@@ -180,12 +223,15 @@ function DeepDetail({ record: r, carrier }) {
     </div>
 
     <section className="deep-section"><h3>요금제 티어 (High/Mid/Low)</h3>
+      {(r.planTiers || []).length ? <>
       <div className="deep-tier-table">
-        {(r.planTiers || []).map((t) => { const cell = tierCell(r, t); return <article key={t.label} className={cell.cls}>
+        {(r.planTiers || []).map((t) => { const cell = tierCell(r, t); return <article key={t.label} className={cell.cls} title={cell.reason}>
           <span>{t.label}</span><strong>{cell.text === "ON US" ? "$0/mo" : t.credit != null ? money(t.credit) : cell.text}</strong>
           <small>{(t.planNames || []).join(", ") || "요금제명 미확인"}{t.monthly != null ? ` · ${money(t.monthly, 2)}/mo` : ""}</small>
         </article>; })}
       </div>
+      {(r.planTiers || []).filter((t) => t.credit == null && t.monthly !== 0).map((t) => <p key={t.label} className="deep-note deep-tier-reason"><b>{t.label} {tierCell(r, t).text}</b> — {tierCell(r, t).reason}</p>)}
+      </> : <p className="deep-note"><b>{noTierCell(r).text}</b> — {noTierCell(r).reason}</p>}
     </section>
 
     <dl className="evidence-facts">
@@ -208,7 +254,7 @@ function DeepDetail({ record: r, carrier }) {
       {(r.tradeIn.generationTiers || []).length ? <div className="deep-gen-table">
         {r.tradeIn.generationTiers.map((g, i) => <article key={i}>
           <strong>{g.label} <small>{g.generationRule || ""}</small></strong>
-          <span>{(g.amountsByPlanTier || []).map((a) => a === null || a === undefined ? "미확인" : money(a)).join(" / ")} <small>(H/M/L)</small></span>
+          <span>{(g.amountsByPlanTier || []).map((a, i) => a === null || a === undefined ? tierCell(r, (r.planTiers || [])[i] || { label: ["High", "Mid", "Low"][i] }).text : money(a)).join(" / ")} <small>(H/M/L)</small></span>
           <small>{(g.eligibleDevices || []).length}종: {(g.eligibleDevices || []).slice(0, 12).join(", ")}{(g.eligibleDevices || []).length > 12 ? ` 외 ${g.eligibleDevices.length - 12}종` : ""}</small>
         </article>)}
       </div> : <p className="deep-note">세대 티어: 미확인</p>}

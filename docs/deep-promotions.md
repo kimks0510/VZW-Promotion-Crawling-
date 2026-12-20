@@ -115,7 +115,7 @@ rendering, and — when `jsonschema` is available — full validation against
   Port 분리는 존재하지 않음. NEW Port = NEW Non-Port 동일 금액으로 표기.
   Port 가치는 요금제 레벨 $15/mo switch discount (BYOD+ 레코드로 수집).
 - **T-Mobile**: 현행 요금제는 T-Mix (Loaded $95/More $75/Standard $55).
-  약관 임계값으로 Mid/Low 자격 판정 (자격없음 ≠ 미확인), Picks 별도 기록,
+  약관 임계값으로 Mid/Low 적용 여부 판정 (미적용 ≠ 미확인), Picks 별도 기록,
   라인액션 약관 파싱, trade-in 앵커 구조화 (세대 컷 날조 안 함).
 - **CRM/후속/Line Charge**: 비공개라 공개 수집 불가. 대신 내부 캘린더
   import: `public/data/internal-calendar.csv|json`에 파일을 넣으면 병합됨
@@ -125,8 +125,8 @@ rendering, and — when `jsonschema` is available — full validation against
 ## Exhaust integration (2026-12-19 investigations)
 
 - **Tier status** is explicit per record (`legacy.tierStatus` +
-  `unknownFields` suffixes): `filled` / `ineligible` (자격없음) /
-  `not_applicable` (해당없음: Verizon SIMPLE, T-Mobile
+  `unknownFields` suffixes): `filled` / `ineligible` (미적용: 약관 임계값 미충족 또는 해당 엔티티 미적용, 사유는 unknownFields 접미사로 구분) /
+  `not_applicable` (해당 없음: Verizon SIMPLE, T-Mobile
   wearable/accessory, ETC) / `unknown` (미확인). Coverage denominators
   exclude not_applicable; status counts ride in
   `deep-promotions-status.json`.
