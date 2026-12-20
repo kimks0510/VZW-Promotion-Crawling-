@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, Check, Clock3, Database, ExternalLink, Search, ShieldCheck } from "lucide-react";
+import { findPlan, tierEconomics } from "./plans.jsx";
 
 // Deep-data dashboard: renders schema-conforming deep promotion records
 // (public/data/*-deep-promotions*.json, mirrored under
@@ -114,7 +115,7 @@ function periodText(r) {
 // Carrier selection is owned by App (header switch + snapshot views share
 // it); DeepView is controlled so header/body/cards/coverage/model groups
 // always show the same carrier.
-export function DeepView({ deep, status, lang, carrier, onCarrierChange }) {
+export function DeepView({ deep, status, catalog, lang, carrier, onCarrierChange }) {
   const [category, setCategory] = useState("All");
   const [brand, setBrand] = useState("All");
   const [query, setQuery] = useState("");
@@ -222,12 +223,12 @@ export function DeepView({ deep, status, lang, carrier, onCarrierChange }) {
           {!byModel.length && <p className="empty">조건에 맞는 프로모션이 없습니다.</p>}
         </div>
       </div>
-      <DeepDetail record={selected} carrier={carrier} />
+      <DeepDetail record={selected} carrier={carrier} catalog={catalog} />
     </section>
   </>;
 }
 
-function DeepDetail({ record: r, carrier }) {
+function DeepDetail({ record: r, carrier, catalog }) {
   if (!r) return <aside className="evidence-pane empty-evidence">프로모션을 선택하면 딥 상세가 표시됩니다.</aside>;
   const legacy = r.legacy || {};
   const feeEntries = Object.entries(legacy).filter(([k, v]) => /fee|charge/i.test(k) && v !== null && typeof v !== "object");
@@ -244,7 +245,7 @@ function DeepDetail({ record: r, carrier }) {
       {(() => { const matched = (r.matchedPlans || []).length ? r.matchedPlans
         : (r.planTiers || []).filter((t) => t.credit != null || t.monthly != null)
             .map((t) => ({ name: (t.planNames || []).join(", "), tier: t.label }));
-        return matched.length ? <ul className="deep-notes">{matched.map((m, i) => <li key={i}><b>{m.name}</b>{m.tier ? ` (${m.tier})` : ""}{m.status && m.status !== "current" ? ` [${m.status}]` : ""}{m.requirement && m.requirement !== m.name ? ` — ${m.requirement}` : ""}{m.planIds?.length ? ` · planId ${m.planIds.join(", ")}` : ""}</li>)}</ul>
+        return matched.length ? <ul className="deep-notes">{matched.map((m, i) => { const plan = findPlan(catalog, carrier, m.name); return <li key={i}><b>{m.name}</b>{m.tier ? ` (${m.tier})` : ""}{m.status && m.status !== "current" ? ` [${m.status}]` : ""}{plan?.monthlyPrice != null ? ` · ${money(plan.monthlyPrice)}/mo (1회선 AutoPay)` : ""}{plan?.differentiator ? <><br /><small>{plan.differentiator}</small></> : ""}{m.requirement && m.requirement !== m.name ? ` — ${m.requirement}` : ""}{m.planIds?.length ? ` · planId ${m.planIds.join(", ")}` : ""}</li>; })}</ul>
           : <p className="deep-note">요금제 조건 없는 혜택 (요금제 무관)</p>; })()}
     </section>
 
@@ -259,6 +260,20 @@ function DeepDetail({ record: r, carrier }) {
       {(r.planTiers || []).filter((t) => t.credit == null && t.monthly !== 0).map((t) => <p key={t.label} className="deep-note deep-tier-reason"><b>{t.label} {tierCell(r, t).text}</b> — {tierCell(r, t).reason}</p>)}
       </> : <p className="deep-note"><b>{noTierCell(r).text}</b> — {noTierCell(r).reason}</p>}
     </section>
+
+    {(r.planTiers || []).length > 0 && <section className="deep-section"><h3>순경제성 (요금제+기기, 1회선 AutoPay)</h3>
+      <div className="deep-econ-table">
+        {tierEconomics(r, catalog, carrier).map((e) => <article key={e.label}>
+          <span>{e.label} · {e.planName || "미확인"}</span>
+          <strong>{e.totalMonthly != null ? `${money(e.totalMonthly, 2)}/mo 총부담` : "총부담 미확인"}</strong>
+          <small>요금제 {e.planMonthly != null ? `${money(e.planMonthly)}/mo` : "미확인"} + 기기 {e.deviceMonthly != null ? `${money(e.deviceMonthly, 2)}/mo` : "미확인"}
+            {e.creditTotal != null ? ` · 크레딧 ${money(e.creditTotal)}${e.monthlyCredit != null ? ` (${money(e.monthlyCredit, 2)}/mo × ${e.termMonths}개월)` : ""}` : ""}
+            {e.totalCostTerm != null ? ` · 기간 총비용 ${money(e.totalCostTerm, 2)}` : ""}
+            {e.vsLow ? ` · Low 대비 요금제 +${money(e.vsLow.planDeltaMonthly)}/mo (기간 +${money(e.vsLow.planDeltaTerm)}), 크레딧 이득 +${money(e.vsLow.creditGain)}, 순차이 ${e.vsLow.netDeltaTerm >= 0 ? "+" : ""}${money(e.vsLow.netDeltaTerm)}` : ""}</small>
+        </article>)}
+      </div>
+      <p className="deep-note">순차이 양수 = Low 대비 기간 동안 더 내는 요금제가 추가 크레딧보다 큼. 세금·수수료 별도.</p>
+    </section>}
 
     <dl className="evidence-facts">
       <div><dt>라인액션</dt><dd>{r.lineActions.map((a) => LINE_LABELS[a] || a).join(" · ")}{r.lineActionRaw ? ` (${r.lineActionRaw})` : ""}</dd></div>

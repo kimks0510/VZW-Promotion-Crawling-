@@ -12,6 +12,7 @@ import {
 } from "recharts";
 import "./styles.css";
 import { DeepView } from "./deep.jsx";
+import { HolisticPlansView } from "./plans.jsx";
 
 const brands = ["All", "Samsung", "Apple", "Google", "Motorola", "Multi-brand"];
 const brandOrder = { Samsung: 0, Apple: 1, Google: 2, Motorola: 3, "Multi-brand": 4 };
@@ -244,6 +245,7 @@ function App() {
   const [sortMode, setSortMode] = useState("manufacturer");
   const [deep, setDeep] = useState(null);
   const [deepStatus, setDeepStatus] = useState(null);
+  const [planCatalog, setPlanCatalog] = useState(null);
   const ui = localeCopy[lang];
 
   // GitHub Pages serves index.html with Cache-Control: max-age=600, so a
@@ -283,6 +285,8 @@ function App() {
     Promise.all([fetchDeep("verizon-deep-promotions.json"), fetchDeep("tmobile-deep-promotions.json"), fetchDeep("att-deep-promotions.json")])
       .then(([v, t, a]) => setDeep({ Verizon: v, "T-Mobile": t, "AT&T": a }));
     fetchDeep("deep-promotions-status.json").then(setDeepStatus);
+    // Mirror first: it is the copy the daily workflow commit persists.
+    fetch("./downloads/deep-promotions/plan-catalog.json").then((r) => r.ok ? r.json() : fetchDeep("plan-catalog.json")).then(setPlanCatalog).catch(() => null);
     fetch("./data/collection-status.json").then((response) => response.ok ? response.json() : null).then(setCollection).catch(() => setCollection(null));
     fetch("./data/history.json").then((response) => response.json()).then(setHistory);
     fetch("./data/scenario-results.json").then((response) => response.ok ? response.json() : null).then(setScenarios).catch(() => setScenarios(null));
@@ -383,7 +387,7 @@ function App() {
         </div>
       </section>
 
-      {tab === "deep" && <DeepView deep={deep} status={deepStatus} lang={lang} carrier={carrier} onCarrierChange={(next) => changeCarrier(next, "deep")} />}
+      {tab === "deep" && <DeepView deep={deep} status={deepStatus} catalog={planCatalog} lang={lang} carrier={carrier} onCarrierChange={(next) => changeCarrier(next, "deep")} />}
       {tab === "market" && <MarketOverview verizonData={verizonData} attData={attData} tmobileData={tmobileData} setCarrier={(next) => changeCarrier(next, "overview")} lang={lang} />}
 
       {tab === "overview" && <section className="market-strip">
@@ -396,7 +400,7 @@ function App() {
 
       {tab === "overview" && <CollectionTrendOverview carrier={carrier} history={carrier === "AT&T" ? attHistory : carrier === "T-Mobile" ? tmobileHistory : history} collection={carrier === "Verizon" ? collection : null} onOpenMatrix={() => setTab("matrix")} lang={lang} />}
       {tab === "matrix" && <PromotionView carrier={carrier} data={data} offers={offers} scenarios={carrier === "Verizon" ? scenarios : null} gridOffers={currentEvidence} brand={brand} setBrand={setBrand} mechanic={mechanic} setMechanic={setMechanic} noTrade={noTrade} setNoTrade={setNoTrade} selected={selected} setSelected={setSelected} collection={carrier === "Verizon" ? collection : null} lang={lang} sortMode={sortMode} setSortMode={setSortMode} />}
-      {tab === "plans" && (carrier === "Verizon" ? <PlansView plans={data.plans} lang={lang} /> : <CarrierPlansView carrier={carrier} lang={lang} />)}
+      {tab === "plans" && <HolisticPlansView catalog={planCatalog} deep={deep} carrier={carrier} lang={lang} />}
       {tab === "sources" && <SourcesView targets={data.targets} promotions={data.promotions} collection={carrier === "Verizon" ? collection : null} gridOffers={currentEvidence} carrier={carrier} lang={lang} />}
     </main>
   </div>;

@@ -34,6 +34,7 @@ from vzw_promo_tracker.deep_promotions import (  # noqa: E402
     validate_envelope, verizon_records,
 )
 from vzw_promo_tracker import internal_calendar, verizon_prospect  # noqa: E402
+from vzw_promo_tracker.plan_economics import attach_plan_economics  # noqa: E402
 
 DATA = ROOT / "public" / "data"
 REPORTS = ROOT / "public" / "reports" / "deep"
@@ -51,6 +52,7 @@ DEEP_FILES = [
     "att-deep-promotions.json",
     "deep-promotions-status.json",
     "deep-promotions-history.json",
+    "plan-catalog.json",
 ]
 FLAGSHIP_MODELS = {
     "Verizon": ["Galaxy S26 Ultra", "Galaxy S26+", "Galaxy S26",
@@ -126,6 +128,8 @@ def collect_verizon(date: str, status: dict, history: dict) -> None:
     attach_matched_plans(records)
     entities = group_entities(records)
     attach_matched_plans(entities)
+    attach_plan_economics(records)
+    attach_plan_economics(entities)
     attach_observed_period(entities, history)
     label = "Verizon 공개 Grid API allPromotions 전 모델"
     by_model_env = envelope(
@@ -177,6 +181,7 @@ def collect_legacy(carrier: str, snapshot_name: str, out_name: str,
     attach_observed_period(records, history)
     merge_internal(records, snap_date, status)
     attach_matched_plans(records)
+    attach_plan_economics(records)
     label = f"{carrier} 공개 스냅샷 ({snapshot_name}, {snap_date} 기준)"
     env = envelope(carrier, snap_date, label, records,
                    counting="by-model: one record per model x promotion",
