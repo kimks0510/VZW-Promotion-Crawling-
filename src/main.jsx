@@ -246,6 +246,27 @@ function App() {
   const [deepStatus, setDeepStatus] = useState(null);
   const ui = localeCopy[lang];
 
+  // GitHub Pages serves index.html with Cache-Control: max-age=600, so a
+  // tab opened around a deploy can keep running the previous bundle (old
+  // carrier-switch behavior) even after a hard refresh hits the CDN cache.
+  // Poll the deployed index for a new hashed bundle and reload once onto it.
+  useEffect(() => {
+    const current = document.querySelector('script[src*="assets/index-"]')?.getAttribute("src") || "";
+    const check = () => fetch(`./index.html?ts=${Date.now()}`, { cache: "no-store" })
+      .then((r) => r.ok ? r.text() : "")
+      .then((html) => {
+        const next = html.match(/assets\/index-[^"]+\.js/)?.[0];
+        if (next && current && !current.includes(next)
+            && sessionStorage.getItem("vzw-bundle-reload") !== next) {
+          sessionStorage.setItem("vzw-bundle-reload", next);
+          window.location.reload();
+        }
+      }).catch(() => {});
+    const timer = setInterval(check, 60000);
+    const kickoff = setTimeout(check, 5000);
+    return () => { clearInterval(timer); clearTimeout(kickoff); };
+  }, []);
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.lang = lang;
@@ -290,7 +311,7 @@ function App() {
     if (!nextData) return;
     setCarrier(nextCarrier); setSelected(nextData.promotions[0]);
     setBrand("All"); setMechanic("All"); setQuery(""); setNoTrade(false);
-    setTab(nextTab || (tab === "market" ? "overview" : tab));
+    setTab((prev) => nextTab || (prev === "market" ? "overview" : prev));
   };
 
   const resetHome = () => {

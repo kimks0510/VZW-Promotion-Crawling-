@@ -150,7 +150,19 @@ export function DeepView({ deep, status, lang, carrier, onCarrierChange }) {
   const catCounts = Object.fromEntries(CATEGORIES.map((c) => [c, records.filter((r) => r.category === c).length]));
   const stale = payload?.meta?.stale;
   const statusKey = { Verizon: "verizon", "T-Mobile": "tmobile", "AT&T": "at&t" }[carrier];
-  const cov = status?.[statusKey]?.coverage || status?.[statusKey]?.coverageEntities;
+  // Fall back to coverage computed from the records themselves when the
+  // status file is stale/missing a carrier, instead of showing 미확인.
+  const cov = status?.[statusKey]?.coverage || status?.[statusKey]?.coverageEntities || (records.length ? {
+    records: records.length,
+    planTierCreditFilled: Object.fromEntries(["high", "mid", "low"].map((k) => [k,
+      records.filter((r) => (r.planTiers || []).some((t) => t.label?.toLowerCase() === k && t.credit != null)).length])),
+    generationTiersFilled: records.filter((r) => r.tradeIn?.generationTiers?.length).length,
+    lineActionKnown: records.filter((r) => (r.lineActions || []).some((a) => a !== "UNKNOWN")).length,
+    portSplitKnown: records.filter((r) => (r.lineActions || []).some((a) => /PORT/.test(a))).length,
+    crmFilled: records.filter((r) => r.crm).length,
+    followUpFilled: records.filter((r) => r.followUp).length,
+    lineChargeFilled: records.filter((r) => r.lineCharge != null).length,
+  } : null);
 
   if (!deep) return <div className="overview-loading">딥 데이터 로딩 중…</div>;
   if (!payload) return <div className="overview-loading">{carrier} 딥 데이터 파일이 아직 없습니다 (다음 수집 후 표시).</div>;
