@@ -13,6 +13,7 @@ import {
 import "./styles.css";
 import { DeepView } from "./deep.jsx";
 import { HolisticPlansView } from "./plans.jsx";
+import { MrcCompareView } from "./compare.jsx";
 
 const brands = ["All", "Samsung", "Apple", "Google", "Motorola", "Multi-brand"];
 const brandOrder = { Samsung: 0, Apple: 1, Google: 2, Motorola: 3, "Multi-brand": 4 };
@@ -365,6 +366,7 @@ function App() {
       </button>
       <nav className="primary-nav">
         <button className={tab === "deep" ? "active" : ""} onClick={() => setTab("deep")}><Database size={15} /> 딥 프로모션</button>
+        <button className={tab === "compare" ? "active" : ""} onClick={() => setTab("compare")}><Table2 size={15} /> MRC 비교</button>
         <button className={tab === "market" ? "active" : ""} onClick={() => setTab("market")}><Globe2 size={15} /> {ui.market}</button>
         <button className={tab === "overview" ? "active" : ""} onClick={() => setTab("overview")}><Home size={15} /> {ui.overview}</button>
         <button className={tab === "matrix" ? "active" : ""} onClick={() => setTab("matrix")}><Table2 size={15} /> {ui.matrix}</button>
@@ -388,6 +390,7 @@ function App() {
       </section>
 
       {tab === "deep" && <DeepView deep={deep} status={deepStatus} catalog={planCatalog} lang={lang} carrier={carrier} onCarrierChange={(next) => changeCarrier(next, "deep")} />}
+      {tab === "compare" && <MrcCompareView deep={deep} catalog={planCatalog} carrier={carrier} onCarrierChange={(next) => changeCarrier(next, "compare")} />}
       {tab === "market" && <MarketOverview verizonData={verizonData} attData={attData} tmobileData={tmobileData} setCarrier={(next) => changeCarrier(next, "overview")} lang={lang} />}
 
       {tab === "overview" && <section className="market-strip">
