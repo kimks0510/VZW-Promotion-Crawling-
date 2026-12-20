@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, Check, Clock3, Database, ExternalLink, Search, ShieldCheck } from "lucide-react";
 
 // Deep-data dashboard: renders schema-conforming deep promotion records
@@ -111,12 +111,18 @@ function periodText(r) {
   return `${p.firstSeenDate} ~ ${end} (관측)${p.seeded ? " · seeded" : ""}`;
 }
 
-export function DeepView({ deep, status, lang }) {
-  const [carrier, setCarrier] = useState("Verizon");
+// Carrier selection is owned by App (header switch + snapshot views share
+// it); DeepView is controlled so header/body/cards/coverage/model groups
+// always show the same carrier.
+export function DeepView({ deep, status, lang, carrier, onCarrierChange }) {
   const [category, setCategory] = useState("All");
   const [brand, setBrand] = useState("All");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(null);
+
+  useEffect(() => {
+    setSelected(null); setCategory("All"); setBrand("All"); setQuery("");
+  }, [carrier]);
 
   const payload = deep?.[carrier];
   const records = payload?.promotions || [];
@@ -143,8 +149,8 @@ export function DeepView({ deep, status, lang }) {
 
   const catCounts = Object.fromEntries(CATEGORIES.map((c) => [c, records.filter((r) => r.category === c).length]));
   const stale = payload?.meta?.stale;
-  const cov = status?.[carrier === "AT&T" ? "at&t" : carrier.toLowerCase()]?.coverage
-    || status?.[carrier.toLowerCase()]?.coverageEntities;
+  const statusKey = { Verizon: "verizon", "T-Mobile": "tmobile", "AT&T": "at&t" }[carrier];
+  const cov = status?.[statusKey]?.coverage || status?.[statusKey]?.coverageEntities;
 
   if (!deep) return <div className="overview-loading">딥 데이터 로딩 중…</div>;
   if (!payload) return <div className="overview-loading">{carrier} 딥 데이터 파일이 아직 없습니다 (다음 수집 후 표시).</div>;
@@ -154,7 +160,7 @@ export function DeepView({ deep, status, lang }) {
       {CARRIERS.map((c) => {
         const p = deep[c];
         const recs = p?.promotions || [];
-        return <button key={c} className={`deep-carrier-card ${carrier === c ? "active" : ""}`} onClick={() => { setCarrier(c); setSelected(null); setCategory("All"); setBrand("All"); }}>
+        return <button key={c} className={`deep-carrier-card ${carrier === c ? "active" : ""}`} onClick={() => onCarrierChange(c)}>
           <strong>{c}</strong>
           <span>{p ? `${p.meta?.snapshotDate || "미확인"} 수집` : "데이터 없음"}{p?.meta?.stale && <em className="stale-badge">STALE 보존본</em>}</span>
           <small>{CATEGORIES.map((cat) => `${cat} ${recs.filter((r) => r.category === cat).length}`).join(" · ")}</small>
