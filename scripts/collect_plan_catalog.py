@@ -10,8 +10,10 @@ Failure-isolated; hooked from update_history.py like deep collection.
 """
 import hashlib
 import json
+import os
 import re
 import shutil
+import subprocess
 import sys
 import urllib.request
 from datetime import datetime, timezone
@@ -121,8 +123,33 @@ def main():
                        encoding="utf-8")
     MIRROR.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(CATALOG, MIRROR / "plan-catalog.json")
+    stage_for_workflow_commit()
     print(f"plan catalog checked {date}; changes: {changes or 'none'}")
     return 0
+
+
+def stage_for_workflow_commit() -> None:
+    """Stage both catalog copies when running in GitHub Actions.
+
+    The workflow commit step's explicit `git add public/data/...` list
+    predates plan-catalog.json and the GitHub App cannot edit
+    .github/workflows/*, so the data copy was left as an unstaged
+    tracked change and the step's `git pull --rebase` died with
+    "cannot pull with rebase: You have unstaged changes" (exit 128),
+    discarding the whole day's collection. Staging here puts the data
+    copy into the bot commit and leaves the tree clean for the rebase.
+    Failure-isolated: a staging failure only logs, never kills the job.
+    """
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    try:
+        subprocess.run(
+            ["git", "add", str(CATALOG.relative_to(ROOT)),
+             str((MIRROR / "plan-catalog.json").relative_to(ROOT))],
+            cwd=ROOT, check=True, capture_output=True, text=True)
+        print("plan catalog staged for workflow commit")
+    except Exception as exc:
+        print(f"plan catalog staging FAILED ({exc}); continuing.")
 
 
 if __name__ == "__main__":
