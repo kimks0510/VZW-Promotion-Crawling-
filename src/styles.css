@@ -369,7 +369,8 @@ footer { display: flex; gap: 7px; color: #8b95a1; font-size: 10px; line-height: 
 .deep-tier-chip{border:0;border-radius:7px;padding:7px 6px;display:grid;gap:1px;justify-items:center;text-align:center;cursor:pointer;font-family:inherit}
 .deep-tier-chip b{font-size:9px;font-weight:800;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .deep-tier-chip strong{font-size:13px;line-height:1.15}
-.deep-tier-chip small{font-size:9px;opacity:.85;white-space:nowrap}
+.deep-tier-chip strong.chip-total{font-size:17px;font-weight:900;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+.deep-tier-chip small{font-size:9px;opacity:.85;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .deep-tier-chip.free{color:#18864b;background:#e9f9f0}.deep-tier-chip.paid{color:#c40000;background:#fff0f0}
 .deep-tier-chip.ineligible{color:#8a6200;background:#fff8e6}.deep-tier-chip.na,.deep-tier-chip.unknown{color:#6b7684;background:#f2f4f6}
 .deep-tier-chip.open{outline:2px solid #3182f6;outline-offset:-2px}
@@ -380,4 +381,4 @@ footer { display: flex; gap: 7px; color: #8b95a1; font-size: 10px; line-height: 
 .deep-tier-briefing .brief-head{font-weight:800;color:#191f28}
 [data-theme="dark"] .deep-tier-briefing{background:#20262e;border-color:#2a3038}
 [data-theme="dark"] .deep-tier-briefing .brief-head{color:#f2f4f6}
-@media(max-width:640px){.deep-period{display:none}.deep-tier-chip strong{font-size:12px}}
+@media(max-width:640px){.deep-period{display:none}.deep-tier-chip strong{font-size:12px}.deep-tier-chip strong.chip-total{font-size:15px}.deep-tier-chip{padding:7px 3px}.deep-tier-chip small{font-size:8.5px}}

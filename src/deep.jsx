@@ -257,9 +257,15 @@ export function DeepView({ deep, status, catalog, lang, carrier, onCarrierChange
                         title={`${t.label} (${(t.planNames || []).join(", ") || "요금제명 미확인"}): ${cell.reason}`}
                         onClick={() => { setSelected(r); setExpandedTier(expandedTier === key ? null : key); }}>
                         <b>{t.label[0]} · {shortPlanName((t.planNames || [])[0])}</b>
-                        <strong>{cell.text}</strong>
-                        <small>{e?.planMonthly != null ? `요금제 ${money(e.planMonthly)}/mo` : "요금제 미확인"}</small>
-                        <small>{e?.totalMonthly != null ? `총 ${money(e.totalMonthly, 2)}/mo` : e?.deviceMonthly != null ? `기기 ${money(e.deviceMonthly, 2)}/mo` : "총부담 미확인"}</small>
+                        {e?.totalMonthly != null ? <>
+                          <strong className="chip-total">총 {money(e.totalMonthly, 2)}/mo</strong>
+                          <small>요금제 {money(e.planMonthly)} + 기기 {money(e.deviceMonthly, 2)}</small>
+                          <small>{cell.text === "ON US" ? "기기 ON US" : `크레딧 ${cell.text}`}</small>
+                        </> : <>
+                          <strong>{cell.text}</strong>
+                          <small>{e?.planMonthly != null ? `요금제 ${money(e.planMonthly)}/mo` : "요금제 미확인"}</small>
+                          <small>{e?.deviceMonthly != null ? `기기 ${money(e.deviceMonthly, 2)}/mo · 총부담 미확인` : "총부담 미확인"}</small>
+                        </>}
                       </button>; })}
                   </div> : (() => { const cell = noTierCell(r); return <div className="deep-tier-chips"><span className={`deep-tier-chip ${cell.cls} deep-no-tier`} title={cell.reason}><strong>{cell.text}</strong><small>{cell.reason}</small></span></div>; })()}
                   {openTier && <div className="deep-tier-briefing">
