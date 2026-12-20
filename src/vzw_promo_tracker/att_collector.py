@@ -189,11 +189,17 @@ PLAN_TIER_MAP = {"premium": "high", "elite": "high", "extra": "mid", "value": "l
 #   "Up to $1,900 off ... AT&T Premium 2.0 plan or higher"        (credit first)
 #   "AT&T Value 2.0 plan are eligible for max credit of up to $500" (plan first)
 #   "must activate and maintain AT&T Extra 2.0 or higher"          (no credit stated)
+# "or higher" is optional: tier sentences also read "...with activation
+# on AT&T Extra 2.0 plan (starting at $80/mo..." (no "or higher"), which
+# the earlier pattern silently dropped, leaving Mid/Low unmatched.
 CREDIT_BEFORE_PLAN = re.compile(
-    r"Up to \$([0-9,]+(?:\.\d{2})?) off[^.]*?AT&T ([A-Za-z]+) 2\.0(?: plan)? or higher", re.I,
+    r"Up to \$([0-9,]+(?:\.\d{2})?) off[^.]*?AT&T ([A-Za-z]+) 2\.0(?: plan)?(?: or higher)?(?=[\s(.,;]|$)", re.I,
 )
 CREDIT_AFTER_PLAN = re.compile(
-    r"AT&T ([A-Za-z]+) 2\.0 plan[^.]{0,180}?up to \$([0-9,]+(?:\.\d{2})?)", re.I,
+    r"AT&T ([A-Za-z]+) 2\.0(?: plan)?[^.]{0,180}?(?:up to|max credit of(?: up to)?) \$([0-9,]+(?:\.\d{2})?)", re.I,
+)
+ELIGIBLE_UNLIMITED_FROM = re.compile(
+    r"eligible postpaid unlimited voice & data plan starting at \$(\d+)/mo", re.I,
 )
 BARE_PLAN_OR_HIGHER = re.compile(r"AT&T ([A-Za-z]+) 2\.0(?: plan)? or higher", re.I)
 
@@ -236,6 +242,13 @@ def apply_detail_terms(offer: dict, detail_text: str) -> None:
 
     if matched_plans:
         offer["plan"] = "; ".join(matched_plans)
+    elif (m := ELIGIBLE_UNLIMITED_FROM.search(detail_text)):
+        # No per-tier credit split stated, but the matched-plan floor is:
+        # eligible unlimited starting at the Value 2.0 price point. Keep
+        # that requirement instead of a bare "eligible unlimited" so the
+        # offer's plan matching is never blank; tier amounts stay unknown.
+        offer["plan"] = (f"Eligible unlimited plan starting at ${m.group(1)}/mo "
+                         f"(AT&T Value 2.0 price point)")
 
     tiv_values = [int(value.replace(",", "")) for value in re.findall(
         r"(?:trade-in value|Trade-In value|TiV)[^$]{0,45}\$([0-9,]+)", detail_text, re.I

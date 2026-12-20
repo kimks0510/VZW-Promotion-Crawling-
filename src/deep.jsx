@@ -222,6 +222,14 @@ function DeepDetail({ record: r, carrier }) {
       <p>{r.benefitModel && norm(r.benefitModel) !== norm(r._model) ? `혜택 모델: ${r.benefitModel}` : ""} {r.benefitType ? `· ${r.benefitType}` : ""}</p>
     </div>
 
+    <section className="deep-section"><h3>매칭 요금제</h3>
+      {(() => { const matched = (r.matchedPlans || []).length ? r.matchedPlans
+        : (r.planTiers || []).filter((t) => t.credit != null || t.monthly != null)
+            .map((t) => ({ name: (t.planNames || []).join(", "), tier: t.label }));
+        return matched.length ? <ul className="deep-notes">{matched.map((m, i) => <li key={i}><b>{m.name}</b>{m.tier ? ` (${m.tier})` : ""}{m.requirement && m.requirement !== m.name ? ` — ${m.requirement}` : ""}{m.planIds?.length ? ` · planId ${m.planIds.join(", ")}` : ""}</li>)}</ul>
+          : <p className="deep-note">요금제 조건 없는 혜택 (요금제 무관)</p>; })()}
+    </section>
+
     <section className="deep-section"><h3>요금제 티어 (High/Mid/Low)</h3>
       {(r.planTiers || []).length ? <>
       <div className="deep-tier-table">

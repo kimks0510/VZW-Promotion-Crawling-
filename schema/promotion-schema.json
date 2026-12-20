@@ -528,6 +528,42 @@
     },
     "observedPeriod": {
      "$ref": "#/$defs/observedPeriod"
+    },
+    "matchedPlans": {
+     "default": [],
+     "description": "이 오퍼가 매칭되는 요금제(근거 있는 것만). 사다리 밖 요금제(Simplicity, 웨어러블 $15+/mo)도 포함하며, 요금제 조건 없는 ETC만 빈 배열.",
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "tier": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "requirement": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "planIds": {
+        "default": [],
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "type": "object"
+     },
+     "type": "array"
     }
    },
    "required": [

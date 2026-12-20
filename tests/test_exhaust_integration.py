@@ -9,7 +9,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from vzw_promo_tracker import att_collector, public_offers, verizon_prospect as vp
 from vzw_promo_tracker.deep_promotions import (
-    coverage, envelope, legacy_records, tier_status_of, validate_envelope,
+    attach_matched_plans, coverage, envelope, legacy_records,
+    matched_plans_of, tier_status_of, validate_envelope,
     verizon_records)
 from vzw_promo_tracker.tmobile_collector import detect_trade, parse_offer_detail
 
@@ -274,6 +275,37 @@ class SchemaTest(unittest.TestCase):
         except ImportError:
             self.skipTest("jsonschema not installed")
         jsonschema.validate(env, schema)
+
+
+class MatchedPlansTest(unittest.TestCase):
+    def test_simplicity_and_wearable_matching_not_blank(self):
+        simplicity = {"planTiers": [], "eligibilityNotes": ["Simplicity Plan required."],
+                      "unknownFields": ["planTiers(simplicity-outside-high-mid-low)"],
+                      "legacy": {"planIds": ["73293"]}}
+        self.assertEqual(matched_plans_of(simplicity)[0]["name"], "Simplicity Plan")
+        self.assertEqual(matched_plans_of(simplicity)[0]["planIds"], ["73293"])
+        wearable = {"planTiers": [{"tier": 1, "label": "High", "planNames": ["T-Mix Loaded"],
+                                   "credit": None, "monthly": None}],
+                    "eligibilityNotes": ["$15+/mo. plan w/AutoPay"],
+                    "unknownFields": ["planTiers(not_applicable-wearable-accessory)"],
+                    "legacy": {"plan": "$15+/mo. plan w/AutoPay"}}
+        self.assertIn("$15+", matched_plans_of(wearable)[0]["name"])
+
+    def test_att_tier_credit_derived_per_tier(self):
+        snap = {"meta": {"snapshotDate": "2026-01-01"}, "promotions": [{
+            "model": "Synthetic Phone", "mechanic": "Trade-in", "credit": 1200.0,
+            "monthly": 5.56, "retail": 1400.04, "term": 36, "tradeIn": True,
+            "plan": "Extra 2.0 or higher: up to $1,000 credit",
+            "tierLadder": {"high": 5.56, "mid": 11.11, "low": 25.0},
+            "headline": "$1,200 off", "rawText": "", "detailText": ""}]}
+        rec = legacy_records(snap, "AT&T")[0]
+        attach_matched_plans([rec])
+        credits = {t["label"]: t["credit"] for t in rec["planTiers"]}
+        self.assertEqual(credits["High"], 1200.0)
+        self.assertAlmostEqual(credits["Mid"], 1000.08, places=2)
+        self.assertAlmostEqual(credits["Low"], 500.04, places=2)
+        self.assertEqual([m["tier"] for m in rec["matchedPlans"]],
+                         ["High", "Mid", "Low"])
 
 
 if __name__ == "__main__":

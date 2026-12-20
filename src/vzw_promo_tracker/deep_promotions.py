@@ -104,7 +104,7 @@ def tier_status_of(rec: dict) -> dict:
     """Per-tier status: filled / ineligible / not_applicable / unknown.
 
     Structured copy in legacy.tierStatus; unknownFields suffixes carry
-    the same distinction for report rendering (자격없음/해당없음 vs 미확인).
+    the same distinction for report rendering (미적용/해당 없음 vs 미확인).
     """
     stored = (rec.get("legacy") or {}).get("tierStatus") or {}
     status = {}
@@ -120,6 +120,53 @@ def tier_status_of(rec: dict) -> dict:
         else:
             status[label] = "unknown"
     return status
+
+
+def matched_plans_of(rec: dict) -> list[dict]:
+    """Plans this offer provably matches, with the stated requirement.
+
+    Every device offer matches some plan(s); that matching must never be
+    blank just because the plan sits outside the High/Mid/Low ladder
+    (Verizon Simplicity, T-Mobile wearable $15+/mo) or because per-tier
+    amounts are unpublished (AT&T eligible-unlimited floor). Derived
+    only from collected evidence: filled tiers, planIds, the snapshot's
+    plan requirement text, and eligibility notes. ETC records with no
+    plan condition return [] (plan-agnostic, stated as such in the UI).
+    """
+    legacy = rec.get("legacy") or {}
+    notes = rec.get("eligibilityNotes") or []
+    unknown = rec.get("unknownFields") or []
+    requirement = next((n for n in notes if re.search(
+        r"plan required|\+/mo\.? plan|eligible .*plan", n, re.I)), None) \
+        or legacy.get("plan")
+    matched = []
+    for tier in rec.get("planTiers") or []:
+        if tier.get("credit") is not None or tier.get("monthly") is not None:
+            matched.append({
+                "name": ", ".join(tier.get("planNames") or []),
+                "tier": tier.get("label"),
+                "requirement": requirement,
+                "planIds": [str(p) for p in legacy.get("planIds") or []
+                            if VERIZON_PLAN_ID_TIER.get(str(p)) == tier.get("tier")],
+            })
+    if matched:
+        return matched
+    if any("simplicity" in u for u in unknown) or \
+            any("Simplicity" in n for n in notes):
+        return [{"name": "Simplicity Plan", "tier": None,
+                 "requirement": requirement or "Simplicity Plan required.",
+                 "planIds": [str(p) for p in legacy.get("planIds") or []]}]
+    if requirement:
+        # Wearable/accessory and eligible-plan offers: the requirement
+        # text itself is the matched-plan evidence.
+        return [{"name": requirement, "tier": None,
+                 "requirement": requirement, "planIds": []}]
+    return []
+
+
+def attach_matched_plans(records: list[dict]) -> None:
+    for rec in records:
+        rec["matchedPlans"] = matched_plans_of(rec)
 
 
 def _verizon_plan_tiers(promo: dict, credit, monthly, actions=()):
@@ -394,7 +441,7 @@ def _tmobile_tiers(promo: dict, unknown: list[str]) -> list[dict]:
 
     $95+ = Loaded only, $75+ = More+Loaded, $55+ = all three, same
     advertised amount for every qualifying tier. A tier below the
-    threshold is ineligible for that offer (자격없음), not 미확인 --
+    threshold is ineligible for that offer (미적용), not 미확인 --
     no reduced lower-tier amount is published. Picks are separate
     (pool grows with line count; Picks != tier).
     """
@@ -476,9 +523,20 @@ def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
             for tier, key in ((1, "high"), (2, "mid"), (3, "low")):
                 label, names = CARRIER_TIER_PLANS[carrier][tier]
                 monthly = ladder.get(key)
+                # Per-tier credit: the headline credit belongs to the
+                # advertised monthly only; a different tier monthly means
+                # a different (lower) credit, derived from retail.
+                if monthly is None:
+                    credit = None
+                elif monthly == promo.get("monthly"):
+                    credit = promo.get("credit")
+                elif promo.get("retail") is not None:
+                    credit = round(promo["retail"]
+                                   - monthly * (promo.get("term") or 36), 2)
+                else:
+                    credit = None
                 tiers.append({"tier": tier, "label": label, "planNames": names,
-                              "credit": promo.get("credit") if monthly is not None else None,
-                              "monthly": monthly})
+                              "credit": credit, "monthly": monthly})
                 if monthly is None:
                     unknown.append(f"planTiers.{label.lower()}")
         if is_wearable_accessory and carrier == "T-Mobile":
@@ -1024,7 +1082,7 @@ def _enrich_model(group, session, vp, stats, device_map_cache) -> None:
                                 "373-device-class UPG T/I entity")
                         else:
                             # No older entity/device publicly: classify
-                            # ineligible (자격없음), Medium confidence --
+                            # ineligible (미적용), Medium confidence --
                             # absence of evidence, stated as such.
                             rec["eligibilityNotes"].append(
                                 "UPG trade-in: only newer-generation "

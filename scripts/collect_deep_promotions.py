@@ -28,7 +28,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from vzw_promo_tracker.deep_promotions import (  # noqa: E402
     VERIZON_GRID_URL, attach_observed_period, coverage, empty_history,
-    enrich_verizon, envelope, fetch_json, group_entities, legacy_records,
+    attach_matched_plans, enrich_verizon, envelope, fetch_json,
+    group_entities, legacy_records,
     render_report, summarize, update_observed_history, utc_today,
     validate_envelope, verizon_records,
 )
@@ -122,6 +123,7 @@ def collect_verizon(date: str, status: dict, history: dict) -> None:
     update_observed_history(history, "Verizon", records, date, collection_ok=True)
     merge_internal(records, date, status)
     attach_observed_period(records, history)
+    attach_matched_plans(records)
     entities = group_entities(records)
     attach_observed_period(entities, history)
     label = "Verizon 공개 Grid API allPromotions 전 모델"
@@ -172,6 +174,7 @@ def collect_legacy(carrier: str, snapshot_name: str, out_name: str,
     update_observed_history(history, carrier, records, snap_date,
                             collection_ok=not stale, stale_source=stale)
     attach_observed_period(records, history)
+    attach_matched_plans(records)
     merge_internal(records, snap_date, status)
     label = f"{carrier} 공개 스냅샷 ({snapshot_name}, {snap_date} 기준)"
     env = envelope(carrier, snap_date, label, records,
