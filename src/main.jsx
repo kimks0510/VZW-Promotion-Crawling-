@@ -11,6 +11,7 @@ import {
   Tooltip, XAxis, YAxis
 } from "recharts";
 import "./styles.css";
+import { DeepView } from "./deep.jsx";
 
 const brands = ["All", "Samsung", "Apple", "Google", "Motorola", "Multi-brand"];
 const brandOrder = { Samsung: 0, Apple: 1, Google: 2, Motorola: 3, "Multi-brand": 4 };
@@ -231,7 +232,7 @@ function App() {
   const [tmobileEvidence, setTmobileEvidence] = useState(null);
   const [attHistory, setAttHistory] = useState(null);
   const [tmobileHistory, setTmobileHistory] = useState(null);
-  const [tab, setTab] = useState("market");
+  const [tab, setTab] = useState("deep");
   const [brand, setBrand] = useState("All");
   const [mechanic, setMechanic] = useState("All");
   const [query, setQuery] = useState("");
@@ -242,6 +243,8 @@ function App() {
   const [scenarios, setScenarios] = useState(null);
   const [gridOffers, setGridOffers] = useState(null);
   const [sortMode, setSortMode] = useState("manufacturer");
+  const [deep, setDeep] = useState(null);
+  const [deepStatus, setDeepStatus] = useState(null);
   const ui = localeCopy[lang];
 
   useEffect(() => {
@@ -257,6 +260,10 @@ function App() {
       setData(payload);
       setSelected(payload.promotions[0]);
     });
+    const fetchDeep = (name) => fetch(`./data/${name}`).then((r) => r.ok ? r.json() : fetch(`./downloads/deep-promotions/${name}`).then((r2) => r2.ok ? r2.json() : null)).catch(() => null);
+    Promise.all([fetchDeep("verizon-deep-promotions.json"), fetchDeep("tmobile-deep-promotions.json"), fetchDeep("att-deep-promotions.json")])
+      .then(([v, t, a]) => setDeep({ Verizon: v, "T-Mobile": t, "AT&T": a }));
+    fetchDeep("deep-promotions-status.json").then(setDeepStatus);
     fetch("./data/collection-status.json").then((response) => response.ok ? response.json() : null).then(setCollection).catch(() => setCollection(null));
     fetch("./data/history.json").then((response) => response.json()).then(setHistory);
     fetch("./data/scenario-results.json").then((response) => response.ok ? response.json() : null).then(setScenarios).catch(() => setScenarios(null));
@@ -326,6 +333,7 @@ function App() {
         <span className="brand-mark"><Radar size={17} strokeWidth={2.4} /></span><span>Promotion Radar</span>
       </button>
       <nav className="primary-nav">
+        <button className={tab === "deep" ? "active" : ""} onClick={() => setTab("deep")}><Database size={15} /> 딥 프로모션</button>
         <button className={tab === "market" ? "active" : ""} onClick={() => setTab("market")}><Globe2 size={15} /> {ui.market}</button>
         <button className={tab === "overview" ? "active" : ""} onClick={() => setTab("overview")}><Home size={15} /> {ui.overview}</button>
         <button className={tab === "matrix" ? "active" : ""} onClick={() => setTab("matrix")}><Table2 size={15} /> {ui.matrix}</button>
@@ -348,6 +356,7 @@ function App() {
         </div>
       </section>
 
+      {tab === "deep" && <DeepView deep={deep} status={deepStatus} lang={lang} />}
       {tab === "market" && <MarketOverview verizonData={verizonData} attData={attData} tmobileData={tmobileData} setCarrier={changeCarrier} lang={lang} />}
 
       {tab === "overview" && <section className="market-strip">
