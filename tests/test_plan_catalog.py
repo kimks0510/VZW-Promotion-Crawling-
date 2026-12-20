@@ -41,3 +41,21 @@ def test_price_extract_and_anomaly_guard():
     assert changes == [] and cat["carriers"]["AT&T"]["plans"][0]["monthlyPrice"] == 110
     cat, changes = update_catalog(cat, {"AT&T": None}, "2026-12-21")
     assert cat["carriers"]["AT&T"]["stale"] is True
+
+def test_stage_for_workflow_commit():
+    # Regression: unstaged plan-catalog.json broke the workflow commit
+    # step's git pull --rebase (exit 128), discarding the day's collection.
+    import os
+    from unittest import mock
+    import collect_plan_catalog as cpc
+    with mock.patch.dict(os.environ, {}, clear=True), \
+         mock.patch.object(cpc.subprocess, "run") as run:
+        cpc.stage_for_workflow_commit()
+        run.assert_not_called()  # local run: no staging
+    with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), \
+         mock.patch.object(cpc.subprocess, "run") as run:
+        cpc.stage_for_workflow_commit()
+        args = run.call_args[0][0]
+        assert args[:2] == ["git", "add"]
+        assert "public/data/plan-catalog.json" in args
+        assert "public/downloads/deep-promotions/plan-catalog.json" in args
