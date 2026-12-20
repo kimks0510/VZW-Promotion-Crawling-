@@ -224,7 +224,6 @@ function App() {
   const [carrier, setCarrier] = useState("Verizon");
   const [lang, setLang] = useState(() => localStorage.getItem("vzw-radar-language") || "en");
   const [theme, setTheme] = useState(() => localStorage.getItem("vzw-radar-theme") || "light");
-  const [data, setData] = useState(null);
   const [verizonData, setVerizonData] = useState(null);
   const [attData, setAttData] = useState(null);
   const [attEvidence, setAttEvidence] = useState(null);
@@ -257,7 +256,6 @@ function App() {
   useEffect(() => {
     fetch("./data/snapshot.json").then((response) => response.json()).then((payload) => {
       setVerizonData(payload);
-      setData(payload);
       setSelected(payload.promotions[0]);
     });
     const fetchDeep = (name) => fetch(`./data/${name}`).then((r) => r.ok ? r.json() : fetch(`./downloads/deep-promotions/${name}`).then((r2) => r2.ok ? r2.json() : null)).catch(() => null);
@@ -280,11 +278,19 @@ function App() {
     fetch("./data/tmobile-history.json").then((response) => response.ok ? response.json() : null).then(setTmobileHistory).catch(() => setTmobileHistory(null));
   }, []);
 
-  const changeCarrier = (nextCarrier) => {
+  // Single source of truth: `carrier` drives the header, the snapshot views
+  // and the deep tab alike. Snapshot data is derived from it, never stored
+  // separately, so the views cannot disagree about the selected carrier.
+  const data = carrier === "AT&T" ? attData : carrier === "T-Mobile" ? tmobileData : verizonData;
+
+  // Switching carrier keeps the current tab (deep stays deep); only the
+  // multi-carrier market view hands off to that carrier's overview.
+  const changeCarrier = (nextCarrier, nextTab) => {
     const nextData = nextCarrier === "AT&T" ? attData : nextCarrier === "T-Mobile" ? tmobileData : verizonData;
     if (!nextData) return;
-    setCarrier(nextCarrier); setData(nextData); setSelected(nextData.promotions[0]);
-    setBrand("All"); setMechanic("All"); setQuery(""); setNoTrade(false); setTab("overview");
+    setCarrier(nextCarrier); setSelected(nextData.promotions[0]);
+    setBrand("All"); setMechanic("All"); setQuery(""); setNoTrade(false);
+    setTab(nextTab || (tab === "market" ? "overview" : tab));
   };
 
   const resetHome = () => {
@@ -356,8 +362,8 @@ function App() {
         </div>
       </section>
 
-      {tab === "deep" && <DeepView deep={deep} status={deepStatus} lang={lang} />}
-      {tab === "market" && <MarketOverview verizonData={verizonData} attData={attData} tmobileData={tmobileData} setCarrier={changeCarrier} lang={lang} />}
+      {tab === "deep" && <DeepView deep={deep} status={deepStatus} lang={lang} carrier={carrier} onCarrierChange={(next) => changeCarrier(next, "deep")} />}
+      {tab === "market" && <MarketOverview verizonData={verizonData} attData={attData} tmobileData={tmobileData} setCarrier={(next) => changeCarrier(next, "overview")} lang={lang} />}
 
       {tab === "overview" && <section className="market-strip">
         <MarketStat icon={Smartphone} label={ui.tracked} value={data.promotions.length} note={`${brandCount} priority brands`} />
