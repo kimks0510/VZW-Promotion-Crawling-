@@ -181,3 +181,21 @@ Essentials/Unlimited/Unlimited Plus 3.0 $15/$20/$25. Generic
 Sources: t-mobile.com/news/un-carrier/t-mobile-introduces-tmix,
 t-mobile.com/cell-phone-plans, verizon.com/support/verizon-simplicity-faqs,
 verizon.com/plans/unlimited, verizon.com/bring-your-own-device.
+
+## Holistic plan catalog + economics
+
+`public/data/plan-catalog.json` is a crawled/maintained dataset, not a
+static table: per carrier plan (current/segment/legacy/off-ladder) it
+records 1-line AutoPay price, premium data, hotspot, streaming, perks,
+international, connected-device, promo eligibility and the
+differentiator vs the adjacent tier (verified live 2026-12-20).
+`scripts/collect_plan_catalog.py` runs daily via `update_history.py`
+(failure-isolated): it re-checks official plan pages, appends price
+changes to `changes`, and preserves the previous catalog with
+`stale=true` on block/layout change; a >$15 jump is treated as a parse
+anomaly, never applied. Deep records carry `planEconomics` per tier
+(plan monthly + device monthly after credits = total monthly burden,
+monthly credit, total cost over term, and vs Low: plan delta over term
+vs credit gain = net delta). Unknown stays null (미확인). The dashboard
+Plans tab is the holistic comparison view; deep detail shows matched
+plan price/differentiator and the same economics.

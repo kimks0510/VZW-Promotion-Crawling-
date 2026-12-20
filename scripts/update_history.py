@@ -130,6 +130,21 @@ def main() -> None:
         updated.append(carrier)
 
     print(f"History updated for: {', '.join(updated) if updated else 'nothing (no collector output found)'}")
+    run_plan_catalog()
+    run_deep_promotions()
+
+
+def run_plan_catalog() -> None:
+    """Daily plan-catalog price check (failure-isolated, preserves
+    previous catalog on block/layout change; mirrors into downloads
+    so the existing commit step picks it up)."""
+    script = ROOT / "scripts" / "collect_plan_catalog.py"
+    try:
+        result = subprocess.run(
+            [sys.executable, str(script)], timeout=180, check=False)
+        print(f"Plan catalog check exited {result.returncode}")
+    except Exception as exc:
+        print(f"Plan catalog check FAILED to run ({exc}); continuing.")
 
 
 def run_deep_promotions() -> None:

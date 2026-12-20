@@ -342,3 +342,21 @@ footer { display: flex; gap: 7px; color: #8b95a1; font-size: 10px; line-height: 
 .deep-legend{flex-basis:100%;font-size:10px;color:#8b95a1;line-height:1.5}.deep-legend b{padding:1px 5px;border-radius:4px;font-size:9px}.deep-legend .ineligible{color:#8a6200;background:#fff8e6}.deep-legend .na{color:#8b95a1;background:#f2f4f6}.deep-legend .unknown{color:#6b7684;background:#f2f4f6}
 .tier-ladder .deep-no-tier{grid-column:1/-1}
 .deep-tier-reason{margin-top:6px}.deep-tier-table article.ineligible{background:#fff8e6}.deep-tier-table article.na,.deep-tier-table article.unknown{background:#f2f4f6}
+.holistic-plans{padding:20px}.holistic-note{color:#6b7684;font-size:11px;line-height:1.55}
+.holistic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin-top:14px}
+.holistic-card{border:1px solid #e5e8eb;border-radius:10px;padding:16px;background:#fff}
+.holistic-card header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.holistic-card header strong{font-size:15px}.holistic-card header small{display:block;color:#8b95a1;font-size:10px;margin-top:2px}
+.holistic-card header b{font-size:17px;text-align:right}.holistic-card header b small{font-weight:400}
+.holistic-price-note{color:#3182f6;font-size:10px;margin:6px 0}
+.holistic-card dl{display:grid;gap:6px;margin:10px 0}.holistic-card dl div{display:grid;grid-template-columns:92px 1fr;gap:8px;font-size:11px}
+.holistic-card dt{color:#8b95a1}.holistic-card dd{margin:0;color:#333d4b;line-height:1.45}
+.holistic-diff{background:#f7f9fb;border-radius:7px;padding:9px 11px;font-size:11px;line-height:1.5;color:#4e5968}
+.holistic-credit{font-size:11px;color:#20a464;line-height:1.5}
+.holistic-changes{margin-top:16px;font-size:12px}
+.deep-econ-table{display:grid;gap:7px}.deep-econ-table article{border:1px solid #edf0f2;border-radius:8px;padding:9px 11px;display:grid;gap:2px}
+.deep-econ-table span{font-size:10px;color:#8b95a1}.deep-econ-table strong{font-size:13px}
+.deep-econ-table small{font-size:10px;color:#6b7684;line-height:1.5}
+[data-theme="dark"] .holistic-card{background:#161a20;border-color:#2a3038}
+[data-theme="dark"] .holistic-card dd{color:#d1d6db}[data-theme="dark"] .holistic-diff{background:#12161c}
+[data-theme="dark"] .deep-econ-table article{border-color:#2a3038}
