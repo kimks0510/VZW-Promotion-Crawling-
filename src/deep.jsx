@@ -122,7 +122,7 @@ export function tierBriefing(record, tier, econ) {
   if (tier.credit != null) head.push(`크레딧 ${money(tier.credit)}${econ?.monthlyCredit != null ? ` (${money(econ.monthlyCredit, 2)}/mo × ${econ.termMonths}개월)` : ""}`);
   else head.push(cell.text);
   if (econ?.deviceMonthly != null) head.push(`기기 ${money(econ.deviceMonthly, 2)}/mo`);
-  if (econ?.totalMonthly != null) head.push(`총 ${money(econ.totalMonthly, 2)}/mo`);
+  if (econ?.totalMonthly != null) head.push(`MRC ${money(econ.totalMonthly, 2)}/mo (세금·수수료 제외)`);
   lines.push(head.join(" · "));
   if (tier.credit == null && tier.monthly !== 0) lines.push(cell.reason);
   const core = [plan?.premiumData, plan?.hotspot && `핫스팟 ${plan.hotspot}`,
@@ -228,7 +228,7 @@ export function DeepView({ deep, status, catalog, lang, carrier, onCarrierChange
           <div className="segmented">{brands.map((b) => <button key={b} className={brand === b ? "active" : ""} onClick={() => setBrand(b)}>{b}</button>)}</div>
           <label className="global-search deep-search"><Search size={15} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="모델 검색 (예: S26 Ultra)" /></label>
           <span className="deep-count">{filtered.length}건 · {byModel.length}개 모델</span>
-          <span className="deep-legend">H/M/L 표기: <b className="ineligible">미적용</b> 해당 요금제에서 이 오퍼 적용 안 됨 · <b className="na">해당 없음</b> 티어 무관/티어 외 · <b className="unknown">미확인</b> 금액이 공개 소스에서 확인 안 됨 티어 칩을 누르면 요금제 가격·핵심 혜택·차이·순경제성 브리핑이 펼쳐짐 (총 = 요금제+기기, 1회선 AutoPay)</span>
+          <span className="deep-legend">H/M/L 표기: <b className="ineligible">미적용</b> 해당 요금제에서 이 오퍼 적용 안 됨 · <b className="na">해당 없음</b> 티어 무관/티어 외 · <b className="unknown">미확인</b> 금액이 공개 소스에서 확인 안 됨 티어 칩을 누르면 요금제 가격·핵심 혜택·차이·순경제성 브리핑이 펼쳐짐 (MRC = 요금제+기기 월 청구액, Monthly Recurring Charge · 1회선 AutoPay · 세금·수수료 제외)</span>
         </div>
         <div className="deep-model-scroll">
           {byModel.slice(0, 80).map(([model, list]) => <section key={model} className="deep-model-group">
@@ -257,9 +257,15 @@ export function DeepView({ deep, status, catalog, lang, carrier, onCarrierChange
                         title={`${t.label} (${(t.planNames || []).join(", ") || "요금제명 미확인"}): ${cell.reason}`}
                         onClick={() => { setSelected(r); setExpandedTier(expandedTier === key ? null : key); }}>
                         <b>{t.label[0]} · {shortPlanName((t.planNames || [])[0])}</b>
-                        <strong>{cell.text}</strong>
-                        <small>{e?.planMonthly != null ? `요금제 ${money(e.planMonthly)}/mo` : "요금제 미확인"}</small>
-                        <small>{e?.totalMonthly != null ? `총 ${money(e.totalMonthly, 2)}/mo` : e?.deviceMonthly != null ? `기기 ${money(e.deviceMonthly, 2)}/mo` : "총부담 미확인"}</small>
+                        {e?.totalMonthly != null ? <>
+                          <strong className="chip-total">MRC {money(e.totalMonthly, 2)}/mo</strong>
+                          <small>요금제 {money(e.planMonthly)} + 기기 {money(e.deviceMonthly, 2)}</small>
+                          <small>{cell.text === "ON US" ? "기기 ON US" : `크레딧 ${cell.text}`}</small>
+                        </> : <>
+                          <strong>{cell.text}</strong>
+                          <small>{e?.planMonthly != null ? `요금제 ${money(e.planMonthly)}/mo` : "요금제 미확인"}</small>
+                          <small>{e?.deviceMonthly != null ? `기기 ${money(e.deviceMonthly, 2)}/mo · MRC 미확인` : "MRC 미확인"}</small>
+                        </>}
                       </button>; })}
                   </div> : (() => { const cell = noTierCell(r); return <div className="deep-tier-chips"><span className={`deep-tier-chip ${cell.cls} deep-no-tier`} title={cell.reason}><strong>{cell.text}</strong><small>{cell.reason}</small></span></div>; })()}
                   {openTier && <div className="deep-tier-briefing">
@@ -316,7 +322,7 @@ function DeepDetail({ record: r, carrier, catalog }) {
       <div className="deep-econ-table">
         {tierEconomics(r, catalog, carrier).map((e) => <article key={e.label}>
           <span>{e.label} · {e.planName || "미확인"}</span>
-          <strong>{e.totalMonthly != null ? `${money(e.totalMonthly, 2)}/mo 총부담` : "총부담 미확인"}</strong>
+          <strong>{e.totalMonthly != null ? `MRC ${money(e.totalMonthly, 2)}/mo (세금·수수료 제외)` : "MRC 미확인"}</strong>
           <small>요금제 {e.planMonthly != null ? `${money(e.planMonthly)}/mo` : "미확인"} + 기기 {e.deviceMonthly != null ? `${money(e.deviceMonthly, 2)}/mo` : "미확인"}
             {e.creditTotal != null ? ` · 크레딧 ${money(e.creditTotal)}${e.monthlyCredit != null ? ` (${money(e.monthlyCredit, 2)}/mo × ${e.termMonths}개월)` : ""}` : ""}
             {e.totalCostTerm != null ? ` · 기간 총비용 ${money(e.totalCostTerm, 2)}` : ""}
