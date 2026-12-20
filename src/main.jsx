@@ -53,9 +53,9 @@ const attPlanTiers = [
   {key:"low", short:"L", name:"Value 2.0", network:"AT&T 5G", benefits:"Value tier; some offers state a lower maximum credit than Extra 2.0 or higher."},
 ];
 const tmobilePlanTiers = [
-  {key:"high", short:"H", name:"Experience Beyond", network:"T-Mobile 5G", benefits:"Top current tier; captured offers reaching the highest credit typically require this plan or an equivalent Go5G Next grandfathered plan."},
-  {key:"mid", short:"M", name:"Experience More", network:"T-Mobile 5G", benefits:"Mid tier; most captured offer minimums (for example $85+/mo plans) map to this tier or higher."},
-  {key:"low", short:"L", name:"Essentials / Go5G", network:"T-Mobile 5G", benefits:"Value tier; some offers state a lower maximum credit than Experience More or higher."},
+  {key:"high", short:"H", name:"T-Mix Loaded", network:"T-Mobile 5G", benefits:"$95/mo 1 line, 3 Picks. Legacy Experience Beyond / Go5G Next in terms are recorded separately as legacy, never relabeled."},
+  {key:"mid", short:"M", name:"T-Mix More", network:"T-Mobile 5G", benefits:"$75/mo 1 line, 2 Picks. Segment variants (55+/Student/Military/First Responder) recorded distinctly."},
+  {key:"low", short:"L", name:"T-Mix Standard", network:"T-Mobile 5G", benefits:"$55/mo 1 line, 1 Pick. T-Mix Saver $45 sits outside the ladder; legacy Essentials/Go5G recorded as legacy."},
 ];
 function planTiersFor(carrier) { return carrier === "AT&T" ? attPlanTiers : carrier === "T-Mobile" ? tmobilePlanTiers : verizonPlanTiers; }
 function verifiedLabel(lang) { return localize(lang,"미확인","Not verified"); }
@@ -208,7 +208,7 @@ function money(value, digits = 0) {
 function isOnUs(value) { return value === 0; }
 function onUsBreadth(offer) { return Object.values(offer.tierLadder || {}).filter(isOnUs).length; }
 function lowestOnUsScore(offer) { if (isOnUs(offer.tierLadder?.low)) return 3; if (isOnUs(offer.tierLadder?.mid)) return 2; if (isOnUs(offer.tierLadder?.high)) return 1; return 0; }
-function onUsSummary(offer, lang, carrier="Verizon") { const count = onUsBreadth(offer); if (!count) return localize(lang,"확인된 On Us 요금제 없음","No confirmed On Us tier"); const names = carrier === "AT&T" ? {low:"Value 2.0",mid:"Extra 2.0",high:"Elite/Premium 2.0"} : carrier === "T-Mobile" ? {low:"Essentials/Go5G",mid:"Experience More",high:"Experience Beyond"} : {low:"Welcome",mid:"Plus",high:"Ultimate"}; const lowest = isOnUs(offer.tierLadder?.low) ? names.low : isOnUs(offer.tierLadder?.mid) ? names.mid : names.high; return localize(lang,`${count}개 요금제 On Us · ${lowest}까지`,`${count}-tier On Us · down to ${lowest}`); }
+function onUsSummary(offer, lang, carrier="Verizon") { const count = onUsBreadth(offer); if (!count) return localize(lang,"확인된 On Us 요금제 없음","No confirmed On Us tier"); const names = carrier === "AT&T" ? {low:"Value 2.0",mid:"Extra 2.0",high:"Elite/Premium 2.0"} : carrier === "T-Mobile" ? {low:"T-Mix Standard",mid:"T-Mix More",high:"T-Mix Loaded"} : {low:"Welcome",mid:"Plus",high:"Ultimate"}; const lowest = isOnUs(offer.tierLadder?.low) ? names.low : isOnUs(offer.tierLadder?.mid) ? names.mid : names.high; return localize(lang,`${count}개 요금제 On Us · ${lowest}까지`,`${count}-tier On Us · down to ${lowest}`); }
 function sortOffers(a, b, mode, maxGenByBrand) {
   const retailA = a.retail ?? (mode === "retail_asc" ? Number.POSITIVE_INFINITY : -1);
   const retailB = b.retail ?? (mode === "retail_asc" ? Number.POSITIVE_INFINITY : -1);
@@ -747,7 +747,7 @@ function EvidencePanel({ offer, collection, carrier="Verizon", lang }) {
 
 const CARRIER_PLANS_META = {
   "AT&T": { tierSummary: "Elite / Premium 2.0 · Extra 2.0 · Value 2.0", plansUrl: "https://www.att.com/plans/unlimited-data-plans/" },
-  "T-Mobile": { tierSummary: "Experience Beyond · Experience More · Essentials / Go5G", plansUrl: "https://www.t-mobile.com/cell-phone-plans" },
+  "T-Mobile": { tierSummary: "T-Mix Loaded · T-Mix More · T-Mix Standard (+ Saver 사다리 밖, 레거시 별도 기록)", plansUrl: "https://www.t-mobile.com/cell-phone-plans" },
 };
 
 function CarrierPlansView({ carrier, lang }) {
@@ -757,24 +757,28 @@ function CarrierPlansView({ carrier, lang }) {
 }
 
 function PlansView({ plans, lang }) {
+  // Verified live 2026-12-20: distinct offers, never collapsed.
+  // Simplicity $15 switch discount is current; myPlan BYOD switcher
+  // credit (up to $400) is separate; legacy BYOD+ add-a-line promo is
+  // past-tense in Verizon FAQ. Old $75/60/50 discounted-price ladder
+  // was stale and removed.
   const byod = [
-    {tier:"High", plan:"Unlimited Ultimate", promo:75, standard:95, account:10, device:10},
-    {tier:"Mid", plan:"Unlimited Plus", promo:60, standard:80, account:10, device:10},
-    {tier:"Low", plan:"Unlimited Welcome", promo:50, standard:65, account:10, device:5},
+    {tier:"Simplicity", plan:"Simplicity Plan (BYOD)", promo:30, standard:45, account:0, device:15},
+    {tier:"myPlan", plan:"myPlan BYOD switcher credit", promo:"up to $400 credit", standard:"Ultimate $95 / Plus $80 / Welcome $65 (1 line)", account:0, device:0},
   ];
   return <div className="screen-layout"><section className="plans-view"><div className="section-heading"><div><p>BYOD+ / PLAN ELIGIBILITY</p><h2>{localize(lang,"요금제 및 BYOD+ 구조","Rate plan & BYOD+ ladder")}</h2></div><a href="https://www.verizon.com/bring-your-own-device/" target="_blank" rel="noreferrer">{localize(lang,"BYOD 공식 페이지","Official BYOD page")} <ExternalLink size={14} /></a></div>
-    <div className="byod-matrix"><div className="byod-intro"><span className="mechanic-badge byod">BYOD+</span><h3>Bring your own phone</h3><p>Current public pricing combines account-level and BYOD line discounts for 36 months.</p></div>{byod.map((row) => <article key={row.plan}><span>{row.tier} tier</span><strong>{row.plan}</strong><b>${row.promo}<small>/line</small></b><div><span>Standard ${row.standard}</span><em>-${row.account} account · -${row.device} BYOD</em></div></article>)}</div>
-    <div className="byod-evidence"><ShieldCheck size={16} /><span>Official terms captured: $10/mo account promo plus $10/mo BYOD discount on Ultimate/Plus; Welcome receives $10 + $5. Credits expire after 36 months; limit one offer per account.</span></div>
+    <div className="byod-matrix"><div className="byod-intro"><span className="mechanic-badge byod">BYOD+</span><h3>Bring your own phone</h3><p>Simplicity switch discount and myPlan BYOD credit are distinct current offers (verified 2026-12-20); legacy BYOD+ is a separate past add-a-line promo.</p></div>{byod.map((row) => <article key={row.plan}><span>{row.tier} tier</span><strong>{row.plan}</strong><b>{typeof row.promo === "number" ? `$${row.promo}` : row.promo}<small>{typeof row.promo === "number" ? "/line" : ""}</small></b><div><span>Standard {typeof row.standard === "number" ? `$${row.standard}` : row.standard}</span>{row.device ? <em>-${row.device} switch discount</em> : null}</div></article>)}</div>
+    <div className="byod-evidence"><ShieldCheck size={16} /><span>Verified 2026-12-20: Simplicity $45/line AutoPay, $30 with $15 Switch & Save (or Bring a Number, 1 discount/line; existing customers switching to Simplicity ineligible). myPlan BYOD: up to $400 switcher credit on new myPlan line, separate offer.</span></div>
     <section className="tier-value-section"><div><p>{localize(lang,"왜 상위 요금제를 선택하는가?","WHY UPGRADE THE PLAN?")}</p><h3>{localize(lang,"모든 요금제에서 On Us여도 서비스는 다릅니다","If the phone is On Us on every tier, the service is still different")}</h3><span>{localize(lang,"Free/Free/Free는 기기값을 의미하며 네트워크와 서비스 가치가 동일하다는 뜻이 아닙니다.","Free/Free/Free describes device payment, not identical network or service value.")}</span></div><div className="tier-value-grid">{verizonPlanTiers.map((tier) => <article key={tier.key}><b>{tier.short}</b><div><strong>{tier.name}</strong><span>{tier.network}</span><p>{tier.benefits}</p></div></article>)}</div></section>
     <div className="section-heading secondary"><div><p>BASE PLAN REFERENCE</p><h2>Plan features</h2></div><span>Customer state and checkout can change displayed pricing</span></div><div className="plan-table">
     <div className="plan-head"><span>Plan</span><span>Displayed price</span><span>Best fit</span><span>Included signals</span><span>Evidence</span></div>
     {plans.map((plan) => <article key={plan.name}><div><strong>{plan.name}</strong><small>{plan.conditions}</small></div><b>{plan.price}</b><span>{plan.audience}</span><ul>{plan.features.slice(0,3).map((feature) => <li key={feature}><Check size={13} />{feature}</li>)}</ul><a href={plan.source} target="_blank" rel="noreferrer">Official page <ExternalLink size={13} /></a></article>)}
   </div></section><aside><ScreenGlossary title="Plan terms" terms={[
-    {term:"BYOD+", text:"Bring Your Own Device promotion combining account and line-level discounts."},
+    {term:"BYOD", text:"Simplicity $15 switch discount and myPlan BYOD switcher credit are distinct; legacy BYOD+ was a separate add-a-line promo."},
     {term:"On Us", text:"The device installment is $0 after credits; it does not make the service plan free."},
     {term:"High / Mid / Low", text:"Ultimate / Plus / Welcome order used throughout this dashboard."},
-    {term:"Standard", text:"Displayed base plan price before the captured BYOD+ promotional discounts."},
-    {term:"36 months", text:"Discount duration; eligibility loss can end future credits."}
+    {term:"Standard", text:"Base plan price before switch/BYOD discounts."},
+    {term:"Simplicity", text:"Flat $45/line plan outside the Ultimate/Plus/Welcome ladder; planId variants recorded distinctly."}
   ]} /></aside></div>;
 }
 

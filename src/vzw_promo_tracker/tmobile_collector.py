@@ -55,14 +55,20 @@ TIER_THRESHOLD = {"high": 95, "mid": 75, "low": 55}
 
 
 def qualifying_tiers(detail_text: str) -> set[str]:
+    # Literal named plans take precedence (legacy names stay legacy in
+    # matchedPlans); threshold is the floor evidence otherwise.
+    match = QUALIFYING_SECTION_PATTERN.search(detail_text)
+    section = match.group(1) if match else detail_text
+    named = {tier for tier, pattern in TIER_NAME_PATTERN.items()
+             if pattern.search(section)}
+    if named:
+        return named
     plan_match = PLAN_PATTERN.search(detail_text)
-    if plan_match and int(plan_match.group(1)) in TIER_THRESHOLD.values():
+    if plan_match:
         threshold = int(plan_match.group(1))
         return {tier for tier, price in TIER_THRESHOLD.items()
                 if threshold <= price}
-    match = QUALIFYING_SECTION_PATTERN.search(detail_text)
-    section = match.group(1) if match else detail_text
-    return {tier for tier, pattern in TIER_NAME_PATTERN.items() if pattern.search(section)}
+    return set()
 
 
 def clean(value: str) -> str:
@@ -155,8 +161,8 @@ def parse_offer_detail(headline: str, detail_text: str, brand: str, source: str)
     offer_id = hashlib.sha256(f"T-Mobile|{brand}|{model}|{retail}|{mechanic}".encode()).hexdigest()[:16]
 
     tiers = qualifying_tiers(detail_text)
-    if not tiers:
-        tiers.add("high")  # no threshold/named plan stated: top tier only
+    # No threshold/named plan stated: tier unknown (미확인), never
+    # fabricated as high-only eligibility.
     tier_ladder = {tier: (monthly if tier in tiers else None) for tier in ("low", "mid", "high")}
 
     def tier_text(value: float | None) -> str:

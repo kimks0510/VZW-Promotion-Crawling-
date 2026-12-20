@@ -63,8 +63,11 @@ of magnitude because most by-model records are repeated ETC bundles.
   headline phone's DPP monthly from the API while `headlineCredit`
   applies to `benefitModel` — flagged in `eligibilityNotes`.
 - **T-Mobile**: existing public snapshot converted to the same schema.
-  Tier ladder High=Experience Beyond / Mid=Experience More /
-  Low=Essentials, filled only for tiers the offer terms name; line
+  Tier ladder High=T-Mix Loaded $95 / Mid=T-Mix More $75 /
+  Low=T-Mix Standard $55 (Saver $45 off-ladder; segment variants and
+  legacy Experience/Go5G/Essentials names in terms recorded literally
+  with status, never relabeled as T-Mix), filled only for tiers the
+  offer terms evidence; line
   action parsed from the public terms (port-in / new line / upgrade);
   trade-in device amounts kept in `eligibilityNotes`/`legacy.tiv`.
 - **AT&T**: live collection remains **403-blocked** from datacenter IPs
@@ -115,7 +118,7 @@ rendering, and — when `jsonschema` is available — full validation against
   Port 분리는 존재하지 않음. NEW Port = NEW Non-Port 동일 금액으로 표기.
   Port 가치는 요금제 레벨 $15/mo switch discount (BYOD+ 레코드로 수집).
 - **T-Mobile**: 현행 요금제는 T-Mix (Loaded $95/More $75/Standard $55).
-  약관 임계값으로 Mid/Low 자격 판정 (자격없음 ≠ 미확인), Picks 별도 기록,
+  약관 임계값으로 Mid/Low 적용 여부 판정 (미적용 ≠ 미확인), Picks 별도 기록,
   라인액션 약관 파싱, trade-in 앵커 구조화 (세대 컷 날조 안 함).
 - **CRM/후속/Line Charge**: 비공개라 공개 수집 불가. 대신 내부 캘린더
   import: `public/data/internal-calendar.csv|json`에 파일을 넣으면 병합됨
@@ -125,8 +128,8 @@ rendering, and — when `jsonschema` is available — full validation against
 ## Exhaust integration (2026-12-19 investigations)
 
 - **Tier status** is explicit per record (`legacy.tierStatus` +
-  `unknownFields` suffixes): `filled` / `ineligible` (자격없음) /
-  `not_applicable` (해당없음: Verizon SIMPLE, T-Mobile
+  `unknownFields` suffixes): `filled` / `ineligible` (미적용: 약관 임계값 미충족 또는 해당 엔티티 미적용, 사유는 unknownFields 접미사로 구분) /
+  `not_applicable` (해당 없음: Verizon SIMPLE, T-Mobile
   wearable/accessory, ETC) / `unknown` (미확인). Coverage denominators
   exclude not_applicable; status counts ride in
   `deep-promotions-status.json`.
@@ -153,3 +156,28 @@ rendering, and — when `jsonschema` is available — full validation against
   `third_party_aggregator` (enum only; no aggregator data ingested).
   AT&T Thanks/&More perks are app/account-only, not publicly
   collectable.
+
+## Plan taxonomy audit (2026-12-20)
+
+Canonical principle: internal Verizon depth/consistency is the
+reference (정본); same consistency extends to other models/carriers
+without collapsing plan taxonomy. `plan_catalog.py` is the single
+taxonomy. Every Verizon `legacy.planId` is accounted for exactly once
+in `matchedPlans` (validated): catalog name, Simplicity variant by
+planId (73293/75730/75731/75769, variant name 미확인), Ultimate
+variant 69185 distinct from 74500, or explicit unmapped legacy entry.
+matchedPlans is built from eligibility evidence, not filled amounts.
+
+Verified live 2026-12-20: T-Mix Loaded/More/Standard/Saver
+$95/$75/$55/$45 (1 line AutoPay); segment T-Mix variants for
+55+/Student/Military/First Responder; Go5G/Experience grandfathered.
+Verizon Simplicity $45/line, $30 with $15 Switch & Save; myPlan BYOD
+switcher credit up to $400 is a distinct offer; legacy BYOD+ was a
+separate add-a-line promo (past tense in FAQ) -- the old UI $75/60/50
+discounted-price ladder was stale and removed. T-Mobile wearable
+$15+/mo = Watch Plan Plus 3.0 ($15; Watch Plan 3.0 $10); tablet
+Essentials/Unlimited/Unlimited Plus 3.0 $15/$20/$25. Generic
+"Eligible T-Mobile plan" text stays raw + 미확인.
+Sources: t-mobile.com/news/un-carrier/t-mobile-introduces-tmix,
+t-mobile.com/cell-phone-plans, verizon.com/support/verizon-simplicity-faqs,
+verizon.com/plans/unlimited, verizon.com/bring-your-own-device.

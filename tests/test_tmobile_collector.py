@@ -14,8 +14,10 @@ class TmobileCollectorTests(unittest.TestCase):
         self.assertEqual(qualifying_tiers(text), {"low", "mid", "high"})
 
     def test_qualifying_tiers_defaults_to_none_named(self):
+        # Legacy $85 threshold: only the $95 tier is at/above it.
         text = "Qualifying credit, service ($85+/mo. plan w/AutoPay; plus taxes/fees) required."
-        self.assertEqual(qualifying_tiers(text), set())
+        self.assertEqual(qualifying_tiers(text), {"high"})
+        self.assertEqual(qualifying_tiers("no plan stated"), set())
 
     def test_parse_offer_detail_builds_tier_ladder_from_named_plans(self):
         headline = "Pixel 10 On Us."

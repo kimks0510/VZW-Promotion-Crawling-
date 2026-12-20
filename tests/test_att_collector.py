@@ -118,6 +118,38 @@ class AttCollectorTests(unittest.TestCase):
             written = json.loads(output_path.read_text(encoding="utf-8"))
             self.assertEqual(written["meta"]["snapshotDate"], "2026-11-01")
 
+    def test_tier_sentences_without_or_higher(self):
+        # Real 2026-12-19 terms wording: Extra/Value sentences omit
+        # "or higher"; dropping them left Mid/Low unmatched.
+        offer = parse_card_text(
+            "Samsung Galaxy S26 Ultra Price was $38.89 per month, now $5.56 per month "
+            "with eligible trade-in. See offer details",
+            "Samsung", "https://www.att.com/buy/phones/browse/samsung/",
+        )
+        apply_detail_terms(
+            offer,
+            "Up to $1,200 off Galaxy S26 Ultra with activation on AT&T Premium 2.0 plan or higher. "
+            "Up to $1,000 off Galaxy S26 Ultra with activation on AT&T Extra 2.0 plan (starting at $80/mo.). "
+            "Up to $500 off eligible devices with activation on AT&T Value 2.0 plan (starting at $60/mo.).",
+        )
+        self.assertEqual(offer["tierLadder"]["mid"], round((offer["retail"] - 1000) / 36, 2))
+        self.assertEqual(offer["tierLadder"]["low"], round((offer["retail"] - 500) / 36, 2))
+
+    def test_eligible_unlimited_floor_kept_as_plan_matching(self):
+        offer = parse_card_text(
+            "Apple iPhone 18 Pro Price was $33.34 per month, now $0.00 per month "
+            "with eligible trade-in. See offer details",
+            "Apple", "https://www.att.com/buy/phones/browse/apple/",
+        )
+        apply_detail_terms(
+            offer,
+            "Plan Limitations: This offer requires a new line with an eligible "
+            "postpaid unlimited voice & data plan starting at $60/mo. before "
+            "discounts for single line of AT&T Value 2.0 plan.",
+        )
+        self.assertIn("Value 2.0", offer["plan"])
+        self.assertIsNone(offer["tierLadder"]["low"])
+
 
 if __name__ == "__main__":
     unittest.main()
