@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import html
 import json
+import hashlib
 import re
 from collections import Counter, defaultdict
 from copy import deepcopy
@@ -40,6 +41,9 @@ from datetime import datetime, timezone
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
+from .att_terms import (
+    SIBLING_RETAIL_REFERENCE, model_key, parse_att_tier_offers,
+    tier_credits_for_model)
 from .plan_catalog import (
     VERIZON_PLAN_ID_TIER as _CATALOG_TIER, tmobile_plans_in_text,
     verizon_plan_entry)
@@ -456,7 +460,11 @@ def _legacy_line_actions(promo: dict, carrier: str = "") -> tuple[list[str], lis
         unknown.append("lineActions.new_vs_aal")
     if "no new line activation" in text:
         actions.append("UPG")  # Picks-only existing-customer mechanic
-    if re.search(r"eligible upgrade|upgrade (?:required|an existing|your existing)", text) \
+    if re.search(r"eligible upgrade|upgrade (?:required|an existing|your existing)"
+                 # AT&T eligibility: "New and existing customers
+                 # activating a new line or upgrading an existing
+                 # line" -- explicit UPG, not boilerplate.
+                 r"|upgrading an existing line", text) \
             or field == "upgrade":
         actions.append("UPG")
     if not actions and ("wearable service" in text or "watch line" in text):
@@ -535,12 +543,136 @@ def _trade_anchors(promo: dict) -> list[dict]:
     return anchors[:6]
 
 
+_BRAND_BY_MODEL = (("Galaxy", "Samsung"), ("iPhone", "Apple"),
+                   ("Pixel", "Google"))
+
+
+def _att_repair_and_expand(promos: list[dict]) -> list[dict]:
+    """Repair AT&T tier ladders from detail terms; expand siblings.
+
+    The preserved snapshot may predate a parser fix (e.g. the iPhone
+    Value sentence has no "AT&T" prefix, Samsung Extra/Value omit
+    "or higher"), so missing ladder tiers are re-derived here from
+    the already-collected detailText -- a 403-preserved snapshot then
+    still yields complete deep records. Models named in a tier
+    sentence but with no Grid card of their own (Galaxy S26+,
+    Galaxy Z Flip8, iPhone 17 in the 2026-12-19/20 terms) become
+    their own snapshot-shaped promos, deduplicated across the cards
+    whose terms repeat the same offer. Retail for a sibling comes
+    only from SIBLING_RETAIL_REFERENCE, labeled cross-carrier; with
+    no reference the record keeps its stated credits and retail /
+    monthly stay 미확인 rather than being estimated.
+    """
+    promos = deepcopy(promos)
+    existing = {model_key(p.get("model") or "") for p in promos}
+    siblings: dict[str, dict] = {}
+    for promo in promos:
+        offers = parse_att_tier_offers(promo.get("detailText") or "")
+        if not offers:
+            continue
+        term = promo.get("term") or 36
+        applicable = tier_credits_for_model(offers, promo.get("model") or "")
+        if applicable and promo.get("retail") is not None:
+            ladder = promo.setdefault(
+                "tierLadder", {"low": None, "mid": None, "high": None})
+            credits = promo.setdefault("tierCredits", {})
+            for tier, (credit, _src) in applicable.items():
+                credits.setdefault(
+                    tier, round(min(credit, promo["retail"]), 2))
+                if ladder.get(tier) is None:
+                    ladder[tier] = round(
+                        max(0.0, promo["retail"] - credit) / term, 2)
+            if promo.get("plan") in (None, "Eligible unlimited plan"):
+                promo["plan"] = "; ".join(
+                    f"{applicable[t][1]['planWord']} 2.0"
+                    f"{' or higher' if applicable[t][1]['orHigher'] else ''}"
+                    f": up to ${applicable[t][0]:,.0f} credit"
+                    for t in ("high", "mid", "low") if t in applicable)
+        named = {model for offer in offers for model in (offer["models"] or [])}
+        for model in sorted(named):
+            if model_key(model) in existing:
+                continue
+            credits = tier_credits_for_model(offers, model)
+            if not credits:
+                continue
+            sibling = siblings.get(model_key(model))
+            if sibling is None:
+                retail, retail_source = SIBLING_RETAIL_REFERENCE.get(
+                    model, (None, None))
+                offer_id = hashlib.sha256(
+                    f"AT&T|sibling|{model}|{promo.get('mechanic')}"
+                    .encode()).hexdigest()[:16]
+                sibling = {
+                    "id": f"att-{offer_id}", "offerId": offer_id,
+                    "carrier": "AT&T",
+                    "brand": next((b for prefix, b in _BRAND_BY_MODEL
+                                   if model.startswith(prefix)),
+                                  promo.get("brand")),
+                    "model": model, "mechanic": promo.get("mechanic"),
+                    "anyCondition": promo.get("anyCondition"),
+                    "tiv": promo.get("tiv"),
+                    "eligibleGenerations": None,
+                    "tierLadder": {"low": None, "mid": None, "high": None},
+                    "tierCredits": {},
+                    "headline": None, "rawText": None,
+                    "credit": None, "monthly": None, "retail": retail,
+                    "retailSource": retail_source,
+                    "plan": None, "lineAction": promo.get("lineAction"),
+                    "tradeIn": promo.get("tradeIn"),
+                    "portIn": promo.get("portIn"), "term": term,
+                    "confidence": promo.get("confidence"),
+                    "status": "Live direct (sibling in offer terms)",
+                    "source": promo.get("source"),
+                    "sourceLabel": promo.get("sourceLabel"),
+                    "observed": promo.get("observed"),
+                    "note": None, "detailText": promo.get("detailText"),
+                    "siblingOf": [],
+                }
+                siblings[model_key(model)] = sibling
+            if promo.get("model") not in sibling["siblingOf"]:
+                sibling["siblingOf"].append(promo.get("model"))
+            for tier, (credit, src) in credits.items():
+                capped = (round(min(credit, sibling["retail"]), 2)
+                          if sibling["retail"] is not None else credit)
+                if capped > sibling["tierCredits"].get(tier, -1):
+                    sibling["tierCredits"][tier] = capped
+                    if sibling["retail"] is not None:
+                        sibling["tierLadder"][tier] = round(
+                            max(0.0, sibling["retail"] - credit) / term, 2)
+                evidence = src["evidence"]
+                if evidence not in (sibling["rawText"] or ""):
+                    sibling["rawText"] = " ".join(
+                        x for x in (sibling["rawText"], evidence) if x)
+    for sibling in siblings.values():
+        credits, ladder = sibling["tierCredits"], sibling["tierLadder"]
+        headline_tier = next((t for t in ("high", "mid", "low")
+                              if t in credits), None)
+        if headline_tier:
+            sibling["credit"] = credits[headline_tier]
+            sibling["monthly"] = ladder.get(headline_tier)
+            sibling["headline"] = f"${credits[headline_tier]:,.0f} off"
+            sibling["plan"] = "; ".join(
+                f"{t.capitalize()} tier: up to ${credits[t]:,.0f} credit"
+                for t in ("high", "mid", "low") if t in credits)
+        sibling["note"] = (
+            f"No AT&T Grid card for {sibling['model']}; expanded from "
+            f"the offer terms collected on "
+            f"{', '.join(sibling['siblingOf'])} card(s) (see rawText "
+            f"evidence). Retail: {sibling['retailSource'] or '미확인'}."
+            + (" Credits capped at retail." if sibling["retail"]
+               is not None else ""))
+    return promos + list(siblings.values())
+
+
 def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
     """Convert an existing public snapshot (T-Mobile/AT&T) to schema records."""
     meta = snapshot.get("meta") or {}
     observed = meta.get("snapshotDate") or utc_today()
     records = []
-    for promo in snapshot.get("promotions") or []:
+    promos = snapshot.get("promotions") or []
+    if carrier == "AT&T":
+        promos = _att_repair_and_expand(promos)
+    for promo in promos:
         # Anchors parse unconditionally: gating on category dropped
         # trade records whose mechanic was misclassified EIP (the
         # "Save: $X:" / any-condition wording variants).
@@ -567,10 +699,15 @@ def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
             for tier, key in ((1, "high"), (2, "mid"), (3, "low")):
                 label, names = CARRIER_TIER_PLANS[carrier][tier]
                 monthly = ladder.get(key)
-                # Per-tier credit: the headline credit belongs to the
-                # advertised monthly only; a different tier monthly means
-                # a different (lower) credit, derived from retail.
-                if monthly is None:
+                # Per-tier credit: an exact credit stated in the
+                # detail terms (tierCredits) wins; otherwise the
+                # headline credit belongs to the advertised monthly
+                # only and a different tier monthly means a different
+                # (lower) credit, derived from retail.
+                stated = (promo.get("tierCredits") or {}).get(key)
+                if stated is not None:
+                    credit = stated
+                elif monthly is None:
                     credit = None
                 elif monthly == promo.get("monthly"):
                     credit = promo.get("credit")
@@ -581,8 +718,12 @@ def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
                     credit = None
                 tiers.append({"tier": tier, "label": label, "planNames": names,
                               "credit": credit, "monthly": monthly})
-                if monthly is None:
+                if monthly is None and credit is None:
                     unknown.append(f"planTiers.{label.lower()}")
+        if promo.get("retail") is None and carrier == "AT&T":
+            # Sibling expanded from terms with no retail reference:
+            # stated credits are known, retail/monthly are 미확인.
+            unknown.append("retail")
         if is_wearable_accessory and carrier == "T-Mobile":
             # Outside the voice ladder: not_applicable, and excluded
             # from the Mid/Low coverage denominator.
@@ -669,7 +810,8 @@ def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
                 if promo.get("creditUnresolved") else set())),
             "legacy": {**{k: promo.get(k) for k in
                           ("offerId", "mechanic", "plan", "lineAction", "headline",
-                           "tiv", "eligibleGenerations", "portIn", "status")},
+                           "tiv", "eligibleGenerations", "portIn", "status",
+                           "tierCredits", "retailSource", "siblingOf")},
                        "tradeInAnchors": anchors,
                        "tierStatus": {
                            TIER_LABELS[t["tier"]]: (

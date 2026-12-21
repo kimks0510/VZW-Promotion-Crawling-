@@ -135,6 +135,36 @@ class AttCollectorTests(unittest.TestCase):
         self.assertEqual(offer["tierLadder"]["mid"], round((offer["retail"] - 1000) / 36, 2))
         self.assertEqual(offer["tierLadder"]["low"], round((offer["retail"] - 500) / 36, 2))
 
+    def test_sibling_sentences_do_not_leak_and_value_without_att_prefix(self):
+        # Synthetic copy of the 2026-12-19/20 AT&T terms shapes: a
+        # Fold-only Premium tier, a Flip-inclusive lower Premium
+        # tier, and a Value sentence with no "AT&T" prefix.
+        offer = parse_card_text(
+            "Samsung Galaxy Z Fold8 Price was $52.78 per month, now $0.00 per month "
+            "with eligible trade-in. See offer details",
+            "Samsung", "https://www.att.com/buy/phones/browse/samsung/",
+        )
+        apply_detail_terms(
+            offer,
+            "Up to $1,900 off Galaxy Z Fold8 and Z Fold8 Ultra only with activation "
+            "on AT&T Premium 2.0 plan or higher and trade-in of an eligible smartphone "
+            "with min. trade-in value of $290 or more. "
+            "Up to $1,200 off Galaxy Z Flip8, Z Fold8 and Z Fold8 Ultra with activation "
+            "on AT&T Premium 2.0 plan or higher and trade-in of a Galaxy S22+ or higher "
+            "smartphone, in any condition. "
+            "Up to $1,000 off Galaxy Z Flip8, Z Fold8, and Z Fold8 Ultra with activation "
+            "on AT&T Extra 2.0 plan and trade-in of a Galaxy S22+ or higher smartphone. "
+            "Max credit of up to $500 off all eligible devices with activation on "
+            "Value 2.0 plan and trade-in of an eligible smartphone.",
+        )
+        # Fold keeps its own $1,900 Premium credit (exact, capped),
+        # Extra/Value fill from the shared sentences.
+        self.assertEqual(offer["tierCredits"]["high"], 1900.0)
+        self.assertEqual(offer["tierCredits"]["mid"], 1000.0)
+        self.assertEqual(offer["tierCredits"]["low"], 500.0)
+        self.assertEqual(offer["tierLadder"]["low"],
+                         round((offer["retail"] - 500) / 36, 2))
+
     def test_eligible_unlimited_floor_kept_as_plan_matching(self):
         offer = parse_card_text(
             "Apple iPhone 18 Pro Price was $33.34 per month, now $0.00 per month "
