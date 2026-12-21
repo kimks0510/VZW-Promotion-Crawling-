@@ -10,6 +10,8 @@ from urllib.request import Request, urlopen
 
 from bs4 import BeautifulSoup
 
+from .att_terms import model_key, parse_att_tier_offers, tier_credits_for_model
+
 
 BRAND_URLS = {
     "Apple": "https://www.att.com/buy/phones/browse/apple/",
@@ -193,7 +195,10 @@ PLAN_TIER_MAP = {"premium": "high", "elite": "high", "extra": "mid", "value": "l
 # on AT&T Extra 2.0 plan (starting at $80/mo..." (no "or higher"), which
 # the earlier pattern silently dropped, leaving Mid/Low unmatched.
 CREDIT_BEFORE_PLAN = re.compile(
-    r"Up to \$([0-9,]+(?:\.\d{2})?) off[^.]*?AT&T ([A-Za-z]+) 2\.0(?: plan)?(?: or higher)?(?=[\s(.,;]|$)", re.I,
+    # "AT&T" is optional: the iPhone Value sentence reads "Max credit
+    # of up to $500 off all eligible devices with activation on
+    # Value 2.0 plan" -- requiring the prefix left Low 미확인.
+    r"Up to \$([0-9,]+(?:\.\d{2})?) off[^.]*?(?:AT&T )?([A-Za-z]+) 2\.0(?: plan)?(?: or higher)?(?=[\s(.,;]|$)", re.I,
 )
 CREDIT_AFTER_PLAN = re.compile(
     r"AT&T ([A-Za-z]+) 2\.0(?: plan)?[^.]{0,180}?(?:up to|max credit of(?: up to)?) \$([0-9,]+(?:\.\d{2})?)", re.I,
@@ -220,11 +225,49 @@ def apply_detail_terms(offer: dict, detail_text: str) -> None:
         offer["tierLadder"][tier] = round(max(0.0, offer["retail"] - credit_value) / offer["term"], 2)
         matched_plans.append(f"{plan_word} 2.0 or higher: up to ${credit_value:,.0f} credit")
 
+    # Model-aware primary parse (att_terms): a tier sentence applies
+    # only to the models it names (or all eligible devices), so the
+    # Fold-only $1,900 Premium tier never leaks onto the Flip8 and the
+    # Pixel 11 Pro XL $1,350 tier never leaks onto the Pixel 11 Pro.
+    # Exact stated credits are kept in tierCredits (capped at retail:
+    # "Max credit will not exceed device cost") so the deep layer does
+    # not re-derive them from rounded monthlies (cents artifacts).
+    tier_offers = parse_att_tier_offers(detail_text)
+    applicable = tier_credits_for_model(tier_offers, offer["model"])
+    if applicable:
+        offer["tierCredits"] = {
+            tier: round(min(credit, offer["retail"]), 2)
+            for tier, (credit, _src) in applicable.items()}
+        for tier in ("high", "mid", "low"):
+            if tier not in applicable:
+                continue
+            credit, src = applicable[tier]
+            if offer["tierLadder"].get(tier) is None:
+                offer["tierLadder"][tier] = round(
+                    max(0.0, offer["retail"] - credit) / offer["term"], 2)
+            matched_plans.append(
+                f"{src['planWord']} 2.0{' or higher' if src['orHigher'] else ''}"
+                f": up to ${credit:,.0f} credit")
+    # Generic fallbacks below must not re-introduce a sentence that
+    # names only sibling models.
+    sibling_only = {(o["tier"], o["credit"]) for o in tier_offers
+                    if o["models"] is not None
+                    and model_key(offer["model"]) not in
+                    {model_key(m) for m in o["models"]}}
+    sibling_only_tiers = {tier for tier, _c in sibling_only
+                          if tier not in applicable}
+
     for match in CREDIT_BEFORE_PLAN.finditer(detail_text):
-        set_tier(match.group(2), float(match.group(1).replace(",", "")))
+        credit_value = float(match.group(1).replace(",", ""))
+        tier = PLAN_TIER_MAP.get(match.group(2).lower())
+        if (tier, credit_value) in sibling_only:
+            continue
+        set_tier(match.group(2), credit_value)
     for match in CREDIT_AFTER_PLAN.finditer(detail_text):
         set_tier(match.group(1), float(match.group(2).replace(",", "")))
     for match in BARE_PLAN_OR_HIGHER.finditer(detail_text):
+        if PLAN_TIER_MAP.get(match.group(1).lower()) in sibling_only_tiers:
+            continue
         # No credit amount tied to this specific plan mention: it is a
         # blanket eligibility gate, so this tier and every tier above it
         # share the card's own single advertised price.

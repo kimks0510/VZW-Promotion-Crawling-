@@ -163,6 +163,94 @@ class LegacyDeepTests(unittest.TestCase):
         self.assertNotIn("planTiers.planNames", rec["unknownFields"])
         self.assertEqual(rec["planTiers"][0]["planNames"], ["AT&T Premium 2.0"])
 
+    def test_att_sibling_expansion_and_ladder_repair(self):
+        # Synthetic copy of the 2026-12-19/20 AT&T terms shapes.
+        # Sibling models named in the terms (Galaxy S26+, Galaxy Z
+        # Flip8, iPhone 17) have no Grid card; iPhone 17e is named
+        # nowhere and must stay absent (미확인), never fabricated.
+        def card(model, brand, retail, monthly, detail):
+            return {"id": f"att-{model}", "brand": brand, "model": model,
+                    "mechanic": "Trade-in", "credit": retail - monthly * 36,
+                    "monthly": monthly, "retail": retail, "term": 36,
+                    "tradeIn": True, "anyCondition": False,
+                    "tierLadder": {"high": monthly, "mid": None, "low": None},
+                    "plan": "Eligible unlimited plan",
+                    "lineAction": "Offer-dependent", "headline": "off",
+                    "rawText": "with eligible trade-in",
+                    "detailText": ("Eligibility: New and existing customers "
+                                   "activating a new line or upgrading an "
+                                   "existing line. Discounts: " + detail),
+                    "tiv": "$35", "observed": "2026-01-01",
+                    "confidence": "High",
+                    "source": "https://example.invalid/",
+                    "sourceLabel": "AT&T phones"}
+        snap = {"meta": {"snapshotDate": "2026-01-01"}, "promotions": [
+            card("Galaxy S26 Ultra", "Samsung", 1400.04, 5.56,
+                 "Up to $1,200 off Galaxy S26+ and S26 Ultra with activation on "
+                 "AT&T Premium 2.0 plan or higher and trade-in of a Galaxy S22+ "
+                 "or higher smartphone, in any condition. "
+                 "Up to $1,000 off Galaxy S26+, and S26 Ultra with activation on "
+                 "AT&T Extra 2.0 plan and trade-in of a Galaxy S22+ or higher "
+                 "smartphone. Up to $500 off eligible devices with activation "
+                 "on AT&T Value 2.0 plan and trade-in of an eligible smartphone."),
+            card("Galaxy Z Fold8", "Samsung", 1900.08, 0.0,
+                 "Up to $1,900 off Galaxy Z Fold8 and Z Fold8 Ultra only with "
+                 "activation on AT&T Premium 2.0 plan or higher and trade-in "
+                 "with min. trade-in value of $290 or more. "
+                 "Up to $1,200 off Galaxy Z Flip8, Z Fold8 and Z Fold8 Ultra "
+                 "with activation on AT&T Premium 2.0 plan or higher. "
+                 "Up to $1,000 off Galaxy Z Flip8, Z Fold8, and Z Fold8 Ultra "
+                 "with activation on AT&T Extra 2.0 plan. "
+                 "Up to $500 off eligible devices with activation on AT&T "
+                 "Value 2.0 plan."),
+            card("iPhone 18 Pro Max", "Apple", 1300.32, 2.78,
+                 "Up to $1,200 off iPhone 18 Pro Max and iPhone Duo with "
+                 "activation on AT&T Premium 2.0 plan or higher. "
+                 "Up to $930 off iPhone 18 Pro Max, iPhone Duo, and iPhone 17 "
+                 "with activation on AT&T Extra 2.0 plan or higher and "
+                 "trade-in of an iPhone 14 or higher, in any condition. "
+                 "Max credit of up to $500 off all eligible devices with "
+                 "activation on Value 2.0 plan and trade-in of an iPhone 14 "
+                 "or higher. Max credit of up to $350 off all eligible "
+                 "devices with activation on any eligible unlimited plan."),
+        ]}
+        records = legacy_records(snap, "AT&T")
+        by_model = {r["headlineModel"]: r for r in records}
+        self.assertNotIn("iPhone 17e", by_model)
+        # Duo/Fold8 Ultra are named siblings too, with no retail
+        # reference: stated credits kept, retail 미확인.
+        self.assertIn("retail", by_model["iPhone Duo"]["unknownFields"])
+        plan = {"High": 90, "Mid": 70, "Low": 50}
+        expected = {  # model: [(credit, device monthly, MRC) H/M/L]
+            "Galaxy S26+": [(1199.99, 0.0, 90.0), (1000.0, 5.56, 75.56),
+                            (500.0, 19.44, 69.44)],
+            "Galaxy Z Flip8": [(1199.99, 0.0, 90.0), (1000.0, 5.56, 75.56),
+                               (500.0, 19.44, 69.44)],
+            # Extra-or-higher $930 propagates to High, capped at retail.
+            "iPhone 17": [(929.99, 0.0, 90.0), (929.99, 0.0, 70.0),
+                          (500.0, 11.94, 61.94)],
+        }
+        for model, tiers in expected.items():
+            rec = by_model[model]
+            self.assertEqual(rec["category"], "T/I")
+            self.assertEqual(rec["lineActions"], ["NEW_NON_PORT", "UPG"])
+            self.assertIn("not AT&T-collected",
+                          rec["legacy"]["retailSource"])
+            got = [(t["credit"], t["monthly"],
+                    round(plan[t["label"]] + t["monthly"], 2))
+                   for t in rec["planTiers"]]
+            self.assertEqual(got, tiers, model)
+        # Source cards: Mid/Low repaired from the same terms,
+        # including the Value sentence without an "AT&T" prefix.
+        pro_max = {t["label"]: t["credit"]
+                   for t in by_model["iPhone 18 Pro Max"]["planTiers"]}
+        self.assertEqual(pro_max, {"High": 1200.0, "Mid": 930.0,
+                                   "Low": 500.0})
+        ultra = {t["label"]: t["credit"]
+                 for t in by_model["Galaxy S26 Ultra"]["planTiers"]}
+        self.assertEqual(ultra, {"High": 1200.0, "Mid": 1000.0,
+                                 "Low": 500.0})
+
     def test_report_rendering_marks_unknown(self):
         records, _ = verizon_records(PAYLOAD, "2026-01-01")
         text = render_report(records, "Verizon", "Galaxy Example Ultra",
