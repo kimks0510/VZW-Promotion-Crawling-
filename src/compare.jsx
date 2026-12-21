@@ -115,7 +115,20 @@ export function compareTier(records, tierDef, opts) {
   return out;
 }
 
-function OfferCard({ entry, primary, planTier }) {
+export function findForwardProgram(forward, carrier, brand) {
+  const programs = forward?.carriers?.[carrier]?.programs || [];
+  return programs.find((p) => (p.primaryFor || []).includes(brand))
+    || programs.find((p) => (p.eligibleBrands || []).includes(brand)) || null;
+}
+function forwardNote(forward, carrier, brand) {
+  const entry = forward?.carriers?.[carrier];
+  const prog = findForwardProgram(forward, carrier, brand);
+  if (!prog) return "Forward(조기 업그레이드): 미확인";
+  const fee = prog.monthlyFee == null ? "수수료 미확인" : prog.monthlyFee === 0 ? "수수료 $0" : `수수료 $${prog.monthlyFee}/mo (MRC 별도)`;
+  const paid = prog.paidPercent != null ? `${prog.paidPercent}% 납부` : prog.note;
+  return `Forward: ${prog.name} · ${paid} · ${fee}${entry?.stale ? " · STALE 보존본" : ""}`;
+}
+function OfferCard({ entry, primary, planTier, forward, carrier }) {
   const { brand, model, offer } = entry;
   if (!model) return <article className={`mrc-card empty ${primary ? "primary" : ""}`}>
     <header><span>{brand}</span><strong>해당 모델 없음</strong></header>
@@ -140,10 +153,11 @@ function OfferCard({ entry, primary, planTier }) {
       <div><dt>출고가</dt><dd>{money(offer.retail, 2)}</dd></div>
       <div><dt>조건</dt><dd>{offer.record.category} · {offer.actions.map((a) => LINE_LABELS[a] || a).join("·")}</dd></div>
     </dl>
+    <p className="forward-note">{forwardNote(forward, carrier, brand)}</p>
   </article>;
 }
 
-export function MrcCompareView({ deep, catalog, carrier, onCarrierChange }) {
+export function MrcCompareView({ deep, catalog, forward, carrier, onCarrierChange }) {
   const [tierId, setTierId] = useState("ultra");
   const [category, setCategory] = useState("BEST");
   const [lineGroup, setLineGroup] = useState("NEW");
@@ -204,7 +218,7 @@ export function MrcCompareView({ deep, catalog, carrier, onCarrierChange }) {
       {" "}· {lineGroup === "ALL" ? "라인 전체" : lineGroup} · {planTier} 요금제</p>
 
     <div className="mrc-pair">
-      <OfferCard entry={s} primary planTier={planTier} />
+      <OfferCard entry={s} primary planTier={planTier} forward={forward} carrier={carrier} />
       <div className="mrc-delta">
         <span>삼성 − 애플 MRC</span>
         <strong>{result.delta != null
@@ -219,12 +233,12 @@ export function MrcCompareView({ deep, catalog, carrier, onCarrierChange }) {
           {s.offer.actions.map((x) => LINE_LABELS[x] || x).join("·")} vs 애플 {a.offer.record.category}·
           {a.offer.actions.map((x) => LINE_LABELS[x] || x).join("·")}</small>}
       </div>
-      <OfferCard entry={a} primary planTier={planTier} />
+      <OfferCard entry={a} primary planTier={planTier} forward={forward} carrier={carrier} />
     </div>
 
     <div className="mrc-others">
-      <OfferCard entry={result.Google} planTier={planTier} />
-      <OfferCard entry={result.Motorola} planTier={planTier} />
+      <OfferCard entry={result.Google} planTier={planTier} forward={forward} carrier={carrier} />
+      <OfferCard entry={result.Motorola} planTier={planTier} forward={forward} carrier={carrier} />
     </div>
 
     <section className="mrc-alltiers">

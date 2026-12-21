@@ -247,6 +247,7 @@ function App() {
   const [deep, setDeep] = useState(null);
   const [deepStatus, setDeepStatus] = useState(null);
   const [planCatalog, setPlanCatalog] = useState(null);
+  const [forwardPrograms, setForwardPrograms] = useState(null);
   const ui = localeCopy[lang];
 
   // GitHub Pages serves index.html with Cache-Control: max-age=600, so a
@@ -287,6 +288,7 @@ function App() {
       .then(([v, t, a]) => setDeep({ Verizon: v, "T-Mobile": t, "AT&T": a }));
     fetchDeep("deep-promotions-status.json").then(setDeepStatus);
     // Mirror first: it is the copy the daily workflow commit persists.
+    fetch("./downloads/deep-promotions/forward-programs.json").then((r) => r.ok ? r.json() : fetchDeep("forward-programs.json")).then(setForwardPrograms).catch(() => null);
     fetch("./downloads/deep-promotions/plan-catalog.json").then((r) => r.ok ? r.json() : fetchDeep("plan-catalog.json")).then(setPlanCatalog).catch(() => null);
     fetch("./data/collection-status.json").then((response) => response.ok ? response.json() : null).then(setCollection).catch(() => setCollection(null));
     fetch("./data/history.json").then((response) => response.json()).then(setHistory);
@@ -390,7 +392,7 @@ function App() {
       </section>
 
       {tab === "deep" && <DeepView deep={deep} status={deepStatus} catalog={planCatalog} lang={lang} carrier={carrier} onCarrierChange={(next) => changeCarrier(next, "deep")} />}
-      {tab === "compare" && <MrcCompareView deep={deep} catalog={planCatalog} carrier={carrier} onCarrierChange={(next) => changeCarrier(next, "compare")} />}
+      {tab === "compare" && <MrcCompareView deep={deep} catalog={planCatalog} forward={forwardPrograms} carrier={carrier} onCarrierChange={(next) => changeCarrier(next, "compare")} />}
       {tab === "market" && <MarketOverview verizonData={verizonData} attData={attData} tmobileData={tmobileData} setCarrier={(next) => changeCarrier(next, "overview")} lang={lang} />}
 
       {tab === "overview" && <section className="market-strip">

@@ -131,6 +131,7 @@ def main() -> None:
 
     print(f"History updated for: {', '.join(updated) if updated else 'nothing (no collector output found)'}")
     run_plan_catalog()
+    run_forward_programs()
     run_deep_promotions()
 
 
@@ -145,6 +146,16 @@ def run_plan_catalog() -> None:
         print(f"Plan catalog check exited {result.returncode}")
     except Exception as exc:
         print(f"Plan catalog check FAILED to run ({exc}); continuing.")
+
+
+def run_forward_programs() -> None:
+    """Daily forward trade-in program check (failure-isolated)."""
+    script = ROOT / "scripts" / "collect_forward_programs.py"
+    try:
+        result = subprocess.run([sys.executable, str(script)], timeout=180, check=False)
+        print(f"Forward programs check exited {result.returncode}")
+    except Exception as exc:
+        print(f"Forward programs check FAILED to run ({exc}); continuing.")
 
 
 def run_deep_promotions() -> None:

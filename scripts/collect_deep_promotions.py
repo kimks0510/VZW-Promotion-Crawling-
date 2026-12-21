@@ -53,6 +53,7 @@ DEEP_FILES = [
     "deep-promotions-status.json",
     "deep-promotions-history.json",
     "plan-catalog.json",
+    "forward-programs.json",
 ]
 FLAGSHIP_MODELS = {
     "Verizon": ["Galaxy S26 Ultra", "Galaxy S26+", "Galaxy S26",
