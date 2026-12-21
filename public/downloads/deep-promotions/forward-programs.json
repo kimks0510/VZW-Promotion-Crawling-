@@ -145,7 +145,8 @@
      "note": "Protection 360 $7~26/월",
      "primaryFor": []
     }
-   ]
+   ],
+   "stale": true
   },
   "AT&T": {
    "sourceUrl": "https://www.att.com/plans/next-up-anytime/",

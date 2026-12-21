@@ -1,7 +1,7 @@
 {
- "generatedDate": "2026-12-20",
+ "generatedDate": "2026-12-21",
  "verizonEnrichment": {
-  "modelsEnriched": 111,
+  "modelsEnriched": 112,
   "ladders": 102,
   "laddersFailed": 0,
   "generationTierRecords": 71,
@@ -15,18 +15,18 @@
  "verizon": {
   "ok": true,
   "httpStatus": 200,
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "byModel": {
-   "records": 715,
+   "records": 720,
    "byCategory": {
     "EIP": 117,
-    "ETC": 527,
+    "ETC": 532,
     "T/I": 71
    },
    "byBrand": {
     "Apple": 203,
+    "Samsung": 293,
     "Motorola": 79,
-    "Samsung": 288,
     "Google": 111,
     "Orbic": 9,
     "Kyocera": 16,
@@ -42,45 +42,45 @@
    },
    "byBrand": {
     "Apple": 29,
-    "Samsung": 38,
+    "Samsung": 41,
     "Orbic": 4,
-    "Motorola": 23,
+    "Motorola": 20,
     "Kyocera": 1,
     "Google": 13,
     "Verizon": 9
    }
   },
   "coverageByModel": {
-   "records": 715,
+   "records": 720,
    "planTierDenominator": {
-    "high": 691,
-    "mid": 691,
-    "low": 691
+    "high": 696,
+    "mid": 696,
+    "low": 696
    },
    "planTierStatus": {
     "high": {
-     "filled": 691,
+     "filled": 696,
      "not_applicable": 24
     },
     "mid": {
-     "filled": 653,
+     "filled": 658,
      "ineligible": 38,
      "not_applicable": 24
     },
     "low": {
-     "filled": 627,
+     "filled": 632,
      "ineligible": 64,
      "not_applicable": 24
     }
    },
    "planTierCreditFilled": {
-    "high": 691,
-    "mid": 653,
-    "low": 627
+    "high": 696,
+    "mid": 658,
+    "low": 632
    },
    "generationTiersFilled": 71,
-   "lineActionKnown": 710,
-   "portSplitKnown": 638,
+   "lineActionKnown": 715,
+   "portSplitKnown": 643,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 1,
@@ -137,7 +137,7 @@
  },
  "tmobile": {
   "ok": true,
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "stale": false,
   "records": 41,
   "byCategory": {
@@ -199,7 +199,7 @@
  },
  "at&t": {
   "ok": true,
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "stale": false,
   "records": 21,
   "byCategory": {
