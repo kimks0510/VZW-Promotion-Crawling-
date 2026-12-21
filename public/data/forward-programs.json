@@ -1,0 +1,205 @@
+{
+ "meta": {
+  "generatedDate": "2026-12-21",
+  "lastCheckedDate": "2026-12-21",
+  "basis": "공식 공개 페이지 확인 2026-12-21; forward=할부 중 기기 반납+잔액 정리 조기 업그레이드. MRC 본체와 별도 표기, 월 수수료는 MRC에 미포함",
+  "note": "미확인 필드는 null; 추정 금지"
+ },
+ "changes": [],
+ "carriers": {
+  "Verizon": {
+   "sourceUrl": "https://www.verizon.com/support/early-upgrade-faqs/",
+   "checkedDate": "2026-12-21",
+   "programs": [
+    {
+     "id": "vzw-early-upgrade",
+     "name": "Early Upgrade Program",
+     "eligibleBrands": [
+      "Apple"
+     ],
+     "eligibleModels": null,
+     "galaxyIncluded": false,
+     "monthlyFee": 0,
+     "paidPercent": 50,
+     "minMonths": 1,
+     "planRequirement": "36개월 Device Payment Agreement",
+     "creditForfeiture": "반납 기기 기존 프로모션 소멸 가능",
+     "newDealEligibility": "당시 오퍼 적용 가능",
+     "note": "지정 iPhone만, Galaxy 불가",
+     "primaryFor": [
+      "Apple"
+     ]
+    },
+    {
+     "id": "vzw-flex-upgrade",
+     "name": "Flex Upgrade",
+     "eligibleBrands": [
+      "Samsung",
+      "Apple",
+      "Google",
+      "Motorola"
+     ],
+     "eligibleModels": null,
+     "galaxyIncluded": true,
+     "monthlyFee": 10,
+     "paidPercent": 33,
+     "minMonths": 1,
+     "planRequirement": "Unlimited Ultimate/Plus/Welcome 등",
+     "creditForfeiture": "잔액 정리, 미반납·파손 시 청구",
+     "newDealEligibility": "다른 오퍼 자격 가능, 반납기 trade-in 중복 불가",
+     "note": "12개월 내 최대 2회, 부족분 일시납부 가능",
+     "primaryFor": [
+      "Samsung",
+      "Google",
+      "Motorola"
+     ]
+    },
+    {
+     "id": "vzw-simplicity-plus-pro",
+     "name": "Simplicity Plus / Pro",
+     "eligibleBrands": [
+      "Samsung",
+      "Apple",
+      "Google",
+      "Motorola"
+     ],
+     "eligibleModels": null,
+     "galaxyIncluded": true,
+     "monthlyFee": null,
+     "paidPercent": 33,
+     "minMonths": 1,
+     "planRequirement": "Simplicity Plan 필수",
+     "creditForfeiture": "기기 크레딧 포함, $1,200 초과분 본인부담 가능",
+     "newDealEligibility": "다른 trade-in 오퍼 불가",
+     "note": "Plus $35/Pro $50, 가격대별",
+     "primaryFor": []
+    }
+   ]
+  },
+  "T-Mobile": {
+   "sourceUrl": "https://www.t-mobile.com/support/plans-features/upgrade-ready-every-year",
+   "checkedDate": "2026-12-21",
+   "programs": [
+    {
+     "id": "tmo-yearly-upgrade",
+     "name": "Yearly Upgrade",
+     "eligibleBrands": [
+      "Samsung",
+      "Apple",
+      "Google",
+      "Motorola"
+     ],
+     "eligibleModels": null,
+     "galaxyIncluded": true,
+     "monthlyFee": 0,
+     "paidPercent": 50,
+     "minMonths": 6,
+     "planRequirement": "Experience Beyond 또는 Go5G Next",
+     "creditForfeiture": "기존 프로모션 크레딧 종료, 반납기 별도평가 없음",
+     "newDealEligibility": "신규 고객과 동일 딜 보장",
+     "note": "요금제 포함, 잔액 최대 50% 부담",
+     "primaryFor": [
+      "Samsung",
+      "Apple",
+      "Google",
+      "Motorola"
+     ]
+    },
+    {
+     "id": "tmo-early-upgrade-plus-premium",
+     "name": "Early Upgrade Plus / Premium",
+     "eligibleBrands": [
+      "Samsung",
+      "Apple",
+      "Google",
+      "Motorola"
+     ],
+     "eligibleModels": null,
+     "galaxyIncluded": true,
+     "monthlyFee": null,
+     "paidPercent": 33,
+     "minMonths": 6,
+     "planRequirement": "T-Mix 후불 요금제, 구매 시/14일 내 가입",
+     "creditForfeiture": "기존 크레딧 종료",
+     "newDealEligibility": "이용 가능 프로모션 적용",
+     "note": "Plus $15(≤$1,500)/Premium $25",
+     "primaryFor": []
+    },
+    {
+     "id": "tmo-jump",
+     "name": "JUMP!",
+     "eligibleBrands": [
+      "Samsung",
+      "Apple",
+      "Google",
+      "Motorola"
+     ],
+     "eligibleModels": null,
+     "galaxyIncluded": true,
+     "monthlyFee": null,
+     "paidPercent": 50,
+     "minMonths": null,
+     "planRequirement": "Protection 360 유지",
+     "creditForfeiture": "기존 크레딧 중단",
+     "newDealEligibility": "오퍼별 조건 확인",
+     "note": "Protection 360 $7~26/월",
+     "primaryFor": []
+    }
+   ]
+  },
+  "AT&T": {
+   "sourceUrl": "https://www.att.com/plans/next-up-anytime/",
+   "checkedDate": "2026-12-21",
+   "programs": [
+    {
+     "id": "att-next-up-anytime",
+     "name": "Next Up Anytime",
+     "eligibleBrands": [
+      "Samsung",
+      "Apple",
+      "Google",
+      "Motorola"
+     ],
+     "eligibleModels": null,
+     "galaxyIncluded": true,
+     "monthlyFee": 10,
+     "paidPercent": null,
+     "minMonths": 1,
+     "planRequirement": "적격 서비스+Installment Plan, 구매 시/14일 내 가입",
+     "creditForfeiture": "조기 업그레이드 시 기존 크레딧 중단 가능",
+     "newDealEligibility": "1/3 납부 후 딜 적용, 전에는 부족분 결제",
+     "note": "할부·수수료 각 1회 납부 후 가능, 12개월 최대 3회",
+     "primaryFor": [
+      "Samsung",
+      "Apple",
+      "Google",
+      "Motorola"
+     ]
+    }
+   ]
+  },
+  "Apple": {
+   "sourceUrl": "https://www.apple.com/shop/apple-upgrade",
+   "checkedDate": "2026-12-21",
+   "programs": [
+    {
+     "id": "apple-upgrade",
+     "name": "Apple Upgrade (리스)",
+     "eligibleBrands": [
+      "Apple"
+     ],
+     "eligibleModels": null,
+     "galaxyIncluded": false,
+     "monthlyFee": 0,
+     "paidPercent": null,
+     "minMonths": 12,
+     "planRequirement": "AT&T/T-Mobile/Verizon 연결 필요",
+     "creditForfeiture": "잔액면제 아님, 조기 시 남은 리스료 전액",
+     "newDealEligibility": "통신사 프로모션 결합 구조 아님",
+     "note": "구 iPhone Upgrade Program 종료, 2026-07-28 Klarna 리스 대체",
+     "primaryFor": []
+    }
+   ]
+  }
+ }
+}

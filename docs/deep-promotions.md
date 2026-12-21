@@ -199,3 +199,16 @@ monthly credit, total cost over term, and vs Low: plan delta over term
 vs credit gain = net delta). Unknown stays null (미확인). The dashboard
 Plans tab is the holistic comparison view; deep detail shows matched
 plan price/differentiator and the same economics.
+
+## Forward trade-in (early upgrade) programs
+
+`public/data/forward-programs.json` (mirror in
+`public/downloads/deep-promotions/`) records early-upgrade programs per
+carrier + Apple: eligible brands/models (Galaxy included or not), paid
+percent / minimum months, monthly fee, plan requirement, credit
+forfeiture on return, and new-deal eligibility (verified on official
+pages 2026-12-21). `scripts/collect_forward_programs.py` runs daily via
+`update_history.py`, mirror-first, self-staging both copies, preserving
+previous data with `stale=true` on failure. The MRC comparison tab
+annotates each Samsung/Apple card with its primary forward program;
+fees are shown separately and never folded into the MRC figure.
