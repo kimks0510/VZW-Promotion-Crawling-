@@ -25,9 +25,9 @@
    },
    "byBrand": {
     "Apple": 203,
+    "Google": 111,
     "Samsung": 293,
     "Motorola": 79,
-    "Google": 111,
     "Orbic": 9,
     "Kyocera": 16,
     "Verizon": 9
@@ -42,11 +42,11 @@
    },
    "byBrand": {
     "Apple": 29,
-    "Samsung": 41,
+    "Samsung": 38,
     "Orbic": 4,
-    "Motorola": 20,
+    "Motorola": 18,
     "Kyocera": 1,
-    "Google": 13,
+    "Google": 18,
     "Verizon": 9
    }
   },
