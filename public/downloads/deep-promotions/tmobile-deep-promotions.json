@@ -99,6 +99,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -265,6 +268,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -431,6 +437,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -638,6 +647,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [
      {
       "device": "iPhone 16",
@@ -819,6 +831,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -1033,6 +1048,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [
      {
       "device": "iPhone 16",
@@ -1256,6 +1274,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [
      {
       "device": "iPhone 16",
@@ -1478,6 +1499,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [
      {
       "device": "iPhone 16",
@@ -1666,6 +1690,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -1897,6 +1924,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [
      {
       "device": "iPhone 16",
@@ -2080,6 +2110,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -2275,6 +2308,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [
      {
       "device": "Samsung Galaxy S20",
@@ -2453,6 +2489,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -2647,6 +2686,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [
      {
       "device": "Samsung Galaxy S20",
@@ -2830,6 +2872,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -3048,6 +3093,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [
      {
       "device": "Samsung Galaxy S20",
@@ -3260,6 +3308,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [
      {
       "device": "Samsung Galaxy S20",
@@ -3471,6 +3522,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [
      {
       "device": "Samsung Galaxy S20",
@@ -3656,6 +3710,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -3851,6 +3908,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [
      {
       "device": "Samsung Galaxy S20",
@@ -4057,6 +4117,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [
      {
       "device": "Samsung Galaxy S20",
@@ -4235,6 +4298,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -4401,6 +4467,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "not_applicable",
@@ -4567,6 +4636,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "not_applicable",
@@ -4734,6 +4806,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "unknown",
@@ -4900,6 +4975,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "not_applicable",
@@ -5066,6 +5144,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -5238,6 +5319,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -5456,6 +5540,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [
      {
       "device": "Pixel 9",
@@ -5639,6 +5726,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -5844,6 +5934,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [
      {
       "device": "Google Pixel 4",
@@ -6023,6 +6116,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -6211,6 +6307,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [
      {
       "device": "Google Pixel 4",
@@ -6417,6 +6516,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [
      {
       "device": "moto razr 2025",
@@ -6633,6 +6735,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [
      {
       "device": "Google Pixel 4",
@@ -6811,6 +6916,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "not_applicable",

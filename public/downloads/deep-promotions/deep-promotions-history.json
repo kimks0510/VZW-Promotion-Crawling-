@@ -3,7 +3,7 @@
   "description": "Observed promotion periods from daily collection runs. firstSeenDate is the first day we observed the promotion (seeded entries may have started earlier); ended_observed means absent from a later successful collection.",
   "seeding": "Aggregate history files carry no per-promotion keys, so tracking starts at the first deep run; entries present then are seeded=true.",
   "updatedDate": "2026-12-21",
-  "entities": 190
+  "entities": 193
  },
  "entities": {
   "Verizon:promo4407073": {
@@ -3232,6 +3232,57 @@
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-21"
+    }
+   ]
+  },
+  "AT&T:813167eb91e756d0": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "iPhone 17",
+   "headlineModel": "iPhone 17",
+   "firstSeenDate": "2026-12-21",
+   "lastSeenDate": "2026-12-21",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-21",
+     "lastSeenDate": "2026-12-21"
+    }
+   ]
+  },
+  "AT&T:e5a1cb770e16c7b9": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy S26+",
+   "headlineModel": "Galaxy S26+",
+   "firstSeenDate": "2026-12-21",
+   "lastSeenDate": "2026-12-21",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-21",
+     "lastSeenDate": "2026-12-21"
+    }
+   ]
+  },
+  "AT&T:78c076cf40620200": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy Z Flip8",
+   "headlineModel": "Galaxy Z Flip8",
+   "firstSeenDate": "2026-12-21",
+   "lastSeenDate": "2026-12-21",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-21",
      "lastSeenDate": "2026-12-21"
     }
    ]

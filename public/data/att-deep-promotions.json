@@ -102,6 +102,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -190,7 +193,8 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "NEW_NON_PORT"
+    "NEW_NON_PORT",
+    "UPG"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -200,7 +204,7 @@
      "planNames": [
       "AT&T Premium 2.0"
      ],
-     "credit": 1200.24,
+     "credit": 1200.0,
      "monthly": 2.78
     },
     {
@@ -209,7 +213,7 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": 929.88,
+     "credit": 930.0,
      "monthly": 10.29
     },
     {
@@ -218,8 +222,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 500.0,
+     "monthly": 22.23
     }
    ],
    "headlineCredit": 1200.24,
@@ -238,7 +242,7 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Extra 2.0 or higher: up to $930 credit",
+    "Premium 2.0 or higher: up to $1,200 credit; Extra 2.0 or higher: up to $930 credit; Value 2.0: up to $500 credit",
     "trade-in device amounts (public terms): $35 / $80 / $130 / $180",
     "Direct AT&T Grid card and offer terms."
    ],
@@ -256,24 +260,30 @@
     "followUp",
     "lineActions.new_vs_aal",
     "lineCharge",
-    "planTiers.low",
     "tradeIn.generationTiers"
    ],
    "legacy": {
     "offerId": "4f29c7a0d7bf83f2",
     "mechanic": "Trade-in",
-    "plan": "Extra 2.0 or higher: up to $930 credit",
+    "plan": "Premium 2.0 or higher: up to $1,200 credit; Extra 2.0 or higher: up to $930 credit; Value 2.0: up to $500 credit",
     "lineAction": "Offer-dependent",
     "headline": "$1,200 off",
     "tiv": "$35 / $80 / $130 / $180",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": {
+     "high": 1200.0,
+     "mid": 930.0,
+     "low": 500.0
+    },
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "unknown"
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -301,14 +311,21 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $930 credit",
+     "requirement": "Premium 2.0 or higher: up to $1,200 credit; Extra 2.0 or higher: up to $930 credit; Value 2.0: up to $500 credit",
      "planIds": []
     },
     {
      "name": "AT&T Extra 2.0",
      "tier": "Mid",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $930 credit",
+     "requirement": "Premium 2.0 or higher: up to $1,200 credit; Extra 2.0 or higher: up to $930 credit; Value 2.0: up to $500 credit",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Premium 2.0 or higher: up to $1,200 credit; Extra 2.0 or higher: up to $930 credit; Value 2.0: up to $500 credit",
      "planIds": []
     }
    ],
@@ -318,35 +335,45 @@
      "planName": "AT&T Premium 2.0",
      "planMonthly": 90,
      "deviceMonthly": 2.78,
-     "creditTotal": 1200.24,
-     "monthlyCredit": 33.34,
+     "creditTotal": 1200.0,
+     "monthlyCredit": 33.33,
      "termMonths": 36,
      "totalMonthly": 92.78,
      "totalCostTerm": 3340.08,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 700.0,
+      "netDeltaTerm": 740.0
+     }
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
      "deviceMonthly": 10.29,
-     "creditTotal": 929.88,
+     "creditTotal": 930.0,
      "monthlyCredit": 25.83,
      "termMonths": 36,
      "totalMonthly": 80.29,
      "totalCostTerm": 2890.44,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 430.0,
+      "netDeltaTerm": 290.0
+     }
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 22.23,
+     "creditTotal": 500.0,
+     "monthlyCredit": 13.89,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 72.23,
+     "totalCostTerm": 2600.28,
      "vsLow": null
     }
    ]
@@ -364,7 +391,8 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "NEW_NON_PORT"
+    "NEW_NON_PORT",
+    "UPG"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -374,7 +402,7 @@
      "planNames": [
       "AT&T Premium 2.0"
      ],
-     "credit": 1199.88,
+     "credit": 1200.0,
      "monthly": 22.23
     },
     {
@@ -383,7 +411,7 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": 929.88,
+     "credit": 930.0,
      "monthly": 29.73
     },
     {
@@ -392,8 +420,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 500.0,
+     "monthly": 41.67
     }
    ],
    "headlineCredit": 1199.88,
@@ -412,7 +440,7 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Extra 2.0 or higher: up to $930 credit",
+    "Premium 2.0 or higher: up to $1,200 credit; Extra 2.0 or higher: up to $930 credit; Value 2.0: up to $500 credit",
     "trade-in device amounts (public terms): $35 / $80 / $130 / $180",
     "Direct AT&T Grid card and offer terms."
    ],
@@ -430,24 +458,30 @@
     "followUp",
     "lineActions.new_vs_aal",
     "lineCharge",
-    "planTiers.low",
     "tradeIn.generationTiers"
    ],
    "legacy": {
     "offerId": "9330728b325eddcf",
     "mechanic": "Trade-in",
-    "plan": "Extra 2.0 or higher: up to $930 credit",
+    "plan": "Premium 2.0 or higher: up to $1,200 credit; Extra 2.0 or higher: up to $930 credit; Value 2.0: up to $500 credit",
     "lineAction": "Offer-dependent",
     "headline": "$1,200 off",
     "tiv": "$35 / $80 / $130 / $180",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": {
+     "high": 1200.0,
+     "mid": 930.0,
+     "low": 500.0
+    },
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "unknown"
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -475,14 +509,21 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $930 credit",
+     "requirement": "Premium 2.0 or higher: up to $1,200 credit; Extra 2.0 or higher: up to $930 credit; Value 2.0: up to $500 credit",
      "planIds": []
     },
     {
      "name": "AT&T Extra 2.0",
      "tier": "Mid",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $930 credit",
+     "requirement": "Premium 2.0 or higher: up to $1,200 credit; Extra 2.0 or higher: up to $930 credit; Value 2.0: up to $500 credit",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Premium 2.0 or higher: up to $1,200 credit; Extra 2.0 or higher: up to $930 credit; Value 2.0: up to $500 credit",
      "planIds": []
     }
    ],
@@ -492,35 +533,45 @@
      "planName": "AT&T Premium 2.0",
      "planMonthly": 90,
      "deviceMonthly": 22.23,
-     "creditTotal": 1199.88,
+     "creditTotal": 1200.0,
      "monthlyCredit": 33.33,
      "termMonths": 36,
      "totalMonthly": 112.23,
      "totalCostTerm": 4040.28,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 700.0,
+      "netDeltaTerm": 740.0
+     }
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
      "deviceMonthly": 29.73,
-     "creditTotal": 929.88,
+     "creditTotal": 930.0,
      "monthlyCredit": 25.83,
      "termMonths": 36,
      "totalMonthly": 99.73,
      "totalCostTerm": 3590.28,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 430.0,
+      "netDeltaTerm": 290.0
+     }
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 41.67,
+     "creditTotal": 500.0,
+     "monthlyCredit": 13.89,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 91.67,
+     "totalCostTerm": 3300.12,
      "vsLow": null
     }
    ]
@@ -619,6 +670,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -788,6 +842,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -876,7 +933,8 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "NEW_NON_PORT"
+    "NEW_NON_PORT",
+    "UPG"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -886,7 +944,7 @@
      "planNames": [
       "AT&T Premium 2.0"
      ],
-     "credit": 1199.88,
+     "credit": 1200.0,
      "monthly": 5.56
     },
     {
@@ -895,7 +953,7 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": 1000.08,
+     "credit": 1000.0,
      "monthly": 11.11
     },
     {
@@ -904,7 +962,7 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": 500.04,
+     "credit": 500.0,
      "monthly": 25.0
     }
    ],
@@ -924,7 +982,7 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Extra 2.0 or higher: up to $1,000 credit; Value 2.0 or higher: up to $500 credit",
+    "Premium 2.0 or higher: up to $1,200 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
     "trade-in device amounts (public terms): $35 / $60 / $80 / $95",
     "Direct AT&T Grid card and offer terms."
    ],
@@ -935,7 +993,7 @@
    },
    "observedDate": "2026-12-21",
    "confidence": "High",
-   "rawText": "Quick view Samsung Rated4.7out of 5 stars with25290reviews 4.7 25K Galaxy S26 Ultra Price was $38.89 per month, now As low as $5.56 per month As low as $5.56 /mo. $38.89 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Samsung Rated4.7out of 5 stars with25314reviews 4.7 25K Galaxy S26 Ultra Price was $38.89 per month, now As low as $5.56 per month As low as $5.56 /mo. $38.89 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -947,13 +1005,20 @@
    "legacy": {
     "offerId": "fe90cc44bf76509a",
     "mechanic": "Trade-in",
-    "plan": "Extra 2.0 or higher: up to $1,000 credit; Value 2.0 or higher: up to $500 credit",
+    "plan": "Premium 2.0 or higher: up to $1,200 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
     "lineAction": "Offer-dependent",
     "headline": "$1,200 off",
     "tiv": "$35 / $60 / $80 / $95",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": {
+     "high": 1200.0,
+     "mid": 1000.0,
+     "low": 500.0
+    },
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -986,21 +1051,21 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,000 credit; Value 2.0 or higher: up to $500 credit",
+     "requirement": "Premium 2.0 or higher: up to $1,200 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
      "planIds": []
     },
     {
      "name": "AT&T Extra 2.0",
      "tier": "Mid",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,000 credit; Value 2.0 or higher: up to $500 credit",
+     "requirement": "Premium 2.0 or higher: up to $1,200 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
      "planIds": []
     },
     {
      "name": "AT&T Value 2.0",
      "tier": "Low",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,000 credit; Value 2.0 or higher: up to $500 credit",
+     "requirement": "Premium 2.0 or higher: up to $1,200 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
      "planIds": []
     }
    ],
@@ -1010,7 +1075,7 @@
      "planName": "AT&T Premium 2.0",
      "planMonthly": 90,
      "deviceMonthly": 5.56,
-     "creditTotal": 1199.88,
+     "creditTotal": 1200.0,
      "monthlyCredit": 33.33,
      "termMonths": 36,
      "totalMonthly": 95.56,
@@ -1018,8 +1083,8 @@
      "vsLow": {
       "planDeltaMonthly": 40,
       "planDeltaTerm": 1440,
-      "creditGain": 699.84,
-      "netDeltaTerm": 740.16
+      "creditGain": 700.0,
+      "netDeltaTerm": 740.0
      }
     },
     {
@@ -1027,7 +1092,7 @@
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
      "deviceMonthly": 11.11,
-     "creditTotal": 1000.08,
+     "creditTotal": 1000.0,
      "monthlyCredit": 27.78,
      "termMonths": 36,
      "totalMonthly": 81.11,
@@ -1035,8 +1100,8 @@
      "vsLow": {
       "planDeltaMonthly": 20,
       "planDeltaTerm": 720,
-      "creditGain": 500.04,
-      "netDeltaTerm": 219.96
+      "creditGain": 500.0,
+      "netDeltaTerm": 220.0
      }
     },
     {
@@ -1044,7 +1109,7 @@
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
      "deviceMonthly": 25.0,
-     "creditTotal": 500.04,
+     "creditTotal": 500.0,
      "monthlyCredit": 13.89,
      "termMonths": 36,
      "totalMonthly": 75.0,
@@ -1125,7 +1190,7 @@
    },
    "observedDate": "2026-12-21",
    "confidence": "High",
-   "rawText": "Quick view Samsung Rated4.7out of 5 stars with681reviews 4.7 681 Galaxy S26 FE Price was $19.45 per month, now $0.00 per month $0.00 /mo. $19.45 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Samsung Rated4.7out of 5 stars with684reviews 4.7 684 Galaxy S26 FE Price was $19.45 per month, now $0.00 per month $0.00 /mo. $19.45 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -1145,6 +1210,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -1233,7 +1301,8 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "NEW_NON_PORT"
+    "NEW_NON_PORT",
+    "UPG"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -1243,7 +1312,7 @@
      "planNames": [
       "AT&T Premium 2.0"
      ],
-     "credit": 1900.08,
+     "credit": 1900.0,
      "monthly": 0.0
     },
     {
@@ -1252,7 +1321,7 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": 1000.08,
+     "credit": 1000.0,
      "monthly": 25.0
     },
     {
@@ -1261,7 +1330,7 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": 500.04,
+     "credit": 500.0,
      "monthly": 38.89
     }
    ],
@@ -1281,7 +1350,7 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Extra 2.0 or higher: up to $1,000 credit; Value 2.0 or higher: up to $500 credit",
+    "Premium 2.0 or higher: up to $1,900 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
     "trade-in device amounts (public terms): $35 / $60 / $80 / $95 / $290",
     "Direct AT&T Grid card and offer terms."
    ],
@@ -1292,7 +1361,7 @@
    },
    "observedDate": "2026-12-21",
    "confidence": "High",
-   "rawText": "Quick view Samsung Rated4.8out of 5 stars with3784reviews 4.8 3K Galaxy Z Fold8 Price was $52.78 per month, now As low as $0.00 per month As low as $0.00 /mo. $52.78 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Samsung Rated4.8out of 5 stars with3784reviews 4.8 3K Galaxy Z Fold8 Price was $52.78 per month, now As low as $0.00 per month As low as $0.00 /mo. $52.78 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -1304,13 +1373,20 @@
    "legacy": {
     "offerId": "fdc2a8eb1bc4ebd6",
     "mechanic": "Trade-in",
-    "plan": "Extra 2.0 or higher: up to $1,000 credit; Value 2.0 or higher: up to $500 credit",
+    "plan": "Premium 2.0 or higher: up to $1,900 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
     "lineAction": "Offer-dependent",
     "headline": "$1,900 off",
     "tiv": "$35 / $60 / $80 / $95 / $290",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": {
+     "high": 1900.0,
+     "mid": 1000.0,
+     "low": 500.0
+    },
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -1343,21 +1419,21 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,000 credit; Value 2.0 or higher: up to $500 credit",
+     "requirement": "Premium 2.0 or higher: up to $1,900 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
      "planIds": []
     },
     {
      "name": "AT&T Extra 2.0",
      "tier": "Mid",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,000 credit; Value 2.0 or higher: up to $500 credit",
+     "requirement": "Premium 2.0 or higher: up to $1,900 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
      "planIds": []
     },
     {
      "name": "AT&T Value 2.0",
      "tier": "Low",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,000 credit; Value 2.0 or higher: up to $500 credit",
+     "requirement": "Premium 2.0 or higher: up to $1,900 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
      "planIds": []
     }
    ],
@@ -1367,7 +1443,7 @@
      "planName": "AT&T Premium 2.0",
      "planMonthly": 90,
      "deviceMonthly": 0.0,
-     "creditTotal": 1900.08,
+     "creditTotal": 1900.0,
      "monthlyCredit": 52.78,
      "termMonths": 36,
      "totalMonthly": 90.0,
@@ -1375,8 +1451,8 @@
      "vsLow": {
       "planDeltaMonthly": 40,
       "planDeltaTerm": 1440,
-      "creditGain": 1400.04,
-      "netDeltaTerm": 39.96
+      "creditGain": 1400.0,
+      "netDeltaTerm": 40.0
      }
     },
     {
@@ -1384,7 +1460,7 @@
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
      "deviceMonthly": 25.0,
-     "creditTotal": 1000.08,
+     "creditTotal": 1000.0,
      "monthlyCredit": 27.78,
      "termMonths": 36,
      "totalMonthly": 95.0,
@@ -1392,8 +1468,8 @@
      "vsLow": {
       "planDeltaMonthly": 20,
       "planDeltaTerm": 720,
-      "creditGain": 500.04,
-      "netDeltaTerm": 219.96
+      "creditGain": 500.0,
+      "netDeltaTerm": 220.0
      }
     },
     {
@@ -1401,7 +1477,7 @@
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
      "deviceMonthly": 38.89,
-     "creditTotal": 500.04,
+     "creditTotal": 500.0,
      "monthlyCredit": 13.89,
      "termMonths": 36,
      "totalMonthly": 88.89,
@@ -1423,7 +1499,8 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "NEW_NON_PORT"
+    "NEW_NON_PORT",
+    "UPG"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -1433,7 +1510,7 @@
      "planNames": [
       "AT&T Premium 2.0"
      ],
-     "credit": 1900.08,
+     "credit": 1900.0,
      "monthly": 5.56
     },
     {
@@ -1442,7 +1519,7 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": 1000.08,
+     "credit": 1000.0,
      "monthly": 30.56
     },
     {
@@ -1451,7 +1528,7 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": 500.04,
+     "credit": 500.0,
      "monthly": 44.45
     }
    ],
@@ -1471,7 +1548,7 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Extra 2.0 or higher: up to $1,000 credit; Value 2.0 or higher: up to $500 credit",
+    "Premium 2.0 or higher: up to $1,900 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
     "trade-in device amounts (public terms): $35 / $60 / $80 / $95 / $290",
     "Direct AT&T Grid card and offer terms."
    ],
@@ -1482,7 +1559,7 @@
    },
    "observedDate": "2026-12-21",
    "confidence": "High",
-   "rawText": "Quick view Samsung Rated4.8out of 5 stars with3742reviews 4.8 3K Galaxy Z Fold8 Ultra Price was $58.34 per month, now As low as $5.56 per month As low as $5.56 /mo. $58.34 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Samsung Rated4.8out of 5 stars with3742reviews 4.8 3K Galaxy Z Fold8 Ultra Price was $58.34 per month, now As low as $5.56 per month As low as $5.56 /mo. $58.34 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -1494,13 +1571,20 @@
    "legacy": {
     "offerId": "fbb69ba2cf14e722",
     "mechanic": "Trade-in",
-    "plan": "Extra 2.0 or higher: up to $1,000 credit; Value 2.0 or higher: up to $500 credit",
+    "plan": "Premium 2.0 or higher: up to $1,900 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
     "lineAction": "Offer-dependent",
     "headline": "$1,900 off",
     "tiv": "$35 / $60 / $80 / $95 / $290",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": {
+     "high": 1900.0,
+     "mid": 1000.0,
+     "low": 500.0
+    },
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -1533,21 +1617,21 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,000 credit; Value 2.0 or higher: up to $500 credit",
+     "requirement": "Premium 2.0 or higher: up to $1,900 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
      "planIds": []
     },
     {
      "name": "AT&T Extra 2.0",
      "tier": "Mid",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,000 credit; Value 2.0 or higher: up to $500 credit",
+     "requirement": "Premium 2.0 or higher: up to $1,900 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
      "planIds": []
     },
     {
      "name": "AT&T Value 2.0",
      "tier": "Low",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,000 credit; Value 2.0 or higher: up to $500 credit",
+     "requirement": "Premium 2.0 or higher: up to $1,900 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
      "planIds": []
     }
    ],
@@ -1557,7 +1641,7 @@
      "planName": "AT&T Premium 2.0",
      "planMonthly": 90,
      "deviceMonthly": 5.56,
-     "creditTotal": 1900.08,
+     "creditTotal": 1900.0,
      "monthlyCredit": 52.78,
      "termMonths": 36,
      "totalMonthly": 95.56,
@@ -1565,8 +1649,8 @@
      "vsLow": {
       "planDeltaMonthly": 40,
       "planDeltaTerm": 1440,
-      "creditGain": 1400.04,
-      "netDeltaTerm": 39.96
+      "creditGain": 1400.0,
+      "netDeltaTerm": 40.0
      }
     },
     {
@@ -1574,7 +1658,7 @@
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
      "deviceMonthly": 30.56,
-     "creditTotal": 1000.08,
+     "creditTotal": 1000.0,
      "monthlyCredit": 27.78,
      "termMonths": 36,
      "totalMonthly": 100.56,
@@ -1582,8 +1666,8 @@
      "vsLow": {
       "planDeltaMonthly": 20,
       "planDeltaTerm": 720,
-      "creditGain": 500.04,
-      "netDeltaTerm": 219.96
+      "creditGain": 500.0,
+      "netDeltaTerm": 220.0
      }
     },
     {
@@ -1591,7 +1675,7 @@
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
      "deviceMonthly": 44.45,
-     "creditTotal": 500.04,
+     "creditTotal": 500.0,
      "monthlyCredit": 13.89,
      "termMonths": 36,
      "totalMonthly": 94.45,
@@ -1613,7 +1697,8 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "NEW_NON_PORT"
+    "NEW_NON_PORT",
+    "UPG"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -1632,7 +1717,7 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": 1000.08,
+     "credit": 1000.0,
      "monthly": 0.0
     },
     {
@@ -1641,7 +1726,7 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": 500.04,
+     "credit": 500.0,
      "monthly": 13.89
     }
    ],
@@ -1661,7 +1746,7 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Extra 2.0 or higher: up to $1,000 credit; Value 2.0 or higher: up to $500 credit",
+    "Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
     "trade-in device amounts (public terms): $35 / $60 / $80 / $95",
     "Direct AT&T Grid card and offer terms."
    ],
@@ -1672,7 +1757,7 @@
    },
    "observedDate": "2026-12-21",
    "confidence": "High",
-   "rawText": "Quick view Samsung Rated4.6out of 5 stars with2856reviews 4.6 2K Galaxy S26 Price was $27.78 per month, now As low as $0.00 per month As low as $0.00 /mo. $27.78 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Samsung Rated4.6out of 5 stars with2857reviews 4.6 2K Galaxy S26 Price was $27.78 per month, now As low as $0.00 per month As low as $0.00 /mo. $27.78 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -1684,13 +1769,19 @@
    "legacy": {
     "offerId": "f18c49f44f454ff3",
     "mechanic": "Trade-in",
-    "plan": "Extra 2.0 or higher: up to $1,000 credit; Value 2.0 or higher: up to $500 credit",
+    "plan": "Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
     "lineAction": "Offer-dependent",
     "headline": "$1,000 off",
     "tiv": "$35 / $60 / $80 / $95",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": {
+     "mid": 1000.0,
+     "low": 500.0
+    },
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -1723,21 +1814,21 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,000 credit; Value 2.0 or higher: up to $500 credit",
+     "requirement": "Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
      "planIds": []
     },
     {
      "name": "AT&T Extra 2.0",
      "tier": "Mid",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,000 credit; Value 2.0 or higher: up to $500 credit",
+     "requirement": "Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
      "planIds": []
     },
     {
      "name": "AT&T Value 2.0",
      "tier": "Low",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,000 credit; Value 2.0 or higher: up to $500 credit",
+     "requirement": "Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
      "planIds": []
     }
    ],
@@ -1755,8 +1846,8 @@
      "vsLow": {
       "planDeltaMonthly": 40,
       "planDeltaTerm": 1440,
-      "creditGain": 500.04,
-      "netDeltaTerm": 939.96
+      "creditGain": 500.08,
+      "netDeltaTerm": 939.92
      }
     },
     {
@@ -1764,7 +1855,7 @@
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
      "deviceMonthly": 0.0,
-     "creditTotal": 1000.08,
+     "creditTotal": 1000.0,
      "monthlyCredit": 27.78,
      "termMonths": 36,
      "totalMonthly": 70.0,
@@ -1772,8 +1863,8 @@
      "vsLow": {
       "planDeltaMonthly": 20,
       "planDeltaTerm": 720,
-      "creditGain": 500.04,
-      "netDeltaTerm": 219.96
+      "creditGain": 500.0,
+      "netDeltaTerm": 220.0
      }
     },
     {
@@ -1781,7 +1872,7 @@
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
      "deviceMonthly": 13.89,
-     "creditTotal": 500.04,
+     "creditTotal": 500.0,
      "monthlyCredit": 13.89,
      "termMonths": 36,
      "totalMonthly": 63.89,
@@ -1803,7 +1894,8 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "NEW_NON_PORT"
+    "NEW_NON_PORT",
+    "UPG"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -1813,7 +1905,7 @@
      "planNames": [
       "AT&T Premium 2.0"
      ],
-     "credit": 1150.2,
+     "credit": 1150.0,
      "monthly": 0.0
     },
     {
@@ -1822,8 +1914,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": 1150.2,
-     "monthly": 0.0
+     "credit": 1150.0,
+     "monthly": 0.01
     },
     {
      "tier": 3,
@@ -1831,7 +1923,7 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": 500.04,
+     "credit": 500.0,
      "monthly": 18.06
     }
    ],
@@ -1851,7 +1943,7 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Extra 2.0 or higher: up to $1,350 credit; Value 2.0 or higher: up to $500 credit",
+    "Extra 2.0 or higher: up to $1,150 credit; Extra 2.0 or higher: up to $1,150 credit; Value 2.0: up to $500 credit",
     "trade-in device amounts (public terms): $35 / $60 / $95",
     "Direct AT&T Grid card and offer terms."
    ],
@@ -1862,7 +1954,7 @@
    },
    "observedDate": "2026-12-21",
    "confidence": "High",
-   "rawText": "Quick view Google Rated3.8out of 5 stars with93reviews 3.8 93 Pixel 11 Pro Price was $31.95 per month, now As low as $0.00 per month As low as $0.00 /mo. $31.95 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Google Rated3.8out of 5 stars with93reviews 3.8 93 Pixel 11 Pro Price was $31.95 per month, now As low as $0.00 per month As low as $0.00 /mo. $31.95 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -1874,13 +1966,20 @@
    "legacy": {
     "offerId": "57cb18ef0a70c5f2",
     "mechanic": "Trade-in",
-    "plan": "Extra 2.0 or higher: up to $1,350 credit; Value 2.0 or higher: up to $500 credit",
+    "plan": "Extra 2.0 or higher: up to $1,150 credit; Extra 2.0 or higher: up to $1,150 credit; Value 2.0: up to $500 credit",
     "lineAction": "Offer-dependent",
     "headline": "$1,150 off",
     "tiv": "$35 / $60 / $95",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": {
+     "mid": 1150.0,
+     "low": 500.0,
+     "high": 1150.0
+    },
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -1913,21 +2012,21 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,350 credit; Value 2.0 or higher: up to $500 credit",
+     "requirement": "Extra 2.0 or higher: up to $1,150 credit; Extra 2.0 or higher: up to $1,150 credit; Value 2.0: up to $500 credit",
      "planIds": []
     },
     {
      "name": "AT&T Extra 2.0",
      "tier": "Mid",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,350 credit; Value 2.0 or higher: up to $500 credit",
+     "requirement": "Extra 2.0 or higher: up to $1,150 credit; Extra 2.0 or higher: up to $1,150 credit; Value 2.0: up to $500 credit",
      "planIds": []
     },
     {
      "name": "AT&T Value 2.0",
      "tier": "Low",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,350 credit; Value 2.0 or higher: up to $500 credit",
+     "requirement": "Extra 2.0 or higher: up to $1,150 credit; Extra 2.0 or higher: up to $1,150 credit; Value 2.0: up to $500 credit",
      "planIds": []
     }
    ],
@@ -1937,33 +2036,33 @@
      "planName": "AT&T Premium 2.0",
      "planMonthly": 90,
      "deviceMonthly": 0.0,
-     "creditTotal": 1150.2,
-     "monthlyCredit": 31.95,
+     "creditTotal": 1150.0,
+     "monthlyCredit": 31.94,
      "termMonths": 36,
      "totalMonthly": 90.0,
      "totalCostTerm": 3240.0,
      "vsLow": {
       "planDeltaMonthly": 40,
       "planDeltaTerm": 1440,
-      "creditGain": 650.16,
-      "netDeltaTerm": 789.84
+      "creditGain": 650.0,
+      "netDeltaTerm": 790.0
      }
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
-     "deviceMonthly": 0.0,
-     "creditTotal": 1150.2,
-     "monthlyCredit": 31.95,
+     "deviceMonthly": 0.01,
+     "creditTotal": 1150.0,
+     "monthlyCredit": 31.94,
      "termMonths": 36,
-     "totalMonthly": 70.0,
-     "totalCostTerm": 2520.0,
+     "totalMonthly": 70.01,
+     "totalCostTerm": 2520.36,
      "vsLow": {
       "planDeltaMonthly": 20,
       "planDeltaTerm": 720,
-      "creditGain": 650.16,
-      "netDeltaTerm": 69.84
+      "creditGain": 650.0,
+      "netDeltaTerm": 70.0
      }
     },
     {
@@ -1971,7 +2070,7 @@
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
      "deviceMonthly": 18.06,
-     "creditTotal": 500.04,
+     "creditTotal": 500.0,
      "monthlyCredit": 13.89,
      "termMonths": 36,
      "totalMonthly": 68.06,
@@ -1993,7 +2092,8 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "NEW_NON_PORT"
+    "NEW_NON_PORT",
+    "UPG"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -2021,7 +2121,7 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": 500.04,
+     "credit": 500.0,
      "monthly": 23.61
     }
    ],
@@ -2041,7 +2141,7 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Extra 2.0 or higher: up to $1,350 credit; Value 2.0 or higher: up to $500 credit",
+    "Extra 2.0 or higher: up to $1,350 credit; Extra 2.0 or higher: up to $1,350 credit; Value 2.0: up to $500 credit",
     "trade-in device amounts (public terms): $35 / $60 / $95",
     "Direct AT&T Grid card and offer terms."
    ],
@@ -2052,7 +2152,7 @@
    },
    "observedDate": "2026-12-21",
    "confidence": "High",
-   "rawText": "Quick view Google Rated4.1out of 5 stars with75reviews 4.1 75 Pixel 11 Pro XL Price was $37.50 per month, now As low as $0.00 per month As low as $0.00 /mo. $37.50 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Google Rated4.1out of 5 stars with75reviews 4.1 75 Pixel 11 Pro XL Price was $37.50 per month, now As low as $0.00 per month As low as $0.00 /mo. $37.50 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -2064,13 +2164,20 @@
    "legacy": {
     "offerId": "161875dab936e2ff",
     "mechanic": "Trade-in",
-    "plan": "Extra 2.0 or higher: up to $1,350 credit; Value 2.0 or higher: up to $500 credit",
+    "plan": "Extra 2.0 or higher: up to $1,350 credit; Extra 2.0 or higher: up to $1,350 credit; Value 2.0: up to $500 credit",
     "lineAction": "Offer-dependent",
     "headline": "$1,350 off",
     "tiv": "$35 / $60 / $95",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": {
+     "mid": 1350.0,
+     "low": 500.0,
+     "high": 1350.0
+    },
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -2103,21 +2210,21 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,350 credit; Value 2.0 or higher: up to $500 credit",
+     "requirement": "Extra 2.0 or higher: up to $1,350 credit; Extra 2.0 or higher: up to $1,350 credit; Value 2.0: up to $500 credit",
      "planIds": []
     },
     {
      "name": "AT&T Extra 2.0",
      "tier": "Mid",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,350 credit; Value 2.0 or higher: up to $500 credit",
+     "requirement": "Extra 2.0 or higher: up to $1,350 credit; Extra 2.0 or higher: up to $1,350 credit; Value 2.0: up to $500 credit",
      "planIds": []
     },
     {
      "name": "AT&T Value 2.0",
      "tier": "Low",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,350 credit; Value 2.0 or higher: up to $500 credit",
+     "requirement": "Extra 2.0 or higher: up to $1,350 credit; Extra 2.0 or higher: up to $1,350 credit; Value 2.0: up to $500 credit",
      "planIds": []
     }
    ],
@@ -2135,8 +2242,8 @@
      "vsLow": {
       "planDeltaMonthly": 40,
       "planDeltaTerm": 1440,
-      "creditGain": 849.96,
-      "netDeltaTerm": 590.04
+      "creditGain": 850.0,
+      "netDeltaTerm": 590.0
      }
     },
     {
@@ -2152,8 +2259,8 @@
      "vsLow": {
       "planDeltaMonthly": 20,
       "planDeltaTerm": 720,
-      "creditGain": 849.96,
-      "netDeltaTerm": -129.96
+      "creditGain": 850.0,
+      "netDeltaTerm": -130.0
      }
     },
     {
@@ -2161,7 +2268,7 @@
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
      "deviceMonthly": 23.61,
-     "creditTotal": 500.04,
+     "creditTotal": 500.0,
      "monthlyCredit": 13.89,
      "termMonths": 36,
      "totalMonthly": 73.61,
@@ -2242,7 +2349,7 @@
    },
    "observedDate": "2026-12-21",
    "confidence": "High",
-   "rawText": "Quick view Google Rated3.8out of 5 stars with13reviews 3.8 13 Pixel 11 Price was $26.12 per month, now $0.00 per month $0.00 /mo. $26.12 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Google Rated3.8out of 5 stars with13reviews 3.8 13 Pixel 11 Price was $26.12 per month, now $0.00 per month $0.00 /mo. $26.12 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -2262,6 +2369,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -2350,7 +2460,8 @@
    "category": "EIP",
    "title": null,
    "lineActions": [
-    "NEW_NON_PORT"
+    "NEW_NON_PORT",
+    "UPG"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -2409,7 +2520,7 @@
    },
    "observedDate": "2026-12-21",
    "confidence": "High",
-   "rawText": "Quick view Google Rated3.7out of 5 stars with69reviews 3.7 69 Pixel 10a Price was $17.37 per month, now $8.99 per month $8.99 /mo. $17.37 /mo. Requires eligible plan. Price after credits over 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Google Rated3.7out of 5 stars with69reviews 3.7 69 Pixel 10a Price was $17.37 per month, now $8.99 per month $8.99 /mo. $17.37 /mo. Requires eligible plan. Price after credits over 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -2429,6 +2540,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -2598,6 +2712,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -2765,6 +2882,9 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -2853,7 +2973,8 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "NEW_NON_PORT"
+    "NEW_NON_PORT",
+    "UPG"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -2863,7 +2984,7 @@
      "planNames": [
       "AT&T Premium 2.0"
      ],
-     "credit": 1320.12,
+     "credit": 1320.0,
      "monthly": 0.0
     },
     {
@@ -2872,7 +2993,7 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": 1320.12,
+     "credit": 1320.0,
      "monthly": 0.0
     },
     {
@@ -2881,7 +3002,7 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": 500.04,
+     "credit": 500.0,
      "monthly": 22.78
     }
    ],
@@ -2901,7 +3022,7 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Extra 2.0 or higher: up to $1,320 credit; Value 2.0 or higher: up to $500 credit",
+    "Extra 2.0 or higher: up to $1,320 credit; Extra 2.0 or higher: up to $1,320 credit; Value 2.0: up to $500 credit",
     "trade-in device amounts (public terms): $35 / $95",
     "Direct AT&T Grid card and offer terms."
    ],
@@ -2924,13 +3045,20 @@
    "legacy": {
     "offerId": "a29c41599e4c8e8c",
     "mechanic": "Trade-in",
-    "plan": "Extra 2.0 or higher: up to $1,320 credit; Value 2.0 or higher: up to $500 credit",
+    "plan": "Extra 2.0 or higher: up to $1,320 credit; Extra 2.0 or higher: up to $1,320 credit; Value 2.0: up to $500 credit",
     "lineAction": "Offer-dependent",
     "headline": "$1,320 off",
     "tiv": "$35 / $95",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
+    "tierCredits": {
+     "mid": 1320.0,
+     "low": 500.0,
+     "high": 1320.0
+    },
+    "retailSource": null,
+    "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -2963,21 +3091,21 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,320 credit; Value 2.0 or higher: up to $500 credit",
+     "requirement": "Extra 2.0 or higher: up to $1,320 credit; Extra 2.0 or higher: up to $1,320 credit; Value 2.0: up to $500 credit",
      "planIds": []
     },
     {
      "name": "AT&T Extra 2.0",
      "tier": "Mid",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,320 credit; Value 2.0 or higher: up to $500 credit",
+     "requirement": "Extra 2.0 or higher: up to $1,320 credit; Extra 2.0 or higher: up to $1,320 credit; Value 2.0: up to $500 credit",
      "planIds": []
     },
     {
      "name": "AT&T Value 2.0",
      "tier": "Low",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,320 credit; Value 2.0 or higher: up to $500 credit",
+     "requirement": "Extra 2.0 or higher: up to $1,320 credit; Extra 2.0 or higher: up to $1,320 credit; Value 2.0: up to $500 credit",
      "planIds": []
     }
    ],
@@ -2987,7 +3115,7 @@
      "planName": "AT&T Premium 2.0",
      "planMonthly": 90,
      "deviceMonthly": 0.0,
-     "creditTotal": 1320.12,
+     "creditTotal": 1320.0,
      "monthlyCredit": 36.67,
      "termMonths": 36,
      "totalMonthly": 90.0,
@@ -2995,8 +3123,8 @@
      "vsLow": {
       "planDeltaMonthly": 40,
       "planDeltaTerm": 1440,
-      "creditGain": 820.08,
-      "netDeltaTerm": 619.92
+      "creditGain": 820.0,
+      "netDeltaTerm": 620.0
      }
     },
     {
@@ -3004,7 +3132,7 @@
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
      "deviceMonthly": 0.0,
-     "creditTotal": 1320.12,
+     "creditTotal": 1320.0,
      "monthlyCredit": 36.67,
      "termMonths": 36,
      "totalMonthly": 70.0,
@@ -3012,8 +3140,8 @@
      "vsLow": {
       "planDeltaMonthly": 20,
       "planDeltaTerm": 720,
-      "creditGain": 820.08,
-      "netDeltaTerm": -100.08
+      "creditGain": 820.0,
+      "netDeltaTerm": -100.0
      }
     },
     {
@@ -3021,11 +3149,614 @@
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
      "deviceMonthly": 22.78,
-     "creditTotal": 500.04,
+     "creditTotal": 500.0,
      "monthlyCredit": 13.89,
      "termMonths": 36,
      "totalMonthly": 72.78,
      "totalCostTerm": 2620.08,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "att-813167eb91e756d0",
+   "carrier": "AT&T",
+   "brand": "Apple",
+   "queryModels": [
+    "iPhone 17"
+   ],
+   "headlineModel": "iPhone 17",
+   "benefitModel": "iPhone 17",
+   "benefitType": "bill_credits",
+   "category": "T/I",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT",
+    "UPG"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 929.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": 929.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": 500.0,
+     "monthly": 11.94
+    }
+   ],
+   "headlineCredit": 929.99,
+   "headlineMonthly": 0.0,
+   "retail": 929.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": true,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "High tier: up to $930 credit; Mid tier: up to $930 credit; Low tier: up to $500 credit",
+    "trade-in device amounts (public terms): $35 / $80 / $130 / $180",
+    "No AT&T Grid card for iPhone 17; expanded from the offer terms collected on iPhone 18 Pro Max, iPhone Duo card(s) (see rawText evidence). Retail: cross-carrier base-storage retail (Verizon/T-Mobile deep data); not AT&T-collected. Credits capped at retail."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.att.com/buy/phones/browse/apple/",
+    "label": "AT&T Apple phones"
+   },
+   "observedDate": "2026-12-21",
+   "confidence": "High",
+   "rawText": "Up to $930 off iPhone 18 Pro Max, iPhone Duo, and iPhone 17 with activation on AT&T Extra 2.0 plan or higher (min. $80/mo. plus taxes and fees, before discounts for single line) and trade-in of an iPhone 14 or higher (excl. 16e), in any condition; or an eligible smartphone with min. trade-in value of $130 or more. Customers on AT&T Extra 2.0 or legacy AT&T Extra, St Max credit of up to $500 off all eligible devices with activation on Value 2.0 plan and trade-in of an iPhone 14 or higher (excl. 16e), in any condition; or an eligible smartphone with min. trade-in value of $130 or more. Max credit of up to $350 off all eligible devices with activation on any eligible unlimited plan and trade-in of any iPho",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal",
+    "lineCharge",
+    "tradeIn.generationTiers"
+   ],
+   "legacy": {
+    "offerId": "813167eb91e756d0",
+    "mechanic": "Trade-in",
+    "plan": "High tier: up to $930 credit; Mid tier: up to $930 credit; Low tier: up to $500 credit",
+    "lineAction": "Offer-dependent",
+    "headline": "$930 off",
+    "tiv": "$35 / $80 / $130 / $180",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct (sibling in offer terms)",
+    "tierCredits": {
+     "mid": 929.99,
+     "low": 500.0,
+     "high": 929.99
+    },
+    "retailSource": "cross-carrier base-storage retail (Verizon/T-Mobile deep data); not AT&T-collected",
+    "siblingOf": [
+     "iPhone 18 Pro Max",
+     "iPhone Duo"
+    ],
+    "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
+    "picksRequired": null
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-21",
+    "lastSeenDate": "2026-12-21",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-21",
+      "lastSeenDate": "2026-12-21"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "AT&T Premium 2.0",
+     "tier": "High",
+     "status": "current",
+     "requirement": "High tier: up to $930 credit; Mid tier: up to $930 credit; Low tier: up to $500 credit",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "High tier: up to $930 credit; Mid tier: up to $930 credit; Low tier: up to $500 credit",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "High tier: up to $930 credit; Mid tier: up to $930 credit; Low tier: up to $500 credit",
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "AT&T Premium 2.0",
+     "planMonthly": 90,
+     "deviceMonthly": 0.0,
+     "creditTotal": 929.99,
+     "monthlyCredit": 25.83,
+     "termMonths": 36,
+     "totalMonthly": 90.0,
+     "totalCostTerm": 3240.0,
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 429.99,
+      "netDeltaTerm": 1010.01
+     }
+    },
+    {
+     "label": "Mid",
+     "planName": "AT&T Extra 2.0",
+     "planMonthly": 70,
+     "deviceMonthly": 0.0,
+     "creditTotal": 929.99,
+     "monthlyCredit": 25.83,
+     "termMonths": 36,
+     "totalMonthly": 70.0,
+     "totalCostTerm": 2520.0,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 429.99,
+      "netDeltaTerm": 290.01
+     }
+    },
+    {
+     "label": "Low",
+     "planName": "AT&T Value 2.0",
+     "planMonthly": 50,
+     "deviceMonthly": 11.94,
+     "creditTotal": 500.0,
+     "monthlyCredit": 13.89,
+     "termMonths": 36,
+     "totalMonthly": 61.94,
+     "totalCostTerm": 2229.84,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "att-e5a1cb770e16c7b9",
+   "carrier": "AT&T",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy S26+"
+   ],
+   "headlineModel": "Galaxy S26+",
+   "benefitModel": "Galaxy S26+",
+   "benefitType": "bill_credits",
+   "category": "T/I",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT",
+    "UPG"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 1199.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": 1000.0,
+     "monthly": 5.56
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": 500.0,
+     "monthly": 19.44
+    }
+   ],
+   "headlineCredit": 1199.99,
+   "headlineMonthly": 0.0,
+   "retail": 1199.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": true,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "High tier: up to $1,200 credit; Mid tier: up to $1,000 credit; Low tier: up to $500 credit",
+    "trade-in device amounts (public terms): $35 / $60 / $80 / $95",
+    "No AT&T Grid card for Galaxy S26+; expanded from the offer terms collected on Galaxy S26 Ultra, Galaxy S26 card(s) (see rawText evidence). Retail: cross-carrier base-storage retail (Verizon/T-Mobile deep data); not AT&T-collected. Credits capped at retail."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.att.com/buy/phones/browse/samsung/",
+    "label": "AT&T Samsung phones"
+   },
+   "observedDate": "2026-12-21",
+   "confidence": "High",
+   "rawText": "Up to $1,200 off Galaxy S26+ and S26 Ultra with activation on AT&T Premium 2.0 plan or higher (starting at $100/mo. plus taxes and fees, before discounts for single line) or select retired/legacy unlimited plans and trade-in of a Galaxy S22+, Z Flip4, Z Fold3 or higher smartphone, in any condition; or an eligible smartphone with min. trade-in value of Up to $1,000 off Galaxy S26+, and S26 Ultra with activation on AT&T Extra 2.0 plan (starting at $80/mo. plus taxes and fees, before discounts for single line) or select retired/legacy unlimited plans and trade-in of a Galaxy S22+, Z Flip4, Z Fold3 or higher smartphone, in any condition; or an eligible smartphone with min. trade-in value of Up to $500 off eligible devices with activation on AT&T Value 2.0 plan (starting at $60/mo. plus taxes and fees, before discounts for single line) and trade-in of a Galaxy S10, Note10, Z Flip3 or higher smartphone, in any condition; or an eligible smartphone with min. trade-in value of $35 or more.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal",
+    "lineCharge",
+    "tradeIn.generationTiers"
+   ],
+   "legacy": {
+    "offerId": "e5a1cb770e16c7b9",
+    "mechanic": "Trade-in",
+    "plan": "High tier: up to $1,200 credit; Mid tier: up to $1,000 credit; Low tier: up to $500 credit",
+    "lineAction": "Offer-dependent",
+    "headline": "$1,200 off",
+    "tiv": "$35 / $60 / $80 / $95",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct (sibling in offer terms)",
+    "tierCredits": {
+     "high": 1199.99,
+     "mid": 1000.0,
+     "low": 500.0
+    },
+    "retailSource": "cross-carrier base-storage retail (Verizon/T-Mobile deep data); not AT&T-collected",
+    "siblingOf": [
+     "Galaxy S26 Ultra",
+     "Galaxy S26"
+    ],
+    "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
+    "picksRequired": null
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-21",
+    "lastSeenDate": "2026-12-21",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-21",
+      "lastSeenDate": "2026-12-21"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "AT&T Premium 2.0",
+     "tier": "High",
+     "status": "current",
+     "requirement": "High tier: up to $1,200 credit; Mid tier: up to $1,000 credit; Low tier: up to $500 credit",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "High tier: up to $1,200 credit; Mid tier: up to $1,000 credit; Low tier: up to $500 credit",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "High tier: up to $1,200 credit; Mid tier: up to $1,000 credit; Low tier: up to $500 credit",
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "AT&T Premium 2.0",
+     "planMonthly": 90,
+     "deviceMonthly": 0.0,
+     "creditTotal": 1199.99,
+     "monthlyCredit": 33.33,
+     "termMonths": 36,
+     "totalMonthly": 90.0,
+     "totalCostTerm": 3240.0,
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 699.99,
+      "netDeltaTerm": 740.01
+     }
+    },
+    {
+     "label": "Mid",
+     "planName": "AT&T Extra 2.0",
+     "planMonthly": 70,
+     "deviceMonthly": 5.56,
+     "creditTotal": 1000.0,
+     "monthlyCredit": 27.78,
+     "termMonths": 36,
+     "totalMonthly": 75.56,
+     "totalCostTerm": 2720.16,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 500.0,
+      "netDeltaTerm": 220.0
+     }
+    },
+    {
+     "label": "Low",
+     "planName": "AT&T Value 2.0",
+     "planMonthly": 50,
+     "deviceMonthly": 19.44,
+     "creditTotal": 500.0,
+     "monthlyCredit": 13.89,
+     "termMonths": 36,
+     "totalMonthly": 69.44,
+     "totalCostTerm": 2499.84,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "att-78c076cf40620200",
+   "carrier": "AT&T",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy Z Flip8"
+   ],
+   "headlineModel": "Galaxy Z Flip8",
+   "benefitModel": "Galaxy Z Flip8",
+   "benefitType": "bill_credits",
+   "category": "T/I",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT",
+    "UPG"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 1199.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": 1000.0,
+     "monthly": 5.56
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": 500.0,
+     "monthly": 19.44
+    }
+   ],
+   "headlineCredit": 1199.99,
+   "headlineMonthly": 0.0,
+   "retail": 1199.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": true,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "High tier: up to $1,200 credit; Mid tier: up to $1,000 credit; Low tier: up to $500 credit",
+    "trade-in device amounts (public terms): $35 / $60 / $80 / $95 / $290",
+    "No AT&T Grid card for Galaxy Z Flip8; expanded from the offer terms collected on Galaxy Z Fold8, Galaxy Z Fold8 Ultra card(s) (see rawText evidence). Retail: cross-carrier base-storage retail (Verizon/T-Mobile deep data); not AT&T-collected. Credits capped at retail."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.att.com/buy/phones/browse/samsung/",
+    "label": "AT&T Samsung phones"
+   },
+   "observedDate": "2026-12-21",
+   "confidence": "High",
+   "rawText": "Up to $1,200 off Galaxy Z Flip8, Z Fold8 and Z Fold8 Ultra with activation on AT&T Premium 2.0 plan or higher (starting at $100/mo. plus taxes and fees, before discounts for single line) or select retired/legacy unlimited plans and trade-in of a Galaxy S22+, Z Flip4, Z Fold3 or higher smartphone, in any condition; or an eligible smartphone with min. trade-in value of Up to $1,000 off Galaxy Z Flip8, Z Fold8, and Z Fold8 Ultra with activation on AT&T Extra 2.0 plan (starting at $80/mo. plus taxes and fees, before discounts for single line) or select retired/legacy unlimited plans and trade-in of a Galaxy S22+, Z Flip4, Z Fold3 or higher smartphone, in any condition; or an eligible smartphone with min. trade-in value of Up to $500 off eligible devices with activation on AT&T Value 2.0 plan (starting at $60/mo. plus taxes and fees, before discounts for single line) and trade-in of a Galaxy S10, Note10, Z Flip3 or higher smartphone, in any condition; or an eligible smartphone with min. trade-in value of $35 or more.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal",
+    "lineCharge",
+    "tradeIn.generationTiers"
+   ],
+   "legacy": {
+    "offerId": "78c076cf40620200",
+    "mechanic": "Trade-in",
+    "plan": "High tier: up to $1,200 credit; Mid tier: up to $1,000 credit; Low tier: up to $500 credit",
+    "lineAction": "Offer-dependent",
+    "headline": "$1,200 off",
+    "tiv": "$35 / $60 / $80 / $95 / $290",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct (sibling in offer terms)",
+    "tierCredits": {
+     "high": 1199.99,
+     "mid": 1000.0,
+     "low": 500.0
+    },
+    "retailSource": "cross-carrier base-storage retail (Verizon/T-Mobile deep data); not AT&T-collected",
+    "siblingOf": [
+     "Galaxy Z Fold8",
+     "Galaxy Z Fold8 Ultra"
+    ],
+    "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
+    "picksRequired": null
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-21",
+    "lastSeenDate": "2026-12-21",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-21",
+      "lastSeenDate": "2026-12-21"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "AT&T Premium 2.0",
+     "tier": "High",
+     "status": "current",
+     "requirement": "High tier: up to $1,200 credit; Mid tier: up to $1,000 credit; Low tier: up to $500 credit",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "High tier: up to $1,200 credit; Mid tier: up to $1,000 credit; Low tier: up to $500 credit",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "High tier: up to $1,200 credit; Mid tier: up to $1,000 credit; Low tier: up to $500 credit",
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "AT&T Premium 2.0",
+     "planMonthly": 90,
+     "deviceMonthly": 0.0,
+     "creditTotal": 1199.99,
+     "monthlyCredit": 33.33,
+     "termMonths": 36,
+     "totalMonthly": 90.0,
+     "totalCostTerm": 3240.0,
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 699.99,
+      "netDeltaTerm": 740.01
+     }
+    },
+    {
+     "label": "Mid",
+     "planName": "AT&T Extra 2.0",
+     "planMonthly": 70,
+     "deviceMonthly": 5.56,
+     "creditTotal": 1000.0,
+     "monthlyCredit": 27.78,
+     "termMonths": 36,
+     "totalMonthly": 75.56,
+     "totalCostTerm": 2720.16,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 500.0,
+      "netDeltaTerm": 220.0
+     }
+    },
+    {
+     "label": "Low",
+     "planName": "AT&T Value 2.0",
+     "planMonthly": 50,
+     "deviceMonthly": 19.44,
+     "creditTotal": 500.0,
+     "monthlyCredit": 13.89,
+     "termMonths": 36,
+     "totalMonthly": 69.44,
+     "totalCostTerm": 2499.84,
      "vsLow": null
     }
    ]

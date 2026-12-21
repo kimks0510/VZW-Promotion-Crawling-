@@ -2264,7 +2264,7 @@
     "NEW_PORT",
     "NEW_NON_PORT"
    ],
-   "lineActionRaw": "AAL/NSE (Save $283.99. New line req'd.)",
+   "lineActionRaw": "AAL/NSE (Save $415.99. New line req'd.)",
    "planTiers": [
     {
      "tier": 1,
@@ -2320,12 +2320,12 @@
    ],
    "source": {
     "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4403843&deviceId=dev21410625&skuId=sku5780646&flow=NSE&loanTerm=36",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4403843&deviceId=dev21410625&skuId=sku5780621&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2026-12-21",
    "confidence": "High",
-   "rawText": "Save $283.99. New line req'd.",
+   "rawText": "Save $415.99. New line req'd.",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -2355,19 +2355,18 @@
      "AAL",
      "NSE"
     ],
-    "storage": "128 GB",
+    "storage": "512 GB",
     "productId": "dev21410625",
     "sedOfferId": "486130",
     "isPortInRestricted": false,
     "canonicalUrl": "smartphones/apple-iphone-14-certified-pre-owned/",
-    "sorId": "OCPO1AAPL14128MN",
-    "defaultSkuId": "sku5780646",
+    "sorId": "OCPO1AAPL14512R",
+    "defaultSkuId": "sku5780621",
     "modelCount": 41,
     "byModelRecordIds": [
      "verizon-dev21410625-promo4403843",
      "verizon-dev21410546-promo4403843",
      "verizon-dev20120031-promo4403843",
-     "verizon-dev21410631-promo4403843",
      "verizon-dev21410627-promo4403843",
      "verizon-dev21410629-promo4403843",
      "verizon-dev21412432-promo4403843",
@@ -2376,17 +2375,18 @@
      "verizon-dev21412383-promo4403843",
      "verizon-dev21413823-promo4403843",
      "verizon-dev21412703-promo4403843",
+     "verizon-dev21410631-promo4403843",
      "verizon-dev21413865-promo4403843",
      "verizon-dev21412704-promo4403843",
      "verizon-dev21413866-promo4403843",
      "verizon-dev21412898-promo4403843",
      "verizon-dev20720077-promo4403843",
      "verizon-dev21412512-promo4403843",
-     "verizon-dev21412397-promo4403843",
      "verizon-dev21412702-promo4403843",
      "verizon-dev21412244-promo4403843",
      "verizon-dev21412875-promo4403843",
      "verizon-dev21412513-promo4403843",
+     "verizon-dev21413863-promo4403843",
      "verizon-dev21412384-promo4403843",
      "verizon-dev20760018-promo4403843",
      "verizon-dev21412242-promo4403843",
@@ -2395,9 +2395,9 @@
      "verizon-dev20120030-promo4403843",
      "verizon-dev21413864-promo4403843",
      "verizon-dev21413279-promo4403843",
+     "verizon-dev21412397-promo4403843",
      "verizon-dev21412782-promo4403843",
      "verizon-dev21413821-promo4403843",
-     "verizon-dev21413863-promo4403843",
      "verizon-dev21414894-promo4403843",
      "verizon-dev21412874-promo4403843",
      "verizon-dev21412897-promo4403843",
@@ -2409,9 +2409,9 @@
     "modelVariants": [
      {
       "model": "Apple iPhone 14 (Certified Pre-Owned)",
-      "credit": 283.99,
+      "credit": 415.99,
       "monthly": 0,
-      "retail": 283.99
+      "retail": 415.99
      },
      {
       "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
@@ -2424,12 +2424,6 @@
       "credit": 362.99,
       "monthly": 0,
       "retail": 362.99
-     },
-     {
-      "model": "Galaxy S23 (Certified Pre-Owned)",
-      "credit": 266.99,
-      "monthly": 0,
-      "retail": 266.99
      },
      {
       "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
@@ -2469,15 +2463,21 @@
      },
      {
       "model": "Apple iPhone 15 (Certified Pre-Owned)",
-      "credit": 348.99,
+      "credit": 466.99,
       "monthly": 0,
-      "retail": 348.99
+      "retail": 466.99
      },
      {
       "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
       "credit": 760.99,
       "monthly": 0,
       "retail": 760.99
+     },
+     {
+      "model": "Galaxy S23 (Certified Pre-Owned)",
+      "credit": 259.99,
+      "monthly": 0,
+      "retail": 259.99
      },
      {
       "model": "Galaxy S25 (Certified Pre-Owned)",
@@ -2516,12 +2516,6 @@
       "retail": 349.99
      },
      {
-      "model": "Galaxy S24 FE (Certified Pre-Owned)",
-      "credit": 279.99,
-      "monthly": 0,
-      "retail": 279.99
-     },
-     {
       "model": "Apple iPhone 16 (Certified Pre-Owned)",
       "credit": 495.99,
       "monthly": 0,
@@ -2546,6 +2540,12 @@
       "retail": 215.99
      },
      {
+      "model": "Galaxy S25 Edge (Certified Pre-Owned)",
+      "credit": 458.99,
+      "monthly": 0,
+      "retail": 458.99
+     },
+     {
       "model": "Galaxy S23 Ultra (Certified Pre-Owned)",
       "credit": 420.99,
       "monthly": 0,
@@ -2565,9 +2565,9 @@
      },
      {
       "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
-      "credit": 412.99,
+      "credit": 382.99,
       "monthly": 0,
-      "retail": 412.99
+      "retail": 382.99
      },
      {
       "model": "Galaxy Z Fold6 (Certified Pre-Owned)",
@@ -2594,22 +2594,22 @@
       "retail": 359.99
      },
      {
-      "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
-      "credit": 716.99,
+      "model": "Galaxy S24 FE (Certified Pre-Owned)",
+      "credit": 279.99,
       "monthly": 0,
-      "retail": 716.99
+      "retail": 279.99
+     },
+     {
+      "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
+      "credit": 515.99,
+      "monthly": 0,
+      "retail": 515.99
      },
      {
       "model": "Galaxy Z Flip6 (Certified Pre-Owned)",
       "credit": 369.99,
       "monthly": 0,
       "retail": 369.99
-     },
-     {
-      "model": "Galaxy S25 Edge (Certified Pre-Owned)",
-      "credit": 458.99,
-      "monthly": 0,
-      "retail": 458.99
      },
      {
       "model": "Google Pixel 9a (Certified Pre-Owned)",
@@ -11473,14 +11473,14 @@
      "verizon-dev21412086-promo4404675",
      "verizon-dev21410625-promo4404675",
      "verizon-dev21413629-promo4404675",
-     "verizon-dev21410694-promo4404675",
      "verizon-dev21410546-promo4404675",
+     "verizon-dev21410694-promo4404675",
      "verizon-dev21413633-promo4404675",
      "verizon-dev21413626-promo4404675",
      "verizon-dev20120031-promo4404675",
+     "verizon-dev21410627-promo4404675",
      "verizon-dev21412544-promo4404675",
      "verizon-dev21413628-promo4404675",
-     "verizon-dev21410627-promo4404675",
      "verizon-dev21412084-promo4404675",
      "verizon-dev21412082-promo4404675",
      "verizon-dev21410696-promo4404675",
@@ -11538,8 +11538,8 @@
      {
       "model": "Apple iPhone 14 (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 0.94,
-      "retail": 283.99
+      "monthly": 4.61,
+      "retail": 415.99
      },
      {
       "model": "Apple iPhone 17 Pro Max",
@@ -11548,16 +11548,16 @@
       "retail": 1199.99
      },
      {
-      "model": "Apple iPhone 15",
-      "credit": 250,
-      "monthly": 10.55,
-      "retail": 629.99
-     },
-     {
       "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
       "credit": 250,
       "monthly": 0.67,
       "retail": 273.99
+     },
+     {
+      "model": "Apple iPhone 15",
+      "credit": 250,
+      "monthly": 10.55,
+      "retail": 629.99
      },
      {
       "model": "Apple iPhone 17 Pro",
@@ -11578,6 +11578,12 @@
       "retail": 362.99
      },
      {
+      "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 0,
+      "retail": 116.99
+     },
+     {
       "model": "Apple iPhone 16e",
       "credit": 250,
       "monthly": 9.72,
@@ -11588,12 +11594,6 @@
       "credit": 250,
       "monthly": 23.61,
       "retail": 1099.99
-     },
-     {
-      "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 0,
-      "retail": 116.99
      },
      {
       "model": "Apple iPhone 16 Pro Max",
@@ -11646,8 +11646,8 @@
      {
       "model": "Apple iPhone 15 (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 2.75,
-      "retail": 348.99
+      "monthly": 6.03,
+      "retail": 466.99
      },
      {
       "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
@@ -11658,8 +11658,8 @@
      {
       "model": "Apple iPhone 17 (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 13.33,
-      "retail": 729.99
+      "monthly": 16.47,
+      "retail": 842.99
      },
      {
       "model": "Apple iPhone Air (Certified Pre-Owned)",
@@ -11706,8 +11706,8 @@
      {
       "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 4.53,
-      "retail": 412.99
+      "monthly": 3.69,
+      "retail": 382.99
      },
      {
       "model": "Apple iPhone 13 mini (Certified Pre-Owned)",
@@ -11718,8 +11718,8 @@
      {
       "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 12.97,
-      "retail": 716.99
+      "monthly": 7.39,
+      "retail": 515.99
      },
      {
       "model": "Apple iPhone 16e (Certified Pre-Owned)",
@@ -12024,7 +12024,6 @@
      "verizon-dev21414993-promo4404686",
      "verizon-dev21414171-promo4404686",
      "verizon-dev21412290-promo4404686",
-     "verizon-dev21410631-promo4404686",
      "verizon-dev21413074-promo4404686",
      "verizon-dev21412944-promo4404686",
      "verizon-dev21412320-promo4404686",
@@ -12055,20 +12054,21 @@
      "verizon-dev21416235-promo4404686",
      "verizon-dev21412432-promo4404686",
      "verizon-dev21412383-promo4404686",
+     "verizon-dev21410631-promo4404686",
      "verizon-dev21413865-promo4404686",
      "verizon-dev21413866-promo4404686",
      "verizon-dev21412898-promo4404686",
      "verizon-dev21412512-promo4404686",
-     "verizon-dev21412397-promo4404686",
      "verizon-dev21412875-promo4404686",
      "verizon-dev21412513-promo4404686",
+     "verizon-dev21413863-promo4404686",
      "verizon-dev21412384-promo4404686",
      "verizon-dev20760018-promo4404686",
      "verizon-dev21413882-promo4404686",
      "verizon-dev21413864-promo4404686",
      "verizon-dev21413279-promo4404686",
+     "verizon-dev21412397-promo4404686",
      "verizon-dev21413821-promo4404686",
-     "verizon-dev21413863-promo4404686",
      "verizon-dev21414894-promo4404686",
      "verizon-dev21412396-promo4404686",
      "verizon-dev21412874-promo4404686",
@@ -12205,12 +12205,6 @@
       "credit": 430,
       "monthly": 0,
       "retail": 359.99
-     },
-     {
-      "model": "Galaxy S23 (Certified Pre-Owned)",
-      "credit": 430,
-      "monthly": 0,
-      "retail": 266.99
      },
      {
       "model": "Galaxy Z Flip7",
@@ -12393,6 +12387,12 @@
       "retail": 330.99
      },
      {
+      "model": "Galaxy S23 (Certified Pre-Owned)",
+      "credit": 430,
+      "monthly": 0,
+      "retail": 259.99
+     },
+     {
       "model": "Galaxy S25 (Certified Pre-Owned)",
       "credit": 430,
       "monthly": 0,
@@ -12417,12 +12417,6 @@
       "retail": 349.99
      },
      {
-      "model": "Galaxy S24 FE (Certified Pre-Owned)",
-      "credit": 430,
-      "monthly": 0,
-      "retail": 279.99
-     },
-     {
       "model": "Google Pixel 8 Pro (Certified Pre-Owned)",
       "credit": 430,
       "monthly": 0,
@@ -12433,6 +12427,12 @@
       "credit": 430,
       "monthly": 0,
       "retail": 215.99
+     },
+     {
+      "model": "Galaxy S25 Edge (Certified Pre-Owned)",
+      "credit": 430,
+      "monthly": 0.8,
+      "retail": 458.99
      },
      {
       "model": "Galaxy S23 Ultra (Certified Pre-Owned)",
@@ -12465,16 +12465,16 @@
       "retail": 359.99
      },
      {
+      "model": "Galaxy S24 FE (Certified Pre-Owned)",
+      "credit": 430,
+      "monthly": 0,
+      "retail": 279.99
+     },
+     {
       "model": "Galaxy Z Flip6 (Certified Pre-Owned)",
       "credit": 430,
       "monthly": 0,
       "retail": 369.99
-     },
-     {
-      "model": "Galaxy S25 Edge (Certified Pre-Owned)",
-      "credit": 430,
-      "monthly": 0.8,
-      "retail": 458.99
      },
      {
       "model": "Google Pixel 9a (Certified Pre-Owned)",
@@ -12827,7 +12827,6 @@
      "verizon-dev21414993-promo4404691",
      "verizon-dev21414171-promo4404691",
      "verizon-dev21412290-promo4404691",
-     "verizon-dev21410631-promo4404691",
      "verizon-dev21413074-promo4404691",
      "verizon-dev21412944-promo4404691",
      "verizon-dev21412320-promo4404691",
@@ -12858,20 +12857,21 @@
      "verizon-dev21416235-promo4404691",
      "verizon-dev21412432-promo4404691",
      "verizon-dev21412383-promo4404691",
+     "verizon-dev21410631-promo4404691",
      "verizon-dev21413865-promo4404691",
      "verizon-dev21413866-promo4404691",
      "verizon-dev21412898-promo4404691",
      "verizon-dev21412512-promo4404691",
-     "verizon-dev21412397-promo4404691",
      "verizon-dev21412875-promo4404691",
      "verizon-dev21412513-promo4404691",
+     "verizon-dev21413863-promo4404691",
      "verizon-dev21412384-promo4404691",
      "verizon-dev20760018-promo4404691",
      "verizon-dev21413882-promo4404691",
      "verizon-dev21413864-promo4404691",
      "verizon-dev21413279-promo4404691",
+     "verizon-dev21412397-promo4404691",
      "verizon-dev21413821-promo4404691",
-     "verizon-dev21413863-promo4404691",
      "verizon-dev21414894-promo4404691",
      "verizon-dev21412396-promo4404691",
      "verizon-dev21412874-promo4404691",
@@ -13008,12 +13008,6 @@
       "credit": 350,
       "monthly": 0.27,
       "retail": 359.99
-     },
-     {
-      "model": "Galaxy S23 (Certified Pre-Owned)",
-      "credit": 350,
-      "monthly": 0,
-      "retail": 266.99
      },
      {
       "model": "Galaxy Z Flip7",
@@ -13196,6 +13190,12 @@
       "retail": 330.99
      },
      {
+      "model": "Galaxy S23 (Certified Pre-Owned)",
+      "credit": 350,
+      "monthly": 0,
+      "retail": 259.99
+     },
+     {
       "model": "Galaxy S25 (Certified Pre-Owned)",
       "credit": 350,
       "monthly": 1.89,
@@ -13220,12 +13220,6 @@
       "retail": 349.99
      },
      {
-      "model": "Galaxy S24 FE (Certified Pre-Owned)",
-      "credit": 350,
-      "monthly": 0,
-      "retail": 279.99
-     },
-     {
       "model": "Google Pixel 8 Pro (Certified Pre-Owned)",
       "credit": 350,
       "monthly": 0,
@@ -13236,6 +13230,12 @@
       "credit": 350,
       "monthly": 0,
       "retail": 215.99
+     },
+     {
+      "model": "Galaxy S25 Edge (Certified Pre-Owned)",
+      "credit": 350,
+      "monthly": 3.02,
+      "retail": 458.99
      },
      {
       "model": "Galaxy S23 Ultra (Certified Pre-Owned)",
@@ -13268,16 +13268,16 @@
       "retail": 359.99
      },
      {
+      "model": "Galaxy S24 FE (Certified Pre-Owned)",
+      "credit": 350,
+      "monthly": 0,
+      "retail": 279.99
+     },
+     {
       "model": "Galaxy Z Flip6 (Certified Pre-Owned)",
       "credit": 350,
       "monthly": 0.55,
       "retail": 369.99
-     },
-     {
-      "model": "Galaxy S25 Edge (Certified Pre-Owned)",
-      "credit": 350,
-      "monthly": 3.02,
-      "retail": 458.99
      },
      {
       "model": "Google Pixel 9a (Certified Pre-Owned)",
@@ -13630,7 +13630,6 @@
      "verizon-dev21414993-promo4404692",
      "verizon-dev21414171-promo4404692",
      "verizon-dev21412290-promo4404692",
-     "verizon-dev21410631-promo4404692",
      "verizon-dev21413074-promo4404692",
      "verizon-dev21412944-promo4404692",
      "verizon-dev21412320-promo4404692",
@@ -13661,20 +13660,21 @@
      "verizon-dev21416235-promo4404692",
      "verizon-dev21412432-promo4404692",
      "verizon-dev21412383-promo4404692",
+     "verizon-dev21410631-promo4404692",
      "verizon-dev21413865-promo4404692",
      "verizon-dev21413866-promo4404692",
      "verizon-dev21412898-promo4404692",
      "verizon-dev21412512-promo4404692",
-     "verizon-dev21412397-promo4404692",
      "verizon-dev21412875-promo4404692",
      "verizon-dev21412513-promo4404692",
+     "verizon-dev21413863-promo4404692",
      "verizon-dev21412384-promo4404692",
      "verizon-dev20760018-promo4404692",
      "verizon-dev21413882-promo4404692",
      "verizon-dev21413864-promo4404692",
      "verizon-dev21413279-promo4404692",
+     "verizon-dev21412397-promo4404692",
      "verizon-dev21413821-promo4404692",
-     "verizon-dev21413863-promo4404692",
      "verizon-dev21414894-promo4404692",
      "verizon-dev21412396-promo4404692",
      "verizon-dev21412874-promo4404692",
@@ -13811,12 +13811,6 @@
       "credit": 500,
       "monthly": 0,
       "retail": 359.99
-     },
-     {
-      "model": "Galaxy S23 (Certified Pre-Owned)",
-      "credit": 500,
-      "monthly": 0,
-      "retail": 266.99
      },
      {
       "model": "Galaxy Z Flip7",
@@ -13999,6 +13993,12 @@
       "retail": 330.99
      },
      {
+      "model": "Galaxy S23 (Certified Pre-Owned)",
+      "credit": 500,
+      "monthly": 0,
+      "retail": 259.99
+     },
+     {
       "model": "Galaxy S25 (Certified Pre-Owned)",
       "credit": 500,
       "monthly": 0,
@@ -14023,12 +14023,6 @@
       "retail": 349.99
      },
      {
-      "model": "Galaxy S24 FE (Certified Pre-Owned)",
-      "credit": 500,
-      "monthly": 0,
-      "retail": 279.99
-     },
-     {
       "model": "Google Pixel 8 Pro (Certified Pre-Owned)",
       "credit": 500,
       "monthly": 0,
@@ -14039,6 +14033,12 @@
       "credit": 500,
       "monthly": 0,
       "retail": 215.99
+     },
+     {
+      "model": "Galaxy S25 Edge (Certified Pre-Owned)",
+      "credit": 500,
+      "monthly": 0,
+      "retail": 458.99
      },
      {
       "model": "Galaxy S23 Ultra (Certified Pre-Owned)",
@@ -14071,16 +14071,16 @@
       "retail": 359.99
      },
      {
+      "model": "Galaxy S24 FE (Certified Pre-Owned)",
+      "credit": 500,
+      "monthly": 0,
+      "retail": 279.99
+     },
+     {
       "model": "Galaxy Z Flip6 (Certified Pre-Owned)",
       "credit": 500,
       "monthly": 0,
       "retail": 369.99
-     },
-     {
-      "model": "Galaxy S25 Edge (Certified Pre-Owned)",
-      "credit": 500,
-      "monthly": 0,
-      "retail": 458.99
      },
      {
       "model": "Google Pixel 9a (Certified Pre-Owned)",
@@ -15299,14 +15299,14 @@
      "verizon-dev21412086-promo4405954",
      "verizon-dev21410625-promo4405954",
      "verizon-dev21413629-promo4405954",
-     "verizon-dev21410694-promo4405954",
      "verizon-dev21410546-promo4405954",
+     "verizon-dev21410694-promo4405954",
      "verizon-dev21413633-promo4405954",
      "verizon-dev21413626-promo4405954",
      "verizon-dev20120031-promo4405954",
+     "verizon-dev21410627-promo4405954",
      "verizon-dev21412544-promo4405954",
      "verizon-dev21413628-promo4405954",
-     "verizon-dev21410627-promo4405954",
      "verizon-dev21412084-promo4405954",
      "verizon-dev21412082-promo4405954",
      "verizon-dev21410696-promo4405954",
@@ -15365,7 +15365,7 @@
       "model": "Apple iPhone 14 (Certified Pre-Owned)",
       "credit": 600,
       "monthly": 0,
-      "retail": 283.99
+      "retail": 415.99
      },
      {
       "model": "Apple iPhone 17 Pro Max",
@@ -15374,16 +15374,16 @@
       "retail": 1199.99
      },
      {
-      "model": "Apple iPhone 15",
-      "credit": 600,
-      "monthly": 0.82,
-      "retail": 629.99
-     },
-     {
       "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
       "credit": 600,
       "monthly": 0,
       "retail": 273.99
+     },
+     {
+      "model": "Apple iPhone 15",
+      "credit": 600,
+      "monthly": 0.82,
+      "retail": 629.99
      },
      {
       "model": "Apple iPhone 17 Pro",
@@ -15404,6 +15404,12 @@
       "retail": 362.99
      },
      {
+      "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
+      "credit": 600,
+      "monthly": 0,
+      "retail": 116.99
+     },
+     {
       "model": "Apple iPhone 16e",
       "credit": 600,
       "monthly": 0,
@@ -15414,12 +15420,6 @@
       "credit": 600,
       "monthly": 13.88,
       "retail": 1099.99
-     },
-     {
-      "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
-      "credit": 600,
-      "monthly": 0,
-      "retail": 116.99
      },
      {
       "model": "Apple iPhone 16 Pro Max",
@@ -15473,7 +15473,7 @@
       "model": "Apple iPhone 15 (Certified Pre-Owned)",
       "credit": 600,
       "monthly": 0,
-      "retail": 348.99
+      "retail": 466.99
      },
      {
       "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
@@ -15484,8 +15484,8 @@
      {
       "model": "Apple iPhone 17 (Certified Pre-Owned)",
       "credit": 600,
-      "monthly": 3.6,
-      "retail": 729.99
+      "monthly": 6.74,
+      "retail": 842.99
      },
      {
       "model": "Apple iPhone Air (Certified Pre-Owned)",
@@ -15533,7 +15533,7 @@
       "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
       "credit": 600,
       "monthly": 0,
-      "retail": 412.99
+      "retail": 382.99
      },
      {
       "model": "Apple iPhone 13 mini (Certified Pre-Owned)",
@@ -15544,8 +15544,8 @@
      {
       "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
       "credit": 600,
-      "monthly": 3.24,
-      "retail": 716.99
+      "monthly": 0,
+      "retail": 515.99
      },
      {
       "model": "Apple iPhone 16e (Certified Pre-Owned)",
@@ -15798,14 +15798,14 @@
      "verizon-dev21412086-promo4405960",
      "verizon-dev21410625-promo4405960",
      "verizon-dev21413629-promo4405960",
-     "verizon-dev21410694-promo4405960",
      "verizon-dev21410546-promo4405960",
+     "verizon-dev21410694-promo4405960",
      "verizon-dev21413633-promo4405960",
      "verizon-dev21413626-promo4405960",
      "verizon-dev20120031-promo4405960",
+     "verizon-dev21410627-promo4405960",
      "verizon-dev21412544-promo4405960",
      "verizon-dev21413628-promo4405960",
-     "verizon-dev21410627-promo4405960",
      "verizon-dev21412084-promo4405960",
      "verizon-dev21412082-promo4405960",
      "verizon-dev21410696-promo4405960",
@@ -15863,8 +15863,8 @@
      {
       "model": "Apple iPhone 14 (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 0.94,
-      "retail": 283.99
+      "monthly": 4.61,
+      "retail": 415.99
      },
      {
       "model": "Apple iPhone 17 Pro Max",
@@ -15873,16 +15873,16 @@
       "retail": 1199.99
      },
      {
-      "model": "Apple iPhone 15",
-      "credit": 250,
-      "monthly": 10.55,
-      "retail": 629.99
-     },
-     {
       "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
       "credit": 250,
       "monthly": 0.67,
       "retail": 273.99
+     },
+     {
+      "model": "Apple iPhone 15",
+      "credit": 250,
+      "monthly": 10.55,
+      "retail": 629.99
      },
      {
       "model": "Apple iPhone 17 Pro",
@@ -15903,6 +15903,12 @@
       "retail": 362.99
      },
      {
+      "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 0,
+      "retail": 116.99
+     },
+     {
       "model": "Apple iPhone 16e",
       "credit": 250,
       "monthly": 9.72,
@@ -15913,12 +15919,6 @@
       "credit": 250,
       "monthly": 23.61,
       "retail": 1099.99
-     },
-     {
-      "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 0,
-      "retail": 116.99
      },
      {
       "model": "Apple iPhone 16 Pro Max",
@@ -15971,8 +15971,8 @@
      {
       "model": "Apple iPhone 15 (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 2.75,
-      "retail": 348.99
+      "monthly": 6.03,
+      "retail": 466.99
      },
      {
       "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
@@ -15983,8 +15983,8 @@
      {
       "model": "Apple iPhone 17 (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 13.33,
-      "retail": 729.99
+      "monthly": 16.47,
+      "retail": 842.99
      },
      {
       "model": "Apple iPhone Air (Certified Pre-Owned)",
@@ -16031,8 +16031,8 @@
      {
       "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 4.53,
-      "retail": 412.99
+      "monthly": 3.69,
+      "retail": 382.99
      },
      {
       "model": "Apple iPhone 13 mini (Certified Pre-Owned)",
@@ -16043,8 +16043,8 @@
      {
       "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 12.97,
-      "retail": 716.99
+      "monthly": 7.39,
+      "retail": 515.99
      },
      {
       "model": "Apple iPhone 16e (Certified Pre-Owned)",
@@ -16304,7 +16304,6 @@
      "verizon-dev21414260-promo4406062",
      "verizon-dev21414266-promo4406062",
      "verizon-dev21414268-promo4406062",
-     "verizon-dev21410631-promo4406062",
      "verizon-dev21413074-promo4406062",
      "verizon-dev21412320-promo4406062",
      "verizon-dev21410437-promo4406062",
@@ -16324,17 +16323,18 @@
      "verizon-dev21416235-promo4406062",
      "verizon-dev21412432-promo4406062",
      "verizon-dev21412383-promo4406062",
+     "verizon-dev21410631-promo4406062",
      "verizon-dev21413865-promo4406062",
      "verizon-dev21413866-promo4406062",
      "verizon-dev21412512-promo4406062",
-     "verizon-dev21412397-promo4406062",
      "verizon-dev21412513-promo4406062",
+     "verizon-dev21413863-promo4406062",
      "verizon-dev21412384-promo4406062",
      "verizon-dev20760018-promo4406062",
      "verizon-dev21413882-promo4406062",
      "verizon-dev21413864-promo4406062",
+     "verizon-dev21412397-promo4406062",
      "verizon-dev21413821-promo4406062",
-     "verizon-dev21413863-promo4406062",
      "verizon-dev21412396-promo4406062",
      "verizon-dev21412566-promo4406062",
      "verizon-dev21413885-promo4406062",
@@ -16388,12 +16388,6 @@
       "credit": 330,
       "monthly": 29.71,
       "retail": 1399.99
-     },
-     {
-      "model": "Galaxy S23 (Certified Pre-Owned)",
-      "credit": 330,
-      "monthly": 0,
-      "retail": 266.99
      },
      {
       "model": "Galaxy Z Flip7",
@@ -16510,6 +16504,12 @@
       "retail": 330.99
      },
      {
+      "model": "Galaxy S23 (Certified Pre-Owned)",
+      "credit": 330,
+      "monthly": 0,
+      "retail": 259.99
+     },
+     {
       "model": "Galaxy S25 (Certified Pre-Owned)",
       "credit": 330,
       "monthly": 2.44,
@@ -16528,16 +16528,16 @@
       "retail": 349.99
      },
      {
-      "model": "Galaxy S24 FE (Certified Pre-Owned)",
-      "credit": 330,
-      "monthly": 0,
-      "retail": 279.99
-     },
-     {
       "model": "Galaxy S23 FE (Certified Pre-Owned)",
       "credit": 330,
       "monthly": 0,
       "retail": 215.99
+     },
+     {
+      "model": "Galaxy S25 Edge (Certified Pre-Owned)",
+      "credit": 330,
+      "monthly": 3.57,
+      "retail": 458.99
      },
      {
       "model": "Galaxy S23 Ultra (Certified Pre-Owned)",
@@ -16564,16 +16564,16 @@
       "retail": 629.99
      },
      {
+      "model": "Galaxy S24 FE (Certified Pre-Owned)",
+      "credit": 330,
+      "monthly": 0,
+      "retail": 279.99
+     },
+     {
       "model": "Galaxy Z Flip6 (Certified Pre-Owned)",
       "credit": 330,
       "monthly": 1.1,
       "retail": 369.99
-     },
-     {
-      "model": "Galaxy S25 Edge (Certified Pre-Owned)",
-      "credit": 330,
-      "monthly": 3.57,
-      "retail": 458.99
      },
      {
       "model": "Galaxy A15 5G (Certified Pre-Owned)",
@@ -16851,7 +16851,6 @@
      "verizon-dev21414260-promo4406070",
      "verizon-dev21414266-promo4406070",
      "verizon-dev21414268-promo4406070",
-     "verizon-dev21410631-promo4406070",
      "verizon-dev21413074-promo4406070",
      "verizon-dev21412320-promo4406070",
      "verizon-dev21410437-promo4406070",
@@ -16871,17 +16870,18 @@
      "verizon-dev21416235-promo4406070",
      "verizon-dev21412432-promo4406070",
      "verizon-dev21412383-promo4406070",
+     "verizon-dev21410631-promo4406070",
      "verizon-dev21413865-promo4406070",
      "verizon-dev21413866-promo4406070",
      "verizon-dev21412512-promo4406070",
-     "verizon-dev21412397-promo4406070",
      "verizon-dev21412513-promo4406070",
+     "verizon-dev21413863-promo4406070",
      "verizon-dev21412384-promo4406070",
      "verizon-dev20760018-promo4406070",
      "verizon-dev21413882-promo4406070",
      "verizon-dev21413864-promo4406070",
+     "verizon-dev21412397-promo4406070",
      "verizon-dev21413821-promo4406070",
-     "verizon-dev21413863-promo4406070",
      "verizon-dev21412396-promo4406070",
      "verizon-dev21412566-promo4406070",
      "verizon-dev21413885-promo4406070",
@@ -16935,12 +16935,6 @@
       "credit": 650,
       "monthly": 20.82,
       "retail": 1399.99
-     },
-     {
-      "model": "Galaxy S23 (Certified Pre-Owned)",
-      "credit": 650,
-      "monthly": 0,
-      "retail": 266.99
      },
      {
       "model": "Galaxy Z Flip7",
@@ -17057,6 +17051,12 @@
       "retail": 330.99
      },
      {
+      "model": "Galaxy S23 (Certified Pre-Owned)",
+      "credit": 650,
+      "monthly": 0,
+      "retail": 259.99
+     },
+     {
       "model": "Galaxy S25 (Certified Pre-Owned)",
       "credit": 650,
       "monthly": 0,
@@ -17075,16 +17075,16 @@
       "retail": 349.99
      },
      {
-      "model": "Galaxy S24 FE (Certified Pre-Owned)",
-      "credit": 650,
-      "monthly": 0,
-      "retail": 279.99
-     },
-     {
       "model": "Galaxy S23 FE (Certified Pre-Owned)",
       "credit": 650,
       "monthly": 0,
       "retail": 215.99
+     },
+     {
+      "model": "Galaxy S25 Edge (Certified Pre-Owned)",
+      "credit": 650,
+      "monthly": 0,
+      "retail": 458.99
      },
      {
       "model": "Galaxy S23 Ultra (Certified Pre-Owned)",
@@ -17111,16 +17111,16 @@
       "retail": 629.99
      },
      {
+      "model": "Galaxy S24 FE (Certified Pre-Owned)",
+      "credit": 650,
+      "monthly": 0,
+      "retail": 279.99
+     },
+     {
       "model": "Galaxy Z Flip6 (Certified Pre-Owned)",
       "credit": 650,
       "monthly": 0,
       "retail": 369.99
-     },
-     {
-      "model": "Galaxy S25 Edge (Certified Pre-Owned)",
-      "credit": 650,
-      "monthly": 0,
-      "retail": 458.99
      },
      {
       "model": "Galaxy A15 5G (Certified Pre-Owned)",
@@ -17391,14 +17391,14 @@
      "verizon-dev21412086-promo4406589",
      "verizon-dev21410625-promo4406589",
      "verizon-dev21413629-promo4406589",
-     "verizon-dev21410694-promo4406589",
      "verizon-dev21410546-promo4406589",
+     "verizon-dev21410694-promo4406589",
      "verizon-dev21413633-promo4406589",
      "verizon-dev21413626-promo4406589",
      "verizon-dev20120031-promo4406589",
+     "verizon-dev21410627-promo4406589",
      "verizon-dev21412544-promo4406589",
      "verizon-dev21413628-promo4406589",
-     "verizon-dev21410627-promo4406589",
      "verizon-dev21412084-promo4406589",
      "verizon-dev21412082-promo4406589",
      "verizon-dev21410696-promo4406589",
@@ -17456,8 +17456,8 @@
      {
       "model": "Apple iPhone 14 (Certified Pre-Owned)",
       "credit": 300,
-      "monthly": 0,
-      "retail": 283.99
+      "monthly": 3.22,
+      "retail": 415.99
      },
      {
       "model": "Apple iPhone 17 Pro Max",
@@ -17466,16 +17466,16 @@
       "retail": 1199.99
      },
      {
-      "model": "Apple iPhone 15",
-      "credit": 300,
-      "monthly": 9.16,
-      "retail": 629.99
-     },
-     {
       "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
       "credit": 300,
       "monthly": 0,
       "retail": 273.99
+     },
+     {
+      "model": "Apple iPhone 15",
+      "credit": 300,
+      "monthly": 9.16,
+      "retail": 629.99
      },
      {
       "model": "Apple iPhone 17 Pro",
@@ -17496,6 +17496,12 @@
       "retail": 362.99
      },
      {
+      "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
+      "credit": 300,
+      "monthly": 0,
+      "retail": 116.99
+     },
+     {
       "model": "Apple iPhone 16e",
       "credit": 300,
       "monthly": 8.33,
@@ -17506,12 +17512,6 @@
       "credit": 300,
       "monthly": 22.22,
       "retail": 1099.99
-     },
-     {
-      "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
-      "credit": 300,
-      "monthly": 0,
-      "retail": 116.99
      },
      {
       "model": "Apple iPhone 16 Pro Max",
@@ -17564,8 +17564,8 @@
      {
       "model": "Apple iPhone 15 (Certified Pre-Owned)",
       "credit": 300,
-      "monthly": 1.36,
-      "retail": 348.99
+      "monthly": 4.64,
+      "retail": 466.99
      },
      {
       "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
@@ -17576,8 +17576,8 @@
      {
       "model": "Apple iPhone 17 (Certified Pre-Owned)",
       "credit": 300,
-      "monthly": 11.94,
-      "retail": 729.99
+      "monthly": 15.08,
+      "retail": 842.99
      },
      {
       "model": "Apple iPhone Air (Certified Pre-Owned)",
@@ -17624,8 +17624,8 @@
      {
       "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
       "credit": 300,
-      "monthly": 3.14,
-      "retail": 412.99
+      "monthly": 2.3,
+      "retail": 382.99
      },
      {
       "model": "Apple iPhone 13 mini (Certified Pre-Owned)",
@@ -17636,8 +17636,8 @@
      {
       "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
       "credit": 300,
-      "monthly": 11.58,
-      "retail": 716.99
+      "monthly": 6,
+      "retail": 515.99
      },
      {
       "model": "Apple iPhone 16e (Certified Pre-Owned)",
@@ -18524,7 +18524,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -21163,7 +21163,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -21458,7 +21458,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -22712,7 +22712,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       900.0,
+       1020.0,
        null,
        null
       ],
@@ -23011,7 +23011,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       900.0,
+       1020.0,
        null,
        null
       ],
@@ -28941,7 +28941,7 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       550.0,
+       600.0,
        null,
        null
       ],
@@ -31690,7 +31690,7 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       550.0,
+       600.0,
        null,
        null
       ],

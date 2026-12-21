@@ -201,50 +201,50 @@
   "ok": true,
   "date": "2026-12-21",
   "stale": false,
-  "records": 21,
+  "records": 24,
   "byCategory": {
    "EIP": 8,
-   "T/I": 9,
+   "T/I": 12,
    "ETC": 4
   },
   "byBrand": {
-   "Apple": 5,
-   "Samsung": 5,
+   "Apple": 6,
+   "Samsung": 7,
    "Google": 4,
    "Motorola": 3,
    "AT&T": 4
   },
   "coverage": {
-   "records": 21,
+   "records": 24,
    "planTierDenominator": {
-    "high": 17,
-    "mid": 17,
-    "low": 17
+    "high": 20,
+    "mid": 20,
+    "low": 20
    },
    "planTierStatus": {
     "high": {
-     "filled": 17,
+     "filled": 20,
      "not_applicable": 4
     },
     "mid": {
      "unknown": 8,
-     "filled": 9,
+     "filled": 12,
      "not_applicable": 4
     },
     "low": {
-     "unknown": 10,
-     "filled": 7,
+     "unknown": 8,
+     "filled": 12,
      "not_applicable": 4
     }
    },
    "planTierCreditFilled": {
-    "high": 17,
-    "mid": 9,
-    "low": 7
+    "high": 20,
+    "mid": 12,
+    "low": 12
    },
    "generationTiersFilled": 0,
-   "lineActionKnown": 18,
-   "portSplitKnown": 18,
+   "lineActionKnown": 21,
+   "portSplitKnown": 21,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 0,
@@ -253,5 +253,5 @@
   },
   "reports": []
  },
- "historyEntities": 190
+ "historyEntities": 193
 }
