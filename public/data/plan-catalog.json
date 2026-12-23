@@ -72,7 +72,7 @@
     }
    ],
    "sourceUrl": "https://www.att.com/plans/unlimited-data-plans/",
-   "checkedDate": "2026-12-22",
+   "checkedDate": "2026-12-23",
    "parseAnomaly": {
     "att-value": 5
    }
@@ -274,7 +274,7 @@
     }
    ],
    "sourceUrl": "https://www.verizon.com/plans/unlimited/myplan",
-   "checkedDate": "2026-12-22"
+   "checkedDate": "2026-12-23"
   }
  },
  "changes": [],
@@ -282,6 +282,6 @@
   "basis": "1 line, AutoPay/paperless where stated; taxes & fees extra unless noted",
   "generatedDate": "2026-12-20",
   "note": "Crawled/maintained dataset: scripts/collect_plan_catalog.py re-checks official plan pages daily (failure-isolated, preserves previous catalog, records price changes). Benefits verified live 2026-12-20; unverified fields are null (미확인), never estimated.",
-  "lastCheckedDate": "2026-12-22"
+  "lastCheckedDate": "2026-12-23"
  }
 }

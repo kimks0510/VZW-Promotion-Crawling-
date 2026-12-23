@@ -1,8 +1,8 @@
 {
- "generatedDate": "2026-12-22",
+ "generatedDate": "2026-12-23",
  "verizonEnrichment": {
-  "modelsEnriched": 112,
-  "ladders": 102,
+  "modelsEnriched": 111,
+  "ladders": 101,
   "laddersFailed": 0,
   "generationTierRecords": 71,
   "upgMidFilled": 24,
@@ -15,19 +15,19 @@
  "verizon": {
   "ok": true,
   "httpStatus": 200,
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "byModel": {
-   "records": 720,
+   "records": 714,
    "byCategory": {
-    "EIP": 117,
-    "ETC": 532,
+    "EIP": 116,
+    "ETC": 527,
     "T/I": 71
    },
    "byBrand": {
     "Apple": 203,
-    "Samsung": 293,
-    "Motorola": 79,
+    "Samsung": 287,
     "Google": 111,
+    "Motorola": 79,
     "Orbic": 9,
     "Kyocera": 16,
     "Verizon": 9
@@ -44,43 +44,43 @@
     "Apple": 29,
     "Samsung": 41,
     "Orbic": 4,
-    "Motorola": 20,
+    "Motorola": 18,
     "Kyocera": 1,
-    "Google": 13,
+    "Google": 15,
     "Verizon": 9
    }
   },
   "coverageByModel": {
-   "records": 720,
+   "records": 714,
    "planTierDenominator": {
-    "high": 696,
-    "mid": 696,
-    "low": 696
+    "high": 690,
+    "mid": 690,
+    "low": 690
    },
    "planTierStatus": {
     "high": {
-     "filled": 696,
+     "filled": 690,
      "not_applicable": 24
     },
     "mid": {
-     "filled": 658,
+     "filled": 652,
      "ineligible": 38,
      "not_applicable": 24
     },
     "low": {
-     "filled": 632,
+     "filled": 626,
      "ineligible": 64,
      "not_applicable": 24
     }
    },
    "planTierCreditFilled": {
-    "high": 696,
-    "mid": 658,
-    "low": 632
+    "high": 690,
+    "mid": 652,
+    "low": 626
    },
    "generationTiersFilled": 71,
-   "lineActionKnown": 715,
-   "portSplitKnown": 643,
+   "lineActionKnown": 709,
+   "portSplitKnown": 637,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 1,
@@ -137,7 +137,7 @@
  },
  "tmobile": {
   "ok": true,
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "stale": false,
   "records": 41,
   "byCategory": {
@@ -199,7 +199,7 @@
  },
  "at&t": {
   "ok": true,
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "stale": false,
   "records": 24,
   "byCategory": {
