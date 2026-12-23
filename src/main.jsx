@@ -15,6 +15,16 @@ import { DeepView } from "./deep.jsx";
 import { HolisticPlansView } from "./plans.jsx";
 import { MrcCompareView } from "./compare.jsx";
 
+// Bot collection commits are pushed with GITHUB_TOKEN, which does not
+// trigger the Pages deploy workflow, so data baked into dist goes stale
+// between code pushes. The repo is public, so read data JSON from main
+// at runtime (raw CDN, ~5 min cache) and fall back to the deployed copy
+// when it is unreachable. Code changes still deploy on push as before.
+const RAW_DATA_BASE = "https://raw.githubusercontent.com/kimks0510/VZW-Promotion-Crawling-/main/public/";
+const fetchJson = (path) => fetch(`${RAW_DATA_BASE}${path}`)
+  .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+  .catch(() => fetch(`./${path}`).then((r) => r.ok ? r.json() : null).catch(() => null));
+
 const brands = ["All", "Samsung", "Apple", "Google", "Motorola", "Multi-brand"];
 const brandOrder = { Samsung: 0, Apple: 1, Google: 2, Motorola: 3, "Multi-brand": 4 };
 const localeCopy = {
@@ -279,31 +289,32 @@ function App() {
   }, [theme, lang]);
 
   useEffect(() => {
-    fetch("./data/snapshot.json").then((response) => response.json()).then((payload) => {
+    fetchJson("data/snapshot.json").then((payload) => {
+      if (!payload) return;
       setVerizonData(payload);
       setSelected(payload.promotions[0]);
     });
-    const fetchDeep = (name) => fetch(`./data/${name}`).then((r) => r.ok ? r.json() : fetch(`./downloads/deep-promotions/${name}`).then((r2) => r2.ok ? r2.json() : null)).catch(() => null);
+    const fetchDeep = (name) => fetchJson(`data/${name}`).then((payload) => payload ?? fetchJson(`downloads/deep-promotions/${name}`));
     Promise.all([fetchDeep("verizon-deep-promotions.json"), fetchDeep("tmobile-deep-promotions.json"), fetchDeep("att-deep-promotions.json")])
       .then(([v, t, a]) => setDeep({ Verizon: v, "T-Mobile": t, "AT&T": a }));
     fetchDeep("deep-promotions-status.json").then(setDeepStatus);
     // Mirror first: it is the copy the daily workflow commit persists.
-    fetch("./downloads/deep-promotions/forward-programs.json").then((r) => r.ok ? r.json() : fetchDeep("forward-programs.json")).then(setForwardPrograms).catch(() => null);
-    fetch("./downloads/deep-promotions/plan-catalog.json").then((r) => r.ok ? r.json() : fetchDeep("plan-catalog.json")).then(setPlanCatalog).catch(() => null);
-    fetch("./data/collection-status.json").then((response) => response.ok ? response.json() : null).then(setCollection).catch(() => setCollection(null));
-    fetch("./data/history.json").then((response) => response.json()).then(setHistory);
-    fetch("./data/scenario-results.json").then((response) => response.ok ? response.json() : null).then(setScenarios).catch(() => setScenarios(null));
-    fetch("./data/grid-offers.json").then((response) => response.ok ? response.json() : null).then(setGridOffers).catch(() => setGridOffers(null));
-    fetch("./data/att-snapshot.json").then((response) => response.ok ? response.json() : null).then((payload) => {
+    fetchJson("downloads/deep-promotions/forward-programs.json").then((payload) => payload ?? fetchDeep("forward-programs.json")).then(setForwardPrograms).catch(() => null);
+    fetchJson("downloads/deep-promotions/plan-catalog.json").then((payload) => payload ?? fetchDeep("plan-catalog.json")).then(setPlanCatalog).catch(() => null);
+    fetchJson("data/collection-status.json").then(setCollection).catch(() => setCollection(null));
+    fetchJson("data/history.json").then((payload) => { if (payload) setHistory(payload); });
+    fetchJson("data/scenario-results.json").then(setScenarios).catch(() => setScenarios(null));
+    fetchJson("data/grid-offers.json").then(setGridOffers).catch(() => setGridOffers(null));
+    fetchJson("data/att-snapshot.json").then((payload) => {
       setAttData(payload);
       if (payload) setAttEvidence({offers:payload.promotions.map((item)=>({...item,detail_screenshot:item.detailScreenshot,detail_initial_screenshot:item.detailInitialScreenshot,additional_terms_expanded:item.additionalTermsExpanded,grid_screenshot:`./att-evidence/${item.brand.toLowerCase()}-grid.jpg`,detail_text:item.detailText,detail_params:{promoId:item.offerId},term_months:item.term}))});
     }).catch(() => setAttData(null));
-    fetch("./data/tmobile-snapshot.json").then((response) => response.ok ? response.json() : null).then((payload) => {
+    fetchJson("data/tmobile-snapshot.json").then((payload) => {
       setTmobileData(payload);
       if (payload) setTmobileEvidence({offers:payload.promotions.map((item)=>({...item,detail_screenshot:item.detailScreenshot,grid_screenshot:`./tmobile-evidence/${item.brand.toLowerCase()}-grid.jpg`,detail_text:item.detailText,detail_params:{promoId:item.offerId},term_months:item.term}))});
     }).catch(() => setTmobileData(null));
-    fetch("./data/att-history.json").then((response) => response.ok ? response.json() : null).then(setAttHistory).catch(() => setAttHistory(null));
-    fetch("./data/tmobile-history.json").then((response) => response.ok ? response.json() : null).then(setTmobileHistory).catch(() => setTmobileHistory(null));
+    fetchJson("data/att-history.json").then(setAttHistory).catch(() => setAttHistory(null));
+    fetchJson("data/tmobile-history.json").then(setTmobileHistory).catch(() => setTmobileHistory(null));
   }, []);
 
   // Single source of truth: `carrier` drives the header, the snapshot views
