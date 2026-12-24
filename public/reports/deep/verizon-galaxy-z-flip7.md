@@ -1,4 +1,4 @@
-미국 Verizon Galaxy Z Flip7 프로모션은 12/23 기준 5건, T/I 0건, EIP 0건, CRM 0건, ETC 5건 (관측 진행중 5건)
+미국 Verizon Galaxy Z Flip7 프로모션은 12/24 기준 5건, T/I 0건, EIP 0건, CRM 0건, ETC 5건 (관측 진행중 5건)
 
 □ T/I (Trade-in)
 - 없음 (미수집/미확인)

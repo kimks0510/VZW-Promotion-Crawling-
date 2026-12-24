@@ -1,9 +1,9 @@
 {
- "generatedDate": "2026-12-23",
+ "generatedDate": "2026-12-24",
  "verizonEnrichment": {
   "modelsEnriched": 111,
   "ladders": 101,
-  "laddersFailed": 0,
+  "laddersFailed": 1,
   "generationTierRecords": 71,
   "upgMidFilled": 24,
   "upgRotationFilled": {
@@ -15,19 +15,19 @@
  "verizon": {
   "ok": true,
   "httpStatus": 200,
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "byModel": {
-   "records": 714,
+   "records": 715,
    "byCategory": {
-    "EIP": 116,
+    "EIP": 117,
     "ETC": 527,
     "T/I": 71
    },
    "byBrand": {
     "Apple": 203,
-    "Samsung": 287,
-    "Google": 111,
     "Motorola": 79,
+    "Samsung": 293,
+    "Google": 106,
     "Orbic": 9,
     "Kyocera": 16,
     "Verizon": 9
@@ -42,45 +42,45 @@
    },
    "byBrand": {
     "Apple": 29,
-    "Samsung": 41,
+    "Samsung": 38,
     "Orbic": 4,
-    "Motorola": 18,
+    "Motorola": 23,
     "Kyocera": 1,
-    "Google": 15,
+    "Google": 13,
     "Verizon": 9
    }
   },
   "coverageByModel": {
-   "records": 714,
+   "records": 715,
    "planTierDenominator": {
-    "high": 690,
-    "mid": 690,
-    "low": 690
+    "high": 691,
+    "mid": 691,
+    "low": 691
    },
    "planTierStatus": {
     "high": {
-     "filled": 690,
+     "filled": 691,
      "not_applicable": 24
     },
     "mid": {
-     "filled": 652,
+     "filled": 653,
      "ineligible": 38,
      "not_applicable": 24
     },
     "low": {
-     "filled": 626,
+     "filled": 627,
      "ineligible": 64,
      "not_applicable": 24
     }
    },
    "planTierCreditFilled": {
-    "high": 690,
-    "mid": 652,
-    "low": 626
+    "high": 691,
+    "mid": 653,
+    "low": 627
    },
    "generationTiersFilled": 71,
-   "lineActionKnown": 709,
-   "portSplitKnown": 637,
+   "lineActionKnown": 710,
+   "portSplitKnown": 638,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 1,
@@ -124,7 +124,7 @@
    "unmappedPlanIds": 15,
    "matchedPlansEmpty": 6
   },
-  "productsSkipped": 17,
+  "productsSkipped": 18,
   "reports": [
    "public/reports/deep/verizon-galaxy-s26-ultra.md",
    "public/reports/deep/verizon-galaxy-s26-plus.md",
@@ -137,7 +137,7 @@
  },
  "tmobile": {
   "ok": true,
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "stale": false,
   "records": 41,
   "byCategory": {
@@ -199,7 +199,7 @@
  },
  "at&t": {
   "ok": true,
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "stale": false,
   "records": 24,
   "byCategory": {
