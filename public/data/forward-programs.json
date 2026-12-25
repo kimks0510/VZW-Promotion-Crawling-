@@ -1,7 +1,7 @@
 {
  "meta": {
   "generatedDate": "2026-12-21",
-  "lastCheckedDate": "2026-12-24",
+  "lastCheckedDate": "2026-12-25",
   "basis": "공식 공개 페이지 확인 2026-12-21; forward=할부 중 기기 반납+잔액 정리 조기 업그레이드. MRC 본체와 별도 표기, 월 수수료는 MRC에 미포함",
   "note": "미확인 필드는 null; 추정 금지"
  },
@@ -9,7 +9,7 @@
  "carriers": {
   "Verizon": {
    "sourceUrl": "https://www.verizon.com/support/early-upgrade-faqs/",
-   "checkedDate": "2026-12-24",
+   "checkedDate": "2026-12-25",
    "programs": [
     {
      "id": "vzw-early-upgrade",
@@ -150,7 +150,7 @@
   },
   "AT&T": {
    "sourceUrl": "https://www.att.com/plans/next-up-anytime/",
-   "checkedDate": "2026-12-24",
+   "checkedDate": "2026-12-25",
    "programs": [
     {
      "id": "att-next-up-anytime",
@@ -181,7 +181,7 @@
   },
   "Apple": {
    "sourceUrl": "https://www.apple.com/shop/apple-upgrade",
-   "checkedDate": "2026-12-24",
+   "checkedDate": "2026-12-25",
    "programs": [
     {
      "id": "apple-upgrade",
