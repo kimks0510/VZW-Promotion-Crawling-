@@ -1,5 +1,5 @@
 {
- "generatedDate": "2026-12-27",
+ "generatedDate": "2026-12-28",
  "verizonEnrichment": {
   "modelsEnriched": 112,
   "ladders": 102,
@@ -15,7 +15,7 @@
  "verizon": {
   "ok": true,
   "httpStatus": 200,
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "byModel": {
    "records": 682,
    "byCategory": {
@@ -25,8 +25,8 @@
    },
    "byBrand": {
     "Apple": 166,
-    "Motorola": 79,
     "Samsung": 293,
+    "Motorola": 79,
     "Google": 111,
     "Orbic": 8,
     "Kyocera": 16,
@@ -42,9 +42,9 @@
    },
    "byBrand": {
     "Apple": 28,
-    "Samsung": 38,
+    "Samsung": 41,
     "Orbic": 3,
-    "Motorola": 23,
+    "Motorola": 20,
     "Kyocera": 1,
     "Google": 13,
     "Verizon": 9
@@ -137,7 +137,7 @@
  },
  "tmobile": {
   "ok": true,
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "stale": false,
   "records": 41,
   "byCategory": {
@@ -199,7 +199,7 @@
  },
  "at&t": {
   "ok": true,
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "stale": false,
   "records": 24,
   "byCategory": {
