@@ -14,9 +14,9 @@
       "brand": "Apple",
       "model": "iPhone 18 Pro",
       "mechanic": "EIP",
-      "internalShorthand": "free / N/C / N/C",
+      "internalShorthand": "$0 / N/C / N/C",
       "anyCondition": false,
-      "tiv": "$35",
+      "tiv": null,
       "eligibleGenerations": null,
       "tierLadder": {
         "low": null,
@@ -29,7 +29,7 @@
       "credit": 1200.24,
       "monthly": 0.0,
       "retail": 1200.24,
-      "plan": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
+      "plan": "Eligible unlimited plan",
       "lineAction": "New line",
       "tradeIn": false,
       "portIn": null,
@@ -40,12 +40,10 @@
       "sourceLabel": "AT&T Apple phones",
       "observed": "2026-12-28",
       "note": "Direct AT&T Grid card and offer terms.",
-      "detailScreenshot": "./att-evidence/details/b9d97809655eafd3-expanded.jpg",
-      "detailText": "Legal details iPhone 18 Pro Offer Offer Details Eligibility: New customers activating new line. Discounts: iPhone 18 Pro 256GB for $0/mo. for 36 mos. after up to $1199.99 in bill credits applied over the installment term, plus an additional $5.56/mo. bill credit for 36 mos. (which may be applied to wireless service). iPhone 18 Pro 512GB for $0.43/mo. for 36 mos. after up to $1184.36 in bill credits applied over the installment term, plus an additional $5.56/mo. bill credit for 36 mos. (which may be applied to wireless service). iPhone 18 Pro 1TB for $6.43/mo. for 36 mos. after up to $1368.36 in bill credits applied over the installment term, plus an additional $5.56/mo. bill credit for 36 mos. (which may be applied to wireless service). iPhone 18 Pro 2TB for $12.43/mo. for 36 mos. after up to $1752.36 in bill credits applied over the installment term, plus an additional $5.56/mo. bill credit for 36 mos. (which may be applied to wireless service). Purchase Requirements:Requires 0% APR 36-month installment plan with monthly payments of up to $66.67; based on eligible device purchased. $0 down is available for well-qualified customers; others may require a down payment. Other installment options may vary by account type. Tax on full retail price due at sale. Activation fee: $35 per line. Credits: Credits applied in equal amounts over installment term, starting within 3 bills. Canceling wireless service stops credits and remaining device balance is due. Must not cancel service on any other line within 90 days or credits may stop. Early payoff or upgrade may stop credits. Max credit will not exceed device cost or eligible credit amt. Plan Limitations/Restrictions:This offer requires a new line with an eligible postpaid unlimited voice & data plan starting at $60/mo. before discounts for single line of AT&T Value 2.0 plan, plus taxes and fees. AT&T may temporarily slow data speeds if the network is busy. Customers can add to their current unlimited plan, (if eligible), which may be less. See att.com/unlimited for current unlimited plans. Offer and requirements subject to change at any time and without notice. Additional Details Next Up Anytime: Available with qualifying AT&T Installment plans for additional charge (currently $10/mo.). This charge does not apply toward financed device cost balance, is non-refundable. Feature may be canceled at any time resulting in waiver of right to turn in and upgrade during current installment agreement term. Upgrade eligible after 1 installment and Next Up Anytime payment made and turn-in of qualifying smartphone. Max of 3 upgrades in a 12-month period. See Additional Terms FirstNet Subscriber Paid User Line and Agency Paid User Line customers: Eligibility: Subscriber Paid User lines for eligible & verified employees/volunteers of qual. public safety entities or entities that contribute, enable, or support public safety services to first responders and whose duties are directly related to such services. Agency Paid User lines only available to verified Public Safety Entities with a FirstNet Serv. Agrmt. (Business Agrmt.). Subject to availability. Not available in all sales channels. New subscribers must qualify for FirstNet service and complete verification process w/in 30 days. Check elig. and service requirements and restrictions at firstnet.com/eligibility. Plan Limitations/Restrictions: This offer requires an eligible postpaid unlimited voice & data plan starting at $54/mo. plus taxes and fees for single line of FirstNet Value 2.0 plan for Subscriber Paid Users or starting at $42.99/mo. plus taxes and fees for single line of FirstNet Mobile-Unlimited Standard plan for Agency Paid Users. Other qual. plans may be available. Existing customers can add to current plan if eligible, which may be less. See firstnet.com/plans for current plans. Additional Purchase Options: Customers with a qualified Business Agreement for Agency Paid User line of service can buy on an Equipment Installment Plan (24-mo. at up to $100.00/mo., 30-mo. up to $80.00/mo., or 36-mo. at up to $66.67/mo.; based on eligible device purchased) and credits are applied over term of installment agreement. Equipment Installment plans are not eligible for Next Up Anytime. Business customers: Plan Limitations/Restrictions: This offer requires an eligible postpaid unlimited voice & data plan starting at $60/mo. plus taxes and fees before discounts for a single line for AT&T Business Unlimited Standard 3.0 plan. Other qual. business plans available. Existing customers can add to current plan if eligible, which may be less. For AT&T Business unlimited plans, AT&T may temporarily slow data speeds if the network is busy. See att.com/unlimited for current unlimited plans. Additional Purchase Options: Customers with a qualified Business Agreement for Corporate Responsibility User line of service can buy on an Equipment Installment Plan (24-mo. at up to $100.00/mo., 30-mo. up to $80.00/mo., or 36-mo. at up to $66.67/mo.; based on eligible device purchased) and credits are applied over term of installment agreement. Equipment Installment plans are not eligible for Next Up Anytime. Activation fee waived for business accounts. Limitations and Other Terms Limits:The offer is limited to one qualifying purchase, one credit for new line, and one credit for device purchase per line. It may not be combinable with other offers, discounts, or credits. Service Agreement:Subject to Consumer Service Agreement (att.com/csa) and credit approval. Returns: Customers may return the new device within 14 days. A restocking fee of up to $55 may apply. Service terms, pricing, and restrictions may be modified or terminated at any time without notice.",
+      "detailScreenshot": null,
+      "detailText": null,
       "creditUnresolved": false,
-      "additionalMonthlyCredit": null,
-      "detailInitialScreenshot": "./att-evidence/details/b9d97809655eafd3-offer.jpg",
-      "additionalTermsExpanded": true
+      "additionalMonthlyCredit": null
     },
     {
       "id": "att-4f29c7a0d7bf83f2",

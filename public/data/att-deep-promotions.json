@@ -71,8 +71,7 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
-    "trade-in device amounts (public terms): $35",
+    "Eligible unlimited plan",
     "Direct AT&T Grid card and offer terms."
    ],
    "source": {
@@ -95,10 +94,10 @@
    "legacy": {
     "offerId": "b9d97809655eafd3",
     "mechanic": "EIP",
-    "plan": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
+    "plan": "Eligible unlimited plan",
     "lineAction": "New line",
     "headline": "$1,200 off",
-    "tiv": "$35",
+    "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
@@ -137,7 +136,7 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
+     "requirement": "Eligible unlimited plan",
      "planIds": []
     }
    ],
