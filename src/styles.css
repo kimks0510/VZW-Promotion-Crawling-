@@ -428,3 +428,54 @@ footer { display: flex; gap: 7px; color: #8b95a1; font-size: 10px; line-height: 
 .mrc-table-head,.mrc-table-row{grid-template-columns:1.4fr 1fr 1fr 1fr;padding:8px;font-size:11px}}
 
 .forward-note{font-size:12px;opacity:.85;margin:6px 0 0}
+
+/* Glossary (용어 설명) */
+.glossary{padding:22px 30px;max-width:1100px}
+.glossary-head p{margin:0 0 5px;color:#8b95a1;font-size:11px;font-weight:800;letter-spacing:.08em}
+.glossary-head h2{margin:0 0 6px;font-size:24px}
+.glossary-head span{color:#6b7684;font-size:13px}
+.glossary-panel{margin-top:20px;border:1px solid #e5e8eb;border-radius:12px;background:#fff;padding:20px 22px}
+.glossary-panel h3{margin:0 0 14px;font-size:16px}
+.glossary-body{margin:0 0 10px;font-size:14px;line-height:1.65;color:#333d4b}
+.glossary-matrix-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.glossary-matrix{display:grid;grid-template-columns:130px 1fr 1fr;gap:10px;min-width:640px}
+.glossary-matrix-colhead{text-align:center;padding:4px 0 8px}
+.glossary-matrix-colhead strong{display:block;font-size:18px}
+.glossary-matrix-colhead small,.glossary-matrix-rowhead small{color:#8b95a1;font-size:11px}
+.glossary-matrix-rowhead{padding:14px 2px}
+.glossary-matrix-rowhead strong{display:block;font-size:18px}
+.glossary-cell{border:1px solid #e5e8eb;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-height:118px}
+.glossary-cell p{margin:0;font-size:14px;line-height:1.55}
+.glossary-cell.top{background:#235fdc;border-color:#235fdc;color:#fff}
+.glossary-cell.high{background:#eef3ff;border:2px solid #235fdc}
+.glossary-cell.low,.glossary-cell.na{background:#f4f5f7}
+.glossary-cell.na{border-style:dashed;color:#6b7684}
+.glossary-example{color:#6b7684;font-size:12px;line-height:1.5}
+.glossary-cell.top .glossary-example{color:#dce8ff}
+.glossary-rank{margin-top:auto;color:#8b95a1;font-size:12px;font-weight:700}
+.glossary-cell.top .glossary-rank{color:#dce8ff}
+.glossary-footnote{margin:14px 0 0;color:#6b7684;font-size:12px;line-height:1.65}
+.glossary-byod-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.glossary-byod-card{border:1px solid #e5e8eb;border-radius:12px;padding:16px}
+.glossary-byod-card strong{display:block;font-size:15px}
+.glossary-byod-card small{color:#8b95a1;font-size:12px}
+.glossary-byod-card ul{margin:12px 0 0;padding-left:18px;font-size:13px;line-height:1.7;color:#333d4b}
+.glossary-plan-ranking{list-style:none;margin:0;padding:0}
+.glossary-plan-ranking li{display:flex;align-items:baseline;gap:12px;padding:11px 2px;border-top:1px solid #edf0f2;font-size:14px;flex-wrap:wrap}
+.glossary-plan-ranking li:first-child{border-top:0}
+.glossary-plan-rank{font-weight:800;color:#235fdc;min-width:16px}
+.glossary-plan-price{font-weight:700}
+.glossary-plan-ranking small{color:#6b7684;font-size:12px}
+[data-theme="dark"] .glossary-panel,[data-theme="dark"] .glossary-byod-card{background:#161a20;border-color:#2a3038}
+[data-theme="dark"] .glossary-body,[data-theme="dark"] .glossary-byod-card ul{color:#d1d6db}
+[data-theme="dark"] .glossary-cell{border-color:#2a3038}
+[data-theme="dark"] .glossary-cell.high{background:#16233d}
+[data-theme="dark"] .glossary-cell.low,[data-theme="dark"] .glossary-cell.na{background:#12161c}
+[data-theme="dark"] .glossary-plan-ranking li{border-color:#2a3038}
+@media(max-width:900px){.glossary{padding:16px 12px}.glossary-panel{padding:16px 14px}.glossary-byod-grid{grid-template-columns:1fr}}
+.glossary-table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;margin:4px 0 12px}
+.glossary-table th{text-align:left;color:#8b95a1;font-size:11px;font-weight:800;letter-spacing:.04em;padding:8px 10px;border-bottom:1px solid #e5e8eb;white-space:nowrap}
+.glossary-table td{padding:9px 10px;border-bottom:1px solid #edf0f2;color:#333d4b;line-height:1.5;vertical-align:top}
+.glossary-table tr:last-child td{border-bottom:0}
+[data-theme="dark"] .glossary-table th{border-color:#2a3038}
+[data-theme="dark"] .glossary-table td{border-color:#2a3038;color:#d1d6db}
