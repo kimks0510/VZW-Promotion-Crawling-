@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { createPortal } from "react-dom";
 import {
-  Activity, ArrowLeft, ArrowUpRight, Check, ChevronRight, CircleDollarSign, Clock3,
+  Activity, ArrowLeft, ArrowUpRight, BookOpen, Check, ChevronRight, CircleDollarSign, Clock3,
   Database, Download, ExternalLink, FileText, Filter, Globe2, Home, Info, RefreshCw,
   Languages, Moon, Radar, Search, ShieldCheck, Smartphone, Sun, Table2, Wifi
 } from "lucide-react";
@@ -14,6 +14,7 @@ import "./styles.css";
 import { DeepView } from "./deep.jsx";
 import { HolisticPlansView } from "./plans.jsx";
 import { MrcCompareView } from "./compare.jsx";
+import { GlossaryView } from "./glossary.jsx";
 
 // Bot collection commits are pushed with GITHUB_TOKEN, which does not
 // trigger the Pages deploy workflow, so data baked into dist goes stale
@@ -385,6 +386,7 @@ function App() {
         <button className={tab === "matrix" ? "active" : ""} onClick={() => setTab("matrix")}><Table2 size={15} /> {ui.matrix}</button>
         <button className={tab === "plans" ? "active" : ""} onClick={() => setTab("plans")}><Wifi size={15} /> {ui.plans}</button>
         <button className={tab === "sources" ? "active" : ""} onClick={() => setTab("sources")}><Database size={15} /> {ui.sources}</button>
+        <button className={tab === "glossary" ? "active" : ""} onClick={() => setTab("glossary")}><BookOpen size={15} /> 용어 설명</button>
       </nav>
       <div className="header-actions">
         <label className="global-search"><Search size={15} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={ui.search} /></label>
@@ -418,6 +420,7 @@ function App() {
       {tab === "matrix" && <PromotionView carrier={carrier} data={data} offers={offers} scenarios={carrier === "Verizon" ? scenarios : null} gridOffers={currentEvidence} brand={brand} setBrand={setBrand} mechanic={mechanic} setMechanic={setMechanic} noTrade={noTrade} setNoTrade={setNoTrade} selected={selected} setSelected={setSelected} collection={carrier === "Verizon" ? collection : null} lang={lang} sortMode={sortMode} setSortMode={setSortMode} />}
       {tab === "plans" && <HolisticPlansView catalog={planCatalog} deep={deep} carrier={carrier} lang={lang} />}
       {tab === "sources" && <SourcesView targets={data.targets} promotions={data.promotions} collection={carrier === "Verizon" ? collection : null} gridOffers={currentEvidence} carrier={carrier} lang={lang} />}
+      {tab === "glossary" && <GlossaryView />}
     </main>
   </div>;
 }
