@@ -1,11 +1,11 @@
-미국 Verizon Apple iPhone 18 Pro 프로모션은 12/28 기준 7건, T/I 2건, EIP 2건, CRM 0건, ETC 3건 (관측 진행중 7건)
+미국 Verizon Apple iPhone 18 Pro 프로모션은 12/29 기준 7건, T/I 2건, EIP 2건, CRM 0건, ETC 3건 (관측 진행중 7건)
 
 □ T/I (Trade-in)
-- AAL Port·AAL Non-Port·NEW Port·NEW Non-Port, $1,200/1,200/1,200, 36개월, 12/19~진행중 (관측)
+- AAL Port·AAL Non-Port·NEW Port·NEW Non-Port, $1,200/1,020/840, 36개월, 12/29~진행중 (관측)
 - UPG, $1,200/미확인/미확인, 36개월, 12/19~진행중 (관측)
 
 □ EIP (월 할부)
-- AAL Port·AAL Non-Port·NEW Port·NEW Non-Port, $1,200/1,200/1,200, 36개월, 12/19~진행중 (관측)
+- AAL Port·AAL Non-Port·NEW Port·NEW Non-Port, $1,200/840/660, 36개월, 12/19~진행중 (관측)
 - UPG, $1,020/840/미확인, 36개월, 12/19~진행중 (관측)
 
 □ CRM
