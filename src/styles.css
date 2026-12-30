@@ -1533,3 +1533,8 @@ body{
 .cal-gantt-head,.cal-day-head{border-bottom:1px solid rgba(0,27,55,.08)}
 [data-theme="dark"] .cal-row.brand-Samsung,[data-theme="dark"] .cal-row.brand-Apple{background:transparent}
 [data-theme="dark"] .cal-row.brand-Samsung .cal-left,[data-theme="dark"] .cal-row.brand-Apple .cal-left{background:inherit;box-shadow:none}
+.cal-seg{font-weight:750;color:#4e5968}
+.cal-model-name{display:inline-flex;align-items:center;gap:5px}
+.cal-year-badge{font-size:9px;font-weight:850;padding:1px 5px;border-radius:5px;letter-spacing:.03em}
+.cal-year-badge.cy{background:#3182f6;color:#fff}
+.cal-year-badge.ly{background:#e5e8eb;color:#6b7684}
