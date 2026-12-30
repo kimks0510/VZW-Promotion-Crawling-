@@ -58,10 +58,42 @@ const brandForModel = (model, fallback) => {
   const b = brandOfModel(model);
   return b === "기타" ? (fallback || b) : b;
 };
-const cleanModel = (m = "", brand = "") => m.replace(new RegExp(`^${brand}\\s+`, "i"), "").trim() || m;
+// Display cleanup for polluted model names in collected data
+// ("Galaxy Z Flip8 is built for easy content capture", "iPhone with AT",
+// "Galaxy A57 5G for"): cut sentence tails so rows read as model names.
+const cleanModel = (m = "", brand = "") => {
+  let out = m.replace(new RegExp(`^${brand}\s+`, "i"), "").trim();
+  out = out.split(/\s+(?:is built|is|for|with|built|easy|content)\b/i)[0].trim();
+  out = out.replace(/\s+\d+\s*GB$/i, "").trim();
+  return out || m;
+};
 const brandOfModel = (m = "") => /iphone|ipad|apple watch|mac/i.test(m) ? "Apple"
-  : /galaxy|z fold|z flip|samsung/i.test(m) ? "Samsung"
-  : /pixel/i.test(m) ? "Google" : /razr|moto/i.test(m) ? "Motorola" : "기타";
+  : /galaxy|z fold|z flip|samsung|xcover/i.test(m) ? "Samsung"
+  : /pixel/i.test(m) ? "Google" : /razr|moto|edge/i.test(m) ? "Motorola"
+  : /kyocera|dura/i.test(m) ? "Kyocera" : /orbic/i.test(m) ? "Orbic" : "기타";
+// Generation cohort so the newest generation sorts first inside a price
+// band (iPhone 18 Pro before 17 Pro Max): cohort 3 = current line
+// (iPhone 18 / Galaxy S26 / Z Fold8·Flip8 / Pixel 11), 2 = previous, etc.
+function generationCohort(model = "") {
+  const m = model.toLowerCase();
+  let n;
+  if (/iphone duo/.test(m)) return 3;
+  if (/iphone air/.test(m)) return 2;
+  if ((n = m.match(/iphone (\d+)/))) return +n[1] - 15;
+  if ((n = m.match(/galaxy s(\d+)/))) return +n[1] - 23;
+  if ((n = m.match(/z (?:fold|flip)(\d+)/))) return +n[1] - 5;
+  if ((n = m.match(/pixel (\d+)/))) return +n[1] - 8;
+  if (/galaxy a(57|37|17)/.test(m)) return 2;
+  if (/galaxy a\d+/.test(m)) return 1;
+  return 0;
+}
+function tierRank(model = "") {
+  const m = model.toLowerCase();
+  if (/ultra|pro max|duo|z fold/.test(m)) return 0;
+  if (/\bpro\b|plus|z flip/.test(m)) return 1;
+  if (/\bfe\b|\d+e\b|galaxy a/.test(m)) return 3;
+  return 2;
+}
 
 // Price bands for section headers: Samsung and Apple models sit side by
 // side inside the same price band, sorted by retail price descending, so
@@ -334,7 +366,9 @@ function evidenceImages(o) {
   if (shot) out.push(RAW_BASE + shot.replace(/^\.\//, ""));
   const offerId = o.record?.legacy?.offerId;
   if (offerId && o.carrier === "AT&T") out.push(`${RAW_BASE}att-evidence/details/${offerId}-expanded.jpg`);
+  if (o.carrier === "AT&T") out.push(`${RAW_BASE}att-evidence/${(o.brand || "").toLowerCase()}-grid.jpg`);
   if (offerId && o.carrier === "T-Mobile") out.push(`${RAW_BASE}tmobile-evidence/details/${offerId}.jpg`);
+  if (o.carrier === "T-Mobile") out.push(`${RAW_BASE}tmobile-evidence/${(o.brand || "").toLowerCase()}-grid.jpg`);
   const promoId = o.record?.legacy?.promotionId;
   if (o.carrier === "Verizon") {
     if (promoId) out.push(`${RAW_BASE}grid-evidence/details/${promoId}.jpg`);
@@ -348,11 +382,11 @@ function evidenceImages(o) {
 // public page did not state is said to be 미확인, never invented, and
 // internal collector notes (grid/API provenance) never reach the screen.
 const LINE_KO = {
-  NEW_PORT: "신규가입 + 번호이동", NEW_NON_PORT: "신규가입 (새 번호)",
-  NEW: "신규가입", AAL_PORT: "회선추가 + 번호이동",
-  AAL_NON_PORT: "회선추가 (새 번호)", AAL: "회선추가",
-  UPG: "기기변경", UPG_NON_HPU: "기기변경",
-  BYOD_PLUS: "BYOD", PORT_IN: "번호이동",
+  NEW_PORT: "NEW Port-in", NEW_NON_PORT: "NEW Non-Port",
+  NEW: "NEW", AAL_PORT: "AAL Port-in",
+  AAL_NON_PORT: "AAL Non-Port", AAL: "AAL",
+  UPG: "UPG", UPG_NON_HPU: "UPG Non-HPU",
+  BYOD_PLUS: "BYOD+", PORT_IN: "Port-in",
 };
 const CATEGORY_KO = {
   "T/I": "반납 크레딧",
@@ -414,7 +448,7 @@ export function explainOffer(o, country) {
       add("요금제 조건", `AutoPay 월 $${th[1]}+`);
 
     const lines = [...new Set((r.lineActions || []).map((a) => LINE_KO[a]).filter(Boolean))];
-    add("대상", lines.length ? lines.join(" · ") : "미확인");
+    add("Line", lines.length ? lines.join(" · ") : "미확인");
 
     const ti = r.tradeIn || {};
     if (ti.required) {
@@ -528,7 +562,7 @@ export function OfferDetail({ offer: o, country }) {
     </details>
     <div className="cal-offer-evidence-wrap">
       <p className="cal-evidence-summary">{summary}</p>
-    <details className="cal-dropdown cal-offer-evidence">
+    <details className="cal-dropdown cal-offer-evidence" open>
       <summary>크롤링 증거 {observed && <small>· 수집 {observed}</small>}</summary>
       {sourceUrl && <p><a href={sourceUrl} target="_blank" rel="noreferrer">출처 원본 페이지 ↗</a>
         {r?.source?.label && <span> {r.source.label}</span>}</p>}
@@ -578,15 +612,20 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
     const lasts = allOffers.map((o) => o.last).filter(Boolean);
     const firsts = allOffers.map((o) => o.first).filter(Boolean);
     const anchor = lasts.length ? Math.max(...lasts) : Date.now();
-    const end = mondayOf(anchor) + 14 * DAY;
-    // 5th-percentile firstSeen: a few seeded legacy snapshots (e.g. an old
-    // preserved AT&T file) must not drag the window into empty weeks. The
-    // window grows right as daily bars extend, up to 11 weeks.
-    const sorted = [...firsts].sort((a, b) => a - b);
-    const p5 = sorted.length ? sorted[Math.floor(sorted.length * 0.05)] : anchor - 56 * DAY;
-    let begin = mondayOf(p5);
+    // Axis ends with the current week: no future weeks, so bars never
+    // look like they run into dates we have not observed yet.
+    const end = mondayOf(anchor) + 7 * DAY;
+    // Axis starts at the observation start (modal firstSeen = first
+    // regular collection day), not weeks before it. Seeded legacy
+    // snapshots with older dates must not drag in empty pre-observation
+    // weeks (W48 when observation began 12-19).
+    const freq = new Map();
+    for (const t of firsts) freq.set(t, (freq.get(t) || 0) + 1);
+    const modeFirst = firsts.length
+      ? [...freq.entries()].sort((a, b) => b[1] - a[1])[0][0] : anchor - 14 * DAY;
+    let begin = mondayOf(modeFirst);
     if (end - begin > 77 * DAY) begin = end - 77 * DAY;
-    if (end - begin < 35 * DAY) begin = end - 35 * DAY;
+    if (end - begin < 21 * DAY) begin = end - 21 * DAY;
     const list = [];
     for (let t = begin; t < end; t += 7 * DAY) list.push(t);
     return { start: begin, weeks: list, today: anchor };
@@ -598,6 +637,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
   const rows = useMemo(() => {
     const map = new Map();
     for (const o of filtered) {
+      if (/^(iphone|galaxy|samsung|apple)$/i.test(o.model.trim())) continue;
       const key = `${o.carrier}|${o.brand}|${o.model}|${o.category}`;
       if (!map.has(key)) map.set(key, { key, carrier: o.carrier, brand: o.brand, model: o.model, category: o.category, offers: [] });
       map.get(key).offers.push(o);
@@ -616,13 +656,23 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
       row.retail = own.length ? Math.min(...own) : null;
       row.group = priceBand(row.retail, row.offers[0]?.currency || "USD");
     }
+    const brandRank = (b) => b === "Samsung" ? 0 : b === "Apple" ? 1 : 2;
     const list = [...map.values()].sort((a, b) =>
       a.group.rank - b.group.rank
+      || brandRank(a.brand) - brandRank(b.brand)
+      || generationCohort(b.model) - generationCohort(a.model)
       || (b.retail ?? -1) - (a.retail ?? -1)
+      || tierRank(a.model) - tierRank(b.model)
       || a.model.localeCompare(b.model)
       || carrierRank(a.carrier) - carrierRank(b.carrier)
       || catRank(a.category) - catRank(b.category));
     for (const row of list) {
+      const seen = new Set();
+      row.offers = row.offers.filter((o) => {
+        const k = `${o.credit}|${o.monthly}|${o.line}|${o.first}|${o.last}|${o.status}`;
+        if (seen.has(k)) return false;
+        seen.add(k); return true;
+      });
       row.offers.sort((a, b) => (b.credit || 0) - (a.credit || 0));
       const laneEnds = [];
       for (const o of row.offers) {
@@ -696,14 +746,20 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
       <h3>FILTERS</h3>
       <p className="cal-filter-label">어카운트 (기본 1개만 표시)</p>
       {(country === "US" ? ACCOUNT_GROUPS : [{ label: "캐나다", accounts: carrierNames }]).map((g) => {
-        const present = g.accounts.filter((c) => carrierNames.includes(c));
-        if (!present.length) return null;
+        // STR/NR groups stay visible even before the first channel
+        // collection lands (channels.json absent): hiding the group made
+        // it look like the channels do not exist. Zero-count accounts
+        // show as 수집 대기 instead of disappearing.
         return <div key={g.label}>
           <p className="cal-filter-sublabel">{g.label}</p>
           <div className="cal-chip-row cal-account-row">
-            {present.map((c) => <button key={c}
-              className={carriers?.length === 1 && carriers[0] === c ? "active" : ""}
-              onClick={() => { setCarriers([c]); setSelected(null); }}>{c} <small>{allOffers.filter((o) => o.carrier === c).length}</small></button>)}
+            {g.accounts.map((c) => {
+              const n = allOffers.filter((o) => o.carrier === c).length;
+              return <button key={c} disabled={!n}
+                className={`${carriers?.length === 1 && carriers[0] === c ? "active" : ""} ${n ? "" : "cal-chip-empty"}`}
+                title={n ? c : `${c} 수집 대기 (다음 수집 후 표시)`}
+                onClick={() => { setCarriers([c]); setSelected(null); }}>{c} <small>{n || "수집 대기"}</small></button>;
+            })}
           </div>
         </div>;
       })}
@@ -825,7 +881,11 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
                   return segs.map((seg, si) => {
                     const single = seg.first === seg.last;
                     const left = x(seg.first ?? start);
-                    const width = single ? Math.max(DAY_W, 150) : Math.max(DAY_W, x((seg.last ?? today) + DAY) - left);
+                    // Observed period only: cap at the last observed day,
+                    // never into the future. Single-observation markers
+                    // stay one day wide (label may overflow, bar does not).
+                    const segEnd = Math.min((seg.last ?? today) + DAY, today + DAY);
+                    const width = single ? DAY_W : Math.max(DAY_W, x(segEnd) - left);
                     const lastSeg = si === segs.length - 1;
                     return <button key={`${o.id}-${si}`}
                       className={`cal-bar cat-${o.category.replace("/", "")} ${single ? "single" : ""} ${o.status !== "ongoing" ? "ended" : ""} ${selected?.id === o.id ? "selected" : ""}`}

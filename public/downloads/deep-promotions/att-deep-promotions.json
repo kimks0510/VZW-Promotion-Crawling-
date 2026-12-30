@@ -165,47 +165,37 @@
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 0.0,
      "creditTotal": 1200.0,
      "monthlyCredit": 33.33,
      "termMonths": 36,
-     "totalMonthly": 90.0,
-     "totalCostTerm": 3240.0,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 700.0,
-      "netDeltaTerm": 740.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
+     "planMonthly": null,
      "deviceMonthly": 7.51,
      "creditTotal": 930.0,
      "monthlyCredit": 25.83,
      "termMonths": 36,
-     "totalMonthly": 77.51,
-     "totalCostTerm": 2790.36,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 430.0,
-      "netDeltaTerm": 290.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
+     "planMonthly": null,
      "deviceMonthly": 19.45,
      "creditTotal": 500.0,
      "monthlyCredit": 13.89,
      "termMonths": 36,
-     "totalMonthly": 69.45,
-     "totalCostTerm": 2500.2,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -365,47 +355,37 @@
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 2.78,
      "creditTotal": 1200.0,
      "monthlyCredit": 33.33,
      "termMonths": 36,
-     "totalMonthly": 92.78,
-     "totalCostTerm": 3340.08,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 700.0,
-      "netDeltaTerm": 740.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
+     "planMonthly": null,
      "deviceMonthly": 10.29,
      "creditTotal": 930.0,
      "monthlyCredit": 25.83,
      "termMonths": 36,
-     "totalMonthly": 80.29,
-     "totalCostTerm": 2890.44,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 430.0,
-      "netDeltaTerm": 290.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
+     "planMonthly": null,
      "deviceMonthly": 22.23,
      "creditTotal": 500.0,
      "monthlyCredit": 13.89,
      "termMonths": 36,
-     "totalMonthly": 72.23,
-     "totalCostTerm": 2600.28,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -565,47 +545,37 @@
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 22.23,
      "creditTotal": 1200.0,
      "monthlyCredit": 33.33,
      "termMonths": 36,
-     "totalMonthly": 112.23,
-     "totalCostTerm": 4040.28,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 700.0,
-      "netDeltaTerm": 740.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
+     "planMonthly": null,
      "deviceMonthly": 29.73,
      "creditTotal": 930.0,
      "monthlyCredit": 25.83,
      "termMonths": 36,
-     "totalMonthly": 99.73,
-     "totalCostTerm": 3590.28,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 430.0,
-      "netDeltaTerm": 290.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
+     "planMonthly": null,
      "deviceMonthly": 41.67,
      "creditTotal": 500.0,
      "monthlyCredit": 13.89,
      "termMonths": 36,
-     "totalMonthly": 91.67,
-     "totalCostTerm": 3300.12,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -642,8 +612,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 560.52,
+     "monthly": 14.99
     },
     {
      "tier": 3,
@@ -651,8 +621,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 560.52,
+     "monthly": 14.99
     }
    ],
    "headlineCredit": null,
@@ -689,9 +659,7 @@
     "followUp",
     "headlineCredit(double-count-unresolved)",
     "lineActions.new_vs_aal",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "70106a1224519974",
@@ -711,8 +679,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -742,28 +710,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 14.99,
      "creditTotal": 560.52,
      "monthlyCredit": 15.57,
      "termMonths": 36,
-     "totalMonthly": 104.99,
-     "totalCostTerm": 3779.64,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 14.99,
+     "creditTotal": 560.52,
+     "monthlyCredit": 15.57,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -772,10 +754,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 14.99,
+     "creditTotal": 560.52,
+     "monthlyCredit": 15.57,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -815,8 +797,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 480.6,
+     "monthly": 19.99
     },
     {
      "tier": 3,
@@ -824,8 +806,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 480.6,
+     "monthly": 19.99
     }
    ],
    "headlineCredit": null,
@@ -862,9 +844,7 @@
     "followUp",
     "headlineCredit(double-count-unresolved)",
     "lineActions.new_vs_aal",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "2aa25b8449005ce1",
@@ -884,8 +864,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -915,28 +895,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 19.99,
      "creditTotal": 480.6,
      "monthlyCredit": 13.35,
      "termMonths": 36,
-     "totalMonthly": 109.99,
-     "totalCostTerm": 3959.64,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 19.99,
+     "creditTotal": 480.6,
+     "monthlyCredit": 13.35,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -945,10 +939,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 19.99,
+     "creditTotal": 480.6,
+     "monthlyCredit": 13.35,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -988,8 +982,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1200.24,
+     "monthly": 0.0
     },
     {
      "tier": 3,
@@ -997,8 +991,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1200.24,
+     "monthly": 0.0
     }
    ],
    "headlineCredit": null,
@@ -1035,9 +1029,7 @@
     "followUp",
     "headlineCredit(double-count-unresolved)",
     "lineActions.new_vs_aal",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "29c24159dcd5e8ae",
@@ -1057,8 +1049,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -1088,28 +1080,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 0.0,
      "creditTotal": 1200.24,
      "monthlyCredit": 33.34,
      "termMonths": 36,
-     "totalMonthly": 90.0,
-     "totalCostTerm": 3240.0,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 0.0,
+     "creditTotal": 1200.24,
+     "monthlyCredit": 33.34,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -1118,10 +1124,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 0.0,
+     "creditTotal": 1200.24,
+     "monthlyCredit": 33.34,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -1284,47 +1290,37 @@
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 5.56,
      "creditTotal": 1200.0,
      "monthlyCredit": 33.33,
      "termMonths": 36,
-     "totalMonthly": 95.56,
-     "totalCostTerm": 3440.16,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 700.0,
-      "netDeltaTerm": 740.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
+     "planMonthly": null,
      "deviceMonthly": 11.11,
      "creditTotal": 1000.0,
      "monthlyCredit": 27.78,
      "termMonths": 36,
-     "totalMonthly": 81.11,
-     "totalCostTerm": 2919.96,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 500.0,
-      "netDeltaTerm": 220.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
+     "planMonthly": null,
      "deviceMonthly": 25.0,
      "creditTotal": 500.0,
      "monthlyCredit": 13.89,
      "termMonths": 36,
-     "totalMonthly": 75.0,
-     "totalCostTerm": 2700.0,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -1478,47 +1474,37 @@
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 0.0,
      "creditTotal": 700.2,
      "monthlyCredit": 19.45,
      "termMonths": 36,
-     "totalMonthly": 90.0,
-     "totalCostTerm": 3240.0,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 0.0,
-      "netDeltaTerm": 1440.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
+     "planMonthly": null,
      "deviceMonthly": 0.0,
      "creditTotal": 700.2,
      "monthlyCredit": 19.45,
      "termMonths": 36,
-     "totalMonthly": 70.0,
-     "totalCostTerm": 2520.0,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 0.0,
-      "netDeltaTerm": 720.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
+     "planMonthly": null,
      "deviceMonthly": 0.0,
      "creditTotal": 700.2,
      "monthlyCredit": 19.45,
      "termMonths": 36,
-     "totalMonthly": 50.0,
-     "totalCostTerm": 1800.0,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -1678,47 +1664,37 @@
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 0.0,
      "creditTotal": 1900.0,
      "monthlyCredit": 52.78,
      "termMonths": 36,
-     "totalMonthly": 90.0,
-     "totalCostTerm": 3240.0,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 1400.0,
-      "netDeltaTerm": 40.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
+     "planMonthly": null,
      "deviceMonthly": 25.0,
      "creditTotal": 1000.0,
      "monthlyCredit": 27.78,
      "termMonths": 36,
-     "totalMonthly": 95.0,
-     "totalCostTerm": 3420.0,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 500.0,
-      "netDeltaTerm": 220.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
+     "planMonthly": null,
      "deviceMonthly": 38.89,
      "creditTotal": 500.0,
      "monthlyCredit": 13.89,
      "termMonths": 36,
-     "totalMonthly": 88.89,
-     "totalCostTerm": 3200.04,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -1878,47 +1854,37 @@
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 5.56,
      "creditTotal": 1900.0,
      "monthlyCredit": 52.78,
      "termMonths": 36,
-     "totalMonthly": 95.56,
-     "totalCostTerm": 3440.16,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 1400.0,
-      "netDeltaTerm": 40.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
+     "planMonthly": null,
      "deviceMonthly": 30.56,
      "creditTotal": 1000.0,
      "monthlyCredit": 27.78,
      "termMonths": 36,
-     "totalMonthly": 100.56,
-     "totalCostTerm": 3620.16,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 500.0,
-      "netDeltaTerm": 220.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
+     "planMonthly": null,
      "deviceMonthly": 44.45,
      "creditTotal": 500.0,
      "monthlyCredit": 13.89,
      "termMonths": 36,
-     "totalMonthly": 94.45,
-     "totalCostTerm": 3400.2,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -2077,47 +2043,37 @@
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 0.0,
      "creditTotal": 1000.08,
      "monthlyCredit": 27.78,
      "termMonths": 36,
-     "totalMonthly": 90.0,
-     "totalCostTerm": 3240.0,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 500.08,
-      "netDeltaTerm": 939.92
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
+     "planMonthly": null,
      "deviceMonthly": 0.0,
      "creditTotal": 1000.0,
      "monthlyCredit": 27.78,
      "termMonths": 36,
-     "totalMonthly": 70.0,
-     "totalCostTerm": 2520.0,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 500.0,
-      "netDeltaTerm": 220.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
+     "planMonthly": null,
      "deviceMonthly": 13.89,
      "creditTotal": 500.0,
      "monthlyCredit": 13.89,
      "termMonths": 36,
-     "totalMonthly": 63.89,
-     "totalCostTerm": 2300.04,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -2154,8 +2110,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1199.88,
+     "monthly": 5.56
     },
     {
      "tier": 3,
@@ -2163,8 +2119,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1199.88,
+     "monthly": 5.56
     }
    ],
    "headlineCredit": 1199.88,
@@ -2199,9 +2155,7 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "8cd7d1fc62aa48fd",
@@ -2221,8 +2175,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -2252,28 +2206,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 5.56,
      "creditTotal": 1199.88,
      "monthlyCredit": 33.33,
      "termMonths": 36,
-     "totalMonthly": 95.56,
-     "totalCostTerm": 3440.16,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 5.56,
+     "creditTotal": 1199.88,
+     "monthlyCredit": 33.33,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -2282,10 +2250,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 5.56,
+     "creditTotal": 1199.88,
+     "monthlyCredit": 33.33,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -2448,47 +2416,37 @@
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 0.0,
      "creditTotal": 1150.0,
      "monthlyCredit": 31.94,
      "termMonths": 36,
-     "totalMonthly": 90.0,
-     "totalCostTerm": 3240.0,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 650.0,
-      "netDeltaTerm": 790.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
+     "planMonthly": null,
      "deviceMonthly": 0.01,
      "creditTotal": 1150.0,
      "monthlyCredit": 31.94,
      "termMonths": 36,
-     "totalMonthly": 70.01,
-     "totalCostTerm": 2520.36,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 650.0,
-      "netDeltaTerm": 70.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
+     "planMonthly": null,
      "deviceMonthly": 18.06,
      "creditTotal": 500.0,
      "monthlyCredit": 13.89,
      "termMonths": 36,
-     "totalMonthly": 68.06,
-     "totalCostTerm": 2450.16,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -2648,47 +2606,37 @@
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 0.0,
      "creditTotal": 1350.0,
      "monthlyCredit": 37.5,
      "termMonths": 36,
-     "totalMonthly": 90.0,
-     "totalCostTerm": 3240.0,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 850.0,
-      "netDeltaTerm": 590.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
+     "planMonthly": null,
      "deviceMonthly": 0.0,
      "creditTotal": 1350.0,
      "monthlyCredit": 37.5,
      "termMonths": 36,
-     "totalMonthly": 70.0,
-     "totalCostTerm": 2520.0,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 850.0,
-      "netDeltaTerm": -130.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
+     "planMonthly": null,
      "deviceMonthly": 23.61,
      "creditTotal": 500.0,
      "monthlyCredit": 13.89,
      "termMonths": 36,
-     "totalMonthly": 73.61,
-     "totalCostTerm": 2649.96,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -2842,47 +2790,37 @@
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 0.0,
      "creditTotal": 940.32,
      "monthlyCredit": 26.12,
      "termMonths": 36,
-     "totalMonthly": 90.0,
-     "totalCostTerm": 3240.0,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 0.0,
-      "netDeltaTerm": 1440.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
+     "planMonthly": null,
      "deviceMonthly": 0.0,
      "creditTotal": 940.32,
      "monthlyCredit": 26.12,
      "termMonths": 36,
-     "totalMonthly": 70.0,
-     "totalCostTerm": 2520.0,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 0.0,
-      "netDeltaTerm": 720.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
+     "planMonthly": null,
      "deviceMonthly": 0.0,
      "creditTotal": 940.32,
      "monthlyCredit": 26.12,
      "termMonths": 36,
-     "totalMonthly": 50.0,
-     "totalCostTerm": 1800.0,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -3037,47 +2975,37 @@
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 8.99,
      "creditTotal": 301.68,
      "monthlyCredit": 8.38,
      "termMonths": 36,
-     "totalMonthly": 98.99,
-     "totalCostTerm": 3563.64,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 0.0,
-      "netDeltaTerm": 1440.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
+     "planMonthly": null,
      "deviceMonthly": 8.99,
      "creditTotal": 301.68,
      "monthlyCredit": 8.38,
      "termMonths": 36,
-     "totalMonthly": 78.99,
-     "totalCostTerm": 2843.64,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 0.0,
-      "netDeltaTerm": 720.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
+     "planMonthly": null,
      "deviceMonthly": 8.99,
      "creditTotal": 301.68,
      "monthlyCredit": 8.38,
      "termMonths": 36,
-     "totalMonthly": 58.99,
-     "totalCostTerm": 2123.64,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -3114,8 +3042,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1150.2,
+     "monthly": 0.0
     },
     {
      "tier": 3,
@@ -3123,8 +3051,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1150.2,
+     "monthly": 0.0
     }
    ],
    "headlineCredit": 1150.2,
@@ -3159,9 +3087,7 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "e8f5c65ade206f3d",
@@ -3181,8 +3107,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -3212,28 +3138,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 0.0,
      "creditTotal": 1150.2,
      "monthlyCredit": 31.95,
      "termMonths": 36,
-     "totalMonthly": 90.0,
-     "totalCostTerm": 3240.0,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 0.0,
+     "creditTotal": 1150.2,
+     "monthlyCredit": 31.95,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -3242,10 +3182,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 0.0,
+     "creditTotal": 1150.2,
+     "monthlyCredit": 31.95,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -3285,8 +3225,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 314.64,
+     "monthly": 5.99
     },
     {
      "tier": 3,
@@ -3294,8 +3234,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 314.64,
+     "monthly": 5.99
     }
    ],
    "headlineCredit": null,
@@ -3332,9 +3272,7 @@
     "followUp",
     "headlineCredit(double-count-unresolved)",
     "lineActions.new_vs_aal",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "61322a1dfdb32a00",
@@ -3354,8 +3292,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -3385,28 +3323,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 5.99,
      "creditTotal": 314.64,
      "monthlyCredit": 8.74,
      "termMonths": 36,
-     "totalMonthly": 95.99,
-     "totalCostTerm": 3455.64,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 5.99,
+     "creditTotal": 314.64,
+     "monthlyCredit": 8.74,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -3415,10 +3367,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 5.99,
+     "creditTotal": 314.64,
+     "monthlyCredit": 8.74,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -3458,8 +3410,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 263.16,
+     "monthly": 0.0
     },
     {
      "tier": 3,
@@ -3467,8 +3419,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 263.16,
+     "monthly": 0.0
     }
    ],
    "headlineCredit": 263.16,
@@ -3503,9 +3455,7 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "22ce4ec4b7a36d05",
@@ -3525,8 +3475,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -3556,28 +3506,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 0.0,
      "creditTotal": 263.16,
      "monthlyCredit": 7.31,
      "termMonths": 36,
-     "totalMonthly": 90.0,
-     "totalCostTerm": 3240.0,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 0.0,
+     "creditTotal": 263.16,
+     "monthlyCredit": 7.31,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -3586,10 +3550,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 0.0,
+     "creditTotal": 263.16,
+     "monthlyCredit": 7.31,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -3752,47 +3716,37 @@
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 0.0,
      "creditTotal": 1320.0,
      "monthlyCredit": 36.67,
      "termMonths": 36,
-     "totalMonthly": 90.0,
-     "totalCostTerm": 3240.0,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 820.0,
-      "netDeltaTerm": 620.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
+     "planMonthly": null,
      "deviceMonthly": 0.0,
      "creditTotal": 1320.0,
      "monthlyCredit": 36.67,
      "termMonths": 36,
-     "totalMonthly": 70.0,
-     "totalCostTerm": 2520.0,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 820.0,
-      "netDeltaTerm": -100.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
+     "planMonthly": null,
      "deviceMonthly": 22.78,
      "creditTotal": 500.0,
      "monthlyCredit": 13.89,
      "termMonths": 36,
-     "totalMonthly": 72.78,
-     "totalCostTerm": 2620.08,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -3829,8 +3783,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 314.64,
+     "monthly": 5.99
     },
     {
      "tier": 3,
@@ -3838,8 +3792,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 314.64,
+     "monthly": 5.99
     }
    ],
    "headlineCredit": null,
@@ -3877,9 +3831,7 @@
     "followUp",
     "headlineCredit(double-count-unresolved)",
     "lineActions.new_vs_aal",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "cf92426b79e8675f",
@@ -3899,8 +3851,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -3930,28 +3882,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 5.99,
      "creditTotal": 314.64,
      "monthlyCredit": 8.74,
      "termMonths": 36,
-     "totalMonthly": 95.99,
-     "totalCostTerm": 3455.64,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 5.99,
+     "creditTotal": 314.64,
+     "monthlyCredit": 8.74,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -3960,10 +3926,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 5.99,
+     "creditTotal": 314.64,
+     "monthlyCredit": 8.74,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -4003,8 +3969,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 269.99,
+     "monthly": 0.0
     },
     {
      "tier": 3,
@@ -4012,8 +3978,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 269.99,
+     "monthly": 0.0
     }
    ],
    "headlineCredit": 269.99,
@@ -4049,9 +4015,7 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "95b153ad1428bee6",
@@ -4071,8 +4035,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -4102,28 +4066,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 0.0,
      "creditTotal": 269.99,
      "monthlyCredit": 7.5,
      "termMonths": 36,
-     "totalMonthly": 90.0,
-     "totalCostTerm": 3240.0,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 0.0,
+     "creditTotal": 269.99,
+     "monthlyCredit": 7.5,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -4132,10 +4110,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 0.0,
+     "creditTotal": 269.99,
+     "monthlyCredit": 7.5,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -4175,8 +4153,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 382.35,
+     "monthly": 2.99
     },
     {
      "tier": 3,
@@ -4184,8 +4162,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 382.35,
+     "monthly": 2.99
     }
    ],
    "headlineCredit": 382.35,
@@ -4221,9 +4199,7 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "159b1ee3a44a1bc9",
@@ -4243,8 +4219,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -4274,28 +4250,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 2.99,
      "creditTotal": 382.35,
      "monthlyCredit": 10.62,
      "termMonths": 36,
-     "totalMonthly": 92.99,
-     "totalCostTerm": 3347.64,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 2.99,
+     "creditTotal": 382.35,
+     "monthlyCredit": 10.62,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -4304,10 +4294,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 2.99,
+     "creditTotal": 382.35,
+     "monthlyCredit": 10.62,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -4347,8 +4337,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 384.35,
+     "monthly": 5.99
     },
     {
      "tier": 3,
@@ -4356,8 +4346,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 384.35,
+     "monthly": 5.99
     }
    ],
    "headlineCredit": 384.35,
@@ -4393,9 +4383,7 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "e5bedd27f431d7dc",
@@ -4415,8 +4403,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -4446,28 +4434,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 5.99,
      "creditTotal": 384.35,
      "monthlyCredit": 10.68,
      "termMonths": 36,
-     "totalMonthly": 95.99,
-     "totalCostTerm": 3455.64,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 5.99,
+     "creditTotal": 384.35,
+     "monthlyCredit": 10.68,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -4476,10 +4478,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 5.99,
+     "creditTotal": 384.35,
+     "monthlyCredit": 10.68,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -4510,8 +4512,8 @@
      "planNames": [
       "AT&T Premium 2.0"
      ],
-     "credit": 0.0,
-     "monthly": 33.34
+     "credit": 1199.99,
+     "monthly": 0.0
     },
     {
      "tier": 2,
@@ -4519,8 +4521,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1000.0,
+     "monthly": 5.56
     },
     {
      "tier": 3,
@@ -4528,12 +4530,12 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 500.0,
+     "monthly": 19.44
     }
    ],
-   "headlineCredit": 0.0,
-   "headlineMonthly": 33.34,
+   "headlineCredit": 1199.99,
+   "headlineMonthly": 0.0,
    "retail": 1199.99,
    "termMonths": 36,
    "tradeIn": {
@@ -4566,8 +4568,6 @@
     "followUp",
     "lineActions.new_vs_aal",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
     "tradeIn.generationTiers"
    ],
    "legacy": {
@@ -4580,7 +4580,11 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
-    "tierCredits": null,
+    "tierCredits": {
+     "low": 500.0,
+     "high": 1199.99,
+     "mid": 1000.0
+    },
     "retailSource": null,
     "siblingOf": null,
     "detailScreenshot": null,
@@ -4588,8 +4592,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -4619,28 +4623,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
-     "deviceMonthly": 33.34,
-     "creditTotal": 0.0,
-     "monthlyCredit": 0.0,
+     "planMonthly": null,
+     "deviceMonthly": 0.0,
+     "creditTotal": 1199.99,
+     "monthlyCredit": 33.33,
      "termMonths": 36,
-     "totalMonthly": 123.34,
-     "totalCostTerm": 4440.24,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 5.56,
+     "creditTotal": 1000.0,
+     "monthlyCredit": 27.78,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -4649,10 +4667,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 19.44,
+     "creditTotal": 500.0,
+     "monthlyCredit": 13.89,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -4692,8 +4710,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 0.0,
+     "monthly": 16.67
     },
     {
      "tier": 3,
@@ -4701,8 +4719,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 0.0,
+     "monthly": 16.67
     }
    ],
    "headlineCredit": 0.0,
@@ -4738,9 +4756,7 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "53d9d7f46107f32a",
@@ -4760,8 +4776,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -4791,28 +4807,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 16.67,
      "creditTotal": 0.0,
      "monthlyCredit": 0.0,
      "termMonths": 36,
-     "totalMonthly": 106.67,
-     "totalCostTerm": 3840.12,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 16.67,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -4821,10 +4851,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 16.67,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -4864,8 +4894,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 0.0,
+     "monthly": 18.06
     },
     {
      "tier": 3,
@@ -4873,8 +4903,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 0.0,
+     "monthly": 18.06
     }
    ],
    "headlineCredit": 0.0,
@@ -4910,9 +4940,7 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "f852aec965ae3038",
@@ -4932,8 +4960,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -4963,28 +4991,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 18.06,
      "creditTotal": 0.0,
      "monthlyCredit": 0.0,
      "termMonths": 36,
-     "totalMonthly": 108.06,
-     "totalCostTerm": 3890.16,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 18.06,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -4993,10 +5035,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 18.06,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -5036,8 +5078,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 0.0,
+     "monthly": 36.12
     },
     {
      "tier": 3,
@@ -5045,8 +5087,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 0.0,
+     "monthly": 36.12
     }
    ],
    "headlineCredit": 0.0,
@@ -5082,9 +5124,7 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "282244f0eaf661b4",
@@ -5104,8 +5144,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -5135,28 +5175,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 36.12,
      "creditTotal": 0.0,
      "monthlyCredit": 0.0,
      "termMonths": 36,
-     "totalMonthly": 126.12,
-     "totalCostTerm": 4540.32,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 36.12,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -5165,10 +5219,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 36.12,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -5208,8 +5262,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 0.0,
+     "monthly": 55.56
     },
     {
      "tier": 3,
@@ -5217,8 +5271,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 0.0,
+     "monthly": 55.56
     }
    ],
    "headlineCredit": 0.0,
@@ -5254,9 +5308,7 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "38421c4470796932",
@@ -5276,8 +5328,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -5307,28 +5359,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 55.56,
      "creditTotal": 0.0,
      "monthlyCredit": 0.0,
      "termMonths": 36,
-     "totalMonthly": 145.56,
-     "totalCostTerm": 5240.16,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 55.56,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -5337,10 +5403,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 55.56,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -5380,8 +5446,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 699.99,
+     "monthly": 0.0
     },
     {
      "tier": 3,
@@ -5389,8 +5455,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 699.99,
+     "monthly": 0.0
     }
    ],
    "headlineCredit": 699.99,
@@ -5426,9 +5492,7 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "32b1ce5817f35ec6",
@@ -5448,8 +5512,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -5479,28 +5543,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 0.0,
      "creditTotal": 699.99,
      "monthlyCredit": 19.44,
      "termMonths": 36,
-     "totalMonthly": 90.0,
-     "totalCostTerm": 3240.0,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 0.0,
+     "creditTotal": 699.99,
+     "monthlyCredit": 19.44,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -5509,10 +5587,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 0.0,
+     "creditTotal": 699.99,
+     "monthlyCredit": 19.44,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -5543,8 +5621,8 @@
      "planNames": [
       "AT&T Premium 2.0"
      ],
-     "credit": 0.0,
-     "monthly": 25.84
+     "credit": 929.99,
+     "monthly": 0.0
     },
     {
      "tier": 2,
@@ -5552,8 +5630,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 929.99,
+     "monthly": 0.0
     },
     {
      "tier": 3,
@@ -5561,12 +5639,12 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 500.0,
+     "monthly": 11.94
     }
    ],
-   "headlineCredit": 0.0,
-   "headlineMonthly": 25.84,
+   "headlineCredit": 929.99,
+   "headlineMonthly": 0.0,
    "retail": 929.99,
    "termMonths": 36,
    "tradeIn": {
@@ -5599,8 +5677,6 @@
     "followUp",
     "lineActions.new_vs_aal",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
     "tradeIn.generationTiers"
    ],
    "legacy": {
@@ -5613,7 +5689,11 @@
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
-    "tierCredits": null,
+    "tierCredits": {
+     "mid": 929.99,
+     "low": 500.0,
+     "high": 929.99
+    },
     "retailSource": null,
     "siblingOf": null,
     "detailScreenshot": null,
@@ -5621,8 +5701,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -5652,28 +5732,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
-     "deviceMonthly": 25.84,
-     "creditTotal": 0.0,
-     "monthlyCredit": 0.0,
+     "planMonthly": null,
+     "deviceMonthly": 0.0,
+     "creditTotal": 929.99,
+     "monthlyCredit": 25.83,
      "termMonths": 36,
-     "totalMonthly": 115.84,
-     "totalCostTerm": 4170.24,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 0.0,
+     "creditTotal": 929.99,
+     "monthlyCredit": 25.83,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -5682,10 +5776,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 11.94,
+     "creditTotal": 500.0,
+     "monthlyCredit": 13.89,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -5725,8 +5819,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1099.99,
+     "monthly": 0.0
     },
     {
      "tier": 3,
@@ -5734,8 +5828,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1099.99,
+     "monthly": 0.0
     }
    ],
    "headlineCredit": 1099.99,
@@ -5771,9 +5865,7 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "f54cc666315e4af8",
@@ -5793,8 +5885,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -5824,28 +5916,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 0.0,
      "creditTotal": 1099.99,
      "monthlyCredit": 30.56,
      "termMonths": 36,
-     "totalMonthly": 90.0,
-     "totalCostTerm": 3240.0,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 0.0,
+     "creditTotal": 1099.99,
+     "monthlyCredit": 30.56,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -5854,10 +5960,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 0.0,
+     "creditTotal": 1099.99,
+     "monthlyCredit": 30.56,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -5897,8 +6003,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 0.0,
+     "monthly": 23.06
     },
     {
      "tier": 3,
@@ -5906,8 +6012,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 0.0,
+     "monthly": 23.06
     }
    ],
    "headlineCredit": 0.0,
@@ -5943,9 +6049,7 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "4affb56e0ba61cdc",
@@ -5965,8 +6069,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -5996,28 +6100,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 23.06,
      "creditTotal": 0.0,
      "monthlyCredit": 0.0,
      "termMonths": 36,
-     "totalMonthly": 113.06,
-     "totalCostTerm": 4070.16,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 23.06,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -6026,10 +6144,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 23.06,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -6069,8 +6187,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 0.0,
+     "monthly": 34.73
     },
     {
      "tier": 3,
@@ -6078,8 +6196,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 0.0,
+     "monthly": 34.73
     }
    ],
    "headlineCredit": 0.0,
@@ -6115,9 +6233,7 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "1e64a95e004e703c",
@@ -6137,8 +6253,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -6168,28 +6284,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 34.73,
      "creditTotal": 0.0,
      "monthlyCredit": 0.0,
      "termMonths": 36,
-     "totalMonthly": 124.73,
-     "totalCostTerm": 4490.28,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 34.73,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -6198,10 +6328,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 34.73,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -6241,8 +6371,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 0.0,
+     "monthly": 29.17
     },
     {
      "tier": 3,
@@ -6250,8 +6380,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 0.0,
+     "monthly": 29.17
     }
    ],
    "headlineCredit": 0.0,
@@ -6287,9 +6417,7 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge",
-    "planTiers.low",
-    "planTiers.mid"
+    "lineCharge"
    ],
    "legacy": {
     "offerId": "2fa1ebed66cf80e7",
@@ -6309,8 +6437,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -6340,28 +6468,42 @@
      "status": "current",
      "requirement": "Eligible unlimited plan",
      "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
     }
    ],
    "planEconomics": [
     {
      "label": "High",
      "planName": "AT&T Premium 2.0",
-     "planMonthly": 90,
+     "planMonthly": null,
      "deviceMonthly": 29.17,
      "creditTotal": 0.0,
      "monthlyCredit": 0.0,
      "termMonths": 36,
-     "totalMonthly": 119.17,
-     "totalCostTerm": 4290.12,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
-     "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 29.17,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -6370,10 +6512,10 @@
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
-     "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "planMonthly": null,
+     "deviceMonthly": 29.17,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
