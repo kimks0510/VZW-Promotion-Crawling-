@@ -4504,11 +4504,11 @@
       "date": "2026-12-30",
       "source": "public/data/att-snapshot.json",
       "quality": "Direct automated AT&T collection",
-      "trackedOffers": 17,
+      "trackedOffers": 19,
       "maxCredit": 1900.08,
-      "freeOffers": 9,
+      "freeOffers": 10,
       "mechanics": {
-        "EIP": 7,
+        "EIP": 9,
         "Trade-in": 10,
         "BYOD+": 0
       },
@@ -4524,11 +4524,11 @@
           "free": 1
         },
         "Google": {
-          "offers": 4,
-          "free": 3
+          "offers": 5,
+          "free": 4
         },
         "Motorola": {
-          "offers": 3,
+          "offers": 4,
           "free": 2
         },
         "Samsung": {
@@ -4570,9 +4570,9 @@
     {
       "metric": "Tracked offers",
       "from": 17,
-      "to": 17,
+      "to": 19,
       "unit": "count",
-      "interpretation": "Tracked offer count moved from 17 to 17."
+      "interpretation": "Tracked offer count moved from 17 to 19."
     }
   ]
 }

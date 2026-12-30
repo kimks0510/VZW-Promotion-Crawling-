@@ -6,7 +6,7 @@
   "market": "US",
   "verification": "public sources only; no login / no personal info; unknown fields are null + unknownFields (미확인)",
   "counting": "entity: one record per promotionId; queryModels lists every attached model (bundles count once)",
-  "byModelRecords": 677
+  "byModelRecords": 682
  },
  "promotions": [
   {
@@ -2365,39 +2365,39 @@
     "modelCount": 41,
     "byModelRecordIds": [
      "verizon-dev21410625-promo4403843",
+     "verizon-dev21410629-promo4403843",
      "verizon-dev20120031-promo4403843",
      "verizon-dev21410546-promo4403843",
+     "verizon-dev21410631-promo4403843",
      "verizon-dev21410627-promo4403843",
-     "verizon-dev21410629-promo4403843",
      "verizon-dev21412432-promo4403843",
-     "verizon-dev20120030-promo4403843",
      "verizon-dev20120028-promo4403843",
      "verizon-dev21412383-promo4403843",
      "verizon-dev21413865-promo4403843",
      "verizon-dev21412898-promo4403843",
-     "verizon-dev21410631-promo4403843",
+     "verizon-dev20120030-promo4403843",
      "verizon-dev21413823-promo4403843",
      "verizon-dev21411858-promo4403843",
+     "verizon-dev21412513-promo4403843",
      "verizon-dev20720077-promo4403843",
      "verizon-dev21412703-promo4403843",
-     "verizon-dev21412704-promo4403843",
      "verizon-dev21413866-promo4403843",
+     "verizon-dev21412704-promo4403843",
      "verizon-dev21412244-promo4403843",
      "verizon-dev21413279-promo4403843",
-     "verizon-dev21412513-promo4403843",
      "verizon-dev21413821-promo4403843",
-     "verizon-dev21412246-promo4403843",
      "verizon-dev21412875-promo4403843",
      "verizon-dev21412702-promo4403843",
      "verizon-dev21413864-promo4403843",
      "verizon-dev21412242-promo4403843",
+     "verizon-dev21412246-promo4403843",
      "verizon-dev21412512-promo4403843",
      "verizon-dev21413882-promo4403843",
      "verizon-dev21412384-promo4403843",
      "verizon-dev20760018-promo4403843",
-     "verizon-dev21412876-promo4403843",
-     "verizon-dev21412782-promo4403843",
      "verizon-dev21412397-promo4403843",
+     "verizon-dev21412782-promo4403843",
+     "verizon-dev21412876-promo4403843",
      "verizon-dev21414894-promo4403843",
      "verizon-dev21412874-promo4403843",
      "verizon-dev21412897-promo4403843",
@@ -2414,6 +2414,12 @@
       "retail": 415.99
      },
      {
+      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
+      "credit": 379.99,
+      "monthly": 0,
+      "retail": 379.99
+     },
+     {
       "model": "Apple iPhone 13 Pro (Certified Pre-Owned)",
       "credit": 362.99,
       "monthly": 0,
@@ -2421,9 +2427,15 @@
      },
      {
       "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
-      "credit": 273.99,
+      "credit": 281.99,
       "monthly": 0,
-      "retail": 273.99
+      "retail": 281.99
+     },
+     {
+      "model": "Galaxy S23 (Certified Pre-Owned)",
+      "credit": 266.99,
+      "monthly": 0,
+      "retail": 266.99
      },
      {
       "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
@@ -2432,22 +2444,10 @@
       "retail": 116.99
      },
      {
-      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
-      "credit": 420.99,
-      "monthly": 0,
-      "retail": 420.99
-     },
-     {
       "model": "Galaxy S23+ (Certified Pre-Owned)",
       "credit": 250.99,
       "monthly": 0,
       "retail": 250.99
-     },
-     {
-      "model": "Apple iPhone 13 mini (Certified Pre-Owned)",
-      "credit": 213.99,
-      "monthly": 0,
-      "retail": 213.99
      },
      {
       "model": "Apple iPhone 13 (Certified Pre-Owned)",
@@ -2463,9 +2463,9 @@
      },
      {
       "model": "Galaxy S25 (Certified Pre-Owned)",
-      "credit": 417.99,
+      "credit": 436.99,
       "monthly": 0,
-      "retail": 417.99
+      "retail": 436.99
      },
      {
       "model": "Google Pixel 8 (Certified Pre-Owned)",
@@ -2474,10 +2474,10 @@
       "retail": 206.99
      },
      {
-      "model": "Galaxy S23 (Certified Pre-Owned)",
-      "credit": 259.99,
+      "model": "Apple iPhone 13 mini (Certified Pre-Owned)",
+      "credit": 213.99,
       "monthly": 0,
-      "retail": 259.99
+      "retail": 213.99
      },
      {
       "model": "Apple iPhone 15 (Certified Pre-Owned)",
@@ -2492,6 +2492,12 @@
       "retail": 396.99
      },
      {
+      "model": "Galaxy S23 FE (Certified Pre-Owned)",
+      "credit": 239.99,
+      "monthly": 0,
+      "retail": 239.99
+     },
+     {
       "model": "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
       "credit": 418.99,
       "monthly": 0,
@@ -2499,21 +2505,21 @@
      },
      {
       "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
-      "credit": 760.99,
+      "credit": 740.99,
       "monthly": 0,
-      "retail": 760.99
-     },
-     {
-      "model": "Apple iPhone 16 Pro (Certified Pre-Owned)",
-      "credit": 590.99,
-      "monthly": 0,
-      "retail": 590.99
+      "retail": 740.99
      },
      {
       "model": "Galaxy S25+ (Certified Pre-Owned)",
       "credit": 504.99,
       "monthly": 0,
       "retail": 504.99
+     },
+     {
+      "model": "Apple iPhone 16 Pro (Certified Pre-Owned)",
+      "credit": 590.99,
+      "monthly": 0,
+      "retail": 590.99
      },
      {
       "model": "Apple iPhone 15 Pro Max (Certified Pre-Owned)",
@@ -2523,27 +2529,15 @@
      },
      {
       "model": "Google Pixel 9 (Certified Pre-Owned)",
-      "credit": 359.99,
+      "credit": 379.99,
       "monthly": 0,
-      "retail": 359.99
-     },
-     {
-      "model": "Galaxy S23 FE (Certified Pre-Owned)",
-      "credit": 215.99,
-      "monthly": 0,
-      "retail": 215.99
+      "retail": 379.99
      },
      {
       "model": "Galaxy Z Flip6 (Certified Pre-Owned)",
       "credit": 369.99,
       "monthly": 0,
       "retail": 369.99
-     },
-     {
-      "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
-      "credit": 382.99,
-      "monthly": 0,
-      "retail": 382.99
      },
      {
       "model": "Google Pixel 8 Pro (Certified Pre-Owned)",
@@ -2570,6 +2564,12 @@
       "retail": 484.99
      },
      {
+      "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
+      "credit": 382.99,
+      "monthly": 0,
+      "retail": 382.99
+     },
+     {
       "model": "Galaxy S24+ (Certified Pre-Owned)",
       "credit": 349.99,
       "monthly": 0,
@@ -2594,22 +2594,22 @@
       "retail": 195.99
      },
      {
+      "model": "Galaxy S24 FE (Certified Pre-Owned)",
+      "credit": 259.99,
+      "monthly": 0,
+      "retail": 259.99
+     },
+     {
+      "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
+      "credit": 716.99,
+      "monthly": 0,
+      "retail": 716.99
+     },
+     {
       "model": "Google Pixel 9 Pro (Certified Pre-Owned)",
       "credit": 419.99,
       "monthly": 0,
       "retail": 419.99
-     },
-     {
-      "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
-      "credit": 515.99,
-      "monthly": 0,
-      "retail": 515.99
-     },
-     {
-      "model": "Galaxy S24 FE (Certified Pre-Owned)",
-      "credit": 279.99,
-      "monthly": 0,
-      "retail": 279.99
      },
      {
       "model": "Google Pixel 9a (Certified Pre-Owned)",
@@ -2649,9 +2649,9 @@
      },
      {
       "model": "Galaxy A36 5G (Certified Pre-Owned)",
-      "credit": 226.99,
+      "credit": 215.99,
       "monthly": 0,
-      "retail": 226.99
+      "retail": 215.99
      }
     ]
    },
@@ -6680,8 +6680,8 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": 420.0,
-     "monthly": 1.94
+     "credit": null,
+     "monthly": null
     }
    ],
    "headlineCredit": 490,
@@ -6704,8 +6704,7 @@
     "promoType=BIC",
     "campaignIds=['123790']",
     "sedOfferId=494166",
-    "isPortInRestricted=False",
-    "UPG Low via getSeoDetails EUP preselect rotation sibling"
+    "isPortInRestricted=False"
    ],
    "source": {
     "type": "public_grid",
@@ -6719,13 +6718,14 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge"
+    "lineCharge",
+    "planTiers.low(entity-ineligible-sibling-unknown)"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "filled"
+     "low": "ineligible"
     },
     "promotionId": "promo4406354",
     "promoType": "BIC",
@@ -6805,12 +6805,7 @@
      "termMonths": 36,
      "totalMonthly": 95,
      "totalCostTerm": 3420,
-     "vsLow": {
-      "planDeltaMonthly": 30,
-      "planDeltaTerm": 1080,
-      "creditGain": 70.0,
-      "netDeltaTerm": 1010.0
-     }
+     "vsLow": null
     },
     {
      "label": "Mid",
@@ -6822,23 +6817,18 @@
      "termMonths": 36,
      "totalMonthly": 80,
      "totalCostTerm": 2880,
-     "vsLow": {
-      "planDeltaMonthly": 15,
-      "planDeltaTerm": 540,
-      "creditGain": 70.0,
-      "netDeltaTerm": 470.0
-     }
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
-     "deviceMonthly": 1.94,
-     "creditTotal": 420.0,
-     "monthlyCredit": 11.67,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 66.94,
-     "totalCostTerm": 2409.84,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -10959,6 +10949,7 @@
     "Galaxy Z Fold7",
     "Galaxy Z Fold8",
     "Galaxy Z Fold8 Ultra",
+    "Google Pixel 10",
     "Google Pixel 10 Pro",
     "Google Pixel 10 Pro XL",
     "Google Pixel 10a",
@@ -10991,7 +10982,7 @@
     "Motorola razr+ 2026",
     "Orbic Trophy 5G"
    ],
-   "headlineModel": "Smartwatch (외 73개 모델 공통)",
+   "headlineModel": "Smartwatch (외 74개 모델 공통)",
    "benefitModel": "Smartwatch",
    "benefitType": "discount",
    "category": "ETC",
@@ -11055,7 +11046,7 @@
     "sedOfferId=487298",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 74 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 75 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -11097,7 +11088,7 @@
     "canonicalUrl": "smartphones/samsung-galaxy-z-fold8-ultra/",
     "sorId": "SMF976UZVV",
     "defaultSkuId": "sku6049270",
-    "modelCount": 74,
+    "modelCount": 75,
     "byModelRecordIds": [
      "verizon-dev21415482-promo4404686",
      "verizon-dev21416287-promo4404686",
@@ -11120,6 +11111,7 @@
      "verizon-dev21414993-promo4404686",
      "verizon-dev21414171-promo4404686",
      "verizon-dev21412290-promo4404686",
+     "verizon-dev21410631-promo4404686",
      "verizon-dev21412944-promo4404686",
      "verizon-dev21413074-promo4404686",
      "verizon-dev21410277-promo4404686",
@@ -11137,6 +11129,7 @@
      "verizon-dev18400342-promo4404686",
      "verizon-dev21412412-promo4404686",
      "verizon-dev21411752-promo4404686",
+     "verizon-dev21413277-promo4404686",
      "verizon-dev21412394-promo4404686",
      "verizon-dev21411188-promo4404686",
      "verizon-dev21413272-promo4404686",
@@ -11151,10 +11144,9 @@
      "verizon-dev21412383-promo4404686",
      "verizon-dev21413865-promo4404686",
      "verizon-dev21412898-promo4404686",
-     "verizon-dev21410631-promo4404686",
+     "verizon-dev21412513-promo4404686",
      "verizon-dev21413866-promo4404686",
      "verizon-dev21413279-promo4404686",
-     "verizon-dev21412513-promo4404686",
      "verizon-dev21413821-promo4404686",
      "verizon-dev21412875-promo4404686",
      "verizon-dev21413864-promo4404686",
@@ -11162,8 +11154,8 @@
      "verizon-dev21413882-promo4404686",
      "verizon-dev21412384-promo4404686",
      "verizon-dev20760018-promo4404686",
-     "verizon-dev21412876-promo4404686",
      "verizon-dev21412397-promo4404686",
+     "verizon-dev21412876-promo4404686",
      "verizon-dev21414894-promo4404686",
      "verizon-dev21412874-promo4404686",
      "verizon-dev21412897-promo4404686",
@@ -11302,6 +11294,12 @@
       "retail": 359.99
      },
      {
+      "model": "Galaxy S23 (Certified Pre-Owned)",
+      "credit": 430,
+      "monthly": 0,
+      "retail": 266.99
+     },
+     {
       "model": "Motorola razr 2025",
       "credit": 430,
       "monthly": 4.72,
@@ -11404,6 +11402,12 @@
       "retail": 1899.99
      },
      {
+      "model": "Google Pixel 10",
+      "credit": 430,
+      "monthly": 10.28,
+      "retail": 799.99
+     },
+     {
       "model": "Galaxy A16 5G",
       "credit": 430,
       "monthly": 0,
@@ -11478,8 +11482,8 @@
      {
       "model": "Galaxy S25 (Certified Pre-Owned)",
       "credit": 430,
-      "monthly": 0,
-      "retail": 417.99
+      "monthly": 0.19,
+      "retail": 436.99
      },
      {
       "model": "Google Pixel 8 (Certified Pre-Owned)",
@@ -11488,10 +11492,10 @@
       "retail": 206.99
      },
      {
-      "model": "Galaxy S23 (Certified Pre-Owned)",
+      "model": "Galaxy S23 FE (Certified Pre-Owned)",
       "credit": 430,
       "monthly": 0,
-      "retail": 259.99
+      "retail": 239.99
      },
      {
       "model": "Galaxy S25+ (Certified Pre-Owned)",
@@ -11503,13 +11507,7 @@
       "model": "Google Pixel 9 (Certified Pre-Owned)",
       "credit": 430,
       "monthly": 0,
-      "retail": 359.99
-     },
-     {
-      "model": "Galaxy S23 FE (Certified Pre-Owned)",
-      "credit": 430,
-      "monthly": 0,
-      "retail": 215.99
+      "retail": 379.99
      },
      {
       "model": "Galaxy Z Flip6 (Certified Pre-Owned)",
@@ -11554,16 +11552,16 @@
       "retail": 195.99
      },
      {
+      "model": "Galaxy S24 FE (Certified Pre-Owned)",
+      "credit": 430,
+      "monthly": 0,
+      "retail": 259.99
+     },
+     {
       "model": "Google Pixel 9 Pro (Certified Pre-Owned)",
       "credit": 430,
       "monthly": 0,
       "retail": 419.99
-     },
-     {
-      "model": "Galaxy S24 FE (Certified Pre-Owned)",
-      "credit": 430,
-      "monthly": 0,
-      "retail": 279.99
      },
      {
       "model": "Google Pixel 9a (Certified Pre-Owned)",
@@ -11617,7 +11615,7 @@
       "model": "Galaxy A36 5G (Certified Pre-Owned)",
       "credit": 430,
       "monthly": 0,
-      "retail": 226.99
+      "retail": 215.99
      }
     ]
    },
@@ -11754,6 +11752,7 @@
     "Galaxy Z Fold7",
     "Galaxy Z Fold8",
     "Galaxy Z Fold8 Ultra",
+    "Google Pixel 10",
     "Google Pixel 10 Pro",
     "Google Pixel 10 Pro XL",
     "Google Pixel 10a",
@@ -11786,7 +11785,7 @@
     "Motorola razr+ 2026",
     "Orbic Trophy 5G"
    ],
-   "headlineModel": "moto watch ultra (외 73개 모델 공통)",
+   "headlineModel": "moto watch ultra (외 74개 모델 공통)",
    "benefitModel": "moto watch ultra",
    "benefitType": "discount",
    "category": "ETC",
@@ -11850,7 +11849,7 @@
     "sedOfferId=487310",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 74 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 75 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -11892,7 +11891,7 @@
     "canonicalUrl": "smartphones/samsung-galaxy-z-fold8-ultra/",
     "sorId": "SMF976UZVV",
     "defaultSkuId": "sku6049270",
-    "modelCount": 74,
+    "modelCount": 75,
     "byModelRecordIds": [
      "verizon-dev21415482-promo4404691",
      "verizon-dev21416287-promo4404691",
@@ -11915,6 +11914,7 @@
      "verizon-dev21414993-promo4404691",
      "verizon-dev21414171-promo4404691",
      "verizon-dev21412290-promo4404691",
+     "verizon-dev21410631-promo4404691",
      "verizon-dev21412944-promo4404691",
      "verizon-dev21413074-promo4404691",
      "verizon-dev21410277-promo4404691",
@@ -11932,6 +11932,7 @@
      "verizon-dev18400342-promo4404691",
      "verizon-dev21412412-promo4404691",
      "verizon-dev21411752-promo4404691",
+     "verizon-dev21413277-promo4404691",
      "verizon-dev21412394-promo4404691",
      "verizon-dev21411188-promo4404691",
      "verizon-dev21413272-promo4404691",
@@ -11946,10 +11947,9 @@
      "verizon-dev21412383-promo4404691",
      "verizon-dev21413865-promo4404691",
      "verizon-dev21412898-promo4404691",
-     "verizon-dev21410631-promo4404691",
+     "verizon-dev21412513-promo4404691",
      "verizon-dev21413866-promo4404691",
      "verizon-dev21413279-promo4404691",
-     "verizon-dev21412513-promo4404691",
      "verizon-dev21413821-promo4404691",
      "verizon-dev21412875-promo4404691",
      "verizon-dev21413864-promo4404691",
@@ -11957,8 +11957,8 @@
      "verizon-dev21413882-promo4404691",
      "verizon-dev21412384-promo4404691",
      "verizon-dev20760018-promo4404691",
-     "verizon-dev21412876-promo4404691",
      "verizon-dev21412397-promo4404691",
+     "verizon-dev21412876-promo4404691",
      "verizon-dev21414894-promo4404691",
      "verizon-dev21412874-promo4404691",
      "verizon-dev21412897-promo4404691",
@@ -12097,6 +12097,12 @@
       "retail": 359.99
      },
      {
+      "model": "Galaxy S23 (Certified Pre-Owned)",
+      "credit": 350,
+      "monthly": 0,
+      "retail": 266.99
+     },
+     {
       "model": "Motorola razr 2025",
       "credit": 350,
       "monthly": 6.94,
@@ -12199,6 +12205,12 @@
       "retail": 1899.99
      },
      {
+      "model": "Google Pixel 10",
+      "credit": 350,
+      "monthly": 12.5,
+      "retail": 799.99
+     },
+     {
       "model": "Galaxy A16 5G",
       "credit": 350,
       "monthly": 0,
@@ -12273,8 +12285,8 @@
      {
       "model": "Galaxy S25 (Certified Pre-Owned)",
       "credit": 350,
-      "monthly": 1.89,
-      "retail": 417.99
+      "monthly": 2.41,
+      "retail": 436.99
      },
      {
       "model": "Google Pixel 8 (Certified Pre-Owned)",
@@ -12283,10 +12295,10 @@
       "retail": 206.99
      },
      {
-      "model": "Galaxy S23 (Certified Pre-Owned)",
+      "model": "Galaxy S23 FE (Certified Pre-Owned)",
       "credit": 350,
       "monthly": 0,
-      "retail": 259.99
+      "retail": 239.99
      },
      {
       "model": "Galaxy S25+ (Certified Pre-Owned)",
@@ -12297,14 +12309,8 @@
      {
       "model": "Google Pixel 9 (Certified Pre-Owned)",
       "credit": 350,
-      "monthly": 0.27,
-      "retail": 359.99
-     },
-     {
-      "model": "Galaxy S23 FE (Certified Pre-Owned)",
-      "credit": 350,
-      "monthly": 0,
-      "retail": 215.99
+      "monthly": 0.83,
+      "retail": 379.99
      },
      {
       "model": "Galaxy Z Flip6 (Certified Pre-Owned)",
@@ -12349,16 +12355,16 @@
       "retail": 195.99
      },
      {
+      "model": "Galaxy S24 FE (Certified Pre-Owned)",
+      "credit": 350,
+      "monthly": 0,
+      "retail": 259.99
+     },
+     {
       "model": "Google Pixel 9 Pro (Certified Pre-Owned)",
       "credit": 350,
       "monthly": 1.94,
       "retail": 419.99
-     },
-     {
-      "model": "Galaxy S24 FE (Certified Pre-Owned)",
-      "credit": 350,
-      "monthly": 0,
-      "retail": 279.99
      },
      {
       "model": "Google Pixel 9a (Certified Pre-Owned)",
@@ -12412,7 +12418,7 @@
       "model": "Galaxy A36 5G (Certified Pre-Owned)",
       "credit": 350,
       "monthly": 0,
-      "retail": 226.99
+      "retail": 215.99
      }
     ]
    },
@@ -12549,6 +12555,7 @@
     "Galaxy Z Fold7",
     "Galaxy Z Fold8",
     "Galaxy Z Fold8 Ultra",
+    "Google Pixel 10",
     "Google Pixel 10 Pro",
     "Google Pixel 10 Pro XL",
     "Google Pixel 10a",
@@ -12581,7 +12588,7 @@
     "Motorola razr+ 2026",
     "Orbic Trophy 5G"
    ],
-   "headlineModel": "Pixel Watch 5 (외 73개 모델 공통)",
+   "headlineModel": "Pixel Watch 5 (외 74개 모델 공통)",
    "benefitModel": "Pixel Watch 5",
    "benefitType": "discount",
    "category": "ETC",
@@ -12645,7 +12652,7 @@
     "sedOfferId=487296",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 74 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 75 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -12687,7 +12694,7 @@
     "canonicalUrl": "smartphones/samsung-galaxy-z-fold8-ultra/",
     "sorId": "SMF976UZVV",
     "defaultSkuId": "sku6049270",
-    "modelCount": 74,
+    "modelCount": 75,
     "byModelRecordIds": [
      "verizon-dev21415482-promo4404692",
      "verizon-dev21416287-promo4404692",
@@ -12710,6 +12717,7 @@
      "verizon-dev21414993-promo4404692",
      "verizon-dev21414171-promo4404692",
      "verizon-dev21412290-promo4404692",
+     "verizon-dev21410631-promo4404692",
      "verizon-dev21412944-promo4404692",
      "verizon-dev21413074-promo4404692",
      "verizon-dev21410277-promo4404692",
@@ -12727,6 +12735,7 @@
      "verizon-dev18400342-promo4404692",
      "verizon-dev21412412-promo4404692",
      "verizon-dev21411752-promo4404692",
+     "verizon-dev21413277-promo4404692",
      "verizon-dev21412394-promo4404692",
      "verizon-dev21411188-promo4404692",
      "verizon-dev21413272-promo4404692",
@@ -12741,10 +12750,9 @@
      "verizon-dev21412383-promo4404692",
      "verizon-dev21413865-promo4404692",
      "verizon-dev21412898-promo4404692",
-     "verizon-dev21410631-promo4404692",
+     "verizon-dev21412513-promo4404692",
      "verizon-dev21413866-promo4404692",
      "verizon-dev21413279-promo4404692",
-     "verizon-dev21412513-promo4404692",
      "verizon-dev21413821-promo4404692",
      "verizon-dev21412875-promo4404692",
      "verizon-dev21413864-promo4404692",
@@ -12752,8 +12760,8 @@
      "verizon-dev21413882-promo4404692",
      "verizon-dev21412384-promo4404692",
      "verizon-dev20760018-promo4404692",
-     "verizon-dev21412876-promo4404692",
      "verizon-dev21412397-promo4404692",
+     "verizon-dev21412876-promo4404692",
      "verizon-dev21414894-promo4404692",
      "verizon-dev21412874-promo4404692",
      "verizon-dev21412897-promo4404692",
@@ -12892,6 +12900,12 @@
       "retail": 359.99
      },
      {
+      "model": "Galaxy S23 (Certified Pre-Owned)",
+      "credit": 500,
+      "monthly": 0,
+      "retail": 266.99
+     },
+     {
       "model": "Motorola razr 2025",
       "credit": 500,
       "monthly": 2.77,
@@ -12994,6 +13008,12 @@
       "retail": 1899.99
      },
      {
+      "model": "Google Pixel 10",
+      "credit": 500,
+      "monthly": 8.33,
+      "retail": 799.99
+     },
+     {
       "model": "Galaxy A16 5G",
       "credit": 500,
       "monthly": 0,
@@ -13069,7 +13089,7 @@
       "model": "Galaxy S25 (Certified Pre-Owned)",
       "credit": 500,
       "monthly": 0,
-      "retail": 417.99
+      "retail": 436.99
      },
      {
       "model": "Google Pixel 8 (Certified Pre-Owned)",
@@ -13078,10 +13098,10 @@
       "retail": 206.99
      },
      {
-      "model": "Galaxy S23 (Certified Pre-Owned)",
+      "model": "Galaxy S23 FE (Certified Pre-Owned)",
       "credit": 500,
       "monthly": 0,
-      "retail": 259.99
+      "retail": 239.99
      },
      {
       "model": "Galaxy S25+ (Certified Pre-Owned)",
@@ -13093,13 +13113,7 @@
       "model": "Google Pixel 9 (Certified Pre-Owned)",
       "credit": 500,
       "monthly": 0,
-      "retail": 359.99
-     },
-     {
-      "model": "Galaxy S23 FE (Certified Pre-Owned)",
-      "credit": 500,
-      "monthly": 0,
-      "retail": 215.99
+      "retail": 379.99
      },
      {
       "model": "Galaxy Z Flip6 (Certified Pre-Owned)",
@@ -13144,16 +13158,16 @@
       "retail": 195.99
      },
      {
+      "model": "Galaxy S24 FE (Certified Pre-Owned)",
+      "credit": 500,
+      "monthly": 0,
+      "retail": 259.99
+     },
+     {
       "model": "Google Pixel 9 Pro (Certified Pre-Owned)",
       "credit": 500,
       "monthly": 0,
       "retail": 419.99
-     },
-     {
-      "model": "Galaxy S24 FE (Certified Pre-Owned)",
-      "credit": 500,
-      "monthly": 0,
-      "retail": 279.99
      },
      {
       "model": "Google Pixel 9a (Certified Pre-Owned)",
@@ -13207,7 +13221,7 @@
       "model": "Galaxy A36 5G (Certified Pre-Owned)",
       "credit": 500,
       "monthly": 0,
-      "retail": 226.99
+      "retail": 215.99
      }
     ]
    },
@@ -13301,6 +13315,7 @@
    "carrier": "Verizon",
    "brand": "Motorola",
    "queryModels": [
+    "Google Pixel 10",
     "Google Pixel 10 Pro",
     "Google Pixel 10 Pro XL",
     "Google Pixel 10a",
@@ -13333,7 +13348,7 @@
     "Motorola razr+ 2026",
     "Orbic Trophy 5G"
    ],
-   "headlineModel": "Tablet (외 30개 모델 공통)",
+   "headlineModel": "Tablet (외 31개 모델 공통)",
    "benefitModel": "Tablet",
    "benefitType": "discount",
    "category": "ETC",
@@ -13397,7 +13412,7 @@
     "sedOfferId=493788",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 31 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 32 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -13439,7 +13454,7 @@
     "canonicalUrl": "smartphones/motorola-razr-2026-crystals-by-swarovski/",
     "sorId": "MOTXT2657VB",
     "defaultSkuId": "sku6052069",
-    "modelCount": 31,
+    "modelCount": 32,
     "byModelRecordIds": [
      "verizon-dev21416660-promo4405952",
      "verizon-dev21416051-promo4405952",
@@ -13461,6 +13476,7 @@
      "verizon-dev21411896-promo4405952",
      "verizon-dev17040036-promo4405952",
      "verizon-dev18400342-promo4405952",
+     "verizon-dev21413277-promo4405952",
      "verizon-dev21413272-promo4405952",
      "verizon-dev13040071-promo4405952",
      "verizon-dev21413278-promo4405952",
@@ -13595,6 +13611,12 @@
       "retail": 849.99
      },
      {
+      "model": "Google Pixel 10",
+      "credit": 650,
+      "monthly": 4.16,
+      "retail": 799.99
+     },
+     {
       "model": "Google Pixel 10 Pro",
       "credit": 650,
       "monthly": 4.16,
@@ -13622,7 +13644,7 @@
       "model": "Google Pixel 9 (Certified Pre-Owned)",
       "credit": 650,
       "monthly": 0,
-      "retail": 359.99
+      "retail": 379.99
      },
      {
       "model": "Google Pixel 8 Pro (Certified Pre-Owned)",
@@ -13752,6 +13774,7 @@
    "carrier": "Verizon",
    "brand": "Motorola",
    "queryModels": [
+    "Google Pixel 10",
     "Google Pixel 10 Pro",
     "Google Pixel 10 Pro XL",
     "Google Pixel 10a",
@@ -13784,7 +13807,7 @@
     "Motorola razr+ 2026",
     "Orbic Trophy 5G"
    ],
-   "headlineModel": "Galaxy Tab A11+ 5G (외 30개 모델 공통)",
+   "headlineModel": "Galaxy Tab A11+ 5G (외 31개 모델 공통)",
    "benefitModel": "Galaxy Tab A11+ 5G",
    "benefitType": "discount",
    "category": "ETC",
@@ -13848,7 +13871,7 @@
     "sedOfferId=493790",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 31 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 32 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -13890,7 +13913,7 @@
     "canonicalUrl": "smartphones/motorola-razr-2026-crystals-by-swarovski/",
     "sorId": "MOTXT2657VB",
     "defaultSkuId": "sku6052069",
-    "modelCount": 31,
+    "modelCount": 32,
     "byModelRecordIds": [
      "verizon-dev21416660-promo4405953",
      "verizon-dev21416051-promo4405953",
@@ -13912,6 +13935,7 @@
      "verizon-dev21411896-promo4405953",
      "verizon-dev17040036-promo4405953",
      "verizon-dev18400342-promo4405953",
+     "verizon-dev21413277-promo4405953",
      "verizon-dev21413272-promo4405953",
      "verizon-dev13040071-promo4405953",
      "verizon-dev21413278-promo4405953",
@@ -14046,6 +14070,12 @@
       "retail": 849.99
      },
      {
+      "model": "Google Pixel 10",
+      "credit": 330,
+      "monthly": 13.05,
+      "retail": 799.99
+     },
+     {
       "model": "Google Pixel 10 Pro",
       "credit": 330,
       "monthly": 13.05,
@@ -14072,8 +14102,8 @@
      {
       "model": "Google Pixel 9 (Certified Pre-Owned)",
       "credit": 330,
-      "monthly": 0.82,
-      "retail": 359.99
+      "monthly": 1.38,
+      "retail": 379.99
      },
      {
       "model": "Google Pixel 8 Pro (Certified Pre-Owned)",
@@ -14354,12 +14384,13 @@
      "verizon-dev21416618-promo4405954",
      "verizon-dev21414360-promo4405954",
      "verizon-dev21410625-promo4405954",
+     "verizon-dev21410629-promo4405954",
      "verizon-dev21412086-promo4405954",
      "verizon-dev20120031-promo4405954",
+     "verizon-dev21410546-promo4405954",
      "verizon-dev21413633-promo4405954",
      "verizon-dev21413629-promo4405954",
      "verizon-dev21410694-promo4405954",
-     "verizon-dev21410546-promo4405954",
      "verizon-dev21413626-promo4405954",
      "verizon-dev21410627-promo4405954",
      "verizon-dev21413628-promo4405954",
@@ -14368,22 +14399,21 @@
      "verizon-dev21412084-promo4405954",
      "verizon-dev21410696-promo4405954",
      "verizon-dev21412089-promo4405954",
-     "verizon-dev21410629-promo4405954",
-     "verizon-dev20120030-promo4405954",
      "verizon-dev20120028-promo4405954",
-     "verizon-dev21414482-promo4405954",
+     "verizon-dev20120030-promo4405954",
      "verizon-dev21414481-promo4405954",
      "verizon-dev21413823-promo4405954",
+     "verizon-dev21414482-promo4405954",
      "verizon-dev21411858-promo4405954",
      "verizon-dev21414654-promo4405954",
-     "verizon-dev21414480-promo4405954",
      "verizon-dev20720077-promo4405954",
+     "verizon-dev21414480-promo4405954",
      "verizon-dev21412703-promo4405954",
      "verizon-dev21412704-promo4405954",
      "verizon-dev21412244-promo4405954",
-     "verizon-dev21412246-promo4405954",
      "verizon-dev21412702-promo4405954",
      "verizon-dev21412242-promo4405954",
+     "verizon-dev21412246-promo4405954",
      "verizon-dev21412782-promo4405954",
      "verizon-dev21413897-promo4405954"
     ],
@@ -14419,6 +14449,12 @@
       "retail": 415.99
      },
      {
+      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
+      "credit": 600,
+      "monthly": 0,
+      "retail": 379.99
+     },
+     {
       "model": "Apple iPhone 16",
       "credit": 600,
       "monthly": 6.38,
@@ -14429,6 +14465,12 @@
       "credit": 600,
       "monthly": 0,
       "retail": 362.99
+     },
+     {
+      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
+      "credit": 600,
+      "monthly": 0,
+      "retail": 281.99
      },
      {
       "model": "Apple iPhone 17 Pro",
@@ -14447,12 +14489,6 @@
       "credit": 600,
       "monthly": 0.82,
       "retail": 629.99
-     },
-     {
-      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
-      "credit": 600,
-      "monthly": 0,
-      "retail": 273.99
      },
      {
       "model": "Apple iPhone 17",
@@ -14503,10 +14539,10 @@
       "retail": 899.99
      },
      {
-      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
+      "model": "Apple iPhone 13 (Certified Pre-Owned)",
       "credit": 600,
       "monthly": 0,
-      "retail": 420.99
+      "retail": 280.99
      },
      {
       "model": "Apple iPhone 13 mini (Certified Pre-Owned)",
@@ -14515,28 +14551,22 @@
       "retail": 213.99
      },
      {
-      "model": "Apple iPhone 13 (Certified Pre-Owned)",
-      "credit": 600,
-      "monthly": 0,
-      "retail": 280.99
-     },
-     {
-      "model": "Apple iPhone 17 (Certified Pre-Owned)",
-      "credit": 600,
-      "monthly": 6.74,
-      "retail": 842.99
-     },
-     {
       "model": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
       "credit": 600,
-      "monthly": 11.8,
-      "retail": 1024.99
+      "monthly": 12.35,
+      "retail": 1044.99
      },
      {
       "model": "Apple iPhone 15 (Certified Pre-Owned)",
       "credit": 600,
       "monthly": 0,
       "retail": 348.99
+     },
+     {
+      "model": "Apple iPhone 17 (Certified Pre-Owned)",
+      "credit": 600,
+      "monthly": 3.6,
+      "retail": 729.99
      },
      {
       "model": "Apple iPhone 14 Pro Max (Certified Pre-Owned)",
@@ -14551,22 +14581,22 @@
       "retail": 639.99
      },
      {
-      "model": "Apple iPhone 17 Pro (Certified Pre-Owned)",
-      "credit": 600,
-      "monthly": 10.19,
-      "retail": 966.99
-     },
-     {
       "model": "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
       "credit": 600,
       "monthly": 0,
       "retail": 418.99
      },
      {
+      "model": "Apple iPhone 17 Pro (Certified Pre-Owned)",
+      "credit": 600,
+      "monthly": 10.19,
+      "retail": 966.99
+     },
+     {
       "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
       "credit": 600,
-      "monthly": 4.46,
-      "retail": 760.99
+      "monthly": 3.91,
+      "retail": 740.99
      },
      {
       "model": "Apple iPhone 16 Pro (Certified Pre-Owned)",
@@ -14581,12 +14611,6 @@
       "retail": 528.99
      },
      {
-      "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
-      "credit": 600,
-      "monthly": 0,
-      "retail": 382.99
-     },
-     {
       "model": "Apple iPhone 16 (Certified Pre-Owned)",
       "credit": 600,
       "monthly": 0,
@@ -14599,10 +14623,16 @@
       "retail": 484.99
      },
      {
-      "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
+      "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
       "credit": 600,
       "monthly": 0,
-      "retail": 515.99
+      "retail": 382.99
+     },
+     {
+      "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
+      "credit": 600,
+      "monthly": 3.24,
+      "retail": 716.99
      },
      {
       "model": "Apple iPhone 16e (Certified Pre-Owned)",
@@ -14853,12 +14883,13 @@
      "verizon-dev21416618-promo4405960",
      "verizon-dev21414360-promo4405960",
      "verizon-dev21410625-promo4405960",
+     "verizon-dev21410629-promo4405960",
      "verizon-dev21412086-promo4405960",
      "verizon-dev20120031-promo4405960",
+     "verizon-dev21410546-promo4405960",
      "verizon-dev21413633-promo4405960",
      "verizon-dev21413629-promo4405960",
      "verizon-dev21410694-promo4405960",
-     "verizon-dev21410546-promo4405960",
      "verizon-dev21413626-promo4405960",
      "verizon-dev21410627-promo4405960",
      "verizon-dev21413628-promo4405960",
@@ -14867,22 +14898,21 @@
      "verizon-dev21412084-promo4405960",
      "verizon-dev21410696-promo4405960",
      "verizon-dev21412089-promo4405960",
-     "verizon-dev21410629-promo4405960",
-     "verizon-dev20120030-promo4405960",
      "verizon-dev20120028-promo4405960",
-     "verizon-dev21414482-promo4405960",
+     "verizon-dev20120030-promo4405960",
      "verizon-dev21414481-promo4405960",
      "verizon-dev21413823-promo4405960",
+     "verizon-dev21414482-promo4405960",
      "verizon-dev21411858-promo4405960",
      "verizon-dev21414654-promo4405960",
-     "verizon-dev21414480-promo4405960",
      "verizon-dev20720077-promo4405960",
+     "verizon-dev21414480-promo4405960",
      "verizon-dev21412703-promo4405960",
      "verizon-dev21412704-promo4405960",
      "verizon-dev21412244-promo4405960",
-     "verizon-dev21412246-promo4405960",
      "verizon-dev21412702-promo4405960",
      "verizon-dev21412242-promo4405960",
+     "verizon-dev21412246-promo4405960",
      "verizon-dev21412782-promo4405960",
      "verizon-dev21413897-promo4405960"
     ],
@@ -14918,6 +14948,12 @@
       "retail": 415.99
      },
      {
+      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 3.61,
+      "retail": 379.99
+     },
+     {
       "model": "Apple iPhone 16",
       "credit": 250,
       "monthly": 16.11,
@@ -14928,6 +14964,12 @@
       "credit": 250,
       "monthly": 3.14,
       "retail": 362.99
+     },
+     {
+      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 0.89,
+      "retail": 281.99
      },
      {
       "model": "Apple iPhone 17 Pro",
@@ -14946,12 +14988,6 @@
       "credit": 250,
       "monthly": 10.55,
       "retail": 629.99
-     },
-     {
-      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 0.67,
-      "retail": 273.99
      },
      {
       "model": "Apple iPhone 17",
@@ -15002,10 +15038,10 @@
       "retail": 899.99
      },
      {
-      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
+      "model": "Apple iPhone 13 (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 4.75,
-      "retail": 420.99
+      "monthly": 0.86,
+      "retail": 280.99
      },
      {
       "model": "Apple iPhone 13 mini (Certified Pre-Owned)",
@@ -15014,28 +15050,22 @@
       "retail": 213.99
      },
      {
-      "model": "Apple iPhone 13 (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 0.86,
-      "retail": 280.99
-     },
-     {
-      "model": "Apple iPhone 17 (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 16.47,
-      "retail": 842.99
-     },
-     {
       "model": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 21.53,
-      "retail": 1024.99
+      "monthly": 22.08,
+      "retail": 1044.99
      },
      {
       "model": "Apple iPhone 15 (Certified Pre-Owned)",
       "credit": 250,
       "monthly": 2.75,
       "retail": 348.99
+     },
+     {
+      "model": "Apple iPhone 17 (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 13.33,
+      "retail": 729.99
      },
      {
       "model": "Apple iPhone 14 Pro Max (Certified Pre-Owned)",
@@ -15050,22 +15080,22 @@
       "retail": 639.99
      },
      {
-      "model": "Apple iPhone 17 Pro (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 19.92,
-      "retail": 966.99
-     },
-     {
       "model": "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
       "credit": 250,
       "monthly": 4.69,
       "retail": 418.99
      },
      {
+      "model": "Apple iPhone 17 Pro (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 19.92,
+      "retail": 966.99
+     },
+     {
       "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 14.19,
-      "retail": 760.99
+      "monthly": 13.64,
+      "retail": 740.99
      },
      {
       "model": "Apple iPhone 16 Pro (Certified Pre-Owned)",
@@ -15080,12 +15110,6 @@
       "retail": 528.99
      },
      {
-      "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 3.69,
-      "retail": 382.99
-     },
-     {
       "model": "Apple iPhone 16 (Certified Pre-Owned)",
       "credit": 250,
       "monthly": 6.83,
@@ -15098,10 +15122,16 @@
       "retail": 484.99
      },
      {
+      "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 3.69,
+      "retail": 382.99
+     },
+     {
       "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 7.39,
-      "retail": 515.99
+      "monthly": 12.97,
+      "retail": 716.99
      },
      {
       "model": "Apple iPhone 16e (Certified Pre-Owned)",
@@ -15361,6 +15391,7 @@
      "verizon-dev21414260-promo4406062",
      "verizon-dev21414266-promo4406062",
      "verizon-dev21414268-promo4406062",
+     "verizon-dev21410631-promo4406062",
      "verizon-dev21413074-promo4406062",
      "verizon-dev21412320-promo4406062",
      "verizon-dev21412952-promo4406062",
@@ -15381,9 +15412,8 @@
      "verizon-dev21412432-promo4406062",
      "verizon-dev21412383-promo4406062",
      "verizon-dev21413865-promo4406062",
-     "verizon-dev21410631-promo4406062",
-     "verizon-dev21413866-promo4406062",
      "verizon-dev21412513-promo4406062",
+     "verizon-dev21413866-promo4406062",
      "verizon-dev21413821-promo4406062",
      "verizon-dev21413864-promo4406062",
      "verizon-dev21412512-promo4406062",
@@ -15445,6 +15475,12 @@
       "credit": 330,
       "monthly": 29.71,
       "retail": 1399.99
+     },
+     {
+      "model": "Galaxy S23 (Certified Pre-Owned)",
+      "credit": 330,
+      "monthly": 0,
+      "retail": 266.99
      },
      {
       "model": "Galaxy Z Flip7",
@@ -15563,26 +15599,20 @@
      {
       "model": "Galaxy S25 (Certified Pre-Owned)",
       "credit": 330,
-      "monthly": 2.44,
-      "retail": 417.99
+      "monthly": 2.96,
+      "retail": 436.99
      },
      {
-      "model": "Galaxy S23 (Certified Pre-Owned)",
+      "model": "Galaxy S23 FE (Certified Pre-Owned)",
       "credit": 330,
       "monthly": 0,
-      "retail": 259.99
+      "retail": 239.99
      },
      {
       "model": "Galaxy S25+ (Certified Pre-Owned)",
       "credit": 330,
       "monthly": 4.85,
       "retail": 504.99
-     },
-     {
-      "model": "Galaxy S23 FE (Certified Pre-Owned)",
-      "credit": 330,
-      "monthly": 0,
-      "retail": 215.99
      },
      {
       "model": "Galaxy Z Flip6 (Certified Pre-Owned)",
@@ -15624,7 +15654,7 @@
       "model": "Galaxy S24 FE (Certified Pre-Owned)",
       "credit": 330,
       "monthly": 0,
-      "retail": 279.99
+      "retail": 259.99
      },
      {
       "model": "Galaxy S25 Edge (Certified Pre-Owned)",
@@ -15654,7 +15684,7 @@
       "model": "Galaxy A36 5G (Certified Pre-Owned)",
       "credit": 330,
       "monthly": 0,
-      "retail": 226.99
+      "retail": 215.99
      }
     ]
    },
@@ -15908,6 +15938,7 @@
      "verizon-dev21414260-promo4406070",
      "verizon-dev21414266-promo4406070",
      "verizon-dev21414268-promo4406070",
+     "verizon-dev21410631-promo4406070",
      "verizon-dev21413074-promo4406070",
      "verizon-dev21412320-promo4406070",
      "verizon-dev21412952-promo4406070",
@@ -15928,9 +15959,8 @@
      "verizon-dev21412432-promo4406070",
      "verizon-dev21412383-promo4406070",
      "verizon-dev21413865-promo4406070",
-     "verizon-dev21410631-promo4406070",
-     "verizon-dev21413866-promo4406070",
      "verizon-dev21412513-promo4406070",
+     "verizon-dev21413866-promo4406070",
      "verizon-dev21413821-promo4406070",
      "verizon-dev21413864-promo4406070",
      "verizon-dev21412512-promo4406070",
@@ -15992,6 +16022,12 @@
       "credit": 650,
       "monthly": 20.82,
       "retail": 1399.99
+     },
+     {
+      "model": "Galaxy S23 (Certified Pre-Owned)",
+      "credit": 650,
+      "monthly": 0,
+      "retail": 266.99
      },
      {
       "model": "Galaxy Z Flip7",
@@ -16111,25 +16147,19 @@
       "model": "Galaxy S25 (Certified Pre-Owned)",
       "credit": 650,
       "monthly": 0,
-      "retail": 417.99
+      "retail": 436.99
      },
      {
-      "model": "Galaxy S23 (Certified Pre-Owned)",
+      "model": "Galaxy S23 FE (Certified Pre-Owned)",
       "credit": 650,
       "monthly": 0,
-      "retail": 259.99
+      "retail": 239.99
      },
      {
       "model": "Galaxy S25+ (Certified Pre-Owned)",
       "credit": 650,
       "monthly": 0,
       "retail": 504.99
-     },
-     {
-      "model": "Galaxy S23 FE (Certified Pre-Owned)",
-      "credit": 650,
-      "monthly": 0,
-      "retail": 215.99
      },
      {
       "model": "Galaxy Z Flip6 (Certified Pre-Owned)",
@@ -16171,7 +16201,7 @@
       "model": "Galaxy S24 FE (Certified Pre-Owned)",
       "credit": 650,
       "monthly": 0,
-      "retail": 279.99
+      "retail": 259.99
      },
      {
       "model": "Galaxy S25 Edge (Certified Pre-Owned)",
@@ -16201,7 +16231,7 @@
       "model": "Galaxy A36 5G (Certified Pre-Owned)",
       "credit": 650,
       "monthly": 0,
-      "retail": 226.99
+      "retail": 215.99
      }
     ]
    },
@@ -16446,12 +16476,13 @@
      "verizon-dev21416618-promo4406589",
      "verizon-dev21414360-promo4406589",
      "verizon-dev21410625-promo4406589",
+     "verizon-dev21410629-promo4406589",
      "verizon-dev21412086-promo4406589",
      "verizon-dev20120031-promo4406589",
+     "verizon-dev21410546-promo4406589",
      "verizon-dev21413633-promo4406589",
      "verizon-dev21413629-promo4406589",
      "verizon-dev21410694-promo4406589",
-     "verizon-dev21410546-promo4406589",
      "verizon-dev21413626-promo4406589",
      "verizon-dev21410627-promo4406589",
      "verizon-dev21413628-promo4406589",
@@ -16460,22 +16491,21 @@
      "verizon-dev21412084-promo4406589",
      "verizon-dev21410696-promo4406589",
      "verizon-dev21412089-promo4406589",
-     "verizon-dev21410629-promo4406589",
-     "verizon-dev20120030-promo4406589",
      "verizon-dev20120028-promo4406589",
-     "verizon-dev21414482-promo4406589",
+     "verizon-dev20120030-promo4406589",
      "verizon-dev21414481-promo4406589",
      "verizon-dev21413823-promo4406589",
+     "verizon-dev21414482-promo4406589",
      "verizon-dev21411858-promo4406589",
      "verizon-dev21414654-promo4406589",
-     "verizon-dev21414480-promo4406589",
      "verizon-dev20720077-promo4406589",
+     "verizon-dev21414480-promo4406589",
      "verizon-dev21412703-promo4406589",
      "verizon-dev21412704-promo4406589",
      "verizon-dev21412244-promo4406589",
-     "verizon-dev21412246-promo4406589",
      "verizon-dev21412702-promo4406589",
      "verizon-dev21412242-promo4406589",
+     "verizon-dev21412246-promo4406589",
      "verizon-dev21412782-promo4406589",
      "verizon-dev21413897-promo4406589"
     ],
@@ -16511,6 +16541,12 @@
       "retail": 415.99
      },
      {
+      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
+      "credit": 300,
+      "monthly": 2.22,
+      "retail": 379.99
+     },
+     {
       "model": "Apple iPhone 16",
       "credit": 300,
       "monthly": 14.72,
@@ -16521,6 +16557,12 @@
       "credit": 300,
       "monthly": 1.75,
       "retail": 362.99
+     },
+     {
+      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
+      "credit": 300,
+      "monthly": 0,
+      "retail": 281.99
      },
      {
       "model": "Apple iPhone 17 Pro",
@@ -16539,12 +16581,6 @@
       "credit": 300,
       "monthly": 9.16,
       "retail": 629.99
-     },
-     {
-      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
-      "credit": 300,
-      "monthly": 0,
-      "retail": 273.99
      },
      {
       "model": "Apple iPhone 17",
@@ -16595,10 +16631,10 @@
       "retail": 899.99
      },
      {
-      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
+      "model": "Apple iPhone 13 (Certified Pre-Owned)",
       "credit": 300,
-      "monthly": 3.36,
-      "retail": 420.99
+      "monthly": 0,
+      "retail": 280.99
      },
      {
       "model": "Apple iPhone 13 mini (Certified Pre-Owned)",
@@ -16607,28 +16643,22 @@
       "retail": 213.99
      },
      {
-      "model": "Apple iPhone 13 (Certified Pre-Owned)",
-      "credit": 300,
-      "monthly": 0,
-      "retail": 280.99
-     },
-     {
-      "model": "Apple iPhone 17 (Certified Pre-Owned)",
-      "credit": 300,
-      "monthly": 15.08,
-      "retail": 842.99
-     },
-     {
       "model": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
       "credit": 300,
-      "monthly": 20.14,
-      "retail": 1024.99
+      "monthly": 20.69,
+      "retail": 1044.99
      },
      {
       "model": "Apple iPhone 15 (Certified Pre-Owned)",
       "credit": 300,
       "monthly": 1.36,
       "retail": 348.99
+     },
+     {
+      "model": "Apple iPhone 17 (Certified Pre-Owned)",
+      "credit": 300,
+      "monthly": 11.94,
+      "retail": 729.99
      },
      {
       "model": "Apple iPhone 14 Pro Max (Certified Pre-Owned)",
@@ -16643,22 +16673,22 @@
       "retail": 639.99
      },
      {
-      "model": "Apple iPhone 17 Pro (Certified Pre-Owned)",
-      "credit": 300,
-      "monthly": 18.53,
-      "retail": 966.99
-     },
-     {
       "model": "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
       "credit": 300,
       "monthly": 3.3,
       "retail": 418.99
      },
      {
+      "model": "Apple iPhone 17 Pro (Certified Pre-Owned)",
+      "credit": 300,
+      "monthly": 18.53,
+      "retail": 966.99
+     },
+     {
       "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
       "credit": 300,
-      "monthly": 12.8,
-      "retail": 760.99
+      "monthly": 12.25,
+      "retail": 740.99
      },
      {
       "model": "Apple iPhone 16 Pro (Certified Pre-Owned)",
@@ -16673,12 +16703,6 @@
       "retail": 528.99
      },
      {
-      "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
-      "credit": 300,
-      "monthly": 2.3,
-      "retail": 382.99
-     },
-     {
       "model": "Apple iPhone 16 (Certified Pre-Owned)",
       "credit": 300,
       "monthly": 5.44,
@@ -16691,10 +16715,16 @@
       "retail": 484.99
      },
      {
+      "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
+      "credit": 300,
+      "monthly": 2.3,
+      "retail": 382.99
+     },
+     {
       "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
       "credit": 300,
-      "monthly": 6,
-      "retail": 515.99
+      "monthly": 11.58,
+      "retail": 716.99
      },
      {
       "model": "Apple iPhone 16e (Certified Pre-Owned)",
@@ -17581,7 +17611,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -20220,7 +20250,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -20515,7 +20545,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -22795,6 +22825,280 @@
      "deviceMonthly": 0,
      "creditTotal": 1000,
      "monthlyCredit": 27.78,
+     "termMonths": 36,
+     "totalMonthly": 95,
+     "totalCostTerm": 3420,
+     "vsLow": null
+    },
+    {
+     "label": "Mid",
+     "planName": "Unlimited Plus",
+     "planMonthly": 80,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    },
+    {
+     "label": "Low",
+     "planName": "Unlimited Welcome",
+     "planMonthly": 65,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "verizon-entity-promo4406011",
+   "carrier": "Verizon",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy S26 FE"
+   ],
+   "headlineModel": "Galaxy S26 FE",
+   "benefitModel": "Galaxy S26 FE",
+   "benefitType": "bill_credits",
+   "category": "T/I",
+   "title": null,
+   "lineActions": [
+    "UPG"
+   ],
+   "lineActionRaw": "EUP (Trade in and save up to $700. Upgrade req'd.)",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Unlimited Ultimate"
+     ],
+     "credit": 700,
+     "monthly": 0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Unlimited Plus"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Unlimited Welcome"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 700,
+   "headlineMonthly": 0,
+   "retail": 699.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": true,
+    "anyCondition": null,
+    "generationTiers": [
+     {
+      "label": "Tier1",
+      "generationRule": "newer generation (full credit)",
+      "eligibleDevices": [
+       "Apple iPhone 14",
+       "Apple iPhone 14 Plus",
+       "Apple iPhone 14 Pro",
+       "Apple iPhone 14 Pro Max",
+       "Apple iPhone 15",
+       "Apple iPhone 15 Plus",
+       "Apple iPhone 15 Pro",
+       "Apple iPhone 15 Pro Max",
+       "Apple iPhone 16",
+       "Apple iPhone 16 Plus",
+       "Apple iPhone 16 Pro",
+       "Apple iPhone 16 Pro Max",
+       "Apple iPhone 16e",
+       "Apple iPhone 17",
+       "Apple iPhone 17 Pro",
+       "Apple iPhone 17 Pro Max",
+       "Apple iPhone 17e",
+       "Apple iPhone 18 Pro",
+       "Apple iPhone 18 Pro Max",
+       "Apple iPhone Air",
+       "Google Pixel 10",
+       "Google Pixel 10 Pro",
+       "Google Pixel 10 Pro Fold",
+       "Google Pixel 10 Pro XL",
+       "Google Pixel 10a",
+       "Google Pixel 11",
+       "Google Pixel 11 Pro",
+       "Google Pixel 11 Pro XL",
+       "Google Pixel 6a",
+       "Google Pixel 7",
+       "Google Pixel 7 Pro",
+       "Google Pixel 7a",
+       "Google Pixel 8",
+       "Google Pixel 8 Pro",
+       "Google Pixel 8a",
+       "Google Pixel 9",
+       "Google Pixel 9 Pro",
+       "Google Pixel 9 Pro Fold",
+       "Google Pixel 9 Pro XL",
+       "Google Pixel 9a",
+       "Google Pixel Fold",
+       "Motorola razr (2025)",
+       "Motorola razr FIFA Edition",
+       "Samsung Galaxy S 22 + 5G",
+       "Samsung Galaxy S 22 5G",
+       "Samsung Galaxy S 22 Ultra 5G",
+       "Samsung Galaxy S 23",
+       "Samsung Galaxy S 23 +",
+       "Samsung Galaxy S 23 FE",
+       "Samsung Galaxy S 23 Ultra",
+       "Samsung Galaxy S 24",
+       "Samsung Galaxy S 24 +",
+       "Samsung Galaxy S 24 Enterprise Edition",
+       "Samsung Galaxy S 24 FE",
+       "Samsung Galaxy S 24 Ultra",
+       "Samsung Galaxy S 25",
+       "Samsung Galaxy S 25 +",
+       "Samsung Galaxy S 25 Edge",
+       "Samsung Galaxy S 25 FE",
+       "Samsung Galaxy S 25 Ultra",
+       "Samsung Galaxy S 26",
+       "Samsung Galaxy S 26 +",
+       "Samsung Galaxy S 26 FE",
+       "Samsung Galaxy S 26 Ultra",
+       "Samsung Galaxy Z Flip4",
+       "Samsung Galaxy Z Flip5 5G",
+       "Samsung Galaxy Z Flip6",
+       "Samsung Galaxy Z Flip7",
+       "Samsung Galaxy Z Flip7 FE",
+       "Samsung Galaxy Z Fold4",
+       "Samsung Galaxy Z Fold5 5G",
+       "Samsung Galaxy Z Fold6",
+       "Samsung Galaxy Z Fold7"
+      ],
+      "amountsByPlanTier": [
+       700.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     }
+    ]
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Unlimited Ultimate plan required.",
+    "promoType=TRADEIN_PROMO",
+    "campaignIds=['123734']",
+    "sedOfferId=493736",
+    "isPortInRestricted=False",
+    "up-to credit: actual amount depends on trade-in device",
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)"
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406011&deviceId=dev21416287&skuId=sku6052170&flow=EUP&loanTerm=36&tradeinMarketingId=123734&selectedOfferId=493736",
+    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
+   },
+   "observedDate": "2026-12-30",
+   "confidence": "High",
+   "rawText": "Trade in and save up to $700. Upgrade req'd.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge",
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)",
+    "tradeIn.generationTiers.olderUpg(ineligible-no-older-entity)"
+   ],
+   "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "ineligible",
+     "low": "ineligible"
+    },
+    "promotionId": "promo4406011",
+    "promoType": "TRADEIN_PROMO",
+    "campaignIds": [
+     "123734"
+    ],
+    "planIds": [
+     "69185",
+     "74500"
+    ],
+    "eligibleFlows": [
+     "EUP"
+    ],
+    "storage": "128 GB",
+    "productId": "dev21416287",
+    "sedOfferId": "493736",
+    "isPortInRestricted": false,
+    "canonicalUrl": "smartphones/samsung-galaxy-s26-fe/",
+    "sorId": "SMS741ULGV",
+    "defaultSkuId": "sku6052170",
+    "modelCount": 1,
+    "byModelRecordIds": [
+     "verizon-dev21416287-promo4406011"
+    ]
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-30",
+    "lastSeenDate": "2026-12-30",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-30"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "Unlimited Ultimate (planId 69185, 변형 미확인)",
+     "tier": "High",
+     "status": "unresolved-variant",
+     "requirement": "Unlimited Ultimate plan required.",
+     "planIds": [
+      "69185"
+     ]
+    },
+    {
+     "name": "Unlimited Ultimate",
+     "tier": "High",
+     "status": "current",
+     "requirement": "Unlimited Ultimate plan required.",
+     "planIds": [
+      "74500"
+     ]
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "Unlimited Ultimate",
+     "planMonthly": 95,
+     "deviceMonthly": 0,
+     "creditTotal": 700,
+     "monthlyCredit": 19.44,
      "termMonths": 36,
      "totalMonthly": 95,
      "totalCostTerm": 3420,
@@ -34527,454 +34831,6 @@
      "termMonths": 36,
      "totalMonthly": 65.0,
      "totalCostTerm": 2340.0,
-     "vsLow": null
-    }
-   ]
-  },
-  {
-   "id": "verizon-entity-promo4407065",
-   "carrier": "Verizon",
-   "brand": "Samsung",
-   "queryModels": [
-    "Galaxy S26 FE"
-   ],
-   "headlineModel": "Galaxy S26 FE",
-   "benefitModel": "Galaxy S26 FE",
-   "benefitType": "bill_credits",
-   "category": "T/I",
-   "title": null,
-   "lineActions": [
-    "UPG"
-   ],
-   "lineActionRaw": "EUP (Trade in and save up to $700. Upgrade req'd.)",
-   "planTiers": [
-    {
-     "tier": 1,
-     "label": "High",
-     "planNames": [
-      "Unlimited Ultimate"
-     ],
-     "credit": 700,
-     "monthly": 0
-    },
-    {
-     "tier": 2,
-     "label": "Mid",
-     "planNames": [
-      "Unlimited Plus"
-     ],
-     "credit": 700,
-     "monthly": 0
-    },
-    {
-     "tier": 3,
-     "label": "Low",
-     "planNames": [
-      "Unlimited Welcome"
-     ],
-     "credit": null,
-     "monthly": null
-    }
-   ],
-   "headlineCredit": 700,
-   "headlineMonthly": 0,
-   "retail": 699.99,
-   "termMonths": 36,
-   "tradeIn": {
-    "required": true,
-    "anyCondition": null,
-    "generationTiers": [
-     {
-      "label": "Tier1",
-      "generationRule": "newer generation (full credit)",
-      "eligibleDevices": [
-       "Apple iPhone 14",
-       "Apple iPhone 14 Plus",
-       "Apple iPhone 14 Pro",
-       "Apple iPhone 14 Pro Max",
-       "Apple iPhone 15",
-       "Apple iPhone 15 Plus",
-       "Apple iPhone 15 Pro",
-       "Apple iPhone 15 Pro Max",
-       "Apple iPhone 16",
-       "Apple iPhone 16 Plus",
-       "Apple iPhone 16 Pro",
-       "Apple iPhone 16 Pro Max",
-       "Apple iPhone 16e",
-       "Apple iPhone 17",
-       "Apple iPhone 17 Pro",
-       "Apple iPhone 17 Pro Max",
-       "Apple iPhone 17e",
-       "Apple iPhone 18 Pro",
-       "Apple iPhone 18 Pro Max",
-       "Apple iPhone Air",
-       "Google Pixel 10",
-       "Google Pixel 10 Pro",
-       "Google Pixel 10 Pro Fold",
-       "Google Pixel 10 Pro XL",
-       "Google Pixel 10a",
-       "Google Pixel 11",
-       "Google Pixel 11 Pro",
-       "Google Pixel 11 Pro XL",
-       "Google Pixel 6a",
-       "Google Pixel 7",
-       "Google Pixel 7 Pro",
-       "Google Pixel 7a",
-       "Google Pixel 8",
-       "Google Pixel 8 Pro",
-       "Google Pixel 8a",
-       "Google Pixel 9",
-       "Google Pixel 9 Pro",
-       "Google Pixel 9 Pro Fold",
-       "Google Pixel 9 Pro XL",
-       "Google Pixel 9a",
-       "Google Pixel Fold",
-       "Motorola razr (2025)",
-       "Motorola razr FIFA Edition",
-       "Samsung Galaxy S 22 + 5G",
-       "Samsung Galaxy S 22 5G",
-       "Samsung Galaxy S 22 Ultra 5G",
-       "Samsung Galaxy S 23",
-       "Samsung Galaxy S 23 +",
-       "Samsung Galaxy S 23 FE",
-       "Samsung Galaxy S 23 Ultra",
-       "Samsung Galaxy S 24",
-       "Samsung Galaxy S 24 +",
-       "Samsung Galaxy S 24 Enterprise Edition",
-       "Samsung Galaxy S 24 FE",
-       "Samsung Galaxy S 24 Ultra",
-       "Samsung Galaxy S 25",
-       "Samsung Galaxy S 25 +",
-       "Samsung Galaxy S 25 Edge",
-       "Samsung Galaxy S 25 FE",
-       "Samsung Galaxy S 25 Ultra",
-       "Samsung Galaxy S 26",
-       "Samsung Galaxy S 26 +",
-       "Samsung Galaxy S 26 FE",
-       "Samsung Galaxy S 26 Ultra",
-       "Samsung Galaxy Z Flip4",
-       "Samsung Galaxy Z Flip5 5G",
-       "Samsung Galaxy Z Flip6",
-       "Samsung Galaxy Z Flip7",
-       "Samsung Galaxy Z Flip7 FE",
-       "Samsung Galaxy Z Fold4",
-       "Samsung Galaxy Z Fold5 5G",
-       "Samsung Galaxy Z Fold6",
-       "Samsung Galaxy Z Fold7"
-      ],
-      "amountsByPlanTier": [
-       700.0,
-       null,
-       null
-      ],
-      "amountUnit": "credit_total"
-     }
-    ]
-   },
-   "startDate": null,
-   "endDate": null,
-   "endDateUndetermined": false,
-   "followUp": null,
-   "crm": null,
-   "lineCharge": null,
-   "eligibilityNotes": [
-    "Unlimited Plus or Unlimited Ultimate plan required.",
-    "promoType=TRADEIN_PROMO",
-    "campaignIds=['124018']",
-    "sedOfferId=495456",
-    "isPortInRestricted=False",
-    "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)"
-   ],
-   "source": {
-    "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4407065&deviceId=dev21416287&skuId=sku6052170&flow=EUP&loanTerm=36&tradeinMarketingId=124018&selectedOfferId=495456",
-    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
-   },
-   "observedDate": "2026-12-30",
-   "confidence": "High",
-   "rawText": "Trade in and save up to $700. Upgrade req'd.",
-   "evidence": null,
-   "unknownFields": [
-    "crm",
-    "followUp",
-    "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
-    "tradeIn.generationTiers.olderUpg(ineligible-no-older-entity)",
-    "matchedPlans.planId.17993(unmapped)",
-    "matchedPlans.planId.17994(unmapped)",
-    "matchedPlans.planId.24826(unmapped)",
-    "matchedPlans.planId.24828(unmapped)",
-    "matchedPlans.planId.26907(unmapped)",
-    "matchedPlans.planId.26911(unmapped)",
-    "matchedPlans.planId.26926(unmapped)",
-    "matchedPlans.planId.39385(unmapped)",
-    "matchedPlans.planId.39387(unmapped)",
-    "matchedPlans.planId.39390(unmapped)",
-    "matchedPlans.planId.50430(unmapped)",
-    "matchedPlans.planId.50432(unmapped)",
-    "matchedPlans.planId.50434(unmapped)",
-    "matchedPlans.planId.60272(unmapped)",
-    "matchedPlans.planId.99231(unmapped)"
-   ],
-   "legacy": {
-    "tierStatus": {
-     "high": "filled",
-     "mid": "filled",
-     "low": "ineligible"
-    },
-    "promotionId": "promo4407065",
-    "promoType": "TRADEIN_PROMO",
-    "campaignIds": [
-     "124018"
-    ],
-    "planIds": [
-     "17993",
-     "17994",
-     "24826",
-     "24828",
-     "26907",
-     "26911",
-     "26926",
-     "39385",
-     "39387",
-     "39390",
-     "50430",
-     "50432",
-     "50434",
-     "60272",
-     "63217",
-     "69185",
-     "74500",
-     "99231"
-    ],
-    "eligibleFlows": [
-     "EUP"
-    ],
-    "storage": "128 GB",
-    "productId": "dev21416287",
-    "sedOfferId": "495456",
-    "isPortInRestricted": false,
-    "canonicalUrl": "smartphones/samsung-galaxy-s26-fe/",
-    "sorId": "SMS741ULGV",
-    "defaultSkuId": "sku6052170",
-    "modelCount": 1,
-    "byModelRecordIds": [
-     "verizon-dev21416287-promo4407065"
-    ]
-   },
-   "observedPeriod": {
-    "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-30",
-    "status": "ongoing",
-    "periods": [
-     {
-      "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-30"
-     }
-    ],
-    "seeded": true,
-    "source": "observed_daily_runs"
-   },
-   "matchedPlans": [
-    {
-     "name": "미확인 요금제 (planId 17993, 레거시 추정)",
-     "tier": null,
-     "status": "unmapped",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "17993"
-     ]
-    },
-    {
-     "name": "미확인 요금제 (planId 17994, 레거시 추정)",
-     "tier": null,
-     "status": "unmapped",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "17994"
-     ]
-    },
-    {
-     "name": "미확인 요금제 (planId 24826, 레거시 추정)",
-     "tier": null,
-     "status": "unmapped",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "24826"
-     ]
-    },
-    {
-     "name": "미확인 요금제 (planId 24828, 레거시 추정)",
-     "tier": null,
-     "status": "unmapped",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "24828"
-     ]
-    },
-    {
-     "name": "미확인 요금제 (planId 26907, 레거시 추정)",
-     "tier": null,
-     "status": "unmapped",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "26907"
-     ]
-    },
-    {
-     "name": "미확인 요금제 (planId 26911, 레거시 추정)",
-     "tier": null,
-     "status": "unmapped",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "26911"
-     ]
-    },
-    {
-     "name": "미확인 요금제 (planId 26926, 레거시 추정)",
-     "tier": null,
-     "status": "unmapped",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "26926"
-     ]
-    },
-    {
-     "name": "미확인 요금제 (planId 39385, 레거시 추정)",
-     "tier": null,
-     "status": "unmapped",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "39385"
-     ]
-    },
-    {
-     "name": "미확인 요금제 (planId 39387, 레거시 추정)",
-     "tier": null,
-     "status": "unmapped",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "39387"
-     ]
-    },
-    {
-     "name": "미확인 요금제 (planId 39390, 레거시 추정)",
-     "tier": null,
-     "status": "unmapped",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "39390"
-     ]
-    },
-    {
-     "name": "미확인 요금제 (planId 50430, 레거시 추정)",
-     "tier": null,
-     "status": "unmapped",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "50430"
-     ]
-    },
-    {
-     "name": "미확인 요금제 (planId 50432, 레거시 추정)",
-     "tier": null,
-     "status": "unmapped",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "50432"
-     ]
-    },
-    {
-     "name": "미확인 요금제 (planId 50434, 레거시 추정)",
-     "tier": null,
-     "status": "unmapped",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "50434"
-     ]
-    },
-    {
-     "name": "미확인 요금제 (planId 60272, 레거시 추정)",
-     "tier": null,
-     "status": "unmapped",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "60272"
-     ]
-    },
-    {
-     "name": "Unlimited Plus",
-     "tier": "Mid",
-     "status": "current",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "63217"
-     ]
-    },
-    {
-     "name": "Unlimited Ultimate (planId 69185, 변형 미확인)",
-     "tier": "High",
-     "status": "unresolved-variant",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "69185"
-     ]
-    },
-    {
-     "name": "Unlimited Ultimate",
-     "tier": "High",
-     "status": "current",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "74500"
-     ]
-    },
-    {
-     "name": "미확인 요금제 (planId 99231, 레거시 추정)",
-     "tier": null,
-     "status": "unmapped",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "99231"
-     ]
-    }
-   ],
-   "planEconomics": [
-    {
-     "label": "High",
-     "planName": "Unlimited Ultimate",
-     "planMonthly": 95,
-     "deviceMonthly": 0,
-     "creditTotal": 700,
-     "monthlyCredit": 19.44,
-     "termMonths": 36,
-     "totalMonthly": 95,
-     "totalCostTerm": 3420,
-     "vsLow": null
-    },
-    {
-     "label": "Mid",
-     "planName": "Unlimited Plus",
-     "planMonthly": 80,
-     "deviceMonthly": 0,
-     "creditTotal": 700,
-     "monthlyCredit": 19.44,
-     "termMonths": 36,
-     "totalMonthly": 80,
-     "totalCostTerm": 2880,
-     "vsLow": null
-    },
-    {
-     "label": "Low",
-     "planName": "Unlimited Welcome",
-     "planMonthly": 65,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
-     "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
      "vsLow": null
     }
    ]
