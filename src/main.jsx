@@ -23,7 +23,7 @@ import { CalendarView } from "./calendar.jsx";
 // at runtime (raw CDN, ~5 min cache) and fall back to the deployed copy
 // when it is unreachable. Code changes still deploy on push as before.
 const RAW_DATA_BASE = "https://raw.githubusercontent.com/kimks0510/VZW-Promotion-Crawling-/main/public/";
-const fetchJson = (path) => fetch(`${RAW_DATA_BASE}${path}`)
+const fetchJson = (path) => fetch(`${RAW_DATA_BASE}${path}?ts=${Date.now()}`, { cache: "no-store" })
   .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
   .catch(() => fetch(`./${path}`).then((r) => r.ok ? r.json() : null).catch(() => null));
 

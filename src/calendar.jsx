@@ -360,12 +360,13 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
     // Model retail price (max observed across carriers/offers) drives the
     // price-descending order; models without a known retail sink to the
     // bottom of their group, never sorted by an invented price.
-    const modelRetail = {};
-    for (const o of allOffers) if (o.retail != null)
-      modelRetail[o.model] = Math.max(modelRetail[o.model] || 0, o.retail);
     for (const row of map.values()) {
       row.modelGroup = groupOf(row.brand, row.model);
-      row.retail = modelRetail[row.model] ?? null;
+      // Row retail is this carrier's own price, never the max across
+      // carriers/manufacturer-direct (Samsung.com 1TB $1,650 must not
+      // label the AT&T row whose detail says $1,400.04).
+      const own = row.offers.map((o) => o.retail).filter((v) => v != null);
+      row.retail = own.length ? Math.min(...own) : null;
       row.group = priceBand(row.retail, row.offers[0]?.currency || "USD");
     }
     const list = [...map.values()].sort((a, b) =>
