@@ -198,44 +198,44 @@
   "ok": true,
   "date": "2026-12-30",
   "stale": false,
-  "records": 39,
+  "records": 40,
   "byCategory": {
    "T/I": 12,
-   "EIP": 23,
+   "EIP": 24,
    "ETC": 4
   },
   "byBrand": {
    "Apple": 10,
-   "Samsung": 14,
+   "Samsung": 15,
    "Google": 7,
    "Motorola": 4,
    "AT&T": 4
   },
   "coverage": {
-   "records": 39,
+   "records": 40,
    "planTierDenominator": {
-    "high": 35,
-    "mid": 35,
-    "low": 35
+    "high": 36,
+    "mid": 36,
+    "low": 36
    },
    "planTierStatus": {
     "high": {
-     "filled": 35,
+     "filled": 36,
      "not_applicable": 4
     },
     "mid": {
-     "filled": 35,
+     "filled": 36,
      "not_applicable": 4
     },
     "low": {
-     "filled": 35,
+     "filled": 36,
      "not_applicable": 4
     }
    },
    "planTierCreditFilled": {
-    "high": 35,
-    "mid": 35,
-    "low": 35
+    "high": 36,
+    "mid": 36,
+    "low": 36
    },
    "generationTiersFilled": 0,
    "lineActionKnown": 36,
@@ -248,5 +248,5 @@
   },
   "reports": []
  },
- "historyEntities": 228
+ "historyEntities": 229
 }

@@ -3,7 +3,7 @@
   "description": "Observed promotion periods from daily collection runs. firstSeenDate is the first day we observed the promotion (seeded entries may have started earlier); ended_observed means absent from a later successful collection.",
   "seeding": "Aggregate history files carry no per-promotion keys, so tracking starts at the first deep run; entries present then are seeded=true.",
   "updatedDate": "2026-12-30",
-  "entities": 228
+  "entities": 229
  },
  "entities": {
   "Verizon:promo4407073": {
@@ -8559,7 +8559,7 @@
      "Galaxy S26+"
     ],
     "lineActions": [
-     "NEW_NON_PORT"
+     "UNKNOWN"
     ],
     "headlineCredits": [
      1199.99
@@ -8598,6 +8598,41 @@
     ],
     "headlineCredits": [
      929.99
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:e147806cf02eca68": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy S25 Edge",
+   "headlineModel": "Galaxy S25 Edge",
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S25 Edge",
+    "models": [
+     "Galaxy S25 Edge"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     null
     ],
     "termMonths": [
      36

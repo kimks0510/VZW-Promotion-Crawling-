@@ -1477,10 +1477,10 @@
      "monthly": null,
      "termMonths": null,
      "planCondition": null,
-     "headline": "Samsung Galaxy S26, Unlocked Android Smartphone, 256GB, Black",
+     "headline": "Samsung Galaxy S26, Unlocked Android Smartphone, 256GB, Black More results",
      "sourceType": "public-page",
      "sourceUrl": "https://www.amazon.com/s?k=samsung+galaxy+s26+unlocked",
-     "evidenceText": "Samsung Galaxy S26, Unlocked Android Smartphone, 256GB, Black $849.99",
+     "evidenceText": "Samsung Galaxy S26, Unlocked Android Smartphone, 256GB, Black More results $849.99",
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -1529,6 +1529,146 @@
      "parentCarrier": null,
      "requiresBroadband": false,
      "brand": "Samsung",
+     "model": "Galaxy Z Fold8",
+     "category": "ETC",
+     "credit": 300.0,
+     "upfrontPrice": 1599.99,
+     "retailPrice": 1899.99,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Samsung Galaxy Z Fold8 Unlocked Android Smartphone, 256GB Graphite",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.amazon.com/s?k=samsung+galaxy+z+fold8+unlocked",
+     "evidenceText": "Samsung Galaxy Z Fold8 Unlocked Android Smartphone, 256GB Graphite $1,599.99",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Amazon",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Samsung",
+     "model": "Galaxy Z Fold8 Ultra",
+     "category": "ETC",
+     "credit": null,
+     "upfrontPrice": 2099.98,
+     "retailPrice": null,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Samsung Galaxy Z Fold8 Ultra Unlocked Android Smartphone, 256GB Graphite",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.amazon.com/s?k=samsung+galaxy+z+fold8+unlocked",
+     "evidenceText": "Samsung Galaxy Z Fold8 Ultra Unlocked Android Smartphone, 256GB Graphite $2,099.98",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Amazon",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Samsung",
+     "model": "Galaxy Z Flip8",
+     "category": "ETC",
+     "credit": null,
+     "upfrontPrice": 1199.99,
+     "retailPrice": null,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Samsung Galaxy Z Flip8 Unlocked Android Smartphone, 256GB Graphite",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.amazon.com/s?k=samsung+galaxy+z+fold8+unlocked",
+     "evidenceText": "Samsung Galaxy Z Flip8 Unlocked Android Smartphone, 256GB Graphite $1,199.99",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Amazon",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Samsung",
+     "model": "Galaxy Z Flip6",
+     "category": "ETC",
+     "credit": null,
+     "upfrontPrice": 1219.99,
+     "retailPrice": null,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Samsung Galaxy Z Flip6, 512GB Unlocked Android Smartphone, FlexCam, Photo Assist, Camcorder Mode, Live Interpreter, Compact Foldable Design, Pocket-Sized Portability, 2024, US 1 Yr Warranty, Blue ECOLOGO ECOLOGO ECOLOGO ",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.amazon.com/s?k=samsung+galaxy+z+flip8+unlocked",
+     "evidenceText": "Samsung Galaxy Z Flip6, 512GB Unlocked Android Smartphone, FlexCam, Photo Assist, Camcorder Mode, Live Interpreter, Compact Foldable Design, Pocket-Sized Portability, 2024, US 1 Yr Warranty, Blue ECOLOGO ECOLOGO ECOLOGO More results $1,219.99",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Amazon",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Samsung",
+     "model": "Galaxy A37",
+     "category": "ETC",
+     "credit": 50.0,
+     "upfrontPrice": 439.99,
+     "retailPrice": 489.99,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Samsung Galaxy A37 5G (2026), Unlocked Android Smartphone, 128GB, AMOLED Display, Triple Camera, IP68, Slim Phone, 5000mAh Battery, US Version, US 1 Yr Warranty, Awesome Charcoal",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.amazon.com/s?k=samsung+galaxy+a57+a37+a17+unlocked",
+     "evidenceText": "Samsung Galaxy A37 5G (2026), Unlocked Android Smartphone, 128GB, AMOLED Display, Triple Camera, IP68, Slim Phone, 5000mAh Battery, US Version, US 1 Yr Warranty, Awesome Charcoal $439.99",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Amazon",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Samsung",
+     "model": "Galaxy A57",
+     "category": "ETC",
+     "credit": 100.0,
+     "upfrontPrice": 499.99,
+     "retailPrice": 599.99,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Samsung Galaxy A57 5G (2026), Unlocked Android Smartphone, 128GB, AMOLED Display, Triple Camera, IP68, 5000mAh Battery, US Version, US 1 Yr Warranty, Awesome Gray More results",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.amazon.com/s?k=samsung+galaxy+a57+a37+a17+unlocked",
+     "evidenceText": "Samsung Galaxy A57 5G (2026), Unlocked Android Smartphone, 128GB, AMOLED Display, Triple Camera, IP68, 5000mAh Battery, US Version, US 1 Yr Warranty, Awesome Gray More results $499.99",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Amazon",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Samsung",
+     "model": "Galaxy S25",
+     "category": "ETC",
+     "credit": 105.55,
+     "upfrontPrice": 694.44,
+     "retailPrice": 799.99,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Samsung Galaxy S25 Cell Phone, 128GB Smartphone, Unlocked Android, AI Night Mode Camera, Snapdragon 8 Elite Fast Processor, ProScaler Display, 4000mAh Battery, 2025, US 1 Yr Warranty, Silver Shadow EPEAT ECOLOGO ECOLOGO ",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.amazon.com/s?k=samsung+galaxy+s25+unlocked",
+     "evidenceText": "Samsung Galaxy S25 Cell Phone, 128GB Smartphone, Unlocked Android, AI Night Mode Camera, Snapdragon 8 Elite Fast Processor, ProScaler Display, 4000mAh Battery, 2025, US 1 Yr Warranty, Silver Shadow EPEAT ECOLOGO ECOLOGO ECOLOGO $694.44",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Amazon",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Samsung",
      "model": "Galaxy S25+",
      "category": "ETC",
      "credit": 270.0,
@@ -1537,10 +1677,90 @@
      "monthly": null,
      "termMonths": null,
      "planCondition": null,
-     "headline": "Samsung Galaxy S25+ Cell Phone, 256GB Smartphone, Unlocked Android, AI Night Mode Camera, Snapdragon 8 Elite Fast Processor, ProScaler Display, 4900mAh Battery, 2025, US 1 Yr Warranty, Navy ECOLOGO EPEAT ECOLOGO ECOLOGO",
+     "headline": "Samsung Galaxy S25+ Cell Phone, 256GB Smartphone, Unlocked Android, AI Night Mode Camera, Snapdragon 8 Elite Fast Processor, ProScaler Display, 4900mAh Battery, 2025, US 1 Yr Warranty, Navy",
      "sourceType": "public-page",
-     "sourceUrl": "https://www.amazon.com/s?k=samsung+galaxy+s26+unlocked",
-     "evidenceText": "Samsung Galaxy S25+ Cell Phone, 256GB Smartphone, Unlocked Android, AI Night Mode Camera, Snapdragon 8 Elite Fast Processor, ProScaler Display, 4900mAh Battery, 2025, US 1 Yr Warranty, Navy ECOLOGO EPEAT ECOLOGO ECOLOGO $729.99",
+     "sourceUrl": "https://www.amazon.com/s?k=samsung+galaxy+s25+unlocked",
+     "evidenceText": "Samsung Galaxy S25+ Cell Phone, 256GB Smartphone, Unlocked Android, AI Night Mode Camera, Snapdragon 8 Elite Fast Processor, ProScaler Display, 4900mAh Battery, 2025, US 1 Yr Warranty, Navy $729.99",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Amazon",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Apple",
+     "model": "iPhone 18 Pro",
+     "category": "ETC",
+     "credit": null,
+     "upfrontPrice": 1439.0,
+     "retailPrice": null,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Apple iPhone 18 Pro Glacier 256GB (Unlocked)",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.amazon.com/s?k=apple+iphone+18+pro+unlocked",
+     "evidenceText": "Apple iPhone 18 Pro Glacier 256GB (Unlocked) $1,439.00",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Amazon",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Apple",
+     "model": "iPhone 18 Pro Max",
+     "category": "ETC",
+     "credit": null,
+     "upfrontPrice": 1789.0,
+     "retailPrice": null,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Apple iPhone 18 Pro Max Black 512GB (Unlocked)",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.amazon.com/s?k=apple+iphone+18+pro+unlocked",
+     "evidenceText": "Apple iPhone 18 Pro Max Black 512GB (Unlocked) $1,789.00",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Amazon",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Apple",
+     "model": "iPhone 17",
+     "category": "ETC",
+     "credit": null,
+     "upfrontPrice": 999.99,
+     "retailPrice": null,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "iPhone 17 Black 256GB (Unlocked)",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.amazon.com/s?k=apple+iphone+18+pro+unlocked",
+     "evidenceText": "iPhone 17 Black 256GB (Unlocked) $999.99",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Amazon",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Apple",
+     "model": "iPhone 17e",
+     "category": "ETC",
+     "credit": null,
+     "upfrontPrice": 839.0,
+     "retailPrice": null,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "iPhone 17e / 256GB / Black (Unlocked)",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.amazon.com/s?k=apple+iphone+18+pro+unlocked",
+     "evidenceText": "iPhone 17e / 256GB / Black (Unlocked) $839.00",
      "firstSeenDate": "2026-12-30"
     }
    ],
@@ -1723,133 +1943,161 @@
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+fold8+ultra+unlocked",
    "status": 200,
-   "bytes": 761580,
+   "bytes": 760867,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+fold8+unlocked",
    "status": 200,
-   "bytes": 767111,
+   "bytes": 767120,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+flip8+unlocked",
    "status": 200,
-   "bytes": 759515,
+   "bytes": 759629,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+ultra+unlocked",
    "status": 200,
-   "bytes": 789367,
+   "bytes": 789377,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+plus+unlocked",
    "status": 200,
-   "bytes": 764597,
+   "bytes": 764605,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+unlocked",
    "status": 200,
-   "bytes": 763471,
+   "bytes": 763586,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+fe+unlocked",
    "status": 200,
-   "bytes": 737789,
+   "bytes": 737796,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a57+unlocked",
    "status": 200,
-   "bytes": 731654,
+   "bytes": 731661,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a37+unlocked",
    "status": 200,
-   "bytes": 741578,
+   "bytes": 741586,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a27+unlocked",
    "status": 200,
-   "bytes": 763662,
+   "bytes": 763671,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a17+unlocked",
    "status": 200,
-   "bytes": 765003,
+   "bytes": 765310,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s25+ultra+unlocked",
    "status": 200,
-   "bytes": 745333,
+   "bytes": 745345,
    "offers": 0
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s25+unlocked",
    "status": 200,
-   "bytes": 763052,
+   "bytes": 762851,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+duo+unlocked",
    "status": 200,
-   "bytes": 759182,
+   "bytes": 759195,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+18+pro+max+unlocked",
    "status": 200,
-   "bytes": 763303,
+   "bytes": 763323,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+18+pro+unlocked",
    "status": 200,
-   "bytes": 764300,
+   "bytes": 764441,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17+pro+max+unlocked",
    "status": 200,
-   "bytes": 754622,
+   "bytes": 754338,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17+unlocked",
    "status": 200,
-   "bytes": 760666,
+   "bytes": 760675,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17e+unlocked",
    "status": 200,
-   "bytes": 754596,
+   "bytes": 754610,
+   "offers": 1
+  },
+  {
+   "site": "BBY",
+   "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+air+unlocked",
+   "status": 200,
+   "bytes": 758242,
+   "offers": 1
+  },
+  {
+   "site": "BBY",
+   "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+16+unlocked",
+   "status": 200,
+   "bytes": 765428,
+   "offers": 0
+  },
+  {
+   "site": "Amazon",
+   "url": "https://www.amazon.com/s?k=samsung+galaxy+s26+unlocked",
+   "status": 200,
+   "bytes": 1200773,
+   "offers": 3
+  },
+  {
+   "site": "Amazon",
+   "url": "https://www.amazon.com/s?k=samsung+galaxy+s26+ultra+unlocked",
+   "status": 200,
+   "bytes": 1023694,
    "offers": 1
   },
   {
@@ -1868,59 +2116,45 @@
   },
   {
    "site": "Amazon",
-   "url": "https://www.amazon.com/s?k=samsung+galaxy+s26+unlocked",
-   "status": 200,
-   "bytes": 1072722,
-   "offers": 4
-  },
-  {
-   "site": "Amazon",
-   "url": "https://www.amazon.com/s?k=samsung+galaxy+s26+ultra+unlocked",
-   "status": 503,
-   "bytes": 0,
-   "offers": 0
-  },
-  {
-   "site": "Amazon",
    "url": "https://www.amazon.com/s?k=samsung+galaxy+z+fold8+unlocked",
-   "status": 503,
-   "bytes": 0,
-   "offers": 0
+   "status": 200,
+   "bytes": 1108465,
+   "offers": 3
   },
   {
    "site": "Amazon",
    "url": "https://www.amazon.com/s?k=samsung+galaxy+z+flip8+unlocked",
-   "status": 503,
-   "bytes": 0,
-   "offers": 0
+   "status": 200,
+   "bytes": 934046,
+   "offers": 4
   },
   {
    "site": "Amazon",
    "url": "https://www.amazon.com/s?k=samsung+galaxy+a57+a37+a17+unlocked",
-   "status": 503,
-   "bytes": 0,
-   "offers": 0
+   "status": 200,
+   "bytes": 915871,
+   "offers": 2
   },
   {
    "site": "Amazon",
    "url": "https://www.amazon.com/s?k=samsung+galaxy+s25+unlocked",
-   "status": 503,
-   "bytes": 0,
-   "offers": 0
+   "status": 200,
+   "bytes": 993523,
+   "offers": 2
   },
   {
    "site": "Amazon",
    "url": "https://www.amazon.com/s?k=apple+iphone+18+pro+unlocked",
-   "status": 503,
-   "bytes": 0,
-   "offers": 0
+   "status": 200,
+   "bytes": 1013036,
+   "offers": 4
   },
   {
    "site": "Amazon",
    "url": "https://www.amazon.com/s?k=apple+iphone+17+unlocked",
-   "status": 503,
-   "bytes": 0,
-   "offers": 0
+   "status": 200,
+   "bytes": 954564,
+   "offers": 1
   }
  ],
  "priceHistory": [
@@ -2183,10 +2417,98 @@
   {
    "date": "2026-12-30",
    "account": "Amazon",
+   "model": "Galaxy Z Fold8",
+   "brand": "Samsung",
+   "price": 1599.99,
+   "retailPrice": 1899.99
+  },
+  {
+   "date": "2026-12-30",
+   "account": "Amazon",
+   "model": "Galaxy Z Fold8 Ultra",
+   "brand": "Samsung",
+   "price": 2099.98,
+   "retailPrice": null
+  },
+  {
+   "date": "2026-12-30",
+   "account": "Amazon",
+   "model": "Galaxy Z Flip8",
+   "brand": "Samsung",
+   "price": 1199.99,
+   "retailPrice": null
+  },
+  {
+   "date": "2026-12-30",
+   "account": "Amazon",
+   "model": "Galaxy Z Flip6",
+   "brand": "Samsung",
+   "price": 1219.99,
+   "retailPrice": null
+  },
+  {
+   "date": "2026-12-30",
+   "account": "Amazon",
+   "model": "Galaxy A37",
+   "brand": "Samsung",
+   "price": 439.99,
+   "retailPrice": 489.99
+  },
+  {
+   "date": "2026-12-30",
+   "account": "Amazon",
+   "model": "Galaxy A57",
+   "brand": "Samsung",
+   "price": 499.99,
+   "retailPrice": 599.99
+  },
+  {
+   "date": "2026-12-30",
+   "account": "Amazon",
+   "model": "Galaxy S25",
+   "brand": "Samsung",
+   "price": 694.44,
+   "retailPrice": 799.99
+  },
+  {
+   "date": "2026-12-30",
+   "account": "Amazon",
    "model": "Galaxy S25+",
    "brand": "Samsung",
    "price": 729.99,
    "retailPrice": 999.99
+  },
+  {
+   "date": "2026-12-30",
+   "account": "Amazon",
+   "model": "iPhone 18 Pro",
+   "brand": "Apple",
+   "price": 1439.0,
+   "retailPrice": null
+  },
+  {
+   "date": "2026-12-30",
+   "account": "Amazon",
+   "model": "iPhone 18 Pro Max",
+   "brand": "Apple",
+   "price": 1789.0,
+   "retailPrice": null
+  },
+  {
+   "date": "2026-12-30",
+   "account": "Amazon",
+   "model": "iPhone 17",
+   "brand": "Apple",
+   "price": 999.99,
+   "retailPrice": null
+  },
+  {
+   "date": "2026-12-30",
+   "account": "Amazon",
+   "model": "iPhone 17e",
+   "brand": "Apple",
+   "price": 839.0,
+   "retailPrice": null
   }
  ],
  "lastCheckedDate": "2026-12-30"
