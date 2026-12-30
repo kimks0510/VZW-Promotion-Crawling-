@@ -187,7 +187,7 @@ def run_channels() -> None:
     self-stages public/data/channels.json + deep-promotions mirror)."""
     script = ROOT / "scripts" / "collect_channels.py"
     try:
-        result = subprocess.run([sys.executable, str(script)], timeout=300, check=False)
+        result = subprocess.run([sys.executable, str(script)], timeout=480, check=False)
         print(f"Channels check exited {result.returncode}")
     except Exception as exc:
         print(f"Channels check FAILED to run ({exc}); continuing.")

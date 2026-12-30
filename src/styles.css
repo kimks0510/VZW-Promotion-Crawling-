@@ -1542,13 +1542,13 @@ body{
 .cal-rowlabel .cal-model{flex-direction:row;align-items:center;justify-content:space-between;gap:6px}
 .cal-model b{overflow:hidden;text-overflow:ellipsis}
 .cal-model small{color:var(--ink-3);font-size:11px;font-weight:650;font-variant-numeric:tabular-nums}
-.cal-row.vendor-start{border-top:2px solid #8b95a1}
+.cal-row.group-start{border-top:2px solid #8b95a1}
 .cal-timeline{background-image:repeating-linear-gradient(to right,rgba(0,27,55,.08) 0,rgba(0,27,55,.08) 1px,transparent 1px,transparent var(--week-w,126px))}
 .cal-today{z-index:1;width:2px;opacity:.6}
 .cal-bar{height:20px;line-height:18px;font-size:11.5px}
 .cat-PLAIN{background:#eceff2;color:#6b7684}
 .cal-narrow .cal-left{position:relative;left:auto}
-[data-theme="dark"] .cal-row.vendor-start{border-top-color:#6b7684}
+[data-theme="dark"] .cal-row.group-start{border-top-color:#6b7684}
 [data-theme="dark"] .cal-vendor.vendor-Apple b{background:#f2f4f6;color:#191f28}
 [data-theme="dark"] .cat-PLAIN{background:#39424e;color:#d1d6db}
 
@@ -1617,3 +1617,22 @@ body{
 [data-theme="dark"] .cal-bar.cat-CRM{background:#4c3a78}
 [data-theme="dark"] .cal-dropdown{background:#202026;border-color:#39424e}
 [data-theme="dark"] .cal-raw-text{background:#161a20;color:#c3cad2;border-color:#39424e}
+
+/* --- 2026-12-31: visible column lines, segment groups, text at bar start --- */
+.cal-rowlabel>span,.cal-colheads>span{align-self:stretch;align-content:center;border-right:1px solid #c4ccd5}
+.cal-rowlabel>span:last-child,.cal-colheads>span:last-child{border-right:0}
+.cal-left{border-right:2px solid #8b95a1}
+.cal-rowline{border-bottom:1px solid #e3e7eb}
+.cal-row.group-start{border-top:2px solid #8b95a1}
+.cal-timeline{background-image:linear-gradient(to right,#c4ccd5 1px,transparent 1px);background-size:var(--week-w) 100%;background-position:var(--mon) 0}
+.cal-bar{overflow:hidden}
+.cal-bar .cal-bt{grid-template-columns:32px repeat(3,66px) 42px repeat(3,62px)}
+.cal-bar-from{left:auto;right:8px}
+[data-theme="dark"] .cal-rowlabel>span,[data-theme="dark"] .cal-colheads>span{border-right-color:#4a5462}
+[data-theme="dark"] .cal-left{border-right-color:#6b7684}
+[data-theme="dark"] .cal-rowline{border-bottom-color:#2a3038}
+[data-theme="dark"] .cal-timeline{background-image:linear-gradient(to right,#4a5462 1px,transparent 1px)}
+.cat-RV{background:#ffe1a8;color:#7a4d00}
+[data-theme="dark"] .cal-bar.cat-RV{background:#6b4a12}
+.cal-evidence-label{display:block;margin:0 0 6px;color:#6b7684}
+.cal-source-fields{margin-top:12px}

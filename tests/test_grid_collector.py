@@ -23,7 +23,7 @@ class GridCollectorTests(unittest.TestCase):
     def test_parses_official_api_promotion(self):
         payload = {"productListById": {"dev1": {
             "displayName": "Samsung Galaxy S26 Ultra", "brandName": "Samsung", "isSmartPhone": True,
-            "canonicalUrl": "/smartphones/samsung-galaxy-s26-ultra/",
+            "canonicalUrl": "smartphones/samsung-galaxy-s26-ultra/",
             "price": {"FRP": {"originalPrice": "1299.99"}, "DPP": {
                 "originalPrice": "36.11", "contractTerm": 36,
                 "promotion": {"price": {"allPromotions": [{
