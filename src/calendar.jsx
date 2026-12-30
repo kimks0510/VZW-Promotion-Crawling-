@@ -17,7 +17,7 @@ const loadRange = () => { try { return localStorage.getItem("cal-range") || "14"
 const DEFAULT_COL_W = { act: 72, vendor: 54, seg: 76, model: 180, cat: 66, cond: 104 };
 // Amounts printed at the start of the bar: MRC High/Mid/Low, then credit
 // High/Mid/Low. Bars too short for that show less; hover has everything.
-const BAR_FULL_W = 490, BAR_DEVICE_W = 312, BAR_MRC_W = 160;
+const BAR_FULL_W = 520, BAR_DEVICE_W = 342, BAR_MRC_W = 190;
 const LANE_H = 27;
 const T_MIX_NAMES = { High: "Loaded", Mid: "More", Low: "Standard" };
 // Device sold at list price with no credit: listed for MRC comparison but
@@ -539,7 +539,7 @@ function BarText({ offer: o, width }) {
   const amount = (c, key, f) => c[key] == null && c.gated ? "–" : f(c[key]);
   const usd = (digits) => (v) => money(v, digits, o.currency);
   return <span className="cal-bt cal-bt-tiers">
-    <span>{join(cells, (c) => amount(c, "mrc", usd(1)))}</span>
+    <span><em>MRC</em>{join(cells, (c) => amount(c, "mrc", usd(1)))}</span>
     {width >= BAR_DEVICE_W && <span className="sub"><em>기기</em>{join(cells, (c) => amount(c, "device", (v) => deviceText(v, o.currency)))}</span>}
     {width >= BAR_FULL_W && <span className="sub"><em>크레딧</em>{o.isPlain ? "할인 없음"
       : <>{join(trailing ? on : cells, (c) => amount(c, "credit", usd(0)))}{trailing && <span className="gate"> {planGate(o)}</span>}</>}</span>}
