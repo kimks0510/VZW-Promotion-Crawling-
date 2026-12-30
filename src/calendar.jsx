@@ -17,7 +17,7 @@ const loadRange = () => { try { return localStorage.getItem("cal-range") || "14"
 const DEFAULT_COL_W = { act: 72, vendor: 54, seg: 76, model: 180, cat: 66, cond: 104 };
 // Amounts printed at the start of the bar: MRC High/Mid/Low, then credit
 // High/Mid/Low. Bars too short for that show less; hover has everything.
-const BAR_FULL_W = 560, BAR_DEVICE_W = 388, BAR_MRC_W = 224;
+const BAR_FULL_W = 490, BAR_DEVICE_W = 312, BAR_MRC_W = 160;
 const LANE_H = 27;
 const T_MIX_NAMES = { High: "Loaded", Mid: "More", Low: "Standard" };
 // Device sold at list price with no credit: listed for MRC comparison but
@@ -531,23 +531,18 @@ function BarText({ offer: o, width }) {
   if (width < BAR_MRC_W) {
     return short(cells.find((c) => c.mrc != null)?.mrc);
   }
-  const full = width >= BAR_FULL_W;
+  // High/Mid/Low joined by slashes: MRC, device payment, then credit.
+  const join = (list, f) => list.map(f).join("/");
   const on = cells.filter((c) => !c.gated);
-  const rest = 3 - on.length;
-  // Lower tiers without this offer: full-price MRC, and the gate said once
-  // where their credit would be.
-  const trailing = rest > 0 && cells.slice(on.length).every((c) => c.gated);
-  const cell = (c, key, digits) => <span key={key + c.label}>
-    {c[key] == null && c.gated ? "" : <><i>{c.label[0]}</i>{money(c[key], digits, o.currency)}</>}</span>;
-  return <span className="cal-bt">
-    <em>MRC</em>
-    {cells.map((c) => cell(c, "mrc", 2))}
-    {width >= BAR_DEVICE_W && <><em>기기</em>{cells.map((c) => <span key={`d${c.label}`} className="sub">
-      {c.device == null && c.gated ? "" : deviceText(c.device, o.currency)}</span>)}</>}
-    {full && <em>크레딧</em>}
-    {full && (o.isPlain ? <span className="gate" style={{ gridColumn: "span 3" }}>할인 없음</span>
-      : (trailing ? on : cells).map((c) => <span key={`c${c.label}`} className="sub">{money(c.credit, 0, o.currency)}</span>))}
-    {full && !o.isPlain && trailing && <span className="gate" style={{ gridColumn: `span ${rest}` }}>{planGate(o)}</span>}
+  // Lower tiers without this offer: the gate is said once after the credits.
+  const trailing = on.length < 3 && cells.slice(on.length).every((c) => c.gated);
+  const amount = (c, key, f) => c[key] == null && c.gated ? "–" : f(c[key]);
+  const usd = (digits) => (v) => money(v, digits, o.currency);
+  return <span className="cal-bt cal-bt-tiers">
+    <span>{join(cells, (c) => amount(c, "mrc", usd(1)))}</span>
+    {width >= BAR_DEVICE_W && <span className="sub"><em>기기</em>{join(cells, (c) => amount(c, "device", (v) => deviceText(v, o.currency)))}</span>}
+    {width >= BAR_FULL_W && <span className="sub"><em>크레딧</em>{o.isPlain ? "할인 없음"
+      : <>{join(trailing ? on : cells, (c) => amount(c, "credit", usd(0)))}{trailing && <span className="gate"> {planGate(o)}</span>}</>}</span>}
   </span>;
 }
 
