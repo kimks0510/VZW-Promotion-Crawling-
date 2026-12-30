@@ -222,6 +222,32 @@ class SamsungParserFixTest(unittest.TestCase):
         self.assertEqual(rec["financing"]["termMonths"], 36)
         self.assertTrue(rec["diagnostics"]["tradeInExcerpts"])
 
+    def test_productgroup_variants_and_script_embedded_trade_in(self):
+        # AEM buy-page shape (verified samsung.com/ca 2026-12-30,
+        # synthetic values): ProductGroup JSON-LD + trade-in amount
+        # only inside a text/javascript embedded JSON block, which
+        # visible-text regexes cannot see.
+        html = (
+            '<script type="application/ld+json">'
+            '{"@type":"ProductGroup","name":"Galaxy S26 Ultra",'
+            '"hasVariant":[{"@type":"Product",'
+            '"name":"Galaxy S26 Ultra 256 GB Pink",'
+            '"offers":{"price":"1111.99"}},'
+            '{"@type":"Product","name":"Galaxy S26 Ultra 512 GB Pink",'
+            '"offers":{"price":"1333.99"}}]}</script>'
+            '<script type="text/javascript">var data={"services":'
+            '[{"serviceType":"TRADE-IN","optionItems":[{"title":'
+            '"\\u003cb\\u003eSave up to $888.00 on Galaxy S26 Ultra '
+            'with eligible device trade-in\\u003c/b\\u003e"}]}]};'
+            '</script>'
+            '<p>Pay over time with 0% APR for up to 36 months</p>')
+        rec = cm.parse_samsung_buy(html, "Galaxy S26 Ultra")
+        self.assertEqual([p["listPriceFrom"] for p in rec["products"]],
+                         [1111.99, 1333.99])
+        self.assertEqual(rec["tradeInCreditUpTo"], 888)
+        self.assertEqual(rec["diagnostics"]["scriptTradeInCredits"], [888])
+        self.assertEqual(rec["financing"]["termMonths"], 36)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -85,17 +85,15 @@ def _text(fragment):
 
 
 def parse_products(buy_html):
-    """JSON-LD Product entries: model + AggregateOffer low/high price."""
+    """JSON-LD Product entries: model + AggregateOffer low/high price.
+
+    Samsung buy pages use ProductGroup with hasVariant Products
+    (verified on samsung.com/ca 2026-12-30, same AEM platform as US);
+    variants are flattened so model matching sees real variant names.
+    """
     products = []
-    for match in re.finditer(
-            r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>',
-            buy_html, re.S | re.I):
-        try:
-            payload = json.loads(match.group(1))
-        except Exception:
-            continue
-        if not isinstance(payload, dict) or payload.get("@type") != "Product":
-            continue
+
+    def add(payload):
         offers = payload.get("offers") or []
         if isinstance(offers, dict):
             offers = [offers]
@@ -105,8 +103,27 @@ def parse_products(buy_html):
                 low = offer.get("lowPrice", offer.get("price", low))
                 high = offer.get("highPrice", high)
         if payload.get("name") and low is not None:
-            products.append({"model": payload["name"], "listPriceFrom": low,
-                             "listPriceTo": high})
+            products.append({"model": payload["name"],
+                             "listPriceFrom": float(low),
+                             "listPriceTo": float(high) if high else None})
+
+    for match in re.finditer(
+            r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>',
+            buy_html, re.S | re.I):
+        try:
+            payload = json.loads(match.group(1))
+        except Exception:
+            continue
+        items = payload if isinstance(payload, list) else [payload]
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            if item.get("@type") == "Product":
+                add(item)
+            elif item.get("@type") == "ProductGroup":
+                for variant in item.get("hasVariant") or []:
+                    if isinstance(variant, dict):
+                        add(variant)
     return products
 
 
@@ -240,6 +257,41 @@ def _embedded_json_prices(buy_html, model):
     return prices, blocks
 
 
+def _embedded_script_offers(buy_html):
+    """Trade-in amounts from embedded script JSON (AEM buy pages).
+
+    Verified on samsung.com/ca 2026-12-30 (same platform as US): the
+    buy page embeds a large text/javascript block whose JSON carries
+    services[{"serviceType":"TRADE-IN", optionItems titles like
+    "Save up to $1,153.00 on Galaxy S26 Ultra with eligible device
+    trade-in"}] and offer-banner foldTitle text. _text() strips
+    scripts, so headline regexes over visible text never see these
+    amounts; scan script bodies directly, unescaping \\u003c-style
+    sequences first. Returns (amounts, script_blocks_scanned).
+    """
+    amounts = []
+    blocks = 0
+    for match in re.finditer(r"<script[^>]*>(.*?)</script>",
+                             buy_html, re.S | re.I):
+        blob = match.group(1)
+        if "trade" not in blob.lower():
+            continue
+        blocks += 1
+        decoded = blob.encode("utf-8", "replace").decode(
+            "unicode_escape", "replace")
+        text = _text(decoded)
+        amounts += _amounts(
+            r"save up to \$([0-9,]+)(?:\.[0-9]{2})?[^.]{0,80}trade[- ]?in",
+            text)
+        amounts += _amounts(
+            r"\$([0-9,]+)(?:\.[0-9]{2})?[^.]{0,80}with eligible device "
+            r"trade[- ]?in", text)
+        amounts += _amounts(
+            r"up to \$([0-9,]+)(?:\.[0-9]{2})?\s+(?:instant\s+)?"
+            r"trade[- ]?in credit", text)
+    return amounts, blocks
+
+
 def _keyword_excerpts(text, keywords, limit=3):
     excerpts = []
     low = text.lower()
@@ -277,6 +329,8 @@ def parse_samsung_buy(buy_html, model):
     trade_credits += _amounts(
         r"trade[- ]?in[^.]{0,60}?(?:up to )?\$([0-9,]+)(?:\.00)?\s+"
         r"(?:instant )?credit", text)
+    script_credits, script_blocks = _embedded_script_offers(buy_html)
+    trade_credits += script_credits
     no_trade = _amounts(
         r"(?:up to )?\$([0-9,]+) off[^.]{0,60}(?:no trade[- ]?in|without "
         r"(?:a )?trade[- ]?in)", text)
@@ -314,6 +368,8 @@ def parse_samsung_buy(buy_html, model):
             "matchedProducts": len(products),
             "embeddedJsonBlocks": embedded_blocks,
             "embeddedPrices": embedded_prices[:10],
+            "scriptOfferBlocks": script_blocks,
+            "scriptTradeInCredits": sorted(set(script_credits)),
             "tradeInExcerpts": _keyword_excerpts(
                 text, ["trade-in credit", "trade in credit"]),
             "financingExcerpts": _keyword_excerpts(text, ["0% apr"]),
