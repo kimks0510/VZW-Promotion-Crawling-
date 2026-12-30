@@ -1,0 +1,712 @@
+{
+ "country": "CA",
+ "currency": "CAD",
+ "observedDate": "2026-12-30",
+ "bell": {
+  "stale": false,
+  "cards": [
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "iPhone 17",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 4.99,
+     "termMonths": 24,
+     "buyout": 816.0
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "iPhone 17 Pro Max",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 33.83,
+     "termMonths": 24,
+     "buyout": 960.0
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "iPhone 18 Pro Max",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 37.46,
+     "termMonths": 24,
+     "buyout": 1054.92
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "iPhone 18 Pro",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 33.72,
+     "termMonths": 24,
+     "buyout": 990.0
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "iPhone 16",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 5.0,
+     "termMonths": 24,
+     "buyout": 720.0
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "iPhone Duo",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 77.12,
+     "termMonths": 24,
+     "buyout": 1233.79
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "Samsung Galaxy S26",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 1.0,
+     "termMonths": 24,
+     "buyout": 456.0
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "Samsung Galaxy S26 FE",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 1.0,
+     "termMonths": 24,
+     "buyout": 336.0
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "Samsung Galaxy S26 Ultra",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 25.0,
+     "termMonths": 24,
+     "buyout": 960.0
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "Samsung Galaxy Z Flip8",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 14.67,
+     "termMonths": 24,
+     "buyout": 847.92
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "Samsung Galaxy Z Fold8",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 44.5,
+     "termMonths": 24,
+     "buyout": 1332.0
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "Samsung Galaxy Z Fold8 Ultra",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 64.42,
+     "termMonths": 24,
+     "buyout": 1153.92
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "Samsung Galaxy S26+",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 28.64,
+     "termMonths": 24,
+     "buyout": 792.72
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "Samsung XCover7 Pro",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 33.3,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "Samsung Galaxy A57 5G",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 10.0,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "Samsung Galaxy A17 5G",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 11.99,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "Samsung Galaxy S24",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 5.0,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "Samsung Galaxy S24 Ultra",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 15.0,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "Google Pixel 11 Pro",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 1.0,
+     "termMonths": 24,
+     "buyout": 336.0
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "Google Pixel 11",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 1.0,
+     "termMonths": 24,
+     "buyout": 0.0
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "Google Pixel 11 Pro XL",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 1.0,
+     "termMonths": 24,
+     "buyout": 576.0
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "Google Pixel 10a",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 3.96,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "iPhone 17e",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 42.8,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "iPhone 15",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 42.8,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "iPhone 16 Pro",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 15.0,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "iPhone 16 Pro Max",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 20.0,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "iPhone 16 Plus",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 12.0,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "iPhone 17 Pro",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 33.52,
+     "termMonths": 24,
+     "buyout": 545.15
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "iPhone Air",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 40.29,
+     "termMonths": 24,
+     "buyout": 300.0
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "iPhone 15 Pro Max",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 15.0,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "iPhone 15 Pro",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 15.0,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "Google Pixel 9",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 7.0,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "Google Pixel 9 Pro",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 12.0,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "Google Pixel 9 Pro XL",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 17.0,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "ahlo 2",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 1.0,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "ahlo 1",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 1.0,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "Nubia Cymbal 2",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 4.0,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "motorola edge - 2026",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 15.0,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "moto g 2026",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 10.0,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "planMonthlyFrom": 90.0
+   }
+  ],
+  "source": {
+   "type": "public_page",
+   "url": "https://www.bell.ca/Accessibility_services/Mobile_handsets"
+  }
+ },
+ "probes": [
+  {
+   "site": "Telus",
+   "url": "https://www.telus.com/en/mobility/phones",
+   "status": 200,
+   "bytes": 586242,
+   "hasNextData": true,
+   "hasJsonLd": false,
+   "priceSnippets": [
+    "$19.99",
+    "$12.99",
+    "$24.67",
+    "$24.67",
+    "$19.99"
+   ]
+  },
+  {
+   "site": "Rogers",
+   "url": "https://www.rogers.com/phones",
+   "status": 200,
+   "bytes": 31187,
+   "hasNextData": false,
+   "hasJsonLd": false,
+   "priceSnippets": []
+  },
+  {
+   "site": "SamsungCA",
+   "url": "https://www.samsung.com/ca/smartphones/galaxy-s26-ultra/buy/",
+   "status": 200,
+   "bytes": 1269410,
+   "hasNextData": false,
+   "hasJsonLd": true,
+   "priceSnippets": [
+    "$2049.99",
+    "$2,049.99",
+    "$2049.99",
+    "$2,049.99",
+    "$2049.99"
+   ]
+  },
+  {
+   "site": "AppleCA",
+   "url": "https://www.apple.com/ca/shop/trade-in",
+   "status": 200,
+   "bytes": 350712,
+   "hasNextData": false,
+   "hasJsonLd": true,
+   "priceSnippets": []
+  }
+ ],
+ "manufacturers": {
+  "AppleCA": {
+   "channel": "manufacturer",
+   "country": "CA",
+   "currency": "CAD",
+   "stale": false,
+   "tradeIn": {
+    "perModelTable": [
+     {
+      "device": "iPhone 17 Pro Max",
+      "maxCredit": 1500,
+      "currency": "CAD"
+     },
+     {
+      "device": "iPhone 17 Pro",
+      "maxCredit": 1255,
+      "currency": "CAD"
+     },
+     {
+      "device": "iPhone Air",
+      "maxCredit": 875,
+      "currency": "CAD"
+     },
+     {
+      "device": "iPhone 17",
+      "maxCredit": 855,
+      "currency": "CAD"
+     },
+     {
+      "device": "Apple Watch Ultra 3",
+      "maxCredit": 590,
+      "currency": "CAD"
+     },
+     {
+      "device": "Apple Watch Series 11",
+      "maxCredit": 330,
+      "currency": "CAD"
+     },
+     {
+      "device": "Apple Watch SE (3rd generation)",
+      "maxCredit": 160,
+      "currency": "CAD"
+     },
+     {
+      "device": "Apple Watch Series 10",
+      "maxCredit": 220,
+      "currency": "CAD"
+     },
+     {
+      "device": "iPad Pro",
+      "maxCredit": 1310,
+      "currency": "CAD"
+     },
+     {
+      "device": "iPad Air",
+      "maxCredit": 715,
+      "currency": "CAD"
+     },
+     {
+      "device": "iPad",
+      "maxCredit": 450,
+      "currency": "CAD"
+     },
+     {
+      "device": "iPad mini",
+      "maxCredit": 390,
+      "currency": "CAD"
+     },
+     {
+      "device": "MacBook Pro",
+      "maxCredit": 1655,
+      "currency": "CAD"
+     },
+     {
+      "device": "MacBook Air",
+      "maxCredit": 910,
+      "currency": "CAD"
+     },
+     {
+      "device": "iMac",
+      "maxCredit": 390,
+      "currency": "CAD"
+     },
+     {
+      "device": "Mac mini",
+      "maxCredit": 495,
+      "currency": "CAD"
+     }
+    ]
+   }
+  },
+  "SamsungCA": {
+   "channel": "manufacturer",
+   "country": "CA",
+   "currency": "CAD",
+   "probeOnly": true,
+   "stale": true,
+   "tradeIn": {
+    "perModelTable": []
+   }
+  }
+ }
+}

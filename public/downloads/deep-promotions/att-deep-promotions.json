@@ -23,7 +23,7 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "UNKNOWN"
+    "UPG"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -33,7 +33,7 @@
      "planNames": [
       "AT&T Premium 2.0"
      ],
-     "credit": 1200.24,
+     "credit": 1200.0,
      "monthly": 0.0
     },
     {
@@ -42,8 +42,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 930.0,
+     "monthly": 7.51
     },
     {
      "tier": 3,
@@ -51,8 +51,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 500.0,
+     "monthly": 19.45
     }
    ],
    "headlineCredit": 1200.24,
@@ -71,7 +71,8 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Eligible unlimited plan",
+    "Premium 2.0 or higher: up to $1,200 credit; Extra 2.0 or higher: up to $930 credit; Value 2.0: up to $500 credit",
+    "trade-in device amounts (public terms): $35 / $80 / $130 / $180",
     "Direct AT&T Grid card and offer terms."
    ],
    "source": {
@@ -81,35 +82,36 @@
    },
    "observedDate": "2026-12-30",
    "confidence": "High",
-   "rawText": "Quick view Apple Rated4.1out of 5 stars with3113reviews 4.1 3K iPhone 18 Pro Price was $33.34 per month, now As low as $0.00 per month As low as $0.00 /mo. $33.34 /mo. with eligible trade-in Req's upgrade, eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Apple Rated4out of 5 stars with3333reviews 4.0 3K iPhone 18 Pro Price was $33.34 per month, now As low as $0.00 per month As low as $0.00 /mo. $33.34 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
     "tradeIn.generationTiers"
    ],
    "legacy": {
     "offerId": "b1df94a702d21a9a",
     "mechanic": "Trade-in",
-    "plan": "Eligible unlimited plan",
+    "plan": "Premium 2.0 or higher: up to $1,200 credit; Extra 2.0 or higher: up to $930 credit; Value 2.0: up to $500 credit",
     "lineAction": "Offer-dependent",
     "headline": "$1,200 off",
-    "tiv": null,
+    "tiv": "$35 / $80 / $130 / $180",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
-    "tierCredits": null,
+    "tierCredits": {
+     "high": 1200.0,
+     "mid": 930.0,
+     "low": 500.0
+    },
     "retailSource": null,
     "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -137,7 +139,21 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Eligible unlimited plan",
+     "requirement": "Premium 2.0 or higher: up to $1,200 credit; Extra 2.0 or higher: up to $930 credit; Value 2.0: up to $500 credit",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Premium 2.0 or higher: up to $1,200 credit; Extra 2.0 or higher: up to $930 credit; Value 2.0: up to $500 credit",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Premium 2.0 or higher: up to $1,200 credit; Extra 2.0 or higher: up to $930 credit; Value 2.0: up to $500 credit",
      "planIds": []
     }
    ],
@@ -147,35 +163,45 @@
      "planName": "AT&T Premium 2.0",
      "planMonthly": 90,
      "deviceMonthly": 0.0,
-     "creditTotal": 1200.24,
-     "monthlyCredit": 33.34,
+     "creditTotal": 1200.0,
+     "monthlyCredit": 33.33,
      "termMonths": 36,
      "totalMonthly": 90.0,
      "totalCostTerm": 3240.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 700.0,
+      "netDeltaTerm": 740.0
+     }
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 7.51,
+     "creditTotal": 930.0,
+     "monthlyCredit": 25.83,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 77.51,
+     "totalCostTerm": 2790.36,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 430.0,
+      "netDeltaTerm": 290.0
+     }
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 19.45,
+     "creditTotal": 500.0,
+     "monthlyCredit": 13.89,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 69.45,
+     "totalCostTerm": 2500.2,
      "vsLow": null
     }
    ]
@@ -253,7 +279,7 @@
    },
    "observedDate": "2026-12-30",
    "confidence": "High",
-   "rawText": "Quick view Apple Rated3.6out of 5 stars with6649reviews 3.6 6K iPhone 18 Pro Max Price was $36.12 per month, now As low as $2.78 per month As low as $2.78 /mo. $36.12 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Apple Rated3.6out of 5 stars with6704reviews 3.6 6K iPhone 18 Pro Max Price was $36.12 per month, now As low as $2.78 per month As low as $2.78 /mo. $36.12 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -451,7 +477,7 @@
    },
    "observedDate": "2026-12-30",
    "confidence": "High",
-   "rawText": "Quick view Apple Rated4out of 5 stars with2279reviews 4.0 2K iPhone Duo Price was $55.56 per month, now As low as $22.23 per month As low as $22.23 /mo. $55.56 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Apple Rated4out of 5 stars with2292reviews 4.0 2K iPhone Duo Price was $55.56 per month, now As low as $22.23 per month As low as $22.23 /mo. $55.56 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -637,7 +663,8 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Eligible unlimited plan",
+    "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
+    "trade-in device amounts (public terms): $35",
     "Direct AT&T Grid card and offer terms.",
     "headline credit unresolved: card states an additional monthly bill credit that may already be inside the advertised monthly (double-count guard); monthly kept, credit not published until detail terms resolve it"
    ],
@@ -648,7 +675,7 @@
    },
    "observedDate": "2026-12-30",
    "confidence": "High",
-   "rawText": "Quick view Apple Rated4.1out of 5 stars with12976reviews 4.1 12K iPhone 17 Pro Price was $30.56 per month, now $14.99 per month $14.99 /mo. $30.56 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Includes additional $5.56/mo. bill credit for 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Apple Rated4.1out of 5 stars with12985reviews 4.1 12K iPhone 17 Pro Price was $30.56 per month, now $14.99 per month $14.99 /mo. $30.56 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Includes additional $5.56/mo. bill credit for 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -662,10 +689,10 @@
    "legacy": {
     "offerId": "70106a1224519974",
     "mechanic": "EIP",
-    "plan": "Eligible unlimited plan",
+    "plan": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
     "lineAction": "New line",
     "headline": "$561 off",
-    "tiv": null,
+    "tiv": "$35",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
@@ -704,7 +731,7 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Eligible unlimited plan",
+     "requirement": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
      "planIds": []
     }
    ],
@@ -820,7 +847,7 @@
    },
    "observedDate": "2026-12-30",
    "confidence": "High",
-   "rawText": "Quick view Apple Rated4.1out of 5 stars with27825reviews 4.1 27K iPhone 17 Pro Max Price was $33.34 per month, now $19.99 per month $19.99 /mo. $33.34 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Includes additional $5.56/mo. bill credit for 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Apple Rated4.1out of 5 stars with27828reviews 4.1 27K iPhone 17 Pro Max Price was $33.34 per month, now $19.99 per month $19.99 /mo. $33.34 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Includes additional $5.56/mo. bill credit for 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -992,7 +1019,7 @@
    },
    "observedDate": "2026-12-30",
    "confidence": "High",
-   "rawText": "Quick view Samsung Rated4.7out of 5 stars with25679reviews 4.7 25K Galaxy S26 Ultra Price was $38.89 per month, now As low as $5.56 per month As low as $5.56 /mo. $38.89 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Samsung Rated4.7out of 5 stars with25692reviews 4.7 25K Galaxy S26 Ultra Price was $38.89 per month, now As low as $5.56 per month As low as $5.56 /mo. $38.89 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -1178,7 +1205,8 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Eligible unlimited plan",
+    "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
+    "trade-in device amounts (public terms): $35 / $699",
     "Direct AT&T Grid card and offer terms."
    ],
    "source": {
@@ -1188,7 +1216,7 @@
    },
    "observedDate": "2026-12-30",
    "confidence": "High",
-   "rawText": "Quick view Samsung Rated4.6out of 5 stars with710reviews 4.6 710 Galaxy S26 FE Price was $19.45 per month, now $0.00 per month $0.00 /mo. $19.45 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Samsung Rated4.6out of 5 stars with711reviews 4.6 711 Galaxy S26 FE Price was $19.45 per month, now $0.00 per month $0.00 /mo. $19.45 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -1201,10 +1229,10 @@
    "legacy": {
     "offerId": "5c16014a6d18870f",
     "mechanic": "EIP",
-    "plan": "Eligible unlimited plan",
+    "plan": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
     "lineAction": "New line",
     "headline": "$700 off",
-    "tiv": null,
+    "tiv": "$35 / $699",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
@@ -1243,7 +1271,7 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Eligible unlimited plan",
+     "requirement": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
      "planIds": []
     }
    ],
@@ -1299,7 +1327,8 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "NEW_NON_PORT"
+    "NEW_NON_PORT",
+    "UPG"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -1309,7 +1338,7 @@
      "planNames": [
       "AT&T Premium 2.0"
      ],
-     "credit": 1900.08,
+     "credit": 1900.0,
      "monthly": 0.0
     },
     {
@@ -1318,8 +1347,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1000.0,
+     "monthly": 25.0
     },
     {
      "tier": 3,
@@ -1327,8 +1356,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 500.0,
+     "monthly": 38.89
     }
    ],
    "headlineCredit": 1900.08,
@@ -1347,8 +1376,8 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
-    "trade-in device amounts (public terms): $35 / $699",
+    "Premium 2.0 or higher: up to $1,900 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
+    "trade-in device amounts (public terms): $35 / $60 / $80 / $95 / $290",
     "Direct AT&T Grid card and offer terms."
    ],
    "source": {
@@ -1358,35 +1387,37 @@
    },
    "observedDate": "2026-12-30",
    "confidence": "High",
-   "rawText": "Quick view Samsung Rated4.8out of 5 stars with3863reviews 4.8 3K Galaxy Z Fold8 Price was $52.78 per month, now As low as $0.00 per month As low as $0.00 /mo. $52.78 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Samsung Rated4.8out of 5 stars with3865reviews 4.8 3K Galaxy Z Fold8 Price was $52.78 per month, now As low as $0.00 per month As low as $0.00 /mo. $52.78 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
     "lineCharge",
-    "planTiers.low",
-    "planTiers.mid",
     "tradeIn.generationTiers"
    ],
    "legacy": {
     "offerId": "fdc2a8eb1bc4ebd6",
     "mechanic": "Trade-in",
-    "plan": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
+    "plan": "Premium 2.0 or higher: up to $1,900 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
     "lineAction": "Offer-dependent",
     "headline": "$1,900 off",
-    "tiv": "$35 / $699",
+    "tiv": "$35 / $60 / $80 / $95 / $290",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
-    "tierCredits": null,
+    "tierCredits": {
+     "high": 1900.0,
+     "mid": 1000.0,
+     "low": 500.0
+    },
     "retailSource": null,
     "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -1414,7 +1445,21 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
+     "requirement": "Premium 2.0 or higher: up to $1,900 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "Premium 2.0 or higher: up to $1,900 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "Premium 2.0 or higher: up to $1,900 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
      "planIds": []
     }
    ],
@@ -1424,35 +1469,45 @@
      "planName": "AT&T Premium 2.0",
      "planMonthly": 90,
      "deviceMonthly": 0.0,
-     "creditTotal": 1900.08,
+     "creditTotal": 1900.0,
      "monthlyCredit": 52.78,
      "termMonths": 36,
      "totalMonthly": 90.0,
      "totalCostTerm": 3240.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 1400.0,
+      "netDeltaTerm": 40.0
+     }
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 25.0,
+     "creditTotal": 1000.0,
+     "monthlyCredit": 27.78,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 95.0,
+     "totalCostTerm": 3420.0,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 500.0,
+      "netDeltaTerm": 220.0
+     }
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 38.89,
+     "creditTotal": 500.0,
+     "monthlyCredit": 13.89,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 88.89,
+     "totalCostTerm": 3200.04,
      "vsLow": null
     }
    ]
@@ -1530,7 +1585,7 @@
    },
    "observedDate": "2026-12-30",
    "confidence": "High",
-   "rawText": "Quick view Samsung Rated4.8out of 5 stars with3812reviews 4.8 3K Galaxy Z Fold8 Ultra Price was $58.34 per month, now As low as $5.56 per month As low as $5.56 /mo. $58.34 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Samsung Rated4.8out of 5 stars with3818reviews 4.8 3K Galaxy Z Fold8 Ultra Price was $58.34 per month, now As low as $5.56 per month As low as $5.56 /mo. $58.34 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -1728,7 +1783,7 @@
    },
    "observedDate": "2026-12-30",
    "confidence": "High",
-   "rawText": "Quick view Samsung Rated4.6out of 5 stars with2895reviews 4.6 2K Galaxy S26 Price was $27.78 per month, now As low as $0.00 per month As low as $0.00 /mo. $27.78 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
+   "rawText": "Quick view Samsung Rated4.6out of 5 stars with2898reviews 4.6 2K Galaxy S26 Price was $27.78 per month, now As low as $0.00 per month As low as $0.00 /mo. $27.78 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -2944,8 +2999,7 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "NEW_NON_PORT",
-    "UPG"
+    "UNKNOWN"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -2955,7 +3009,7 @@
      "planNames": [
       "AT&T Premium 2.0"
      ],
-     "credit": 1320.0,
+     "credit": 1320.12,
      "monthly": 0.0
     },
     {
@@ -2964,8 +3018,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": 1320.0,
-     "monthly": 0.0
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 3,
@@ -2973,8 +3027,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": 500.0,
-     "monthly": 22.78
+     "credit": null,
+     "monthly": null
     }
    ],
    "headlineCredit": 1320.12,
@@ -2993,8 +3047,7 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Extra 2.0 or higher: up to $1,320 credit; Extra 2.0 or higher: up to $1,320 credit; Value 2.0: up to $500 credit",
-    "trade-in device amounts (public terms): $35 / $95",
+    "Eligible unlimited plan",
     "Direct AT&T Grid card and offer terms."
    ],
    "source": {
@@ -3009,32 +3062,30 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.new_vs_aal",
+    "lineActions",
     "lineCharge",
+    "planTiers.low",
+    "planTiers.mid",
     "tradeIn.generationTiers"
    ],
    "legacy": {
     "offerId": "a29c41599e4c8e8c",
     "mechanic": "Trade-in",
-    "plan": "Extra 2.0 or higher: up to $1,320 credit; Extra 2.0 or higher: up to $1,320 credit; Value 2.0: up to $500 credit",
+    "plan": "Eligible unlimited plan",
     "lineAction": "Offer-dependent",
     "headline": "$1,320 off",
-    "tiv": "$35 / $95",
+    "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
-    "tierCredits": {
-     "mid": 1320.0,
-     "low": 500.0,
-     "high": 1320.0
-    },
+    "tierCredits": null,
     "retailSource": null,
     "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "filled",
-     "low": "filled"
+     "mid": "unknown",
+     "low": "unknown"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -3062,21 +3113,7 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,320 credit; Extra 2.0 or higher: up to $1,320 credit; Value 2.0: up to $500 credit",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Extra 2.0",
-     "tier": "Mid",
-     "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,320 credit; Extra 2.0 or higher: up to $1,320 credit; Value 2.0: up to $500 credit",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Value 2.0",
-     "tier": "Low",
-     "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,320 credit; Extra 2.0 or higher: up to $1,320 credit; Value 2.0: up to $500 credit",
+     "requirement": "Eligible unlimited plan",
      "planIds": []
     }
    ],
@@ -3086,45 +3123,35 @@
      "planName": "AT&T Premium 2.0",
      "planMonthly": 90,
      "deviceMonthly": 0.0,
-     "creditTotal": 1320.0,
+     "creditTotal": 1320.12,
      "monthlyCredit": 36.67,
      "termMonths": 36,
      "totalMonthly": 90.0,
      "totalCostTerm": 3240.0,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 820.0,
-      "netDeltaTerm": 620.0
-     }
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
-     "deviceMonthly": 0.0,
-     "creditTotal": 1320.0,
-     "monthlyCredit": 36.67,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 70.0,
-     "totalCostTerm": 2520.0,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 820.0,
-      "netDeltaTerm": -100.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
-     "deviceMonthly": 22.78,
-     "creditTotal": 500.0,
-     "monthlyCredit": 13.89,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 72.78,
-     "totalCostTerm": 2620.08,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -3595,7 +3622,7 @@
    "eligibilityNotes": [
     "High tier: up to $1,200 credit; Mid tier: up to $1,000 credit; Low tier: up to $500 credit",
     "trade-in device amounts (public terms): $35 / $60 / $80 / $95 / $290",
-    "No AT&T Grid card for Galaxy Z Flip8; expanded from the offer terms collected on Galaxy Z Fold8 Ultra card(s) (see rawText evidence). Retail: cross-carrier base-storage retail (Verizon/T-Mobile deep data); not AT&T-collected. Credits capped at retail."
+    "No AT&T Grid card for Galaxy Z Flip8; expanded from the offer terms collected on Galaxy Z Fold8, Galaxy Z Fold8 Ultra card(s) (see rawText evidence). Retail: cross-carrier base-storage retail (Verizon/T-Mobile deep data); not AT&T-collected. Credits capped at retail."
    ],
    "source": {
     "type": "public_grid",
@@ -3630,6 +3657,7 @@
     },
     "retailSource": "cross-carrier base-storage retail (Verizon/T-Mobile deep data); not AT&T-collected",
     "siblingOf": [
+     "Galaxy Z Fold8",
      "Galaxy Z Fold8 Ultra"
     ],
     "tradeInAnchors": [],

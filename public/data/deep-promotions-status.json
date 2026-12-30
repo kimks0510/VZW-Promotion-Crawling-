@@ -5,9 +5,9 @@
   "ladders": 102,
   "laddersFailed": 0,
   "generationTierRecords": 71,
-  "upgMidFilled": 24,
+  "upgMidFilled": 22,
   "upgRotationFilled": {
-   "mid": 24,
+   "mid": 22,
    "low": 3
   },
   "failures": 0
@@ -63,8 +63,8 @@
      "not_applicable": 23
     },
     "mid": {
-     "filled": 616,
-     "ineligible": 38,
+     "filled": 614,
+     "ineligible": 40,
      "not_applicable": 23
     },
     "low": {
@@ -75,7 +75,7 @@
    },
    "planTierCreditFilled": {
     "high": 654,
-    "mid": 616,
+    "mid": 614,
     "low": 590
    },
    "generationTiersFilled": 71,
@@ -112,7 +112,7 @@
    },
    "planTierCreditFilled": {
     "high": 91,
-    "mid": 73,
+    "mid": 71,
     "low": 62
    },
    "generationTiersFilled": 41,
@@ -227,24 +227,24 @@
      "not_applicable": 4
     },
     "mid": {
-     "unknown": 9,
-     "filled": 11,
+     "filled": 12,
+     "unknown": 8,
      "not_applicable": 4
     },
     "low": {
-     "unknown": 9,
-     "filled": 11,
+     "filled": 12,
+     "unknown": 8,
      "not_applicable": 4
     }
    },
    "planTierCreditFilled": {
     "high": 20,
-    "mid": 11,
-    "low": 11
+    "mid": 12,
+    "low": 12
    },
    "generationTiersFilled": 0,
    "lineActionKnown": 20,
-   "portSplitKnown": 20,
+   "portSplitKnown": 19,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 0,

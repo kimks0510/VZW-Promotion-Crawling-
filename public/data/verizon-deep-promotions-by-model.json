@@ -8280,7 +8280,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -16171,7 +16171,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -28532,8 +28532,8 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": 720.0,
-     "monthly": 32.77
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 3,
@@ -28565,8 +28565,7 @@
     "promoType=BIC",
     "campaignIds=['123790']",
     "sedOfferId=494142",
-    "isPortInRestricted=False",
-    "UPG Mid via getSeoDetails EUP preselect rotation sibling"
+    "isPortInRestricted=False"
    ],
    "source": {
     "type": "public_grid",
@@ -28581,12 +28580,13 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)"
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "filled",
+     "mid": "ineligible",
      "low": "ineligible"
     },
     "promotionId": "promo4406324",
@@ -28659,12 +28659,12 @@
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": 32.77,
-     "creditTotal": 720.0,
-     "monthlyCredit": 20.0,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 112.77,
-     "totalCostTerm": 4059.72,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
@@ -33436,7 +33436,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -39873,7 +39873,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -45496,7 +45496,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -51702,7 +51702,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -75194,7 +75194,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -76360,8 +76360,8 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": 840.0,
-     "monthly": 7.22
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 3,
@@ -76393,8 +76393,7 @@
     "promoType=BIC",
     "campaignIds=['123790']",
     "sedOfferId=494206",
-    "isPortInRestricted=False",
-    "UPG Mid via getSeoDetails EUP preselect rotation sibling"
+    "isPortInRestricted=False"
    ],
    "source": {
     "type": "public_grid",
@@ -76409,12 +76408,13 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)"
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "filled",
+     "mid": "ineligible",
      "low": "ineligible"
     },
     "promotionId": "promo4406344",
@@ -76487,12 +76487,12 @@
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": 7.22,
-     "creditTotal": 840.0,
-     "monthlyCredit": 23.33,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 87.22,
-     "totalCostTerm": 3139.92,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
@@ -83238,7 +83238,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -88581,7 +88581,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],

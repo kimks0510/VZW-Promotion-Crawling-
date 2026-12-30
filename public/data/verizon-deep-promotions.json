@@ -5397,7 +5397,7 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": 720.0,
+     "credit": null,
      "monthly": null
     },
     {
@@ -5554,8 +5554,8 @@
      "planName": "Unlimited Plus",
      "planMonthly": 80,
      "deviceMonthly": null,
-     "creditTotal": 720.0,
-     "monthlyCredit": 20.0,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -6620,7 +6620,7 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": 840.0,
+     "credit": null,
      "monthly": null
     },
     {
@@ -6798,8 +6798,8 @@
      "planName": "Unlimited Plus",
      "planMonthly": 80,
      "deviceMonthly": null,
-     "creditTotal": 840.0,
-     "monthlyCredit": 23.33,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -17561,7 +17561,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -20200,7 +20200,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -20495,7 +20495,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
