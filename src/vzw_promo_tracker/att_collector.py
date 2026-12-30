@@ -23,6 +23,19 @@ MODEL_PATTERN = re.compile(
     r"(iPhone\s+[A-Za-z0-9 +.-]+|Galaxy\s+[A-Za-z0-9 +.-]+|Pixel\s+[A-Za-z0-9 +.-]+|(?:Motorola\s+)?(?:moto|razr|edge)\s+[A-Za-z0-9 +.-]+)",
     re.I,
 )
+# The brand grid SSR only carries the first few cards; the rest of the
+# catalogue (A series, S26+/Flip8, iPhone 17/17e/Air, ...) is present
+# only in the page's JSON-LD ItemList and lazy-loads in a browser.
+# A-series PDPs are seeded explicitly as well, so an A model dropped
+# from the ItemList (A36 after A37 launched) is still probed daily;
+# a discontinued PDP yields a recorded diagnostic, never a record.
+A_SERIES_PDP_SEEDS = {
+    "Galaxy A17 5G": "https://www.att.com/buy/phones/samsung-galaxy-a17-5g.html",
+    "Galaxy A36 5G": "https://www.att.com/buy/phones/samsung-galaxy-a36-5g.html",
+    "Galaxy A37 5G": "https://www.att.com/buy/phones/samsung-galaxy-a37-5g.html",
+    "Galaxy A57 5G": "https://www.att.com/buy/phones/samsung-galaxy-a57-5g.html",
+}
+MAX_PDP_SUPPLEMENT = 28
 
 
 def clean(value: str) -> str:
@@ -34,7 +47,9 @@ def clean(value: str) -> str:
 # and 403s from datacenter runners; a 403 is recorded and isolated,
 # with at most ONE spaced retry after the other brands.
 USER_AGENT = "Mozilla/5.0 (compatible; VZW-Promotion-Crawling-research/1.0)"
-MAX_GETS_PER_DAY = 15
+# robots + 4 brand grids + <=4 spaced 403 retries + <=28 PDP
+# supplement pages + 7 ETC pages, all >=2s apart.
+MAX_GETS_PER_DAY = 48
 MIN_SPACING_SECONDS = 2.0
 
 
@@ -121,18 +136,33 @@ def fetch_html(url: str) -> str | None:
     return html if status == 200 else None
 
 
+def clean_model_name(value: str) -> str:
+    """Strip price-sentence tails the greedy model pattern swallows.
+
+    Plain-price cards read "Pixel 10 Price is $0.00 per month ..." and
+    "moto g stylus - 2025 Price is $5.99 ...", which produced models
+    literally named "Pixel 10 Price is" in the 2026-12-30 snapshot.
+    """
+    model = clean(value)
+    model = re.split(r"\s+(?:Price\s+(?:is|was)|Was|Now)\b", model, flags=re.I)[0]
+    model = re.split(r"\s+\$", model)[0]
+    model = re.sub(r"\s+(?:undefined|per month|/mo\.?)$", "", model, flags=re.I)
+    model = re.sub(r"^Motorola\s+(?=(?:moto|razr|edge)\b)", "", model, flags=re.I)
+    return model.strip(" .-")
+
+
 def parse_card_text(text: str, brand: str, source: str) -> dict | None:
     text = clean(text)
     model_matches = list(MODEL_PATTERN.finditer(text))
     price_match = re.search(
-        r"Price was \$([0-9,.]+) per month, now (?:As low as )?\$([0-9,.]+) per month",
+        r"Price was \$([0-9,.]+) per month, now (?:undefined )?(?:As low as )?\$([0-9,.]+) per month",
         text,
         re.I,
     )
     if not model_matches:
         return None
     if price_match:
-        model = re.split(r"\s+Price was\b", clean(model_matches[-1].group(1)), flags=re.I)[0]
+        model = clean_model_name(model_matches[-1].group(1))
         regular = float(price_match.group(1).replace(",", ""))
         monthly = float(price_match.group(2).replace(",", ""))
     else:
@@ -145,9 +175,11 @@ def parse_card_text(text: str, brand: str, source: str) -> dict | None:
             r"Retail price(?: starting at)?:?\s*\$([0-9,.]+)", text, re.I)
         if not plain or not retail_match:
             return None
-        model = re.split(r"\s+\$", clean(model_matches[-1].group(1)))[0]
+        model = clean_model_name(model_matches[-1].group(1))
         monthly = float(plain.group(1).replace(",", ""))
         regular = round(float(retail_match.group(1).replace(",", "")) / 36, 4)
+    if not model:
+        return None
     retail = round(regular * 36, 2)
     credit = round((regular - monthly) * 36, 2)
     # Double-count guard: "Includes additional $X/mo. bill credit" may
@@ -188,9 +220,15 @@ def parse_brand_page(raw_html: str, brand: str, source: str) -> list[dict]:
         or ("per month" in value and "$" in value)))
     for node in price_nodes:
         parent = node.parent
+        text = ""
         while parent:
             text = clean(" ".join(parent.stripped_strings))
-            if "See offer details" in text and len(text) < 3000:
+            # Smallest ancestor holding the offer link is the card.
+            # Climbing further (the old <3000-char rule) reached the
+            # multi-card grid container, whose text mixed sibling
+            # models into one record ("Pixel 10 Price is" rawText
+            # spanned several cards).
+            if "See offer details" in text:
                 break
             parent = parent.parent
         offer = parse_card_text(text, brand, source) if parent else None
@@ -198,6 +236,132 @@ def parse_brand_page(raw_html: str, brand: str, source: str) -> list[dict]:
             offers.append(offer)
             seen.add(offer["id"])
     return offers
+
+
+def _json_ld_objects(raw_html: str) -> list[dict]:
+    soup = BeautifulSoup(raw_html, "html.parser")
+    objects = []
+    for script in soup.find_all("script", type="application/ld+json"):
+        try:
+            data = json.loads(script.string or "")
+        except (json.JSONDecodeError, TypeError):
+            continue
+        stack = data if isinstance(data, list) else [data]
+        while stack:
+            item = stack.pop()
+            if isinstance(item, dict):
+                objects.append(item)
+                stack.extend(v for v in item.values()
+                             if isinstance(v, (dict, list)))
+            elif isinstance(item, list):
+                stack.extend(item)
+    return objects
+
+
+def parse_json_ld_products(raw_html: str) -> list[dict]:
+    """Catalogue entries from the brand page JSON-LD ItemList.
+
+    The SSR grid renders only the first few cards, but the ItemList
+    names every model on the page (A17/A37/A57, S26+, Flip8,
+    iPhone 17/17e/Air, ...) with its PDP URL and regular monthly
+    price, which is how grid-missing models are discovered.
+    """
+    products, seen = [], set()
+    for obj in _json_ld_objects(raw_html):
+        if obj.get("@type") != "ItemList":
+            continue
+        for entry in obj.get("itemListElement") or []:
+            item = entry.get("item") if isinstance(entry, dict) else None
+            if not isinstance(item, dict):
+                item = entry if isinstance(entry, dict) else {}
+            name = clean(str(item.get("name") or ""))
+            url = str(item.get("url") or "")
+            offers = item.get("offers") or {}
+            if isinstance(offers, list):
+                offers = offers[0] if offers else {}
+            price = offers.get("price") if isinstance(offers, dict) else None
+            if not name or name.lower() in seen:
+                continue
+            seen.add(name.lower())
+            products.append({"name": name, "url": url,
+                             "price": float(price) if price else None})
+    return products
+
+
+def _model_from_product_name(name: str) -> str | None:
+    match = MODEL_PATTERN.search(clean(name))
+    return clean_model_name(match.group(1)) if match else None
+
+
+def parse_pdp_offer(raw_html: str, brand: str, source: str,
+                    expected_model: str | None = None) -> dict | None:
+    """Headline offer from a product page, for grid-missing models.
+
+    PDP wordings observed 2026-12-30: "Was $13.62 per month.. Now
+    $2.99. per month. Retail price: $489.99" (A37), "Get Samsung
+    Galaxy A17 5G for $0/mo." + "Full retail price $269.99" (A17),
+    "Price was $16.67 per month, now $5.99 per month" (A57 grid/PDP).
+    A discontinued PDP ("no longer available", no price) returns
+    None so the caller records a diagnostic instead of a record.
+    """
+    soup = BeautifulSoup(raw_html, "html.parser")
+    text = clean(" ".join(soup.stripped_strings))
+    if re.search(r"no longer available", text, re.I):
+        return None
+    model = expected_model
+    for obj in _json_ld_objects(raw_html):
+        if obj.get("@type") == "Product" and obj.get("name"):
+            model = _model_from_product_name(str(obj["name"])) or model
+            break
+    if not model:
+        title = soup.title.string if soup.title else ""
+        model = _model_from_product_name(title or "")
+    if not model:
+        return None
+    retail_match = re.search(
+        r"(?:Retail price|Full retail price)(?: starting at)?:?\s*\$([0-9,.]+)",
+        text, re.I)
+    was_now = re.search(
+        r"(?:Price was|Was) \$([0-9,]+(?:\.[0-9]{2})?) per month\.?\s*\.?\s*"
+        r"(?:now|Now) (?:undefined )?(?:As low as )?\$([0-9,]+(?:\.[0-9]{2})?)\.? per month",
+        text, re.I)
+    get_for = re.search(
+        r"Get (?:the new )?(?:Samsung |Apple |Google |Motorola )?"
+        + re.escape(model) + r" for (?:up to )?\$([0-9,.]+)/mo", text, re.I)
+    if was_now:
+        regular = float(was_now.group(1).replace(",", ""))
+        monthly = float(was_now.group(2).replace(",", ""))
+        segment = text[max(0, was_now.start() - 200):was_now.end() + 400]
+    elif get_for and retail_match:
+        monthly = float(get_for.group(1).replace(",", ""))
+        regular = round(float(retail_match.group(1).replace(",", "")) / 36, 4)
+        segment = text[max(0, get_for.start() - 200):get_for.end() + 400]
+    else:
+        plain = re.search(r"\$([0-9,.]+)\s*(?:per month|/mo\.?)\b", text, re.I)
+        if not plain or not retail_match:
+            return None
+        monthly = float(plain.group(1).replace(",", ""))
+        regular = round(float(retail_match.group(1).replace(",", "")) / 36, 4)
+        segment = text[max(0, plain.start() - 200):plain.end() + 400]
+    if monthly > regular + 0.01:
+        return None
+    # Reuse the card builder on a synthetic card sentence so PDP and
+    # grid records share id/credit/tier shape exactly.
+    card = (f"{brand} {model} Price was ${regular} per month, now "
+            f"${monthly} per month. {segment} See offer details")
+    offer = parse_card_text(card, brand, source)
+    if not offer:
+        return None
+    if retail_match:
+        offer["retail"] = round(float(retail_match.group(1).replace(",", "")), 2)
+        offer["credit"] = round(max(0.0, offer["retail"] - monthly * 36), 2)
+        offer["headline"] = f"${offer['credit']:,.0f} off"
+    offer["sourceLabel"] = f"AT&T {brand} product page"
+    offer["note"] = "Direct AT&T product page (model absent from SSR brand grid)."
+    offer["rawText"] = segment[:2400]
+    offer["detailText"] = text[:20000]
+    apply_detail_terms(offer, text)
+    return offer
 
 
 TIER_ORDER = ["low", "mid", "high"]
@@ -374,6 +538,14 @@ def capture_brand_evidence(offers: list[dict], output_dir: Path) -> None:
                 page.goto(url, wait_until="domcontentloaded", timeout=90000)
                 page.wait_for_timeout(7000)
                 dismiss_cookie_banner(page)
+                # Grid cards beyond the SSR first few lazy-load on
+                # scroll (A series etc.); scroll through so their
+                # offer dialogs exist for detail capture.
+                for _ in range(12):
+                    page.mouse.wheel(0, 2400)
+                    page.wait_for_timeout(700)
+                page.mouse.wheel(0, -100000)
+                page.wait_for_timeout(700)
                 page.screenshot(path=output_dir / f"{brand.lower()}-grid.jpg", type="jpeg", quality=72, full_page=True)
             except Exception as exc:
                 # Evidence capture is best-effort; a blocked/timed-out
@@ -387,7 +559,8 @@ def capture_brand_evidence(offers: list[dict], output_dir: Path) -> None:
                   let node = el;
                   while (node && node !== document.body) {
                     const text = (node.innerText || '').replace(/\s+/g, ' ').trim();
-                    if (/Price was \$/i.test(text) && text.length < 3000) return text;
+                    if (/\$[0-9,.]+\s*(per month|\/mo)/i.test(text)
+                        && /See offer details/i.test(text)) return text;
                     node = node.parentElement;
                   }
                   return '';
@@ -478,10 +651,13 @@ def collect_att(output_path: Path, evidence_dir: Path,
         prev_by_brand.setdefault(promo.get("brand"), []).append(promo)
 
     offers, sources, failed = [], [], []
+    catalog: dict[str, list[dict]] = {}
     for brand, url in BRAND_URLS.items():
         status, raw_html = fetcher.fetch(url)
         brand_offers = (parse_brand_page(raw_html, brand, url)
                         if status == 200 and raw_html else [])
+        if status == 200 and raw_html:
+            catalog[brand] = parse_json_ld_products(raw_html)
         if brand_offers:
             offers.extend(brand_offers)
             capture = f"{len(brand_offers)} direct offer cards"
@@ -499,15 +675,67 @@ def collect_att(output_path: Path, evidence_dir: Path,
         retry_status, raw_html = fetcher.fetch(url)
         brand_offers = (parse_brand_page(raw_html, brand, url)
                         if retry_status == 200 and raw_html else [])
+        if retry_status == 200 and raw_html:
+            catalog[brand] = parse_json_ld_products(raw_html)
         if brand_offers:
             offers.extend(brand_offers)
         else:
             still_failed.append(brand)
+    # PDP supplement: models in the JSON-LD catalogue (or the A-series
+    # seeds) with no SSR grid card. Failure-isolated per PDP; every
+    # attempt is recorded so a missing A model is a stated diagnostic
+    # (discontinued / blocked / unparsed), never a silent absence.
+    pdp_supplement = []
+    have = {(o["brand"], clean(o["model"]).lower()) for o in offers}
+    targets: list[tuple[int, str, str, str]] = []
+    for model, url in A_SERIES_PDP_SEEDS.items():
+        if ("Samsung", model.lower()) not in have:
+            targets.append((0, "Samsung", model, url))
+    brand_rank = {"Samsung": 1, "Apple": 2, "Google": 3, "Motorola": 4}
+    for brand, products in catalog.items():
+        for product in products:
+            if re.search(r"certified pre-owned|prepaid", product["name"], re.I):
+                continue
+            model = _model_from_product_name(product["name"])
+            if not model or (brand, model.lower()) in have:
+                continue
+            if not product["url"]:
+                continue
+            targets.append((brand_rank.get(brand, 5), brand, model,
+                            product["url"]))
+    targets.sort(key=lambda item: item[0])
+    seen_targets = set()
+    for _rank, brand, model, url in targets:
+        key = (brand, model.lower())
+        if key in seen_targets or key in have:
+            continue
+        seen_targets.add(key)
+        # Reserve GETs for the ETC leg that follows.
+        if len(pdp_supplement) >= MAX_PDP_SUPPLEMENT or \
+                fetcher.gets >= fetcher.max_gets - 8:
+            pdp_supplement.append({"brand": brand, "model": model,
+                                   "url": url, "status": None,
+                                   "result": "skipped-get-budget"})
+            continue
+        status, raw_html = fetcher.fetch(url)
+        offer = (parse_pdp_offer(raw_html, brand, url, model)
+                 if status == 200 and raw_html else None)
+        if offer:
+            offers.append(offer)
+            have.add(key)
+            result = "collected"
+        elif status == 200:
+            result = "no-offer-on-pdp"
+        else:
+            result = "fetch-failed"
+        pdp_supplement.append({"brand": brand, "model": model, "url": url,
+                               "status": status, "result": result})
     # Per-brand preservation: a blocked brand keeps its previous
     # snapshot records (with their own observed dates), never empty.
     preserved = []
     for brand in still_failed:
-        kept = prev_by_brand.get(brand) or []
+        kept = [p for p in prev_by_brand.get(brand) or []
+                if (brand, clean(str(p.get("model") or "")).lower()) not in have]
         offers.extend(kept)
         if kept:
             preserved.append(brand)
@@ -535,6 +763,9 @@ def collect_att(output_path: Path, evidence_dir: Path,
         "plans": [], "targets": sources,
         "collectionEvidence": fetcher.evidence,
         "preservedBrands": preserved,
+        "pdpSupplement": pdp_supplement,
+        "catalogModels": {brand: [p["name"] for p in products]
+                          for brand, products in catalog.items()},
     }
     if not offers:
         payload["runFailed"] = True

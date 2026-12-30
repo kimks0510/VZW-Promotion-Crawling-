@@ -6,7 +6,10 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 
 from vzw_promo_tracker import att_collector
-from vzw_promo_tracker.att_collector import apply_detail_terms, collect_att, fetch_html, parse_card_text
+from vzw_promo_tracker.att_collector import (
+    apply_detail_terms, collect_att, fetch_html, parse_brand_page,
+    parse_card_text, parse_json_ld_products, parse_pdp_offer,
+)
 
 
 class AttCollectorTests(unittest.TestCase):
@@ -216,6 +219,133 @@ class AttCollectorTests(unittest.TestCase):
         self.assertEqual(offer["monthly"], 5.99)
         self.assertEqual(offer["retail"], 399.99)
         self.assertEqual(offer["mechanic"], "EIP")
+
+    def test_price_is_not_swallowed_into_model_name(self):
+        # 2026-12-30 snapshot carried "Pixel 10 Price is" and
+        # "moto g stylus - 2025 Price is" as model names.
+        for text, brand, model in [
+            ("Google Pixel 10 Price is $0.00 per month Retail price "
+             "starting at: $799.99 See offer details", "Google", "Pixel 10"),
+            ("Motorola moto g stylus - 2025 Price is $5.99 per month "
+             "Retail price starting at: $399.99 See offer details",
+             "Motorola", "moto g stylus - 2025"),
+        ]:
+            offer = parse_card_text(
+                text, brand, "https://www.att.com/buy/phones/browse/x/")
+            self.assertEqual(offer["model"], model)
+
+    def test_json_ld_catalogue_discovers_grid_missing_models(self):
+        html = """<html><head><script type="application/ld+json">
+        {"@type":"ItemList","itemListElement":[
+          {"item":{"name":"Samsung Galaxy S26 Ultra",
+                   "url":"https://www.att.com/buy/phones/samsung-galaxy-s26-ultra.html",
+                   "offers":{"price":38.89}}},
+          {"item":{"name":"Samsung Galaxy A37 5G",
+                   "url":"https://www.att.com/buy/phones/samsung-galaxy-a37-5g.html",
+                   "offers":{"price":13.62}}},
+          {"item":{"name":"Samsung Galaxy A17 5G",
+                   "url":"https://www.att.com/buy/phones/samsung-galaxy-a17-5g.html",
+                   "offers":{"price":7.5}}}]}
+        </script></head><body></body></html>"""
+        products = parse_json_ld_products(html)
+        self.assertEqual([p["name"] for p in products],
+                         ["Samsung Galaxy S26 Ultra",
+                          "Samsung Galaxy A37 5G",
+                          "Samsung Galaxy A17 5G"])
+        self.assertEqual(products[1]["price"], 13.62)
+
+    def test_pdp_was_now_offer(self):
+        html = """<html><head><title>Samsung Galaxy A37 5G | AT&T</title>
+        <script type="application/ld+json">
+        {"@type":"Product","name":"Samsung Galaxy A37 5G"}</script></head>
+        <body>Was $13.62 per month.. Now $2.99. per month.
+        Retail price: $489.99 Requires new line &amp; eligible plan.
+        Price after credits over 36 mos.</body></html>"""
+        offer = parse_pdp_offer(
+            html, "Samsung",
+            "https://www.att.com/buy/phones/samsung-galaxy-a37-5g.html",
+            "Galaxy A37 5G")
+        self.assertEqual(offer["model"], "Galaxy A37 5G")
+        self.assertEqual(offer["monthly"], 2.99)
+        self.assertEqual(offer["retail"], 489.99)
+        self.assertEqual(offer["mechanic"], "EIP")
+        self.assertEqual(offer["lineAction"], "New line")
+
+    def test_pdp_get_for_offer_and_discontinued(self):
+        html = """<html><head><title>Samsung Galaxy A17 5G | AT&T</title>
+        </head><body>Get Samsung Galaxy A17 5G for $0/mo.
+        Req's new line &amp; elig. unlimited svc. Price after credits
+        over 36 mos. Full retail price $269.99</body></html>"""
+        offer = parse_pdp_offer(
+            html, "Samsung",
+            "https://www.att.com/buy/phones/samsung-galaxy-a17-5g.html",
+            "Galaxy A17 5G")
+        self.assertEqual(offer["monthly"], 0)
+        self.assertEqual(offer["retail"], 269.99)
+        self.assertEqual(offer["credit"], 269.99)
+        gone = parse_pdp_offer(
+            "<html><body>Galaxy A36 5G This device is no longer "
+            "available.</body></html>", "Samsung",
+            "https://www.att.com/buy/phones/samsung-galaxy-a36-5g.html",
+            "Galaxy A36 5G")
+        self.assertIsNone(gone)
+
+    def test_collect_att_supplements_a_series_from_pdp(self):
+        grid = """<html><head><script type="application/ld+json">
+        {"@type":"ItemList","itemListElement":[
+          {"item":{"name":"Samsung Galaxy A37 5G",
+                   "url":"https://www.att.com/buy/phones/samsung-galaxy-a37-5g.html",
+                   "offers":{"price":13.62}}}]}
+        </script></head><body><div>Samsung Galaxy S26 Ultra
+        Price was $38.89 per month, now As low as $5.56 per month
+        with eligible trade-in. See offer details</div></body></html>"""
+        pdp = """<html><head><title>Samsung Galaxy A37 5G</title></head>
+        <body>Was $13.62 per month.. Now $2.99. per month.
+        Retail price: $489.99 Requires new line &amp; eligible plan.
+        </body></html>"""
+        pages = {
+            "https://www.att.com/buy/phones/browse/samsung/": grid,
+            "https://www.att.com/buy/phones/samsung-galaxy-a37-5g.html": pdp,
+        }
+
+        class Response:
+            status = 200
+
+            def __init__(self, body):
+                self.body = body
+
+            def read(self):
+                return self.body.encode()
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        def opener(request, timeout=None):
+            body = pages.get(request.full_url)
+            if body is None:
+                raise HTTPError(request.full_url, 403, "Forbidden",
+                                hdrs=None, fp=None)
+            return Response(body)
+
+        fetcher = att_collector.AttFetcher(
+            opener=opener, sleep=lambda seconds: None, spacing=0)
+        with tempfile.TemporaryDirectory() as tmp, \
+                patch.object(att_collector, "capture_brand_evidence",
+                             lambda offers, out: None):
+            result = collect_att(Path(tmp) / "att-snapshot.json",
+                                 Path(tmp) / "evidence", fetcher=fetcher)
+        models = {p["model"] for p in result["promotions"]}
+        self.assertIn("Galaxy A37 5G", models)
+        supplement = {s["model"]: s["result"]
+                      for s in result["pdpSupplement"]}
+        self.assertEqual(supplement["Galaxy A37 5G"], "collected")
+        # A36 seed was probed and its failure recorded, not silent.
+        self.assertIn("Galaxy A36 5G", supplement)
+        self.assertIn("Samsung Galaxy A37 5G",
+                      result["catalogModels"]["Samsung"])
 
 
 if __name__ == "__main__":
