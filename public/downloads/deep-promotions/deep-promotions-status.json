@@ -224,8 +224,7 @@
      "not_applicable": 4
     },
     "mid": {
-     "filled": 30,
-     "unknown": 5,
+     "filled": 35,
      "not_applicable": 4
     },
     "low": {
@@ -235,12 +234,12 @@
    },
    "planTierCreditFilled": {
     "high": 35,
-    "mid": 30,
+    "mid": 35,
     "low": 35
    },
    "generationTiersFilled": 0,
-   "lineActionKnown": 32,
-   "portSplitKnown": 31,
+   "lineActionKnown": 36,
+   "portSplitKnown": 35,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 0,

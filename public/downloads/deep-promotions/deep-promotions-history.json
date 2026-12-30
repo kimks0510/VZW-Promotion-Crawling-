@@ -5412,7 +5412,8 @@
      "Galaxy S26 Ultra"
     ],
     "lineActions": [
-     "UNKNOWN"
+     "NEW_NON_PORT",
+     "UPG"
     ],
     "headlineCredits": [
      1199.88
@@ -5498,7 +5499,8 @@
      "Galaxy S26"
     ],
     "lineActions": [
-     "UNKNOWN"
+     "NEW_NON_PORT",
+     "UPG"
     ],
     "headlineCredits": [
      1000.08
@@ -5533,7 +5535,8 @@
      "Pixel 11 Pro"
     ],
     "lineActions": [
-     "UNKNOWN"
+     "NEW_NON_PORT",
+     "UPG"
     ],
     "headlineCredits": [
      1150.2
@@ -5568,7 +5571,8 @@
      "Pixel 11 Pro XL"
     ],
     "lineActions": [
-     "UNKNOWN"
+     "NEW_NON_PORT",
+     "UPG"
     ],
     "headlineCredits": [
      1350.0

@@ -10462,9 +10462,9 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       600.0,
        null,
-       null
+       null,
+       420.0
       ],
       "amountUnit": "credit_total"
      }
@@ -32386,7 +32386,7 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       600.0,
+       550.0,
        null,
        null
       ],
@@ -60576,7 +60576,7 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       600.0,
+       550.0,
        null,
        null
       ],

@@ -26,13 +26,422 @@
      "monthly": 30
     }
    ],
-   "stale": true,
-   "probeOnly": true,
-   "observedDate": null,
-   "offers": [],
+   "stale": false,
+   "probeOnly": false,
+   "observedDate": "2026-12-30",
+   "offers": [
+    {
+     "account": "Charter",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Samsung",
+     "model": "Galaxy S26 Ultra",
+     "category": "T/I",
+     "credit": 740.0,
+     "upfrontPrice": null,
+     "retailPrice": 1400.0,
+     "monthly": 18.33,
+     "termMonths": 36,
+     "planCondition": "Trade-in required",
+     "headline": "$740 off with your phone trade-in",
+     "sourceType": "third-party",
+     "planTiers": [
+      {
+       "label": "High",
+       "planName": "Unlimited Plus Premium",
+       "planMonthly": 50,
+       "credit": 740.0,
+       "monthly": 18.33,
+       "data": "Unlimited",
+       "hotspot": "50GB"
+      },
+      {
+       "label": "Mid",
+       "planName": "Unlimited Plus",
+       "planMonthly": 40,
+       "credit": 740.0,
+       "monthly": 18.33,
+       "data": "50GB",
+       "hotspot": "10GB"
+      },
+      {
+       "label": "Low",
+       "planName": "Unlimited",
+       "planMonthly": 30,
+       "credit": 740.0,
+       "monthly": 18.33,
+       "data": "30GB",
+       "hotspot": "5GB"
+      }
+     ],
+     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/galaxy-s26-ultra",
+     "sourceCheckedDate": "2026-12-14",
+     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-14 확인) · 공식 사이트는 자동 수집 거부",
+     "evidenceText": "Spectrum Mobile Unlimited $1,760 $48/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 14 $740 off with your phone trade-in",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Charter",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Samsung",
+     "model": "Galaxy S26+",
+     "category": "T/I",
+     "credit": 600.0,
+     "upfrontPrice": null,
+     "retailPrice": 1200.0,
+     "monthly": 16.67,
+     "termMonths": 36,
+     "planCondition": "Trade-in required",
+     "headline": "$600 off with your phone trade-in",
+     "sourceType": "third-party",
+     "planTiers": [
+      {
+       "label": "High",
+       "planName": "Unlimited Plus Premium",
+       "planMonthly": 50,
+       "credit": 600.0,
+       "monthly": 16.67,
+       "data": "Unlimited",
+       "hotspot": "50GB"
+      },
+      {
+       "label": "Mid",
+       "planName": "Unlimited Plus",
+       "planMonthly": 40,
+       "credit": 600.0,
+       "monthly": 16.67,
+       "data": "50GB",
+       "hotspot": "10GB"
+      },
+      {
+       "label": "Low",
+       "planName": "Unlimited",
+       "planMonthly": 30,
+       "credit": 600.0,
+       "monthly": 16.67,
+       "data": "30GB",
+       "hotspot": "5GB"
+      }
+     ],
+     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/galaxy-s26-plus",
+     "sourceCheckedDate": "2026-12-14",
+     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-14 확인) · 공식 사이트는 자동 수집 거부",
+     "evidenceText": "Spectrum Mobile Unlimited $1,700 $47/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 14 $600 off with your phone trade-in",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Charter",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Samsung",
+     "model": "Galaxy S26",
+     "category": "T/I",
+     "credit": 600.0,
+     "upfrontPrice": null,
+     "retailPrice": 1000.0,
+     "monthly": 11.11,
+     "termMonths": 36,
+     "planCondition": "Trade-in required",
+     "headline": "$600 off with your phone trade-in",
+     "sourceType": "third-party",
+     "planTiers": [
+      {
+       "label": "High",
+       "planName": "Unlimited Plus Premium",
+       "planMonthly": 50,
+       "credit": 600.0,
+       "monthly": 11.11,
+       "data": "Unlimited",
+       "hotspot": "50GB"
+      },
+      {
+       "label": "Mid",
+       "planName": "Unlimited Plus",
+       "planMonthly": 40,
+       "credit": 600.0,
+       "monthly": 11.11,
+       "data": "50GB",
+       "hotspot": "10GB"
+      },
+      {
+       "label": "Low",
+       "planName": "Unlimited",
+       "planMonthly": 30,
+       "credit": 600.0,
+       "monthly": 11.11,
+       "data": "30GB",
+       "hotspot": "5GB"
+      }
+     ],
+     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/galaxy-s26",
+     "sourceCheckedDate": "2026-12-14",
+     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-14 확인) · 공식 사이트는 자동 수집 거부",
+     "evidenceText": "Spectrum Mobile Unlimited $1,500 $41/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 14 $600 off with your phone trade-in",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Charter",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Samsung",
+     "model": "Galaxy S26 FE",
+     "category": "T/I",
+     "credit": 600.0,
+     "upfrontPrice": null,
+     "retailPrice": 700.0,
+     "monthly": 2.78,
+     "termMonths": 36,
+     "planCondition": "Trade-in required",
+     "headline": "$600 off with your phone trade-in",
+     "sourceType": "third-party",
+     "planTiers": [
+      {
+       "label": "High",
+       "planName": "Unlimited Plus Premium",
+       "planMonthly": 50,
+       "credit": 600.0,
+       "monthly": 2.78,
+       "data": "Unlimited",
+       "hotspot": "50GB"
+      },
+      {
+       "label": "Mid",
+       "planName": "Unlimited Plus",
+       "planMonthly": 40,
+       "credit": 600.0,
+       "monthly": 2.78,
+       "data": "50GB",
+       "hotspot": "10GB"
+      },
+      {
+       "label": "Low",
+       "planName": "Unlimited",
+       "planMonthly": 30,
+       "credit": 600.0,
+       "monthly": 2.78,
+       "data": "30GB",
+       "hotspot": "5GB"
+      }
+     ],
+     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/galaxy-s26-fe",
+     "sourceCheckedDate": "2026-12-14",
+     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-14 확인) · 공식 사이트는 자동 수집 거부",
+     "evidenceText": "Spectrum Mobile Unlimited $1,200 $33/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 14 $600 off with your phone trade-in",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Charter",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Apple",
+     "model": "iPhone Duo",
+     "category": "T/I",
+     "credit": 640.0,
+     "upfrontPrice": null,
+     "retailPrice": 1999.0,
+     "monthly": 37.75,
+     "termMonths": 36,
+     "planCondition": "Trade-in required",
+     "headline": "$640 off with your phone trade-in",
+     "sourceType": "third-party",
+     "planTiers": [
+      {
+       "label": "High",
+       "planName": "Unlimited Plus Premium",
+       "planMonthly": 50,
+       "credit": 640.0,
+       "monthly": 37.75,
+       "data": "Unlimited",
+       "hotspot": "50GB"
+      },
+      {
+       "label": "Mid",
+       "planName": "Unlimited Plus",
+       "planMonthly": 40,
+       "credit": 640.0,
+       "monthly": 37.75,
+       "data": "50GB",
+       "hotspot": "10GB"
+      },
+      {
+       "label": "Low",
+       "planName": "Unlimited",
+       "planMonthly": 30,
+       "credit": 640.0,
+       "monthly": 37.75,
+       "data": "30GB",
+       "hotspot": "5GB"
+      }
+     ],
+     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/iphone-duo",
+     "sourceCheckedDate": "2026-12-07",
+     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-07 확인) · 공식 사이트는 자동 수집 거부",
+     "evidenceText": "Spectrum Mobile Unlimited $2,460 $68/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 7 $640 off with your phone trade-in",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Charter",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Apple",
+     "model": "iPhone 18 Pro Max",
+     "category": "T/I",
+     "credit": 640.0,
+     "upfrontPrice": null,
+     "retailPrice": 1299.0,
+     "monthly": 18.31,
+     "termMonths": 36,
+     "planCondition": "Trade-in required",
+     "headline": "$640 off with your phone trade-in",
+     "sourceType": "third-party",
+     "planTiers": [
+      {
+       "label": "High",
+       "planName": "Unlimited Plus Premium",
+       "planMonthly": 50,
+       "credit": 640.0,
+       "monthly": 18.31,
+       "data": "Unlimited",
+       "hotspot": "50GB"
+      },
+      {
+       "label": "Mid",
+       "planName": "Unlimited Plus",
+       "planMonthly": 40,
+       "credit": 640.0,
+       "monthly": 18.31,
+       "data": "50GB",
+       "hotspot": "10GB"
+      },
+      {
+       "label": "Low",
+       "planName": "Unlimited",
+       "planMonthly": 30,
+       "credit": 640.0,
+       "monthly": 18.31,
+       "data": "30GB",
+       "hotspot": "5GB"
+      }
+     ],
+     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/iphone-18-pro-max",
+     "sourceCheckedDate": "2026-12-07",
+     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-07 확인) · 공식 사이트는 자동 수집 거부",
+     "evidenceText": "Spectrum Mobile Unlimited $1,760 $48/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 7 $640 off with your phone trade-in",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Charter",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Apple",
+     "model": "iPhone 18 Pro",
+     "category": "T/I",
+     "credit": 640.0,
+     "upfrontPrice": null,
+     "retailPrice": 1199.0,
+     "monthly": 15.53,
+     "termMonths": 36,
+     "planCondition": "Trade-in required",
+     "headline": "$640 off with your phone trade-in",
+     "sourceType": "third-party",
+     "planTiers": [
+      {
+       "label": "High",
+       "planName": "Unlimited Plus Premium",
+       "planMonthly": 50,
+       "credit": 640.0,
+       "monthly": 15.53,
+       "data": "Unlimited",
+       "hotspot": "50GB"
+      },
+      {
+       "label": "Mid",
+       "planName": "Unlimited Plus",
+       "planMonthly": 40,
+       "credit": 640.0,
+       "monthly": 15.53,
+       "data": "50GB",
+       "hotspot": "10GB"
+      },
+      {
+       "label": "Low",
+       "planName": "Unlimited",
+       "planMonthly": 30,
+       "credit": 640.0,
+       "monthly": 15.53,
+       "data": "30GB",
+       "hotspot": "5GB"
+      }
+     ],
+     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/iphone-18-pro",
+     "sourceCheckedDate": "2026-12-07",
+     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-07 확인) · 공식 사이트는 자동 수집 거부",
+     "evidenceText": "Spectrum Mobile Unlimited $1,660 $46/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 7 $640 off with your phone trade-in",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Charter",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Apple",
+     "model": "iPhone 17",
+     "category": "T/I",
+     "credit": 640.0,
+     "upfrontPrice": null,
+     "retailPrice": 929.0,
+     "monthly": 8.03,
+     "termMonths": 36,
+     "planCondition": "Trade-in required",
+     "headline": "$640 off with your phone trade-in",
+     "sourceType": "third-party",
+     "planTiers": [
+      {
+       "label": "High",
+       "planName": "Unlimited Plus Premium",
+       "planMonthly": 50,
+       "credit": 640.0,
+       "monthly": 8.03,
+       "data": "Unlimited",
+       "hotspot": "50GB"
+      },
+      {
+       "label": "Mid",
+       "planName": "Unlimited Plus",
+       "planMonthly": 40,
+       "credit": 640.0,
+       "monthly": 8.03,
+       "data": "50GB",
+       "hotspot": "10GB"
+      },
+      {
+       "label": "Low",
+       "planName": "Unlimited",
+       "planMonthly": 30,
+       "credit": 640.0,
+       "monthly": 8.03,
+       "data": "30GB",
+       "hotspot": "5GB"
+      }
+     ],
+     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/iphone-17",
+     "sourceCheckedDate": "2026-12-07",
+     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-07 확인) · 공식 사이트는 자동 수집 거부",
+     "evidenceText": "Spectrum Mobile Unlimited $1,390 $38/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 7 $640 off with your phone trade-in",
+     "firstSeenDate": "2026-12-30"
+    }
+   ],
    "source": {
     "type": "public_page",
-    "url": "https://www.spectrum.com/mobile/mobile-deals"
+    "url": "https://www.bestphoneplans.net/phone-deals/"
    }
   },
   "Dish": {
@@ -79,7 +488,8 @@
      "headline": "iPhone 16e on us $0.00 $599.99 With device trade-in when you prepay for 2 months of our Unlimited Premium Plan Find a Store Terms apply.",
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
-     "evidenceText": "iPhone 16e on us $0.00 $599.99 With device trade-in when you prepay for 2 months of our Unlimited Premium Plan Find a Store Terms apply."
+     "evidenceText": "iPhone 16e on us $0.00 $599.99 With device trade-in when you prepay for 2 months of our Unlimited Premium Plan Find a Store Terms apply.",
+     "firstSeenDate": "2026-12-30"
     },
     {
      "account": "Dish",
@@ -98,7 +508,8 @@
      "headline": "iPhone 17e $199.99 $699.99 When you prepay for 2 months of our Unlimited Premium Plan and keep your number Find a Store Limit 1 per order for new accounts, 2 per order for existing customers.",
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
-     "evidenceText": "iPhone 17e $199.99 $699.99 When you prepay for 2 months of our Unlimited Premium Plan and keep your number Find a Store Limit 1 per order for new accounts, 2 per order for existing customers."
+     "evidenceText": "iPhone 17e $199.99 $699.99 When you prepay for 2 months of our Unlimited Premium Plan and keep your number Find a Store Limit 1 per order for new accounts, 2 per order for existing customers.",
+     "firstSeenDate": "2026-12-30"
     },
     {
      "account": "Dish",
@@ -117,7 +528,8 @@
      "headline": "Motorola moto g play - 2026 $99.99 $249.99 With our $40 Global Connection Plan when you keep your number.",
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
-     "evidenceText": "Motorola moto g play - 2026 $99.99 $249.99 With our $40 Global Connection Plan when you keep your number."
+     "evidenceText": "Motorola moto g play - 2026 $99.99 $249.99 With our $40 Global Connection Plan when you keep your number.",
+     "firstSeenDate": "2026-12-30"
     },
     {
      "account": "Dish",
@@ -136,7 +548,8 @@
      "headline": "Samsung Galaxy A27 5G Free $379.99 When you prepay for 2 months of our $60 Unlimited Premium Plan and keep your number.",
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
-     "evidenceText": "Samsung Galaxy A27 5G Free $379.99 When you prepay for 2 months of our $60 Unlimited Premium Plan and keep your number."
+     "evidenceText": "Samsung Galaxy A27 5G Free $379.99 When you prepay for 2 months of our $60 Unlimited Premium Plan and keep your number.",
+     "firstSeenDate": "2026-12-30"
     },
     {
      "account": "Dish",
@@ -155,7 +568,8 @@
      "headline": "Google Pixel 10a $49.99 $499.99 When you prepay for 2 months of our $60 Unlimited Premium Plan and keep your number.",
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
-     "evidenceText": "Google Pixel 10a $49.99 $499.99 When you prepay for 2 months of our $60 Unlimited Premium Plan and keep your number."
+     "evidenceText": "Google Pixel 10a $49.99 $499.99 When you prepay for 2 months of our $60 Unlimited Premium Plan and keep your number.",
+     "firstSeenDate": "2026-12-30"
     },
     {
      "account": "Dish",
@@ -174,7 +588,8 @@
      "headline": "Apple iPhone 15 $399.99 $629.99 With our $60 Unlimited Premium Plan when you keep your number.",
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
-     "evidenceText": "Apple iPhone 15 $399.99 $629.99 With our $60 Unlimited Premium Plan when you keep your number."
+     "evidenceText": "Apple iPhone 15 $399.99 $629.99 With our $60 Unlimited Premium Plan when you keep your number.",
+     "firstSeenDate": "2026-12-30"
     },
     {
      "account": "Dish",
@@ -193,7 +608,8 @@
      "headline": "Samsung Galaxy A17 Free $269.99 With our $60 Unlimited Premium Plan when you keep your number.",
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
-     "evidenceText": "Samsung Galaxy A17 Free $269.99 With our $60 Unlimited Premium Plan when you keep your number."
+     "evidenceText": "Samsung Galaxy A17 Free $269.99 With our $60 Unlimited Premium Plan when you keep your number.",
+     "firstSeenDate": "2026-12-30"
     },
     {
      "account": "Dish",
@@ -212,7 +628,8 @@
      "headline": "Motorola moto g - 2026 $149.99 $299.99 With our $40 Global Connection Plan.",
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
-     "evidenceText": "Motorola moto g - 2026 $149.99 $299.99 With our $40 Global Connection Plan."
+     "evidenceText": "Motorola moto g - 2026 $149.99 $299.99 With our $40 Global Connection Plan.",
+     "firstSeenDate": "2026-12-30"
     }
    ],
    "source": {
@@ -255,7 +672,8 @@
      "sourceType": "public-page",
      "statedEndDate": "1/7/27",
      "sourceUrl": "https://www.cricketwireless.com/l/black-friday",
-     "evidenceText": "Samsung Galaxy A37 $0 See Samsung Galaxy A37 details BLACK FRIDAY DEAL Samsung Galaxy A37 when you switch to Cricket on a Supreme Unlimited plan Ends 1/7/27 First month’s service charge and tax due at sale. Additional fees, terms and restrictions may apply. See details Shop Samsung Galaxy A37 Shop Black Friday phone de"
+     "evidenceText": "Samsung Galaxy A37 $0 See Samsung Galaxy A37 details BLACK FRIDAY DEAL Samsung Galaxy A37 when you switch to Cricket on a Supreme Unlimited plan Ends 1/7/27 First month’s service charge and tax due at sale. Additional fees, terms and restrictions may apply. See details Shop Samsung Galaxy A37 Shop Black Friday phone de",
+     "firstSeenDate": "2026-12-30"
     },
     {
      "account": "Cricket",
@@ -275,7 +693,8 @@
      "sourceType": "public-page",
      "statedEndDate": "1/7/27",
      "sourceUrl": "https://www.cricketwireless.com/l/black-friday",
-     "evidenceText": "iPhone 16e on us and iPhone 17e for $99.99. Know what your wireless service costs Choose from Cricket prepaid wireless plans without annual service contracts. Plan taxes are included in the monthly price, so it's easier to know what you’ll pay for service. Stay connected with nationwide 5G on the AT&T network Cricket 5"
+     "evidenceText": "iPhone 16e on us and iPhone 17e for $99.99. Know what your wireless service costs Choose from Cricket prepaid wireless plans without annual service contracts. Plan taxes are included in the monthly price, so it's easier to know what you’ll pay for service. Stay connected with nationwide 5G on the AT&T network Cricket 5",
+     "firstSeenDate": "2026-12-30"
     },
     {
      "account": "Cricket",
@@ -295,7 +714,8 @@
      "sourceType": "public-page",
      "statedEndDate": "1/7/27",
      "sourceUrl": "https://www.cricketwireless.com/l/black-friday",
-     "evidenceText": "iPhone 17e for $99.99. Know what your wireless service costs Choose from Cricket prepaid wireless plans without annual service contracts. Plan taxes are included in the monthly price, so it's easier to know what you’ll pay for service. Stay connected with nationwide 5G on the AT&T network Cricket 5G runs on the AT&T ne"
+     "evidenceText": "iPhone 17e for $99.99. Know what your wireless service costs Choose from Cricket prepaid wireless plans without annual service contracts. Plan taxes are included in the monthly price, so it's easier to know what you’ll pay for service. Stay connected with nationwide 5G on the AT&T network Cricket 5G runs on the AT&T ne",
+     "firstSeenDate": "2026-12-30"
     },
     {
      "account": "Cricket",
@@ -315,7 +735,8 @@
      "sourceType": "public-page",
      "statedEndDate": "1/7/27",
      "sourceUrl": "https://www.cricketwireless.com/l/black-friday",
-     "evidenceText": "iPhone 12 for $49.99 Pay first two months of $60/mo. plan service ($120 total) at point of sale, plus device taxes. $60 will be applied to first month service charge. Remaining $60 will be credited to your account and applied to second month service unless used on other eligible service or features. Account will remain"
+     "evidenceText": "iPhone 12 for $49.99 Pay first two months of $60/mo. plan service ($120 total) at point of sale, plus device taxes. $60 will be applied to first month service charge. Remaining $60 will be credited to your account and applied to second month service unless used on other eligible service or features. Account will remain",
+     "firstSeenDate": "2026-12-30"
     }
    ],
    "source": {
@@ -341,13 +762,110 @@
      "monthly": null
     }
    ],
-   "stale": true,
-   "probeOnly": true,
-   "observedDate": null,
-   "offers": [],
+   "stale": false,
+   "probeOnly": false,
+   "observedDate": "2026-12-30",
+   "offers": [
+    {
+     "account": "Comcast",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Samsung",
+     "model": "Galaxy Z Flip8",
+     "category": "T/I",
+     "credit": null,
+     "upfrontPrice": null,
+     "retailPrice": null,
+     "monthly": 0.0,
+     "termMonths": 36,
+     "planCondition": "Qualifying trade-in (any condition), new Mobile Plus line, and device payment plan required.",
+     "headline": "Get Samsung Galaxy Z Flip8 on us",
+     "sourceType": "public-page",
+     "monthlyUnder": false,
+     "planName": "Mobile Plus",
+     "planMonthly": 45,
+     "statedEndDate": "2027-01-07",
+     "sourceUrl": "https://www.xfinity.com/learn/deals/mobile/samsung",
+     "evidenceText": "Get Samsung Galaxy Z Flip8 on us. Qualifying trade-in (any condition), new Mobile Plus line, and device payment plan required.",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Comcast",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Samsung",
+     "model": "Galaxy 최신 기종",
+     "category": "T/I",
+     "credit": 1300.0,
+     "upfrontPrice": null,
+     "retailPrice": null,
+     "monthly": null,
+     "termMonths": 36,
+     "planCondition": "New Mobile Plus line, qualifying trade-in, and device payment plan required.",
+     "headline": "Get up to $1,300 off the latest Samsung Galaxy phones",
+     "sourceType": "public-page",
+     "monthlyUnder": false,
+     "planName": "Mobile Plus",
+     "planMonthly": 45,
+     "statedEndDate": "2027-01-07",
+     "sourceUrl": "https://www.xfinity.com/learn/deals/mobile/samsung",
+     "evidenceText": "Get up to $1,300 off the latest Samsung Galaxy phones. New Mobile Plus line, qualifying trade-in, and device payment plan required.",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Comcast",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Samsung",
+     "model": "Galaxy S26 Ultra",
+     "category": "T/I",
+     "credit": null,
+     "upfrontPrice": null,
+     "retailPrice": null,
+     "monthly": 0.0,
+     "termMonths": 36,
+     "planCondition": "New Mobile Plus line, qualifying trade-in, and device payment plan required.",
+     "headline": "Get Galaxy S26 Ultra on us",
+     "sourceType": "public-page",
+     "monthlyUnder": false,
+     "planName": "Mobile Plus",
+     "planMonthly": 45,
+     "statedEndDate": "2027-01-07",
+     "sourceUrl": "https://www.xfinity.com/learn/deals/mobile/samsung",
+     "evidenceText": "Get Galaxy S26 Ultra on us. New Mobile Plus line, qualifying trade-in, and device payment plan required.",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Comcast",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Samsung",
+     "model": "Galaxy A37 5G",
+     "category": "EIP",
+     "credit": null,
+     "upfrontPrice": null,
+     "retailPrice": null,
+     "monthly": 0.0,
+     "termMonths": 36,
+     "planCondition": "New Mobile Plus line and device payment plan required.",
+     "headline": "Get Samsung Galaxy A37 5G on us, no trade-in needed",
+     "sourceType": "public-page",
+     "monthlyUnder": false,
+     "planName": "Mobile Plus",
+     "planMonthly": 45,
+     "statedEndDate": "2027-01-07",
+     "sourceUrl": "https://www.xfinity.com/learn/deals/mobile/samsung",
+     "evidenceText": "Get Samsung Galaxy A37 5G on us, no trade-in needed. New Mobile Plus line and device payment plan required.",
+     "firstSeenDate": "2026-12-30"
+    }
+   ],
    "source": {
     "type": "public_page",
-    "url": "https://www.xfinity.com/mobile/deals"
+    "url": "https://www.xfinity.com/learn/deals/mobile/samsung"
    }
   },
   "Tracfone": {
@@ -384,7 +902,8 @@
      "headline": "e Samsung Galaxy A17 5G In one click, bundle to save. Get a free Samsung Galaxy A17 5G with a 3-month $50 Plan. Details about Samsung Galaxy A16 deal In one click, bundle to save. Get a free Samsung Galaxy A17 5G with a ",
      "sourceType": "public-page",
      "sourceUrl": "https://www.tracfone.com/deals.html",
-     "evidenceText": "e Samsung Galaxy A17 5G In one click, bundle to save. Get a free Samsung Galaxy A17 5G with a 3-month $50 Plan. Details about Samsung Galaxy A16 deal In one click, bundle to save. Get a free Samsung Galaxy A17 5G with a 3-month $50 Plan. Get offer One Month Free on Tracfone One Month Free on Tracfone Buy a router ($69."
+     "evidenceText": "e Samsung Galaxy A17 5G In one click, bundle to save. Get a free Samsung Galaxy A17 5G with a 3-month $50 Plan. Details about Samsung Galaxy A16 deal In one click, bundle to save. Get a free Samsung Galaxy A17 5G with a 3-month $50 Plan. Get offer One Month Free on Tracfone One Month Free on Tracfone Buy a router ($69.",
+     "firstSeenDate": "2026-12-30"
     },
     {
      "account": "Tracfone",
@@ -403,7 +922,8 @@
      "headline": "tails about Home Internet router Learn more Get $130.99 off iPhone 16e Just $249 with the purchase of a 3-month $50 Plan. Details about iPhone 16e Just $249 with the purchase of a 3-month $50 Plan. Get offer Exclusive Ho",
      "sourceType": "public-page",
      "sourceUrl": "https://www.tracfone.com/deals.html",
-     "evidenceText": "tails about Home Internet router Learn more Get $130.99 off iPhone 16e Just $249 with the purchase of a 3-month $50 Plan. Details about iPhone 16e Just $249 with the purchase of a 3-month $50 Plan. Get offer Exclusive Home Internet provider for AARP members Exclusive Home Internet provider for AARP members AARP members"
+     "evidenceText": "tails about Home Internet router Learn more Get $130.99 off iPhone 16e Just $249 with the purchase of a 3-month $50 Plan. Details about iPhone 16e Just $249 with the purchase of a 3-month $50 Plan. Get offer Exclusive Home Internet provider for AARP members Exclusive Home Internet provider for AARP members AARP members",
+     "firstSeenDate": "2026-12-30"
     }
    ],
    "source": {
@@ -439,7 +959,8 @@
      "headline": "Best Buy unlocked, search 'galaxy s26 ultra unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+ultra+unlocked",
-     "evidenceText": "Samsung - Galaxy S26 Ultra 256GB (Unlocked) - Black Loading... Compare Sponsored Sponsored Sponsored Related searches galaxy s25 rtx 5070 ti iphone 17 pro max unlocked iphone 17 pro unlocked Rating 4.9 out of 5 stars with 561 reviews 4.9 (561 reviews) Year-End Deal Year-End Deal $1,049.99 $ 1,049 99 Save $350 The comparable value is Comp. Value: $1,399.99"
+     "evidenceText": "Samsung - Galaxy S26 Ultra 256GB (Unlocked) - Black Loading... Compare Sponsored Sponsored Sponsored Related searches galaxy s25 rtx 5070 ti iphone 17 pro max unlocked iphone 17 pro unlocked Rating 4.9 out of 5 stars with 561 reviews 4.9 (561 reviews) Year-End Deal Year-End Deal $1,049.99 $ 1,049 99 Save $350 The comparable value is Comp. Value: $1,399.99",
+     "firstSeenDate": "2026-12-30"
     },
     {
      "account": "BBY",
@@ -458,7 +979,8 @@
      "headline": "Best Buy unlocked, search 'galaxy s26 unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+unlocked",
-     "evidenceText": "Samsung - Galaxy S26 256GB (Unlocked) - Black Rating 4.8 out of 5 stars with 220 reviews 4.8 (220 reviews) Loading... Compare Sponsored Sponsored Related searches dell se2426hs samsung galaxy watch galaxy s25 unlocked lenovo idea tab galaxy s24 Year-End Deal Year-End Deal $849.99 $ 849 99 Save $150 The comparable value is Comp. Value: $999.99"
+     "evidenceText": "Samsung - Galaxy S26 256GB (Unlocked) - Black Rating 4.8 out of 5 stars with 220 reviews 4.8 (220 reviews) Loading... Compare Sponsored Sponsored Related searches dell se2426hs samsung galaxy watch galaxy s25 unlocked lenovo idea tab galaxy s24 Year-End Deal Year-End Deal $849.99 $ 849 99 Save $150 The comparable value is Comp. Value: $999.99",
+     "firstSeenDate": "2026-12-30"
     },
     {
      "account": "BBY",
@@ -477,7 +999,8 @@
      "headline": "Best Buy unlocked, search 'galaxy z fold8 unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+fold8+unlocked",
-     "evidenceText": "Samsung - Galaxy Z Fold8 256GB (Unlocked) - Graphite Loading... Compare Sponsored Sponsored Sponsored Rating 4.8 out of 5 stars with 136 reviews 4.8 (136 reviews) $1,599.99 $ 1,599 99 Save $300 The comparable value is Comp. Value: $1,899.99"
+     "evidenceText": "Samsung - Galaxy Z Fold8 256GB (Unlocked) - Graphite Loading... Compare Sponsored Sponsored Sponsored Rating 4.8 out of 5 stars with 136 reviews 4.8 (136 reviews) $1,599.99 $ 1,599 99 Save $300 The comparable value is Comp. Value: $1,899.99",
+     "firstSeenDate": "2026-12-30"
     },
     {
      "account": "BBY",
@@ -496,7 +1019,8 @@
      "headline": "Best Buy unlocked, search 'galaxy z flip8 unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+flip8+unlocked",
-     "evidenceText": "Samsung - Galaxy Z Flip8 256GB (Unlocked) - Pink Rating 4.8 out of 5 stars with 145 reviews 4.8 (145 reviews) Loading... Compare Sponsored Sponsored Sponsored $1,199.99"
+     "evidenceText": "Samsung - Galaxy Z Flip8 256GB (Unlocked) - Pink Rating 4.8 out of 5 stars with 145 reviews 4.8 (145 reviews) Loading... Compare Sponsored Sponsored Sponsored $1,199.99",
+     "firstSeenDate": "2026-12-30"
     },
     {
      "account": "BBY",
@@ -515,7 +1039,8 @@
      "headline": "Best Buy unlocked, search 'galaxy a37 unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a37+unlocked",
-     "evidenceText": "Samsung - Galaxy A37 5G 128GB (Unlocked) - Awesome Graygreen Rating 4.7 out of 5 stars with 351 reviews 4.7 (351 reviews) Loading... Compare Year-End Deal Year-End Deal $439.99 $ 439 99 Save $50 The comparable value is Comp. Value: $489.99"
+     "evidenceText": "Samsung - Galaxy A37 5G 128GB (Unlocked) - Awesome Graygreen Rating 4.7 out of 5 stars with 351 reviews 4.7 (351 reviews) Loading... Compare Year-End Deal Year-End Deal $439.99 $ 439 99 Save $50 The comparable value is Comp. Value: $489.99",
+     "firstSeenDate": "2026-12-30"
     },
     {
      "account": "BBY",
@@ -534,7 +1059,8 @@
      "headline": "Best Buy AT&T activation, search 'iphone 18 pro max unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+18+pro+max+unlocked",
-     "evidenceText": "Apple - iPhone 18 Pro Max 256GB - Burgundy (AT&T) Sponsored Sponsored Sponsored Related searches iphone 17 pro max unlocked iphone 17 pro max iphone 18 pro unlocked iphone 18 unlocked iphone 17 Rating 4.7 out of 5 stars with 133 reviews 4.7 (133 reviews) $36.12 per month $ 36 12 /mo. for 36 months"
+     "evidenceText": "Apple - iPhone 18 Pro Max 256GB - Burgundy (AT&T) Sponsored Sponsored Sponsored Related searches iphone 17 pro max unlocked iphone 17 pro max iphone 18 pro unlocked iphone 18 unlocked iphone 17 Rating 4.7 out of 5 stars with 133 reviews 4.7 (133 reviews) $36.12 per month $ 36 12 /mo. for 36 months",
+     "firstSeenDate": "2026-12-30"
     },
     {
      "account": "BBY",
@@ -553,7 +1079,8 @@
      "headline": "Best Buy Verizon activation, search 'iphone 18 pro unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+18+pro+unlocked",
-     "evidenceText": "Apple - iPhone 18 Pro 256GB - Burgundy (Verizon) Sponsored Sponsored Sponsored Related searches iphone 17 pro iphone 18 pro max iphone 17 pro unlocked iphone 18 pro max unlocked iphone 17 Rating 4.7 out of 5 stars with 35 reviews 4.7 (35 reviews) $33.33 per month $ 33 33 /mo. for 36 months"
+     "evidenceText": "Apple - iPhone 18 Pro 256GB - Burgundy (Verizon) Sponsored Sponsored Sponsored Related searches iphone 17 pro iphone 18 pro max iphone 17 pro unlocked iphone 18 pro max unlocked iphone 17 Rating 4.7 out of 5 stars with 35 reviews 4.7 (35 reviews) $33.33 per month $ 33 33 /mo. for 36 months",
+     "firstSeenDate": "2026-12-30"
     },
     {
      "account": "BBY",
@@ -572,26 +1099,28 @@
      "headline": "Best Buy unlocked, search 'iphone 17 unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17+unlocked",
-     "evidenceText": "Apple - iPhone 17 Pro 256GB (Unlocked) - Deep Blue Sponsored Sponsored Sponsored Related searches iphone 16 unlocked iphone 18 unlocked iphone 18 iphone unlocked iphone 16 Rating 4.8 out of 5 stars with 227 reviews 4.8 (227 reviews) $1,099.99"
+     "evidenceText": "Apple - iPhone 17 Pro 256GB (Unlocked) - Deep Blue Sponsored Sponsored Sponsored Related searches iphone 16 unlocked iphone 18 unlocked iphone 18 iphone unlocked iphone 16 Rating 4.8 out of 5 stars with 227 reviews 4.8 (227 reviews) $1,099.99",
+     "firstSeenDate": "2026-12-30"
     },
     {
      "account": "BBY",
      "channelGroup": "NR",
      "parentCarrier": null,
      "requiresBroadband": false,
-     "brand": "Samsung",
-     "model": "Galaxy A17 5G 128GB",
-     "category": "ETC",
-     "credit": 50.0,
-     "upfrontPrice": 219.99,
-     "retailPrice": 269.99,
-     "monthly": null,
-     "termMonths": null,
-     "planCondition": null,
-     "headline": "Best Buy unlocked, search 'iphone 17e unlocked'",
+     "brand": "Apple",
+     "model": "iPhone 17e 256GB",
+     "category": "EIP",
+     "credit": null,
+     "upfrontPrice": null,
+     "retailPrice": null,
+     "monthly": 19.45,
+     "termMonths": 36,
+     "planCondition": "BBY AT&T 개통",
+     "headline": "Best Buy AT&T activation, search 'iphone 17e unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17e+unlocked",
-     "evidenceText": "Samsung - Galaxy A17 5G 128GB (Unlocked) - Blue Sponsored Sponsored Sponsored Related searches iphone 17e iphone unlocked iphone 17 unlocked iphone 17 unlocked iphone Rating 4.4 out of 5 stars with 1149 reviews 4.4 (1,149 reviews) Loading... Pick up Fri, Jan 8 Get it tomorrow • FREE See Details Compare Year-End Deal Year-End Deal $219.99 $ 219 99 Save $50 The comparable value is Comp. Value: $269."
+     "evidenceText": "Apple - iPhone 17e 256GB - Black (AT&T) Sponsored Sponsored Sponsored Related searches iphone 17e iphone unlocked iphone 17 unlocked iphone 17 unlocked iphone Rating 4.8 out of 5 stars with 35 reviews 4.8 (35 reviews) $19.45 per month $ 19 45 /mo. for 36 months",
+     "firstSeenDate": "2026-12-30"
     }
    ],
    "source": {
@@ -606,7 +1135,7 @@
    "parentCarrier": null,
    "requiresBroadband": false,
    "plans": [],
-   "stale": false,
+   "stale": true,
    "probeOnly": false,
    "observedDate": "2026-12-30",
    "offers": [
@@ -645,6 +1174,132 @@
    "offers": 0
   },
   {
+   "site": "Charter",
+   "url": "https://www.bestphoneplans.net/phone-deals/galaxy-z-fold8-ultra",
+   "status": 200,
+   "bytes": 167021,
+   "offers": 0
+  },
+  {
+   "site": "Charter",
+   "url": "https://www.bestphoneplans.net/phone-deals/galaxy-z-fold8",
+   "status": 200,
+   "bytes": 166844,
+   "offers": 0
+  },
+  {
+   "site": "Charter",
+   "url": "https://www.bestphoneplans.net/phone-deals/galaxy-z-flip8",
+   "status": 200,
+   "bytes": 166131,
+   "offers": 0
+  },
+  {
+   "site": "Charter",
+   "url": "https://www.bestphoneplans.net/phone-deals/galaxy-s26-ultra",
+   "status": 200,
+   "bytes": 623574,
+   "offers": 1
+  },
+  {
+   "site": "Charter",
+   "url": "https://www.bestphoneplans.net/phone-deals/galaxy-s26-plus",
+   "status": 200,
+   "bytes": 441605,
+   "offers": 1
+  },
+  {
+   "site": "Charter",
+   "url": "https://www.bestphoneplans.net/phone-deals/galaxy-s26",
+   "status": 200,
+   "bytes": 679710,
+   "offers": 1
+  },
+  {
+   "site": "Charter",
+   "url": "https://www.bestphoneplans.net/phone-deals/galaxy-s26-fe",
+   "status": 200,
+   "bytes": 496754,
+   "offers": 1
+  },
+  {
+   "site": "Charter",
+   "url": "https://www.bestphoneplans.net/phone-deals/galaxy-a37-5g",
+   "status": 200,
+   "bytes": 398514,
+   "offers": 0
+  },
+  {
+   "site": "Charter",
+   "url": "https://www.bestphoneplans.net/phone-deals/galaxy-a17-5g",
+   "status": 200,
+   "bytes": 360612,
+   "offers": 0
+  },
+  {
+   "site": "Charter",
+   "url": "https://www.bestphoneplans.net/phone-deals/iphone-duo",
+   "status": 200,
+   "bytes": 538462,
+   "offers": 1
+  },
+  {
+   "site": "Charter",
+   "url": "https://www.bestphoneplans.net/phone-deals/iphone-18-pro-max",
+   "status": 200,
+   "bytes": 506867,
+   "offers": 1
+  },
+  {
+   "site": "Charter",
+   "url": "https://www.bestphoneplans.net/phone-deals/iphone-18-pro",
+   "status": 200,
+   "bytes": 532002,
+   "offers": 1
+  },
+  {
+   "site": "Charter",
+   "url": "https://www.bestphoneplans.net/phone-deals/iphone-17e",
+   "status": 200,
+   "bytes": 502230,
+   "offers": 0
+  },
+  {
+   "site": "Charter",
+   "url": "https://www.bestphoneplans.net/phone-deals/iphone-17-pro-max",
+   "status": 200,
+   "bytes": 452694,
+   "offers": 0
+  },
+  {
+   "site": "Charter",
+   "url": "https://www.bestphoneplans.net/phone-deals/iphone-17-pro",
+   "status": 200,
+   "bytes": 448898,
+   "offers": 0
+  },
+  {
+   "site": "Charter",
+   "url": "https://www.bestphoneplans.net/phone-deals/iphone-17",
+   "status": 200,
+   "bytes": 503330,
+   "offers": 1
+  },
+  {
+   "site": "Charter",
+   "url": "https://www.bestphoneplans.net/phone-deals/iphone-air",
+   "status": 200,
+   "bytes": 474995,
+   "offers": 0
+  },
+  {
+   "site": "Charter",
+   "url": "https://www.bestphoneplans.net/phone-deals/iphone-16",
+   "status": 200,
+   "bytes": 402902,
+   "offers": 0
+  },
+  {
    "site": "Dish",
    "url": "https://www.boostmobile.com/locations/i/in-store-deals",
    "status": 200,
@@ -660,7 +1315,14 @@
   },
   {
    "site": "Comcast",
-   "url": "https://www.xfinity.com/mobile/deals",
+   "url": "https://www.xfinity.com/learn/deals/mobile/samsung",
+   "status": 200,
+   "bytes": 338901,
+   "offers": 4
+  },
+  {
+   "site": "Comcast",
+   "url": "https://www.xfinity.com/learn/deals/mobile/apple",
    "status": 403,
    "bytes": 0,
    "offers": 0
@@ -676,71 +1338,71 @@
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+ultra+unlocked",
    "status": 200,
-   "bytes": 1041227,
+   "bytes": 876055,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+unlocked",
    "status": 200,
-   "bytes": 953712,
+   "bytes": 1013831,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+fold8+unlocked",
    "status": 200,
-   "bytes": 1016560,
+   "bytes": 899314,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+flip8+unlocked",
    "status": 200,
-   "bytes": 987591,
+   "bytes": 772455,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a37+unlocked",
    "status": 200,
-   "bytes": 751538,
+   "bytes": 751406,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+18+pro+max+unlocked",
    "status": 200,
-   "bytes": 763313,
+   "bytes": 763285,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+18+pro+unlocked",
    "status": 200,
-   "bytes": 762671,
+   "bytes": 764296,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17+unlocked",
    "status": 200,
-   "bytes": 760367,
+   "bytes": 760663,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17e+unlocked",
    "status": 200,
-   "bytes": 779267,
+   "bytes": 754498,
    "offers": 1
   },
   {
    "site": "Amazon",
    "url": "https://www.amazon.com/s?k=galaxy+s26+ultra+unlocked",
-   "status": 200,
-   "bytes": 1046804,
-   "offers": 1
+   "status": 503,
+   "bytes": 0,
+   "offers": 0
   }
  ],
  "priceHistory": [
