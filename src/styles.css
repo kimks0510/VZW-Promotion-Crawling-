@@ -1316,3 +1316,52 @@ body{
   .primary-nav button{border-radius:12px}
   .cal-chip-row button{padding:8px 13px}
 }
+
+/* --- sticky frame fix + right plan panel (2026-12-30) ---
+   The metric strip that justified top:34/68px offsets is gone, so the
+   week/day headers now pin flush to the scrollport top with fixed
+   heights; left columns and header corners are opaque so bars never
+   slide visibly underneath. */
+.cal-scroll{position:relative}
+.cal-gantt-head{position:sticky;top:0;z-index:9;height:34px;background:#f9fafb}
+.cal-gantt-head .cal-left{background:#f9fafb;z-index:11;height:34px}
+.cal-day-head{position:sticky;top:34px;z-index:8;height:30px;background:#fff}
+.cal-day-head .cal-left{background:#fff;z-index:11;height:30px}
+.cal-left{background:#fff;z-index:6}
+.cal-group-label{background:#f4f8ff}
+.cal-week{height:34px;box-sizing:border-box}
+.cal-day{height:30px;box-sizing:border-box}
+[data-theme="dark"] .cal-gantt-head,[data-theme="dark"] .cal-gantt-head .cal-left{background:#1e1e24}
+[data-theme="dark"] .cal-day-head,[data-theme="dark"] .cal-day-head .cal-left,
+[data-theme="dark"] .cal-left{background:#17171c}
+[data-theme="dark"] .cal-group-label{background:#1c2436}
+
+/* plan benefits open in a right-hand panel, not an in-card dropdown */
+.cal-detail-layout{display:block}
+.cal-detail-layout.with-panel{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}
+@media(max-width:900px){.cal-detail-layout.with-panel{grid-template-columns:1fr}}
+.cal-plan-open{
+  margin-top:8px;border:0;background:transparent;padding:2px 0;cursor:pointer;
+  font:inherit;font-size:11.5px;font-weight:800;color:#3182f6;text-align:left}
+.cal-plan-open.active{color:#1b64da;text-decoration:underline}
+.cal-plan-panel{
+  position:sticky;top:12px;background:rgba(255,255,255,.92);
+  border:1px solid var(--glass-line);border-radius:14px;padding:16px 18px;
+  box-shadow:var(--glass-shadow);font-size:12px;color:var(--ink-2)}
+.cal-plan-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cal-plan-panel-head small{display:block;color:var(--ink-3);font-size:10.5px;font-weight:800;letter-spacing:.04em}
+.cal-plan-panel-head strong{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.cal-plan-panel-head button{border:0;background:#f2f4f6;border-radius:8px;padding:5px 10px;
+  font:inherit;font-size:11px;font-weight:750;color:var(--ink-2);cursor:pointer}
+.cal-plan-panel-price{font-size:20px;font-weight:800;color:#3182f6;margin:10px 0 4px}
+.cal-plan-panel-price small{font-size:11px;font-weight:700;color:var(--ink-3)}
+.cal-plan-panel dl{margin:10px 0 0;display:grid;gap:0}
+.cal-plan-panel dl div{display:grid;grid-template-columns:92px 1fr;gap:10px;
+  padding:7px 0;border-top:1px solid rgba(0,27,55,.06)}
+.cal-plan-panel dt{color:var(--ink-3);font-weight:750}
+.cal-plan-panel dd{margin:0;line-height:1.5;color:var(--ink)}
+.cal-plan-panel-diff{margin:12px 0 0;line-height:1.55;background:#f9fafb;
+  border-radius:10px;padding:10px 12px}
+.cal-plan-panel-mrc{margin:12px 0 0;font-weight:800;color:var(--ink)}
+[data-theme="dark"] .cal-plan-panel{background:rgba(32,32,38,.92)}
+[data-theme="dark"] .cal-plan-panel-diff{background:rgba(255,255,255,.06)}

@@ -18,14 +18,18 @@ export function findPlan(catalog, carrier, name) {
   }) || null;
 }
 // Economics for one tier row; mirrors plan_economics.py. Unknown stays null.
-export function tierEconomics(record, catalog, carrier) {
+export function tierEconomics(record, catalog, carrier, retailOverride = null) {
+  // Entity records often carry retail only per model variant; the caller
+  // passes that model's retail so device monthly/MRC can be computed
+  // instead of staying 미확인 while credit + retail + term are all known.
+  const retail = retailOverride ?? record.retail;
   const term = record.termMonths;
   const rows = (record.planTiers || []).map((tier) => {
     const plan = findPlan(catalog, carrier, (tier.planNames || [])[0]);
     const planMonthly = plan?.monthlyPrice ?? null;
     let device = tier.monthly;
-    if (device == null && tier.credit != null && term && record.retail != null)
-      device = Math.round(Math.max(record.retail - tier.credit, 0) / term * 100) / 100;
+    if (device == null && tier.credit != null && term && retail != null)
+      device = Math.round(Math.max(retail - tier.credit, 0) / term * 100) / 100;
     const totalMonthly = planMonthly != null && device != null
       ? Math.round((planMonthly + device) * 100) / 100 : null;
     return { label: tier.label, plan, planMonthly, deviceMonthly: device,
