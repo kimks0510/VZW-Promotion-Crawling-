@@ -2,10 +2,10 @@
 
 Bell device listing is SSR. Telus returns 403 from the Muse VM but
 200 with __NEXT_DATA__ on the GitHub runner (2026-12-30 probe), so
-Telus cards are parsed defensively from that embedded JSON (model
-node + amount fields by name pattern, invariants checked, key-path
-diagnostics recorded so the first runner collection can pin the real
-schema). Rogers static HTML is an Angular shell, but its public catalog API
+Telus cards parse from initialState.products.all[].variants[].price
+(runner diagnostics 2026-12-30), leaves classified by key pattern
+plus the BIB invariant monthly*24 + BIB amount = retail, with
+price-leaf diagnostics recorded to pin exact key names. Rogers static HTML is an Angular shell, but its public catalog API
 (local/devices/search?activityType=NAC, applicationid/lang/province
 headers from the public bundle, no auth) returns headline pricing:
 regularAmount, rvAmount (Save & Return residual), monthly
@@ -213,15 +213,170 @@ def _walk(node, path=""):
             yield from _walk(v, f"{path}[{i}]")
 
 
-def parse_telus_next_data(page_html):
-    """Telus cards from __NEXT_DATA__ JSON, defensively.
+def _flatten_numbers(node, prefix=""):
+    """Numeric leaves of a JSON node as {dotted.key.path: float}."""
+    out = {}
+    if isinstance(node, dict):
+        for k, v in node.items():
+            out.update(_flatten_numbers(v, f"{prefix}.{k}" if prefix else k))
+    elif isinstance(node, list):
+        for i, v in enumerate(node[:20]):
+            out.update(_flatten_numbers(v, f"{prefix}[{i}]"))
+    elif isinstance(node, (int, float)) and not isinstance(node, bool):
+        out[prefix] = float(node)
+    elif isinstance(node, str):
+        n = _num(node)
+        if n is not None and re.fullmatch(r"\$?[0-9,]+(?:\.[0-9]{1,2})?", node.strip()):
+            out[prefix] = n
+    return out
 
-    The real key path is unverified (VM egress 403; runner gets 200),
-    so walk the JSON for nodes naming a model beside amount fields
-    matching Bring-It-Back/Keep/retail/buyout name patterns. Cards
-    need a retail or monthly amount; invariants are flagged, not
-    silently dropped. Diagnostics carry key paths mentioning
-    Bring/model names so the first runner run pins the schema.
+
+def _telus_price_fields(price):
+    """Classify a Telus variant price object (2026-12-30 schema).
+
+    Runner diagnostics pinned the path
+    initialState.products.all[].variants[].price (with a
+    promotionalDiscount child) but not the leaf key names, so leaves
+    are classified by key pattern first and then by the published
+    invariant: Bring-It-Back monthly x 24 + BIB amount = retail
+    (e.g. S26 Ultra $24/mo, save $1,904 upfront, retail $2,480).
+    Ambiguous leaves stay unassigned rather than guessed.
+    """
+    leaves = _flatten_numbers(price)
+    # Normalize cents-denominated leaves (>3500 that /100 lands in range).
+    leaves = {k: (v / 100 if v > 3500 and v / 100 <= 3500 else v)
+              for k, v in leaves.items()}
+    fields = {}
+
+    used = set()
+    for name, pat, lo, hi, excl in (
+            ("retail", r"retail|full.?price|msrp|outright|regular", 300, 3500, None),
+            ("returnMonthly", r"(bring|bib).*(month|payment)|(month|payment).*(bring|bib)",
+             0, 150, None),
+            ("keepMonthly", r"(easy|keep|financ).*(month|payment)|(month|payment).*(easy|keep)",
+             0, 200, r"bring|bib"),
+            ("buyout", r"bring|bib|deferred|balloon", 0, 3000, r"month|payment"),
+            ("promoDiscount", r"promotionalDiscount|promo.*discount|discount", 0, 3000, None),
+            ("termMonths", r"term|months", 12, 36, None)):
+        for k, v in leaves.items():
+            if k in used or (excl and re.search(excl, k, re.I)):
+                continue
+            if re.search(pat, k, re.I) and lo <= v <= hi:
+                fields[name] = int(v) if name == "termMonths" else v
+                used.add(k)
+                break
+    # Invariant completion: find (retail, monthly, bib) triple among
+    # remaining leaves with monthly*24 + bib == retail (within $1).
+    if not (fields.get("retail") and fields.get("returnMonthly")
+            and fields.get("buyout") is not None):
+        rest = {k: v for k, v in leaves.items() if k not in used}
+        for rk, retail in rest.items():
+            if not 300 <= retail <= 3500:
+                continue
+            for mk, monthly in rest.items():
+                if mk == rk or not 0 <= monthly <= 150:
+                    continue
+                bib = retail - monthly * 24
+                if bib < 0:
+                    continue
+                for bk, bv in rest.items():
+                    if bk in (rk, mk):
+                        continue
+                    if abs(bv - bib) <= 1.0:
+                        fields.setdefault("retail", retail)
+                        fields.setdefault("returnMonthly", monthly)
+                        fields.setdefault("buyout", bv)
+                        break
+    return fields, leaves
+
+
+def _telus_product_cards(payload, diagnostics):
+    """Cards from initialState.products.all (runner-pinned schema)."""
+    try:
+        products = payload["props"]["pageProps"]["initialState"]["products"]["all"]
+    except (KeyError, TypeError):
+        return []
+    if not isinstance(products, list):
+        return []
+    diagnostics["productCount"] = len(products)
+    cards = []
+    for product in products:
+        if not isinstance(product, dict):
+            continue
+        if "productKeys" not in diagnostics:
+            diagnostics["productKeys"] = sorted(product.keys())[:30]
+        model = None
+        for v in product.values():
+            if isinstance(v, str) and len(v) < 120 and _MODEL_RE.search(v):
+                model = re.sub(r"\s+", " ", v).strip()
+                break
+        if not model:
+            continue
+        variants = product.get("variants") or [product]
+        best = None
+        for variant in variants:
+            if not isinstance(variant, dict):
+                continue
+            if "variantKeys" not in diagnostics:
+                diagnostics["variantKeys"] = sorted(variant.keys())[:30]
+            price = variant.get("price") if isinstance(
+                variant.get("price"), (dict, list)) else variant
+            fields, leaves = _telus_price_fields(price)
+            if "priceLeavesSample" not in diagnostics and leaves:
+                diagnostics["priceLeavesSample"] = {
+                    k: leaves[k] for k in list(leaves)[:25]}
+            if not (fields.get("retail") or fields.get("returnMonthly")):
+                continue
+            if best is None or (fields.get("returnMonthly") or 999) < (
+                    best.get("returnMonthly") or 999):
+                best = fields
+        if not best:
+            continue
+        flags = []
+        keep, ret, retail = (best.get("keepMonthly"),
+                             best.get("returnMonthly"), best.get("retail"))
+        if keep and retail and keep * 24 > retail + 1:
+            flags.append("keepMonthly*24>retail")
+        if keep and ret and ret > keep:
+            flags.append("returnMonthly>keepMonthly")
+        if ret is not None and best.get("buyout") is not None and retail \
+                and abs(ret * 24 + best["buyout"] - retail) > 1.0:
+            flags.append("bibMonthly*24+buyout!=retail")
+        cards.append({
+            "country": "CA", "currency": "CAD", "carrier": "Telus",
+            "model": model,
+            "retail": retail,
+            "returnProgram": {
+                "name": "Bring-It-Back",
+                "monthly": ret,
+                "termMonths": best.get("termMonths", 24),
+                "buyout": best.get("buyout"),
+            },
+            "keepMonthly": keep,
+            "promoDiscount": best.get("promoDiscount"),
+            "planCondition": None,
+            "flags": flags,
+        })
+    # Dedupe by model, keep lowest return monthly.
+    by_model = {}
+    for card in cards:
+        cur = by_model.get(card["model"])
+        if cur is None or (card["returnProgram"]["monthly"] or 999) < (
+                cur["returnProgram"]["monthly"] or 999):
+            by_model[card["model"]] = card
+    return list(by_model.values())
+
+
+def parse_telus_next_data(page_html):
+    """Telus cards from __NEXT_DATA__ JSON.
+
+    Primary path is the runner-pinned schema
+    props.pageProps.initialState.products.all[].variants[].price
+    (2026-12-30 diagnostics; VM egress 403, runner 200). Leaf keys
+    are classified by pattern + the BIB invariant, and diagnostics
+    carry product/variant keys plus a price-leaf sample so the next
+    runner run pins exact key names. The generic model-node walk
+    remains as fallback if the schema moves.
     """
     m = re.search(r'<script[^>]+id="__NEXT_DATA__"[^>]*>(.*?)</script>',
                   page_html, re.S | re.I)
@@ -233,6 +388,11 @@ def parse_telus_next_data(page_html):
     except Exception:
         diagnostics["nextDataParseError"] = True
         return [], diagnostics
+    cards = _telus_product_cards(payload, diagnostics)
+    if cards:
+        diagnostics["schema"] = "initialState.products.all"
+        return cards, diagnostics
+    diagnostics["schema"] = "generic-walk-fallback"
     cards, seen = [], set()
     for path, node in _walk(payload):
         strings = {k: v for k, v in node.items() if isinstance(v, str)}
@@ -300,7 +460,6 @@ def parse_telus_next_data(page_html):
             "flags": flags,
         })
     return cards, diagnostics
-
 
 def parse_rogers(page_html):
     """Rogers Save & Return cards if embedded data ever appears.
