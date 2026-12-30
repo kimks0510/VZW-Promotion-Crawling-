@@ -144,7 +144,15 @@ def clean_model_name(value: str) -> str:
     literally named "Pixel 10 Price is" in the 2026-12-30 snapshot.
     """
     model = clean(value)
-    model = re.split(r"\s+(?:Price\s+(?:is|was)|Was|Now)\b", model, flags=re.I)[0]
+    # Sentence tails the greedy pattern swallows: "Galaxy A57 5G for
+    # $0/mo", "Galaxy Z Flip8 is built for ...", "iPhone with AT&T".
+    # No real model name contains these words, so cut at the first.
+    model = re.split(
+        r"\s+(?:Price\s+(?:is|was)|Was|Now|for|is|with|built|and|on|at|"
+        r"features?|offers?|comes?|includes?)\b", model, flags=re.I)[0]
+    # Storage is a variant, not part of the model name
+    # ("iPhone 17e 256GB" -> "iPhone 17e").
+    model = re.sub(r"\s+\d+(?:GB|TB)$", "", model, flags=re.I)
     model = re.split(r"\s+\$", model)[0]
     model = re.sub(r"\s+(?:undefined|per month|/mo\.?)$", "", model, flags=re.I)
     model = re.sub(r"^Motorola\s+(?=(?:moto|razr|edge)\b)", "", model, flags=re.I)
