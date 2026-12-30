@@ -399,6 +399,32 @@ class CarryDetailTermsTest(unittest.TestCase):
         changed = {**base, "credit": 800.0, "tierLadder": {"low": None, "mid": None, "high": 0.0}, "detailText": ""}
         self.assertEqual(carry_detail_terms([changed], [good]), 0)
 
+    def test_regional_upgrade_terms_yield_to_national_terms(self):
+        from vzw_promo_tracker.att_collector import prefer_national_terms
+        from vzw_promo_tracker.deep_promotions import _legacy_line_actions
+
+        def pair(national_credit="1,200", names="iPhone 18 Pro and iPhone 18 Pro Max"):
+            tail = (" with activation on AT&T Premium 2.0 plan or higher and"
+                    " trade-in of an iPhone 14 or higher.")
+            return [
+                {"brand": "Apple", "model": "iPhone 18 Pro", "detailText":
+                 "Eligibility: Existing customers upgrading an existing line."
+                 " Available in select locations. Discounts: Up to $1,200 off"
+                 " iPhone 18 Pro" + tail},
+                {"brand": "Apple", "model": "iPhone 18 Pro Max", "detailText":
+                 "Eligibility: New and existing customers activating a new line"
+                 " or upgrading an existing line. Discounts: Up to"
+                 f" ${national_credit} off {names}" + tail}]
+
+        offers = pair()
+        self.assertEqual(_legacy_line_actions(offers[0])[0], ["UPG"])
+        self.assertEqual(prefer_national_terms(offers), 1)
+        self.assertEqual(_legacy_line_actions(offers[0])[0], ["NEW_NON_PORT", "UPG"])
+        self.assertIn("select locations", offers[0]["regionalTerms"])
+        # Different credit, or national terms that omit this model: keep as is.
+        self.assertEqual(prefer_national_terms(pair(national_credit="1,000")), 0)
+        self.assertEqual(prefer_national_terms(pair(names="iPhone 18 Pro Max")), 0)
+
 
 if __name__ == "__main__":
     unittest.main()
