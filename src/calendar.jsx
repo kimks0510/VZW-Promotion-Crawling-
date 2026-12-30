@@ -13,7 +13,7 @@ import { tierCell } from "./deep.jsx";
 const DAY = 86400000;
 const DAY_W = 18; // px per day in the timeline
 const DEFAULT_COL_W = { act: 64, seg: 68, model: 122, cat: 70, cond: 150 };
-const CATEGORIES = ["T/I", "EIP", "CRM", "ETC", "TIV"];
+const CATEGORIES = ["T/I", "EIP", "CRM", "ETC"]; // 제조사 Trade In은 프로모션 아님: 참고값
 const US_CARRIERS = ["Verizon", "T-Mobile", "AT&T"];
 const CA_CARRIERS = ["Bell", "Telus", "Rogers"];
 // Company channel taxonomy: STR = Comcast/Charter/Tracfone/Dish +
@@ -247,22 +247,28 @@ export function usOffers(deep, catalog, manufacturer, history) {
     const dates = tivHistory.filter((h) => h.brand === brand).map((h) => parseDate(h.date)).filter(Boolean);
     const first = dates.length ? Math.min(...dates) : parseDate(entry.observedDate);
     const last = dates.length ? Math.max(...dates) : parseDate(entry.observedDate);
+    // Reference value, not a promotion: what you actually pay =
+    // list price - max trade-in appraisal, monthly over 24 months.
+    const maxTiv = Math.max(0, ...(entry.tradeIn?.perModelTable || [])
+      .filter((t) => /iphone/i.test(t.device)).map((t) => t.maxCredit || 0)) || null;
     const rows = brand === "Samsung"
       ? (entry.models || []).map((m) => ({ model: m.model, credit: m.tradeInCreditUpTo,
           retail: m.products?.[0]?.listPriceFrom ?? null, note: "삼성닷컴 instant trade-in credit 최대" }))
-      : (entry.tradeIn?.perModelTable || [])
-          .filter((t) => /iphone/i.test(t.device))
-          .map((t) => ({ model: t.device, credit: t.maxCredit, retail: null, note: "애플닷컴 Trade In 최대 (반납 기기 기준)" }));
+      : (entry.products || []).map((pr) => ({ model: pr.model, credit: maxTiv,
+          retail: pr.listPriceFrom ?? null, note: "애플닷컴 Trade In 감정가 최대" }));
     for (const row of rows) {
+      const net = row.retail != null && row.credit != null
+        ? Math.round((row.retail - row.credit) * 100) / 100 : null;
       offers.push({
         id: `mfr-${brand}-${row.model}`, carrier: `${brand}닷컴`, brand,
-        model: cleanModel(row.model, brand), category: "TIV",
-        credit: row.credit, monthly: null, retail: row.retail,
+        model: cleanModel(row.model, brand), category: "참고",
+        credit: row.credit, retail: row.retail, netPrice: net,
+        monthly: net != null ? Math.round(net / 24 * 100) / 100 : null,
         line: "직판", tierCredits: [null, null, null], mrcHigh: null, econ: [],
         first, last, status: entry.stale ? "stale_source" : "ongoing", seeded: false,
         periodText: first && last && first !== last
           ? `${fmtDate(first)} ~ ${fmtDate(last)} (TIV 관측)` : `${entry.observedDate || "미확인"} 단일 관측`,
-        title: row.note, termMonths: null, currency: "USD", record: null,
+        title: row.note, termMonths: 24, currency: "USD", record: null,
       });
     }
   }
@@ -314,7 +320,7 @@ export function caOffers(canada) {
     for (const row of rows) {
       push({
         id: `ca-mfr-${key}-${row.model}`, carrier: `${brand}닷컴 CA`, brand,
-        model: cleanModel(row.model, brand), category: "TIV",
+        model: cleanModel(row.model, brand), category: "참고",
         credit: row.credit, retail: row.retail, line: "직판",
         title: `${brand} Canada Trade In 최대 (CAD)${entry.probeOnly ? " · 접속 상태만 확인됨" : ""}${entry.stale ? " · 이전 수집본" : ""}`,
         status: entry.stale ? "stale_source" : "ongoing",
@@ -373,6 +379,11 @@ function barLabel(o) {
       return `${t} ${/^\d+$/.test(v) ? money(+v, 0, o.currency) : v}`;
     }).join(" · ");
     return [mrc, tiers].filter(Boolean).join(" · ");
+  }
+  if (o.category === "참고") {
+    return o.netPrice != null
+      ? `실구매 ${money(o.netPrice, 2, o.currency)} · 월 ${money(o.monthly, 2, o.currency)} (24개월)`
+      : `감정가 최대 ${o.credit != null ? money(o.credit, 0, o.currency) : "미확인"}`;
   }
   // Canada return-type / channel cards state monthly + buyout, not tiers.
   const credit = o.upfront != null ? `일시불 ${money(o.upfront, 2, o.currency)}${o.credit != null ? ` · 할인 ${money(o.credit, 0, o.currency)}` : ""}`
@@ -442,7 +453,7 @@ const CATEGORY_KO = {
   EIP: "할부 할인",
   CRM: "대상 전용",
   ETC: "기타",
-  TIV: "반납 인정액",
+  "참고": "제조사 참고값",
 };
 const cleanPlanName = (n = "") => n.replace(/\s*\(planId[^)]*\)/g, "").trim();
 
@@ -594,8 +605,10 @@ export function explainOffer(o, country) {
     if (!cond.length && pc) cond.push(pc);
     add("조건", cond.join(" · "));
     add("기간", o.statedEndDate ? `종료 ${o.statedEndDate}` : `종료일 없음 · ${pt}`);
-  } else if (o.category === "TIV") {
-    add("혜택", `${(o.title || "제조사 직판 반납 크레딧").replace(/\s*최대$/, "")}${creditTxt ? ` ${creditTxt}` : ""} · 모델/상태별 상이`);
+  } else if (o.category === "참고") {
+    add("실구매가", o.netPrice != null
+      ? `출고가 ${money(o.retail, 2, cur)} − 감정가 최대 ${money(o.credit, 0, cur)} = ${money(o.netPrice, 2, cur)} · 24개월 월 ${money(o.monthly, 2, cur)}`
+      : `감정가 최대 ${creditTxt || "미확인"} · 출고가 미확인이라 실구매가 미확인`);
     add("기간", pt);
   } else {
     // Ended history entities and anything else without a live record.
@@ -935,7 +948,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
               : "해당 오퍼 없음"}</strong>
           <span>{summary.gap != null
             ? <>S26 Ultra {money(summary.samsungMrc, 2, country === "CA" ? "CAD" : "USD")}/mo vs iPhone 18 Pro Max {money(summary.appleMrc, 2, country === "CA" ? "CAD" : "USD")}/mo</>
-            : "이 채널은 MRC 없음 · 크레딧/TIV 기준"}</span>
+            : "이 채널은 MRC 없음 · 크레딧/실구매가 기준"}</span>
         </div>
         <div className="cal-summary-card">
           <small>이번 주 변동 (관측)</small>

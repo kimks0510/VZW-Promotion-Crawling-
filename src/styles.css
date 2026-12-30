@@ -1445,3 +1445,13 @@ body{
 .cal-tier-table td,.cal-tier-table th{overflow:hidden;text-overflow:ellipsis}
 .cal-tier-table th:nth-child(1){width:26%}.cal-tier-table th:nth-child(6){width:24%}
 .cal-grid{min-width:100%}.cal-bar.single{z-index:2}
+.cal-right-panel{overflow-x:hidden}
+.cal-right-panel *{min-width:0}
+.cal-explain dd{white-space:normal}
+.cal-tier-table td:first-child{word-break:keep-all}
+.cal-tier-table th:nth-child(1){width:34%}
+.cal-tier-table th:nth-child(2){width:13%}
+.cal-tier-table th:nth-child(3){width:17%}
+.cal-tier-table th:nth-child(4){width:16%}
+.cal-tier-table th:nth-child(5){width:20%}
+.cal-tier-table td:first-child{white-space:normal}
