@@ -12,7 +12,7 @@ import { tierCell } from "./deep.jsx";
 
 const DAY = 86400000;
 const DAY_W = 18; // px per day in the timeline
-const LEFT_W = 348; // Act 66 + Seg 54 + Model 158 + Category 70
+const DEFAULT_COL_W = { act: 64, seg: 68, model: 122, cat: 70, cond: 150 };
 const CATEGORIES = ["T/I", "EIP", "CRM", "ETC", "TIV"];
 const US_CARRIERS = ["Verizon", "T-Mobile", "AT&T"];
 const CA_CARRIERS = ["Bell", "Telus", "Rogers"];
@@ -29,8 +29,8 @@ const ACCOUNT_GROUPS = [
 ];
 const RAW_BASE = "https://raw.githubusercontent.com/kimks0510/VZW-Promotion-Crawling-/main/public/";
 const LINE_SHORT = {
-  NEW_PORT: "NEW Port", NEW_NON_PORT: "NEW Non-Port", NEW: "NEW",
-  AAL_PORT: "AAL Port", AAL_NON_PORT: "AAL Non-Port", AAL: "AAL",
+  NEW_PORT: "NEW Port-in", NEW_NON_PORT: "NEW Non-Port", NEW: "NEW",
+  AAL_PORT: "AAL Port-in", AAL_NON_PORT: "AAL Non-Port", AAL: "AAL",
   UPG: "UPG", UPG_NON_HPU: "UPG Non-HPU", BYOD_PLUS: "BYOD+",
   PORT_IN: "Port-in", UNKNOWN: "미확인",
 };
@@ -130,17 +130,17 @@ function groupOf(brand, model = "") {
 function modelOrder(brand, model = "") {
   const m = model.toLowerCase();
   const pair = (section, label, rank, side) => ({ section, label, rank, side });
-  if (/z fold8/.test(m)) return pair(0, "Z (2026)", 0, 0);
-  if (/iphone duo/.test(m)) return pair(0, "Z (2026)", 0, 1);
-  if (/z flip8/.test(m)) return pair(0, "Z (2026)", 1, 0);
-  if (/galaxy s26 ultra/.test(m)) return pair(1, "S (2026)", 0, 0);
-  if (/iphone 18 pro max/.test(m)) return pair(1, "S (2026)", 0, 1);
-  if (/galaxy s26\+|galaxy s26 plus/.test(m)) return pair(1, "S (2026)", 1, 0);
-  if (/iphone 18 pro\b/.test(m)) return pair(1, "S (2026)", 1, 1);
+  if (/z fold8/.test(m)) return pair(0, "Z(N)", 0, 0);
+  if (/iphone duo/.test(m)) return pair(0, "Z(N)", 0, 1);
+  if (/z flip8/.test(m)) return pair(0, "Z(N)", 1, 0);
+  if (/galaxy s26 ultra/.test(m)) return pair(1, "S(N)", 0, 0);
+  if (/iphone 18 pro max/.test(m)) return pair(1, "S(N)", 0, 1);
+  if (/galaxy s26\+|galaxy s26 plus/.test(m)) return pair(1, "S(N)", 1, 0);
+  if (/iphone 18 pro\b/.test(m)) return pair(1, "S(N)", 1, 1);
   if (/galaxy s26 fe/.test(m)) return pair(2, "FE", 0, 0);
   if (/iphone 17e/.test(m)) return pair(2, "FE", 0, 1);
-  if (/galaxy s26\b/.test(m)) return pair(1, "S (2026)", 2, 0);
-  if (/iphone 17(?!\s*(?:pro|e\b|air))/.test(m)) return pair(1, "S (2026)", 2, 1);
+  if (/galaxy s26\b/.test(m)) return pair(1, "S(N)", 2, 0);
+  if (/iphone 17(?!\s*(?:pro|e\b|air))/.test(m)) return pair(1, "S(N)", 2, 1);
   const a = m.match(/galaxy a(\d+)/);
   if (a) return pair(3, "A 시리즈", -(+a[1]), 0);
   return pair(4, "기타", 0, brand === "Samsung" ? 0 : brand === "Apple" ? 1 : 2);
@@ -364,16 +364,22 @@ export function channelOffers(channels) {
 }
 
 function barLabel(o) {
-  // Canada return-type cards state a monthly + buyout, not a bill credit:
-  // show those instead of a misleading credit 미확인.
+  // Bar = MRC + per-plan-tier credits, 탁탁탁. Category/Condition live
+  // in their own columns now, so they are not repeated on the bar.
+  const mrc = o.mrcHigh != null ? `MRC ${money(o.mrcHigh, 2, o.currency)}` : null;
+  if (o.tierLabels?.some((v) => v !== "해당 없음")) {
+    const tiers = ["H", "M", "L"].map((t, i) => {
+      const v = o.tierLabels[i];
+      return `${t} ${/^\d+$/.test(v) ? money(+v, 0, o.currency) : v}`;
+    }).join(" · ");
+    return [mrc, tiers].filter(Boolean).join(" · ");
+  }
+  // Canada return-type / channel cards state monthly + buyout, not tiers.
   const credit = o.upfront != null ? `일시불 ${money(o.upfront, 2, o.currency)}${o.credit != null ? ` · 할인 ${money(o.credit, 0, o.currency)}` : ""}`
     : o.credit != null ? money(o.credit, 0, o.currency)
     : o.monthly != null ? `${money(o.monthly, 2, o.currency)}/mo${o.buyout != null ? ` · buyout ${money(o.buyout, 0, o.currency)}` : ""}`
     : "미확인";
-  const tiers = o.tierLabels?.some((v) => v !== "해당 없음")
-    ? ` H/M/L ${o.tierLabels.join("/")}` : "";
-  const mrc = o.mrcHigh != null ? `MRC ${money(o.mrcHigh, 2, o.currency)} · ` : "";
-  return `${mrc}${credit} ${o.category} ${o.line}${tiers}`;
+  return [mrc, credit].filter(Boolean).join(" · ");
 }
 
 
@@ -462,19 +468,18 @@ export function explainOffer(o, country) {
     // times, said once per tier with the plan name and the MRC total.
     const tierLines = (r.planTiers || []).map((t, i) => {
       const e = (o.econ || []).find((x) => x.label === t.label);
-      const name = cleanPlanName((t.planNames || [])[0] || t.label);
-      const planBit = e?.planMonthly != null ? ` ${money(e.planMonthly, 0, cur)}` : "";
-      if (t.credit != null) {
-        const dev = e?.deviceMonthly ?? t.monthly;
-        return `${name} ${t.label}${planBit}: 크레딧 ${money(t.credit, 0, cur)}`
-          + `${dev != null ? ` · 기기 ${money(dev, 2, cur)}` : ""}`
-          + `${e?.totalMonthly != null ? ` · MRC ${money(e.totalMonthly, 2, cur)}` : ""}`
-          + planCore(e?.plan);
-      }
-      const state = o.tierLabels?.[i];
-      return `${name} ${t.label}${planBit}: ${state || "미확인"}` + planCore(e?.plan);
+      const dev = e?.deviceMonthly ?? t.monthly;
+      return {
+        plan: cleanPlanName((t.planNames || [])[0] || t.label).replace(/^AT&T |^Verizon |^T-Mobile /, ""),
+        tier: t.label,
+        planMonthly: e?.planMonthly != null ? money(e.planMonthly, 0, cur) : "—",
+        credit: t.credit != null ? money(t.credit, 0, cur) : (o.tierLabels?.[i] || "미확인"),
+        device: t.credit != null && dev != null ? money(dev, 2, cur) : "—",
+        mrc: e?.totalMonthly != null ? money(e.totalMonthly, 2, cur) : "—",
+        core: planCore(e?.plan).replace(/^ — /, ""),
+      };
     });
-    if (tierLines.length) add("요금제별", tierLines.join("\n"));
+    if (tierLines.length) rows.push(["요금제별", { tierTable: tierLines }]);
     else {
       // Off-ladder / named-plan offers (Simplicity, segment plans, ETC):
       // name the required plan once, without planId variants.
@@ -496,23 +501,37 @@ export function explainOffer(o, country) {
 
     const ti = r.tradeIn || {};
     if (ti.required) {
+      // Which models to trade in, not value bands: summarize the
+      // eligible-device list by family/generation; anchor devices
+      // (T-Mobile terms) name the model per credit directly.
+      const summarize = (devs) => {
+        if (!devs?.length) return null;
+        if (devs.length <= 3) return devs.join(", ");
+        const fam = (re, label) => {
+          const ns = devs.map((d) => d.match(re)?.[1]).filter(Boolean).map(Number);
+          return ns.length ? `${label} ${Math.min(...ns)}~${Math.max(...ns)}` : null;
+        };
+        const bits = [fam(/iphone (\d+)/i, "iPhone"), fam(/galaxy s(\d+)/i, "Galaxy S"),
+          fam(/galaxy z (?:fold|flip)(\d+)/i, "Galaxy Z"), fam(/galaxy a(\d+)/i, "Galaxy A"),
+          fam(/pixel (\d+)/i, "Pixel")].filter(Boolean);
+        return `${bits.length ? bits.join(" · ") + " 등 " : ""}총 ${devs.length}종`;
+      };
       const gens = (ti.generationTiers || [])
         .map((g) => {
           const amt = (g.amountsByPlanTier || []).find((v) => v != null);
-          const devs = (g.eligibleDevices || []).slice(0, 3).join(", ");
-          return amt != null ? `${money(amt, 0, cur)}${devs ? ` (${devs} 등)` : ""}` : null;
+          const devs = summarize(g.eligibleDevices);
+          if (!devs) return null;
+          return `${amt != null ? `${money(amt, 0, cur)}: ` : `${g.label}: `}${devs}`;
         }).filter(Boolean);
       const anchors = notes.find((n) => /trade-in device amounts/i.test(n));
       const anchorAmts = anchors && !gens.length
         ? [...anchors.matchAll(/\$[\d,]+/g)].map((m) => m[0]) : [];
       add("반납", ["필수", ti.anyCondition ? "상태 무관" : null,
         gens.length ? gens.join(" / ") : null,
-        // The $ amounts are trade-in-value band boundaries in the
-        // terms: the higher the band the traded device's appraised
-        // value lands in, the larger the credit (max credit at the
-        // top band). Per-band credits stay in the evidence original.
+        // AT&T terms publish no eligible-model list, only appraised
+        // -value bands; say so plainly instead of listing bands.
         anchorAmts.length
-          ? `감정가 구간 ${anchorAmts.join(" / ")} (높은 구간일수록 크레딧↑, 최대 크레딧은 최고 구간)`
+          ? `대상 모델 목록 약관 비공개 · 감정가 ${anchorAmts[anchorAmts.length - 1]} 이상이면 최대 크레딧 구간`
           : null,
       ].filter(Boolean).join(" · "));
     } else if (ti.required === false && o.category !== "ETC") {
@@ -607,7 +626,16 @@ export function OfferDetail({ offer: o, country }) {
       <summary>프로모션 설명</summary>
       {rows.length
         ? <dl className="cal-explain">{rows.map(([label, text], i) =>
-            <div key={i}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
+            <div key={i} className={text?.tierTable ? "cal-explain-wide" : ""}><dt>{label}</dt><dd>{text?.tierTable
+              ? <table className="cal-tier-table"><thead><tr>
+                  <th>요금제</th><th>월액</th><th>크레딧</th><th>기기</th><th>MRC</th>
+                </tr></thead><tbody>
+                {text.tierTable.map((t) => <tr key={t.tier}>
+                  <td>{t.plan}<small>{t.tier}{t.core ? ` · ${t.core}` : ""}</small></td><td>{t.planMonthly}</td>
+                  <td>{t.credit}</td><td>{t.device}</td><td><b>{t.mrc}</b></td>
+                </tr>)}
+                </tbody></table>
+              : text}</dd></div>)}</dl>
          : <p>미확인</p>}
     </details>
     <div className="cal-offer-evidence-wrap">
@@ -637,6 +665,19 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
   const [selected, setSelected] = useState(null);
   const [planPanel, setPlanPanel] = useState(null); // tier econ whose plan benefits show in the right panel
   const [panelOpen, setPanelOpen] = useState(true); // left panel: open by default at narrow 188px, toggle to collapse
+  const [colW, setColW] = useState(DEFAULT_COL_W); // drag header edges to resize each column
+  const LEFT_W = Object.values(colW).reduce((a, b) => a + b, 0);
+  const startResize = (key) => (e) => {
+    e.preventDefault();
+    const x0 = e.clientX, w0 = colW[key];
+    const move = (ev) => setColW((w) => ({ ...w, [key]: Math.max(44, w0 + ev.clientX - x0) }));
+    const up = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  };
+  const colHead = (key, label) => (
+    <span key={key} className="cal-colhead" style={{ width: colW[key] }}>{label}
+      <i className="cal-col-resize" onPointerDown={startResize(key)} title="드래그로 너비 조절" /></span>);
 
   const allOffers = useMemo(
     () => (country === "CA" ? caOffers(canada)
@@ -699,8 +740,9 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
     const map = new Map();
     for (const o of filtered) {
       if (/^(iphone|galaxy|samsung|apple)$/i.test(o.model.trim())) continue;
-      const key = `${o.carrier}|${o.brand}|${o.model}|${o.category}`;
-      if (!map.has(key)) map.set(key, { key, carrier: o.carrier, brand: o.brand, model: o.model, category: o.category, offers: [] });
+      const condition = o.line || "미확인";
+      const key = `${o.carrier}|${o.brand}|${o.model}|${o.category}|${condition}`;
+      if (!map.has(key)) map.set(key, { key, carrier: o.carrier, brand: o.brand, model: o.model, category: o.category, condition, offers: [] });
       map.get(key).offers.push(o);
     }
     const carrierRank = (c) => { const i = [...US_CARRIERS, ...STR_ACCOUNTS, ...NR_ACCOUNTS, ...CA_CARRIERS].indexOf(c); return i < 0 ? 9 : i; };
@@ -718,16 +760,30 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
       row.group = modelOrder(row.brand, row.model);
     }
     const brandRank = (b) => b === "Samsung" ? 0 : b === "Apple" ? 1 : 2;
-    const list = [...map.values()].sort((a, b) =>
-      a.group.section - b.group.section
-      || a.group.rank - b.group.rank
-      || a.group.side - b.group.side
-      || generationCohort(b.model) - generationCohort(a.model)
-      || (b.retail ?? -1) - (a.retail ?? -1)
-      || tierRank(a.model) - tierRank(b.model)
-      || a.model.localeCompare(b.model)
-      || carrierRank(a.carrier) - carrierRank(b.carrier)
-      || catRank(a.category) - catRank(b.category));
+    // Paired sections (Z(N)/S(N)/FE): Samsung row, then its Apple
+    // counterpart directly underneath, per Category+Condition — never
+    // all Samsung categories first and Apple after.
+    const condRank = (c) => {
+      const order = ["NEW Port-in", "AAL Port-in", "NEW Non-Port", "AAL Non-Port", "NEW", "AAL", "UPG", "BYOD+"];
+      const i = order.findIndex((k) => c.startsWith(k));
+      return i < 0 ? 99 : i;
+    };
+    const list = [...map.values()].sort((a, b) => {
+      const paired = a.group.section < 3 && b.group.section < 3;
+      return a.group.section - b.group.section
+        || a.group.rank - b.group.rank
+        || (paired ? catRank(a.category) - catRank(b.category)
+            || condRank(a.condition) - condRank(b.condition)
+            || a.group.side - b.group.side
+            || a.condition.localeCompare(b.condition) : 0)
+        || generationCohort(b.model) - generationCohort(a.model)
+        || (b.retail ?? -1) - (a.retail ?? -1)
+        || tierRank(a.model) - tierRank(b.model)
+        || a.model.localeCompare(b.model)
+        || carrierRank(a.carrier) - carrierRank(b.carrier)
+        || catRank(a.category) - catRank(b.category)
+        || condRank(a.condition) - condRank(b.condition);
+    });
     for (const row of list) {
       const seen = new Set();
       row.offers = row.offers.filter((o) => {
@@ -755,7 +811,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
     const entityKey = (o) => o.id.split("::")[0];
     const ongoing = new Map(), fresh = new Map(), ended = new Map();
     for (const o of allOffers) {
-      if (!inAccount(o) || o.category === "TIV") continue;
+      if (!inAccount(o)) continue;
       const k = entityKey(o);
       if (o.status === "ongoing") ongoing.set(k, o);
       if (!o.seeded && o.first != null && o.first >= today - 6 * DAY && o.first <= today) fresh.set(k, o);
@@ -769,13 +825,20 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
     };
     const samsungMrc = bestMrc(/galaxy s26 ultra/i);
     const appleMrc = bestMrc(/iphone 18 pro max/i);
+    const bestCredit = (re) => {
+      const vals = allOffers.filter((o) => inAccount(o) && o.status === "ongoing"
+        && re.test(o.model) && o.credit != null).map((o) => o.credit);
+      return vals.length ? Math.max(...vals) : null;
+    };
+    const samsungCredit = bestCredit(/galaxy s26 ultra|galaxy z fold8/i);
+    const appleCredit = bestCredit(/iphone 18 pro max|iphone duo/i);
     const maxCredit = [...ongoing.values()]
       .filter((o) => o.credit != null || o.saveOverTerm != null)
       .sort((a, b) => (b.credit ?? b.saveOverTerm) - (a.credit ?? a.saveOverTerm))[0] || null;
     return {
       account: carriers?.length === 1 ? carriers[0] : "전체 어카운트",
       ongoing: ongoing.size, fresh: fresh.size, ended: ended.size,
-      samsungMrc, appleMrc,
+      samsungMrc, appleMrc, samsungCredit, appleCredit,
       gap: samsungMrc != null && appleMrc != null ? Math.round((samsungMrc - appleMrc) * 100) / 100 : null,
       maxCredit,
     };
@@ -864,12 +927,15 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
 
       <div className="cal-summary" aria-label="Executive summary">
         <div className="cal-summary-card hero">
-          <small>{summary.account} · 플래그십 MRC 격차 (High)</small>
+          <small>{summary.account} · {summary.gap != null ? "플래그십 MRC 격차 (High)" : "플래그십 최대 크레딧"}</small>
           <strong>{summary.gap != null
             ? `삼성 ${summary.gap > 0 ? "+" : ""}${money(summary.gap, 2, country === "CA" ? "CAD" : "USD")}/mo`
-            : "미확인"}</strong>
-          <span>S26 Ultra {summary.samsungMrc != null ? `${money(summary.samsungMrc, 2, country === "CA" ? "CAD" : "USD")}/mo` : "미확인"}
-            {" vs "}iPhone 18 Pro Max {summary.appleMrc != null ? `${money(summary.appleMrc, 2, country === "CA" ? "CAD" : "USD")}/mo` : "미확인"}</span>
+            : summary.samsungCredit != null || summary.appleCredit != null
+              ? `삼성 ${summary.samsungCredit != null ? money(summary.samsungCredit, 0) : "—"} · 애플 ${summary.appleCredit != null ? money(summary.appleCredit, 0) : "—"}`
+              : "해당 오퍼 없음"}</strong>
+          <span>{summary.gap != null
+            ? <>S26 Ultra {money(summary.samsungMrc, 2, country === "CA" ? "CAD" : "USD")}/mo vs iPhone 18 Pro Max {money(summary.appleMrc, 2, country === "CA" ? "CAD" : "USD")}/mo</>
+            : "이 채널은 MRC 없음 · 크레딧/TIV 기준"}</span>
         </div>
         <div className="cal-summary-card">
           <small>이번 주 변동 (관측)</small>
@@ -894,12 +960,12 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
       </div>
 
       <div className="cal-scroll" ref={scrollRef}>
-        <div className="cal-grid" style={{ width: LEFT_W + totalDays * dayW }}>
+        <div className="cal-grid" style={{ width: LEFT_W + totalDays * dayW, "--left-w": `${LEFT_W}px` }}>
           {/* gantt header */}
           <div className="cal-gantt-head cal-rowline">
             <div className="cal-left cal-colheads">
-              <span style={{ width: 64 }}>Act</span><span style={{ width: 66 }}>Seg</span>
-              <span style={{ width: 148 }}>Model</span><span style={{ width: 70 }}>Category</span>
+              {colHead("act", "Act")}{colHead("seg", "Seg")}{colHead("model", "Model")}
+              {colHead("cat", "Category")}{colHead("cond", "Condition")}
             </div>
             {weeks.map((w) => <div key={w} className={`cal-week ${w <= today && today < w + 7 * DAY ? "current" : ""}`}
               style={{ width: 7 * dayW }}>W{isoWeek(w)}<small>{fmtDate(w).slice(5)}</small></div>)}
@@ -930,10 +996,11 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
               <div key={row.key} className="cal-row cal-rowline"
               style={{ height: Math.max(28, row.lanes * 25 + 7) }}>
               <div className="cal-left cal-rowlabel">
-                <span className={`cal-act act-${row.carrier.replace(/[^a-z]/gi, "")}`} style={{ width: 64 }}>{row.carrier}</span>
-                <span style={{ width: 66 }}>{row.brand}</span>
-                <span className="cal-model" style={{ width: 148 }} title={`${row.modelGroup.label}${row.retail != null ? ` · 출고가 ${money(row.retail, 0, row.offers[0]?.currency || "USD")}` : " · 출고가 미확인"}`}>{row.model}{row.retail != null && <small className="cal-model-price">{money(row.retail, 0, row.offers[0]?.currency || "USD")}</small>}</span>
-                <span style={{ width: 70 }}>{row.category === "T/I" ? "Trade-in" : row.category}</span>
+                <span className={`cal-act act-${row.carrier.replace(/[^a-z]/gi, "")}`} style={{ width: colW.act }}>{row.carrier}</span>
+                <span style={{ width: colW.seg }}>{row.brand}</span>
+                <span className="cal-model" style={{ width: colW.model }} title={`${row.modelGroup.label}${row.retail != null ? ` · 출고가 ${money(row.retail, 0, row.offers[0]?.currency || "USD")}` : " · 출고가 미확인"}`}>{row.model}{row.retail != null && <small className="cal-model-price">{money(row.retail, 0, row.offers[0]?.currency || "USD")}</small>}</span>
+                <span style={{ width: colW.cat }}>{row.category === "T/I" ? "Trade-in" : row.category}</span>
+                <span style={{ width: colW.cond }} title={row.condition}>{row.condition}</span>
               </div>
               <div className="cal-timeline" style={{ width: totalDays * dayW }}>
                 {row.offers.flatMap((o) => {
@@ -945,7 +1012,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
                     // never into the future. Single-observation markers
                     // stay one day wide (label may overflow, bar does not).
                     const segEnd = Math.min((seg.last ?? today) + DAY, today + DAY);
-                    const width = single ? dayW : Math.max(dayW, x(segEnd) - left);
+                    const width = single ? Math.max(dayW, 190) : Math.max(dayW, x(segEnd) - left);
                     const lastSeg = si === segs.length - 1;
                     return <button key={`${o.id}-${si}`}
                       className={`cal-bar cat-${o.category.replace("/", "")} ${single ? "single" : ""} ${o.status !== "ongoing" ? "ended" : ""} ${selected?.id === o.id ? "selected" : ""}`}
