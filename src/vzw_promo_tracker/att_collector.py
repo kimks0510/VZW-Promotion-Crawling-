@@ -536,6 +536,37 @@ def dismiss_cookie_banner(page) -> None:
                 pass
 
 
+# AT&T sometimes answers "See offer details" with an error dialog. Its text is
+# not terms: storing it blanked the Mid tier on 2026-12-30.
+DIALOG_ERROR = re.compile(r"something isn.t working|can.t show you this offer", re.I)
+CARRIED_FIELDS = ("detailText", "detailScreenshot", "detailInitialScreenshot",
+                  "additionalTermsExpanded")
+
+
+def is_terms_text(text: str | None) -> bool:
+    return bool(text) and not DIALOG_ERROR.search(text)
+
+
+def carry_detail_terms(offers: list[dict], previous: list[dict]) -> int:
+    """Reuse the last good terms when today's dialog failed and the card
+    still shows the same offer (same id, credit and monthly)."""
+    prev = {p.get("offerId"): p for p in previous}
+    carried = 0
+    for offer in offers:
+        old = prev.get(offer.get("offerId"))
+        if (is_terms_text(offer.get("detailText")) or not old
+                or not is_terms_text(old.get("detailText"))
+                or any(offer.get(k) != old.get(k) for k in ("model", "credit", "monthly"))):
+            continue
+        for field in CARRIED_FIELDS:
+            if old.get(field) is not None:
+                offer[field] = old[field]
+        offer["detailTextObserved"] = old.get("detailTextObserved") or old.get("observed")
+        apply_detail_terms(offer, offer["detailText"])
+        carried += 1
+    return carried
+
+
 def capture_brand_evidence(offers: list[dict], output_dir: Path) -> None:
     from playwright.sync_api import sync_playwright
 
@@ -593,18 +624,23 @@ def capture_brand_evidence(offers: list[dict], output_dir: Path) -> None:
                         # an off-screen control silently missed the
                         # dialog (Pixel 10a/moto g/razr detailText
                         # empty 2026-12-30, Mid/Low left 미확인).
-                        control.scroll_into_view_if_needed(timeout=5000)
-                        page.wait_for_timeout(300)
-                        control.click(timeout=5000)
-                        page.wait_for_timeout(600)
-                        dialogs = page.locator("[role='dialog']")
-                        visible_dialog = next(
-                            (dialog for dialog in dialogs.all()
-                             if dialog.is_visible()), None)
-                        if visible_dialog:
-                            break
+                        try:
+                            control.scroll_into_view_if_needed(timeout=5000)
+                            page.wait_for_timeout(300)
+                            control.click(timeout=5000)
+                            page.wait_for_timeout(600)
+                            visible_dialog = next(
+                                (dialog for dialog in page.locator("[role='dialog']").all()
+                                 if dialog.is_visible()), None)
+                            if visible_dialog and is_terms_text(
+                                    clean(visible_dialog.inner_text(timeout=5000))):
+                                break
+                        except Exception as exc:
+                            # e.g. the previous dialog still covers the card
+                            print(f"AT&T offer dialog retry {target['model']}: {type(exc).__name__}")
+                        visible_dialog = None
                         page.keyboard.press("Escape")
-                        page.wait_for_timeout(400)
+                        page.wait_for_timeout(2000)
                     if not visible_dialog:
                         target["detailCaptureError"] = "dialog-not-visible"
                     if visible_dialog:
@@ -800,6 +836,8 @@ def collect_att(output_path: Path, evidence_dir: Path,
             capture_brand_evidence(fresh, evidence_dir)
         except Exception as exc:  # evidence is best-effort
             print(f"AT&T evidence capture failed: {exc}")
+        print("AT&T terms carried from the previous run: "
+              f"{carry_detail_terms(fresh, previous.get('promotions') or [])}")
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     return payload

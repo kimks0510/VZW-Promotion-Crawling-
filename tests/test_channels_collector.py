@@ -83,6 +83,26 @@ class ChannelsCollectorTest(unittest.TestCase):
         self.assertEqual(by_model["iPhone 18 Pro Max"]["category"], "T/I")
         self.assertIn("Galaxy A37", by_model)
 
+    def test_prepaid_offers_carry_plan_and_due_at_sale(self):
+        free, = ch.parse_tracfone("<p>Get a free Samsung Galaxy A17 5G with a 3-month $50 Plan.</p>")
+        self.assertEqual((free["planMonthly"], free["prepayTotal"]), (16.67, 50))
+        page = ("<p>iPhone 17e for $99.99. Know what</p><p>Close iPhone 16e on us or iPhone 17e "
+                "$99.99 Pay first three months of $60/mo. plan service ($180 total)</p>")
+        o = next(x for x in ch.parse_cricket(page) if x["model"] == "iPhone 17e")
+        self.assertEqual((o["planName"], o["planMonthly"], o["prepayTotal"]),
+                         ("Supreme Unlimited", 55, 180))
+
+    def test_amazon_cards_new_unlocked_only(self):
+        card = ('<div data-asin="B0ABCDEFGH" data-component-type="s-search-result"><h2>Samsung</h2>'
+                '<h2>{}</h2><span class="a-offscreen">${}</span></div>')
+        page = "<html>" + "".join(card.format(*x) for x in (
+            ("Galaxy S26 Ultra, 256GB, Unlocked Android Smartphone", "1,099.99"),
+            ("Galaxy S26 Ultra 512GB Unlocked", "1,299.99"),
+            ("Galaxy S26 Ultra 256GB Unlocked (Renewed)", "799.99"),
+            ("Case for Galaxy S26 Unlocked 256GB", "129.99")))
+        self.assertEqual([(o["model"], o["upfrontPrice"]) for o in ch.parse_amazon(page)],
+                         [("Galaxy S26 Ultra", 1099.99)])
+
     def test_comcast_learn_page(self):
         page = """<p>Samsung deals</p><h1>Get Samsung Galaxy Z Flip8 on us</h1>
         <p>With device protection included — only from Xfinity. Qualifying trade-in

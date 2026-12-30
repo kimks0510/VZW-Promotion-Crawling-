@@ -144,7 +144,7 @@ def run_plan_catalog() -> None:
     script = ROOT / "scripts" / "collect_plan_catalog.py"
     try:
         result = subprocess.run(
-            [sys.executable, str(script)], timeout=180, check=False)
+            [sys.executable, str(script)], timeout=600, check=False)
         print(f"Plan catalog check exited {result.returncode}")
     except Exception as exc:
         print(f"Plan catalog check FAILED to run ({exc}); continuing.")
@@ -154,7 +154,7 @@ def run_forward_programs() -> None:
     """Daily forward trade-in program check (failure-isolated)."""
     script = ROOT / "scripts" / "collect_forward_programs.py"
     try:
-        result = subprocess.run([sys.executable, str(script)], timeout=180, check=False)
+        result = subprocess.run([sys.executable, str(script)], timeout=600, check=False)
         print(f"Forward programs check exited {result.returncode}")
     except Exception as exc:
         print(f"Forward programs check FAILED to run ({exc}); continuing.")
@@ -165,7 +165,7 @@ def run_manufacturer_direct() -> None:
     (failure-isolated; collector self-stages data + mirror copies)."""
     script = ROOT / "scripts" / "collect_manufacturer.py"
     try:
-        result = subprocess.run([sys.executable, str(script)], timeout=180, check=False)
+        result = subprocess.run([sys.executable, str(script)], timeout=600, check=False)
         print(f"Manufacturer direct check exited {result.returncode}")
     except Exception as exc:
         print(f"Manufacturer direct check FAILED to run ({exc}); continuing.")
@@ -176,7 +176,7 @@ def run_canada() -> None:
     self-stages public/data/ca + mirror copies)."""
     script = ROOT / "scripts" / "collect_canada.py"
     try:
-        result = subprocess.run([sys.executable, str(script)], timeout=180, check=False)
+        result = subprocess.run([sys.executable, str(script)], timeout=600, check=False)
         print(f"Canada check exited {result.returncode}")
     except Exception as exc:
         print(f"Canada check FAILED to run ({exc}); continuing.")
@@ -187,7 +187,7 @@ def run_channels() -> None:
     self-stages public/data/channels.json + deep-promotions mirror)."""
     script = ROOT / "scripts" / "collect_channels.py"
     try:
-        result = subprocess.run([sys.executable, str(script)], timeout=480, check=False)
+        result = subprocess.run([sys.executable, str(script)], timeout=600, check=False)
         print(f"Channels check exited {result.returncode}")
     except Exception as exc:
         print(f"Channels check FAILED to run ({exc}); continuing.")
