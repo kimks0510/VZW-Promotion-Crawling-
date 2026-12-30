@@ -10,7 +10,7 @@ import { tierEconomics } from "./plans.jsx";
 // stays the biggest number in the detail strip. Unknown stays 미확인.
 
 const DAY = 86400000;
-const DAY_W = 15; // px per day in the timeline
+const DAY_W = 18; // px per day in the timeline
 const LEFT_W = 348; // Act 66 + Seg 54 + Model 158 + Category 70
 const CATEGORIES = ["T/I", "EIP", "CRM", "ETC", "TIV"];
 const US_CARRIERS = ["Verizon", "T-Mobile", "AT&T"];
@@ -217,7 +217,7 @@ function barLabel(o) {
 }
 
 export function CalendarView({ deep, status, catalog, manufacturer, canada, history, country, onCountryChange }) {
-  const [carriers, setCarriers] = useState(null); // null = all
+  const [carriers, setCarriers] = useState(() => [country === "CA" ? "Bell" : "AT&T"]); // default: one account only (AT&T first), null = all
   const [brand, setBrand] = useState("Samsung");
   const [category, setCategory] = useState("All");
   const [statusFilter, setStatusFilter] = useState("ongoing");
@@ -337,14 +337,18 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
   return <section className="cal-shell">
     <aside className="cal-filters">
       <div className="cal-country" role="tablist" aria-label="국가">
-        <button className={country === "US" ? "active" : ""} onClick={() => { onCountryChange("US"); setCarriers(null); setSelected(null); }}>🇺🇸 미국</button>
-        <button className={country === "CA" ? "active" : ""} onClick={() => { onCountryChange("CA"); setCarriers(null); setSelected(null); }}>🇨🇦 캐나다</button>
+        <button className={country === "US" ? "active" : ""} onClick={() => { onCountryChange("US"); setCarriers(["AT&T"]); setSelected(null); }}>🇺🇸 미국</button>
+        <button className={country === "CA" ? "active" : ""} onClick={() => { onCountryChange("CA"); setCarriers(["Bell"]); setSelected(null); }}>🇨🇦 캐나다</button>
       </div>
       <h3>FILTERS</h3>
-      <p className="cal-filter-label">통신사 / 채널</p>
-      {carrierNames.map((c) => <label key={c} className="cal-check">
-        <input type="checkbox" checked={!carriers || carriers.includes(c)} onChange={() => toggleCarrier(c)} /> {c}
-        <span>{allOffers.filter((o) => o.carrier === c).length}</span></label>)}
+      <p className="cal-filter-label">어카운트 (기본 1개만 표시)</p>
+      <div className="cal-chip-row cal-account-row">
+        {carrierNames.map((c) => <button key={c}
+          className={carriers?.length === 1 && carriers[0] === c ? "active" : ""}
+          onClick={() => { setCarriers([c]); setSelected(null); }}>{c} <small>{allOffers.filter((o) => o.carrier === c).length}</small></button>)}
+        <button className={!carriers ? "active" : ""}
+          onClick={() => { setCarriers(null); setSelected(null); }}>전체</button>
+      </div>
       <p className="cal-filter-label">브랜드</p>
       <div className="cal-chip-row">{brands.map((b) => <button key={b}
         className={brand === b ? "active" : ""} onClick={() => setBrand(b)}>{b}</button>)}</div>
@@ -408,11 +412,15 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
               style={{ width: 7 * DAY_W }}>W{isoWeek(w)}<small>{fmtDate(w).slice(5)}</small></div>)}
           </div>
           <div className="cal-day-head cal-rowline">
-            <div className="cal-left" />
+            <div className="cal-left cal-axis-label">위 주차 · 아래 일자 (바 길이 = 관측 기간)</div>
             {Array.from({ length: totalDays }, (_, i) => {
               const t = start + i * DAY;
-              return <div key={i} className={`cal-day ${new Date(t).getUTCDay() === 1 ? "mon" : ""}`}
-                style={{ width: DAY_W }}>{new Date(t).getUTCDate()}</div>;
+              const dow = new Date(t).getUTCDay();
+              return <div key={i} title={fmtDate(t)}
+                className={`cal-day ${dow === 1 ? "mon" : ""} ${dow === 0 || dow === 6 ? "weekend" : ""} ${t === today ? "today" : ""}`}
+                style={{ width: DAY_W }}>
+                <small>{"일월화수목금토"[dow]}</small>{new Date(t).getUTCDate()}
+              </div>;
             })}
           </div>
 

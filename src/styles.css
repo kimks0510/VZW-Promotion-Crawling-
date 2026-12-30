@@ -1015,3 +1015,16 @@ body,button,input,select,textarea{font-family:"Nanum Gothic","나눔고딕","Mal
 .cal-model-price{color:var(--ink-3);font-size:10px;font-weight:700}
 [data-theme="dark"] .cal-group-head{background:linear-gradient(90deg,rgba(91,108,255,.25),rgba(190,70,150,.14) 55%,transparent)}
 [data-theme="dark"] .cal-group-label{background:rgba(23,29,56,.75)}
+
+/* --- single-account default + two-tier date axis (week over day) --- */
+.cal-account-row button small{opacity:.75;font-weight:700;margin-left:2px}
+.cal-axis-label{display:flex;align-items:center;padding:0 12px;font-size:10.5px;font-weight:700;color:var(--ink-3)}
+.cal-day{display:flex;flex-direction:column;align-items:center;line-height:1.1;padding:3px 0;font-size:10px;font-weight:600;color:var(--ink-2)}
+.cal-day small{font-size:8.5px;font-weight:700;color:var(--ink-3)}
+.cal-day.weekend{background:rgba(190,70,150,.07)}
+.cal-day.weekend small{color:#c04a96}
+.cal-day.today{background:var(--grad-soft);color:#4c3fd6;border-radius:6px}
+.cal-day.today small{color:#4c3fd6}
+.cal-timeline{background-image:
+  repeating-linear-gradient(to right,transparent 0,transparent 125px,rgba(120,135,190,.35) 125px,rgba(120,135,190,.35) 126px),
+  repeating-linear-gradient(to right,transparent 0,transparent 17px,rgba(140,155,205,.13) 17px,rgba(140,155,205,.13) 18px)}
