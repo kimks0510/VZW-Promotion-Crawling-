@@ -21,6 +21,7 @@
      "termMonths": 24,
      "buyout": 816.0
     },
+    "keepMonthly": null,
     "planMonthlyFrom": 90.0
    },
    {
@@ -39,6 +40,7 @@
      "termMonths": 24,
      "buyout": 960.0
     },
+    "keepMonthly": null,
     "planMonthlyFrom": 90.0
    },
    {
@@ -57,6 +59,7 @@
      "termMonths": 24,
      "buyout": 1054.92
     },
+    "keepMonthly": null,
     "planMonthlyFrom": 90.0
    },
    {
@@ -75,6 +78,7 @@
      "termMonths": 24,
      "buyout": 990.0
     },
+    "keepMonthly": null,
     "planMonthlyFrom": 90.0
    },
    {
@@ -93,6 +97,7 @@
      "termMonths": 24,
      "buyout": 720.0
     },
+    "keepMonthly": null,
     "planMonthlyFrom": 90.0
    },
    {
@@ -111,6 +116,7 @@
      "termMonths": 24,
      "buyout": 1233.79
     },
+    "keepMonthly": null,
     "planMonthlyFrom": 90.0
    },
    {
@@ -129,6 +135,7 @@
      "termMonths": 24,
      "buyout": 456.0
     },
+    "keepMonthly": null,
     "planMonthlyFrom": 90.0
    },
    {
@@ -147,6 +154,7 @@
      "termMonths": 24,
      "buyout": 336.0
     },
+    "keepMonthly": null,
     "planMonthlyFrom": 90.0
    },
    {
@@ -165,6 +173,7 @@
      "termMonths": 24,
      "buyout": 960.0
     },
+    "keepMonthly": null,
     "planMonthlyFrom": 90.0
    },
    {
@@ -183,6 +192,7 @@
      "termMonths": 24,
      "buyout": 847.92
     },
+    "keepMonthly": null,
     "planMonthlyFrom": 90.0
    },
    {
@@ -201,6 +211,7 @@
      "termMonths": 24,
      "buyout": 1332.0
     },
+    "keepMonthly": null,
     "planMonthlyFrom": 90.0
    },
    {
@@ -219,6 +230,7 @@
      "termMonths": 24,
      "buyout": 1153.92
     },
+    "keepMonthly": null,
     "planMonthlyFrom": 90.0
    },
    {
@@ -237,6 +249,7 @@
      "termMonths": 24,
      "buyout": 792.72
     },
+    "keepMonthly": null,
     "planMonthlyFrom": 90.0
    },
    {
@@ -249,12 +262,8 @@
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
     "evidenceText": "Samsung XCover7 Pro $ 0 down $ 33 .30 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$39.17 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information Samsung XCover7 Pro Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$39.17 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-origina",
     "downPayment": 0.0,
-    "returnProgram": {
-     "name": "Flex Option",
-     "monthly": 33.3,
-     "termMonths": 24,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 33.3,
     "planMonthlyFrom": 90.0
    },
    {
@@ -267,12 +276,8 @@
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
     "evidenceText": "Samsung Galaxy A57 5G $ 0 down $ 10 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$38.13 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information Samsung Galaxy A57 5G Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$38.13 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-origina",
     "downPayment": 0.0,
-    "returnProgram": {
-     "name": "Flex Option",
-     "monthly": 10.0,
-     "termMonths": 24,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 10.0,
     "planMonthlyFrom": 90.0
    },
    {
@@ -285,12 +290,8 @@
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
     "evidenceText": "Samsung Galaxy A17 5G $ 0 down $ 11 .99 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$18.55 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information Samsung Galaxy A17 5G Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$18.55 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-ori",
     "downPayment": 0.0,
-    "returnProgram": {
-     "name": "Flex Option",
-     "monthly": 11.99,
-     "termMonths": 24,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 11.99,
     "planMonthlyFrom": 90.0
    },
    {
@@ -303,12 +304,8 @@
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
     "evidenceText": "Samsung Galaxy S24 $ 0 down $ 5 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$24.23 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information Samsung Galaxy S24 Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$24.23 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-original-title",
     "downPayment": 0.0,
-    "returnProgram": {
-     "name": "Flex Option",
-     "monthly": 5.0,
-     "termMonths": 24,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 5.0,
     "planMonthlyFrom": 90.0
    },
    {
@@ -321,12 +318,8 @@
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
     "evidenceText": "Samsung Galaxy S24 Ultra $ 0 down $ 15 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$43.99 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information Samsung Galaxy S24 Ultra Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$43.99 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-o",
     "downPayment": 0.0,
-    "returnProgram": {
-     "name": "Flex Option",
-     "monthly": 15.0,
-     "termMonths": 24,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 15.0,
     "planMonthlyFrom": 90.0
    },
    {
@@ -345,6 +338,7 @@
      "termMonths": 24,
      "buyout": 336.0
     },
+    "keepMonthly": null,
     "planMonthlyFrom": 90.0
    },
    {
@@ -363,6 +357,7 @@
      "termMonths": 24,
      "buyout": 0.0
     },
+    "keepMonthly": null,
     "planMonthlyFrom": 90.0
    },
    {
@@ -381,6 +376,7 @@
      "termMonths": 24,
      "buyout": 576.0
     },
+    "keepMonthly": null,
     "planMonthlyFrom": 90.0
    },
    {
@@ -393,12 +389,8 @@
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
     "evidenceText": "Google Pixel 10a $ 0 down $ 3 .96 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$39.38 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information Google Pixel 10a Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$39.38 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-original-title",
     "downPayment": 0.0,
-    "returnProgram": {
-     "name": "Flex Option",
-     "monthly": 3.96,
-     "termMonths": 24,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 3.96,
     "planMonthlyFrom": 90.0
    },
    {
@@ -411,12 +403,8 @@
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
     "evidenceText": "iPhone 17e $ 0 down $ 42 .80 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information iPhone 17e Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-original-title=\"\" title=\"\"> Our device full price: $ 1,027 .08 iPhone --> iPhone",
     "downPayment": 0.0,
-    "returnProgram": {
-     "name": "Flex Option",
-     "monthly": 42.8,
-     "termMonths": 24,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 42.8,
     "planMonthlyFrom": 90.0
    },
    {
@@ -429,12 +417,8 @@
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
     "evidenceText": "iPhone 15 $ 0 down $ 42 .80 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information iPhone 15 Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-original-title=\"\" title=\"\"> Our device full price: $ 1,027 .08 iPhone --> iPhone",
     "downPayment": 0.0,
-    "returnProgram": {
-     "name": "Flex Option",
-     "monthly": 42.8,
-     "termMonths": 24,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 42.8,
     "planMonthlyFrom": 90.0
    },
    {
@@ -447,12 +431,8 @@
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
     "evidenceText": "iPhone 16 Pro $ 0 down $ 15 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$41.24 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information iPhone 16 Pro Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$41.24 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-original-title=\"\" title",
     "downPayment": 0.0,
-    "returnProgram": {
-     "name": "Flex Option",
-     "monthly": 15.0,
-     "termMonths": 24,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 15.0,
     "planMonthlyFrom": 90.0
    },
    {
@@ -465,12 +445,8 @@
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
     "evidenceText": "iPhone 16 Pro Max $ 0 down $ 20 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$44.78 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information iPhone 16 Pro Max Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$44.78 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-original-title=",
     "downPayment": 0.0,
-    "returnProgram": {
-     "name": "Flex Option",
-     "monthly": 20.0,
-     "termMonths": 24,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 20.0,
     "planMonthlyFrom": 90.0
    },
    {
@@ -483,12 +459,8 @@
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
     "evidenceText": "iPhone 16 Plus $ 0 down $ 12 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$36.19 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information iPhone 16 Plus Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$36.19 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-original-title=\"\" tit",
     "downPayment": 0.0,
-    "returnProgram": {
-     "name": "Flex Option",
-     "monthly": 12.0,
-     "termMonths": 24,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 12.0,
     "planMonthlyFrom": 90.0
    },
    {
@@ -507,6 +479,7 @@
      "termMonths": 24,
      "buyout": 545.15
     },
+    "keepMonthly": null,
     "planMonthlyFrom": 90.0
    },
    {
@@ -525,6 +498,7 @@
      "termMonths": 24,
      "buyout": 300.0
     },
+    "keepMonthly": null,
     "planMonthlyFrom": 90.0
    },
    {
@@ -537,12 +511,8 @@
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
     "evidenceText": "iPhone 15 Pro Max $ 0 down $ 15 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$32.99 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information iPhone 15 Pro Max Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$32.99 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-original-title=",
     "downPayment": 0.0,
-    "returnProgram": {
-     "name": "Flex Option",
-     "monthly": 15.0,
-     "termMonths": 24,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 15.0,
     "planMonthlyFrom": 90.0
    },
    {
@@ -555,12 +525,8 @@
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
     "evidenceText": "iPhone 15 Pro $ 0 down $ 15 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$33.74 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information iPhone 15 Pro Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$33.74 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-original-title=\"\" title",
     "downPayment": 0.0,
-    "returnProgram": {
-     "name": "Flex Option",
-     "monthly": 15.0,
-     "termMonths": 24,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 15.0,
     "planMonthlyFrom": 90.0
    },
    {
@@ -573,12 +539,8 @@
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
     "evidenceText": "Google Pixel 9 $ 0 down $ 7 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$23.51 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information Google Pixel 9 Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$23.51 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-original-title=\"\" titl",
     "downPayment": 0.0,
-    "returnProgram": {
-     "name": "Flex Option",
-     "monthly": 7.0,
-     "termMonths": 24,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 7.0,
     "planMonthlyFrom": 90.0
    },
    {
@@ -591,12 +553,8 @@
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
     "evidenceText": "Google Pixel 9 Pro $ 0 down $ 12 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$28.16 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information Google Pixel 9 Pro Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$28.16 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-original-titl",
     "downPayment": 0.0,
-    "returnProgram": {
-     "name": "Flex Option",
-     "monthly": 12.0,
-     "termMonths": 24,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 12.0,
     "planMonthlyFrom": 90.0
    },
    {
@@ -609,12 +567,8 @@
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
     "evidenceText": "Google Pixel 9 Pro XL $ 0 down $ 17 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$33.77 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information Google Pixel 9 Pro XL Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$33.77 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-origina",
     "downPayment": 0.0,
-    "returnProgram": {
-     "name": "Flex Option",
-     "monthly": 17.0,
-     "termMonths": 24,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 17.0,
     "planMonthlyFrom": 90.0
    },
    {
@@ -627,12 +581,8 @@
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
     "evidenceText": "ahlo 2 $ 0 down $ 1 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$13.96 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information ahlo 2 Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$13.96 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-original-title=\"\" title=\"\"> Our device",
     "downPayment": 0.0,
-    "returnProgram": {
-     "name": "Flex Option",
-     "monthly": 1.0,
-     "termMonths": 24,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 1.0,
     "planMonthlyFrom": 90.0
    },
    {
@@ -645,12 +595,8 @@
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
     "evidenceText": "ahlo 1 $ 0 down $ 1 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$11.25 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information ahlo 1 Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$11.25 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-original-title=\"\" title=\"\"> Our device",
     "downPayment": 0.0,
-    "returnProgram": {
-     "name": "Flex Option",
-     "monthly": 1.0,
-     "termMonths": 24,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 1.0,
     "planMonthlyFrom": 90.0
    },
    {
@@ -663,12 +609,8 @@
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
     "evidenceText": "Nubia Cymbal 2 $ 0 down $ 4 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$4.59 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information Nubia Cymbal 2 Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$4.59 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-original-title=\"\" title=",
     "downPayment": 0.0,
-    "returnProgram": {
-     "name": "Flex Option",
-     "monthly": 4.0,
-     "termMonths": 24,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 4.0,
     "planMonthlyFrom": 90.0
    },
    {
@@ -681,12 +623,8 @@
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
     "evidenceText": "motorola edge - 2026 $ 0 down $ 15 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$43.96 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information motorola edge - 2026 Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$43.96 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-original-",
     "downPayment": 0.0,
-    "returnProgram": {
-     "name": "Flex Option",
-     "monthly": 15.0,
-     "termMonths": 24,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 15.0,
     "planMonthlyFrom": 90.0
    },
    {
@@ -699,12 +637,8 @@
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
     "evidenceText": "moto g 2026 $ 0 down $ 10 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$15.63 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information moto g 2026 Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$15.63 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-original-title=\"\" title=\"\">",
     "downPayment": 0.0,
-    "returnProgram": {
-     "name": "Flex Option",
-     "monthly": 10.0,
-     "termMonths": 24,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 10.0,
     "planMonthlyFrom": 90.0
    }
   ],
@@ -1492,6 +1426,7 @@
      "credit": 816.0,
      "buyout": 816.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": 21.66,
     "recurringCreditMonthly": 16.67,
     "totalRecurringCredit": 400.08,
@@ -1516,6 +1451,7 @@
      "credit": 993.0,
      "buyout": 993.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": null,
     "recurringCreditMonthly": 0.0,
     "totalRecurringCredit": null,
@@ -1540,6 +1476,7 @@
      "credit": 480.0,
      "buyout": 480.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": 40.93,
     "recurringCreditMonthly": 40.93,
     "totalRecurringCredit": 982.32,
@@ -1564,6 +1501,7 @@
      "credit": 360.0,
      "buyout": 360.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": 58.12,
     "recurringCreditMonthly": 58.12,
     "totalRecurringCredit": 1394.88,
@@ -1588,6 +1526,7 @@
      "credit": 360.0,
      "buyout": 360.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": 36.18,
     "recurringCreditMonthly": 36.18,
     "totalRecurringCredit": 868.32,
@@ -1612,6 +1551,7 @@
      "credit": 480.0,
      "buyout": 480.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": 42.97,
     "recurringCreditMonthly": 42.97,
     "totalRecurringCredit": 1031.28,
@@ -1636,6 +1576,7 @@
      "credit": 840.0,
      "buyout": 840.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": 60.71,
     "recurringCreditMonthly": 55.71,
     "totalRecurringCredit": 1337.04,
@@ -1660,6 +1601,7 @@
      "credit": 600.0,
      "buyout": 600.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": 62.75,
     "recurringCreditMonthly": 62.75,
     "totalRecurringCredit": 1506.0,
@@ -1684,6 +1626,7 @@
      "credit": 456.0,
      "buyout": 456.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": 49.53,
     "recurringCreditMonthly": 44.53,
     "totalRecurringCredit": 1068.72,
@@ -1708,6 +1651,7 @@
      "credit": 1055.0,
      "buyout": 1055.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": null,
     "recurringCreditMonthly": 0.0,
     "totalRecurringCredit": null,
@@ -1732,6 +1676,7 @@
      "credit": 993.0,
      "buyout": 993.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": null,
     "recurringCreditMonthly": 0.0,
     "totalRecurringCredit": null,
@@ -1756,6 +1701,7 @@
      "credit": 1055.0,
      "buyout": 1055.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": null,
     "recurringCreditMonthly": 0.0,
     "totalRecurringCredit": null,
@@ -1780,6 +1726,7 @@
      "credit": 815.0,
      "buyout": 815.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": 57.67,
     "recurringCreditMonthly": 26.0,
     "totalRecurringCredit": 624.0,
@@ -1804,6 +1751,7 @@
      "credit": 840.0,
      "buyout": 840.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": 43.08,
     "recurringCreditMonthly": 28.08,
     "totalRecurringCredit": 673.92,
@@ -1828,6 +1776,7 @@
      "credit": 1320.0,
      "buyout": 1320.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": 65.89,
     "recurringCreditMonthly": 20.89,
     "totalRecurringCredit": 501.36,
@@ -1845,13 +1794,8 @@
     "memory": "40mm",
     "manufacturer": "Apple",
     "retail": 422.94,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 10.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 10.0,
     "monthlyStrikePrice": 17.63,
     "recurringCreditMonthly": 7.63,
     "totalRecurringCredit": 183.12,
@@ -1876,6 +1820,7 @@
      "credit": 840.0,
      "buyout": 840.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": 76.96,
     "recurringCreditMonthly": 55.71,
     "totalRecurringCredit": 1337.04,
@@ -1900,6 +1845,7 @@
      "credit": 480.0,
      "buyout": 480.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": 56.72,
     "recurringCreditMonthly": 42.97,
     "totalRecurringCredit": 1031.28,
@@ -1917,13 +1863,8 @@
     "memory": "40mm",
     "manufacturer": "Samsung",
     "retail": 599.99,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 25.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 25.0,
     "monthlyStrikePrice": null,
     "recurringCreditMonthly": 0.0,
     "totalRecurringCredit": null,
@@ -1948,6 +1889,7 @@
      "credit": 360.0,
      "buyout": 360.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": 106.87,
     "recurringCreditMonthly": 66.87,
     "totalRecurringCredit": 1604.88,
@@ -1972,6 +1914,7 @@
      "credit": 1236.0,
      "buyout": 1236.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": null,
     "recurringCreditMonthly": 0.0,
     "totalRecurringCredit": null,
@@ -1989,13 +1932,8 @@
     "memory": "42mm",
     "manufacturer": "Apple",
     "retail": 719.52,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 29.98,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 29.98,
     "monthlyStrikePrice": null,
     "recurringCreditMonthly": 0.0,
     "totalRecurringCredit": null,
@@ -2013,13 +1951,8 @@
     "memory": "49mm",
     "manufacturer": "Apple",
     "retail": 1106.64,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 46.11,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 46.11,
     "monthlyStrikePrice": null,
     "recurringCreditMonthly": 0.0,
     "totalRecurringCredit": null,
@@ -2044,6 +1977,7 @@
      "credit": 1320.0,
      "buyout": 1320.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": 78.97,
     "recurringCreditMonthly": 20.89,
     "totalRecurringCredit": 501.36,
@@ -2068,6 +2002,7 @@
      "credit": 816.0,
      "buyout": 816.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": 33.29,
     "recurringCreditMonthly": 16.67,
     "totalRecurringCredit": 400.08,
@@ -2092,6 +2027,7 @@
      "credit": 720.0,
      "buyout": 720.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": 19.23,
     "recurringCreditMonthly": 14.23,
     "totalRecurringCredit": 341.52,
@@ -2116,6 +2052,7 @@
      "credit": 1140.0,
      "buyout": 1140.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": 88.51,
     "recurringCreditMonthly": 23.51,
     "totalRecurringCredit": 564.24,
@@ -2140,6 +2077,7 @@
      "credit": 480.0,
      "buyout": 480.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": 100.63,
     "recurringCreditMonthly": 31.63,
     "totalRecurringCredit": 759.12,
@@ -2157,13 +2095,8 @@
     "memory": "256GB",
     "manufacturer": "Samsung",
     "retail": 1435.68,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 53.33,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 53.33,
     "monthlyStrikePrice": 59.82,
     "recurringCreditMonthly": 6.49,
     "totalRecurringCredit": 155.76,
@@ -2181,13 +2114,8 @@
     "memory": "256GB",
     "manufacturer": "Samsung",
     "retail": 2182.08,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 80.42,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 80.42,
     "monthlyStrikePrice": 90.92,
     "recurringCreditMonthly": 10.5,
     "totalRecurringCredit": 252.0,
@@ -2205,13 +2133,8 @@
     "memory": "128GB",
     "manufacturer": "Samsung",
     "retail": 1044.99,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 0.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 0.0,
     "monthlyStrikePrice": 43.55,
     "recurringCreditMonthly": 43.55,
     "totalRecurringCredit": 1045.2,
@@ -2229,13 +2152,8 @@
     "memory": "128GB",
     "manufacturer": "Apple",
     "retail": 1237.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 10.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 10.0,
     "monthlyStrikePrice": 51.55,
     "recurringCreditMonthly": 41.55,
     "totalRecurringCredit": 997.2,
@@ -2260,6 +2178,7 @@
      "credit": 360.0,
      "buyout": 360.0
     },
+    "keepMonthly": null,
     "monthlyStrikePrice": 30.96,
     "recurringCreditMonthly": 15.96,
     "totalRecurringCredit": 383.04,
@@ -2277,13 +2196,8 @@
     "memory": "256GB",
     "manufacturer": "Samsung",
     "retail": 1709.99,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 10.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 10.0,
     "monthlyStrikePrice": 71.25,
     "recurringCreditMonthly": 61.25,
     "totalRecurringCredit": 1470.0,
@@ -2301,13 +2215,8 @@
     "memory": "128GB",
     "manufacturer": "Samsung",
     "retail": 1115.06,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 15.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 15.0,
     "monthlyStrikePrice": 46.47,
     "recurringCreditMonthly": 31.47,
     "totalRecurringCredit": 755.28,
@@ -2325,13 +2234,8 @@
     "memory": "256GB",
     "manufacturer": "Apple",
     "retail": 1026.96,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 42.79,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 42.79,
     "monthlyStrikePrice": null,
     "recurringCreditMonthly": 0.0,
     "totalRecurringCredit": null,
@@ -2349,13 +2253,8 @@
     "memory": "41mm",
     "manufacturer": "Google",
     "retail": 679.99,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 28.34,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 28.34,
     "monthlyStrikePrice": null,
     "recurringCreditMonthly": 0.0,
     "totalRecurringCredit": null,
@@ -2373,13 +2272,8 @@
     "memory": "45mm",
     "manufacturer": "Google",
     "retail": 679.99,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 28.34,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 28.34,
     "monthlyStrikePrice": null,
     "recurringCreditMonthly": 0.0,
     "totalRecurringCredit": null,
@@ -2397,13 +2291,8 @@
     "memory": "128GB",
     "manufacturer": "Motorola",
     "retail": 469.7,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 0.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 0.0,
     "monthlyStrikePrice": 19.58,
     "recurringCreditMonthly": 19.58,
     "totalRecurringCredit": 469.92,
@@ -2421,13 +2310,8 @@
     "memory": "128GB",
     "manufacturer": "motorola",
     "retail": 1054.3,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 0.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 0.0,
     "monthlyStrikePrice": 43.93,
     "recurringCreditMonthly": 43.93,
     "totalRecurringCredit": 1054.32,
@@ -2445,13 +2329,8 @@
     "memory": "64GB",
     "manufacturer": "Motorola",
     "retail": 205.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 6.25,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 6.25,
     "monthlyStrikePrice": 8.55,
     "recurringCreditMonthly": 2.3,
     "totalRecurringCredit": 55.2,
@@ -2469,13 +2348,8 @@
     "memory": "256GB",
     "manufacturer": "Motorola",
     "retail": 1131.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 0.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 0.0,
     "monthlyStrikePrice": 47.13,
     "recurringCreditMonthly": 47.13,
     "totalRecurringCredit": 1131.12,
@@ -2493,13 +2367,8 @@
     "memory": "256GB",
     "manufacturer": "Motorola",
     "retail": 1560.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 27.5,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 27.5,
     "monthlyStrikePrice": 65.0,
     "recurringCreditMonthly": 37.5,
     "totalRecurringCredit": 900.0,
@@ -2517,13 +2386,8 @@
     "memory": "47mm",
     "manufacturer": "Samsung",
     "retail": 949.99,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 39.59,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 39.59,
     "monthlyStrikePrice": null,
     "recurringCreditMonthly": 0.0,
     "totalRecurringCredit": null,
@@ -2541,13 +2405,8 @@
     "memory": "256GB",
     "manufacturer": "Sonim",
     "retail": 850.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 35.42,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 35.42,
     "monthlyStrikePrice": null,
     "recurringCreditMonthly": 0.0,
     "totalRecurringCredit": null,
@@ -2565,13 +2424,8 @@
     "memory": "128GB",
     "manufacturer": "TCL",
     "retail": 351.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 12.92,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 12.92,
     "monthlyStrikePrice": 14.63,
     "recurringCreditMonthly": 1.71,
     "totalRecurringCredit": 41.04,
@@ -2589,13 +2443,8 @@
     "memory": "8GB",
     "manufacturer": "Nubia",
     "retail": 80.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 3.34,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 3.34,
     "monthlyStrikePrice": null,
     "recurringCreditMonthly": 0.0,
     "totalRecurringCredit": null,
@@ -2613,13 +2462,8 @@
     "memory": "64GB",
     "manufacturer": "TCL",
     "retail": 145.6,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 6.07,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 6.07,
     "monthlyStrikePrice": null,
     "recurringCreditMonthly": 0.0,
     "totalRecurringCredit": null,
@@ -2637,13 +2481,8 @@
     "memory": "8GB",
     "manufacturer": "TCL",
     "retail": 111.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 4.13,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 4.13,
     "monthlyStrikePrice": 4.63,
     "recurringCreditMonthly": 0.5,
     "totalRecurringCredit": 12.0,
@@ -2661,13 +2500,8 @@
     "memory": "256GB",
     "manufacturer": "Apple",
     "retail": 1523.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 10.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 10.0,
     "monthlyStrikePrice": 63.46,
     "recurringCreditMonthly": 53.46,
     "totalRecurringCredit": 1283.04,
@@ -2685,13 +2519,8 @@
     "memory": "256GB",
     "manufacturer": "Apple",
     "retail": 1666.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 45.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 45.0,
     "monthlyStrikePrice": 69.42,
     "recurringCreditMonthly": 24.42,
     "totalRecurringCredit": 586.08,
@@ -2709,13 +2538,8 @@
     "memory": "256GB",
     "manufacturer": "Apple",
     "retail": 1523.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 40.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 40.0,
     "monthlyStrikePrice": 63.46,
     "recurringCreditMonthly": 23.46,
     "totalRecurringCredit": 563.04,
@@ -2733,13 +2557,8 @@
     "memory": "128GB",
     "manufacturer": "Apple",
     "retail": 809.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 5.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 5.0,
     "monthlyStrikePrice": 33.71,
     "recurringCreditMonthly": 28.71,
     "totalRecurringCredit": 689.04,
@@ -2757,13 +2576,8 @@
     "memory": "128GB",
     "manufacturer": "Google",
     "retail": 990.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 10.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 10.0,
     "monthlyStrikePrice": 41.25,
     "recurringCreditMonthly": 31.25,
     "totalRecurringCredit": 750.0,
@@ -2781,13 +2595,8 @@
     "memory": "128GB",
     "manufacturer": "Apple",
     "retail": 1094.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 7.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 7.0,
     "monthlyStrikePrice": 45.59,
     "recurringCreditMonthly": 38.59,
     "totalRecurringCredit": 926.16,
@@ -2805,13 +2614,8 @@
     "memory": "256GB",
     "manufacturer": "Apple",
     "retail": 1380.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 29.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 29.0,
     "monthlyStrikePrice": 57.5,
     "recurringCreditMonthly": 28.5,
     "totalRecurringCredit": 684.0,
@@ -2829,13 +2633,8 @@
     "memory": "128GB",
     "manufacturer": "Google",
     "retail": 990.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 0.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 0.0,
     "monthlyStrikePrice": 41.25,
     "recurringCreditMonthly": 41.25,
     "totalRecurringCredit": 990.0,
@@ -2853,13 +2652,8 @@
     "memory": "128GB",
     "manufacturer": "Apple",
     "retail": 951.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 10.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 10.0,
     "monthlyStrikePrice": 39.63,
     "recurringCreditMonthly": 29.63,
     "totalRecurringCredit": 711.12,
@@ -2877,13 +2671,8 @@
     "memory": "128GB",
     "manufacturer": "Apple",
     "retail": 1094.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 15.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 15.0,
     "monthlyStrikePrice": 45.59,
     "recurringCreditMonthly": 30.59,
     "totalRecurringCredit": 734.16,
@@ -2901,13 +2690,8 @@
     "memory": "256GB",
     "manufacturer": "Apple",
     "retail": 1523.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 20.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 20.0,
     "monthlyStrikePrice": 63.46,
     "recurringCreditMonthly": 43.46,
     "totalRecurringCredit": 1043.04,
@@ -2925,13 +2709,8 @@
     "memory": "128GB",
     "manufacturer": "Samsung",
     "retail": 854.99,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 5.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 5.0,
     "monthlyStrikePrice": 35.63,
     "recurringCreditMonthly": 30.63,
     "totalRecurringCredit": 735.12,
@@ -2949,13 +2728,8 @@
     "memory": "256GB",
     "manufacturer": "Samsung",
     "retail": 1329.99,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 10.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 10.0,
     "monthlyStrikePrice": 55.42,
     "recurringCreditMonthly": 45.42,
     "totalRecurringCredit": 1090.08,
@@ -2973,13 +2747,8 @@
     "memory": "128GB",
     "manufacturer": "Apple",
     "retail": 848.88,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 35.37,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 35.37,
     "monthlyStrikePrice": null,
     "recurringCreditMonthly": 0.0,
     "totalRecurringCredit": null,
@@ -2997,13 +2766,8 @@
     "memory": "128GB",
     "manufacturer": "Apple",
     "retail": 1198.8,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 49.95,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 49.95,
     "monthlyStrikePrice": null,
     "recurringCreditMonthly": 0.0,
     "totalRecurringCredit": null,
@@ -3021,13 +2785,8 @@
     "memory": "128GB",
     "manufacturer": "Apple",
     "retail": 1499.04,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 62.46,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 62.46,
     "monthlyStrikePrice": null,
     "recurringCreditMonthly": 0.0,
     "totalRecurringCredit": null,
@@ -3045,13 +2804,8 @@
     "memory": "256GB",
     "manufacturer": "Apple",
     "retail": 1979.52,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 82.48,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 82.48,
     "monthlyStrikePrice": null,
     "recurringCreditMonthly": 0.0,
     "totalRecurringCredit": null,
@@ -3069,13 +2823,8 @@
     "memory": "256GB",
     "manufacturer": "Apple",
     "retail": 2379.12,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 99.13,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 99.13,
     "monthlyStrikePrice": null,
     "recurringCreditMonthly": 0.0,
     "totalRecurringCredit": null,
@@ -3093,13 +2842,8 @@
     "memory": "256GB",
     "manufacturer": "Samsung",
     "retail": 1784.66,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 25.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 25.0,
     "monthlyStrikePrice": 74.37,
     "recurringCreditMonthly": 49.37,
     "totalRecurringCredit": 1184.88,
@@ -3117,13 +2861,8 @@
     "memory": "256GB",
     "manufacturer": "Samsung",
     "retail": 1928.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 30.97,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 30.97,
     "monthlyStrikePrice": 80.34,
     "recurringCreditMonthly": 49.37,
     "totalRecurringCredit": 1184.88,
@@ -3141,13 +2880,8 @@
     "memory": "128GB",
     "manufacturer": "Samsung",
     "retail": 855.59,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 10.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 10.0,
     "monthlyStrikePrice": 35.65,
     "recurringCreditMonthly": 25.65,
     "totalRecurringCredit": 615.6,
@@ -3165,13 +2899,8 @@
     "memory": "128GB",
     "manufacturer": "Apple",
     "retail": 856.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 20.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 20.0,
     "monthlyStrikePrice": 35.67,
     "recurringCreditMonthly": 15.67,
     "totalRecurringCredit": 376.08,
@@ -3189,13 +2918,8 @@
     "memory": "128GB",
     "manufacturer": "Apple",
     "retail": 1237.0,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 15.0,
-     "termMonths": 24,
-     "credit": null,
-     "buyout": null
-    },
+    "returnProgram": null,
+    "keepMonthly": 15.0,
     "monthlyStrikePrice": 51.55,
     "recurringCreditMonthly": 36.55,
     "totalRecurringCredit": 877.2,
@@ -3237,7 +2961,7 @@
    "site": "AppleCA",
    "url": "https://www.apple.com/ca/shop/trade-in",
    "status": 200,
-   "bytes": 350724
+   "bytes": 350706
   }
  ],
  "manufacturers": {

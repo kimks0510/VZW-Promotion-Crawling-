@@ -439,7 +439,7 @@
      "headline": "Best Buy unlocked, search 'galaxy s26 ultra unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+ultra+unlocked",
-     "evidenceText": "Samsung - Galaxy S26 Ultra 256GB (Unlocked) - Black Loading... Compare Sponsored Sponsored Sponsored Related searches galaxy s25 rtx 5070 ti iphone 17 pro max unlocked iphone 17 pro unlocked Rating 4.9 out of 5 stars with 561 reviews 4.9 (561 reviews) Year-End Deal Year-End Deal $1,049.99 $ 1,049 99 Save $350 The comparable value is Comp. Value: $1,399.99"
+     "evidenceText": "Samsung - Galaxy S26 Ultra 256GB (Unlocked) - Black Sponsored Sponsored Sponsored Related searches galaxy s25 rtx 5070 ti iphone 17 pro max unlocked iphone 17 pro unlocked Rating 4.9 out of 5 stars with 561 reviews 4.9 (561 reviews) Loading... Pick up today Get it tomorrow • FREE See Details Compare Year-End Deal Year-End Deal $1,049.99 $ 1,049 99 Save $350 The comparable value is Comp. Value: $1,"
     },
     {
      "account": "BBY",
@@ -553,7 +553,7 @@
      "headline": "Best Buy Verizon activation, search 'iphone 18 pro unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+18+pro+unlocked",
-     "evidenceText": "Apple - iPhone 18 Pro 256GB - Black (Verizon) Sponsored Sponsored Sponsored Related searches iphone 18 pro max iphone 18 pro max unlocked iphone 17 pro unlocked iphone 17 pro iphone 17 Rating 4.7 out of 5 stars with 35 reviews 4.7 (35 reviews) $33.33 per month $ 33 33 /mo. for 36 months"
+     "evidenceText": "Apple - iPhone 18 Pro 256GB - Burgundy (Verizon) Sponsored Sponsored Sponsored Related searches iphone 18 pro max iphone 18 pro max unlocked iphone 17 pro unlocked iphone 17 pro iphone 17 Rating 4.7 out of 5 stars with 35 reviews 4.7 (35 reviews) $33.33 per month $ 33 33 /mo. for 36 months"
     },
     {
      "account": "BBY",
@@ -573,6 +573,25 @@
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17+unlocked",
      "evidenceText": "Apple - iPhone 17 Pro 256GB (Unlocked) - Deep Blue Sponsored Sponsored Sponsored Related searches iphone 16 unlocked iphone 18 unlocked iphone 18 iphone unlocked iphone 16 Rating 4.8 out of 5 stars with 227 reviews 4.8 (227 reviews) $1,099.99"
+    },
+    {
+     "account": "BBY",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Apple",
+     "model": "iPhone 17e 256GB",
+     "category": "EIP",
+     "credit": null,
+     "upfrontPrice": null,
+     "retailPrice": null,
+     "monthly": 19.45,
+     "termMonths": 36,
+     "planCondition": "BBY AT&T 개통",
+     "headline": "Best Buy AT&T activation, search 'iphone 17e unlocked'",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17e+unlocked",
+     "evidenceText": "Apple - iPhone 17e 256GB - Black (AT&T) Sponsored Sponsored Sponsored Related searches iphone 17e iphone unlocked iphone 17 unlocked iphone 17 unlocked iphone Rating 4.8 out of 5 stars with 35 reviews 4.8 (35 reviews) $19.45 per month $ 19 45 /mo. for 36 months"
     }
    ],
    "source": {
@@ -597,10 +616,10 @@
      "parentCarrier": null,
      "requiresBroadband": false,
      "brand": "Samsung",
-     "model": "Galaxy S25 Ultra",
+     "model": "Galaxy S26 Ultra",
      "category": "ETC",
      "credit": null,
-     "upfrontPrice": 1050.0,
+     "upfrontPrice": 1049.97,
      "retailPrice": null,
      "monthly": null,
      "termMonths": null,
@@ -608,7 +627,7 @@
      "headline": "Amazon unlocked search result",
      "sourceType": "public-page",
      "sourceUrl": "https://www.amazon.com/s?k=galaxy+s26+ultra+unlocked",
-     "evidenceText": "Galaxy S25 Ultra SM-S938B/DS 1TB 12GB RAM AI Smartphone, Factory Unlocked, Global Model - Titanium Black 4.5 4.5 out of 5 stars (751) Price, product page $1,050.00"
+     "evidenceText": "Galaxy S26 Ultra, Unlocked Android Smartphone, 512GB, Privacy Display, Galaxy AI Options: 4 sizes 4.4 4.4 out of 5 stars (40) Price, product page $1,049.97"
     }
    ],
    "source": {
@@ -636,7 +655,7 @@
    "site": "Cricket",
    "url": "https://www.cricketwireless.com/l/black-friday",
    "status": 200,
-   "bytes": 230608,
+   "bytes": 230607,
    "offers": 4
   },
   {
@@ -657,70 +676,70 @@
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+ultra+unlocked",
    "status": 200,
-   "bytes": 1037135,
+   "bytes": 1049627,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+unlocked",
    "status": 200,
-   "bytes": 1018571,
+   "bytes": 1018519,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+fold8+unlocked",
    "status": 200,
-   "bytes": 1016614,
+   "bytes": 1016805,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+flip8+unlocked",
    "status": 200,
-   "bytes": 986308,
+   "bytes": 776515,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a37+unlocked",
    "status": 200,
-   "bytes": 837263,
+   "bytes": 837340,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+18+pro+max+unlocked",
    "status": 200,
-   "bytes": 769871,
+   "bytes": 769991,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+18+pro+unlocked",
    "status": 200,
-   "bytes": 1014464,
+   "bytes": 990502,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17+unlocked",
    "status": 200,
-   "bytes": 987135,
+   "bytes": 987307,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17e+unlocked",
    "status": 200,
-   "bytes": 897938,
+   "bytes": 758393,
    "offers": 1
   },
   {
    "site": "Amazon",
    "url": "https://www.amazon.com/s?k=galaxy+s26+ultra+unlocked",
    "status": 200,
-   "bytes": 1045610,
+   "bytes": 1018688,
    "offers": 1
   }
  ],
@@ -891,6 +910,14 @@
    "model": "Galaxy S25 Ultra",
    "brand": "Samsung",
    "price": 1050.0,
+   "retailPrice": null
+  },
+  {
+   "date": "2026-12-30",
+   "account": "Amazon",
+   "model": "Galaxy S26 Ultra",
+   "brand": "Samsung",
+   "price": 1049.97,
    "retailPrice": null
   }
  ],
