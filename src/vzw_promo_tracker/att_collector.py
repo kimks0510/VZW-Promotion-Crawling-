@@ -129,11 +129,25 @@ def parse_card_text(text: str, brand: str, source: str) -> dict | None:
         text,
         re.I,
     )
-    if not model_matches or not price_match:
+    if not model_matches:
         return None
-    model = re.split(r"\s+Price was\b", clean(model_matches[-1].group(1)), flags=re.I)[0]
-    regular = float(price_match.group(1).replace(",", ""))
-    monthly = float(price_match.group(2).replace(",", ""))
+    if price_match:
+        model = re.split(r"\s+Price was\b", clean(model_matches[-1].group(1)), flags=re.I)[0]
+        regular = float(price_match.group(1).replace(",", ""))
+        monthly = float(price_match.group(2).replace(",", ""))
+    else:
+        # Plain-price cards (A series etc.) state no "Price was ... now"
+        # pair: e.g. "Galaxy A36 5G $5.99 per month ... Retail price
+        # starting at: $399.99". Requiring the was/now pair silently
+        # dropped every such model from the brand page.
+        plain = re.search(r"\$([0-9,.]+)\s*(?:per month|/mo\.?)\b", text, re.I)
+        retail_match = re.search(
+            r"Retail price(?: starting at)?:?\s*\$([0-9,.]+)", text, re.I)
+        if not plain or not retail_match:
+            return None
+        model = re.split(r"\s+\$", clean(model_matches[-1].group(1)))[0]
+        monthly = float(plain.group(1).replace(",", ""))
+        regular = round(float(retail_match.group(1).replace(",", "")) / 36, 4)
     retail = round(regular * 36, 2)
     credit = round((regular - monthly) * 36, 2)
     # Double-count guard: "Includes additional $X/mo. bill credit" may
@@ -142,7 +156,8 @@ def parse_card_text(text: str, brand: str, source: str) -> dict | None:
     # withholds the derived credit instead of publishing it as fact.
     additional = re.search(
         r"Includes additional \$([0-9,.]+)/mo\.? bill credit", text, re.I)
-    trade_in = bool(re.search(r"eligible trade-in|with trade-in|trade-in req", text, re.I))
+    trade_in = bool(re.search(r"eligible trade-in|with trade-in|trade-in req", text, re.I)) \
+        and not re.search(r"no trade-in", text, re.I)
     new_line = bool(re.search(r"new line|new lines only", text, re.I))
     mechanic = "Trade-in" if trade_in else "EIP"
     offer_id = hashlib.sha256(f"AT&T|{brand}|{model}|{monthly}|{mechanic}".encode()).hexdigest()[:16]
@@ -168,7 +183,9 @@ def parse_brand_page(raw_html: str, brand: str, source: str) -> list[dict]:
     soup = BeautifulSoup(raw_html, "html.parser")
     offers = []
     seen = set()
-    price_nodes = soup.find_all(string=lambda value: value and "Price was $" in value and "per month, now" in value)
+    price_nodes = soup.find_all(string=lambda value: value and (
+        ("Price was $" in value and "per month, now" in value)
+        or ("per month" in value and "$" in value)))
     for node in price_nodes:
         parent = node.parent
         while parent:

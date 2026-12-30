@@ -204,6 +204,19 @@ class AttCollectorTests(unittest.TestCase):
         self.assertEqual(offer["tierCredits"]["high"], 1320.0)
         self.assertEqual(offer["tierCredits"]["low"], 500.0)
 
+    def test_plain_price_card_a_series(self):
+        # A-series cards state no "Price was ... now" pair; requiring it
+        # dropped every A model from the Samsung brand page.
+        offer = parse_card_text(
+            "Samsung Galaxy A36 5G $5.99 per month Retail price starting "
+            "at: $399.99 See offer details No trade-in required. New line.",
+            "Samsung", "https://www.att.com/buy/phones/browse/samsung/",
+        )
+        self.assertEqual(offer["model"], "Galaxy A36 5G")
+        self.assertEqual(offer["monthly"], 5.99)
+        self.assertEqual(offer["retail"], 399.99)
+        self.assertEqual(offer["mechanic"], "EIP")
+
 
 if __name__ == "__main__":
     unittest.main()
