@@ -567,7 +567,26 @@ def _att_repair_and_expand(promos: list[dict]) -> list[dict]:
     existing = {model_key(p.get("model") or "") for p in promos}
     siblings: dict[str, dict] = {}
     for promo in promos:
-        offers = parse_att_tier_offers(promo.get("detailText") or "")
+        # Single-credit EIP offers whose terms state only a plan floor
+        # ("eligible unlimited ... starting at $60/mo ... Value 2.0")
+        # carry the same advertised monthly at the floor tier and
+        # above; a preserved snapshot collected before that rule
+        # still has Mid/Low empty, so repair it here from the stored
+        # plan text instead of reporting 미확인.
+        if not promo.get("tierCredits") and promo.get("monthly") is not None:
+            floor_match = re.search(
+                r"starting at \$(\d+)/mo", str(promo.get("plan") or ""))
+            floor = {60: "low", 80: "mid", 100: "high"}.get(
+                int(floor_match.group(1))) if floor_match else None
+            if floor:
+                ladder = promo.setdefault(
+                    "tierLadder", {"low": None, "mid": None, "high": None})
+                for tier in ("low", "mid", "high")[
+                        ("low", "mid", "high").index(floor):]:
+                    if ladder.get(tier) is None:
+                        ladder[tier] = promo["monthly"]
+        offers = parse_att_tier_offers(promo.get("detailText") or "",
+                                       promo.get("model"))
         if not offers:
             continue
         term = promo.get("term") or 36
@@ -684,9 +703,15 @@ def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
         model_text = str(promo.get("model") or "")
         full_text = " ".join(str(promo.get(k) or "") for k in
                              ("headline", "rawText", "detailText")).lower()
+        # Tablets ride a mobile-internet line, not the voice plan
+        # ladder -- same not_applicable state as wearables (Galaxy
+        # Tab A11+ terms: "mobile internet line of service ($60
+        # w/AutoPay before account discount, $20 after ...)").
         is_wearable_accessory = bool(
-            re.search(r"watch|ring|buds|glasses", model_text, re.I)
-            or "wearable service" in full_text)
+            re.search(r"watch|ring|buds|glasses|\btab\b|tablet",
+                      model_text, re.I)
+            or "wearable service" in full_text
+            or "mobile internet line" in full_text)
         if is_wearable_accessory and actions == ["UNKNOWN"]:
             # Accessory: line action not applicable, not unknown.
             unknown = [u for u in unknown if u != "lineActions"]

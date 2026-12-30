@@ -68,6 +68,24 @@ _TIER_OFFER_RE = re.compile(
     re.I,
 )
 
+# Motorola razr ultra terms state the ladder without "activation on":
+#   "Get this phone up to $1320 off w/ installments & trade on
+#    Unlimited plans (OR up to $500 off w/ trade on Value 2.0)"
+#   "... new line of service or add a line on existing Unlimited Plan
+#    (min. $80/mo. before discount) (OR up to $500 off with eligible
+#    trade-in and new line of service on Value 2.0 Plan)"
+# The $80/mo floor is the Extra 2.0 price point, so that credit is
+# Extra-or-higher; the Value sentence names its tier directly. The
+# model segment is absent in both shapes, so they apply to the card's
+# own model only -- callers pass it via ``card_model``.
+_FLOOR_OFFER_RE = re.compile(
+    r"up to \$([0-9,]+(?:\.\d{2})?) off[^.]{0,160}?"
+    r"\(min\.?\s*\$(\d+)/mo", re.I)
+_BARE_TIER_OFFER_RE = re.compile(
+    r"up to \$([0-9,]+(?:\.\d{2})?) off[^.]{0,120}?"
+    r"\bon (?:AT&T )?([A-Za-z]+) 2\.0(?: plan)?\b", re.I)
+_FLOOR_TIER = {60: "low", 80: "mid", 100: "high"}
+
 _BRAND_PREFIX_RE = re.compile(
     r"^(?:samsung|google|motorola|apple)\s+", re.I)
 
@@ -108,12 +126,16 @@ def _split_models(segment: str) -> list[str] | None:
     return [m for m in models if m]
 
 
-def parse_att_tier_offers(detail_text: str) -> list[dict]:
+def parse_att_tier_offers(detail_text: str,
+                          card_model: str | None = None) -> list[dict]:
     """[{credit, tier, planWord, orHigher, models|None, evidence}].
 
     ``models=None`` means the sentence covers all eligible devices.
     FirstNet repeats of the same offer later in the terms are kept;
     callers take the max credit per tier, so duplicates are harmless.
+    The razr-style floor/bare-tier sentences name no model, so they
+    are only emitted when ``card_model`` identifies the card whose
+    terms these are, and they apply to that model alone.
     """
     offers = []
     for match in _TIER_OFFER_RE.finditer(detail_text or ""):
@@ -132,6 +154,33 @@ def parse_att_tier_offers(detail_text: str) -> list[dict]:
             "models": _split_models(match.group(2)),
             "evidence": (match.group(0) + " " + tail).strip()[:420],
         })
+    if card_model:
+        seen = {(o["tier"], o["credit"]) for o in offers}
+        for match in _FLOOR_OFFER_RE.finditer(detail_text or ""):
+            tier = _FLOOR_TIER.get(int(match.group(2)))
+            credit = float(match.group(1).replace(",", ""))
+            if not tier or (tier, credit) in seen:
+                continue
+            seen.add((tier, credit))
+            offers.append({
+                "credit": credit, "tier": tier,
+                "planWord": {"low": "Value", "mid": "Extra",
+                             "high": "Premium"}[tier],
+                "orHigher": True, "models": [card_model],
+                "evidence": match.group(0).strip()[:420],
+            })
+        for match in _BARE_TIER_OFFER_RE.finditer(detail_text or ""):
+            tier = PLAN_TIER_MAP.get(match.group(2).lower())
+            credit = float(match.group(1).replace(",", ""))
+            if not tier or (tier, credit) in seen:
+                continue
+            seen.add((tier, credit))
+            offers.append({
+                "credit": credit, "tier": tier,
+                "planWord": match.group(2).capitalize(),
+                "orHigher": False, "models": [card_model],
+                "evidence": match.group(0).strip()[:420],
+            })
     return offers
 
 

@@ -178,7 +178,31 @@ class AttCollectorTests(unittest.TestCase):
             "discounts for single line of AT&T Value 2.0 plan.",
         )
         self.assertIn("Value 2.0", offer["plan"])
-        self.assertIsNone(offer["tierLadder"]["low"])
+        # Single advertised price + Value 2.0 floor and no per-tier
+        # split anywhere in the terms: the same monthly applies at
+        # Low and every tier above it, not 미확인.
+        self.assertEqual(offer["tierLadder"]["low"], offer["monthly"])
+        self.assertEqual(offer["tierLadder"]["mid"], offer["monthly"])
+        self.assertEqual(offer["tierLadder"]["high"], offer["monthly"])
+
+    def test_razr_floor_and_bare_value_sentences(self):
+        # razr ultra terms shape: $80/mo floor (Extra price point)
+        # for the headline credit, bare Value sentence for Low.
+        offer = parse_card_text(
+            "Motorola razr ultra - 2025 Price was $36.67 per month, now As low as "
+            "$0.00 per month with eligible trade-in. See offer details",
+            "Motorola", "https://www.att.com/buy/phones/browse/motorola/",
+        )
+        apply_detail_terms(
+            offer,
+            "Get this phone up to $1320 off with eligible trade-in and new line "
+            "of service or add a line on existing Unlimited Plan (min. $80/mo. "
+            "before discount) (OR up to $500 off with eligible trade-in and new "
+            "line of service on Value 2.0 Plan).",
+        )
+        self.assertEqual(offer["tierCredits"]["mid"], 1320.0)
+        self.assertEqual(offer["tierCredits"]["high"], 1320.0)
+        self.assertEqual(offer["tierCredits"]["low"], 500.0)
 
 
 if __name__ == "__main__":

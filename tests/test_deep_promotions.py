@@ -143,6 +143,27 @@ class LegacyDeepTests(unittest.TestCase):
                             for n in rec["eligibilityNotes"]))
         self.assertIsNone(rec["endDate"])  # not stated -> 미확인
 
+    def test_tmobile_tablet_outside_voice_ladder(self):
+        # Tablet offers ride a mobile-internet line, not the voice
+        # plan ladder: 해당 없음, not 미확인 (Galaxy Tab A11+ terms).
+        snap = {"meta": {"snapshotDate": "2026-01-01"}, "promotions": [{
+            "id": "tmo-tab", "brand": "Samsung",
+            "model": "Galaxy Tab Example 5G", "mechanic": "EIP",
+            "credit": 300, "monthly": 0.0, "retail": 300.0, "term": 36,
+            "tradeIn": False,
+            "tierLadder": {"high": None, "mid": None, "low": None},
+            "lineAction": "Add a line", "headline": "Tab On Us",
+            "rawText": "Qualifying credit and mobile internet line of "
+                       "service ($60 w/AutoPay before account discount, "
+                       "$20 after account discount) required. "
+                       "Up to $300 via bill credits.",
+            "observed": "2026-01-01", "confidence": "High"}]}
+        (rec,) = legacy_records(snap, "T-Mobile")
+        self.assertIn("planTiers(not_applicable-wearable-accessory)",
+                      rec["unknownFields"])
+        self.assertFalse(any(u.startswith("planTiers.")
+                             for u in rec["unknownFields"]))
+
     def test_boilerplate_upgrade_fee_is_not_upg(self):
         # Detail-modal boilerplate ("activation/upgrade fee", "early
         # upgrade may stop credits") appears on nearly every offer and
