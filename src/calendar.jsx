@@ -67,6 +67,12 @@ const cleanModel = (m = "", brand = "") => {
   out = out.replace(/\s+\d+\s*GB$/i, "").trim();
   return out || m;
 };
+// Display labels (2026-12-31): Samsung = SS, Apple = Co.A everywhere on
+// screen; internal brand values stay Samsung/Apple for sorting/search.
+const vendorLabel = (brand = "") => brand === "Samsung" ? "SS" : brand === "Apple" ? "Co.A" : brand;
+// Model display drops the Galaxy/Apple/Samsung prefix ("Z Fold8 Ultra",
+// "iPhone Duo"); internal model strings keep it for matching/sorting.
+const displayModel = (m = "") => m.replace(/^(?:galaxy|apple|samsung)\s+/i, "").replace(/^(?:galaxy|apple|samsung)\s+/i, "").trim() || m;
 const brandOfModel = (m = "") => /iphone|ipad|apple watch|mac/i.test(m) ? "Apple"
   : /galaxy|z fold|z flip|samsung|xcover/i.test(m) ? "Samsung"
   : /pixel/i.test(m) ? "Google" : /razr|moto|edge/i.test(m) ? "Motorola"
@@ -109,12 +115,12 @@ function priceBand(retail, currency = "USD") {
 }
 function groupOf(brand, model = "") {
   const m = model.toLowerCase();
-  if (/galaxy z (fold|flip)/.test(m)) return { rank: 1, label: "Samsung Flagship · Z 시리즈 (폴더블)" };
-  if (/galaxy s\d/.test(m)) return { rank: 0, label: "Samsung Flagship · S 시리즈" };
-  if (/galaxy a\d/.test(m)) return { rank: 2, label: "Samsung A 시리즈" };
-  if (/galaxy/.test(m)) return { rank: 3, label: "Samsung 기타 (Tab · Watch · Ring)" };
-  if (/iphone/.test(m) && /\bpro\b|duo/.test(m)) return { rank: 4, label: "Apple iPhone Pro군" };
-  if (/iphone/.test(m)) return { rank: 5, label: "Apple iPhone 일반" };
+  if (/galaxy z (fold|flip)/.test(m)) return { rank: 1, label: "SS Flagship · Z 시리즈 (폴더블)" };
+  if (/galaxy s\d/.test(m)) return { rank: 0, label: "SS Flagship · S 시리즈" };
+  if (/galaxy a\d/.test(m)) return { rank: 2, label: "SS A 시리즈" };
+  if (/galaxy/.test(m)) return { rank: 3, label: "SS 기타 (Tab · Watch · Ring)" };
+  if (/iphone/.test(m) && /\bpro\b|duo/.test(m)) return { rank: 4, label: "Co.A iPhone Pro군" };
+  if (/iphone/.test(m)) return { rank: 5, label: "Co.A iPhone 일반" };
   if (/pixel/.test(m) && /pro|fold/.test(m)) return { rank: 6, label: "Google Pixel Pro군" };
   if (/pixel/.test(m)) return { rank: 7, label: "Google Pixel 일반" };
   if (/razr/.test(m)) return { rank: 8, label: "Motorola razr (폴더블)" };
@@ -636,7 +642,7 @@ export function explainOffer(o, country) {
     add("기간", `${pt} · 종료 관측`);
   }
 
-  const summary = `${o.carrier} ${o.model} · ${o.category}`
+  const summary = `${o.carrier} ${vendorLabel(o.brand)} ${displayModel(o.model)} · ${o.category}`
     + `${creditTxt ? ` ${creditTxt}` : o.monthly != null ? ` 월 ${money(o.monthly, 2, cur)}` : o.upfront != null ? ` 일시불 ${money(o.upfront, 2, cur)}` : ""}`
     + `${termTxt && o.credit != null ? ` · ${termTxt}` : ""}`;
   return { rows, summary };
@@ -833,6 +839,15 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
         o._lane = lane;
       }
       row.lanes = Math.max(1, laneEnds.length);
+      // Hover anywhere on the line shows the full, untruncated line:
+      // account · Vendor · model · category · condition · retail,
+      // then every offer on the row with its label and period.
+      row.hover = [
+        `${row.carrier} · ${vendorLabel(row.brand)} · ${displayModel(row.model)}`,
+        `${row.category === "T/I" ? "Trade-in" : row.category} · ${row.condition}`,
+        row.retail != null ? `출고가 ${money(row.retail, 0, row.offers[0]?.currency || "USD")}` : "출고가 미확인",
+        ...row.offers.map((o) => `${barLabel(o)} · ${o.periodText}`),
+      ].join("\n");
     }
     return list;
   }, [filtered, allOffers, start, today]);
@@ -933,7 +948,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
       </div>
       <p className="cal-filter-label">브랜드</p>
       <div className="cal-chip-row">{brands.map((b) => <button key={b}
-        className={brand === b ? "active" : ""} onClick={() => setBrand(b)}>{b}</button>)}</div>
+        className={brand === b ? "active" : ""} onClick={() => setBrand(b)}>{b === "삼성+애플" ? "SS+Co.A" : vendorLabel(b)}</button>)}</div>
       <p className="cal-filter-label">카테고리</p>
       <div className="cal-chip-row">{["All", ...CATEGORIES].map((c) => <button key={c}
         className={category === c ? "active" : ""} onClick={() => setCategory(c)}>{c}</button>)}</div>
@@ -989,8 +1004,8 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
           <small>{summary.maxCredit ? "최대 크레딧 오퍼" : "최저 일시불 오퍼"}</small>
           <strong>{summary.maxCredit ? money(summary.maxCredit.credit ?? summary.maxCredit.saveOverTerm, 0, summary.maxCredit.currency)
             : summary.bestUpfront ? (summary.bestUpfront.upfront === 0 ? "무료" : money(summary.bestUpfront.upfront, 2)) : "미확인"}</strong>
-          <span>{summary.maxCredit ? `${summary.maxCredit.model} · ${summary.maxCredit.category} · ${summary.maxCredit.line}${summary.maxCredit.credit == null ? " · 24개월 절감" : ""}`
-            : summary.bestUpfront ? `${summary.bestUpfront.model} · ${summary.bestUpfront.category} · ${summary.bestUpfront.line}${summary.freeCount ? ` · 무료 ${summary.freeCount}건` : ""}`
+          <span>{summary.maxCredit ? `${vendorLabel(summary.maxCredit.brand)} ${displayModel(summary.maxCredit.model)} · ${summary.maxCredit.category} · ${summary.maxCredit.line}${summary.maxCredit.credit == null ? " · 24개월 절감" : ""}`
+            : summary.bestUpfront ? `${vendorLabel(summary.bestUpfront.brand)} ${displayModel(summary.bestUpfront.model)} · ${summary.bestUpfront.category} · ${summary.bestUpfront.line}${summary.freeCount ? ` · 무료 ${summary.freeCount}건` : ""}`
             : "크레딧 금액 미확인 (반납형 월액 기준)"}</span>
         </div>
         <div className="cal-summary-card">
@@ -1010,7 +1025,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
           {/* gantt header */}
           <div className="cal-gantt-head cal-rowline">
             <div className="cal-left cal-colheads">
-              {colHead("act", "Act")}{colHead("seg", "Seg")}{colHead("model", "Model")}
+              {colHead("act", "Act")}{colHead("seg", "Vendor")}{colHead("model", "Model")}
               {colHead("cat", "Category")}{colHead("cond", "Condition")}
             </div>
             {weeks.map((w) => <div key={w} className={`cal-week ${w <= today && today < w + 7 * DAY ? "current" : ""}`}
@@ -1039,14 +1054,15 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
                     </div>
                   </div>]
                 : []),
-              <div key={row.key} className={`cal-row cal-rowline brand-${row.brand}`}
+              <div key={row.key} title={row.hover}
+              className={`cal-row cal-rowline brand-${row.brand}${ri === 0 || rows[ri - 1].brand !== row.brand || rows[ri - 1].group.label !== row.group.label ? " brand-start" : ""}`}
               style={{ height: Math.max(32, row.lanes * 29 + 8) }}>
-              <div className="cal-left cal-rowlabel">
+              <div className="cal-left cal-rowlabel" title={row.hover}>
                 <span className={`cal-act act-${row.carrier.replace(/[^a-z]/gi, "")}`} style={{ width: colW.act }}>{row.carrier}</span>
-                <span className={`cal-seg seg-${row.brand}`} style={{ width: colW.seg }}>{row.brand}</span>
-                <span className="cal-model" style={{ width: colW.model }} title={`${row.modelGroup.label}${row.retail != null ? ` · 출고가 ${money(row.retail, 0, row.offers[0]?.currency || "USD")}` : " · 출고가 미확인"}`}>{row.model}{row.retail != null && <small className="cal-model-price">{money(row.retail, 0, row.offers[0]?.currency || "USD")}</small>}</span>
-                <span style={{ width: colW.cat }}>{row.category === "T/I" ? "Trade-in" : row.category}</span>
-                <span style={{ width: colW.cond }} title={row.condition}>{row.condition}</span>
+                <span className={`cal-seg seg-${row.brand}`} style={{ width: colW.seg }} title={row.hover}><b className="cal-vendor-pill">{vendorLabel(row.brand)}</b></span>
+                <span className="cal-model" style={{ width: colW.model }} title={row.hover}>{displayModel(row.model)}{row.retail != null && <small className="cal-model-price">{money(row.retail, 0, row.offers[0]?.currency || "USD")}</small>}</span>
+                <span style={{ width: colW.cat }} title={row.hover}>{row.category === "T/I" ? "Trade-in" : row.category}</span>
+                <span style={{ width: colW.cond }} title={row.hover}>{row.condition}</span>
               </div>
               <div className="cal-timeline" style={{ width: totalDays * dayW }}>
                 {row.offers.flatMap((o) => {
@@ -1064,7 +1080,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
                     return <button key={`${o.id}-${si}`}
                       className={`cal-bar cat-${o.category.replace("/", "")} ${single ? "single" : ""} ${o.status !== "ongoing" ? "ended" : ""} ${selected?.id === o.id ? "selected" : ""}`}
                       style={{ left, width, top: 4 + o._lane * 29 }}
-                      title={`${row.carrier} ${row.model} ${o.category}\n${barLabel(o)}\n${o.periodText}${o.tierReasons ? `\n${o.tierReasons}` : ""}${o.previousIds?.length ? `\nID 교체 이력 ${o.previousIds.join(", ")} (기간 상속)` : ""}${o.title ? `\n${o.title}` : ""}`}
+                      title={`${row.carrier} · ${vendorLabel(row.brand)} · ${displayModel(row.model)} · ${o.category} · ${row.condition}\n${barLabel(o)}\n${o.periodText}${o.tierReasons ? `\n${o.tierReasons}` : ""}${o.previousIds?.length ? `\nID 교체 이력 ${o.previousIds.join(", ")} (기간 상속)` : ""}${o.title ? `\n${o.title}` : ""}`}
                       onClick={() => { setSelected(o); setPlanPanel(null); }}>
                       <span>{label}{lastSeg && o.status === "ongoing" && !single ? " ▸" : ""}{lastSeg && o.status !== "ongoing" ? " ■ 종료" : ""}</span>
                     </button>;
@@ -1081,7 +1097,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
 
     {selected && <aside className="cal-detail cal-right-panel" aria-label="프로모션 상세">
         <div className="cal-detail-head">
-          <strong>{selected.carrier} · {selected.brand} {selected.model} · {selected.category}</strong>
+          <strong>{selected.carrier} · {vendorLabel(selected.brand)} {displayModel(selected.model)} · {selected.category}</strong>
           <span>{selected.line} · {selected.periodText}</span>
           <button onClick={() => setSelected(null)}>닫기</button>
         </div>
