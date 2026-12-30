@@ -14,11 +14,12 @@ const DAY = 86400000;
 const DAY_W = 20, DAY_W_MAX = 44; // px per day: wide screens keep days compact
 const RANGES = [["14", "2주"], ["28", "4주"], ["all", "전체"]];
 const loadRange = () => { try { return localStorage.getItem("cal-range") || "14"; } catch { return "14"; } };
-const DEFAULT_COL_W = { act: 72, vendor: 54, seg: 76, model: 180, cat: 66, cond: 158 };
+const DEFAULT_COL_W = { act: 72, vendor: 54, seg: 76, model: 180, cat: 66, cond: 104 };
 // Amounts printed at the start of the bar: MRC High/Mid/Low, then credit
 // High/Mid/Low. Bars too short for that show less; hover has everything.
 const BAR_FULL_W = 458, BAR_MRC_W = 236, BAR_KEY_W = 56;
 const LANE_H = 27;
+const T_MIX_PICKS = { Loaded: 3, More: 2, Standard: 1 };
 // Device sold at list price with no credit: listed for MRC comparison but
 // never counted or labelled as a promotion.
 const PLAIN = "PLAIN";
@@ -510,13 +511,11 @@ function BarText({ offer: o, width }) {
   const line = (text) => <span className="cal-bt cal-bt-line">{text}</span>;
   if (!cells) {
     const text = amountText(o);
-    if (width >= text.length * 7.5 + 16) return line(text);
-    const key = o.netPrice ?? o.upfront ?? o.mrcSimple ?? o.mrcHigh ?? o.monthly ?? o.credit;
-    return width >= BAR_KEY_W && key != null ? line(money(key, 0, o.currency)) : line("…");
+    return line(width >= BAR_KEY_W ? text : text.replace(/^[^$]*(?=(?:CA)?\$)/, ""));
   }
   if (width < BAR_MRC_W) {
-    const first = cells.find((c) => c.mrc != null);
-    return width >= BAR_KEY_W && first ? line(money(first.mrc, 2, o.currency)) : line("…");
+    // Same amounts as a long bar, cut off by the bar's edge.
+    return line(cells.filter((c) => c.mrc != null).map((c) => money(c.mrc, 2, o.currency)).join(" · ") || amountText(o));
   }
   const full = width >= BAR_FULL_W;
   const on = cells.filter((c) => !c.gated);
@@ -713,6 +712,14 @@ export function explainOffer(o, country) {
             : o.category === "ETC"
               ? `요금제/혜택 할인 (${o.title || "ETC"}) · 기기 반납 불필요`
               : null);
+    // T-Mix plans give Picks; a device discount uses some up. One-line counts
+    // from the plan catalog (the calendar's MRC is one line too).
+    const picks = r.legacy?.picksRequired;
+    if (picks) {
+      const ok = Object.entries(T_MIX_PICKS).filter(([, n]) => n >= picks).map(([name]) => name);
+      add("T-Mix", `혜택을 Pick으로 골라 쓰는 요금제 · 1회선 기준 ${Object.entries(T_MIX_PICKS).map(([name, n]) => `${name} ${n}개`).join(", ")}`);
+      add("필요 Pick", `${picks}개 (할부 기간 내내 유지) · 1회선이면 ${ok.join(", ")}${ok.length > 1 ? " 가능" : "만 가능"}`);
+    }
     // Benefit headline from category + recorded credit/monthly/retail.
     const bits = [];
     if (o.isBundle) {
@@ -797,8 +804,6 @@ export function explainOffer(o, country) {
     }
 
     const cautions = [];
-    if (r.legacy?.picksRequired)
-      cautions.push(`Picks ${r.legacy.picksRequired}개 사용`);
     const fees = r.legacy?.fees || {};
     if (fees.deviceConnectionCharge != null)
       cautions.push(`연결 수수료 ${money(fees.deviceConnectionCharge, 0, cur)} 별도`);
@@ -1208,9 +1213,10 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
   const insights = useMemo(() => buildInsights(
     allOffers.filter((o) => !carriers || carriers.includes(o.carrier)), today), [allOffers, carriers, today]);
 
-  // Accounts add up: a click colours one in or out, a double click keeps only it.
-  const toggleCarrier = (c) => {
-    const next = !carriers ? [c] : carriers.includes(c) ? carriers.filter((x) => x !== c) : [...carriers, c];
+  // Click shows that account only; Ctrl/Cmd+click adds or removes one.
+  const pickCarrier = (c, e) => {
+    const next = !(e.ctrlKey || e.metaKey) || !carriers ? [c]
+      : carriers.includes(c) ? carriers.filter((x) => x !== c) : [...carriers, c];
     if (next.length) setCarriers(next);
     setSelected(null);
   };
@@ -1236,7 +1242,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
       </div>
       {panelOpen && <>
       <h3>FILTERS</h3>
-      <p className="cal-filter-label">어카운트 (여러 개 선택 · 더블클릭은 하나만)</p>
+      <p className="cal-filter-label">어카운트 (Ctrl+클릭: 여러 개)</p>
       {(country === "US" ? ACCOUNT_GROUPS : [{ label: "캐나다", accounts: carrierNames }]).map((g) => {
         // STR/NR groups stay visible even before the first channel
         // collection lands (channels.json absent): hiding the group made
@@ -1251,7 +1257,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
                 aria-pressed={!!carriers?.includes(c)}
                 className={`${carriers?.includes(c) ? "active" : ""} ${n ? "" : "cal-chip-empty"}`}
                 title={n ? c : `${c} 수집 대기 (다음 수집 후 표시)`}
-                onClick={() => toggleCarrier(c)} onDoubleClick={() => setCarriers([c])}>{c} <small>{n || "수집 대기"}</small></button>;
+                onClick={(e) => pickCarrier(c, e)}>{c} <small>{n || "수집 대기"}</small></button>;
             })}
           </div>
         </div>;
@@ -1342,7 +1348,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
                 <span className={`cal-seg seg-${row.brand}`} style={{ width: colW.seg }}>{row.seg.label}</span>
                 <span className="cal-model" style={{ width: colW.model }}><b>{displayModel(row.model)}</b>{row.retail != null && <small>{money(row.retail, 0, row.offers[0]?.currency || "USD")}</small>}</span>
                 {!compact && <span style={{ width: colW.cat }}>{row.categoryLabel || categoryLabel(row.category)}</span>}
-                <span style={{ width: colW.cond }}>{row.condition}</span>
+                <span className="cal-cond" style={{ width: colW.cond }}>{row.condition}</span>
               </div>
               <div className="cal-timeline" style={{ width: totalDays * dayW, "--week-w": `${7 * dayW}px`, "--mon": `${(weeks[0].days % 7) * dayW}px` }}>
                 {row.offers.flatMap((o) => {
