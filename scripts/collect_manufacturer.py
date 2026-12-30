@@ -194,6 +194,62 @@ def _amounts(pattern, text):
     return [int(a.replace(",", "")) for a in re.findall(pattern, text, re.I)]
 
 
+
+def _model_matches(product_name, model):
+    """True only when a JSON-LD product name is the queried model.
+
+    First runner collection (2026-12-30) showed S26+/FE buy pages
+    carrying a base "Galaxy S26" JSON-LD product; accepting it stored
+    the wrong price as fact. Mismatched products are dropped (price
+    stays unknown) and recorded in diagnostics instead.
+    """
+    def norm(x):
+        return re.sub(r"[^a-z0-9+]+", " ", x.lower()).strip()
+    name, want = norm(product_name), norm(model)
+    want = want.replace("galaxy ", "")
+    if want not in name:
+        return False
+    # Base S26 must not match S26+/Ultra/FE product names and vice versa.
+    for suffix in ("ultra", "fe", "+"):
+        if (suffix in name) != (suffix in want):
+            return False
+    return True
+
+
+def _embedded_json_prices(buy_html, model):
+    """Prices from embedded JSON data blocks (__NEXT_DATA__ etc.).
+
+    Samsung buy pages are JS-rendered; the static HTML may carry the
+    real offer data in application/json blocks even when JSON-LD only
+    holds one representative product. Only prices in a block that
+    also names the queried model are accepted.
+    """
+    prices = []
+    blocks = 0
+    for match in re.finditer(
+            r'<script[^>]+(?:application/json|__NEXT_DATA__)[^>]*>(.*?)</script>',
+            buy_html, re.S | re.I):
+        blocks += 1
+        blob = match.group(1)
+        if not _model_matches(blob[:200000], model) and model.split()[-1].lower() not in blob.lower():
+            continue
+        for val in re.findall(
+                r'"(?:price|salePrice|listPrice|retailPrice|msrp)"\s*:\s*"?([0-9]{3,4}(?:\.[0-9]{2})?)"?',
+                blob):
+            prices.append(float(val))
+    return prices, blocks
+
+
+def _keyword_excerpts(text, keywords, limit=3):
+    excerpts = []
+    low = text.lower()
+    for kw in keywords:
+        idx = low.find(kw)
+        while idx != -1 and len(excerpts) < limit:
+            excerpts.append(text[max(0, idx - 120):idx + 220].strip())
+            idx = low.find(kw, idx + len(kw))
+    return excerpts
+
 def parse_samsung_buy(buy_html, model):
     """One Samsung buy page: JSON-LD price, headline trade-in credit,
     no-trade-in discount, financing and carrier-linked excerpts.
@@ -204,11 +260,23 @@ def parse_samsung_buy(buy_html, model):
     excerpts are kept so the first runner collection can be audited.
     """
     text = _text(buy_html)
-    products = parse_products(buy_html)
+    all_products = parse_products(buy_html)
+    products = [pr for pr in all_products
+                if _model_matches(pr["model"], model)]
+    embedded_prices, embedded_blocks = _embedded_json_prices(buy_html, model)
+    if not products and embedded_prices:
+        products = [{"model": model, "listPriceFrom": min(embedded_prices),
+                     "listPriceTo": max(embedded_prices),
+                     "source": "embedded-json"}]
     trade_credits = _amounts(
         r"up to \$([0-9,]+)(?:\s+instant)?\s+trade[- ]?in credit", text)
     trade_credits += _amounts(
         r"get (?:up to )?\$([0-9,]+) off[^.]{0,80}trade[- ]?in", text)
+    trade_credits += _amounts(
+        r"\$([0-9,]+)(?:\.00)?\s+instant trade[- ]?in credit", text)
+    trade_credits += _amounts(
+        r"trade[- ]?in[^.]{0,60}?(?:up to )?\$([0-9,]+)(?:\.00)?\s+"
+        r"(?:instant )?credit", text)
     no_trade = _amounts(
         r"(?:up to )?\$([0-9,]+) off[^.]{0,60}(?:no trade[- ]?in|without "
         r"(?:a )?trade[- ]?in)", text)
@@ -217,12 +285,12 @@ def parse_samsung_buy(buy_html, model):
         r"(?:instant )?samsung credit)", text)
     financing = None
     if "0% APR" in text:
-        term = re.search(r"(\d{2})\s*(?:monthly payments|months|mo\.)[^.]{0,40}"
-                         r"0% APR|0% APR[^.]{0,40}(\d{2})\s*(?:monthly|months)",
-                         text, re.I)
+        term = re.search(r"(\d{2})\s*(?:monthly payments|months|mo\.)[^.]{0,60}"
+                         r"0% APR|0% APR[^.]{0,60}(\d{2})\s*(?:monthly|months)"
+                         r"|0% APR for (\d{2}) months", text, re.I)
         months = None
         if term:
-            months = int(term.group(1) or term.group(2))
+            months = int(term.group(1) or term.group(2) or term.group(3))
         financing = {"aprNote": "Samsung Financing 0% APR",
                      "termMonths": months}
     carrier_excerpts = []
@@ -241,6 +309,15 @@ def parse_samsung_buy(buy_html, model):
         "noTradeInDiscountUpTo": max(no_trade) if no_trade else None,
         "financing": financing,
         "carrierLinkedExcerpts": carrier_excerpts,
+        "diagnostics": {
+            "jsonLdProductNames": [pr["model"] for pr in all_products],
+            "matchedProducts": len(products),
+            "embeddedJsonBlocks": embedded_blocks,
+            "embeddedPrices": embedded_prices[:10],
+            "tradeInExcerpts": _keyword_excerpts(
+                text, ["trade-in credit", "trade in credit"]),
+            "financingExcerpts": _keyword_excerpts(text, ["0% apr"]),
+        },
     }
 
 
@@ -262,8 +339,9 @@ def parse_samsung_trade_in(trade_html):
               r"Z\s+(?:Fold|Flip)\s*\d+|Note\s*\d+(?:\s*Ultra)?)|"
               r"iPhone\s+\d+(?:\s*(?:Pro Max|Pro|Plus|mini))?|"
               r"Pixel\s+\d+(?:\s*(?:Pro XL|Pro|a))?))")
-    for match in re.finditer(device + r"[^$]{0,60}?up to \$([0-9,]+)",
-                             text, re.I):
+    for match in re.finditer(
+            device + r"[^$]{0,80}?(?:up to )?\$([0-9,]+)(?:\.00)?",
+            text, re.I):
         name = re.sub(r"\s+", " ", match.group(1)).strip()
         if name.lower() in seen:
             continue

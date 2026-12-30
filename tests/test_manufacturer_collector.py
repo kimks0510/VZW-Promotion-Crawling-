@@ -27,7 +27,7 @@ TRADE = """
 CARRIER = "<p>Buy a Phone X and get up to $1200 in bill credits over 36 months.</p>"
 SAMSUNG_BUY = """
 <script type="application/ld+json">
-{"@type":"Product","name":"Galaxy Phone Ultra","offers":
+{"@type":"Product","name":"Galaxy S26 Ultra","offers":
 {"@type":"Offer","price":1299.99}}
 </script>
 <p>Get up to $720 instant trade-in credit when you trade in an eligible
@@ -188,6 +188,39 @@ class UpdateDatasetTest(unittest.TestCase):
             [("2026-12-30", "Apple"), ("2026-12-30", "Samsung")])
         self.assertFalse(dataset["manufacturers"]["Apple"]["stale"])
         self.assertFalse(dataset["manufacturers"]["Samsung"]["stale"])
+
+
+class SamsungParserFixTest(unittest.TestCase):
+    """2026-12-30 first runner collection regressions (synthetic)."""
+
+    def _buy(self, product_name, price, extra=""):
+        return ('<script type="application/ld+json">'
+                '{"@type":"Product","name":"%s",'
+                '"offers":{"lowPrice":%s}}</script>%s'
+                % (product_name, price, extra))
+
+    def test_mismatched_jsonld_product_dropped_not_stored(self):
+        html = self._buy("Galaxy S26 256GB", 849.99)
+        rec = cm.parse_samsung_buy(html, "Galaxy S26+")
+        self.assertEqual(rec["products"], [])
+        self.assertEqual(rec["diagnostics"]["jsonLdProductNames"],
+                         ["Galaxy S26 256GB"])
+
+    def test_matched_product_kept(self):
+        html = self._buy("Galaxy S26 Ultra 256GB", 1399.99)
+        rec = cm.parse_samsung_buy(html, "Galaxy S26 Ultra")
+        self.assertEqual(len(rec["products"]), 1)
+
+    def test_embedded_json_price_and_credit_variants(self):
+        html = ('<script id="__NEXT_DATA__" type="application/json">'
+                '{"model":"Galaxy S26 FE","price":699.99}</script>'
+                '<p>Get $600.00 instant trade-in credit. '
+                'Samsung Financing 0% APR for 36 months.</p>')
+        rec = cm.parse_samsung_buy(html, "Galaxy S26 FE")
+        self.assertEqual(rec["products"][0]["listPriceFrom"], 699.99)
+        self.assertEqual(rec["tradeInCreditUpTo"], 600)
+        self.assertEqual(rec["financing"]["termMonths"], 36)
+        self.assertTrue(rec["diagnostics"]["tradeInExcerpts"])
 
 
 if __name__ == "__main__":
