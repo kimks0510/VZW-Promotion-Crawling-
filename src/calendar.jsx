@@ -321,15 +321,15 @@ const LINE_KO = {
   NEW_PORT: "신규가입 + 번호이동", NEW_NON_PORT: "신규가입 (새 번호)",
   NEW: "신규가입", AAL_PORT: "회선추가 + 번호이동",
   AAL_NON_PORT: "회선추가 (새 번호)", AAL: "회선추가",
-  UPG: "기기변경 (기존 회선 유지)", UPG_NON_HPU: "기기변경",
-  BYOD_PLUS: "쓰던 기기 그대로 가져오기 (BYOD)", PORT_IN: "번호이동",
+  UPG: "기기변경", UPG_NON_HPU: "기기변경",
+  BYOD_PLUS: "BYOD", PORT_IN: "번호이동",
 };
 const CATEGORY_KO = {
-  "T/I": "기기 반납(trade-in) 크레딧",
-  EIP: "기기 할부 할인 크레딧",
-  CRM: "대상 고객 전용 혜택",
-  ETC: "기타 혜택",
-  TIV: "반납 기기 인정 금액 (Trade In)",
+  "T/I": "반납 크레딧",
+  EIP: "할부 할인",
+  CRM: "대상 전용",
+  ETC: "기타",
+  TIV: "반납 인정액",
 };
 const cleanPlanName = (n = "") => n.replace(/\s*\(planId[^)]*\)/g, "").trim();
 
@@ -340,55 +340,51 @@ export function explainOffer(o, country) {
   const add = (label, text) => { if (text) rows.push([label, text]); };
   const creditTxt = o.credit != null ? `최대 ${money(o.credit, 0, cur)}` : null;
   const termTxt = o.termMonths ? `${o.termMonths}개월` : null;
+  const pt = (o.periodText || "").replace(/ · 관측 시작 전부터 진행 중| \(기간 이력 축적 전\)/g, "");
 
   if (r) {
     // Benefit headline from category + recorded credit/monthly/retail.
     const bits = [];
     if (creditTxt) bits.push(`${CATEGORY_KO[o.category] || o.category} ${creditTxt}`);
-    if (termTxt && o.credit != null) bits.push(`${termTxt}에 나눠 월 청구액에서 차감`);
-    if (o.monthly != null) bits.push(`기기값 월 ${money(o.monthly, 2, cur)}`);
-    if (o.retail != null) bits.push(`출고가 ${money(o.retail, 2, cur)} 기준`);
-    add("혜택", bits.length ? `${bits.join(" · ")}이에요.`
-      : o.title ? `${o.title} 혜택이에요.` : null);
+    if (termTxt && o.credit != null) bits.push(`${termTxt} 분할 차감`);
+    if (o.monthly != null) bits.push(`기기 월 ${money(o.monthly, 2, cur)}`);
+    if (o.retail != null) bits.push(`출고가 ${money(o.retail, 2, cur)}`);
+    add("혜택", bits.length ? bits.join(" · ") : o.title);
 
     // Per-plan-tier amounts: the same fact the English terms repeat three
     // times, said once per tier with the plan name and the MRC total.
     const tierLines = (r.planTiers || []).map((t, i) => {
       const e = (o.econ || []).find((x) => x.label === t.label);
       const name = cleanPlanName((t.planNames || [])[0] || t.label);
-      const planBit = e?.planMonthly != null ? ` (요금제 월 ${money(e.planMonthly, 0, cur)})` : "";
+      const planBit = e?.planMonthly != null ? ` ${money(e.planMonthly, 0, cur)}` : "";
       if (t.credit != null) {
         const dev = e?.deviceMonthly ?? t.monthly;
         return `${name} ${t.label}${planBit}: 크레딧 ${money(t.credit, 0, cur)}`
-          + `${dev != null ? ` → 기기 월 ${money(dev, 2, cur)}` : ""}`
-          + `${e?.totalMonthly != null ? `, 요금제까지 합치면 월 ${money(e.totalMonthly, 2, cur)} (MRC)` : ""}`;
+          + `${dev != null ? ` · 기기 ${money(dev, 2, cur)}` : ""}`
+          + `${e?.totalMonthly != null ? ` · MRC ${money(e.totalMonthly, 2, cur)}` : ""}`;
       }
       const state = o.tierLabels?.[i];
-      return `${name} ${t.label}${planBit}: ${state === "미적용"
-        ? "이 요금제에는 이 혜택이 붙지 않아요"
-        : state === "해당 없음" ? "이 혜택과는 무관한 요금제예요"
-        : "공개 페이지에서 금액이 확인되지 않았어요 (미확인)"}`;
+      return `${name} ${t.label}${planBit}: ${state || "미확인"}`;
     });
     if (tierLines.length) add("요금제별", tierLines.join("\n"));
     else {
       // Off-ladder / named-plan offers (Simplicity, segment plans, ETC):
       // name the required plan once, without planId variants.
       const names = [...new Set((r.matchedPlans || []).map((m) => cleanPlanName(m.name)))];
-      if (names.length) add("요금제", `${names.join(", ")} 요금제가 필요해요`
-        + `${(r.matchedPlans || []).some((m) => !m.tier) ? " (High/Mid/Low 사다리 밖 요금제예요)" : ""}.`);
+      if (names.length) add("요금제", names.join(", ")
+        + `${(r.matchedPlans || []).some((m) => !m.tier) ? " (사다리 밖)" : ""}`);
       else if ((r.eligibilityNotes || []).some((n) => /^any plan/i.test(n)))
-        add("요금제", "요금제 제한 없이 적용돼요.");
+        add("요금제", "제한 없음");
     }
     // Plan-price threshold wording (T-Mobile "$95+/mo w/AutoPay", AT&T
     // "starting at $60/mo") translated once, not repeated per tier.
     const notes = r.eligibilityNotes || [];
     const th = notes.join(" ").match(/\$(\d+)\+?\/mo/);
     if (th && tierLines.length)
-      add("요금제 조건", `자동이체(AutoPay) 기준 월 $${th[1]} 이상 요금제에서 적용돼요.`);
+      add("요금제 조건", `AutoPay 월 $${th[1]}+`);
 
     const lines = [...new Set((r.lineActions || []).map((a) => LINE_KO[a]).filter(Boolean))];
-    add("대상", lines.length ? `${lines.join(" · ")} 고객이 대상이에요.`
-      : "신규가입·회선추가·기기변경 중 어디에 해당하는지 공개 페이지에서 확인되지 않았어요 (미확인).");
+    add("대상", lines.length ? lines.join(" · ") : "미확인");
 
     const ti = r.tradeIn || {};
     if (ti.required) {
@@ -401,88 +397,82 @@ export function explainOffer(o, country) {
       const anchors = notes.find((n) => /trade-in device amounts/i.test(n));
       const anchorAmts = anchors && !gens.length
         ? [...anchors.matchAll(/\$[\d,]+/g)].map((m) => m[0]) : [];
-      add("반납 조건", `쓰던 기기를 반납해야 해요.`
-        + `${ti.anyCondition ? " 기기 상태와 상관없이(any condition) 인정돼요." : ""}`
-        + `${gens.length ? ` 반납 기기에 따라 크레딧이 달라져요: ${gens.join(" / ")}.` : ""}`
-        + `${anchorAmts.length ? ` 약관에 반납 기기 가치 기준 금액(${anchorAmts.join(" / ")})이 적혀 있어, 반납 기기 가치가 어느 구간인지에 따라 크레딧이 갈려요.` : ""}`);
+      add("반납", ["필수", ti.anyCondition ? "상태 무관" : null,
+        gens.length ? gens.join(" / ") : null,
+        anchorAmts.length ? `가치 기준 ${anchorAmts.join(" / ")}` : null,
+      ].filter(Boolean).join(" · "));
     } else if (ti.required === false && o.category !== "ETC") {
-      add("반납 조건", "기기 반납 없이 받을 수 있는 혜택이에요.");
+      add("반납", "불필요");
     }
 
     const cautions = [];
     if (r.legacy?.picksRequired)
-      cautions.push(`T-Mix Picks ${r.legacy.picksRequired}개를 이 혜택에 써야 해요 (Picks는 요금제 혜택 쿠폰이에요).`);
+      cautions.push(`Picks ${r.legacy.picksRequired}개 사용`);
     const fees = r.legacy?.fees || {};
     if (fees.deviceConnectionCharge != null)
-      cautions.push(`기기 연결 수수료 ${money(fees.deviceConnectionCharge, 0, cur)}가 별도로 붙어요.`);
+      cautions.push(`연결 수수료 ${money(fees.deviceConnectionCharge, 0, cur)} 별도`);
     if (fees.activationUpgradeFee != null)
-      cautions.push(`개통/기기변경 수수료 ${money(fees.activationUpgradeFee, 0, cur)}가 별도로 붙어요.`);
+      cautions.push(`개통 수수료 ${money(fees.activationUpgradeFee, 0, cur)} 별도`);
     if (notes.some((n) => /only one switch-type discount per line/i.test(n)))
-      cautions.push("회선당 전환 할인은 1개만 적용돼요.");
+      cautions.push("전환 할인 회선당 1개");
     if (notes.some((n) => /headline credit unresolved/i.test(n)))
-      cautions.push("광고 월액에 추가 크레딧이 이미 포함됐는지 약관에서 확정되지 않아, 크레딧 총액은 미확인으로 뒀어요.");
-    add("주의", cautions.join(" "));
+      cautions.push("크레딧 총액 미확인");
+    add("주의", cautions.join(" · "));
 
     add("기간", [
-      termTxt && o.credit != null ? `크레딧은 ${termTxt} 할부 기간에 나눠 적용돼요.` : null,
-      r.endDate ? `사이트에 적힌 종료일은 ${r.endDate}예요.`
-        : o.periodText ? `사이트에 종료일이 없어 매일 수집으로 확인 중이에요 (${o.periodText}).` : null,
-    ].filter(Boolean).join(" "));
+      termTxt && o.credit != null ? `${termTxt} 분할` : null,
+      r.endDate ? `종료 ${r.endDate}` : pt ? `종료일 없음 · ${pt}` : null,
+    ].filter(Boolean).join(" · "));
   } else if (country === "CA" && o.card) {
     const c = o.card, rp = c.returnProgram || {}, keep = c.keepProgram || {};
     const keepMonthly = keep.monthly ?? c.keepMonthly;
     add("혜택", rp.monthly != null
-      ? `${rp.name || "반납형"}으로 ${rp.termMonths || 24}개월 동안 기기값 월 ${money(rp.monthly, 2, cur)}예요.`
-        + `${c.planMonthlyFrom != null ? ` 요금제는 월 ${money(c.planMonthlyFrom, 0, cur)}부터라 합치면 월 ${money(rp.monthly + c.planMonthlyFrom, 2, cur)}부터예요.` : ""}`
-      : keepMonthly != null ? `소유형으로 기기값 월 ${money(keepMonthly, 2, cur)}예요.` : null);
+      ? `${rp.name || "반납형"} ${rp.termMonths || 24}개월 · 기기 월 ${money(rp.monthly, 2, cur)}`
+        + `${c.planMonthlyFrom != null ? ` · 요금제 ${money(c.planMonthlyFrom, 0, cur)}+ · 합계 월 ${money(rp.monthly + c.planMonthlyFrom, 2, cur)}+` : ""}`
+      : keepMonthly != null ? `소유형 · 기기 월 ${money(keepMonthly, 2, cur)}` : null);
     if (rp.monthly != null)
-      add("반납 조건", `반납형이라 기간이 끝나면 기기를 반납하거나, buyout 금액을 내고 내 것으로 가져요.`
-        + `${rp.buyout != null ? ` buyout은 ${money(rp.buyout, 2, cur)}예요.` : " buyout 금액은 공개 페이지에서 확인되지 않았어요 (미확인)."}`);
+      add("반납", `종료 시 반납 또는 buyout ${rp.buyout != null ? money(rp.buyout, 2, cur) : "미확인"}`);
     if (keepMonthly != null && rp.monthly != null)
-      add("소유형", `반납 없이 소유하는 방식은 기기값 월 ${money(keepMonthly, 2, cur)}예요.`);
+      add("소유형", `기기 월 ${money(keepMonthly, 2, cur)}`);
     if (c.upfrontSavings > 0)
-      add("할인", `출고가 대비 upfront savings ${money(c.upfrontSavings, 0, cur)}가 적용된 가격이에요.`);
-    if (o.retail != null) add("출고가", `${money(o.retail, 2, cur)}예요.`);
-    add("기간", `사이트에 종료일이 없어 매일 수집으로 확인 중이에요 (${o.periodText}).`);
+      add("할인", `upfront savings ${money(c.upfrontSavings, 0, cur)}`);
+    if (o.retail != null) add("출고가", money(o.retail, 2, cur));
+    add("기간", `종료일 없음 · ${pt}`);
   } else if (o.channelGroup) {
     const bits = [];
     if (o.upfront != null) bits.push(`일시불 ${money(o.upfront, 2, cur)}`);
     if (o.credit != null) bits.push(`할인 ${money(o.credit, 0, cur)}`);
-    if (o.monthly != null) bits.push(`기기값 월 ${money(o.monthly, 2, cur)}${termTxt ? ` × ${termTxt}` : ""}`);
-    if (o.retail != null) bits.push(`정가 ${money(o.retail, 2, cur)} 기준`);
-    add("혜택", bits.length ? `${bits.join(" · ")}이에요.` : null);
+    if (o.monthly != null) bits.push(`기기 월 ${money(o.monthly, 2, cur)}${termTxt ? ` × ${termTxt}` : ""}`);
+    if (o.retail != null) bits.push(`정가 ${money(o.retail, 2, cur)}`);
+    add("혜택", bits.length ? bits.join(" · ") : null);
     const cond = [];
-    if (o.parentCarrier) cond.push(`${o.parentCarrier} 하위 채널이에요.`);
-    if (o.requiresBroadband) cond.push("같은 회사의 인터넷 가입이 필요해요.");
+    if (o.parentCarrier) cond.push(`${o.parentCarrier} 하위`);
+    if (o.requiresBroadband) cond.push("인터넷 필수");
     const pc = o.planCondition || "";
-    if (/switch|port/i.test(pc)) cond.push("다른 통신사에서 번호이동(전환)해야 해요.");
-    if (/trade-in/i.test(pc)) cond.push("쓰던 기기 반납이 필요해요.");
+    if (/switch|port/i.test(pc)) cond.push("번호이동 필수");
+    if (/trade-in/i.test(pc)) cond.push("반납 필수");
     const prepay = pc.match(/prepay for (\d+) months/i);
-    if (prepay) cond.push(`요금제 ${prepay[1]}개월치를 미리 내야 해요.`);
+    if (prepay) cond.push(`요금제 ${prepay[1]}개월 선납`);
     const planName = pc.match(/on (?:a |our )?([A-Z][A-Za-z ]*?(?:Unlimited|Plan)[A-Za-z ]*?)(?: plan)?(?:\.| when| Find|$)/)
       || pc.match(/of our ([A-Z][A-Za-z ]*?Plan)\b/);
-    if (planName) cond.push(`${planName[1].trim()} 요금제 기준이에요.`);
+    if (planName) cond.push(`${planName[1].trim()} 요금제`);
     const months = pc.match(/(\d+)-month .*?\(\$(\d+)\)/i) || pc.match(/(\d+)-month \$(\d+)/i);
-    if (months) cond.push(`${months[1]}개월 $${months[2]} 요금제를 함께 써야 해요.`);
-    if (!cond.length && pc) cond.push(`조건 원문: ${pc}`);
-    add("조건", cond.join(" "));
-    add("기간", o.statedEndDate
-      ? `사이트에 적힌 종료일은 ${o.statedEndDate}예요.`
-      : `사이트에 종료일이 없어 매일 수집으로 확인 중이에요 (${o.periodText}).`);
+    if (months) cond.push(`${months[1]}개월 $${months[2]} 요금제`);
+    if (!cond.length && pc) cond.push(pc);
+    add("조건", cond.join(" · "));
+    add("기간", o.statedEndDate ? `종료 ${o.statedEndDate}` : `종료일 없음 · ${pt}`);
   } else if (o.category === "TIV") {
-    add("혜택", `${(o.title || "제조사 직판 반납 크레딧").replace(/\s*최대$/, "")}${creditTxt ? ` ${creditTxt}` : ""}예요.`
-      + " 실제 금액은 반납하는 기기 모델과 상태에 따라 달라져요.");
-    add("기간", `매일 수집으로 금액 변화를 확인 중이에요 (${o.periodText}).`);
+    add("혜택", `${(o.title || "제조사 직판 반납 크레딧").replace(/\s*최대$/, "")}${creditTxt ? ` ${creditTxt}` : ""} · 모델/상태별 상이`);
+    add("기간", pt);
   } else {
     // Ended history entities and anything else without a live record.
-    add("혜택", `${CATEGORY_KO[o.category] || o.category}${creditTxt ? ` ${creditTxt}` : ""} 혜택이었어요.`);
-    add("기간", `${o.periodText}. 지금은 수집에서 보이지 않아 종료된 것으로 보고 있어요.`);
+    add("혜택", `${CATEGORY_KO[o.category] || o.category}${creditTxt ? ` ${creditTxt}` : ""}`);
+    add("기간", `${pt} · 종료 관측`);
   }
 
-  const summary = `${o.carrier} ${o.brand} ${o.model} · ${CATEGORY_KO[o.category] || o.category}`
+  const summary = `${o.carrier} ${o.model} · ${o.category}`
     + `${creditTxt ? ` ${creditTxt}` : o.monthly != null ? ` 월 ${money(o.monthly, 2, cur)}` : o.upfront != null ? ` 일시불 ${money(o.upfront, 2, cur)}` : ""}`
-    + `${termTxt && o.credit != null ? ` · ${termTxt} 분할` : ""}`
-    + ` — 아래 캡처와 원문이 이 내용의 근거예요.`;
+    + `${termTxt && o.credit != null ? ` · ${termTxt}` : ""}`;
   return { rows, summary };
 }
 
@@ -503,7 +493,7 @@ export function OfferDetail({ offer: o, country }) {
       {rows.length
         ? <dl className="cal-explain">{rows.map(([label, text], i) =>
             <div key={i}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
-        : <p>설명할 조건이 수집되지 않았어요 (미확인)</p>}
+         : <p>미확인</p>}
     </details>
     <div className="cal-offer-evidence-wrap">
       <p className="cal-evidence-summary">{summary}</p>
