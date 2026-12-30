@@ -1052,3 +1052,96 @@ body,button,input,select,textarea{font-family:"Nanum Gothic","나눔고딕","Mal
 }
 [data-theme="dark"] .cal-summary-card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
 [data-theme="dark"] .cal-summary-card.hero{background:linear-gradient(125deg,rgba(91,108,255,.28),rgba(192,38,211,.22) 60%,rgba(255,255,255,.05))}
+
+/* --- left panel toggle: collapsed rail, expand on toggle --- */
+.cal-shell.panel-closed{grid-template-columns:64px minmax(0,1fr)}
+.cal-shell.panel-open{grid-template-columns:230px minmax(0,1fr)}
+.cal-panel-toggle{
+  width:100%;border:1px solid var(--glass-line);border-radius:999px;
+  background:rgba(255,255,255,.75);padding:8px 6px;font-weight:750;
+  color:var(--ink-2);cursor:pointer;margin-bottom:12px;white-space:nowrap;
+  box-shadow:0 4px 12px rgba(73,88,160,.12);
+}
+.cal-shell.panel-closed .cal-filters{padding:12px 8px}
+.cal-shell.panel-closed .cal-country{flex-direction:column;gap:6px}
+.cal-shell.panel-closed .cal-country button{font-size:11px;padding:7px 2px}
+@media (max-width:760px){
+  .cal-shell.panel-closed,.cal-shell.panel-open{grid-template-columns:1fr}
+}
+
+/* --- plan benefits + offer detail / crawl evidence --- */
+.cal-plan-benefits{display:grid;gap:3px;margin-top:5px;font-size:10.5px;line-height:1.45}
+.cal-plan-benefits em{font-style:normal;color:var(--ink-3)}
+.cal-offer-detail{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px;
+}
+@media (max-width:760px){.cal-offer-detail{grid-template-columns:1fr}}
+.cal-offer-conditions,.cal-offer-evidence{
+  background:rgba(255,255,255,.6);border:1px solid var(--glass-line);
+  border-radius:18px;padding:13px 16px;font-size:11.5px;color:var(--ink-2);
+}
+.cal-offer-conditions h4,.cal-offer-evidence h4{margin:0 0 8px;font-size:12px;color:var(--ink)}
+.cal-offer-conditions ul{margin:0;padding-left:16px;display:grid;gap:4px;line-height:1.5}
+.cal-tier-reasons,.cal-raw-text{
+  white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:10.5px;
+  line-height:1.5;background:rgba(255,255,255,.55);border:1px solid var(--glass-line);
+  border-radius:12px;padding:9px 11px;margin:9px 0 0;max-height:180px;overflow:auto;
+}
+.cal-offer-evidence img{
+  width:100%;max-height:340px;object-fit:contain;object-position:top;
+  border-radius:12px;border:1px solid var(--glass-line);background:#fff;
+}
+.cal-evidence-none{color:var(--ink-3)}
+
+/* --- professional tone: restrained glass, muted palette, tighter panel --- */
+:root{
+  --ink:#17202b;--ink-2:#43536a;--ink-3:#7a8799;
+  --glass:rgba(255,255,255,.78);--glass-strong:rgba(255,255,255,.92);
+  --glass-soft:rgba(255,255,255,.55);--glass-line:rgba(100,116,139,.22);
+  --glass-shadow:0 8px 24px rgba(15,23,42,.08),0 1px 4px rgba(15,23,42,.06);
+  --pill-shadow:0 2px 8px rgba(30,58,95,.22);
+  --grad:linear-gradient(120deg,#1e3a5f,#2c5282);
+  --grad-soft:linear-gradient(120deg,rgba(30,58,95,.08),rgba(44,82,130,.08));
+  --radius:14px;
+}
+body{
+  background:
+    radial-gradient(900px 480px at 10% -10%,rgba(148,178,214,.28),transparent 60%),
+    radial-gradient(820px 520px at 95% -8%,rgba(165,180,203,.24),transparent 62%),
+    linear-gradient(165deg,#eef1f5 0%,#f4f6f8 55%,#eef1f4 100%);
+}
+.topbar{border-radius:14px}
+.primary-nav button.active,.country-toggle button.active,.cal-country button.active,
+.segmented button.active,.carrier-switch button.active,.cal-chip-row button.active{
+  box-shadow:var(--pill-shadow);
+}
+.cal-shell.panel-closed{grid-template-columns:54px minmax(0,1fr)}
+.cal-shell.panel-open{grid-template-columns:188px minmax(0,1fr)}
+.cal-filters{padding:13px}
+.cal-shell.panel-closed .cal-filters{padding:10px 6px}
+.cal-titlebar{
+  background:linear-gradient(120deg,rgba(23,37,58,.94),rgba(38,58,86,.9));
+  padding:11px 16px;
+}
+.cal-summary-card{border-radius:12px;box-shadow:0 4px 14px rgba(15,23,42,.07)}
+.cal-summary-card.hero strong{color:#1e3a5f}
+.cal-bar{
+  border-radius:6px;border-color:rgba(15,23,42,.14);
+  box-shadow:0 1px 4px rgba(15,23,42,.14);
+  font-weight:650;
+}
+.cal-bar:hover{transform:none;box-shadow:0 2px 8px rgba(15,23,42,.2)}
+.cal-bar.selected{box-shadow:0 0 0 2px #2c5282,0 4px 12px rgba(30,58,95,.28)}
+.cat-TI{background:#f3d27a;color:#5c4303}
+.cat-EIP{background:#9fd8bc;color:#14532d}
+.cat-CRM{background:#c4b5e8;color:#37245e}
+.cat-ETC{background:#a9c6e8;color:#1c3555}
+.cat-TIV{background:#e5b7cf;color:#571f3d}
+.cal-week.current{background:#2c5282}
+.cal-today{background:#2c5282;box-shadow:0 0 0 2px rgba(44,82,130,.16)}
+.cal-group-pill{background:#33475f;box-shadow:none}
+.cal-detail-mrc strong{background:none;-webkit-background-clip:initial;color:#1e3a5f}
+.cal-detail-mrc,.cal-detail-tier,.cal-offer-conditions,.cal-offer-evidence{border-radius:12px}
+.cal-row-count{background:rgba(30,58,95,.07);color:#1e3a5f;border-color:rgba(100,116,139,.25)}
+.cal-summary-card.hero{background:linear-gradient(125deg,rgba(30,58,95,.1),rgba(255,255,255,.5))}
+.cal-summary-card.hero strong{background:none;-webkit-background-clip:initial;color:#1e3a5f}

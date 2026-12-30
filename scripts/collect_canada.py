@@ -117,9 +117,22 @@ def parse_bell_cards(page_html):
         plan = re.search(r"rate plan starting at \$([0-9]+(?:\.[0-9]{2})?)/mo",
                          text)
         down = re.search(r"\$\s*([0-9]+(?:\.[0-9]{2})?)\s+down", text)
+        # Full (retail) price and the stated 24-month saving sit in the
+        # same card text: "full price: $ 2,370 NOW SAVE $ 1,682.64 Over
+        # 24 months on SmartPay vs. our device full price ...".
+        full = re.search(
+            r"full price:\s*\$\s*([0-9,]+(?:\s*\.[0-9]{2})?)", text)
+        save = re.search(
+            r"NOW SAVE\s*\$\s*([0-9,]+(?:\s*\.[0-9]{2})?)", text)
         cards.append({
             "country": "CA", "currency": "CAD", "carrier": "Bell",
             "model": re.sub(r"\s+", " ", title.group(1)).strip(),
+            "retail": (float(full.group(1).replace(",", "").replace(" ", ""))
+                       if full else None),
+            "saveOverTerm": (float(save.group(1).replace(",", "")
+                                   .replace(" ", "")) if save else None),
+            "sourceUrl": BELL_URL,
+            "evidenceText": text[:600],
             "downPayment": float(down.group(1)) if down else None,
             "returnProgram": {
                 "name": "Flex Option",

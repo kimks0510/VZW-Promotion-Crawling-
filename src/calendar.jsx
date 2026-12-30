@@ -16,6 +16,7 @@ const LEFT_W = 348; // Act 66 + Seg 54 + Model 158 + Category 70
 const CATEGORIES = ["T/I", "EIP", "CRM", "ETC", "TIV"];
 const US_CARRIERS = ["Verizon", "T-Mobile", "AT&T"];
 const CA_CARRIERS = ["Bell", "Telus", "Rogers"];
+const RAW_BASE = "https://raw.githubusercontent.com/kimks0510/VZW-Promotion-Crawling-/main/public/";
 const LINE_SHORT = {
   NEW_PORT: "NEW Port", NEW_NON_PORT: "NEW Non-Port", NEW: "NEW",
   AAL_PORT: "AAL Port", AAL_NON_PORT: "AAL Non-Port", AAL: "AAL",
@@ -208,6 +209,8 @@ function caOffers(canada) {
         mrcHigh: rp.monthly != null && c.planMonthlyFrom != null
           ? Math.round((rp.monthly + c.planMonthlyFrom) * 100) / 100 : null,
         buyout: rp.buyout ?? null, planFrom: c.planMonthlyFrom ?? null,
+        saveOverTerm: c.saveOverTerm ?? null, sourceUrl: c.sourceUrl || null,
+        evidenceText: c.evidenceText || null, card: c,
       });
     }
   }
@@ -231,11 +234,65 @@ function caOffers(canada) {
 }
 
 function barLabel(o) {
-  const credit = o.credit != null ? money(o.credit, 0, o.currency) : "미확인";
+  // Canada return-type cards state a monthly + buyout, not a bill credit:
+  // show those instead of a misleading credit 미확인.
+  const credit = o.credit != null ? money(o.credit, 0, o.currency)
+    : o.monthly != null ? `${money(o.monthly, 2, o.currency)}/mo${o.buyout != null ? ` · buyout ${money(o.buyout, 0, o.currency)}` : ""}`
+    : "미확인";
   const tiers = o.tierLabels?.some((v) => v !== "해당 없음")
     ? ` H/M/L ${o.tierLabels.join("/")}` : "";
   const mrc = o.mrcHigh != null ? `MRC ${money(o.mrcHigh, 2, o.currency)} · ` : "";
   return `${mrc}${credit} ${o.category} ${o.line}${tiers}`;
+}
+
+
+// Promotion detail + crawl evidence: conditions as collected, the source
+// URL and date, the raw card/terms text excerpt, and the collector's own
+// screenshot of the offer dialog where one was captured (AT&T/T-Mobile
+// detail dialogs are screenshotted every run into public/*-evidence/).
+function evidenceImage(o) {
+  const shot = o.record?.legacy?.detailScreenshot;
+  if (shot) return RAW_BASE + shot.replace(/^\.\//, "");
+  const offerId = o.record?.legacy?.offerId;
+  if (offerId && o.carrier === "AT&T") return `${RAW_BASE}att-evidence/details/${offerId}-expanded.jpg`;
+  if (offerId && o.carrier === "T-Mobile") return `${RAW_BASE}tmobile-evidence/details/${offerId}.jpg`;
+  return null;
+}
+function OfferDetail({ offer: o, country }) {
+  const [imgOk, setImgOk] = useState(true);
+  const r = o.record;
+  const img = evidenceImage(o);
+  const sourceUrl = r?.source?.url || o.sourceUrl;
+  const observed = r?.observedDate || (country === "CA" ? o.periodText : null);
+  const conditions = [
+    ...(r?.eligibilityNotes || []),
+    ...(r?.matchedPlans || []).map((m) => `${m.name} (${m.tier}): ${m.requirement || ""}`),
+    r?.legacy?.plan && !(r?.eligibilityNotes || []).includes(r.legacy.plan) ? r.legacy.plan : null,
+    r?.tradeIn?.required ? `Trade-in 필요${r.tradeIn.anyCondition ? " (any condition)" : ""}` : null,
+    r?.legacy?.picksRequired ? `T-Mix Picks ${r.legacy.picksRequired}개 필요` : null,
+    o.title && country === "CA" ? o.title : null,
+  ].filter(Boolean);
+  const raw = r?.rawText || o.evidenceText;
+  return <div className="cal-offer-detail">
+    <div className="cal-offer-conditions">
+      <h4>프로모션 조건</h4>
+      {conditions.length
+        ? <ul>{[...new Set(conditions)].map((c, i) => <li key={i}>{c}</li>)}</ul>
+        : <p>조건 텍스트 미수집</p>}
+      {o.tierReasons && <pre className="cal-tier-reasons">{o.tierReasons}</pre>}
+    </div>
+    <div className="cal-offer-evidence">
+      <h4>크롤링 증거 {observed && <small>· 수집 {observed}</small>}</h4>
+      {sourceUrl && <p><a href={sourceUrl} target="_blank" rel="noreferrer">출처 원본 페이지 ↗</a>
+        {r?.source?.label && <span> {r.source.label}</span>}</p>}
+      {img && imgOk
+        ? <a href={img} target="_blank" rel="noreferrer">
+            <img src={img} alt="수집 시점 오퍼 상세 캡처" loading="lazy"
+              onError={() => setImgOk(false)} /></a>
+        : <p className="cal-evidence-none">캡처 이미지 없음 — 아래 원본 텍스트가 증거</p>}
+      {raw && <pre className="cal-raw-text">{raw.slice(0, 1200)}</pre>}
+    </div>
+  </div>;
 }
 
 export function CalendarView({ deep, status, catalog, manufacturer, canada, history, country, onCountryChange }) {
@@ -246,6 +303,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
   const [majorOnly, setMajorOnly] = useState(true);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(null);
+  const [panelOpen, setPanelOpen] = useState(false); // left panel: toggle to expand
 
   const allOffers = useMemo(
     () => (country === "CA" ? caOffers(canada) : usOffers(deep, catalog, manufacturer, history)),
@@ -255,7 +313,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
 
   const filtered = allOffers.filter((o) => {
     const q = query.trim().toLowerCase();
-    const major = /s26|z fold8|z flip8|iphone 1[78]|iphone air|iphone duo|pixel 11|razr/i.test(o.model);
+    const major = /s26|z fold8|z flip8|galaxy a\d+|iphone 1[78]|iphone air|iphone duo|pixel 11|razr/i.test(o.model);
     return (!majorOnly || major)
       && (!carriers || carriers.includes(o.carrier))
       && (brand === "All" || (brand === "삼성+애플" ? (o.brand === "Samsung" || o.brand === "Apple") : o.brand === brand))
@@ -348,8 +406,9 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
     };
     const samsungMrc = bestMrc(/galaxy s26 ultra/i);
     const appleMrc = bestMrc(/iphone 18 pro max/i);
-    const maxCredit = [...ongoing.values()].filter((o) => o.credit != null)
-      .sort((a, b) => b.credit - a.credit)[0] || null;
+    const maxCredit = [...ongoing.values()]
+      .filter((o) => o.credit != null || o.saveOverTerm != null)
+      .sort((a, b) => (b.credit ?? b.saveOverTerm) - (a.credit ?? a.saveOverTerm))[0] || null;
     return {
       account: carriers?.length === 1 ? carriers[0] : "전체 어카운트",
       ongoing: ongoing.size, fresh: fresh.size, ended: ended.size,
@@ -373,12 +432,16 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
   if (country === "US" && !deep) return <div className="overview-loading">딥 데이터 로딩 중…</div>;
   if (country === "CA" && !canada) return <div className="overview-loading">캐나다 데이터 로딩 중… (다음 수집 후 표시)</div>;
 
-  return <section className="cal-shell">
+  return <section className={`cal-shell ${panelOpen ? "panel-open" : "panel-closed"}`}>
     <aside className="cal-filters">
+      <button className="cal-panel-toggle" onClick={() => setPanelOpen(!panelOpen)}
+        aria-expanded={panelOpen} title={panelOpen ? "필터 패널 접기" : "필터 패널 펼치기"}>
+        {panelOpen ? "◀ 접기" : "☰ 필터"}</button>
       <div className="cal-country" role="tablist" aria-label="국가">
-        <button className={country === "US" ? "active" : ""} onClick={() => { onCountryChange("US"); setCarriers(["AT&T"]); setSelected(null); }}>🇺🇸 미국</button>
-        <button className={country === "CA" ? "active" : ""} onClick={() => { onCountryChange("CA"); setCarriers(["Bell"]); setSelected(null); }}>🇨🇦 캐나다</button>
+        <button className={country === "US" ? "active" : ""} onClick={() => { onCountryChange("US"); setCarriers(["AT&T"]); setSelected(null); }}>{panelOpen ? "🇺🇸 미국" : "US"}</button>
+        <button className={country === "CA" ? "active" : ""} onClick={() => { onCountryChange("CA"); setCarriers(["Bell"]); setSelected(null); }}>{panelOpen ? "🇨🇦 캐나다" : "CA"}</button>
       </div>
+      {panelOpen && <>
       <h3>FILTERS</h3>
       <p className="cal-filter-label">어카운트 (기본 1개만 표시)</p>
       <div className="cal-chip-row cal-account-row">
@@ -409,10 +472,9 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
       <div className="cal-row-count"><strong>{rows.length}</strong> ROWS · 오퍼 {filtered.length}건</div>
       <div className="cal-legend">
         {CATEGORIES.map((c) => <span key={c}><i className={`cal-swatch cat-${c.replace("/", "")}`} />{c}</span>)}
-        <p>바 = 관측 기간. 사이트에 기간이 안 나와서 매일 수집으로 확인한 기간이며, "관측 시작 전부터 진행 중"은 처음 수집했을 때 이미 있던 오퍼라 실제 시작일은 더 이를 수 있음.</p>
-        <p>H/M/L 칸: 금액 = 그 요금제 적용 크레딧 · 미적용 = 그 요금제에는 이 오퍼가 안 붙음 · 미확인 = 공개 페이지에서 금액이 확인 안 됨 (요금제가 없다는 뜻도, 수집 실패라는 뜻도 아님).</p>
-        <p>MRC = 요금제+기기 월 청구액 (1회선 AutoPay · 세금·수수료 제외). 바의 MRC는 High 티어 기준.</p>
+        <p>바 = 관측 기간 · MRC = 요금제+기기 (High 기준)</p>
       </div>
+      </>}
     </aside>
 
     <div className="cal-main">
@@ -439,8 +501,8 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
         </div>
         <div className="cal-summary-card">
           <small>최대 크레딧 오퍼</small>
-          <strong>{summary.maxCredit ? money(summary.maxCredit.credit, 0, summary.maxCredit.currency) : "미확인"}</strong>
-          <span>{summary.maxCredit ? `${summary.maxCredit.model} · ${summary.maxCredit.category} · ${summary.maxCredit.line}` : "크레딧 금액 미확인 (반납형 월액 기준)"}</span>
+          <strong>{summary.maxCredit ? money(summary.maxCredit.credit ?? summary.maxCredit.saveOverTerm, 0, summary.maxCredit.currency) : "미확인"}</strong>
+          <span>{summary.maxCredit ? `${summary.maxCredit.model} · ${summary.maxCredit.category} · ${summary.maxCredit.line}${summary.maxCredit.credit == null ? " · 24개월 절감" : ""}` : "크레딧 금액 미확인 (반납형 월액 기준)"}</span>
         </div>
         <div className="cal-summary-card">
           <small>진행 중 오퍼</small>
@@ -531,20 +593,28 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
           <div className="cal-detail-mrc">
             <small>{country === "CA" ? "MRC (요금제 하한+반납형 월액, CAD)" : "MRC High (요금제+기기)"}</small>
             <strong>{selected.mrcHigh != null ? `${money(selected.mrcHigh, 2, selected.currency)}/mo` : "미확인"}</strong>
-            <span>크레딧 {money(selected.credit, 0, selected.currency)}
+            <span>{selected.credit != null ? `크레딧 ${money(selected.credit, 0, selected.currency)}` : selected.saveOverTerm != null ? `24개월 절감 ${money(selected.saveOverTerm, 2, selected.currency)}` : "크레딧 해당 없음"}
               {selected.monthly != null ? ` · 기기 ${money(selected.monthly, 2, selected.currency)}/mo` : ""}
+              {selected.buyout != null ? ` · buyout ${money(selected.buyout, 2, selected.currency)}` : ""}
+              {selected.planFrom != null ? ` · 요금제 ${money(selected.planFrom, 0, selected.currency)}+/mo` : ""}
               {selected.retail != null ? ` · 출고가 ${money(selected.retail, 2, selected.currency)}` : ""}
               {selected.termMonths ? ` · ${selected.termMonths}개월` : ""}</span>
           </div>
-          {(selected.econ || []).filter((e) => e.totalMonthly != null || e.creditTotal != null).map((e) =>
+          {(selected.econ || []).map((e) =>
             <div key={e.label} className="cal-detail-tier">
-              <small>{e.label} · {e.planName || "요금제명 미확인"}</small>
+              <small>{e.label} · {e.plan?.name || "요금제명 미확인"}</small>
               <strong>{e.totalMonthly != null ? `MRC ${money(e.totalMonthly, 2)}/mo` : "MRC 미확인"}</strong>
               <span>요금제 {e.planMonthly != null ? money(e.planMonthly) : "미확인"} + 기기 {e.deviceMonthly != null ? money(e.deviceMonthly, 2) : "미확인"}
-                {e.creditTotal != null ? ` · 크레딧 ${money(e.creditTotal)}` : ""}</span>
+                {e.creditTotal != null ? ` · 크레딧 ${money(e.creditTotal)}` : " · 크레딧 미확인"}</span>
+              {e.plan && <span className="cal-plan-benefits">
+                {[e.plan.premiumData, e.plan.hotspot && `핫스팟 ${e.plan.hotspot}`,
+                  e.plan.streaming, e.plan.perks, e.plan.international]
+                  .filter(Boolean).join(" · ")}
+                {e.plan.differentiator && <em>{e.plan.differentiator}</em>}
+              </span>}
             </div>)}
-          {selected.title && <p className="cal-detail-note">{selected.title}</p>}
         </div>
+        <OfferDetail offer={selected} country={country} />
       </div>}
     </div>
   </section>;

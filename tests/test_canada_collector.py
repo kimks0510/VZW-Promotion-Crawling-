@@ -10,6 +10,7 @@ BELL = """
 <p>$ 0 down</p><p>$ 25 24 monthly payments</p>
 <p>Requires an eligible 2-year rate plan starting at $90.00/mo.
 At the end of the 2-year term, pay $960.00 (0% APR) or return your phone.</p>
+<p>full price: $ 2,480 NOW SAVE $ 1,880 .20 Over 24 months on SmartPay</p>
 <h3 class="small-title">iPhone 18 Pro Max</h3>
 <p>$ 0 down</p><p>$ 37 .46 24 monthly payments</p>
 <p>Requires an eligible 2-year rate plan starting at $90.00/mo.
@@ -32,6 +33,11 @@ class CanadaCollectorTest(unittest.TestCase):
         self.assertEqual(ultra["returnProgram"]["termMonths"], 24)
         self.assertEqual(ultra["returnProgram"]["buyout"], 960.0)
         self.assertEqual(cards[1]["returnProgram"]["monthly"], 37.46)
+        # Retail (full price) and stated saving come from the same card.
+        self.assertEqual(ultra["retail"], 2480.0)
+        self.assertEqual(ultra["saveOverTerm"], 1880.20)
+        self.assertTrue(ultra["sourceUrl"].startswith("https://www.bell.ca/"))
+        self.assertIn("full price", ultra["evidenceText"])
 
     def test_apple_ca_trade_in_table(self):
         rows = cc.parse_apple_ca_trade_in(APPLE_CA)

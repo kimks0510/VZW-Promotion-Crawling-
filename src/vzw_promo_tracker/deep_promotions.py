@@ -836,7 +836,8 @@ def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
             "legacy": {**{k: promo.get(k) for k in
                           ("offerId", "mechanic", "plan", "lineAction", "headline",
                            "tiv", "eligibleGenerations", "portIn", "status",
-                           "tierCredits", "retailSource", "siblingOf")},
+                           "tierCredits", "retailSource", "siblingOf",
+                           "detailScreenshot", "detailInitialScreenshot")},
                        "tradeInAnchors": anchors,
                        "tierStatus": {
                            TIER_LABELS[t["tier"]]: (
