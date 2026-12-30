@@ -159,12 +159,133 @@
   "Samsung": {
    "channel": "manufacturer",
    "brand": "Samsung",
-   "probeDate": "2026-12-30",
-   "probeOnly": true,
+   "observedDate": "2026-12-30",
+   "stale": false,
+   "models": [
+    {
+     "model": "Galaxy S26 Ultra",
+     "products": [
+      {
+       "model": "Galaxy S26 Ultra 1TB (Unlocked)",
+       "listPriceFrom": "1649.99",
+       "listPriceTo": null
+      }
+     ],
+     "tradeInCreditUpTo": null,
+     "noTradeInDiscountUpTo": null,
+     "financing": null,
+     "carrierLinkedExcerpts": []
+    },
+    {
+     "model": "Galaxy S26+",
+     "products": [
+      {
+       "model": "Galaxy S26 256GB (Unlocked)",
+       "listPriceFrom": "849.99",
+       "listPriceTo": null
+      }
+     ],
+     "tradeInCreditUpTo": null,
+     "noTradeInDiscountUpTo": null,
+     "financing": null,
+     "carrierLinkedExcerpts": []
+    },
+    {
+     "model": "Galaxy S26",
+     "products": [
+      {
+       "model": "Galaxy S26 256GB (Unlocked)",
+       "listPriceFrom": "849.99",
+       "listPriceTo": null
+      }
+     ],
+     "tradeInCreditUpTo": null,
+     "noTradeInDiscountUpTo": null,
+     "financing": null,
+     "carrierLinkedExcerpts": []
+    },
+    {
+     "model": "Galaxy S26 FE",
+     "products": [
+      {
+       "model": "Galaxy S26 256GB (Unlocked)",
+       "listPriceFrom": "849.99",
+       "listPriceTo": null
+      }
+     ],
+     "tradeInCreditUpTo": null,
+     "noTradeInDiscountUpTo": null,
+     "financing": null,
+     "carrierLinkedExcerpts": []
+    },
+    {
+     "model": "Galaxy Z Fold8",
+     "products": [
+      {
+       "model": "Galaxy Z Fold8 256GB (Unlocked)",
+       "listPriceFrom": "1599.99",
+       "listPriceTo": null
+      }
+     ],
+     "tradeInCreditUpTo": null,
+     "noTradeInDiscountUpTo": null,
+     "financing": null,
+     "carrierLinkedExcerpts": []
+    },
+    {
+     "model": "Galaxy Z Flip8",
+     "products": [
+      {
+       "model": "Galaxy Z Flip8 256GB (Unlocked)",
+       "listPriceFrom": "1199.99",
+       "listPriceTo": null
+      }
+     ],
+     "tradeInCreditUpTo": null,
+     "noTradeInDiscountUpTo": null,
+     "financing": null,
+     "carrierLinkedExcerpts": []
+    }
+   ],
+   "tradeIn": {
+    "perModelTable": [
+     {
+      "device": "Galaxy Z Fold8",
+      "maxCredit": 800,
+      "category": "standalone trade-in"
+     }
+    ],
+    "maxCredit": 800
+   },
    "routes": [
     {
-     "route": "buy",
+     "route": "buy:Galaxy S26 Ultra",
      "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+     "status": 200
+    },
+    {
+     "route": "buy:Galaxy S26+",
+     "url": "https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/",
+     "status": 200
+    },
+    {
+     "route": "buy:Galaxy S26",
+     "url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/",
+     "status": 200
+    },
+    {
+     "route": "buy:Galaxy S26 FE",
+     "url": "https://www.samsung.com/us/smartphones/galaxy-s26-fe/buy/",
+     "status": 200
+    },
+    {
+     "route": "buy:Galaxy Z Fold8",
+     "url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
+     "status": 200
+    },
+    {
+     "route": "buy:Galaxy Z Flip8",
+     "url": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/",
      "status": 200
     },
     {
@@ -173,7 +294,20 @@
      "status": 200
     }
    ],
-   "note": "Status-only egress probe; no body collected. 200 here means a real Samsung collector can be built."
+   "source": {
+    "type": "public_page",
+    "urls": {
+     "buy": {
+      "Galaxy S26 Ultra": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+      "Galaxy S26+": "https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/",
+      "Galaxy S26": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/",
+      "Galaxy S26 FE": "https://www.samsung.com/us/smartphones/galaxy-s26-fe/buy/",
+      "Galaxy Z Fold8": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
+      "Galaxy Z Flip8": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/"
+     },
+     "tradeIn": "https://www.samsung.com/us/trade-in/"
+    }
+   }
   }
  },
  "tradeInHistory": [
@@ -280,6 +414,17 @@
      "device": "OnePlus 13",
      "maxCredit": 250,
      "category": null
+    }
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "brand": "Samsung",
+   "perModelTable": [
+    {
+     "device": "Galaxy Z Fold8",
+     "maxCredit": 800,
+     "category": "standalone trade-in"
     }
    ]
   }
