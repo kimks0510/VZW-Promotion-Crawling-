@@ -159,7 +159,8 @@ def clean_model_name(value: str) -> str:
     return model.strip(" .-")
 
 
-def parse_card_text(text: str, brand: str, source: str) -> dict | None:
+def parse_card_text(text: str, brand: str, source: str,
+                    known_model: str | None = None) -> dict | None:
     text = clean(text)
     model_matches = list(MODEL_PATTERN.finditer(text))
     price_match = re.search(
@@ -186,6 +187,7 @@ def parse_card_text(text: str, brand: str, source: str) -> dict | None:
         model = clean_model_name(model_matches[-1].group(1))
         monthly = float(plain.group(1).replace(",", ""))
         regular = round(float(retail_match.group(1).replace(",", "")) / 36, 4)
+    model = known_model or model
     if not model:
         return None
     retail = round(regular * 36, 2)
@@ -331,7 +333,7 @@ def parse_pdp_offer(raw_html: str, brand: str, source: str,
         text, re.I)
     was_now = re.search(
         r"(?:Price was|Was) \$([0-9,]+(?:\.[0-9]{2})?) per month\.?\s*\.?\s*"
-        r"(?:now|Now) (?:undefined )?(?:As low as )?\$([0-9,]+(?:\.[0-9]{2})?)\.? per month",
+        r"(?:As low as\.?\s*)?(?:now|Now) (?:undefined )?(?:As low as )?\$([0-9,]+(?:\.[0-9]{2})?)\.? per month",
         text, re.I)
     get_for = re.search(
         r"Get (?:the new )?(?:Samsung |Apple |Google |Motorola )?"
@@ -357,7 +359,9 @@ def parse_pdp_offer(raw_html: str, brand: str, source: str,
     # grid records share id/credit/tier shape exactly.
     card = (f"{brand} {model} Price was ${regular} per month, now "
             f"${monthly} per month. {segment} See offer details")
-    offer = parse_card_text(card, brand, source)
+    # The page names its model; the text window around the price can cut
+    # the next mention short ("iPhone A|ir"), so never re-guess it here.
+    offer = parse_card_text(card, brand, source, known_model=model)
     if not offer:
         return None
     if retail_match:

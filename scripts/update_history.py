@@ -135,7 +135,6 @@ def main() -> None:
     run_manufacturer_direct()
     run_canada()
     run_channels()
-    run_deep_promotions()
 
 
 def run_plan_catalog() -> None:
@@ -192,25 +191,6 @@ def run_channels() -> None:
         print(f"Channels check exited {result.returncode}")
     except Exception as exc:
         print(f"Channels check FAILED to run ({exc}); continuing.")
-
-
-def run_deep_promotions() -> None:
-    """Run full-depth promotion collection (PR #3) from this step.
-
-    The scheduled workflow already invokes this script after all three
-    collectors, so hooking here needs no workflow-file edit (the GitHub
-    App gets 403 writing .github/workflows/*). Deep outputs mirror into
-    public/downloads/deep-promotions/, which the existing commit step
-    already adds. Failure-isolated: never kills the job. Remove this
-    hook once the workflow diff in PR #3 is applied manually.
-    """
-    script = ROOT / "scripts" / "collect_deep_promotions.py"
-    try:
-        result = subprocess.run(
-            [sys.executable, str(script)], timeout=600, check=False)
-        print(f"Deep promotions collection exited {result.returncode}")
-    except Exception as exc:  # keep the workflow job alive
-        print(f"Deep promotions collection FAILED to run ({exc}); continuing.")
 
 
 if __name__ == "__main__":
