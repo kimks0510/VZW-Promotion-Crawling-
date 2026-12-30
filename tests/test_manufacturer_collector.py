@@ -25,6 +25,23 @@ TRADE = """
 </table>
 """
 CARRIER = "<p>Buy a Phone X and get up to $1200 in bill credits over 36 months.</p>"
+SAMSUNG_BUY = """
+<script type="application/ld+json">
+{"@type":"Product","name":"Galaxy Phone Ultra","offers":
+{"@type":"Offer","price":1299.99}}
+</script>
+<p>Get up to $720 instant trade-in credit when you trade in an eligible
+device.</p>
+<p>Or get $350 off with no trade-in required.</p>
+<p>Samsung Financing: 0% APR for 36 months on approved credit.</p>
+<p>Activate on Verizon and get up to $1000 in bill credits from the
+carrier.</p>
+"""
+SAMSUNG_TRADE = """
+<p>Galaxy S25 Ultra — get up to $560 on a prepaid card.</p>
+<p>iPhone 16 Pro Max: up to $500.</p>
+<p>Pixel 9 Pro up to $265.</p>
+"""
 
 
 class ParseTest(unittest.TestCase):
@@ -71,13 +88,54 @@ class CollectTest(unittest.TestCase):
                                   sleep=lambda _: None)
         self.assertIsNone(record)
 
-    def test_samsung_probe_records_status_only(self):
-        probe = cm.probe_samsung("2026-12-30",
-                                 fetcher=lambda url: (403, "<html>blocked</html>"),
-                                 sleep=lambda _: None)
-        self.assertTrue(probe["probeOnly"])
-        self.assertEqual([r["status"] for r in probe["routes"]], [403, 403])
-        self.assertNotIn("blocked", str(probe))
+    def test_parse_samsung_buy(self):
+        parsed = cm.parse_samsung_buy(SAMSUNG_BUY, "Galaxy S26 Ultra")
+        self.assertEqual(parsed["products"][0]["listPriceFrom"], 1299.99)
+        self.assertEqual(parsed["tradeInCreditUpTo"], 720)
+        self.assertEqual(parsed["noTradeInDiscountUpTo"], 350)
+        self.assertEqual(parsed["financing"]["termMonths"], 36)
+        self.assertEqual(len(parsed["carrierLinkedExcerpts"]), 1)
+
+    def test_parse_samsung_trade_in_proximity(self):
+        rows = cm.parse_samsung_trade_in(SAMSUNG_TRADE)
+        self.assertEqual([(r["device"], r["maxCredit"]) for r in rows],
+                         [("Galaxy S25 Ultra", 560),
+                          ("iPhone 16 Pro Max", 500),
+                          ("Pixel 9 Pro", 265)])
+
+    def test_collect_samsung_uses_injected_fetcher(self):
+        calls = []
+
+        def fake_fetch(url):
+            calls.append(url)
+            return 200, SAMSUNG_TRADE if url == cm.SAMSUNG_TRADE_IN_URL \
+                else SAMSUNG_BUY
+
+        record = cm.collect_samsung("2026-12-30", fetcher=fake_fetch,
+                                    sleep=lambda _: None)
+        self.assertEqual(len(calls), len(cm.SAMSUNG_BUY_ROUTES) + 1)
+        self.assertEqual(record["brand"], "Samsung")
+        self.assertFalse(record["stale"])
+        self.assertEqual(record["tradeIn"]["maxCredit"], 720)
+        self.assertEqual(
+            len([r for r in record["tradeIn"]["perModelTable"]
+                 if r["category"] == "instant trade-in credit"]),
+            len(cm.SAMSUNG_BUY_ROUTES))
+
+    def test_collect_samsung_blocked_returns_none(self):
+        record = cm.collect_samsung("2026-12-30",
+                                    fetcher=lambda url: (403, ""),
+                                    sleep=lambda _: None)
+        self.assertIsNone(record)
+
+    def test_collect_samsung_unparseable_returns_none(self):
+        # 200 but layout changed beyond recognition: preserve, don't
+        # overwrite with empties.
+        record = cm.collect_samsung(
+            "2026-12-30",
+            fetcher=lambda url: (200, "<html><body>hello</body></html>"),
+            sleep=lambda _: None)
+        self.assertIsNone(record)
 
 
 class UpdateDatasetTest(unittest.TestCase):
@@ -88,25 +146,48 @@ class UpdateDatasetTest(unittest.TestCase):
                                                "maxCredit": 700}],
                             "maxCredit": 700}}
 
+    def _samsung(self, date="2026-12-29"):
+        return {"channel": "manufacturer", "brand": "Samsung",
+                "observedDate": date, "stale": False, "models": [],
+                "tradeIn": {"perModelTable": [{"device": "toward Galaxy S26 Ultra",
+                                               "maxCredit": 720}],
+                            "maxCredit": 720}}
+
     def test_failure_preserves_previous_with_own_date(self):
-        previous = {"meta": {}, "manufacturers": {"Apple": self._apple()},
+        previous = {"meta": {},
+                    "manufacturers": {"Apple": self._apple(),
+                                      "Samsung": self._samsung()},
                     "tradeInHistory": [{"date": "2026-12-29", "brand": "Apple",
                                         "perModelTable": []}]}
-        probe = {"brand": "Samsung", "probeDate": "2026-12-30", "routes": []}
-        dataset = cm.update_dataset(previous, None, probe, "2026-12-30")
-        apple = dataset["manufacturers"]["Apple"]
-        self.assertTrue(apple["stale"])
-        self.assertEqual(apple["observedDate"], "2026-12-29")
+        dataset = cm.update_dataset(previous, None, None, "2026-12-30")
+        for brand in ("Apple", "Samsung"):
+            section = dataset["manufacturers"][brand]
+            self.assertTrue(section["stale"])
+            self.assertEqual(section["observedDate"], "2026-12-29")
         self.assertEqual(len(dataset["tradeInHistory"]), 1)
 
-    def test_success_appends_history_once_per_date(self):
-        probe = {"brand": "Samsung", "probeDate": "2026-12-30", "routes": []}
-        dataset = cm.update_dataset(None, self._apple("2026-12-30"), probe,
-                                    "2026-12-30")
-        dataset = cm.update_dataset(dataset, self._apple("2026-12-30"), probe,
-                                    "2026-12-30")
-        self.assertEqual(len(dataset["tradeInHistory"]), 1)
+    def test_probe_only_previous_becomes_stale_placeholder(self):
+        previous = {"meta": {},
+                    "manufacturers": {"Samsung": {"brand": "Samsung",
+                                                  "probeOnly": True,
+                                                  "routes": []}},
+                    "tradeInHistory": []}
+        dataset = cm.update_dataset(previous, None, None, "2026-12-30")
+        samsung = dataset["manufacturers"]["Samsung"]
+        self.assertTrue(samsung["stale"])
+        self.assertIsNone(samsung["observedDate"])
+
+    def test_success_appends_history_once_per_date_and_brand(self):
+        dataset = cm.update_dataset(None, self._apple("2026-12-30"),
+                                    self._samsung("2026-12-30"), "2026-12-30")
+        dataset = cm.update_dataset(dataset, self._apple("2026-12-30"),
+                                    self._samsung("2026-12-30"), "2026-12-30")
+        # Apple and Samsung rows for the same date coexist, no dupes.
+        self.assertEqual(
+            [(h["date"], h["brand"]) for h in dataset["tradeInHistory"]],
+            [("2026-12-30", "Apple"), ("2026-12-30", "Samsung")])
         self.assertFalse(dataset["manufacturers"]["Apple"]["stale"])
+        self.assertFalse(dataset["manufacturers"]["Samsung"]["stale"])
 
 
 if __name__ == "__main__":

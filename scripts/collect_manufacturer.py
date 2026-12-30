@@ -1,4 +1,4 @@
-"""Daily manufacturer direct-channel check: Apple collection + Samsung probe.
+"""Daily manufacturer direct-channel collection: Apple + Samsung.
 
 Apple (apple.com) public pages are collected: buy page JSON-LD product
 prices, Trade In per-model value table (kept as a dated history so TIV
@@ -6,12 +6,21 @@ becomes a time series), financing note, and carrier-offers footnote
 excerpts for cross-checking carrier collection. Three GETs per day.
 
 Samsung (samsung.com/us) returned 403 from the Muse VM egress in the
-2026-12-30 prototype. This collector only probes the runner egress:
-one GET per route, status code recorded, body never parsed, no bypass.
-If the probe starts returning 200, a real Samsung collector can follow.
+2026-12-30 prototype, but the PR #24 status-only probe confirmed the
+GitHub runner egress gets 200 on buy and trade-in routes, so Samsung
+is now collected the same way: per-model buy pages (JSON-LD offers,
+headline instant trade-in credit, no-trade-in discount, financing and
+carrier-linked excerpts) plus the standalone trade-in page values,
+kept as a dated history next to Apple's. The Samsung parser is
+defensive multi-strategy (JSON-LD, tables, headline regexes) because
+it could not be live-verified from the VM; a parse that yields no
+products and no trade-in values returns None and the previous section
+is preserved stale instead of being overwritten with empties. Route
+statuses and raw excerpts are recorded so the first runner collection
+can be audited against the page text.
 
 Failure isolation mirrors collect_forward_programs.py: mirror-first
-read, previous Apple section preserved with stale=true on block/layout
+read, previous section preserved with stale=true on block/layout
 change (its own observedDate kept, never re-stamped), both copies
 self-staged so the workflow commit step picks them up (the GitHub App
 cannot write .github/workflows/*). Wired via update_history.py hook.
@@ -40,10 +49,19 @@ APPLE_ROUTES = {
     "tradeIn": "https://www.apple.com/shop/trade-in",
     "carrierOffers": "https://www.apple.com/shop/buy-iphone/carrier-offers",
 }
-SAMSUNG_PROBE_ROUTES = {
-    "buy": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
-    "tradeIn": "https://www.samsung.com/us/trade-in/",
+SAMSUNG_BUY_ROUTES = {
+    "Galaxy S26 Ultra":
+        "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+    "Galaxy S26+": "https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/",
+    "Galaxy S26": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/",
+    "Galaxy S26 FE":
+        "https://www.samsung.com/us/smartphones/galaxy-s26-fe/buy/",
+    "Galaxy Z Fold8":
+        "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
+    "Galaxy Z Flip8":
+        "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/",
 }
+SAMSUNG_TRADE_IN_URL = "https://www.samsung.com/us/trade-in/"
 SPACING_SECONDS = 2.0
 
 
@@ -84,7 +102,7 @@ def parse_products(buy_html):
         low = high = None
         for offer in offers:
             if isinstance(offer, dict):
-                low = offer.get("lowPrice", low)
+                low = offer.get("lowPrice", offer.get("price", low))
                 high = offer.get("highPrice", high)
         if payload.get("name") and low is not None:
             products.append({"model": payload["name"], "listPriceFrom": low,
@@ -172,39 +190,168 @@ def collect_apple(date, fetcher=fetch, sleep=time.sleep):
     }
 
 
-def probe_samsung(date, fetcher=fetch, sleep=time.sleep):
-    """Status-only probe of runner egress. Body is never parsed."""
+def _amounts(pattern, text):
+    return [int(a.replace(",", "")) for a in re.findall(pattern, text, re.I)]
+
+
+def parse_samsung_buy(buy_html, model):
+    """One Samsung buy page: JSON-LD price, headline trade-in credit,
+    no-trade-in discount, financing and carrier-linked excerpts.
+
+    Headline wording seen in public offer terms (2026-12): "up to $720
+    instant trade-in credit", "$350 off" without trade-in, Samsung
+    Financing 0% APR installments. Every field is optional; raw
+    excerpts are kept so the first runner collection can be audited.
+    """
+    text = _text(buy_html)
+    products = parse_products(buy_html)
+    trade_credits = _amounts(
+        r"up to \$([0-9,]+)(?:\s+instant)?\s+trade[- ]?in credit", text)
+    trade_credits += _amounts(
+        r"get (?:up to )?\$([0-9,]+) off[^.]{0,80}trade[- ]?in", text)
+    no_trade = _amounts(
+        r"(?:up to )?\$([0-9,]+) off[^.]{0,60}(?:no trade[- ]?in|without "
+        r"(?:a )?trade[- ]?in)", text)
+    no_trade += _amounts(
+        r"no trade[- ]?in[^.]{0,60}(?:up to )?\$([0-9,]+)(?:\s+off|\s+"
+        r"(?:instant )?samsung credit)", text)
+    financing = None
+    if "0% APR" in text:
+        term = re.search(r"(\d{2})\s*(?:monthly payments|months|mo\.)[^.]{0,40}"
+                         r"0% APR|0% APR[^.]{0,40}(\d{2})\s*(?:monthly|months)",
+                         text, re.I)
+        months = None
+        if term:
+            months = int(term.group(1) or term.group(2))
+        financing = {"aprNote": "Samsung Financing 0% APR",
+                     "termMonths": months}
+    carrier_excerpts = []
+    for match in re.finditer(
+            r"[^.]*(?:Verizon|AT&T|T-Mobile)[^.]*"
+            r"(?:bill credits?|carrier)[^.]*\.", text, re.I):
+        excerpt = match.group(0).strip()
+        if excerpt not in carrier_excerpts:
+            carrier_excerpts.append(excerpt[:600])
+        if len(carrier_excerpts) >= 6:
+            break
+    return {
+        "model": model,
+        "products": products,
+        "tradeInCreditUpTo": max(trade_credits) if trade_credits else None,
+        "noTradeInDiscountUpTo": max(no_trade) if no_trade else None,
+        "financing": financing,
+        "carrierLinkedExcerpts": carrier_excerpts,
+    }
+
+
+def parse_samsung_trade_in(trade_html):
+    """Standalone trade-in page: per-device 'up to $X' values.
+
+    Tries the Apple-style table parse first, then device-name/amount
+    proximity in page text (Galaxy/iPhone/Pixel model followed within
+    a short window by an up-to amount). Returns [] when neither works,
+    which the caller treats as parse failure, not as zero values.
+    """
+    rows = parse_trade_in_table(trade_html)
+    if rows:
+        return rows
+    text = _text(trade_html)
+    rows = []
+    seen = set()
+    device = (r"((?:Galaxy\s+(?:S\d{2}(?:\s*(?:Ultra|\+|FE))?|"
+              r"Z\s+(?:Fold|Flip)\s*\d+|Note\s*\d+(?:\s*Ultra)?)|"
+              r"iPhone\s+\d+(?:\s*(?:Pro Max|Pro|Plus|mini))?|"
+              r"Pixel\s+\d+(?:\s*(?:Pro XL|Pro|a))?))")
+    for match in re.finditer(device + r"[^$]{0,60}?up to \$([0-9,]+)",
+                             text, re.I):
+        name = re.sub(r"\s+", " ", match.group(1)).strip()
+        if name.lower() in seen:
+            continue
+        seen.add(name.lower())
+        rows.append({"device": name,
+                     "maxCredit": int(match.group(2).replace(",", "")),
+                     "category": "standalone trade-in"})
+    return rows
+
+
+def collect_samsung(date, fetcher=fetch, sleep=time.sleep):
+    """Returns the Samsung manufacturer record, or None if unusable.
+
+    One GET per buy route plus the trade-in page. A record needs at
+    least one parsed product price or trade-in value; route statuses
+    are recorded either way by the caller via the returned record or
+    the preserved previous section.
+    """
     routes = []
-    for name, url in SAMSUNG_PROBE_ROUTES.items():
-        status, _body = fetcher(url)
-        print(f"Samsung probe {name}: HTTP {status}")
-        routes.append({"route": name, "url": url, "status": status})
+    models = []
+    for model, url in SAMSUNG_BUY_ROUTES.items():
+        status, body = fetcher(url)
+        print(f"Samsung buy {model}: HTTP {status} bytes {len(body)}")
+        routes.append({"route": f"buy:{model}", "url": url, "status": status})
+        if status == 200 and body:
+            models.append(parse_samsung_buy(body, model))
         sleep(SPACING_SECONDS)
-    return {"channel": "manufacturer", "brand": "Samsung",
-            "probeDate": date, "probeOnly": True, "routes": routes,
-            "note": "Status-only egress probe; no body collected. "
-                    "200 here means a real Samsung collector can be built."}
+    status, body = fetcher(SAMSUNG_TRADE_IN_URL)
+    print(f"Samsung tradeIn: HTTP {status} bytes {len(body)}")
+    routes.append({"route": "tradeIn", "url": SAMSUNG_TRADE_IN_URL,
+                   "status": status})
+    sleep(SPACING_SECONDS)
+    standalone = parse_samsung_trade_in(body) if status == 200 and body else []
+    # TIV time series rows: headline credit toward each new model,
+    # plus standalone per-old-device values when the page yields them.
+    table = [{"device": f"toward {m['model']}",
+              "maxCredit": m["tradeInCreditUpTo"],
+              "category": "instant trade-in credit"}
+             for m in models if m["tradeInCreditUpTo"] is not None]
+    table += standalone
+    has_price = any(m["products"] for m in models)
+    if not has_price and not table:
+        return None
+    return {
+        "channel": "manufacturer",
+        "brand": "Samsung",
+        "observedDate": date,
+        "stale": False,
+        "models": models,
+        "tradeIn": {"perModelTable": table,
+                    "maxCredit": max((r["maxCredit"] for r in table),
+                                     default=None)},
+        "routes": routes,
+        "source": {"type": "public_page",
+                   "urls": {"buy": SAMSUNG_BUY_ROUTES,
+                            "tradeIn": SAMSUNG_TRADE_IN_URL}},
+    }
 
 
-def update_dataset(previous, apple_record, samsung_probe, date):
-    dataset = previous or {"meta": {}, "manufacturers": {}, "tradeInHistory": []}
+def _apply_record(dataset, brand, record, date):
     manufacturers = dataset.setdefault("manufacturers", {})
-    if apple_record is not None:
-        manufacturers["Apple"] = apple_record
+    if record is not None:
+        manufacturers[brand] = record
+        # One history row per (date, brand): Apple and Samsung share
+        # the tradeInHistory list and must not wipe each other.
         history = [h for h in dataset.get("tradeInHistory", [])
-                   if h.get("date") != date]
-        history.append({"date": date, "brand": "Apple",
-                        "perModelTable": apple_record["tradeIn"]["perModelTable"]})
-        history.sort(key=lambda h: h["date"])
+                   if not (h.get("date") == date and h.get("brand") == brand)]
+        history.append({"date": date, "brand": brand,
+                        "perModelTable": record["tradeIn"]["perModelTable"]})
+        history.sort(key=lambda h: (h["date"], h["brand"]))
         dataset["tradeInHistory"] = history
-    elif "Apple" in manufacturers:
+    elif brand in manufacturers and not manufacturers[brand].get("probeOnly"):
         # Preserve the previous section with its own observedDate.
-        manufacturers["Apple"]["stale"] = True
+        manufacturers[brand]["stale"] = True
     else:
-        manufacturers["Apple"] = {"channel": "manufacturer", "brand": "Apple",
-                                  "observedDate": None, "stale": True,
-                                  "products": [], "tradeIn": {"perModelTable": []}}
-    manufacturers["Samsung"] = samsung_probe
+        # No real previous section (missing, or only the old Samsung
+        # status probe): keep an explicit stale placeholder, never a
+        # fresh date on empty data.
+        manufacturers[brand] = {"channel": "manufacturer", "brand": brand,
+                                "observedDate": None, "stale": True,
+                                "products": [],
+                                "tradeIn": {"perModelTable": []}}
+
+
+def update_dataset(previous, apple_record, samsung_record, date):
+    dataset = previous or {"meta": {}, "manufacturers": {}, "tradeInHistory": []}
+    _apply_record(dataset, "Apple", apple_record, date)
+    _apply_record(dataset, "Samsung", samsung_record, date)
     dataset.setdefault("meta", {})["lastCheckedDate"] = date
     return dataset
 
@@ -239,13 +386,11 @@ def main():
         print(f"Apple collection FAILED ({exc}); preserving previous")
         apple_record = None
     try:
-        samsung_probe = probe_samsung(date)
+        samsung_record = collect_samsung(date)
     except Exception as exc:
-        print(f"Samsung probe FAILED ({exc})")
-        samsung_probe = {"channel": "manufacturer", "brand": "Samsung",
-                         "probeDate": date, "probeOnly": True, "routes": [],
-                         "error": repr(exc)}
-    dataset = update_dataset(previous, apple_record, samsung_probe, date)
+        print(f"Samsung collection FAILED ({exc}); preserving previous")
+        samsung_record = None
+    dataset = update_dataset(previous, apple_record, samsung_record, date)
     DATA.mkdir(parents=True, exist_ok=True)
     DATASET.write_text(json.dumps(dataset, ensure_ascii=False, indent=1),
                        encoding="utf-8")
@@ -253,10 +398,13 @@ def main():
     shutil.copyfile(DATASET, MIRROR / "manufacturer-direct.json")
     stage_for_workflow_commit()
     apple = dataset["manufacturers"]["Apple"]
+    samsung = dataset["manufacturers"]["Samsung"]
     print(f"manufacturer direct checked {date}; Apple stale={apple.get('stale')} "
           f"products={len(apple.get('products', []))} "
           f"tradeInRows={len(apple['tradeIn']['perModelTable'])}; "
-          f"Samsung probe={[r['status'] for r in samsung_probe['routes']]}")
+          f"Samsung stale={samsung.get('stale')} "
+          f"models={len(samsung.get('models', []))} "
+          f"tradeInRows={len(samsung['tradeIn']['perModelTable'])}")
     return 0
 
 
