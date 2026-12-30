@@ -1028,3 +1028,27 @@ body,button,input,select,textarea{font-family:"Nanum Gothic","나눔고딕","Mal
 .cal-timeline{background-image:
   repeating-linear-gradient(to right,transparent 0,transparent 125px,rgba(120,135,190,.35) 125px,rgba(120,135,190,.35) 126px),
   repeating-linear-gradient(to right,transparent 0,transparent 17px,rgba(140,155,205,.13) 17px,rgba(140,155,205,.13) 18px)}
+
+/* --- executive summary cards (replaces weekly metric strip) --- */
+.cal-summary{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;
+  padding:12px 14px 4px;
+}
+.cal-summary-card{
+  border-radius:22px;padding:13px 16px;
+  background:rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 10px 26px rgba(73,88,160,.14),inset 0 1px 0 rgba(255,255,255,.9);
+  display:flex;flex-direction:column;gap:3px;min-width:0;
+}
+.cal-summary-card small{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--ink-3);text-transform:uppercase}
+.cal-summary-card strong{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.cal-summary-card span{font-size:11px;color:var(--ink-2);line-height:1.45}
+.cal-summary-card.hero{background:linear-gradient(125deg,rgba(91,108,255,.2),rgba(192,38,211,.16) 60%,rgba(255,255,255,.45))}
+.cal-summary-card.hero strong{
+  background:linear-gradient(100deg,#4c3fd6,#c026d3);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+[data-theme="dark"] .cal-summary-card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+[data-theme="dark"] .cal-summary-card.hero{background:linear-gradient(125deg,rgba(91,108,255,.28),rgba(192,38,211,.22) 60%,rgba(255,255,255,.05))}

@@ -162,7 +162,7 @@ function caOffers(canada) {
   const observed = parseDate(canada?.observedDate);
   const push = (o) => offers.push({
     monthly: null, retail: null, tierCredits: [null, null, null], mrcHigh: null, econ: [],
-    first: observed, last: observed, status: "ongoing", seeded: false,
+    first: observed, last: observed, status: "ongoing", seeded: true, // first-observation baseline: never counted as new
     periodText: `${canada?.observedDate || "미확인"} 단일 관측 (기간 이력 축적 전)`,
     termMonths: 24, currency: "CAD", record: null, ...o,
   });
@@ -174,7 +174,7 @@ function caOffers(canada) {
       push({
         id: `ca-${carrier}-${c.model}`, carrier, brand: brandOfModel(c.model),
         model: cleanModel(c.model, brandOfModel(c.model)), category: "EIP",
-        credit: c.saveAndReturnCredit ?? c.credit ?? null,
+        credit: c.saveAndReturnCredit ?? rp.credit ?? c.credit ?? null,
         monthly: rp.monthly ?? c.keepMonthly ?? c.monthly ?? null,
         retail: c.retail ?? c.fullPrice ?? null,
         line: rp.monthly != null ? (rp.name || "반납형") : "소유형",
@@ -218,7 +218,7 @@ function barLabel(o) {
 
 export function CalendarView({ deep, status, catalog, manufacturer, canada, history, country, onCountryChange }) {
   const [carriers, setCarriers] = useState(() => [country === "CA" ? "Bell" : "AT&T"]); // default: one account only (AT&T first), null = all
-  const [brand, setBrand] = useState("Samsung");
+  const [brand, setBrand] = useState("Apple"); // default: AT&T account, Apple brand in view
   const [category, setCategory] = useState("All");
   const [statusFilter, setStatusFilter] = useState("ongoing");
   const [majorOnly, setMajorOnly] = useState(true);
@@ -304,21 +304,37 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
     return list;
   }, [filtered, allOffers, start, today]);
 
-  // Weekly metric strip: active offers per week from observed periods.
-  const metricRows = useMemo(() => {
-    const defs = country === "CA"
-      ? CA_CARRIERS.map((c) => ({ label: `${c} 카드`, test: (o) => o.carrier === c }))
-        .concat([{ label: "제조사 TIV 행", test: (o) => o.category === "TIV" }])
-      : US_CARRIERS.map((c) => ({ label: `${c} 오퍼`, test: (o) => o.carrier === c && o.category !== "TIV" }))
-        .concat([{ label: "Samsung 오퍼", test: (o) => o.brand === "Samsung" && o.category !== "TIV" },
-                 { label: "Apple 오퍼", test: (o) => o.brand === "Apple" && o.category !== "TIV" },
-                 { label: "제조사 TIV 행", test: (o) => o.category === "TIV" }]);
-    return defs.map((d) => ({
-      label: d.label,
-      cells: weeks.map((w) => allOffers.filter((o) => d.test(o)
-        && o.first != null && o.first < w + 7 * DAY && (o.last ?? o.first) >= w).length),
-    }));
-  }, [allOffers, weeks, country]);
+  // Executive summary cards for the selected account. Counts are promotion
+  // entities (by-model expansion deduplicated), never model-expanded rows.
+  const summary = useMemo(() => {
+    const inAccount = (o) => !carriers || carriers.includes(o.carrier);
+    const entityKey = (o) => o.id.split("::")[0];
+    const ongoing = new Map(), fresh = new Map(), ended = new Map();
+    for (const o of allOffers) {
+      if (!inAccount(o) || o.category === "TIV") continue;
+      const k = entityKey(o);
+      if (o.status === "ongoing") ongoing.set(k, o);
+      if (!o.seeded && o.first != null && o.first >= today - 6 * DAY && o.first <= today) fresh.set(k, o);
+      if (o.status !== "ongoing" && o.last != null && o.last >= today - 6 * DAY && o.last <= today) ended.set(k, o);
+    }
+    const bestMrc = (modelRe) => {
+      const vals = allOffers.filter((o) => inAccount(o) && o.status === "ongoing"
+        && (o.category === "T/I" || o.category === "EIP") && modelRe.test(o.model) && o.mrcHigh != null)
+        .map((o) => o.mrcHigh);
+      return vals.length ? Math.min(...vals) : null;
+    };
+    const samsungMrc = bestMrc(/galaxy s26 ultra/i);
+    const appleMrc = bestMrc(/iphone 18 pro max/i);
+    const maxCredit = [...ongoing.values()].filter((o) => o.credit != null)
+      .sort((a, b) => b.credit - a.credit)[0] || null;
+    return {
+      account: carriers?.length === 1 ? carriers[0] : "전체 어카운트",
+      ongoing: ongoing.size, fresh: fresh.size, ended: ended.size,
+      samsungMrc, appleMrc,
+      gap: samsungMrc != null && appleMrc != null ? Math.round((samsungMrc - appleMrc) * 100) / 100 : null,
+      maxCredit,
+    };
+  }, [allOffers, carriers, today]);
 
   const toggleCarrier = (c) => {
     const current = carriers || carrierNames;
@@ -383,25 +399,39 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
         {status?.generatedDate && country === "US" && <span>커버리지 {status.generatedDate}</span>}
       </div>
 
+      <div className="cal-summary" aria-label="Executive summary">
+        <div className="cal-summary-card hero">
+          <small>{summary.account} · 플래그십 MRC 격차 (High)</small>
+          <strong>{summary.gap != null
+            ? `삼성 ${summary.gap > 0 ? "+" : ""}${money(summary.gap, 2, country === "CA" ? "CAD" : "USD")}/mo`
+            : "미확인"}</strong>
+          <span>S26 Ultra {summary.samsungMrc != null ? `${money(summary.samsungMrc, 2, country === "CA" ? "CAD" : "USD")}/mo` : "미확인"}
+            {" vs "}iPhone 18 Pro Max {summary.appleMrc != null ? `${money(summary.appleMrc, 2, country === "CA" ? "CAD" : "USD")}/mo` : "미확인"}</span>
+        </div>
+        <div className="cal-summary-card">
+          <small>이번 주 변동 (관측)</small>
+          <strong>신규 {summary.fresh} · 종료 {summary.ended}</strong>
+          <span>최근 7일 firstSeen/lastSeen 기준 · seeded 제외</span>
+        </div>
+        <div className="cal-summary-card">
+          <small>최대 크레딧 오퍼</small>
+          <strong>{summary.maxCredit ? money(summary.maxCredit.credit, 0, summary.maxCredit.currency) : "미확인"}</strong>
+          <span>{summary.maxCredit ? `${summary.maxCredit.model} · ${summary.maxCredit.category} · ${summary.maxCredit.line}` : "크레딧 금액 미확인 (반납형 월액 기준)"}</span>
+        </div>
+        <div className="cal-summary-card">
+          <small>진행 중 오퍼</small>
+          <strong>{summary.ongoing}건</strong>
+          <span>{summary.account} · 프로모션 실체 기준 (모델별 확장 제외)</span>
+        </div>
+        <div className="cal-summary-card">
+          <small>수집 상태</small>
+          <strong>{staleCarriers.length ? `${staleCarriers.join(", ")} STALE` : "정상"}</strong>
+          <span>{snapshotDates}</span>
+        </div>
+      </div>
+
       <div className="cal-scroll">
         <div className="cal-grid" style={{ width: LEFT_W + totalDays * DAY_W }}>
-          {/* metric strip */}
-          <div className="cal-metric-head cal-rowline">
-            <div className="cal-left cal-metric-label">지표 (주별 관측 활성 오퍼 수)</div>
-            {weeks.map((w) => <div key={w} className={`cal-week ${w <= today && today < w + 7 * DAY ? "current" : ""}`}
-              style={{ width: 7 * DAY_W }}>W{isoWeek(w)}<small>{fmtDate(w).slice(5)}</small></div>)}
-          </div>
-          {metricRows.map((row) => <div key={row.label} className="cal-metric-row cal-rowline">
-            <div className="cal-left cal-metric-label">{row.label}</div>
-            {row.cells.map((v, i) => {
-              const future = weeks[i] > today; // not observed yet: no count, no delta
-              const prev = i ? row.cells[i - 1] : null;
-              const delta = future || prev == null ? 0 : v - prev;
-              return <div key={i} className={`cal-metric-cell ${delta > 0 ? "up" : delta < 0 ? "down" : ""}`}
-                style={{ width: 7 * DAY_W }}>{future ? "—" : v || "—"}{delta !== 0 && <small>{delta > 0 ? `+${delta}` : delta}</small>}</div>;
-            })}
-          </div>)}
-
           {/* gantt header */}
           <div className="cal-gantt-head cal-rowline">
             <div className="cal-left cal-colheads">
