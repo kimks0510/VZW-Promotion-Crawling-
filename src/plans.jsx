@@ -58,7 +58,7 @@ export function tierEconomics(record, catalog, carrier, variant = null) {
 
 function money(v, d = 0) {
   return v == null ? "미확인" : new Intl.NumberFormat("en-US",
-    { style: "currency", currency: "USD", maximumFractionDigits: d, minimumFractionDigits: d }).format(v);
+    { style: "currency", currency: "USD", maximumFractionDigits: Math.min(d, 1), minimumFractionDigits: 0 }).format(v);
 }
 
 export function HolisticPlansView({ catalog, deep, carrier, lang }) {

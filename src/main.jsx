@@ -78,7 +78,7 @@ function normalizedShorthand(offer, lang) {
   if (!offer?.tierLadder) return displayShorthand(offer?.internalShorthand, lang);
   return ["high", "mid", "low"].map((key) => {
     const value = offer.tierLadder[key];
-    return value == null ? verifiedLabel(lang) : isOnUs(value) ? "free" : `$${value}`;
+    return value == null ? verifiedLabel(lang) : isOnUs(value) ? "free" : money(value, 1);
   }).join(" / ");
 }
 
@@ -215,7 +215,7 @@ function WeekTooltip({ active, payload, label, lang }) {
 function money(value, digits = 0) {
   if (value === null || value === undefined) return "-";
   return new Intl.NumberFormat("en-US", {
-    style: "currency", currency: "USD", maximumFractionDigits: digits
+    style: "currency", currency: "USD", maximumFractionDigits: Math.min(digits, 1), minimumFractionDigits: 0
   }).format(value);
 }
 
@@ -707,7 +707,7 @@ function TierCell({ label, value, lang }) { const text = isOnUs(value) ? "ON US"
 function TierConditionMatrix({ offer, carrier, lang }) {
   return <section className="tier-condition-panel"><div className="tier-condition-title"><strong>{localize(lang,"같은 기기값이어도 요금제 가치가 다른 이유","Why the same device price can have different value")}</strong><InfoTip text={localize(lang,"기기값 외에도 네트워크, hotspot, international 혜택과 프로모션 자격이 다를 수 있습니다.","Each plan tier can differ in network access, hotspot, international service and promotion eligibility.")} /></div><div className="tier-condition-grid">{planTiersFor(carrier).map((tier) => {
     const value = offer.tierLadder?.[tier.key];
-    const outcome = value == null ? verifiedLabel(lang) : isOnUs(value) ? "On Us" : `$${value}/mo`;
+    const outcome = value == null ? verifiedLabel(lang) : isOnUs(value) ? "On Us" : `${money(value, 1)}/mo`;
     const promoCondition = value == null ? localize(lang,"자격조건 미확인","Eligibility not verified") : offer.tradeIn ? offer.anyCondition ? "TI required · AC" : "TI required" : localize(lang,"TI 불필요 확인","No TI required");
     return <article key={tier.key} className={value == null ? "uncaptured" : isOnUs(value) ? "on-us" : "paid"}><span>{tier.short} · {tier.name}</span><strong>{outcome}</strong><b>{promoCondition}</b><p>{tier.network}</p><small>{tier.benefits}</small></article>;
   })}</div><p className="on-us-definition"><strong>On Us</strong> {localize(lang,"는 프로모션 bill credits 적용 후 기기 할부금이 $0이라는 뜻입니다. 무선 요금제, 세금과 자격조건은 별도입니다.","means the net device installment is $0 after promotional bill credits. The wireless service plan, taxes and eligibility obligations are still payable.")}</p></section>;
