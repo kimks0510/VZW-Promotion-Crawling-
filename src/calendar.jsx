@@ -93,20 +93,9 @@ function usOffers(deep, catalog, manufacturer, history) {
     const payload = deep?.[carrier];
     for (const r of payload?.promotions || []) {
       const models = r.queryModels?.length ? r.queryModels : [r.headlineModel || r.benefitModel || "미확인"];
-      const econ = tierEconomics(r, catalog, carrier);
-      const high = econ.find((e) => e.label === "High");
-      const tierCredits = ["High", "Mid", "Low"].map((label) => {
-        const t = (r.planTiers || []).find((x) => x.label === label);
-        return t?.credit != null ? Math.round(t.credit) : null;
-      });
       // Empty tier cells keep their recorded state: 미적용 (offer does not
       // reach that plan) vs 해당 없음 vs 미확인 (amount not in public
       // sources — not the same as ineligible, and not a crawl failure).
-      const tierLabels = ["High", "Mid", "Low"].map((label, i) => {
-        if (tierCredits[i] != null) return String(tierCredits[i]);
-        const t = (r.planTiers || []).find((x) => x.label === label);
-        return tierCell(r, t).text;
-      });
       const tierReasons = ["High", "Mid", "Low"].map((label) => {
         const t = (r.planTiers || []).find((x) => x.label === label);
         return `${label}: ${tierCell(r, t).reason}`;
@@ -114,6 +103,23 @@ function usOffers(deep, catalog, manufacturer, history) {
       for (const model of models) {
         const variant = (r.legacy?.modelVariants || []).find((v) =>
           v.model?.toLowerCase().replace(/[^a-z0-9]/g, "").endsWith(model.toLowerCase().replace(/[^a-z0-9]/g, "")));
+        // Bundle entities: retail/credit live per model in the variant,
+        // so economics and tier labels are per model, not per record.
+        const econ = tierEconomics(r, catalog, carrier, variant);
+        const high = econ.find((e) => e.label === "High");
+        const tierCredits = ["High", "Mid", "Low"].map((label) => {
+          const t = (r.planTiers || []).find((x) => x.label === label);
+          const tierState = r.legacy?.tierStatus?.[label.toLowerCase()];
+          const credit = t?.credit
+            ?? (tierState === "ineligible" || tierState === "not_applicable"
+              ? null : variant?.credit ?? null);
+          return credit != null ? Math.round(credit) : null;
+        });
+        const tierLabels = ["High", "Mid", "Low"].map((label, i) => {
+          if (tierCredits[i] != null) return String(tierCredits[i]);
+          const t = (r.planTiers || []).find((x) => x.label === label);
+          return tierCell(r, t).text;
+        });
         offers.push({
           id: `${r.id}::${model}`, carrier, brand: r.brand || brandOfModel(model),
           model: cleanModel(model, r.brand), category: r.category,
@@ -664,9 +670,11 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
           {(selected.econ || []).map((e) =>
             <div key={e.label} className="cal-detail-tier">
               <small>{e.label} · {e.plan?.name || "요금제명 미확인"}</small>
-              <strong>{e.totalMonthly != null ? `MRC ${money(e.totalMonthly, 2)}/mo` : "MRC 미확인"}</strong>
-              <span>요금제 {e.planMonthly != null ? money(e.planMonthly) : "미확인"} + 기기 {e.deviceMonthly != null ? money(e.deviceMonthly, 2) : "미확인"}
-                {e.creditTotal != null ? ` · 크레딧 ${money(e.creditTotal)}` : " · 크레딧 미확인"}</span>
+              <strong>{e.totalMonthly != null ? `MRC ${money(e.totalMonthly, 2)}/mo`
+                : e.tierState === "ineligible" ? "이 요금제 미적용"
+                : e.tierState === "not_applicable" ? "해당 없음" : "MRC 미확인"}</strong>
+              <span>요금제 {e.planMonthly != null ? money(e.planMonthly) : "미확인"} + 기기 {e.deviceMonthly != null ? money(e.deviceMonthly, 2) : e.tierState === "ineligible" ? "미적용" : e.tierState === "not_applicable" ? "해당 없음" : "미확인"}
+                {e.creditTotal != null ? ` · 크레딧 ${money(e.creditTotal)}` : e.tierState === "ineligible" ? " · 크레딧 미적용" : e.tierState === "not_applicable" ? "" : " · 크레딧 미확인"}</span>
               {e.plan && <details className="cal-dropdown cal-plan-dropdown">
                 <summary>요금제 혜택</summary>
                 <span className="cal-plan-benefits">
