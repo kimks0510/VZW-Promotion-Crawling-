@@ -57,3 +57,131 @@ class CanadaCollectorTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+TELUS_NEXT = """<script id="__NEXT_DATA__" type="application/json">
+{"props":{"pageProps":{"devices":[
+ {"name":"Samsung Galaxy S26 Ultra 256GB","retailPrice":2480,
+  "bringItBackMonthly":24,"easyPaymentMonthly":64.33,
+  "bibAmount":494,"termMonths":24,"planName":"5G+ Complete"},
+ {"name":"iPhone 18 Pro Max 256GB","retailPrice":195360,
+  "bringItBackMonthly":3700,"keepMonthly":8140,"termMonths":24}
+]}}}</script>"""
+
+ROGERS_SHELL = "<html><body><app-root>Loading</app-root></body></html>"
+ROGERS_TEXT = ("<p>iPhone 18 Pro Max Save & Return credit $1,055 "
+               "$37.46/mo retail $1,953.60 on Ultimate plan</p>")
+
+
+class CanadaExpansionTest(unittest.TestCase):
+    def test_telus_next_data_cards_separate_return_and_keep(self):
+        cards, diag = cc.parse_telus_next_data(TELUS_NEXT)
+        self.assertTrue(diag["hasNextData"])
+        ultra = [c for c in cards if "Ultra" in c["model"]][0]
+        self.assertEqual(ultra["retail"], 2480)
+        self.assertEqual(ultra["returnProgram"]["name"], "Bring-It-Back")
+        self.assertEqual(ultra["returnProgram"]["monthly"], 24)
+        self.assertEqual(ultra["returnProgram"]["buyout"], 494)
+        self.assertEqual(ultra["keepMonthly"], 64.33)
+        self.assertEqual(ultra["planCondition"], "5G+ Complete")
+        # Cents-denominated node normalized.
+        iphone = [c for c in cards if "iPhone" in c["model"]][0]
+        self.assertEqual(iphone["retail"], 1953.6)
+        self.assertEqual(iphone["returnProgram"]["monthly"], 37.0)
+
+    def test_telus_no_next_data_no_cards(self):
+        cards, diag = cc.parse_telus_next_data("<html></html>")
+        self.assertEqual(cards, [])
+        self.assertFalse(diag["hasNextData"])
+
+    def test_rogers_shell_probe_only_no_fabrication(self):
+        cards, diag = cc.parse_rogers(ROGERS_SHELL)
+        self.assertEqual(cards, [])
+        self.assertFalse(diag["hasSaveAndReturn"])
+
+    def test_rogers_save_and_return_text(self):
+        cards, diag = cc.parse_rogers(ROGERS_TEXT)
+        self.assertEqual(len(cards), 1)
+        self.assertEqual(cards[0]["returnProgram"]["credit"], 1055)
+        self.assertEqual(cards[0]["returnProgram"]["monthly"], 37.46)
+        self.assertEqual(cards[0]["planCondition"], "Ultimate")
+
+    def test_samsung_ca_uses_us_parser_shape(self):
+        buy = ('<script type="application/ld+json">{"@type":"ProductGroup",'
+               '"hasVariant":[{"@type":"Product",'
+               '"name":"Galaxy S26 Ultra 256 GB",'
+               '"offers":{"price":2049.99}}]}</script>'
+               '<script>var x={"t":"Save up to $1,153.00 on Galaxy '
+               'S26 Ultra with eligible device trade-in"};</script>'
+               '<p>Samsung Financing 0% APR for 36 months</p>')
+        record = cc.collect_samsung_ca(
+            "2026-12-30",
+            fetcher=lambda url: (200, buy),
+            sleep=lambda s: None)
+        self.assertFalse(record["stale"])
+        self.assertEqual(record["currency"], "CAD")
+        ultra = record["models"][0]
+        self.assertEqual(ultra["products"][0]["listPriceFrom"], 2049.99)
+        self.assertEqual(ultra["tradeInCreditUpTo"], 1153)
+
+    def test_update_preserves_sections_independently(self):
+        previous = {
+            "bell": {"stale": False, "cards": [{"model": "B"}],
+                     "observedDate": "2026-12-29"},
+            "telus": {"stale": False, "cards": [{"model": "T"}],
+                      "observedDate": "2026-12-29", "diagnostics": {}},
+            "rogers": {"stale": True, "cards": [], "diagnostics": {}},
+            "manufacturers": {
+                "AppleCA": {"stale": False,
+                            "tradeIn": {"perModelTable": [{"device": "x"}]}},
+                "SamsungCA": {"stale": False, "models": [{}],
+                              "observedDate": "2026-12-29",
+                              "tradeIn": {"perModelTable": []}}},
+        }
+        fresh = {
+            "bell": {"stale": False, "cards": [{"model": "B2"}]},
+            "telus": {"stale": True, "cards": [], "diagnostics": {"k": 1}},
+            "rogers": {"stale": True, "cards": [], "diagnostics": {"b": 2}},
+            "manufacturers": {
+                "AppleCA": {"stale": True, "tradeIn": {"perModelTable": []}},
+                "SamsungCA": None},
+            "probes": [],
+        }
+        dataset = cc.update_dataset(previous, fresh, "2026-12-30")
+        self.assertEqual(dataset["bell"]["cards"][0]["model"], "B2")
+        self.assertTrue(dataset["telus"]["stale"])
+        self.assertEqual(dataset["telus"]["observedDate"], "2026-12-29")
+        self.assertEqual(dataset["telus"]["diagnostics"], {"k": 1})
+        self.assertTrue(dataset["manufacturers"]["SamsungCA"]["stale"])
+        self.assertEqual(
+            dataset["manufacturers"]["SamsungCA"]["observedDate"],
+            "2026-12-29")
+
+
+ROGERS_API = """{"devices":[
+ {"deviceName":"Samsung Galaxy S26 Ultra","manufacturer":"Samsung",
+  "memory":"256GB","pricing":{"regularAmount":2297.04,"rvAmount":960,
+  "monthlyInstallmentAmount":25.0,"monthlyStrikePrice":55.71,
+  "recurringCreditAmount":30.71,"totalRecurringCreditAmount":737.04,
+  "financingAmount":1337.04,"tierCode":"RFIN3HIGH",
+  "priceTier":"TIEREDHARDWAREUPFRONTEDGE","recurringChargePeriod":24}},
+ {"deviceName":"No Price Phone","pricing":{}}
+]}"""
+
+
+class RogersApiTest(unittest.TestCase):
+    def test_rogers_api_headline_cards(self):
+        cards, diag = cc.parse_rogers_api(ROGERS_API)
+        self.assertEqual(len(cards), 1)
+        ultra = cards[0]
+        self.assertEqual(ultra["retail"], 2297.04)
+        self.assertEqual(ultra["returnProgram"]["name"], "Save & Return")
+        self.assertEqual(ultra["returnProgram"]["monthly"], 25.0)
+        self.assertEqual(ultra["returnProgram"]["credit"], 960)
+        self.assertEqual(ultra["tierCode"], "RFIN3HIGH")
+        self.assertTrue(diag["headlineOnly"])
+
+    def test_rogers_api_bad_json(self):
+        cards, diag = cc.parse_rogers_api("<html></html>")
+        self.assertEqual(cards, [])
+        self.assertTrue(diag["apiParseError"])

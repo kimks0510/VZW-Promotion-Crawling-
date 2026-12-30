@@ -1,16 +1,22 @@
-"""Canada collection: Bell offers + Telus/Rogers/Samsung CA/Apple CA probe.
+"""Canada collection: Bell + Telus + Rogers + Samsung CA/Apple CA.
 
-Prototype (2026-12-30) findings: Bell device listing is SSR and
-parseable; Telus/Rogers are JS shells from text fetch; Samsung CA and
-Apple CA open via text fetch but runner egress is unverified. This
-collector therefore (1) collects Bell cards (CAD, 24-month, Flex
-return-program monthly and buyout kept separate from any keep/own
-monthly), (2) probes Telus/Rogers/Samsung CA/Apple CA routes recording
-status, byte size and embedded-JSON markers only, and (3) parses the
-Apple CA Trade In table when present (HTML table confirmed locally
-2026-12-30) into the manufacturer section. Samsung CA reuses the US
-parser shape once its probe returns 200 on the runner; until then it
-stays probe-only, never fabricated.
+Bell device listing is SSR. Telus returns 403 from the Muse VM but
+200 with __NEXT_DATA__ on the GitHub runner (2026-12-30 probe), so
+Telus cards are parsed defensively from that embedded JSON (model
+node + amount fields by name pattern, invariants checked, key-path
+diagnostics recorded so the first runner collection can pin the real
+schema). Rogers static HTML is an Angular shell, but its public catalog API
+(local/devices/search?activityType=NAC, applicationid/lang/province
+headers from the public bundle, no auth) returns headline pricing:
+regularAmount, rvAmount (Save & Return residual), monthly
+installment and tierCode per device (verified 2026-12-30, ON).
+That is one headline offer per device, not the plan-tier matrix.
+Samsung CA buy pages open locally and reuse the US Samsung parser
+(PR #28 embedded-script offers); S26+/S26 FE buy slugs 404 on
+samsung.com/ca (2026-12-30), so only verified models are collected.
+Apple CA Trade In table is parsed into the manufacturer section.
+Return-program monthly (Flex/Bring-It-Back/Save & Return) and buyout
+stay separate from any keep/own monthly, never merged.
 
 Data lives under public/data/ca/ (mirror public/downloads/ca/) so US
 paths are untouched. currency CAD fixed, country CA on every record.
@@ -37,17 +43,36 @@ UA = "VZW-Promotion-Crawling canada check (public pages only)"
 SPACING_SECONDS = 2.0
 
 BELL_URL = "https://www.bell.ca/Accessibility_services/Mobile_handsets"
-PROBE_ROUTES = {
-    "Telus": "https://www.telus.com/en/mobility/phones",
-    "Rogers": "https://www.rogers.com/phones",
-    "SamsungCA": "https://www.samsung.com/ca/smartphones/galaxy-s26-ultra/buy/",
-    "AppleCA": "https://www.apple.com/ca/shop/trade-in",
+TELUS_URLS = [
+    "https://www.telus.com/en/mobility/devices/category/phones",
+    "https://www.telus.com/en/mobility/phones",
+]
+ROGERS_URL = "https://www.rogers.com/phones"
+ROGERS_API_URL = ("https://www.rogers.com/api/catalogds/v1/local/"
+                  "devices/search?activityType=NAC")
+ROGERS_HEADERS = {"applicationid": "rogers.com", "lang": "en",
+                  "province": "ON", "Accept": "application/json"}
+APPLE_CA_URL = "https://www.apple.com/ca/shop/trade-in"
+# Verified live 2026-12-30 from VM: Ultra/S26/Fold8/Flip8 200 with
+# JSON-LD variant prices + script trade-in credits; S26+/S26 FE buy
+# slugs 404 on samsung.com/ca, so they are not collected (unknown,
+# not fabricated).
+SAMSUNG_CA_BUY_ROUTES = {
+    "Galaxy S26 Ultra":
+        "https://www.samsung.com/ca/smartphones/galaxy-s26-ultra/buy/",
+    "Galaxy S26": "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/",
+    "Galaxy Z Fold8":
+        "https://www.samsung.com/ca/smartphones/galaxy-z-fold8/buy/",
+    "Galaxy Z Flip8":
+        "https://www.samsung.com/ca/smartphones/galaxy-z-flip8/buy/",
 }
+SAMSUNG_CA_TRADE_IN_URL = "https://www.samsung.com/ca/trade-in/"
 
 
-def fetch(url, timeout=30):
+def fetch(url, timeout=30, headers=None):
     req = urllib.request.Request(
-        url, headers={"User-Agent": UA, "Accept-Language": "en-CA"})
+        url, headers={"User-Agent": UA, "Accept-Language": "en-CA",
+                      **(headers or {})})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return resp.status, resp.read(3_000_000).decode("utf-8", "replace")
@@ -139,48 +164,421 @@ def probe_route(name, url, fetcher=fetch):
     }, body
 
 
-def collect_canada(date, fetcher=fetch, sleep=time.sleep):
-    probes, bodies = [], {}
-    for name, url in PROBE_ROUTES.items():
-        probe, body = probe_route(name, url, fetcher)
-        probes.append(probe)
-        bodies[name] = body if probe["status"] == 200 else ""
+
+_MODEL_RE = re.compile(
+    r"(Galaxy\s+(?:S\d{2}(?:\s*(?:Ultra|\+|FE))?|Z\s+(?:Fold|Flip)\s*\d+)|"
+    r"iPhone\s+\d+(?:\s*(?:Pro Max|Pro|Plus|Air|e))?|"
+    r"Pixel\s+\d+(?:\s*(?:Pro XL|Pro|a))?)", re.I)
+_FIELD_PATTERNS = {
+    "returnMonthly": r"bring|bib|return",
+    "keepMonthly": r"keep|easy.?payment|financing|monthly",
+    "retail": r"retail|full.?price|msrp|outright|regular.?price",
+    "buyout": r"buyout|deferred|balloon|remaining|bib.?amount|bring.?it.?back.?amount",
+    "termMonths": r"term|months",
+    "plan": r"plan.?name|eligible.?plan|rate.?plan",
+}
+
+
+def _num(value):
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    if isinstance(value, str):
+        m = re.search(r"\$?\s*([0-9,]+(?:\.[0-9]{1,2})?)", value)
+        if m:
+            return float(m.group(1).replace(",", ""))
+    return None
+
+
+def _amount(value, lo, hi):
+    """Normalize a JSON amount; cents values (>hi, /100 in range) scaled."""
+    n = _num(value)
+    if n is None:
+        return None
+    if lo <= n <= hi:
+        return n
+    if lo <= n / 100 <= hi:
+        return n / 100
+    return None
+
+
+def _walk(node, path=""):
+    if isinstance(node, dict):
+        yield path, node
+        for k, v in node.items():
+            yield from _walk(v, f"{path}.{k}")
+    elif isinstance(node, list):
+        for i, v in enumerate(node[:200]):
+            yield from _walk(v, f"{path}[{i}]")
+
+
+def parse_telus_next_data(page_html):
+    """Telus cards from __NEXT_DATA__ JSON, defensively.
+
+    The real key path is unverified (VM egress 403; runner gets 200),
+    so walk the JSON for nodes naming a model beside amount fields
+    matching Bring-It-Back/Keep/retail/buyout name patterns. Cards
+    need a retail or monthly amount; invariants are flagged, not
+    silently dropped. Diagnostics carry key paths mentioning
+    Bring/model names so the first runner run pins the schema.
+    """
+    m = re.search(r'<script[^>]+id="__NEXT_DATA__"[^>]*>(.*?)</script>',
+                  page_html, re.S | re.I)
+    diagnostics = {"hasNextData": bool(m), "keyPaths": []}
+    if not m:
+        return [], diagnostics
+    try:
+        payload = json.loads(m.group(1))
+    except Exception:
+        diagnostics["nextDataParseError"] = True
+        return [], diagnostics
+    cards, seen = [], set()
+    for path, node in _walk(payload):
+        strings = {k: v for k, v in node.items() if isinstance(v, str)}
+        model = None
+        for v in strings.values():
+            mm = _MODEL_RE.search(v)
+            if mm and len(v) < 120:
+                model = re.sub(r"\s+", " ", v).strip()
+                break
+        blob = " ".join(strings.values())
+        if ("bring" in blob.lower() or (model and "Ultra" in model)) \
+                and len(diagnostics["keyPaths"]) < 20:
+            diagnostics["keyPaths"].append(path)
+        if not model:
+            continue
+        fields = {}
+        for key, val in node.items():
+            for name, pat in _FIELD_PATTERNS.items():
+                if name == "keepMonthly" and re.search(
+                        r"bring|bib|return", key, re.I):
+                    continue
+                if name in fields or not re.search(pat, key, re.I):
+                    continue
+                if name == "plan":
+                    if isinstance(val, str) and len(val) < 80:
+                        fields[name] = val
+                elif name == "termMonths":
+                    n = _num(val)
+                    if n and 12 <= n <= 36:
+                        fields[name] = int(n)
+                elif name == "retail":
+                    fields[name] = _amount(val, 300, 3500)
+                elif name == "buyout":
+                    fields[name] = _amount(val, 0, 1500)
+                else:
+                    fields[name] = _amount(val, 0, 150)
+        fields = {k: v for k, v in fields.items() if v is not None}
+        if not (fields.get("retail") or fields.get("returnMonthly")
+                or fields.get("keepMonthly")):
+            continue
+        dedupe = (model, fields.get("retail"), fields.get("returnMonthly"),
+                  fields.get("keepMonthly"))
+        if dedupe in seen:
+            continue
+        seen.add(dedupe)
+        flags = []
+        keep, ret, retail = (fields.get("keepMonthly"),
+                             fields.get("returnMonthly"), fields.get("retail"))
+        if keep and retail and keep * 24 > retail + 1:
+            flags.append("keepMonthly*24>retail")
+        if keep and ret and ret > keep:
+            flags.append("returnMonthly>keepMonthly")
+        cards.append({
+            "country": "CA", "currency": "CAD", "carrier": "Telus",
+            "model": model,
+            "retail": retail,
+            "returnProgram": {
+                "name": "Bring-It-Back",
+                "monthly": ret,
+                "termMonths": fields.get("termMonths", 24),
+                "buyout": fields.get("buyout"),
+            },
+            "keepMonthly": keep,
+            "planCondition": fields.get("plan"),
+            "flags": flags,
+        })
+    return cards, diagnostics
+
+
+def parse_rogers(page_html):
+    """Rogers Save & Return cards if embedded data ever appears.
+
+    Static HTML is an Angular shell (31KB, no prices, 2026-12-30);
+    this only extracts explicit Save & Return credit/monthly/retail
+    text near a model name and otherwise returns no cards, leaving
+    the section probe-only with diagnostics. Never fabricated.
+    """
+    text = _text(page_html)
+    diagnostics = {
+        "bytes": len(page_html),
+        "hasSaveAndReturn": "save & return" in text.lower()
+        or "save and return" in text.lower(),
+        "hasNextData": "__NEXT_DATA__" in page_html,
+        "hasJsonLd": "application/ld+json" in page_html,
+        "priceSnippets": re.findall(r"\$[0-9,]+\.[0-9]{2}", page_html)[:5],
+    }
+    cards = []
+    for mm in _MODEL_RE.finditer(text):
+        window = text[mm.start():mm.start() + 600]
+        credit = re.search(
+            r"Save (?:&|and) Return[^$]{0,120}\$([0-9,]+(?:\.[0-9]{2})?)",
+            window, re.I)
+        monthly = re.search(r"\$([0-9]+(?:\.[0-9]{2})?)\s*/\s*mo", window)
+        retail = re.search(
+            r"(?:retail|full price)[^$]{0,40}\$([0-9,]+(?:\.[0-9]{2})?)",
+            window, re.I)
+        if not (credit or monthly):
+            continue
+        cards.append({
+            "country": "CA", "currency": "CAD", "carrier": "Rogers",
+            "model": re.sub(r"\s+", " ", mm.group(1)).strip(),
+            "retail": (float(retail.group(1).replace(",", ""))
+                       if retail else None),
+            "returnProgram": {
+                "name": "Save & Return",
+                "monthly": float(monthly.group(1)) if monthly else None,
+                "termMonths": 24,
+                "credit": (float(credit.group(1).replace(",", ""))
+                           if credit else None),
+                "buyout": None,
+            },
+            "planCondition": ("Ultimate" if "ultimate" in window.lower()
+                              else None),
+        })
+    seen, out = set(), []
+    for c in cards:
+        key = (c["model"], c["returnProgram"]["monthly"],
+               c["returnProgram"]["credit"])
+        if key not in seen:
+            seen.add(key)
+            out.append(c)
+    return out, diagnostics
+
+
+def parse_rogers_api(body):
+    """Rogers headline cards from the public catalog search API.
+
+    rvAmount is the Save & Return residual/credit: (regular - rv)
+    minus total recurring credit over the term equals the monthly
+    installment (verified arithmetically 2026-12-30). One headline
+    pricing per device with its tierCode; plan-tier matrix is not
+    in this response and stays unknown, never inferred.
+    """
+    try:
+        payload = json.loads(body)
+    except Exception:
+        return [], {"apiParseError": True}
+    cards = []
+    for dev in payload.get("devices") or []:
+        pricing = dev.get("pricing") or {}
+        if not dev.get("deviceName") or pricing.get("regularAmount") is None:
+            continue
+        cards.append({
+            "country": "CA", "currency": "CAD", "carrier": "Rogers",
+            "province": "ON",
+            "model": dev["deviceName"],
+            "memory": dev.get("memory"),
+            "manufacturer": dev.get("manufacturer"),
+            "retail": pricing.get("regularAmount"),
+            "returnProgram": {
+                "name": "Save & Return",
+                "monthly": pricing.get("monthlyInstallmentAmount"),
+                "termMonths": pricing.get("recurringChargePeriod", 24),
+                "credit": pricing.get("rvAmount"),
+                "buyout": pricing.get("rvAmount"),
+            },
+            "monthlyStrikePrice": pricing.get("monthlyStrikePrice"),
+            "recurringCreditMonthly": pricing.get("recurringCreditAmount"),
+            "totalRecurringCredit": pricing.get("totalRecurringCreditAmount"),
+            "financingAmount": pricing.get("financingAmount"),
+            "tierCode": pricing.get("tierCode"),
+            "priceTier": pricing.get("priceTier"),
+            "planCondition": None,
+        })
+    return cards, {"apiDevices": len(payload.get("devices") or []),
+                   "headlineOnly": True}
+
+
+def collect_samsung_ca(date, fetcher=fetch, sleep=time.sleep):
+    """Samsung CA manufacturer record via the US Samsung parser."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import collect_manufacturer as cm
+    routes, models = [], []
+    for model, url in SAMSUNG_CA_BUY_ROUTES.items():
+        status, body = fetcher(url)
+        print(f"Samsung CA buy {model}: HTTP {status} bytes {len(body)}")
+        routes.append({"route": f"buy:{model}", "url": url, "status": status})
+        if status == 200 and body:
+            models.append(cm.parse_samsung_buy(body, model))
         sleep(SPACING_SECONDS)
+    status, body = fetcher(SAMSUNG_CA_TRADE_IN_URL)
+    print(f"Samsung CA tradeIn: HTTP {status} bytes {len(body)}")
+    routes.append({"route": "tradeIn", "url": SAMSUNG_CA_TRADE_IN_URL,
+                   "status": status})
+    sleep(SPACING_SECONDS)
+    standalone = cm.parse_samsung_trade_in(body) if status == 200 and body else []
+    table = [{"device": f"toward {m['model']}",
+              "maxCredit": m["tradeInCreditUpTo"], "currency": "CAD",
+              "category": "instant trade-in credit"}
+             for m in models if m["tradeInCreditUpTo"] is not None]
+    table += [{**r, "currency": "CAD"} for r in standalone]
+    if not any(m["products"] for m in models) and not table:
+        return None
+    return {
+        "channel": "manufacturer", "brand": "Samsung", "country": "CA",
+        "currency": "CAD", "observedDate": date, "stale": False,
+        "models": models,
+        "tradeIn": {"perModelTable": table,
+                    "maxCredit": max((r["maxCredit"] for r in table),
+                                     default=None)},
+        "routes": routes,
+        "source": {"type": "public_page",
+                   "urls": {"buy": SAMSUNG_CA_BUY_ROUTES,
+                            "tradeIn": SAMSUNG_CA_TRADE_IN_URL}},
+    }
+
+
+def collect_canada(date, fetcher=fetch, sleep=time.sleep):
+    probes = []
+    # Telus: listing first, phones fallback; runner-only route.
+    telus_cards, telus_diag, telus_status = [], {}, None
+    for url in TELUS_URLS:
+        status, body = fetcher(url)
+        print(f"Canada Telus {url}: HTTP {status} bytes {len(body)}")
+        telus_status = status
+        probes.append({"site": "Telus", "url": url, "status": status,
+                       "bytes": len(body),
+                       "hasNextData": "__NEXT_DATA__" in body})
+        sleep(SPACING_SECONDS)
+        if status == 200 and body:
+            telus_cards, telus_diag = parse_telus_next_data(body)
+            if telus_cards:
+                break
+    try:
+        status, rogers_body = fetcher(ROGERS_API_URL,
+                                      headers=ROGERS_HEADERS)
+    except TypeError:
+        status, rogers_body = fetcher(ROGERS_API_URL)
+    print(f"Canada Rogers API: HTTP {status} bytes {len(rogers_body)}")
+    sleep(SPACING_SECONDS)
+    rogers_cards, rogers_diag = (parse_rogers_api(rogers_body)
+                                 if status == 200 else ([], {}))
+    if not rogers_cards:
+        # Shell fallback keeps diagnostics honest if the API moves.
+        s2, shell = fetcher(ROGERS_URL)
+        sleep(SPACING_SECONDS)
+        _, shell_diag = parse_rogers(shell) if s2 == 200 else ([], {})
+        rogers_diag = {**rogers_diag, "shell": shell_diag}
+    probes.append({"site": "Rogers", "url": ROGERS_API_URL,
+                   "status": status, "bytes": len(rogers_body),
+                   **rogers_diag})
+    status, apple_html = fetcher(APPLE_CA_URL)
+    print(f"Canada AppleCA: HTTP {status} bytes {len(apple_html)}")
+    sleep(SPACING_SECONDS)
+    probes.append({"site": "AppleCA", "url": APPLE_CA_URL, "status": status,
+                   "bytes": len(apple_html)})
+    apple_rows = parse_apple_ca_trade_in(apple_html) if status == 200 else []
     status, bell_html = fetcher(BELL_URL)
     print(f"Canada Bell: HTTP {status} bytes {len(bell_html)}")
     sleep(SPACING_SECONDS)
     bell_cards = parse_bell_cards(bell_html) if status == 200 else []
-    apple_rows = (parse_apple_ca_trade_in(bodies["AppleCA"])
-                  if bodies.get("AppleCA") else [])
+    try:
+        samsung_ca = collect_samsung_ca(date, fetcher, sleep)
+    except Exception as exc:
+        print(f"Samsung CA collection FAILED ({exc}); preserving previous")
+        samsung_ca = None
     return {
         "country": "CA", "currency": "CAD", "observedDate": date,
         "bell": {"stale": not bell_cards, "cards": bell_cards,
+                 "observedDate": date if bell_cards else None,
                  "source": {"type": "public_page", "url": BELL_URL}},
+        "telus": {"stale": not telus_cards, "cards": telus_cards,
+                  "observedDate": date if telus_cards else None,
+                  "diagnostics": telus_diag,
+                  "source": {"type": "public_page", "urls": TELUS_URLS}},
+        "rogers": {"stale": not rogers_cards, "cards": rogers_cards,
+                   "observedDate": date if rogers_cards else None,
+                   "probeOnly": not rogers_cards,
+                   "diagnostics": rogers_diag,
+                   "source": {"type": "public_api", "url": ROGERS_API_URL,
+                              "province": "ON"}},
         "probes": probes,
         "manufacturers": {
             "AppleCA": {"channel": "manufacturer", "country": "CA",
                         "currency": "CAD", "stale": not apple_rows,
+                        "observedDate": date if apple_rows else None,
                         "tradeIn": {"perModelTable": apple_rows}},
-            "SamsungCA": {"channel": "manufacturer", "country": "CA",
-                          "currency": "CAD", "probeOnly": True,
-                          "stale": True, "tradeIn": {"perModelTable": []}},
+            "SamsungCA": samsung_ca,
         },
     }
 
 
+def _preserve(previous, fresh, key, has_data):
+    """Fresh section wins; empty fresh keeps previous, marked stale
+    with its own observedDate (never re-stamped)."""
+    if has_data(fresh.get(key)) or not previous or key not in previous:
+        return fresh.get(key)
+    old = previous[key]
+    if isinstance(old, dict):
+        old = dict(old)
+        old["stale"] = True
+    return old
+
+
 def update_dataset(previous, fresh, date):
-    if fresh["bell"]["cards"] or not previous:
+    if not previous:
         dataset = fresh
-        if previous and not fresh["manufacturers"]["AppleCA"]["tradeIn"]["perModelTable"]:
-            old = previous.get("manufacturers", {}).get("AppleCA")
-            if old and old.get("tradeIn", {}).get("perModelTable"):
-                old["stale"] = True
-                dataset["manufacturers"]["AppleCA"] = old
+        if dataset["manufacturers"].get("SamsungCA") is None:
+            dataset["manufacturers"]["SamsungCA"] = {
+                "channel": "manufacturer", "brand": "Samsung",
+                "country": "CA", "currency": "CAD", "probeOnly": True,
+                "stale": True, "observedDate": None,
+                "tradeIn": {"perModelTable": []}}
         return dataset
-    previous["bell"]["stale"] = True
-    previous["probes"] = fresh["probes"]
-    previous["lastCheckedDate"] = date
-    return previous
+    dataset = dict(fresh)
+    dataset["bell"] = _preserve(previous, fresh, "bell",
+                                lambda s: bool(s and s.get("cards")))
+    dataset["telus"] = _preserve(previous, fresh, "telus",
+                                 lambda s: bool(s and s.get("cards")))
+    if not fresh.get("telus", {}).get("cards") \
+            and dataset.get("telus") is not fresh.get("telus") \
+            and isinstance(dataset.get("telus"), dict):
+        dataset["telus"]["diagnostics"] = fresh["telus"]["diagnostics"]
+    dataset["rogers"] = _preserve(previous, fresh, "rogers",
+                                  lambda s: bool(s and s.get("cards")))
+    if not fresh.get("rogers", {}).get("cards") and "rogers" in fresh:
+        # Keep latest probe diagnostics visible even when preserving.
+        base = dict(dataset["rogers"] or {})
+        base["diagnostics"] = fresh["rogers"]["diagnostics"]
+        base["probeOnly"] = not base.get("cards")
+        base["stale"] = True
+        dataset["rogers"] = base
+    manufacturers = dict(fresh.get("manufacturers") or {
+        "AppleCA": {"stale": True, "tradeIn": {"perModelTable": []}},
+        "SamsungCA": None})
+    prev_m = previous.get("manufacturers", {})
+    if not manufacturers["AppleCA"]["tradeIn"]["perModelTable"] \
+            and prev_m.get("AppleCA", {}).get("tradeIn", {}).get("perModelTable"):
+        old = dict(prev_m["AppleCA"])
+        old["stale"] = True
+        manufacturers["AppleCA"] = old
+    if manufacturers.get("SamsungCA") is None:
+        old = prev_m.get("SamsungCA")
+        if old and not old.get("probeOnly"):
+            old = dict(old)
+            old["stale"] = True
+            manufacturers["SamsungCA"] = old
+        else:
+            manufacturers["SamsungCA"] = old or {
+                "channel": "manufacturer", "brand": "Samsung",
+                "country": "CA", "currency": "CAD", "probeOnly": True,
+                "stale": True, "observedDate": None,
+                "tradeIn": {"perModelTable": []}}
+    dataset["manufacturers"] = manufacturers
+    dataset["lastCheckedDate"] = date
+    return dataset
 
 
 def stage_for_workflow_commit():
@@ -212,8 +610,14 @@ def main():
     except Exception as exc:
         print(f"Canada collection FAILED ({exc}); preserving previous")
         fresh = {"country": "CA", "currency": "CAD", "observedDate": date,
-                 "bell": {"stale": True, "cards": []}, "probes": [],
-                 "manufacturers": {}}
+                 "bell": {"stale": True, "cards": []},
+                 "telus": {"stale": True, "cards": [], "diagnostics": {}},
+                 "rogers": {"stale": True, "cards": [], "diagnostics": {}},
+                 "probes": [],
+                 "manufacturers": {
+                     "AppleCA": {"stale": True,
+                                 "tradeIn": {"perModelTable": []}},
+                     "SamsungCA": None}}
     dataset = update_dataset(previous, fresh, date)
     DATA.mkdir(parents=True, exist_ok=True)
     DATASET.write_text(json.dumps(dataset, ensure_ascii=False, indent=1),
@@ -221,8 +625,12 @@ def main():
     MIRROR.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(DATASET, MIRROR / "canada.json")
     stage_for_workflow_commit()
-    print(f"canada checked {date}; Bell cards="
-          f"{len(dataset['bell']['cards'])} stale={dataset['bell']['stale']}")
+    samsung = dataset["manufacturers"].get("SamsungCA") or {}
+    print(f"canada checked {date}; Bell={len(dataset['bell']['cards'])} "
+          f"Telus={len(dataset['telus']['cards'])} "
+          f"Rogers={len(dataset['rogers']['cards'])} "
+          f"SamsungCA stale={samsung.get('stale')} "
+          f"models={len(samsung.get('models', []))}")
     return 0
 
 
