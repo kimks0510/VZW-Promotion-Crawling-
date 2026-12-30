@@ -489,6 +489,10 @@
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
      "evidenceText": "iPhone 16e on us $0.00 $599.99 With device trade-in when you prepay for 2 months of our Unlimited Premium Plan Find a Store Terms apply.",
+     "planName": "Unlimited Premium",
+     "planMonthly": 60,
+     "prepayMonths": 2,
+     "prepayTotal": 120,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -509,6 +513,10 @@
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
      "evidenceText": "iPhone 17e $199.99 $699.99 When you prepay for 2 months of our Unlimited Premium Plan and keep your number Find a Store Limit 1 per order for new accounts, 2 per order for existing customers.",
+     "planName": "Unlimited Premium",
+     "planMonthly": 60,
+     "prepayMonths": 2,
+     "prepayTotal": 120,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -529,6 +537,8 @@
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
      "evidenceText": "Motorola moto g play - 2026 $99.99 $249.99 With our $40 Global Connection Plan when you keep your number.",
+     "planName": "Global Connection",
+     "planMonthly": 40,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -549,6 +559,10 @@
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
      "evidenceText": "Samsung Galaxy A27 5G Free $379.99 When you prepay for 2 months of our $60 Unlimited Premium Plan and keep your number.",
+     "planName": "Unlimited Premium",
+     "planMonthly": 60,
+     "prepayMonths": 2,
+     "prepayTotal": 120,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -569,6 +583,10 @@
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
      "evidenceText": "Google Pixel 10a $49.99 $499.99 When you prepay for 2 months of our $60 Unlimited Premium Plan and keep your number.",
+     "planName": "Unlimited Premium",
+     "planMonthly": 60,
+     "prepayMonths": 2,
+     "prepayTotal": 120,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -589,6 +607,8 @@
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
      "evidenceText": "Apple iPhone 15 $399.99 $629.99 With our $60 Unlimited Premium Plan when you keep your number.",
+     "planName": "Unlimited Premium",
+     "planMonthly": 60,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -609,6 +629,8 @@
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
      "evidenceText": "Samsung Galaxy A17 Free $269.99 With our $60 Unlimited Premium Plan when you keep your number.",
+     "planName": "Unlimited Premium",
+     "planMonthly": 60,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -629,6 +651,8 @@
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
      "evidenceText": "Motorola moto g - 2026 $149.99 $299.99 With our $40 Global Connection Plan.",
+     "planName": "Global Connection",
+     "planMonthly": 40,
      "firstSeenDate": "2026-12-30"
     }
    ],
@@ -647,7 +671,7 @@
     {
      "name": "Supreme Unlimited",
      "tier": "High",
-     "monthly": 60
+     "monthly": 55
     }
    ],
    "stale": false,
@@ -673,6 +697,10 @@
      "statedEndDate": "1/7/27",
      "sourceUrl": "https://www.cricketwireless.com/l/black-friday",
      "evidenceText": "Samsung Galaxy A37 $0 See Samsung Galaxy A37 details BLACK FRIDAY DEAL Samsung Galaxy A37 when you switch to Cricket on a Supreme Unlimited plan Ends 1/7/27 First month’s service charge and tax due at sale. Additional fees, terms and restrictions may apply. See details Shop Samsung Galaxy A37 Shop Black Friday phone de",
+     "planName": "Supreme Unlimited",
+     "planMonthly": 55,
+     "prepayMonths": 1,
+     "prepayTotal": 60,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -688,12 +716,16 @@
      "retailPrice": null,
      "monthly": null,
      "termMonths": null,
-     "planCondition": "switcher offer, plan 미확인",
+     "planCondition": "switch/port-in on Supreme Unlimited",
      "headline": "iPhone 16e on us and iPhone 17e for $99.99. Know what your wireless service costs Choose from Cricket prepaid wireless plans without annual service contracts. Plan taxes are included in the monthly price, so it's easier ",
      "sourceType": "public-page",
      "statedEndDate": "1/7/27",
      "sourceUrl": "https://www.cricketwireless.com/l/black-friday",
      "evidenceText": "iPhone 16e on us and iPhone 17e for $99.99. Know what your wireless service costs Choose from Cricket prepaid wireless plans without annual service contracts. Plan taxes are included in the monthly price, so it's easier to know what you’ll pay for service. Stay connected with nationwide 5G on the AT&T network Cricket 5",
+     "planName": "Supreme Unlimited",
+     "planMonthly": 55,
+     "prepayMonths": 3,
+     "prepayTotal": 180,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -709,12 +741,16 @@
      "retailPrice": null,
      "monthly": null,
      "termMonths": null,
-     "planCondition": "switcher offer, plan 미확인",
+     "planCondition": "switch/port-in on Supreme Unlimited",
      "headline": "iPhone 17e for $99.99. Know what your wireless service costs Choose from Cricket prepaid wireless plans without annual service contracts. Plan taxes are included in the monthly price, so it's easier to know what you’ll p",
      "sourceType": "public-page",
      "statedEndDate": "1/7/27",
      "sourceUrl": "https://www.cricketwireless.com/l/black-friday",
      "evidenceText": "iPhone 17e for $99.99. Know what your wireless service costs Choose from Cricket prepaid wireless plans without annual service contracts. Plan taxes are included in the monthly price, so it's easier to know what you’ll pay for service. Stay connected with nationwide 5G on the AT&T network Cricket 5G runs on the AT&T ne",
+     "planName": "Supreme Unlimited",
+     "planMonthly": 55,
+     "prepayMonths": 3,
+     "prepayTotal": 180,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -730,12 +766,16 @@
      "retailPrice": null,
      "monthly": null,
      "termMonths": null,
-     "planCondition": "switcher offer, plan 미확인",
+     "planCondition": "switch/port-in on Supreme Unlimited",
      "headline": "iPhone 12 for $49.99 Pay first two months of $60/mo. plan service ($120 total) at point of sale, plus device taxes. $60 will be applied to first month service charge. Remaining $60 will be credited to your account and ap",
      "sourceType": "public-page",
      "statedEndDate": "1/7/27",
      "sourceUrl": "https://www.cricketwireless.com/l/black-friday",
      "evidenceText": "iPhone 12 for $49.99 Pay first two months of $60/mo. plan service ($120 total) at point of sale, plus device taxes. $60 will be applied to first month service charge. Remaining $60 will be credited to your account and applied to second month service unless used on other eligible service or features. Account will remain",
+     "planName": "Supreme Unlimited",
+     "planMonthly": 55,
+     "prepayMonths": 2,
+     "prepayTotal": 120,
      "firstSeenDate": "2026-12-30"
     }
    ],
@@ -861,6 +901,105 @@
      "sourceUrl": "https://www.xfinity.com/learn/deals/mobile/samsung",
      "evidenceText": "Get Samsung Galaxy A37 5G on us, no trade-in needed. New Mobile Plus line and device payment plan required.",
      "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Comcast",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Apple",
+     "model": "iPhone Duo",
+     "category": "T/I",
+     "credit": 1200.0,
+     "upfrontPrice": null,
+     "retailPrice": 1999.0,
+     "monthly": 22.19,
+     "termMonths": 36,
+     "planCondition": "Trade-in required",
+     "headline": "$1,200 off with your phone trade-in",
+     "sourceType": "third-party",
+     "planTiers": [
+      {
+       "label": "High",
+       "planName": "Mobile Plus",
+       "planMonthly": 45,
+       "credit": 1200.0,
+       "monthly": 22.19,
+       "data": "Unlimited",
+       "hotspot": "50GB"
+      }
+     ],
+     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/iphone-duo",
+     "sourceCheckedDate": "2026-12-14",
+     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-14 확인) · 공식 사이트는 자동 수집 거부",
+     "evidenceText": "Xfinity Mobile Plus $2,763 $76/mo Runs on Verizon · Unlimited · Unlimited priority · 50GB hotspot · 4K video New line required · Xfinity Internet required · 36-mo credits · Checked Dec 14 $1,200 off with your phone trade-in",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Comcast",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Apple",
+     "model": "iPhone 18 Pro Max",
+     "category": "T/I",
+     "credit": 1200.0,
+     "upfrontPrice": null,
+     "retailPrice": 1299.0,
+     "monthly": 2.75,
+     "termMonths": 36,
+     "planCondition": "Trade-in required",
+     "headline": "$1,200 off with your phone trade-in",
+     "sourceType": "third-party",
+     "planTiers": [
+      {
+       "label": "High",
+       "planName": "Mobile Plus",
+       "planMonthly": 45,
+       "credit": 1200.0,
+       "monthly": 2.75,
+       "data": "Unlimited",
+       "hotspot": "50GB"
+      }
+     ],
+     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/iphone-18-pro-max",
+     "sourceCheckedDate": "2026-12-14",
+     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-14 확인) · 공식 사이트는 자동 수집 거부",
+     "evidenceText": "Xfinity Mobile Plus $2,063 $57/mo Runs on Verizon · Unlimited · Unlimited priority · 50GB hotspot · 4K video New line required · Xfinity Internet required · 36-mo credits · Checked Dec 14 $1,200 off with your phone trade-in",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Comcast",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Apple",
+     "model": "iPhone 18 Pro",
+     "category": "T/I",
+     "credit": 1199.0,
+     "upfrontPrice": null,
+     "retailPrice": 1199.0,
+     "monthly": 0.0,
+     "termMonths": 36,
+     "planCondition": "Trade-in required",
+     "headline": "$1,199 off with your phone trade-in",
+     "sourceType": "third-party",
+     "planTiers": [
+      {
+       "label": "High",
+       "planName": "Mobile Plus",
+       "planMonthly": 45,
+       "credit": 1199.0,
+       "monthly": 0.0,
+       "data": "Unlimited",
+       "hotspot": "50GB"
+      }
+     ],
+     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/iphone-18-pro",
+     "sourceCheckedDate": "2026-12-14",
+     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-14 확인) · 공식 사이트는 자동 수집 거부",
+     "evidenceText": "Xfinity Mobile Plus $1,964 $54/mo Runs on Verizon · Unlimited · Unlimited priority · 50GB hotspot · 4K video New line required · Xfinity Internet required · 36-mo credits · Checked Dec 14 $1,199 off with your phone trade-in",
+     "firstSeenDate": "2026-12-30"
     }
    ],
    "source": {
@@ -898,11 +1037,15 @@
      "retailPrice": null,
      "monthly": null,
      "termMonths": null,
-     "planCondition": "3-month Tracfone Freedom ($50) plan or higher",
+     "planCondition": "3개월 $50 플랜 이상 구매",
      "headline": "e Samsung Galaxy A17 5G In one click, bundle to save. Get a free Samsung Galaxy A17 5G with a 3-month $50 Plan. Details about Samsung Galaxy A16 deal In one click, bundle to save. Get a free Samsung Galaxy A17 5G with a ",
      "sourceType": "public-page",
      "sourceUrl": "https://www.tracfone.com/deals.html",
      "evidenceText": "e Samsung Galaxy A17 5G In one click, bundle to save. Get a free Samsung Galaxy A17 5G with a 3-month $50 Plan. Details about Samsung Galaxy A16 deal In one click, bundle to save. Get a free Samsung Galaxy A17 5G with a 3-month $50 Plan. Get offer One Month Free on Tracfone One Month Free on Tracfone Buy a router ($69.",
+     "planName": "3개월 $50 플랜",
+     "planMonthly": 16.67,
+     "prepayMonths": 3,
+     "prepayTotal": 50,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -918,11 +1061,15 @@
      "retailPrice": null,
      "monthly": null,
      "termMonths": null,
-     "planCondition": null,
+     "planCondition": "3개월 $50 플랜 이상 구매",
      "headline": "tails about Home Internet router Learn more Get $130.99 off iPhone 16e Just $249 with the purchase of a 3-month $50 Plan. Details about iPhone 16e Just $249 with the purchase of a 3-month $50 Plan. Get offer Exclusive Ho",
      "sourceType": "public-page",
      "sourceUrl": "https://www.tracfone.com/deals.html",
      "evidenceText": "tails about Home Internet router Learn more Get $130.99 off iPhone 16e Just $249 with the purchase of a 3-month $50 Plan. Details about iPhone 16e Just $249 with the purchase of a 3-month $50 Plan. Get offer Exclusive Home Internet provider for AARP members Exclusive Home Internet provider for AARP members AARP members",
+     "planName": "3개월 $50 플랜",
+     "planMonthly": 16.67,
+     "prepayMonths": 3,
+     "prepayTotal": 50,
      "firstSeenDate": "2026-12-30"
     }
    ],

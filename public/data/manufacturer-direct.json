@@ -18,6 +18,31 @@
      "model": "iPhone 18 Pro Max",
      "listPriceFrom": 1299.0,
      "listPriceTo": 2499.0
+    },
+    {
+     "model": "iPhone 16",
+     "listPriceFrom": 799.0,
+     "listPriceTo": 829.0
+    },
+    {
+     "model": "iPhone 17",
+     "listPriceFrom": 899.0,
+     "listPriceTo": 1129.0
+    },
+    {
+     "model": "iPhone 17e",
+     "listPriceFrom": 699.0,
+     "listPriceTo": 899.0
+    },
+    {
+     "model": "iPhone Air",
+     "listPriceFrom": 1099.0,
+     "listPriceTo": 1699.0
+    },
+    {
+     "model": "iPhone Duo",
+     "listPriceFrom": 1999.0,
+     "listPriceTo": 3199.0
     }
    ],
    "tradeIn": {
@@ -324,6 +349,146 @@
       "tradeInExcerpts": [],
       "financingExcerpts": []
      }
+    },
+    {
+     "model": "Galaxy A17 5G",
+     "products": [
+      {
+       "model": "Galaxy A17 5G 128GB (Unlocked)",
+       "listPriceFrom": 269.99,
+       "listPriceTo": null
+      }
+     ],
+     "tradeInCreditUpTo": 120,
+     "noTradeInDiscountUpTo": null,
+     "financing": null,
+     "carrierLinkedExcerpts": [],
+     "diagnostics": {
+      "jsonLdProductNames": [
+       "Galaxy A17 5G 128GB (Unlocked)"
+      ],
+      "matchedProducts": 1,
+      "embeddedJsonBlocks": 1,
+      "embeddedPrices": [],
+      "scriptOfferBlocks": 3,
+      "scriptTradeInCredits": [
+       120
+      ],
+      "tradeInExcerpts": [],
+      "financingExcerpts": []
+     }
+    },
+    {
+     "model": "Galaxy A27 5G",
+     "products": [
+      {
+       "model": "Galaxy A27 5G 128GB (Unlocked)",
+       "listPriceFrom": 379.99,
+       "listPriceTo": null
+      }
+     ],
+     "tradeInCreditUpTo": 120,
+     "noTradeInDiscountUpTo": null,
+     "financing": null,
+     "carrierLinkedExcerpts": [],
+     "diagnostics": {
+      "jsonLdProductNames": [
+       "Galaxy A27 5G 128GB (Unlocked)"
+      ],
+      "matchedProducts": 1,
+      "embeddedJsonBlocks": 1,
+      "embeddedPrices": [],
+      "scriptOfferBlocks": 3,
+      "scriptTradeInCredits": [
+       120
+      ],
+      "tradeInExcerpts": [],
+      "financingExcerpts": []
+     }
+    },
+    {
+     "model": "Galaxy A37 5G",
+     "products": [
+      {
+       "model": "Galaxy A37 5G 128GB (Unlocked)",
+       "listPriceFrom": 489.99,
+       "listPriceTo": null
+      }
+     ],
+     "tradeInCreditUpTo": 205,
+     "noTradeInDiscountUpTo": null,
+     "financing": null,
+     "carrierLinkedExcerpts": [],
+     "diagnostics": {
+      "jsonLdProductNames": [
+       "Galaxy A37 5G 128GB (Unlocked)"
+      ],
+      "matchedProducts": 1,
+      "embeddedJsonBlocks": 1,
+      "embeddedPrices": [],
+      "scriptOfferBlocks": 2,
+      "scriptTradeInCredits": [
+       205
+      ],
+      "tradeInExcerpts": [],
+      "financingExcerpts": []
+     }
+    },
+    {
+     "model": "Galaxy A57 5G",
+     "products": [
+      {
+       "model": "Galaxy A57 5G 128GB (Unlocked)",
+       "listPriceFrom": 599.99,
+       "listPriceTo": null
+      }
+     ],
+     "tradeInCreditUpTo": 205,
+     "noTradeInDiscountUpTo": null,
+     "financing": null,
+     "carrierLinkedExcerpts": [],
+     "diagnostics": {
+      "jsonLdProductNames": [
+       "Galaxy A57 5G 128GB (Unlocked)"
+      ],
+      "matchedProducts": 1,
+      "embeddedJsonBlocks": 1,
+      "embeddedPrices": [],
+      "scriptOfferBlocks": 3,
+      "scriptTradeInCredits": [
+       205
+      ],
+      "tradeInExcerpts": [],
+      "financingExcerpts": []
+     }
+    },
+    {
+     "model": "Galaxy Z Fold8 Ultra",
+     "products": [
+      {
+       "model": "Galaxy Z Fold8 Ultra 256GB (Unlocked)",
+       "listPriceFrom": 2099.99,
+       "listPriceTo": null
+      }
+     ],
+     "tradeInCreditUpTo": 800,
+     "noTradeInDiscountUpTo": null,
+     "financing": null,
+     "carrierLinkedExcerpts": [],
+     "diagnostics": {
+      "jsonLdProductNames": [
+       "Galaxy Z Fold8 Ultra 256GB (Unlocked)"
+      ],
+      "matchedProducts": 1,
+      "embeddedJsonBlocks": 1,
+      "embeddedPrices": [],
+      "scriptOfferBlocks": 2,
+      "scriptTradeInCredits": [
+       800
+      ],
+      "tradeInExcerpts": [],
+      "financingExcerpts": []
+     }
     }
    ],
    "tradeIn": {
@@ -356,6 +521,31 @@
      {
       "device": "toward Galaxy Z Flip8",
       "maxCredit": 400,
+      "category": "instant trade-in credit"
+     },
+     {
+      "device": "toward Galaxy A17 5G",
+      "maxCredit": 120,
+      "category": "instant trade-in credit"
+     },
+     {
+      "device": "toward Galaxy A27 5G",
+      "maxCredit": 120,
+      "category": "instant trade-in credit"
+     },
+     {
+      "device": "toward Galaxy A37 5G",
+      "maxCredit": 205,
+      "category": "instant trade-in credit"
+     },
+     {
+      "device": "toward Galaxy A57 5G",
+      "maxCredit": 205,
+      "category": "instant trade-in credit"
+     },
+     {
+      "device": "toward Galaxy Z Fold8 Ultra",
+      "maxCredit": 800,
       "category": "instant trade-in credit"
      },
      {
@@ -398,6 +588,31 @@
      "status": 200
     },
     {
+     "route": "buy:Galaxy A17 5G",
+     "url": "https://www.samsung.com/us/smartphones/galaxy-a17-5g/buy/",
+     "status": 200
+    },
+    {
+     "route": "buy:Galaxy A27 5G",
+     "url": "https://www.samsung.com/us/smartphones/galaxy-a27-5g/buy/",
+     "status": 200
+    },
+    {
+     "route": "buy:Galaxy A37 5G",
+     "url": "https://www.samsung.com/us/smartphones/galaxy-a37-5g/buy/",
+     "status": 200
+    },
+    {
+     "route": "buy:Galaxy A57 5G",
+     "url": "https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/",
+     "status": 200
+    },
+    {
+     "route": "buy:Galaxy Z Fold8 Ultra",
+     "url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/buy/",
+     "status": 200
+    },
+    {
      "route": "tradeIn",
      "url": "https://www.samsung.com/us/trade-in/",
      "status": 200
@@ -412,7 +627,12 @@
       "Galaxy S26": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/",
       "Galaxy S26 FE": "https://www.samsung.com/us/smartphones/galaxy-s26-fe/buy/",
       "Galaxy Z Fold8": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/buy/",
-      "Galaxy Z Flip8": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/"
+      "Galaxy Z Flip8": "https://www.samsung.com/us/smartphones/galaxy-z-flip8/buy/",
+      "Galaxy A17 5G": "https://www.samsung.com/us/smartphones/galaxy-a17-5g/buy/",
+      "Galaxy A27 5G": "https://www.samsung.com/us/smartphones/galaxy-a27-5g/buy/",
+      "Galaxy A37 5G": "https://www.samsung.com/us/smartphones/galaxy-a37-5g/buy/",
+      "Galaxy A57 5G": "https://www.samsung.com/us/smartphones/galaxy-a57-5g/buy/",
+      "Galaxy Z Fold8 Ultra": "https://www.samsung.com/us/smartphones/galaxy-z-fold8-ultra/buy/"
      },
      "tradeIn": "https://www.samsung.com/us/trade-in/"
     }
@@ -558,6 +778,31 @@
     {
      "device": "toward Galaxy Z Flip8",
      "maxCredit": 400,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy A17 5G",
+     "maxCredit": 120,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy A27 5G",
+     "maxCredit": 120,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy A37 5G",
+     "maxCredit": 205,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy A57 5G",
+     "maxCredit": 205,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy Z Fold8 Ultra",
+     "maxCredit": 800,
      "category": "instant trade-in credit"
     },
     {
