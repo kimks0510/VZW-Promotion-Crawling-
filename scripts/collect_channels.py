@@ -663,20 +663,20 @@ def collect_channels(date, fetcher=fetch, sleep=time.sleep):
     sections["BBY"] = _section("BBY", list(by_model.values()), date,
                                "https://www.bestbuy.com")
 
-    amazon = {}
-    for query in AMAZON_QUERIES:
-        url = AMAZON_URL + query.replace(" ", "+")
-        status, body = fetcher(url)
-        sleep(SPACING_SECONDS)
-        found = parse_amazon(body, query) if status == 200 and body else []
-        probes.append({"site": "Amazon", "url": url, "status": status,
-                       "bytes": len(body), "offers": len(found)})
-        print(f"Channels Amazon '{query}': HTTP {status} offers {len(found)}")
-        for o in found:
-            cur = amazon.get(o["model"])
-            if cur is None or o["upfrontPrice"] < cur["upfrontPrice"]:
-                amazon[o["model"]] = o
-    sections["Amazon"] = _section("Amazon", list(amazon.values()), date,
+    # Amazon answers one search and refuses the next ones (503): one query a
+    # day, in turn. _preserve keeps the other models from earlier days.
+    query = AMAZON_QUERIES[datetime.strptime(date, "%Y-%m-%d").toordinal()
+                           % len(AMAZON_QUERIES)]
+    url = AMAZON_URL + query.replace(" ", "+")
+    status, body = fetcher(url)
+    found = parse_amazon(body, query) if status == 200 and body else []
+    for o in found:
+        o["sourceCheckedDate"] = date
+        o["sourceNote"] = f"Amazon {date} 확인"
+    probes.append({"site": "Amazon", "url": url, "status": status,
+                   "bytes": len(body), "offers": len(found)})
+    print(f"Channels Amazon '{query}': HTTP {status} offers {len(found)}")
+    sections["Amazon"] = _section("Amazon", found, date,
                                   "https://www.amazon.com")
     return {"country": "US", "currency": "USD", "observedDate": date,
             "channels": sections, "probes": probes}
@@ -697,6 +697,21 @@ def _preserve(previous, fresh):
             kept["stale"] = True
             kept["probeOnly"] = False
             channels[account] = kept
+    # Amazon rotates one query a day: models another day found stay, with their
+    # own check date, until a full round and two spare days have passed.
+    amazon, old = channels.get("Amazon"), prev_channels.get("Amazon") or {}
+    if amazon and old.get("offers"):
+        today = datetime.strptime(fresh["observedDate"], "%Y-%m-%d")
+        fresh_offers = [] if amazon.get("stale") else amazon["offers"]
+        have = {o["model"] for o in fresh_offers}
+        kept = []
+        for o in old["offers"]:
+            day = o.get("sourceCheckedDate") or old.get("observedDate")
+            if (o["model"] not in have and day and
+                    (today - datetime.strptime(day, "%Y-%m-%d")).days
+                    <= len(AMAZON_QUERIES) + 2):
+                kept.append({**o, "sourceCheckedDate": day, "sourceNote": f"Amazon {day} 확인"})
+        channels["Amazon"] = {**amazon, "offers": fresh_offers + kept}
     # First-seen date carries over while an offer's terms stay the same, so
     # bars grow day by day instead of restarting at every collection.
     def terms(o):
@@ -718,7 +733,8 @@ def _preserve(previous, fresh):
         if section.get("stale"):
             continue
         for o in section.get("offers") or []:
-            if o.get("upfrontPrice") is None:
+            if (o.get("upfrontPrice") is None or
+                    o.get("sourceCheckedDate") not in (None, fresh["observedDate"])):
                 continue
             key = (fresh["observedDate"], account, o["model"])
             if key not in seen:
