@@ -263,6 +263,7 @@ function App() {
   const [forwardPrograms, setForwardPrograms] = useState(null);
   const [manufacturer, setManufacturer] = useState(null);
   const [canada, setCanada] = useState(null);
+  const [channels, setChannels] = useState(null);
   const [deepHistory, setDeepHistory] = useState(null);
   const ui = localeCopy[lang];
 
@@ -309,6 +310,7 @@ function App() {
     fetchJson("downloads/deep-promotions/plan-catalog.json").then((payload) => payload ?? fetchDeep("plan-catalog.json")).then(setPlanCatalog).catch(() => null);
     fetchJson("data/manufacturer-direct.json").then((payload) => payload ?? fetchJson("downloads/deep-promotions/manufacturer-direct.json")).then(setManufacturer).catch(() => null);
     fetchJson("data/ca/canada.json").then(setCanada).catch(() => null);
+    fetchJson("data/channels.json").then((payload) => payload ?? fetchJson("downloads/deep-promotions/channels.json")).then(setChannels).catch(() => null);
     fetchJson("downloads/deep-promotions/deep-promotions-history.json").then(setDeepHistory).catch(() => null);
     fetchJson("data/collection-status.json").then(setCollection).catch(() => setCollection(null));
     fetchJson("data/history.json").then((payload) => { if (payload) setHistory(payload); });
@@ -422,7 +424,7 @@ function App() {
         </div>
       </section>
 
-      {tab === "calendar" && <CalendarView deep={deep} status={deepStatus} catalog={planCatalog} manufacturer={manufacturer} canada={canada} history={deepHistory} country={country} onCountryChange={setCountry} />}
+      {tab === "calendar" && <CalendarView deep={deep} status={deepStatus} catalog={planCatalog} manufacturer={manufacturer} canada={canada} channels={channels} history={deepHistory} country={country} onCountryChange={setCountry} />}
       {tab === "deep" && <DeepView deep={deep} status={deepStatus} catalog={planCatalog} lang={lang} carrier={carrier} onCarrierChange={(next) => changeCarrier(next, "deep")} />}
       {tab === "compare" && <MrcCompareView deep={deep} catalog={planCatalog} forward={forwardPrograms} carrier={carrier} onCarrierChange={(next) => changeCarrier(next, "compare")} />}
       {tab === "market" && <MarketOverview verizonData={verizonData} attData={attData} tmobileData={tmobileData} setCarrier={(next) => changeCarrier(next, "overview")} lang={lang} />}
