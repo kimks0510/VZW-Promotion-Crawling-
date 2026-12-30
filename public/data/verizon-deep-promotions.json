@@ -6,7 +6,7 @@
   "market": "US",
   "verification": "public sources only; no login / no personal info; unknown fields are null + unknownFields (미확인)",
   "counting": "entity: one record per promotionId; queryModels lists every attached model (bundles count once)",
-  "byModelRecords": 677
+  "byModelRecords": 593
  },
  "promotions": [
   {
@@ -4818,10 +4818,9 @@
    "carrier": "Verizon",
    "brand": "Samsung",
    "queryModels": [
-    "Galaxy S25 Ultra",
-    "Galaxy S25+"
+    "Galaxy S25 Ultra"
    ],
-   "headlineModel": "2개 모델 공통",
+   "headlineModel": "Galaxy S25 Ultra",
    "benefitModel": "Galaxy S25 Ultra",
    "benefitType": "bill_credits",
    "category": "EIP",
@@ -4841,7 +4840,7 @@
       "Unlimited Ultimate"
      ],
      "credit": 1000.0,
-     "monthly": null
+     "monthly": 8.33
     },
     {
      "tier": 2,
@@ -4850,7 +4849,7 @@
       "Unlimited Plus"
      ],
      "credit": 1000.0,
-     "monthly": null
+     "monthly": 8.33
     },
     {
      "tier": 3,
@@ -4859,12 +4858,12 @@
       "Unlimited Welcome"
      ],
      "credit": 520.0,
-     "monthly": null
+     "monthly": 21.66
     }
    ],
    "headlineCredit": 1000,
-   "headlineMonthly": null,
-   "retail": null,
+   "headlineMonthly": 8.33,
+   "retail": 1299.99,
    "termMonths": 36,
    "tradeIn": {
     "required": false,
@@ -4883,8 +4882,7 @@
     "campaignIds=['122432']",
     "sedOfferId=493998",
     "isPortInRestricted=False",
-    "plan-tier ladder via prospect getEligiblePlanPricePromotions (BIC NEW/AAL)",
-    "entity view: 1 promotion attached to 2 models; per-model amounts in legacy.modelVariants / by-model file"
+    "plan-tier ladder via prospect getEligiblePlanPricePromotions (BIC NEW/AAL)"
    ],
    "source": {
     "type": "public_grid",
@@ -4898,9 +4896,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "headlineMonthly(varies-by-model; see legacy.modelVariants)",
-    "lineCharge",
-    "retail(varies-by-model; see legacy.modelVariants)"
+    "lineCharge"
    ],
    "legacy": {
     "tierStatus": {
@@ -4929,24 +4925,9 @@
     "canonicalUrl": "smartphones/samsung-galaxy-s25-ultra/",
     "sorId": "SMS938UZBV",
     "defaultSkuId": "sku6019387",
-    "modelCount": 2,
+    "modelCount": 1,
     "byModelRecordIds": [
-     "verizon-dev21412321-promo4406197",
-     "verizon-dev21412322-promo4406197"
-    ],
-    "modelVariants": [
-     {
-      "model": "Galaxy S25 Ultra",
-      "credit": 1000,
-      "monthly": 8.33,
-      "retail": 1299.99
-     },
-     {
-      "model": "Galaxy S25+",
-      "credit": 1000,
-      "monthly": 0,
-      "retail": 999.99
-     }
+     "verizon-dev21412321-promo4406197"
     ]
    },
    "observedPeriod": {
@@ -4996,12 +4977,12 @@
      "label": "High",
      "planName": "Unlimited Ultimate",
      "planMonthly": 95,
-     "deviceMonthly": null,
+     "deviceMonthly": 8.33,
      "creditTotal": 1000.0,
      "monthlyCredit": 27.78,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 103.33,
+     "totalCostTerm": 3719.88,
      "vsLow": {
       "planDeltaMonthly": 30,
       "planDeltaTerm": 1080,
@@ -5013,12 +4994,12 @@
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": null,
+     "deviceMonthly": 8.33,
      "creditTotal": 1000.0,
      "monthlyCredit": 27.78,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 88.33,
+     "totalCostTerm": 3179.88,
      "vsLow": {
       "planDeltaMonthly": 15,
       "planDeltaTerm": 540,
@@ -5030,113 +5011,15 @@
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
-     "deviceMonthly": null,
+     "deviceMonthly": 21.66,
      "creditTotal": 520.0,
      "monthlyCredit": 14.44,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 86.66,
+     "totalCostTerm": 3119.76,
      "vsLow": null
     }
-   ],
-   "variantEconomics": {
-    "Galaxy S25 Ultra": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 8.33,
-      "creditTotal": 1000.0,
-      "monthlyCredit": 27.78,
-      "termMonths": 36,
-      "totalMonthly": 103.33,
-      "totalCostTerm": 3719.88,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 480.0,
-       "netDeltaTerm": 600.0
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 8.33,
-      "creditTotal": 1000.0,
-      "monthlyCredit": 27.78,
-      "termMonths": 36,
-      "totalMonthly": 88.33,
-      "totalCostTerm": 3179.88,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 480.0,
-       "netDeltaTerm": 60.0
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 21.67,
-      "creditTotal": 520.0,
-      "monthlyCredit": 14.44,
-      "termMonths": 36,
-      "totalMonthly": 86.67,
-      "totalCostTerm": 3120.12,
-      "vsLow": null
-     }
-    ],
-    "Galaxy S25+": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 1000.0,
-      "monthlyCredit": 27.78,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 480.0,
-       "netDeltaTerm": 600.0
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 1000.0,
-      "monthlyCredit": 27.78,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 480.0,
-       "netDeltaTerm": 60.0
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 13.33,
-      "creditTotal": 520.0,
-      "monthlyCredit": 14.44,
-      "termMonths": 36,
-      "totalMonthly": 78.33,
-      "totalCostTerm": 2819.88,
-      "vsLow": null
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "verizon-entity-promo4406206",
@@ -8368,10 +8251,9 @@
    "carrier": "Verizon",
    "brand": "Samsung",
    "queryModels": [
-    "Galaxy S25+",
     "Galaxy S26"
    ],
-   "headlineModel": "2개 모델 공통",
+   "headlineModel": "Galaxy S26",
    "benefitModel": "Galaxy S26",
    "benefitType": "bill_credits",
    "category": "EIP",
@@ -8430,8 +8312,7 @@
     "campaignIds=['123790']",
     "sedOfferId=494148",
     "isPortInRestricted=False",
-    "UPG Mid via getSeoDetails EUP preselect rotation sibling",
-    "entity view: 1 promotion attached to 2 models; per-model amounts in legacy.modelVariants / by-model file"
+    "UPG Mid via getSeoDetails EUP preselect rotation sibling"
    ],
    "source": {
     "type": "public_grid",
@@ -8473,24 +8354,9 @@
     "canonicalUrl": "smartphones/samsung-galaxy-s26/",
     "sorId": "SMS942UZVEV",
     "defaultSkuId": "sku6044535",
-    "modelCount": 2,
+    "modelCount": 1,
     "byModelRecordIds": [
-     "verizon-dev21414260-promo4406342",
-     "verizon-dev21412322-promo4406342"
-    ],
-    "modelVariants": [
-     {
-      "model": "Galaxy S26",
-      "credit": 1000,
-      "monthly": 0,
-      "retail": 999.99
-     },
-     {
-      "model": "Galaxy S25+",
-      "credit": 1000,
-      "monthly": 0,
-      "retail": 999.99
-     }
+     "verizon-dev21414260-promo4406342"
     ]
    },
    "observedPeriod": {
@@ -8563,85 +8429,7 @@
      "totalCostTerm": null,
      "vsLow": null
     }
-   ],
-   "variantEconomics": {
-    "Galaxy S26": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0,
-      "creditTotal": 1000,
-      "monthlyCredit": 27.78,
-      "termMonths": 36,
-      "totalMonthly": 95,
-      "totalCostTerm": 3420,
-      "vsLow": null
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 7.77,
-      "creditTotal": 720.0,
-      "monthlyCredit": 20.0,
-      "termMonths": 36,
-      "totalMonthly": 87.77,
-      "totalCostTerm": 3159.72,
-      "vsLow": null
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
-      "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
-     }
-    ],
-    "Galaxy S25+": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0,
-      "creditTotal": 1000,
-      "monthlyCredit": 27.78,
-      "termMonths": 36,
-      "totalMonthly": 95,
-      "totalCostTerm": 3420,
-      "vsLow": null
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 7.77,
-      "creditTotal": 720.0,
-      "monthlyCredit": 20.0,
-      "termMonths": 36,
-      "totalMonthly": 87.77,
-      "totalCostTerm": 3159.72,
-      "vsLow": null
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
-      "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "verizon-entity-promo4406344",
@@ -14145,10 +13933,8 @@
    "brand": "Samsung",
    "queryModels": [
     "Galaxy A15 5G (Certified Pre-Owned)",
-    "Galaxy A16 5G",
     "Galaxy A16 5G (Certified Pre-Owned)",
     "Galaxy A17 5G",
-    "Galaxy A36 5G",
     "Galaxy A36 5G (Certified Pre-Owned)",
     "Galaxy A37 5G",
     "Galaxy S22 (Certified Pre-Owned)",
@@ -14158,7 +13944,6 @@
     "Galaxy S23+ (Certified Pre-Owned)",
     "Galaxy S24 (Certified Pre-Owned)",
     "Galaxy S24 FE (Certified Pre-Owned)",
-    "Galaxy S24 Ultra",
     "Galaxy S24 Ultra (Certified Pre-Owned)",
     "Galaxy S24+",
     "Galaxy S24+ (Certified Pre-Owned)",
@@ -14168,7 +13953,6 @@
     "Galaxy S25 Edge (Certified Pre-Owned)",
     "Galaxy S25 Ultra",
     "Galaxy S25 Ultra (Certified Pre-Owned)",
-    "Galaxy S25+",
     "Galaxy S25+ (Certified Pre-Owned)",
     "Galaxy S26",
     "Galaxy S26 (Certified Pre-Owned)",
@@ -14176,19 +13960,13 @@
     "Galaxy S26 Ultra",
     "Galaxy S26+",
     "Galaxy S26+ (Certified Pre-Owned)",
-    "Galaxy Z Flip3 5G",
     "Galaxy Z Flip5",
     "Galaxy Z Flip6 (Certified Pre-Owned)",
     "Galaxy Z Flip7",
     "Galaxy Z Flip7 (Certified Pre-Owned)",
-    "Galaxy Z Fold5",
-    "Galaxy Z Fold6",
     "Galaxy Z Fold6 (Certified Pre-Owned)",
-    "Galaxy Z Fold7",
     "Galaxy Z Fold8",
     "Galaxy Z Fold8 Ultra",
-    "Google Pixel 10 Pro",
-    "Google Pixel 10 Pro XL",
     "Google Pixel 10a",
     "Google Pixel 11",
     "Google Pixel 11 Pro",
@@ -14198,18 +13976,14 @@
     "Google Pixel 8 Pro (Certified Pre-Owned)",
     "Google Pixel 8a (Certified Pre-Owned)",
     "Google Pixel 9 (Certified Pre-Owned)",
-    "Google Pixel 9 Pro",
     "Google Pixel 9 Pro (Certified Pre-Owned)",
     "Google Pixel 9 Pro Fold (Certified Pre-Owned)",
     "Google Pixel 9 Pro XL (Certified Pre-Owned)",
     "Google Pixel 9a (Certified Pre-Owned)",
     "Kyocera DuraForce PRO 3",
     "Kyocera DuraForce Ultra 5G UW",
-    "Kyocera DuraSport 5G UW",
     "Motorola edge - 2025",
     "Motorola edge - 2026",
-    "Motorola edge+",
-    "Motorola edge+ 5G UW",
     "Motorola moto g - 2026",
     "Motorola razr - 2026",
     "Motorola razr 2025",
@@ -14219,7 +13993,7 @@
     "Motorola razr+ 2026",
     "Orbic Trophy 5G"
    ],
-   "headlineModel": "Smartwatch (외 73개 모델 공통)",
+   "headlineModel": "Smartwatch (외 59개 모델 공통)",
    "benefitModel": "Smartwatch",
    "benefitType": "discount",
    "category": "ETC",
@@ -14283,7 +14057,7 @@
     "sedOfferId=487298",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 74 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 60 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -14325,7 +14099,7 @@
     "canonicalUrl": "smartphones/samsung-galaxy-z-fold8-ultra/",
     "sorId": "SMF976UZVV",
     "defaultSkuId": "sku6049270",
-    "modelCount": 74,
+    "modelCount": 60,
     "byModelRecordIds": [
      "verizon-dev21415482-promo4404686",
      "verizon-dev21416287-promo4404686",
@@ -14358,20 +14132,6 @@
      "verizon-dev21412321-promo4404686",
      "verizon-dev21411193-promo4404686",
      "verizon-dev21413584-promo4404686",
-     "verizon-dev21412322-promo4404686",
-     "verizon-dev21411896-promo4404686",
-     "verizon-dev17040036-promo4404686",
-     "verizon-dev21413075-promo4404686",
-     "verizon-dev18400342-promo4404686",
-     "verizon-dev21412412-promo4404686",
-     "verizon-dev21411752-promo4404686",
-     "verizon-dev21412394-promo4404686",
-     "verizon-dev21411188-promo4404686",
-     "verizon-dev21413272-promo4404686",
-     "verizon-dev13040071-promo4404686",
-     "verizon-dev21413278-promo4404686",
-     "verizon-dev21410439-promo4404686",
-     "verizon-dev16280007-promo4404686",
      "verizon-dev21416931-promo4404686",
      "verizon-dev21415976-promo4404686",
      "verizon-dev21416235-promo4404686",
@@ -14588,90 +14348,6 @@
       "credit": 430,
       "monthly": 0,
       "retail": 399.99
-     },
-     {
-      "model": "Galaxy S25+",
-      "credit": 430,
-      "monthly": 15.83,
-      "retail": 999.99
-     },
-     {
-      "model": "Google Pixel 9 Pro",
-      "credit": 430,
-      "monthly": 15.83,
-      "retail": 999.99
-     },
-     {
-      "model": "Kyocera DuraSport 5G UW",
-      "credit": 430,
-      "monthly": 4.17,
-      "retail": 579.99
-     },
-     {
-      "model": "Galaxy Z Fold7",
-      "credit": 430,
-      "monthly": 43.61,
-      "retail": 1999.99
-     },
-     {
-      "model": "Motorola edge+ 5G UW",
-      "credit": 430,
-      "monthly": 11.67,
-      "retail": 849.99
-     },
-     {
-      "model": "Galaxy A36 5G",
-      "credit": 430,
-      "monthly": 0,
-      "retail": 399.99
-     },
-     {
-      "model": "Galaxy Z Fold6",
-      "credit": 430,
-      "monthly": 40.83,
-      "retail": 1899.99
-     },
-     {
-      "model": "Galaxy A16 5G",
-      "credit": 430,
-      "monthly": 0,
-      "retail": 199.99
-     },
-     {
-      "model": "Galaxy S24 Ultra",
-      "credit": 430,
-      "monthly": 27.5,
-      "retail": 1419.99
-     },
-     {
-      "model": "Google Pixel 10 Pro",
-      "credit": 430,
-      "monthly": 10.28,
-      "retail": 799.99
-     },
-     {
-      "model": "Motorola edge+",
-      "credit": 430,
-      "monthly": 12.22,
-      "retail": 869.99
-     },
-     {
-      "model": "Google Pixel 10 Pro XL",
-      "credit": 430,
-      "monthly": 24.72,
-      "retail": 1319.99
-     },
-     {
-      "model": "Galaxy Z Fold5",
-      "credit": 430,
-      "monthly": 41.39,
-      "retail": 1919.99
-     },
-     {
-      "model": "Galaxy Z Flip3 5G",
-      "credit": 430,
-      "monthly": 15.83,
-      "retail": 999.99
      },
      {
       "model": "Galaxy Z Flip7 (Certified Pre-Owned)",
@@ -16422,678 +16098,6 @@
       "vsLow": null
      }
     ],
-    "Galaxy S25+": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 15.83,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 110.83,
-      "totalCostTerm": 3989.88,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 15.83,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 95.83,
-      "totalCostTerm": 3449.88,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 15.83,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 80.83,
-      "totalCostTerm": 2909.88,
-      "vsLow": null
-     }
-    ],
-    "Google Pixel 9 Pro": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 15.83,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 110.83,
-      "totalCostTerm": 3989.88,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 15.83,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 95.83,
-      "totalCostTerm": 3449.88,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 15.83,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 80.83,
-      "totalCostTerm": 2909.88,
-      "vsLow": null
-     }
-    ],
-    "Kyocera DuraSport 5G UW": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 4.17,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 99.17,
-      "totalCostTerm": 3570.12,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 4.17,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 84.17,
-      "totalCostTerm": 3030.12,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 4.17,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 69.17,
-      "totalCostTerm": 2490.12,
-      "vsLow": null
-     }
-    ],
-    "Galaxy Z Fold7": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 43.61,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 138.61,
-      "totalCostTerm": 4989.96,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 43.61,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 123.61,
-      "totalCostTerm": 4449.96,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 43.61,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 108.61,
-      "totalCostTerm": 3909.96,
-      "vsLow": null
-     }
-    ],
-    "Motorola edge+ 5G UW": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 11.67,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 106.67,
-      "totalCostTerm": 3840.12,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 11.67,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 91.67,
-      "totalCostTerm": 3300.12,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 11.67,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 76.67,
-      "totalCostTerm": 2760.12,
-      "vsLow": null
-     }
-    ],
-    "Galaxy A36 5G": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
-    "Galaxy Z Fold6": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 40.83,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 135.83,
-      "totalCostTerm": 4889.88,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 40.83,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 120.83,
-      "totalCostTerm": 4349.88,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 40.83,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 105.83,
-      "totalCostTerm": 3809.88,
-      "vsLow": null
-     }
-    ],
-    "Galaxy A16 5G": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
-    "Galaxy S24 Ultra": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 27.5,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 122.5,
-      "totalCostTerm": 4410.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 27.5,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 107.5,
-      "totalCostTerm": 3870.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 27.5,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 92.5,
-      "totalCostTerm": 3330.0,
-      "vsLow": null
-     }
-    ],
-    "Google Pixel 10 Pro": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 10.28,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 105.28,
-      "totalCostTerm": 3790.08,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 10.28,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 90.28,
-      "totalCostTerm": 3250.08,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 10.28,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 75.28,
-      "totalCostTerm": 2710.08,
-      "vsLow": null
-     }
-    ],
-    "Motorola edge+": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 12.22,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 107.22,
-      "totalCostTerm": 3859.92,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 12.22,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 92.22,
-      "totalCostTerm": 3319.92,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 12.22,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 77.22,
-      "totalCostTerm": 2779.92,
-      "vsLow": null
-     }
-    ],
-    "Google Pixel 10 Pro XL": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 24.72,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 119.72,
-      "totalCostTerm": 4309.92,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 24.72,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 104.72,
-      "totalCostTerm": 3769.92,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 24.72,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 89.72,
-      "totalCostTerm": 3229.92,
-      "vsLow": null
-     }
-    ],
-    "Galaxy Z Fold5": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 41.39,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 136.39,
-      "totalCostTerm": 4910.04,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 41.39,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 121.39,
-      "totalCostTerm": 4370.04,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 41.39,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 106.39,
-      "totalCostTerm": 3830.04,
-      "vsLow": null
-     }
-    ],
-    "Galaxy Z Flip3 5G": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 15.83,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 110.83,
-      "totalCostTerm": 3989.88,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 15.83,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 95.83,
-      "totalCostTerm": 3449.88,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 15.83,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 80.83,
-      "totalCostTerm": 2909.88,
-      "vsLow": null
-     }
-    ],
     "Galaxy Z Flip7 (Certified Pre-Owned)": [
      {
       "label": "High",
@@ -18494,10 +17498,8 @@
    "brand": "Samsung",
    "queryModels": [
     "Galaxy A15 5G (Certified Pre-Owned)",
-    "Galaxy A16 5G",
     "Galaxy A16 5G (Certified Pre-Owned)",
     "Galaxy A17 5G",
-    "Galaxy A36 5G",
     "Galaxy A36 5G (Certified Pre-Owned)",
     "Galaxy A37 5G",
     "Galaxy S22 (Certified Pre-Owned)",
@@ -18507,7 +17509,6 @@
     "Galaxy S23+ (Certified Pre-Owned)",
     "Galaxy S24 (Certified Pre-Owned)",
     "Galaxy S24 FE (Certified Pre-Owned)",
-    "Galaxy S24 Ultra",
     "Galaxy S24 Ultra (Certified Pre-Owned)",
     "Galaxy S24+",
     "Galaxy S24+ (Certified Pre-Owned)",
@@ -18517,7 +17518,6 @@
     "Galaxy S25 Edge (Certified Pre-Owned)",
     "Galaxy S25 Ultra",
     "Galaxy S25 Ultra (Certified Pre-Owned)",
-    "Galaxy S25+",
     "Galaxy S25+ (Certified Pre-Owned)",
     "Galaxy S26",
     "Galaxy S26 (Certified Pre-Owned)",
@@ -18525,19 +17525,13 @@
     "Galaxy S26 Ultra",
     "Galaxy S26+",
     "Galaxy S26+ (Certified Pre-Owned)",
-    "Galaxy Z Flip3 5G",
     "Galaxy Z Flip5",
     "Galaxy Z Flip6 (Certified Pre-Owned)",
     "Galaxy Z Flip7",
     "Galaxy Z Flip7 (Certified Pre-Owned)",
-    "Galaxy Z Fold5",
-    "Galaxy Z Fold6",
     "Galaxy Z Fold6 (Certified Pre-Owned)",
-    "Galaxy Z Fold7",
     "Galaxy Z Fold8",
     "Galaxy Z Fold8 Ultra",
-    "Google Pixel 10 Pro",
-    "Google Pixel 10 Pro XL",
     "Google Pixel 10a",
     "Google Pixel 11",
     "Google Pixel 11 Pro",
@@ -18547,18 +17541,14 @@
     "Google Pixel 8 Pro (Certified Pre-Owned)",
     "Google Pixel 8a (Certified Pre-Owned)",
     "Google Pixel 9 (Certified Pre-Owned)",
-    "Google Pixel 9 Pro",
     "Google Pixel 9 Pro (Certified Pre-Owned)",
     "Google Pixel 9 Pro Fold (Certified Pre-Owned)",
     "Google Pixel 9 Pro XL (Certified Pre-Owned)",
     "Google Pixel 9a (Certified Pre-Owned)",
     "Kyocera DuraForce PRO 3",
     "Kyocera DuraForce Ultra 5G UW",
-    "Kyocera DuraSport 5G UW",
     "Motorola edge - 2025",
     "Motorola edge - 2026",
-    "Motorola edge+",
-    "Motorola edge+ 5G UW",
     "Motorola moto g - 2026",
     "Motorola razr - 2026",
     "Motorola razr 2025",
@@ -18568,7 +17558,7 @@
     "Motorola razr+ 2026",
     "Orbic Trophy 5G"
    ],
-   "headlineModel": "moto watch ultra (외 73개 모델 공통)",
+   "headlineModel": "moto watch ultra (외 59개 모델 공통)",
    "benefitModel": "moto watch ultra",
    "benefitType": "discount",
    "category": "ETC",
@@ -18632,7 +17622,7 @@
     "sedOfferId=487310",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 74 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 60 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -18674,7 +17664,7 @@
     "canonicalUrl": "smartphones/samsung-galaxy-z-fold8-ultra/",
     "sorId": "SMF976UZVV",
     "defaultSkuId": "sku6049270",
-    "modelCount": 74,
+    "modelCount": 60,
     "byModelRecordIds": [
      "verizon-dev21415482-promo4404691",
      "verizon-dev21416287-promo4404691",
@@ -18707,20 +17697,6 @@
      "verizon-dev21412321-promo4404691",
      "verizon-dev21411193-promo4404691",
      "verizon-dev21413584-promo4404691",
-     "verizon-dev21412322-promo4404691",
-     "verizon-dev21411896-promo4404691",
-     "verizon-dev17040036-promo4404691",
-     "verizon-dev21413075-promo4404691",
-     "verizon-dev18400342-promo4404691",
-     "verizon-dev21412412-promo4404691",
-     "verizon-dev21411752-promo4404691",
-     "verizon-dev21412394-promo4404691",
-     "verizon-dev21411188-promo4404691",
-     "verizon-dev21413272-promo4404691",
-     "verizon-dev13040071-promo4404691",
-     "verizon-dev21413278-promo4404691",
-     "verizon-dev21410439-promo4404691",
-     "verizon-dev16280007-promo4404691",
      "verizon-dev21416931-promo4404691",
      "verizon-dev21415976-promo4404691",
      "verizon-dev21416235-promo4404691",
@@ -18937,90 +17913,6 @@
       "credit": 350,
       "monthly": 1.39,
       "retail": 399.99
-     },
-     {
-      "model": "Galaxy S25+",
-      "credit": 350,
-      "monthly": 18.05,
-      "retail": 999.99
-     },
-     {
-      "model": "Google Pixel 9 Pro",
-      "credit": 350,
-      "monthly": 18.05,
-      "retail": 999.99
-     },
-     {
-      "model": "Kyocera DuraSport 5G UW",
-      "credit": 350,
-      "monthly": 6.39,
-      "retail": 579.99
-     },
-     {
-      "model": "Galaxy Z Fold7",
-      "credit": 350,
-      "monthly": 45.83,
-      "retail": 1999.99
-     },
-     {
-      "model": "Motorola edge+ 5G UW",
-      "credit": 350,
-      "monthly": 13.89,
-      "retail": 849.99
-     },
-     {
-      "model": "Galaxy A36 5G",
-      "credit": 350,
-      "monthly": 1.39,
-      "retail": 399.99
-     },
-     {
-      "model": "Galaxy Z Fold6",
-      "credit": 350,
-      "monthly": 43.05,
-      "retail": 1899.99
-     },
-     {
-      "model": "Galaxy A16 5G",
-      "credit": 350,
-      "monthly": 0,
-      "retail": 199.99
-     },
-     {
-      "model": "Galaxy S24 Ultra",
-      "credit": 350,
-      "monthly": 29.72,
-      "retail": 1419.99
-     },
-     {
-      "model": "Google Pixel 10 Pro",
-      "credit": 350,
-      "monthly": 12.5,
-      "retail": 799.99
-     },
-     {
-      "model": "Motorola edge+",
-      "credit": 350,
-      "monthly": 14.44,
-      "retail": 869.99
-     },
-     {
-      "model": "Google Pixel 10 Pro XL",
-      "credit": 350,
-      "monthly": 26.94,
-      "retail": 1319.99
-     },
-     {
-      "model": "Galaxy Z Fold5",
-      "credit": 350,
-      "monthly": 43.61,
-      "retail": 1919.99
-     },
-     {
-      "model": "Galaxy Z Flip3 5G",
-      "credit": 350,
-      "monthly": 18.05,
-      "retail": 999.99
      },
      {
       "model": "Galaxy Z Flip7 (Certified Pre-Owned)",
@@ -20771,678 +19663,6 @@
       "vsLow": null
      }
     ],
-    "Galaxy S25+": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 18.06,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 113.06,
-      "totalCostTerm": 4070.16,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 18.06,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 98.06,
-      "totalCostTerm": 3530.16,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 18.06,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 83.06,
-      "totalCostTerm": 2990.16,
-      "vsLow": null
-     }
-    ],
-    "Google Pixel 9 Pro": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 18.06,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 113.06,
-      "totalCostTerm": 4070.16,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 18.06,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 98.06,
-      "totalCostTerm": 3530.16,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 18.06,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 83.06,
-      "totalCostTerm": 2990.16,
-      "vsLow": null
-     }
-    ],
-    "Kyocera DuraSport 5G UW": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 6.39,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 101.39,
-      "totalCostTerm": 3650.04,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 6.39,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 86.39,
-      "totalCostTerm": 3110.04,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 6.39,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 71.39,
-      "totalCostTerm": 2570.04,
-      "vsLow": null
-     }
-    ],
-    "Galaxy Z Fold7": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 45.83,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 140.83,
-      "totalCostTerm": 5069.88,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 45.83,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 125.83,
-      "totalCostTerm": 4529.88,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 45.83,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 110.83,
-      "totalCostTerm": 3989.88,
-      "vsLow": null
-     }
-    ],
-    "Motorola edge+ 5G UW": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 13.89,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 108.89,
-      "totalCostTerm": 3920.04,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 13.89,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 93.89,
-      "totalCostTerm": 3380.04,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 13.89,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 78.89,
-      "totalCostTerm": 2840.04,
-      "vsLow": null
-     }
-    ],
-    "Galaxy A36 5G": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 1.39,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 96.39,
-      "totalCostTerm": 3470.04,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 1.39,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 81.39,
-      "totalCostTerm": 2930.04,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 1.39,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 66.39,
-      "totalCostTerm": 2390.04,
-      "vsLow": null
-     }
-    ],
-    "Galaxy Z Fold6": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 43.06,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 138.06,
-      "totalCostTerm": 4970.16,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 43.06,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 123.06,
-      "totalCostTerm": 4430.16,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 43.06,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 108.06,
-      "totalCostTerm": 3890.16,
-      "vsLow": null
-     }
-    ],
-    "Galaxy A16 5G": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
-    "Galaxy S24 Ultra": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 29.72,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 124.72,
-      "totalCostTerm": 4489.92,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 29.72,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 109.72,
-      "totalCostTerm": 3949.92,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 29.72,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 94.72,
-      "totalCostTerm": 3409.92,
-      "vsLow": null
-     }
-    ],
-    "Google Pixel 10 Pro": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 12.5,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 107.5,
-      "totalCostTerm": 3870.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 12.5,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 92.5,
-      "totalCostTerm": 3330.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 12.5,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 77.5,
-      "totalCostTerm": 2790.0,
-      "vsLow": null
-     }
-    ],
-    "Motorola edge+": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 14.44,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 109.44,
-      "totalCostTerm": 3939.84,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 14.44,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 94.44,
-      "totalCostTerm": 3399.84,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 14.44,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 79.44,
-      "totalCostTerm": 2859.84,
-      "vsLow": null
-     }
-    ],
-    "Google Pixel 10 Pro XL": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 26.94,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 121.94,
-      "totalCostTerm": 4389.84,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 26.94,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 106.94,
-      "totalCostTerm": 3849.84,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 26.94,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 91.94,
-      "totalCostTerm": 3309.84,
-      "vsLow": null
-     }
-    ],
-    "Galaxy Z Fold5": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 43.61,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 138.61,
-      "totalCostTerm": 4989.96,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 43.61,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 123.61,
-      "totalCostTerm": 4449.96,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 43.61,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 108.61,
-      "totalCostTerm": 3909.96,
-      "vsLow": null
-     }
-    ],
-    "Galaxy Z Flip3 5G": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 18.06,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 113.06,
-      "totalCostTerm": 4070.16,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 18.06,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 98.06,
-      "totalCostTerm": 3530.16,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 18.06,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 83.06,
-      "totalCostTerm": 2990.16,
-      "vsLow": null
-     }
-    ],
     "Galaxy Z Flip7 (Certified Pre-Owned)": [
      {
       "label": "High",
@@ -22843,10 +21063,8 @@
    "brand": "Samsung",
    "queryModels": [
     "Galaxy A15 5G (Certified Pre-Owned)",
-    "Galaxy A16 5G",
     "Galaxy A16 5G (Certified Pre-Owned)",
     "Galaxy A17 5G",
-    "Galaxy A36 5G",
     "Galaxy A36 5G (Certified Pre-Owned)",
     "Galaxy A37 5G",
     "Galaxy S22 (Certified Pre-Owned)",
@@ -22856,7 +21074,6 @@
     "Galaxy S23+ (Certified Pre-Owned)",
     "Galaxy S24 (Certified Pre-Owned)",
     "Galaxy S24 FE (Certified Pre-Owned)",
-    "Galaxy S24 Ultra",
     "Galaxy S24 Ultra (Certified Pre-Owned)",
     "Galaxy S24+",
     "Galaxy S24+ (Certified Pre-Owned)",
@@ -22866,7 +21083,6 @@
     "Galaxy S25 Edge (Certified Pre-Owned)",
     "Galaxy S25 Ultra",
     "Galaxy S25 Ultra (Certified Pre-Owned)",
-    "Galaxy S25+",
     "Galaxy S25+ (Certified Pre-Owned)",
     "Galaxy S26",
     "Galaxy S26 (Certified Pre-Owned)",
@@ -22874,19 +21090,13 @@
     "Galaxy S26 Ultra",
     "Galaxy S26+",
     "Galaxy S26+ (Certified Pre-Owned)",
-    "Galaxy Z Flip3 5G",
     "Galaxy Z Flip5",
     "Galaxy Z Flip6 (Certified Pre-Owned)",
     "Galaxy Z Flip7",
     "Galaxy Z Flip7 (Certified Pre-Owned)",
-    "Galaxy Z Fold5",
-    "Galaxy Z Fold6",
     "Galaxy Z Fold6 (Certified Pre-Owned)",
-    "Galaxy Z Fold7",
     "Galaxy Z Fold8",
     "Galaxy Z Fold8 Ultra",
-    "Google Pixel 10 Pro",
-    "Google Pixel 10 Pro XL",
     "Google Pixel 10a",
     "Google Pixel 11",
     "Google Pixel 11 Pro",
@@ -22896,18 +21106,14 @@
     "Google Pixel 8 Pro (Certified Pre-Owned)",
     "Google Pixel 8a (Certified Pre-Owned)",
     "Google Pixel 9 (Certified Pre-Owned)",
-    "Google Pixel 9 Pro",
     "Google Pixel 9 Pro (Certified Pre-Owned)",
     "Google Pixel 9 Pro Fold (Certified Pre-Owned)",
     "Google Pixel 9 Pro XL (Certified Pre-Owned)",
     "Google Pixel 9a (Certified Pre-Owned)",
     "Kyocera DuraForce PRO 3",
     "Kyocera DuraForce Ultra 5G UW",
-    "Kyocera DuraSport 5G UW",
     "Motorola edge - 2025",
     "Motorola edge - 2026",
-    "Motorola edge+",
-    "Motorola edge+ 5G UW",
     "Motorola moto g - 2026",
     "Motorola razr - 2026",
     "Motorola razr 2025",
@@ -22917,7 +21123,7 @@
     "Motorola razr+ 2026",
     "Orbic Trophy 5G"
    ],
-   "headlineModel": "Pixel Watch 5 (외 73개 모델 공통)",
+   "headlineModel": "Pixel Watch 5 (외 59개 모델 공통)",
    "benefitModel": "Pixel Watch 5",
    "benefitType": "discount",
    "category": "ETC",
@@ -22981,7 +21187,7 @@
     "sedOfferId=487296",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 74 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 60 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -23023,7 +21229,7 @@
     "canonicalUrl": "smartphones/samsung-galaxy-z-fold8-ultra/",
     "sorId": "SMF976UZVV",
     "defaultSkuId": "sku6049270",
-    "modelCount": 74,
+    "modelCount": 60,
     "byModelRecordIds": [
      "verizon-dev21415482-promo4404692",
      "verizon-dev21416287-promo4404692",
@@ -23056,20 +21262,6 @@
      "verizon-dev21412321-promo4404692",
      "verizon-dev21411193-promo4404692",
      "verizon-dev21413584-promo4404692",
-     "verizon-dev21412322-promo4404692",
-     "verizon-dev21411896-promo4404692",
-     "verizon-dev17040036-promo4404692",
-     "verizon-dev21413075-promo4404692",
-     "verizon-dev18400342-promo4404692",
-     "verizon-dev21412412-promo4404692",
-     "verizon-dev21411752-promo4404692",
-     "verizon-dev21412394-promo4404692",
-     "verizon-dev21411188-promo4404692",
-     "verizon-dev21413272-promo4404692",
-     "verizon-dev13040071-promo4404692",
-     "verizon-dev21413278-promo4404692",
-     "verizon-dev21410439-promo4404692",
-     "verizon-dev16280007-promo4404692",
      "verizon-dev21416931-promo4404692",
      "verizon-dev21415976-promo4404692",
      "verizon-dev21416235-promo4404692",
@@ -23286,90 +21478,6 @@
       "credit": 500,
       "monthly": 0,
       "retail": 399.99
-     },
-     {
-      "model": "Galaxy S25+",
-      "credit": 500,
-      "monthly": 13.88,
-      "retail": 999.99
-     },
-     {
-      "model": "Google Pixel 9 Pro",
-      "credit": 500,
-      "monthly": 13.88,
-      "retail": 999.99
-     },
-     {
-      "model": "Kyocera DuraSport 5G UW",
-      "credit": 500,
-      "monthly": 2.22,
-      "retail": 579.99
-     },
-     {
-      "model": "Galaxy Z Fold7",
-      "credit": 500,
-      "monthly": 41.66,
-      "retail": 1999.99
-     },
-     {
-      "model": "Motorola edge+ 5G UW",
-      "credit": 500,
-      "monthly": 9.72,
-      "retail": 849.99
-     },
-     {
-      "model": "Galaxy A36 5G",
-      "credit": 500,
-      "monthly": 0,
-      "retail": 399.99
-     },
-     {
-      "model": "Galaxy Z Fold6",
-      "credit": 500,
-      "monthly": 38.88,
-      "retail": 1899.99
-     },
-     {
-      "model": "Galaxy A16 5G",
-      "credit": 500,
-      "monthly": 0,
-      "retail": 199.99
-     },
-     {
-      "model": "Galaxy S24 Ultra",
-      "credit": 500,
-      "monthly": 25.55,
-      "retail": 1419.99
-     },
-     {
-      "model": "Google Pixel 10 Pro",
-      "credit": 500,
-      "monthly": 8.33,
-      "retail": 799.99
-     },
-     {
-      "model": "Motorola edge+",
-      "credit": 500,
-      "monthly": 10.27,
-      "retail": 869.99
-     },
-     {
-      "model": "Google Pixel 10 Pro XL",
-      "credit": 500,
-      "monthly": 22.77,
-      "retail": 1319.99
-     },
-     {
-      "model": "Galaxy Z Fold5",
-      "credit": 500,
-      "monthly": 39.44,
-      "retail": 1919.99
-     },
-     {
-      "model": "Galaxy Z Flip3 5G",
-      "credit": 500,
-      "monthly": 13.88,
-      "retail": 999.99
      },
      {
       "model": "Galaxy Z Flip7 (Certified Pre-Owned)",
@@ -25120,678 +23228,6 @@
       "vsLow": null
      }
     ],
-    "Galaxy S25+": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 13.89,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 108.89,
-      "totalCostTerm": 3920.04,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 13.89,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 93.89,
-      "totalCostTerm": 3380.04,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 13.89,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 78.89,
-      "totalCostTerm": 2840.04,
-      "vsLow": null
-     }
-    ],
-    "Google Pixel 9 Pro": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 13.89,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 108.89,
-      "totalCostTerm": 3920.04,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 13.89,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 93.89,
-      "totalCostTerm": 3380.04,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 13.89,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 78.89,
-      "totalCostTerm": 2840.04,
-      "vsLow": null
-     }
-    ],
-    "Kyocera DuraSport 5G UW": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 2.22,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 97.22,
-      "totalCostTerm": 3499.92,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 2.22,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 82.22,
-      "totalCostTerm": 2959.92,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 2.22,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 67.22,
-      "totalCostTerm": 2419.92,
-      "vsLow": null
-     }
-    ],
-    "Galaxy Z Fold7": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 41.67,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 136.67,
-      "totalCostTerm": 4920.12,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 41.67,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 121.67,
-      "totalCostTerm": 4380.12,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 41.67,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 106.67,
-      "totalCostTerm": 3840.12,
-      "vsLow": null
-     }
-    ],
-    "Motorola edge+ 5G UW": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 9.72,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 104.72,
-      "totalCostTerm": 3769.92,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 9.72,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 89.72,
-      "totalCostTerm": 3229.92,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 9.72,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 74.72,
-      "totalCostTerm": 2689.92,
-      "vsLow": null
-     }
-    ],
-    "Galaxy A36 5G": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
-    "Galaxy Z Fold6": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 38.89,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 133.89,
-      "totalCostTerm": 4820.04,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 38.89,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 118.89,
-      "totalCostTerm": 4280.04,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 38.89,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 103.89,
-      "totalCostTerm": 3740.04,
-      "vsLow": null
-     }
-    ],
-    "Galaxy A16 5G": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
-    "Galaxy S24 Ultra": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 25.56,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 120.56,
-      "totalCostTerm": 4340.16,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 25.56,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 105.56,
-      "totalCostTerm": 3800.16,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 25.56,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 90.56,
-      "totalCostTerm": 3260.16,
-      "vsLow": null
-     }
-    ],
-    "Google Pixel 10 Pro": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 8.33,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 103.33,
-      "totalCostTerm": 3719.88,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 8.33,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 88.33,
-      "totalCostTerm": 3179.88,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 8.33,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 73.33,
-      "totalCostTerm": 2639.88,
-      "vsLow": null
-     }
-    ],
-    "Motorola edge+": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 10.28,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 105.28,
-      "totalCostTerm": 3790.08,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 10.28,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 90.28,
-      "totalCostTerm": 3250.08,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 10.28,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 75.28,
-      "totalCostTerm": 2710.08,
-      "vsLow": null
-     }
-    ],
-    "Google Pixel 10 Pro XL": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 22.78,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 117.78,
-      "totalCostTerm": 4240.08,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 22.78,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 102.78,
-      "totalCostTerm": 3700.08,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 22.78,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 87.78,
-      "totalCostTerm": 3160.08,
-      "vsLow": null
-     }
-    ],
-    "Galaxy Z Fold5": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 39.44,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 134.44,
-      "totalCostTerm": 4839.84,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 39.44,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 119.44,
-      "totalCostTerm": 4299.84,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 39.44,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 104.44,
-      "totalCostTerm": 3759.84,
-      "vsLow": null
-     }
-    ],
-    "Galaxy Z Flip3 5G": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 13.89,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 108.89,
-      "totalCostTerm": 3920.04,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 13.89,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 93.89,
-      "totalCostTerm": 3380.04,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 13.89,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 78.89,
-      "totalCostTerm": 2840.04,
-      "vsLow": null
-     }
-    ],
     "Galaxy Z Flip7 (Certified Pre-Owned)": [
      {
       "label": "High",
@@ -27191,8 +24627,6 @@
    "carrier": "Verizon",
    "brand": "Motorola",
    "queryModels": [
-    "Google Pixel 10 Pro",
-    "Google Pixel 10 Pro XL",
     "Google Pixel 10a",
     "Google Pixel 11",
     "Google Pixel 11 Pro",
@@ -27202,18 +24636,14 @@
     "Google Pixel 8 Pro (Certified Pre-Owned)",
     "Google Pixel 8a (Certified Pre-Owned)",
     "Google Pixel 9 (Certified Pre-Owned)",
-    "Google Pixel 9 Pro",
     "Google Pixel 9 Pro (Certified Pre-Owned)",
     "Google Pixel 9 Pro Fold (Certified Pre-Owned)",
     "Google Pixel 9 Pro XL (Certified Pre-Owned)",
     "Google Pixel 9a (Certified Pre-Owned)",
     "Kyocera DuraForce PRO 3",
     "Kyocera DuraForce Ultra 5G UW",
-    "Kyocera DuraSport 5G UW",
     "Motorola edge - 2025",
     "Motorola edge - 2026",
-    "Motorola edge+",
-    "Motorola edge+ 5G UW",
     "Motorola moto g - 2026",
     "Motorola razr - 2026",
     "Motorola razr 2025",
@@ -27223,7 +24653,7 @@
     "Motorola razr+ 2026",
     "Orbic Trophy 5G"
    ],
-   "headlineModel": "Tablet (외 30개 모델 공통)",
+   "headlineModel": "Tablet (외 24개 모델 공통)",
    "benefitModel": "Tablet",
    "benefitType": "discount",
    "category": "ETC",
@@ -27287,7 +24717,7 @@
     "sedOfferId=493788",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 31 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 25 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -27329,7 +24759,7 @@
     "canonicalUrl": "smartphones/motorola-razr-2026-crystals-by-swarovski/",
     "sorId": "MOTXT2657VB",
     "defaultSkuId": "sku6052069",
-    "modelCount": 31,
+    "modelCount": 25,
     "byModelRecordIds": [
      "verizon-dev21416660-promo4405952",
      "verizon-dev21416051-promo4405952",
@@ -27348,12 +24778,6 @@
      "verizon-dev21410277-promo4405952",
      "verizon-dev14880029-promo4405952",
      "verizon-dev21413584-promo4405952",
-     "verizon-dev21411896-promo4405952",
-     "verizon-dev17040036-promo4405952",
-     "verizon-dev18400342-promo4405952",
-     "verizon-dev21413272-promo4405952",
-     "verizon-dev13040071-promo4405952",
-     "verizon-dev21413278-promo4405952",
      "verizon-dev21412898-promo4405952",
      "verizon-dev21413279-promo4405952",
      "verizon-dev21412875-promo4405952",
@@ -27465,42 +24889,6 @@
       "credit": 650,
       "monthly": 0,
       "retail": 399.99
-     },
-     {
-      "model": "Google Pixel 9 Pro",
-      "credit": 650,
-      "monthly": 9.71,
-      "retail": 999.99
-     },
-     {
-      "model": "Kyocera DuraSport 5G UW",
-      "credit": 650,
-      "monthly": 0,
-      "retail": 579.99
-     },
-     {
-      "model": "Motorola edge+ 5G UW",
-      "credit": 650,
-      "monthly": 5.55,
-      "retail": 849.99
-     },
-     {
-      "model": "Google Pixel 10 Pro",
-      "credit": 650,
-      "monthly": 4.16,
-      "retail": 799.99
-     },
-     {
-      "model": "Motorola edge+",
-      "credit": 650,
-      "monthly": 6.1,
-      "retail": 869.99
-     },
-     {
-      "model": "Google Pixel 10 Pro XL",
-      "credit": 650,
-      "monthly": 18.6,
-      "retail": 1319.99
      },
      {
       "model": "Google Pixel 8 (Certified Pre-Owned)",
@@ -28453,294 +25841,6 @@
       "vsLow": null
      }
     ],
-    "Google Pixel 9 Pro": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 9.72,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 104.72,
-      "totalCostTerm": 3769.92,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 9.72,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 89.72,
-      "totalCostTerm": 3229.92,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 9.72,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 74.72,
-      "totalCostTerm": 2689.92,
-      "vsLow": null
-     }
-    ],
-    "Kyocera DuraSport 5G UW": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
-    "Motorola edge+ 5G UW": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 5.56,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 100.56,
-      "totalCostTerm": 3620.16,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 5.56,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 85.56,
-      "totalCostTerm": 3080.16,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 5.56,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 70.56,
-      "totalCostTerm": 2540.16,
-      "vsLow": null
-     }
-    ],
-    "Google Pixel 10 Pro": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 4.17,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 99.17,
-      "totalCostTerm": 3570.12,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 4.17,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 84.17,
-      "totalCostTerm": 3030.12,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 4.17,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 69.17,
-      "totalCostTerm": 2490.12,
-      "vsLow": null
-     }
-    ],
-    "Motorola edge+": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 6.11,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 101.11,
-      "totalCostTerm": 3639.96,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 6.11,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 86.11,
-      "totalCostTerm": 3099.96,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 6.11,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 71.11,
-      "totalCostTerm": 2559.96,
-      "vsLow": null
-     }
-    ],
-    "Google Pixel 10 Pro XL": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 18.61,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 113.61,
-      "totalCostTerm": 4089.96,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 18.61,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 98.61,
-      "totalCostTerm": 3549.96,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 18.61,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 83.61,
-      "totalCostTerm": 3009.96,
-      "vsLow": null
-     }
-    ],
     "Google Pixel 8 (Certified Pre-Owned)": [
      {
       "label": "High",
@@ -29132,8 +26232,6 @@
    "carrier": "Verizon",
    "brand": "Motorola",
    "queryModels": [
-    "Google Pixel 10 Pro",
-    "Google Pixel 10 Pro XL",
     "Google Pixel 10a",
     "Google Pixel 11",
     "Google Pixel 11 Pro",
@@ -29143,18 +26241,14 @@
     "Google Pixel 8 Pro (Certified Pre-Owned)",
     "Google Pixel 8a (Certified Pre-Owned)",
     "Google Pixel 9 (Certified Pre-Owned)",
-    "Google Pixel 9 Pro",
     "Google Pixel 9 Pro (Certified Pre-Owned)",
     "Google Pixel 9 Pro Fold (Certified Pre-Owned)",
     "Google Pixel 9 Pro XL (Certified Pre-Owned)",
     "Google Pixel 9a (Certified Pre-Owned)",
     "Kyocera DuraForce PRO 3",
     "Kyocera DuraForce Ultra 5G UW",
-    "Kyocera DuraSport 5G UW",
     "Motorola edge - 2025",
     "Motorola edge - 2026",
-    "Motorola edge+",
-    "Motorola edge+ 5G UW",
     "Motorola moto g - 2026",
     "Motorola razr - 2026",
     "Motorola razr 2025",
@@ -29164,7 +26258,7 @@
     "Motorola razr+ 2026",
     "Orbic Trophy 5G"
    ],
-   "headlineModel": "Galaxy Tab A11+ 5G (외 30개 모델 공통)",
+   "headlineModel": "Galaxy Tab A11+ 5G (외 24개 모델 공통)",
    "benefitModel": "Galaxy Tab A11+ 5G",
    "benefitType": "discount",
    "category": "ETC",
@@ -29228,7 +26322,7 @@
     "sedOfferId=493790",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 31 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 25 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -29270,7 +26364,7 @@
     "canonicalUrl": "smartphones/motorola-razr-2026-crystals-by-swarovski/",
     "sorId": "MOTXT2657VB",
     "defaultSkuId": "sku6052069",
-    "modelCount": 31,
+    "modelCount": 25,
     "byModelRecordIds": [
      "verizon-dev21416660-promo4405953",
      "verizon-dev21416051-promo4405953",
@@ -29289,12 +26383,6 @@
      "verizon-dev21410277-promo4405953",
      "verizon-dev14880029-promo4405953",
      "verizon-dev21413584-promo4405953",
-     "verizon-dev21411896-promo4405953",
-     "verizon-dev17040036-promo4405953",
-     "verizon-dev18400342-promo4405953",
-     "verizon-dev21413272-promo4405953",
-     "verizon-dev13040071-promo4405953",
-     "verizon-dev21413278-promo4405953",
      "verizon-dev21412898-promo4405953",
      "verizon-dev21413279-promo4405953",
      "verizon-dev21412875-promo4405953",
@@ -29406,42 +26494,6 @@
       "credit": 330,
       "monthly": 1.94,
       "retail": 399.99
-     },
-     {
-      "model": "Google Pixel 9 Pro",
-      "credit": 330,
-      "monthly": 18.6,
-      "retail": 999.99
-     },
-     {
-      "model": "Kyocera DuraSport 5G UW",
-      "credit": 330,
-      "monthly": 6.94,
-      "retail": 579.99
-     },
-     {
-      "model": "Motorola edge+ 5G UW",
-      "credit": 330,
-      "monthly": 14.44,
-      "retail": 849.99
-     },
-     {
-      "model": "Google Pixel 10 Pro",
-      "credit": 330,
-      "monthly": 13.05,
-      "retail": 799.99
-     },
-     {
-      "model": "Motorola edge+",
-      "credit": 330,
-      "monthly": 14.99,
-      "retail": 869.99
-     },
-     {
-      "model": "Google Pixel 10 Pro XL",
-      "credit": 330,
-      "monthly": 27.49,
-      "retail": 1319.99
      },
      {
       "model": "Google Pixel 8 (Certified Pre-Owned)",
@@ -30394,294 +27446,6 @@
       "vsLow": null
      }
     ],
-    "Google Pixel 9 Pro": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 18.61,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 113.61,
-      "totalCostTerm": 4089.96,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 18.61,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 98.61,
-      "totalCostTerm": 3549.96,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 18.61,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 83.61,
-      "totalCostTerm": 3009.96,
-      "vsLow": null
-     }
-    ],
-    "Kyocera DuraSport 5G UW": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 6.94,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 101.94,
-      "totalCostTerm": 3669.84,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 6.94,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 86.94,
-      "totalCostTerm": 3129.84,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 6.94,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 71.94,
-      "totalCostTerm": 2589.84,
-      "vsLow": null
-     }
-    ],
-    "Motorola edge+ 5G UW": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 14.44,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 109.44,
-      "totalCostTerm": 3939.84,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 14.44,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 94.44,
-      "totalCostTerm": 3399.84,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 14.44,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 79.44,
-      "totalCostTerm": 2859.84,
-      "vsLow": null
-     }
-    ],
-    "Google Pixel 10 Pro": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 13.06,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 108.06,
-      "totalCostTerm": 3890.16,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 13.06,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 93.06,
-      "totalCostTerm": 3350.16,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 13.06,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 78.06,
-      "totalCostTerm": 2810.16,
-      "vsLow": null
-     }
-    ],
-    "Motorola edge+": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 15.0,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 110.0,
-      "totalCostTerm": 3960.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 15.0,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 15.0,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": null
-     }
-    ],
-    "Google Pixel 10 Pro XL": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 27.5,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 122.5,
-      "totalCostTerm": 4410.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 27.5,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 107.5,
-      "totalCostTerm": 3870.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 27.5,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 92.5,
-      "totalCostTerm": 3330.0,
-      "vsLow": null
-     }
-    ],
     "Google Pixel 8 (Certified Pre-Owned)": [
      {
       "label": "High",
@@ -31085,15 +27849,12 @@
     "Apple iPhone 15 (Certified Pre-Owned)",
     "Apple iPhone 15 Plus (Certified Pre-Owned)",
     "Apple iPhone 15 Pro (Certified Pre-Owned)",
-    "Apple iPhone 15 Pro Max",
     "Apple iPhone 15 Pro Max (Certified Pre-Owned)",
     "Apple iPhone 16",
     "Apple iPhone 16 (Certified Pre-Owned)",
     "Apple iPhone 16 Plus",
     "Apple iPhone 16 Plus (Certified Pre-Owned)",
-    "Apple iPhone 16 Pro",
     "Apple iPhone 16 Pro (Certified Pre-Owned)",
-    "Apple iPhone 16 Pro Max",
     "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
     "Apple iPhone 16e",
     "Apple iPhone 16e (Certified Pre-Owned)",
@@ -31111,7 +27872,7 @@
     "Apple iPhone Duo",
     "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)"
    ],
-   "headlineModel": "Tablet (외 36개 모델 공통)",
+   "headlineModel": "Tablet (외 33개 모델 공통)",
    "benefitModel": "Tablet",
    "benefitType": "discount",
    "category": "ETC",
@@ -31175,7 +27936,7 @@
     "sedOfferId=493786",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 37 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 34 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -31217,7 +27978,7 @@
     "canonicalUrl": "smartphones/apple-iphone-duo/",
     "sorId": "MK1E4LL/A",
     "defaultSkuId": "sku6053346",
-    "modelCount": 37,
+    "modelCount": 34,
     "byModelRecordIds": [
      "verizon-dev21416628-promo4405954",
      "verizon-dev21416584-promo4405954",
@@ -31235,9 +27996,6 @@
      "verizon-dev21413628-promo4405954",
      "verizon-dev21412544-promo4405954",
      "verizon-dev21412082-promo4405954",
-     "verizon-dev21412084-promo4405954",
-     "verizon-dev21410696-promo4405954",
-     "verizon-dev21412089-promo4405954",
      "verizon-dev21410629-promo4405954",
      "verizon-dev20120030-promo4405954",
      "verizon-dev20120028-promo4405954",
@@ -31353,24 +28111,6 @@
       "credit": 600,
       "monthly": 6.38,
       "retail": 829.99
-     },
-     {
-      "model": "Apple iPhone 16 Pro Max",
-      "credit": 600,
-      "monthly": 13.88,
-      "retail": 1099.99
-     },
-     {
-      "model": "Apple iPhone 15 Pro Max",
-      "credit": 600,
-      "monthly": 13.88,
-      "retail": 1099.99
-     },
-     {
-      "model": "Apple iPhone 16 Pro",
-      "credit": 600,
-      "monthly": 8.32,
-      "retail": 899.99
      },
      {
       "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
@@ -32335,150 +29075,6 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 16 Pro Max": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 13.89,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 108.89,
-      "totalCostTerm": 3920.04,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 13.89,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 93.89,
-      "totalCostTerm": 3380.04,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 13.89,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 78.89,
-      "totalCostTerm": 2840.04,
-      "vsLow": null
-     }
-    ],
-    "Apple iPhone 15 Pro Max": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 13.89,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 108.89,
-      "totalCostTerm": 3920.04,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 13.89,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 93.89,
-      "totalCostTerm": 3380.04,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 13.89,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 78.89,
-      "totalCostTerm": 2840.04,
-      "vsLow": null
-     }
-    ],
-    "Apple iPhone 16 Pro": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 8.33,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 103.33,
-      "totalCostTerm": 3719.88,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 8.33,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 88.33,
-      "totalCostTerm": 3179.88,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 8.33,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 73.33,
-      "totalCostTerm": 2639.88,
-      "vsLow": null
-     }
-    ],
     "Apple iPhone 14 Pro (Certified Pre-Owned)": [
      {
       "label": "High",
@@ -33362,15 +29958,12 @@
     "Apple iPhone 15 (Certified Pre-Owned)",
     "Apple iPhone 15 Plus (Certified Pre-Owned)",
     "Apple iPhone 15 Pro (Certified Pre-Owned)",
-    "Apple iPhone 15 Pro Max",
     "Apple iPhone 15 Pro Max (Certified Pre-Owned)",
     "Apple iPhone 16",
     "Apple iPhone 16 (Certified Pre-Owned)",
     "Apple iPhone 16 Plus",
     "Apple iPhone 16 Plus (Certified Pre-Owned)",
-    "Apple iPhone 16 Pro",
     "Apple iPhone 16 Pro (Certified Pre-Owned)",
-    "Apple iPhone 16 Pro Max",
     "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
     "Apple iPhone 16e",
     "Apple iPhone 16e (Certified Pre-Owned)",
@@ -33388,7 +29981,7 @@
     "Apple iPhone Duo",
     "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)"
    ],
-   "headlineModel": "Watch SE (2nd Gen) (외 36개 모델 공통)",
+   "headlineModel": "Watch SE (2nd Gen) (외 33개 모델 공통)",
    "benefitModel": "Watch SE (2nd Gen)",
    "benefitType": "discount",
    "category": "ETC",
@@ -33452,7 +30045,7 @@
     "sedOfferId=493808",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 37 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 34 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -33494,7 +30087,7 @@
     "canonicalUrl": "smartphones/apple-iphone-duo/",
     "sorId": "MK1E4LL/A",
     "defaultSkuId": "sku6053346",
-    "modelCount": 37,
+    "modelCount": 34,
     "byModelRecordIds": [
      "verizon-dev21416628-promo4405960",
      "verizon-dev21416584-promo4405960",
@@ -33512,9 +30105,6 @@
      "verizon-dev21413628-promo4405960",
      "verizon-dev21412544-promo4405960",
      "verizon-dev21412082-promo4405960",
-     "verizon-dev21412084-promo4405960",
-     "verizon-dev21410696-promo4405960",
-     "verizon-dev21412089-promo4405960",
      "verizon-dev21410629-promo4405960",
      "verizon-dev20120030-promo4405960",
      "verizon-dev20120028-promo4405960",
@@ -33630,24 +30220,6 @@
       "credit": 250,
       "monthly": 16.11,
       "retail": 829.99
-     },
-     {
-      "model": "Apple iPhone 16 Pro Max",
-      "credit": 250,
-      "monthly": 23.61,
-      "retail": 1099.99
-     },
-     {
-      "model": "Apple iPhone 15 Pro Max",
-      "credit": 250,
-      "monthly": 23.61,
-      "retail": 1099.99
-     },
-     {
-      "model": "Apple iPhone 16 Pro",
-      "credit": 250,
-      "monthly": 18.05,
-      "retail": 899.99
      },
      {
       "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
@@ -34612,150 +31184,6 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 16 Pro Max": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 23.61,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 118.61,
-      "totalCostTerm": 4269.96,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 23.61,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 103.61,
-      "totalCostTerm": 3729.96,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 23.61,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 88.61,
-      "totalCostTerm": 3189.96,
-      "vsLow": null
-     }
-    ],
-    "Apple iPhone 15 Pro Max": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 23.61,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 118.61,
-      "totalCostTerm": 4269.96,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 23.61,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 103.61,
-      "totalCostTerm": 3729.96,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 23.61,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 88.61,
-      "totalCostTerm": 3189.96,
-      "vsLow": null
-     }
-    ],
-    "Apple iPhone 16 Pro": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 18.06,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 113.06,
-      "totalCostTerm": 4070.16,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 18.06,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 98.06,
-      "totalCostTerm": 3530.16,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 18.06,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 83.06,
-      "totalCostTerm": 2990.16,
-      "vsLow": null
-     }
-    ],
     "Apple iPhone 14 Pro (Certified Pre-Owned)": [
      {
       "label": "High",
@@ -35628,10 +32056,8 @@
    "brand": "Samsung",
    "queryModels": [
     "Galaxy A15 5G (Certified Pre-Owned)",
-    "Galaxy A16 5G",
     "Galaxy A16 5G (Certified Pre-Owned)",
     "Galaxy A17 5G",
-    "Galaxy A36 5G",
     "Galaxy A36 5G (Certified Pre-Owned)",
     "Galaxy A37 5G",
     "Galaxy S22 (Certified Pre-Owned)",
@@ -35641,7 +32067,6 @@
     "Galaxy S23+ (Certified Pre-Owned)",
     "Galaxy S24 (Certified Pre-Owned)",
     "Galaxy S24 FE (Certified Pre-Owned)",
-    "Galaxy S24 Ultra",
     "Galaxy S24 Ultra (Certified Pre-Owned)",
     "Galaxy S24+",
     "Galaxy S24+ (Certified Pre-Owned)",
@@ -35651,7 +32076,6 @@
     "Galaxy S25 Edge (Certified Pre-Owned)",
     "Galaxy S25 Ultra",
     "Galaxy S25 Ultra (Certified Pre-Owned)",
-    "Galaxy S25+",
     "Galaxy S25+ (Certified Pre-Owned)",
     "Galaxy S26",
     "Galaxy S26 (Certified Pre-Owned)",
@@ -35659,19 +32083,15 @@
     "Galaxy S26 Ultra",
     "Galaxy S26+",
     "Galaxy S26+ (Certified Pre-Owned)",
-    "Galaxy Z Flip3 5G",
     "Galaxy Z Flip5",
     "Galaxy Z Flip6 (Certified Pre-Owned)",
     "Galaxy Z Flip7",
     "Galaxy Z Flip7 (Certified Pre-Owned)",
-    "Galaxy Z Fold5",
-    "Galaxy Z Fold6",
     "Galaxy Z Fold6 (Certified Pre-Owned)",
-    "Galaxy Z Fold7",
     "Galaxy Z Fold8",
     "Galaxy Z Fold8 Ultra"
    ],
-   "headlineModel": "Galaxy Tab A11+ 5G (외 42개 모델 공통)",
+   "headlineModel": "Galaxy Tab A11+ 5G (외 34개 모델 공통)",
    "benefitModel": "Galaxy Tab A11+ 5G",
    "benefitType": "discount",
    "category": "ETC",
@@ -35735,7 +32155,7 @@
     "sedOfferId=493854",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 43 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 35 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -35777,7 +32197,7 @@
     "canonicalUrl": "smartphones/samsung-galaxy-z-fold8-ultra/",
     "sorId": "SMF976UZVV",
     "defaultSkuId": "sku6049270",
-    "modelCount": 43,
+    "modelCount": 35,
     "byModelRecordIds": [
      "verizon-dev21415482-promo4406062",
      "verizon-dev21416287-promo4406062",
@@ -35793,14 +32213,6 @@
      "verizon-dev21410437-promo4406062",
      "verizon-dev21412321-promo4406062",
      "verizon-dev21411193-promo4406062",
-     "verizon-dev21412322-promo4406062",
-     "verizon-dev21413075-promo4406062",
-     "verizon-dev21412412-promo4406062",
-     "verizon-dev21411752-promo4406062",
-     "verizon-dev21412394-promo4406062",
-     "verizon-dev21411188-promo4406062",
-     "verizon-dev21410439-promo4406062",
-     "verizon-dev16280007-promo4406062",
      "verizon-dev21416931-promo4406062",
      "verizon-dev21415976-promo4406062",
      "verizon-dev21416235-promo4406062",
@@ -35904,54 +32316,6 @@
      },
      {
       "model": "Galaxy S24+",
-      "credit": 330,
-      "monthly": 18.6,
-      "retail": 999.99
-     },
-     {
-      "model": "Galaxy S25+",
-      "credit": 330,
-      "monthly": 18.6,
-      "retail": 999.99
-     },
-     {
-      "model": "Galaxy Z Fold7",
-      "credit": 330,
-      "monthly": 46.38,
-      "retail": 1999.99
-     },
-     {
-      "model": "Galaxy A36 5G",
-      "credit": 330,
-      "monthly": 1.94,
-      "retail": 399.99
-     },
-     {
-      "model": "Galaxy Z Fold6",
-      "credit": 330,
-      "monthly": 43.6,
-      "retail": 1899.99
-     },
-     {
-      "model": "Galaxy A16 5G",
-      "credit": 330,
-      "monthly": 0,
-      "retail": 199.99
-     },
-     {
-      "model": "Galaxy S24 Ultra",
-      "credit": 330,
-      "monthly": 30.27,
-      "retail": 1419.99
-     },
-     {
-      "model": "Galaxy Z Fold5",
-      "credit": 330,
-      "monthly": 44.16,
-      "retail": 1919.99
-     },
-     {
-      "model": "Galaxy Z Flip3 5G",
       "credit": 330,
       "monthly": 18.6,
       "retail": 999.99
@@ -36794,390 +33158,6 @@
      }
     ],
     "Galaxy S24+": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 18.61,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 113.61,
-      "totalCostTerm": 4089.96,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 18.61,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 98.61,
-      "totalCostTerm": 3549.96,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 18.61,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 83.61,
-      "totalCostTerm": 3009.96,
-      "vsLow": null
-     }
-    ],
-    "Galaxy S25+": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 18.61,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 113.61,
-      "totalCostTerm": 4089.96,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 18.61,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 98.61,
-      "totalCostTerm": 3549.96,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 18.61,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 83.61,
-      "totalCostTerm": 3009.96,
-      "vsLow": null
-     }
-    ],
-    "Galaxy Z Fold7": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 46.39,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 141.39,
-      "totalCostTerm": 5090.04,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 46.39,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 126.39,
-      "totalCostTerm": 4550.04,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 46.39,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 111.39,
-      "totalCostTerm": 4010.04,
-      "vsLow": null
-     }
-    ],
-    "Galaxy A36 5G": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 1.94,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 96.94,
-      "totalCostTerm": 3489.84,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 1.94,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 81.94,
-      "totalCostTerm": 2949.84,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 1.94,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 66.94,
-      "totalCostTerm": 2409.84,
-      "vsLow": null
-     }
-    ],
-    "Galaxy Z Fold6": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 43.61,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 138.61,
-      "totalCostTerm": 4989.96,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 43.61,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 123.61,
-      "totalCostTerm": 4449.96,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 43.61,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 108.61,
-      "totalCostTerm": 3909.96,
-      "vsLow": null
-     }
-    ],
-    "Galaxy A16 5G": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
-    "Galaxy S24 Ultra": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 30.28,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 125.28,
-      "totalCostTerm": 4510.08,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 30.28,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 110.28,
-      "totalCostTerm": 3970.08,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 30.28,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 95.28,
-      "totalCostTerm": 3430.08,
-      "vsLow": null
-     }
-    ],
-    "Galaxy Z Fold5": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 44.17,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 139.17,
-      "totalCostTerm": 5010.12,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 44.17,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 124.17,
-      "totalCostTerm": 4470.12,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 44.17,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 109.17,
-      "totalCostTerm": 3930.12,
-      "vsLow": null
-     }
-    ],
-    "Galaxy Z Flip3 5G": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
@@ -38241,10 +34221,8 @@
    "brand": "Samsung",
    "queryModels": [
     "Galaxy A15 5G (Certified Pre-Owned)",
-    "Galaxy A16 5G",
     "Galaxy A16 5G (Certified Pre-Owned)",
     "Galaxy A17 5G",
-    "Galaxy A36 5G",
     "Galaxy A36 5G (Certified Pre-Owned)",
     "Galaxy A37 5G",
     "Galaxy S22 (Certified Pre-Owned)",
@@ -38254,7 +34232,6 @@
     "Galaxy S23+ (Certified Pre-Owned)",
     "Galaxy S24 (Certified Pre-Owned)",
     "Galaxy S24 FE (Certified Pre-Owned)",
-    "Galaxy S24 Ultra",
     "Galaxy S24 Ultra (Certified Pre-Owned)",
     "Galaxy S24+",
     "Galaxy S24+ (Certified Pre-Owned)",
@@ -38264,7 +34241,6 @@
     "Galaxy S25 Edge (Certified Pre-Owned)",
     "Galaxy S25 Ultra",
     "Galaxy S25 Ultra (Certified Pre-Owned)",
-    "Galaxy S25+",
     "Galaxy S25+ (Certified Pre-Owned)",
     "Galaxy S26",
     "Galaxy S26 (Certified Pre-Owned)",
@@ -38272,19 +34248,15 @@
     "Galaxy S26 Ultra",
     "Galaxy S26+",
     "Galaxy S26+ (Certified Pre-Owned)",
-    "Galaxy Z Flip3 5G",
     "Galaxy Z Flip5",
     "Galaxy Z Flip6 (Certified Pre-Owned)",
     "Galaxy Z Flip7",
     "Galaxy Z Flip7 (Certified Pre-Owned)",
-    "Galaxy Z Fold5",
-    "Galaxy Z Fold6",
     "Galaxy Z Fold6 (Certified Pre-Owned)",
-    "Galaxy Z Fold7",
     "Galaxy Z Fold8",
     "Galaxy Z Fold8 Ultra"
    ],
-   "headlineModel": "Tablet (외 42개 모델 공통)",
+   "headlineModel": "Tablet (외 34개 모델 공통)",
    "benefitModel": "Tablet",
    "benefitType": "discount",
    "category": "ETC",
@@ -38348,7 +34320,7 @@
     "sedOfferId=493856",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 43 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 35 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -38390,7 +34362,7 @@
     "canonicalUrl": "smartphones/samsung-galaxy-z-fold8-ultra/",
     "sorId": "SMF976UZVV",
     "defaultSkuId": "sku6049270",
-    "modelCount": 43,
+    "modelCount": 35,
     "byModelRecordIds": [
      "verizon-dev21415482-promo4406070",
      "verizon-dev21416287-promo4406070",
@@ -38406,14 +34378,6 @@
      "verizon-dev21410437-promo4406070",
      "verizon-dev21412321-promo4406070",
      "verizon-dev21411193-promo4406070",
-     "verizon-dev21412322-promo4406070",
-     "verizon-dev21413075-promo4406070",
-     "verizon-dev21412412-promo4406070",
-     "verizon-dev21411752-promo4406070",
-     "verizon-dev21412394-promo4406070",
-     "verizon-dev21411188-promo4406070",
-     "verizon-dev21410439-promo4406070",
-     "verizon-dev16280007-promo4406070",
      "verizon-dev21416931-promo4406070",
      "verizon-dev21415976-promo4406070",
      "verizon-dev21416235-promo4406070",
@@ -38517,54 +34481,6 @@
      },
      {
       "model": "Galaxy S24+",
-      "credit": 650,
-      "monthly": 9.71,
-      "retail": 999.99
-     },
-     {
-      "model": "Galaxy S25+",
-      "credit": 650,
-      "monthly": 9.71,
-      "retail": 999.99
-     },
-     {
-      "model": "Galaxy Z Fold7",
-      "credit": 650,
-      "monthly": 37.49,
-      "retail": 1999.99
-     },
-     {
-      "model": "Galaxy A36 5G",
-      "credit": 650,
-      "monthly": 0,
-      "retail": 399.99
-     },
-     {
-      "model": "Galaxy Z Fold6",
-      "credit": 650,
-      "monthly": 34.71,
-      "retail": 1899.99
-     },
-     {
-      "model": "Galaxy A16 5G",
-      "credit": 650,
-      "monthly": 0,
-      "retail": 199.99
-     },
-     {
-      "model": "Galaxy S24 Ultra",
-      "credit": 650,
-      "monthly": 21.38,
-      "retail": 1419.99
-     },
-     {
-      "model": "Galaxy Z Fold5",
-      "credit": 650,
-      "monthly": 35.27,
-      "retail": 1919.99
-     },
-     {
-      "model": "Galaxy Z Flip3 5G",
       "credit": 650,
       "monthly": 9.71,
       "retail": 999.99
@@ -39407,390 +35323,6 @@
      }
     ],
     "Galaxy S24+": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 9.72,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 104.72,
-      "totalCostTerm": 3769.92,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 9.72,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 89.72,
-      "totalCostTerm": 3229.92,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 9.72,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 74.72,
-      "totalCostTerm": 2689.92,
-      "vsLow": null
-     }
-    ],
-    "Galaxy S25+": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 9.72,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 104.72,
-      "totalCostTerm": 3769.92,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 9.72,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 89.72,
-      "totalCostTerm": 3229.92,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 9.72,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 74.72,
-      "totalCostTerm": 2689.92,
-      "vsLow": null
-     }
-    ],
-    "Galaxy Z Fold7": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 37.5,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 132.5,
-      "totalCostTerm": 4770.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 37.5,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 117.5,
-      "totalCostTerm": 4230.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 37.5,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 102.5,
-      "totalCostTerm": 3690.0,
-      "vsLow": null
-     }
-    ],
-    "Galaxy A36 5G": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
-    "Galaxy Z Fold6": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 34.72,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 129.72,
-      "totalCostTerm": 4669.92,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 34.72,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 114.72,
-      "totalCostTerm": 4129.92,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 34.72,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 99.72,
-      "totalCostTerm": 3589.92,
-      "vsLow": null
-     }
-    ],
-    "Galaxy A16 5G": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
-    "Galaxy S24 Ultra": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 21.39,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 116.39,
-      "totalCostTerm": 4190.04,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 21.39,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 101.39,
-      "totalCostTerm": 3650.04,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 21.39,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 86.39,
-      "totalCostTerm": 3110.04,
-      "vsLow": null
-     }
-    ],
-    "Galaxy Z Fold5": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 35.28,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 130.28,
-      "totalCostTerm": 4690.08,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 35.28,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 115.28,
-      "totalCostTerm": 4150.08,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 35.28,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 100.28,
-      "totalCostTerm": 3610.08,
-      "vsLow": null
-     }
-    ],
-    "Galaxy Z Flip3 5G": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
@@ -40865,15 +36397,12 @@
     "Apple iPhone 15 (Certified Pre-Owned)",
     "Apple iPhone 15 Plus (Certified Pre-Owned)",
     "Apple iPhone 15 Pro (Certified Pre-Owned)",
-    "Apple iPhone 15 Pro Max",
     "Apple iPhone 15 Pro Max (Certified Pre-Owned)",
     "Apple iPhone 16",
     "Apple iPhone 16 (Certified Pre-Owned)",
     "Apple iPhone 16 Plus",
     "Apple iPhone 16 Plus (Certified Pre-Owned)",
-    "Apple iPhone 16 Pro",
     "Apple iPhone 16 Pro (Certified Pre-Owned)",
-    "Apple iPhone 16 Pro Max",
     "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
     "Apple iPhone 16e",
     "Apple iPhone 16e (Certified Pre-Owned)",
@@ -40891,7 +36420,7 @@
     "Apple iPhone Duo",
     "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)"
    ],
-   "headlineModel": "Smartwatch (외 36개 모델 공통)",
+   "headlineModel": "Smartwatch (외 33개 모델 공통)",
    "benefitModel": "Smartwatch",
    "benefitType": "discount",
    "category": "ETC",
@@ -40955,7 +36484,7 @@
     "sedOfferId=494648",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 37 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 34 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -40997,7 +36526,7 @@
     "canonicalUrl": "smartphones/apple-iphone-duo/",
     "sorId": "MK1E4LL/A",
     "defaultSkuId": "sku6053346",
-    "modelCount": 37,
+    "modelCount": 34,
     "byModelRecordIds": [
      "verizon-dev21416628-promo4406589",
      "verizon-dev21416584-promo4406589",
@@ -41015,9 +36544,6 @@
      "verizon-dev21413628-promo4406589",
      "verizon-dev21412544-promo4406589",
      "verizon-dev21412082-promo4406589",
-     "verizon-dev21412084-promo4406589",
-     "verizon-dev21410696-promo4406589",
-     "verizon-dev21412089-promo4406589",
      "verizon-dev21410629-promo4406589",
      "verizon-dev20120030-promo4406589",
      "verizon-dev20120028-promo4406589",
@@ -41133,24 +36659,6 @@
       "credit": 300,
       "monthly": 14.72,
       "retail": 829.99
-     },
-     {
-      "model": "Apple iPhone 16 Pro Max",
-      "credit": 300,
-      "monthly": 22.22,
-      "retail": 1099.99
-     },
-     {
-      "model": "Apple iPhone 15 Pro Max",
-      "credit": 300,
-      "monthly": 22.22,
-      "retail": 1099.99
-     },
-     {
-      "model": "Apple iPhone 16 Pro",
-      "credit": 300,
-      "monthly": 16.66,
-      "retail": 899.99
      },
      {
       "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
@@ -42112,150 +37620,6 @@
       "termMonths": 36,
       "totalMonthly": 79.72,
       "totalCostTerm": 2869.92,
-      "vsLow": null
-     }
-    ],
-    "Apple iPhone 16 Pro Max": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 22.22,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 117.22,
-      "totalCostTerm": 4219.92,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 22.22,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 102.22,
-      "totalCostTerm": 3679.92,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 22.22,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 87.22,
-      "totalCostTerm": 3139.92,
-      "vsLow": null
-     }
-    ],
-    "Apple iPhone 15 Pro Max": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 22.22,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 117.22,
-      "totalCostTerm": 4219.92,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 22.22,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 102.22,
-      "totalCostTerm": 3679.92,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 22.22,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 87.22,
-      "totalCostTerm": 3139.92,
-      "vsLow": null
-     }
-    ],
-    "Apple iPhone 16 Pro": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 16.67,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 111.67,
-      "totalCostTerm": 4020.12,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 16.67,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 96.67,
-      "totalCostTerm": 3480.12,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 16.67,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 81.67,
-      "totalCostTerm": 2940.12,
       "vsLow": null
      }
     ],
@@ -43917,7 +39281,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       1020.0,
+       700.0,
        null,
        null
       ],
@@ -46544,10 +41908,9 @@
    "carrier": "Verizon",
    "brand": "Samsung",
    "queryModels": [
-    "Galaxy S25+",
     "Galaxy S26"
    ],
-   "headlineModel": "2개 모델 공통",
+   "headlineModel": "Galaxy S26",
    "benefitModel": "Galaxy S26",
    "benefitType": "bill_credits",
    "category": "T/I",
@@ -46672,7 +42035,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       1020.0,
+       700.0,
        null,
        null
       ],
@@ -46693,8 +42056,7 @@
     "sedOfferId=486584",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)",
-    "entity view: 1 promotion attached to 2 models; per-model amounts in legacy.modelVariants / by-model file"
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)"
    ],
    "source": {
     "type": "public_grid",
@@ -46738,24 +42100,9 @@
     "canonicalUrl": "smartphones/samsung-galaxy-s26/",
     "sorId": "SMS942UZVEV",
     "defaultSkuId": "sku6044535",
-    "modelCount": 2,
+    "modelCount": 1,
     "byModelRecordIds": [
-     "verizon-dev21414260-promo4404170",
-     "verizon-dev21412322-promo4404170"
-    ],
-    "modelVariants": [
-     {
-      "model": "Galaxy S26",
-      "credit": 1000,
-      "monthly": 0,
-      "retail": 999.99
-     },
-     {
-      "model": "Galaxy S25+",
-      "credit": 1000,
-      "monthly": 0,
-      "retail": 999.99
-     }
+     "verizon-dev21414260-promo4404170"
     ]
    },
    "observedPeriod": {
@@ -46828,85 +42175,7 @@
      "totalCostTerm": null,
      "vsLow": null
     }
-   ],
-   "variantEconomics": {
-    "Galaxy S26": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0,
-      "creditTotal": 1000,
-      "monthlyCredit": 27.78,
-      "termMonths": 36,
-      "totalMonthly": 95,
-      "totalCostTerm": 3420,
-      "vsLow": null
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
-      "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
-      "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
-     }
-    ],
-    "Galaxy S25+": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0,
-      "creditTotal": 1000,
-      "monthlyCredit": 27.78,
-      "termMonths": 36,
-      "totalMonthly": 95,
-      "totalCostTerm": 3420,
-      "vsLow": null
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
-      "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
-      "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "verizon-entity-promo4404173",
@@ -49646,10 +44915,9 @@
    "carrier": "Verizon",
    "brand": "Samsung",
    "queryModels": [
-    "Galaxy S25+",
     "Galaxy S26"
    ],
-   "headlineModel": "2개 모델 공통",
+   "headlineModel": "Galaxy S26",
    "benefitModel": "Galaxy S26",
    "benefitType": "bill_credits",
    "category": "T/I",
@@ -49795,8 +45063,7 @@
     "sedOfferId=493738",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)",
-    "entity view: 1 promotion attached to 2 models; per-model amounts in legacy.modelVariants / by-model file"
+    "UPG trade-in: only newer-generation devices eligible in public device map and no complementary older entity; older-gen classified ineligible (Medium confidence)"
    ],
    "source": {
     "type": "public_grid",
@@ -49840,24 +45107,9 @@
     "canonicalUrl": "smartphones/samsung-galaxy-s26/",
     "sorId": "SMS942UZVEV",
     "defaultSkuId": "sku6044535",
-    "modelCount": 2,
+    "modelCount": 1,
     "byModelRecordIds": [
-     "verizon-dev21414260-promo4405990",
-     "verizon-dev21412322-promo4405990"
-    ],
-    "modelVariants": [
-     {
-      "model": "Galaxy S26",
-      "credit": 1000,
-      "monthly": 0,
-      "retail": 999.99
-     },
-     {
-      "model": "Galaxy S25+",
-      "credit": 1000,
-      "monthly": 0,
-      "retail": 999.99
-     }
+     "verizon-dev21414260-promo4405990"
     ]
    },
    "observedPeriod": {
@@ -49930,85 +45182,7 @@
      "totalCostTerm": null,
      "vsLow": null
     }
-   ],
-   "variantEconomics": {
-    "Galaxy S26": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0,
-      "creditTotal": 1000,
-      "monthlyCredit": 27.78,
-      "termMonths": 36,
-      "totalMonthly": 95,
-      "totalCostTerm": 3420,
-      "vsLow": null
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
-      "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
-      "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
-     }
-    ],
-    "Galaxy S25+": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0,
-      "creditTotal": 1000,
-      "monthlyCredit": 27.78,
-      "termMonths": 36,
-      "totalMonthly": 95,
-      "totalCostTerm": 3420,
-      "vsLow": null
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
-      "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
-      "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "verizon-entity-promo4406011",
@@ -50142,7 +45316,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       1020.0,
+       700.0,
        null,
        null
       ],
@@ -52831,10 +48005,9 @@
    "carrier": "Verizon",
    "brand": "Samsung",
    "queryModels": [
-    "Galaxy S25+",
     "Galaxy S26"
    ],
-   "headlineModel": "2개 모델 공통",
+   "headlineModel": "Galaxy S26",
    "benefitModel": "Galaxy S26",
    "benefitType": "bill_credits",
    "category": "T/I",
@@ -53368,8 +48541,7 @@
     "sedOfferId=493938",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "plan-tier ladder via prospect getEligiblePlanPricePromotions (TRADEIN_PROMO NEW/AAL)",
-    "entity view: 1 promotion attached to 2 models; per-model amounts in legacy.modelVariants / by-model file"
+    "plan-tier ladder via prospect getEligiblePlanPricePromotions (TRADEIN_PROMO NEW/AAL)"
    ],
    "source": {
     "type": "public_grid",
@@ -53412,24 +48584,9 @@
     "canonicalUrl": "smartphones/samsung-galaxy-s26/",
     "sorId": "SMS942UZVEV",
     "defaultSkuId": "sku6044535",
-    "modelCount": 2,
+    "modelCount": 1,
     "byModelRecordIds": [
-     "verizon-dev21414260-promo4406124",
-     "verizon-dev21412322-promo4406124"
-    ],
-    "modelVariants": [
-     {
-      "model": "Galaxy S26",
-      "credit": 1000,
-      "monthly": 0,
-      "retail": 999.99
-     },
-     {
-      "model": "Galaxy S25+",
-      "credit": 1000,
-      "monthly": 0,
-      "retail": 999.99
-     }
+     "verizon-dev21414260-promo4406124"
     ]
    },
    "observedPeriod": {
@@ -53521,105 +48678,7 @@
      "totalCostTerm": 2499.84,
      "vsLow": null
     }
-   ],
-   "variantEconomics": {
-    "Galaxy S26": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 1000.0,
-      "monthlyCredit": 27.78,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 160.0,
-       "netDeltaTerm": 920.0
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 1000.0,
-      "monthlyCredit": 27.78,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 160.0,
-       "netDeltaTerm": 380.0
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 4.44,
-      "creditTotal": 840.0,
-      "monthlyCredit": 23.33,
-      "termMonths": 36,
-      "totalMonthly": 69.44,
-      "totalCostTerm": 2499.84,
-      "vsLow": null
-     }
-    ],
-    "Galaxy S25+": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 1000.0,
-      "monthlyCredit": 27.78,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 160.0,
-       "netDeltaTerm": 920.0
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 1000.0,
-      "monthlyCredit": 27.78,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 160.0,
-       "netDeltaTerm": 380.0
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 4.44,
-      "creditTotal": 840.0,
-      "monthlyCredit": 23.33,
-      "termMonths": 36,
-      "totalMonthly": 69.44,
-      "totalCostTerm": 2499.84,
-      "vsLow": null
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "verizon-entity-promo4406126",
