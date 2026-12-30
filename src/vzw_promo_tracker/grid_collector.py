@@ -134,7 +134,8 @@ def parse_api_offers(payload: dict) -> list[GridOffer]:
                 saving=float(saving) if saving is not None else None,
                 term_months=int(promotion.get("contractDuration") or dpp.get("contractTerm") or 36),
                 card_text=clean_text(" ".join(item.get("badgeText", "") for item in messages)),
-                product_url=urljoin(GRID_URL, product.get("canonicalUrl") or ""),
+                # canonicalUrl is site-relative and already starts with smartphones/
+                product_url=urljoin("https://www.verizon.com/", product.get("canonicalUrl") or ""),
                 detail_url=detail_url,
                 detail_params=parse_detail_url(detail_url),
                 detail_text=terms or None,
@@ -151,6 +152,47 @@ def _card_candidates(page):
     # Verizon currently renders Details as a text link beside the struck-through
     # monthly price, without the older aria-label contract.
     return page.get_by_text("Details", exact=True)
+
+
+CARD_JS = r"""a => {
+  let node = a;
+  while (node && node !== document.body) {
+    const text = (node.innerText || '').trim();
+    if (/\$[\d.,]+/.test(text) && text.length < 900) return node.parentElement || node;
+    node = node.parentElement;
+  }
+  return null;
+}"""
+
+
+def card_slug(href: str | None) -> str | None:
+    match = re.search(r"/smartphones/([a-z0-9-]+)/?\?sku=", href or "")
+    return match.group(1) if match else None
+
+
+def capture_cards(page, output_dir: Path) -> int:
+    """One image per phone card on the already-open grid page. Offer detail
+    pages sit under /us/, which robots.txt disallows, so they are not
+    crawled; the offer's own API fields are the terms evidence."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    for old in output_dir.glob("*.jpg"):
+        old.unlink()  # never show a previous run's price as today's
+    for _ in range(10):  # product photos load on scroll
+        page.mouse.wheel(0, 1200)
+        page.wait_for_timeout(300)
+    seen = set()
+    for link in page.query_selector_all("a[href*='/smartphones/']"):
+        slug = card_slug(link.get_attribute("href"))
+        if not slug or slug in seen:
+            continue
+        try:
+            card = link.evaluate_handle(CARD_JS).as_element()
+            if card:
+                card.screenshot(path=output_dir / f"{slug}.jpg", type="jpeg", quality=80, timeout=5000)
+                seen.add(slug)
+        except Exception as exc:
+            print(f"Verizon card capture failed for {slug}: {exc}")
+    return len(seen)
 
 
 def collect_grid(output_path: Path, screenshot_dir: Path) -> dict:
@@ -205,6 +247,10 @@ def collect_grid(output_path: Path, screenshot_dir: Path) -> dict:
             }
         page.wait_for_timeout(8000)
         page.screenshot(path=screenshot_dir / "all-brands-grid.jpg", type="jpeg", quality=70, full_page=True)
+        try:
+            print(f"Verizon model cards captured: {capture_cards(page, screenshot_dir / 'cards')}")
+        except Exception as exc:  # evidence is best-effort
+            print(f"Verizon card capture failed: {exc}")
 
         controls = _card_candidates(page)
         for index in range(controls.count()):

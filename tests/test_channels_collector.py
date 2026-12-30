@@ -83,6 +83,54 @@ class ChannelsCollectorTest(unittest.TestCase):
         self.assertEqual(by_model["iPhone 18 Pro Max"]["category"], "T/I")
         self.assertIn("Galaxy A37", by_model)
 
+    def test_comcast_learn_page(self):
+        page = """<p>Samsung deals</p><h1>Get Samsung Galaxy Z Flip8 on us</h1>
+        <p>With device protection included — only from Xfinity. Qualifying trade-in
+        (any condition), new Mobile Plus line, and device payment plan required.</p>
+        <p>Offer ends 1/7. Xfinity Internet required.</p>
+        <h2>Get up to $1,300 off the latest Samsung Galaxy phones</h2>
+        <p>New Mobile Plus line, qualifying trade-in, and device payment plan required.</p>
+        <h2>Get Samsung Galaxy A37 5G on us, no trade-in needed</h2>
+        <p>New Mobile Plus line and device payment plan required.</p>
+        <h2>Save $300 on Samsung Galaxy smartwatches</h2>
+        <p>Xfinity Diamond member exclusive. New watch line required.</p>
+        <h2>Get iPhone 18 Pro Max for less than $3/mo</h2>
+        <p>New Mobile Plus, qualifying trade-in, and device payment plan required.</p>
+        <h2>Save up to $1,200 on iPhone Duo</h2>
+        <p>New Mobile Plus line, qualifying trade-in (any condition), and device payment plan.</p>"""
+        got = [(o["model"], o["category"], o["credit"], o["monthly"])
+               for o in ch.parse_comcast(page, "u", "2026-12-31")]
+        self.assertEqual(got, [
+            ("Galaxy Z Flip8", "T/I", None, 0.0),
+            ("Galaxy 최신 기종", "T/I", 1300, None),
+            ("Galaxy A37 5G", "EIP", None, 0.0),
+            ("iPhone 18 Pro Max", "T/I", None, 3.0),
+            ("iPhone Duo", "T/I", 1200, None)])
+        self.assertEqual(ch._end_date("Offers end 1/7", "2026-12-31"), "2027-01-07")
+
+    def test_charter_third_party_tiers(self):
+        block = ("Spectrum Mobile {} $1,500 $41/mo Runs on Verizon · 30GB · 30GB priority · "
+                 "5GB hotspot · 480p video 36-mo credits · Checked Dec 14 $600 off with your "
+                 "phone trade-in $1,500 $41/mo for 36 months ")
+        page = "List price $1,000. " + "".join(
+            block.format(p) for p in ("Unlimited", "Unlimited Plus", "Unlimited Plus Premium"))
+        offer, = ch.parse_charter_alt(page, "Galaxy S26", "u", "2027-01-02")
+        self.assertEqual([(t["label"], t["planMonthly"], t["credit"], t["monthly"])
+                          for t in offer["planTiers"]],
+                         [("High", 50, 600, 11.11), ("Mid", 40, 600, 11.11), ("Low", 30, 600, 11.11)])
+        self.assertEqual(offer["sourceCheckedDate"], "2026-12-14")
+        self.assertEqual(ch.parse_charter_alt(page, "Galaxy S26", "u", "2027-03-02"), [])
+
+    def test_first_seen_carries_while_terms_match(self):
+        def data(date, credit):
+            return {"observedDate": date, "channels": {"Comcast": ch._section(
+                "Comcast", [ch._offer("Comcast", "iPhone Duo", credit=credit)], date, "u")}}
+        day1 = ch._preserve(None, data("2026-12-30", 1200))
+        day2 = ch._preserve(day1, data("2026-12-31", 1200))
+        day3 = ch._preserve(day2, data("2027-01-01", 900))
+        seen = [d["channels"]["Comcast"]["offers"][0]["firstSeenDate"] for d in (day1, day2, day3)]
+        self.assertEqual(seen, ["2026-12-30", "2026-12-30", "2027-01-01"])
+
     def test_bby_unlocked_price_and_comp(self):
         offers = ch.parse_bby(BBY, "galaxy s26 ultra unlocked")
         by_model = {o["model"]: o for o in offers}

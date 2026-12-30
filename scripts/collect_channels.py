@@ -16,9 +16,9 @@ retail price tracking (price time series in priceHistory).
 Verified 2026-12-30 from the Muse VM: Boost in-store deals SSR,
 Cricket deals SSR, Tracfone deals SSR (bundle headlines; numeric
 prices JS-templated), BBY search SSR (card text + embedded prices).
-Comcast deals returned 403 and Spectrum deals timed out from the VM,
-so both are probed every run and collected when the runner egress
-reaches them (AT&T/Samsung/Telus egress precedent). Amazon PDP is
+Comcast is read from Xfinity's sitemap-listed /learn/deals pages.
+Spectrum refuses automated clients, so Charter falls back to a dated
+third-party comparison site, labelled as such on screen. Amazon PDP is
 bot-sensitive; probed, collected only when a price block parses.
 
 Data: public/data/channels.json (mirror
@@ -51,7 +51,27 @@ CHARTER_URL = "https://www.spectrum.com/mobile/mobile-deals"
 BOOST_URL = "https://www.boostmobile.com/locations/i/in-store-deals"
 CRICKET_URL = "https://www.cricketwireless.com/l/black-friday"
 TRACFONE_URL = "https://www.tracfone.com/deals.html"
-COMCAST_URL = "https://www.xfinity.com/mobile/deals"
+# /mobile/deals answers 403 to automated clients; these pages are listed in
+# Xfinity's own sitemap, allowed by robots.txt and state the same offers.
+COMCAST_URL = "https://www.xfinity.com/learn/deals/mobile/samsung"
+COMCAST_APPLE_URL = "https://www.xfinity.com/learn/deals/mobile/apple"
+# spectrum.com refuses automated clients entirely (robots.txt included), and
+# that refusal is respected. Fallback: a comparison site whose robots.txt
+# allows it and which dates every Spectrum check. Shown as third-party.
+CHARTER_ALT_URL = "https://www.bestphoneplans.net/phone-deals/"
+CHARTER_ALT_MAX_AGE_DAYS = 45
+CHARTER_MODELS = {
+    "galaxy-z-fold8-ultra": "Galaxy Z Fold8 Ultra",
+    "galaxy-z-fold8": "Galaxy Z Fold8", "galaxy-z-flip8": "Galaxy Z Flip8",
+    "galaxy-s26-ultra": "Galaxy S26 Ultra", "galaxy-s26-plus": "Galaxy S26+",
+    "galaxy-s26": "Galaxy S26", "galaxy-s26-fe": "Galaxy S26 FE",
+    "galaxy-a37-5g": "Galaxy A37 5G", "galaxy-a17-5g": "Galaxy A17 5G",
+    "iphone-duo": "iPhone Duo", "iphone-18-pro-max": "iPhone 18 Pro Max",
+    "iphone-18-pro": "iPhone 18 Pro", "iphone-17e": "iPhone 17e",
+    "iphone-17-pro-max": "iPhone 17 Pro Max",
+    "iphone-17-pro": "iPhone 17 Pro", "iphone-17": "iPhone 17",
+    "iphone-air": "iPhone Air", "iphone-16": "iPhone 16",
+}
 # BBY search cards carry title + price + comp value in SSR text.
 # One query per model family; Samsung and Apple both, A-series too.
 BBY_QUERIES = [
@@ -312,6 +332,109 @@ def parse_cable(account, page_html, url):
     return offers
 
 
+# ---- Comcast: "<headline> <requirements>. Pricing & other info" cards ----
+COMCAST_CARD = re.compile(
+    r"((?:Get|Save|\$[0-9,]+ off)\b[^.]{5,90}?)\s+"
+    r"(?:With (?:lifetime )?device protection[^.]*\.\s+)?"
+    r"((?:New Mobile|Qualifying trade-in)[^.]*\.)")
+
+
+def _end_date(text, date):
+    """"Offers end 1/7" -> ISO date, rolling into next year when needed."""
+    m = re.search(r"Offers? ends? (\d{1,2})/(\d{1,2})", text)
+    if not m or not date:
+        return None
+    end = f"{date[:4]}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
+    return end if end >= date else f"{int(date[:4]) + 1}{end[4:]}"
+
+
+def parse_comcast(page_html, url, date=None):
+    text = _text(page_html)
+    plan = PLANS["Comcast"][0]
+    end = _end_date(text, date)
+    offers = []
+    for m in COMCAST_CARD.finditer(text):
+        head, cond = m.group(1), m.group(2)
+        if re.search(r"watch|tablet|ipad|tab ", head, re.I):
+            continue
+        model = re.search(
+            r"(Galaxy (?:S\d+(?: Ultra| FE|\+)?|Z (?:Fold|Flip)\d+(?: Ultra)?|"
+            r"A\d+(?: 5G)?)|iPhone (?:\d+ Pro Max|\d+ Pro|\d+e?|Air|Duo)\b)", head)
+        if model:
+            name = model.group(1)
+        elif "Galaxy" in head:
+            name = "Galaxy 최신 기종"
+        elif "iPhone" in head:
+            name = "iPhone 전 기종"
+        else:
+            continue
+        credit = re.search(r"\$([0-9,]+)(?: off| on )", head)
+        under = re.search(r"less than \$([0-9.]+)/mo", head)
+        monthly = (0.0 if re.search(r"\bon us\b", head, re.I)
+                   else float(under.group(1)) if under else None)
+        if monthly is None and not credit:
+            continue
+        no_trade = "no trade-in" in head.lower()
+        offers.append(_offer(
+            "Comcast", name, brand="Apple" if "iPhone" in name else "Samsung",
+            category="EIP" if no_trade or "trade-in" not in cond.lower() else "T/I",
+            credit=_money(credit.group(1)) if credit else None,
+            monthly=monthly, monthlyUnder=bool(under), termMonths=36,
+            planName=plan["name"], planMonthly=plan["monthly"],
+            planCondition=cond, headline=head, statedEndDate=end,
+            sourceUrl=url, evidenceText=f"{head}. {cond}"))
+    return offers
+
+
+# ---- Charter via comparison site: one block per Spectrum plan ----
+CHARTER_BLOCK = re.compile(
+    r"Spectrum Mobile (Unlimited Plus Premium|Unlimited Plus|Unlimited) "
+    r"\$[0-9,]+ \$\d+/mo Runs on Verizon · (\w+) · (\w+) priority · "
+    r"(\w+) hotspot .{0,80}?(\d+)-mo credits · Checked (\w{3} \d{1,2}) "
+    r"\$([0-9,]+) off (with your phone trade-in|no trade-in needed)")
+
+
+def parse_charter_alt(page_html, model, url, date):
+    text = _text(page_html)
+    retail = re.search(r"List price \$([0-9,]+)", text)
+    if not retail:
+        return []
+    retail = _money(retail.group(1))
+    plans = {p["name"]: p for p in PLANS["Charter"]}
+    today = datetime.strptime(date, "%Y-%m-%d")
+    groups = {}
+    for m in CHARTER_BLOCK.finditer(text):
+        plan, _data, priority, hotspot, term, checked, amount, trade = m.groups()
+        seen = datetime.strptime(f"{checked} {today.year}", "%b %d %Y")
+        if seen > today:
+            seen = seen.replace(year=today.year - 1)
+        if (today - seen).days > CHARTER_ALT_MAX_AGE_DAYS:
+            continue
+        credit, term = _money(amount), int(term)
+        group = groups.setdefault(trade, {"seen": seen, "term": term,
+                                          "text": m.group(0), "tiers": {}})
+        group["seen"] = min(group["seen"], seen)
+        group["tiers"].setdefault(plans[plan]["tier"], {
+            "label": plans[plan]["tier"], "planName": plan,
+            "planMonthly": plans[plan]["monthly"], "credit": credit,
+            "monthly": round(max(retail - credit, 0) / term, 2),
+            "data": priority, "hotspot": hotspot})
+    offers = []
+    for trade, g in groups.items():
+        tiers = [g["tiers"][t] for t in ("High", "Mid", "Low") if t in g["tiers"]]
+        checked = g["seen"].date().isoformat()
+        offers.append(_offer(
+            "Charter", model, category="T/I" if "with your" in trade else "EIP",
+            credit=max(t["credit"] for t in tiers), monthly=tiers[0]["monthly"],
+            retailPrice=retail, termMonths=g["term"], planTiers=tiers,
+            planCondition="Trade-in required" if "with your" in trade else None,
+            headline=f"${tiers[0]['credit']:,.0f} off {trade}",
+            sourceType="third-party", sourceUrl=url, sourceCheckedDate=checked,
+            sourceNote=f"외부 비교 사이트 bestphoneplans.net ({checked} 확인) · 공식 사이트는 자동 수집 거부",
+            evidenceText=g["text"]))
+    return offers
+
+
 # ---- BBY: search card text "Brand - Model (Unlocked) - Color ...
 # $price Save $x Comp. Value: $y" ----
 BBY_CARD = re.compile(
@@ -423,10 +546,28 @@ def collect_channels(date, fetcher=fetch, sleep=time.sleep):
 
     run("Charter", CHARTER_URL,
         lambda b: parse_cable("Charter", b, CHARTER_URL))
+    if not sections["Charter"]["offers"]:
+        found = []
+        for slug, model in CHARTER_MODELS.items():
+            url = CHARTER_ALT_URL + slug
+            status, body = fetcher(url)
+            sleep(SPACING_SECONDS)
+            got = (parse_charter_alt(body, model, url, date)
+                   if status == 200 and body else [])
+            probes.append({"site": "Charter", "url": url, "status": status,
+                           "bytes": len(body), "offers": len(got)})
+            found.extend(got)
+        print(f"Channels Charter (third-party): offers {len(found)}")
+        sections["Charter"] = _section("Charter", found, date, CHARTER_ALT_URL)
     run("Dish", BOOST_URL, parse_boost)
     run("Cricket", CRICKET_URL, parse_cricket)
     run("Comcast", COMCAST_URL,
-        lambda b: parse_cable("Comcast", b, COMCAST_URL))
+        lambda b: parse_comcast(b, COMCAST_URL, date))
+    samsung = sections["Comcast"]["offers"]
+    run("Comcast", COMCAST_APPLE_URL,
+        lambda b: parse_comcast(b, COMCAST_APPLE_URL, date))
+    sections["Comcast"] = _section(
+        "Comcast", samsung + sections["Comcast"]["offers"], date, COMCAST_URL)
     run("Tracfone", TRACFONE_URL, parse_tracfone)
 
     bby_offers = []
@@ -472,6 +613,19 @@ def _preserve(previous, fresh):
             kept["stale"] = True
             kept["probeOnly"] = False
             channels[account] = kept
+    # First-seen date carries over while an offer's terms stay the same, so
+    # bars grow day by day instead of restarting at every collection.
+    def terms(o):
+        return tuple(o.get(k) for k in ("model", "category", "credit",
+                                        "monthly", "upfrontPrice"))
+    for account, section in channels.items():
+        if section.get("stale"):
+            continue
+        old = prev_channels.get(account) or {}
+        first = {terms(o): o.get("firstSeenDate") or old.get("observedDate")
+                 for o in old.get("offers") or []}
+        for o in section.get("offers") or []:
+            o["firstSeenDate"] = first.get(terms(o)) or fresh["observedDate"]
     # Price time series for NR (and any upfront-priced offer): append
     # today's observed price per account+model, never overwrite history.
     history = list(previous.get("priceHistory") or [])
