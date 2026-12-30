@@ -6,7 +6,7 @@
   "market": "US",
   "verification": "public sources only; no login / no personal info; unknown fields are null + unknownFields (미확인)",
   "counting": "entity: one record per promotionId; queryModels lists every attached model (bundles count once)",
-  "byModelRecords": 682
+  "byModelRecords": 677
  },
  "promotions": [
   {
@@ -2463,39 +2463,39 @@
     "modelCount": 41,
     "byModelRecordIds": [
      "verizon-dev21410625-promo4403843",
-     "verizon-dev21410629-promo4403843",
      "verizon-dev20120031-promo4403843",
      "verizon-dev21410546-promo4403843",
-     "verizon-dev21410631-promo4403843",
      "verizon-dev21410627-promo4403843",
+     "verizon-dev21410629-promo4403843",
      "verizon-dev21412432-promo4403843",
+     "verizon-dev20120030-promo4403843",
      "verizon-dev20120028-promo4403843",
      "verizon-dev21412383-promo4403843",
      "verizon-dev21413865-promo4403843",
      "verizon-dev21412898-promo4403843",
-     "verizon-dev20120030-promo4403843",
+     "verizon-dev21410631-promo4403843",
      "verizon-dev21413823-promo4403843",
      "verizon-dev21411858-promo4403843",
-     "verizon-dev21412513-promo4403843",
      "verizon-dev20720077-promo4403843",
      "verizon-dev21412703-promo4403843",
-     "verizon-dev21413866-promo4403843",
      "verizon-dev21412704-promo4403843",
+     "verizon-dev21413866-promo4403843",
      "verizon-dev21412244-promo4403843",
      "verizon-dev21413279-promo4403843",
+     "verizon-dev21412513-promo4403843",
      "verizon-dev21413821-promo4403843",
+     "verizon-dev21412246-promo4403843",
      "verizon-dev21412875-promo4403843",
      "verizon-dev21412702-promo4403843",
      "verizon-dev21413864-promo4403843",
      "verizon-dev21412242-promo4403843",
-     "verizon-dev21412246-promo4403843",
      "verizon-dev21412512-promo4403843",
      "verizon-dev21413882-promo4403843",
      "verizon-dev21412384-promo4403843",
      "verizon-dev20760018-promo4403843",
-     "verizon-dev21412397-promo4403843",
-     "verizon-dev21412782-promo4403843",
      "verizon-dev21412876-promo4403843",
+     "verizon-dev21412782-promo4403843",
+     "verizon-dev21412397-promo4403843",
      "verizon-dev21414894-promo4403843",
      "verizon-dev21412874-promo4403843",
      "verizon-dev21412897-promo4403843",
@@ -2512,12 +2512,6 @@
       "retail": 415.99
      },
      {
-      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
-      "credit": 379.99,
-      "monthly": 0,
-      "retail": 379.99
-     },
-     {
       "model": "Apple iPhone 13 Pro (Certified Pre-Owned)",
       "credit": 362.99,
       "monthly": 0,
@@ -2525,15 +2519,9 @@
      },
      {
       "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
-      "credit": 281.99,
+      "credit": 273.99,
       "monthly": 0,
-      "retail": 281.99
-     },
-     {
-      "model": "Galaxy S23 (Certified Pre-Owned)",
-      "credit": 266.99,
-      "monthly": 0,
-      "retail": 266.99
+      "retail": 273.99
      },
      {
       "model": "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
@@ -2542,10 +2530,22 @@
       "retail": 116.99
      },
      {
+      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
+      "credit": 420.99,
+      "monthly": 0,
+      "retail": 420.99
+     },
+     {
       "model": "Galaxy S23+ (Certified Pre-Owned)",
       "credit": 250.99,
       "monthly": 0,
       "retail": 250.99
+     },
+     {
+      "model": "Apple iPhone 13 mini (Certified Pre-Owned)",
+      "credit": 213.99,
+      "monthly": 0,
+      "retail": 213.99
      },
      {
       "model": "Apple iPhone 13 (Certified Pre-Owned)",
@@ -2561,9 +2561,9 @@
      },
      {
       "model": "Galaxy S25 (Certified Pre-Owned)",
-      "credit": 436.99,
+      "credit": 417.99,
       "monthly": 0,
-      "retail": 436.99
+      "retail": 417.99
      },
      {
       "model": "Google Pixel 8 (Certified Pre-Owned)",
@@ -2572,10 +2572,10 @@
       "retail": 206.99
      },
      {
-      "model": "Apple iPhone 13 mini (Certified Pre-Owned)",
-      "credit": 213.99,
+      "model": "Galaxy S23 (Certified Pre-Owned)",
+      "credit": 259.99,
       "monthly": 0,
-      "retail": 213.99
+      "retail": 259.99
      },
      {
       "model": "Apple iPhone 15 (Certified Pre-Owned)",
@@ -2590,12 +2590,6 @@
       "retail": 396.99
      },
      {
-      "model": "Galaxy S23 FE (Certified Pre-Owned)",
-      "credit": 239.99,
-      "monthly": 0,
-      "retail": 239.99
-     },
-     {
       "model": "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
       "credit": 418.99,
       "monthly": 0,
@@ -2603,21 +2597,21 @@
      },
      {
       "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
-      "credit": 740.99,
+      "credit": 760.99,
       "monthly": 0,
-      "retail": 740.99
-     },
-     {
-      "model": "Galaxy S25+ (Certified Pre-Owned)",
-      "credit": 504.99,
-      "monthly": 0,
-      "retail": 504.99
+      "retail": 760.99
      },
      {
       "model": "Apple iPhone 16 Pro (Certified Pre-Owned)",
       "credit": 590.99,
       "monthly": 0,
       "retail": 590.99
+     },
+     {
+      "model": "Galaxy S25+ (Certified Pre-Owned)",
+      "credit": 504.99,
+      "monthly": 0,
+      "retail": 504.99
      },
      {
       "model": "Apple iPhone 15 Pro Max (Certified Pre-Owned)",
@@ -2627,15 +2621,27 @@
      },
      {
       "model": "Google Pixel 9 (Certified Pre-Owned)",
-      "credit": 379.99,
+      "credit": 359.99,
       "monthly": 0,
-      "retail": 379.99
+      "retail": 359.99
+     },
+     {
+      "model": "Galaxy S23 FE (Certified Pre-Owned)",
+      "credit": 215.99,
+      "monthly": 0,
+      "retail": 215.99
      },
      {
       "model": "Galaxy Z Flip6 (Certified Pre-Owned)",
       "credit": 369.99,
       "monthly": 0,
       "retail": 369.99
+     },
+     {
+      "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
+      "credit": 382.99,
+      "monthly": 0,
+      "retail": 382.99
      },
      {
       "model": "Google Pixel 8 Pro (Certified Pre-Owned)",
@@ -2662,12 +2668,6 @@
       "retail": 484.99
      },
      {
-      "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
-      "credit": 382.99,
-      "monthly": 0,
-      "retail": 382.99
-     },
-     {
       "model": "Galaxy S24+ (Certified Pre-Owned)",
       "credit": 349.99,
       "monthly": 0,
@@ -2692,22 +2692,22 @@
       "retail": 195.99
      },
      {
-      "model": "Galaxy S24 FE (Certified Pre-Owned)",
-      "credit": 259.99,
-      "monthly": 0,
-      "retail": 259.99
-     },
-     {
-      "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
-      "credit": 716.99,
-      "monthly": 0,
-      "retail": 716.99
-     },
-     {
       "model": "Google Pixel 9 Pro (Certified Pre-Owned)",
       "credit": 419.99,
       "monthly": 0,
       "retail": 419.99
+     },
+     {
+      "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
+      "credit": 515.99,
+      "monthly": 0,
+      "retail": 515.99
+     },
+     {
+      "model": "Galaxy S24 FE (Certified Pre-Owned)",
+      "credit": 279.99,
+      "monthly": 0,
+      "retail": 279.99
      },
      {
       "model": "Google Pixel 9a (Certified Pre-Owned)",
@@ -2747,9 +2747,9 @@
      },
      {
       "model": "Galaxy A36 5G (Certified Pre-Owned)",
-      "credit": 215.99,
+      "credit": 226.99,
       "monthly": 0,
-      "retail": 215.99
+      "retail": 226.99
      }
     ]
    },
@@ -2891,54 +2891,6 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 14 Pro (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 379.99,
-      "monthlyCredit": 10.56,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0.0,
-       "netDeltaTerm": 1080.0
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 379.99,
-      "monthlyCredit": 10.56,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0.0,
-       "netDeltaTerm": 540.0
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 379.99,
-      "monthlyCredit": 10.56,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
     "Apple iPhone 13 Pro (Certified Pre-Owned)": [
      {
       "label": "High",
@@ -2993,8 +2945,8 @@
       "planName": "Unlimited Ultimate",
       "planMonthly": 95,
       "deviceMonthly": 0.0,
-      "creditTotal": 281.99,
-      "monthlyCredit": 7.83,
+      "creditTotal": 273.99,
+      "monthlyCredit": 7.61,
       "termMonths": 36,
       "totalMonthly": 95.0,
       "totalCostTerm": 3420.0,
@@ -3010,8 +2962,8 @@
       "planName": "Unlimited Plus",
       "planMonthly": 80,
       "deviceMonthly": 0.0,
-      "creditTotal": 281.99,
-      "monthlyCredit": 7.83,
+      "creditTotal": 273.99,
+      "monthlyCredit": 7.61,
       "termMonths": 36,
       "totalMonthly": 80.0,
       "totalCostTerm": 2880.0,
@@ -3027,56 +2979,8 @@
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
       "deviceMonthly": 0.0,
-      "creditTotal": 281.99,
-      "monthlyCredit": 7.83,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
-    "Galaxy S23 (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 266.99,
-      "monthlyCredit": 7.42,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0.0,
-       "netDeltaTerm": 1080.0
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 266.99,
-      "monthlyCredit": 7.42,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0.0,
-       "netDeltaTerm": 540.0
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 266.99,
-      "monthlyCredit": 7.42,
+      "creditTotal": 273.99,
+      "monthlyCredit": 7.61,
       "termMonths": 36,
       "totalMonthly": 65.0,
       "totalCostTerm": 2340.0,
@@ -3131,6 +3035,54 @@
       "vsLow": null
      }
     ],
+    "Apple iPhone 14 Pro (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 0.0,
+      "creditTotal": 420.99,
+      "monthlyCredit": 11.69,
+      "termMonths": 36,
+      "totalMonthly": 95.0,
+      "totalCostTerm": 3420.0,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0.0,
+       "netDeltaTerm": 1080.0
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 0.0,
+      "creditTotal": 420.99,
+      "monthlyCredit": 11.69,
+      "termMonths": 36,
+      "totalMonthly": 80.0,
+      "totalCostTerm": 2880.0,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0.0,
+       "netDeltaTerm": 540.0
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 0.0,
+      "creditTotal": 420.99,
+      "monthlyCredit": 11.69,
+      "termMonths": 36,
+      "totalMonthly": 65.0,
+      "totalCostTerm": 2340.0,
+      "vsLow": null
+     }
+    ],
     "Galaxy S23+ (Certified Pre-Owned)": [
      {
       "label": "High",
@@ -3173,6 +3125,54 @@
       "deviceMonthly": 0.0,
       "creditTotal": 250.99,
       "monthlyCredit": 6.97,
+      "termMonths": 36,
+      "totalMonthly": 65.0,
+      "totalCostTerm": 2340.0,
+      "vsLow": null
+     }
+    ],
+    "Apple iPhone 13 mini (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 0.0,
+      "creditTotal": 213.99,
+      "monthlyCredit": 5.94,
+      "termMonths": 36,
+      "totalMonthly": 95.0,
+      "totalCostTerm": 3420.0,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0.0,
+       "netDeltaTerm": 1080.0
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 0.0,
+      "creditTotal": 213.99,
+      "monthlyCredit": 5.94,
+      "termMonths": 36,
+      "totalMonthly": 80.0,
+      "totalCostTerm": 2880.0,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0.0,
+       "netDeltaTerm": 540.0
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 0.0,
+      "creditTotal": 213.99,
+      "monthlyCredit": 5.94,
       "termMonths": 36,
       "totalMonthly": 65.0,
       "totalCostTerm": 2340.0,
@@ -3281,8 +3281,8 @@
       "planName": "Unlimited Ultimate",
       "planMonthly": 95,
       "deviceMonthly": 0.0,
-      "creditTotal": 436.99,
-      "monthlyCredit": 12.14,
+      "creditTotal": 417.99,
+      "monthlyCredit": 11.61,
       "termMonths": 36,
       "totalMonthly": 95.0,
       "totalCostTerm": 3420.0,
@@ -3298,8 +3298,8 @@
       "planName": "Unlimited Plus",
       "planMonthly": 80,
       "deviceMonthly": 0.0,
-      "creditTotal": 436.99,
-      "monthlyCredit": 12.14,
+      "creditTotal": 417.99,
+      "monthlyCredit": 11.61,
       "termMonths": 36,
       "totalMonthly": 80.0,
       "totalCostTerm": 2880.0,
@@ -3315,8 +3315,8 @@
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
       "deviceMonthly": 0.0,
-      "creditTotal": 436.99,
-      "monthlyCredit": 12.14,
+      "creditTotal": 417.99,
+      "monthlyCredit": 11.61,
       "termMonths": 36,
       "totalMonthly": 65.0,
       "totalCostTerm": 2340.0,
@@ -3371,14 +3371,14 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 13 mini (Certified Pre-Owned)": [
+    "Galaxy S23 (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
       "planMonthly": 95,
       "deviceMonthly": 0.0,
-      "creditTotal": 213.99,
-      "monthlyCredit": 5.94,
+      "creditTotal": 259.99,
+      "monthlyCredit": 7.22,
       "termMonths": 36,
       "totalMonthly": 95.0,
       "totalCostTerm": 3420.0,
@@ -3394,8 +3394,8 @@
       "planName": "Unlimited Plus",
       "planMonthly": 80,
       "deviceMonthly": 0.0,
-      "creditTotal": 213.99,
-      "monthlyCredit": 5.94,
+      "creditTotal": 259.99,
+      "monthlyCredit": 7.22,
       "termMonths": 36,
       "totalMonthly": 80.0,
       "totalCostTerm": 2880.0,
@@ -3411,8 +3411,8 @@
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
       "deviceMonthly": 0.0,
-      "creditTotal": 213.99,
-      "monthlyCredit": 5.94,
+      "creditTotal": 259.99,
+      "monthlyCredit": 7.22,
       "termMonths": 36,
       "totalMonthly": 65.0,
       "totalCostTerm": 2340.0,
@@ -3515,54 +3515,6 @@
       "vsLow": null
      }
     ],
-    "Galaxy S23 FE (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 239.99,
-      "monthlyCredit": 6.67,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0.0,
-       "netDeltaTerm": 1080.0
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 239.99,
-      "monthlyCredit": 6.67,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0.0,
-       "netDeltaTerm": 540.0
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 239.99,
-      "monthlyCredit": 6.67,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
     "Apple iPhone 13 Pro Max (Certified Pre-Owned)": [
      {
       "label": "High",
@@ -3617,8 +3569,8 @@
       "planName": "Unlimited Ultimate",
       "planMonthly": 95,
       "deviceMonthly": 0.0,
-      "creditTotal": 740.99,
-      "monthlyCredit": 20.58,
+      "creditTotal": 760.99,
+      "monthlyCredit": 21.14,
       "termMonths": 36,
       "totalMonthly": 95.0,
       "totalCostTerm": 3420.0,
@@ -3634,8 +3586,8 @@
       "planName": "Unlimited Plus",
       "planMonthly": 80,
       "deviceMonthly": 0.0,
-      "creditTotal": 740.99,
-      "monthlyCredit": 20.58,
+      "creditTotal": 760.99,
+      "monthlyCredit": 21.14,
       "termMonths": 36,
       "totalMonthly": 80.0,
       "totalCostTerm": 2880.0,
@@ -3651,56 +3603,8 @@
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
       "deviceMonthly": 0.0,
-      "creditTotal": 740.99,
-      "monthlyCredit": 20.58,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
-    "Galaxy S25+ (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 504.99,
-      "monthlyCredit": 14.03,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0.0,
-       "netDeltaTerm": 1080.0
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 504.99,
-      "monthlyCredit": 14.03,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0.0,
-       "netDeltaTerm": 540.0
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 504.99,
-      "monthlyCredit": 14.03,
+      "creditTotal": 760.99,
+      "monthlyCredit": 21.14,
       "termMonths": 36,
       "totalMonthly": 65.0,
       "totalCostTerm": 2340.0,
@@ -3749,6 +3653,54 @@
       "deviceMonthly": 0.0,
       "creditTotal": 590.99,
       "monthlyCredit": 16.42,
+      "termMonths": 36,
+      "totalMonthly": 65.0,
+      "totalCostTerm": 2340.0,
+      "vsLow": null
+     }
+    ],
+    "Galaxy S25+ (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 0.0,
+      "creditTotal": 504.99,
+      "monthlyCredit": 14.03,
+      "termMonths": 36,
+      "totalMonthly": 95.0,
+      "totalCostTerm": 3420.0,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0.0,
+       "netDeltaTerm": 1080.0
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 0.0,
+      "creditTotal": 504.99,
+      "monthlyCredit": 14.03,
+      "termMonths": 36,
+      "totalMonthly": 80.0,
+      "totalCostTerm": 2880.0,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0.0,
+       "netDeltaTerm": 540.0
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 0.0,
+      "creditTotal": 504.99,
+      "monthlyCredit": 14.03,
       "termMonths": 36,
       "totalMonthly": 65.0,
       "totalCostTerm": 2340.0,
@@ -3809,8 +3761,8 @@
       "planName": "Unlimited Ultimate",
       "planMonthly": 95,
       "deviceMonthly": 0.0,
-      "creditTotal": 379.99,
-      "monthlyCredit": 10.56,
+      "creditTotal": 359.99,
+      "monthlyCredit": 10.0,
       "termMonths": 36,
       "totalMonthly": 95.0,
       "totalCostTerm": 3420.0,
@@ -3826,8 +3778,8 @@
       "planName": "Unlimited Plus",
       "planMonthly": 80,
       "deviceMonthly": 0.0,
-      "creditTotal": 379.99,
-      "monthlyCredit": 10.56,
+      "creditTotal": 359.99,
+      "monthlyCredit": 10.0,
       "termMonths": 36,
       "totalMonthly": 80.0,
       "totalCostTerm": 2880.0,
@@ -3843,8 +3795,56 @@
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
       "deviceMonthly": 0.0,
-      "creditTotal": 379.99,
-      "monthlyCredit": 10.56,
+      "creditTotal": 359.99,
+      "monthlyCredit": 10.0,
+      "termMonths": 36,
+      "totalMonthly": 65.0,
+      "totalCostTerm": 2340.0,
+      "vsLow": null
+     }
+    ],
+    "Galaxy S23 FE (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 0.0,
+      "creditTotal": 215.99,
+      "monthlyCredit": 6.0,
+      "termMonths": 36,
+      "totalMonthly": 95.0,
+      "totalCostTerm": 3420.0,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0.0,
+       "netDeltaTerm": 1080.0
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 0.0,
+      "creditTotal": 215.99,
+      "monthlyCredit": 6.0,
+      "termMonths": 36,
+      "totalMonthly": 80.0,
+      "totalCostTerm": 2880.0,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0.0,
+       "netDeltaTerm": 540.0
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 0.0,
+      "creditTotal": 215.99,
+      "monthlyCredit": 6.0,
       "termMonths": 36,
       "totalMonthly": 65.0,
       "totalCostTerm": 2340.0,
@@ -3893,6 +3893,54 @@
       "deviceMonthly": 0.0,
       "creditTotal": 369.99,
       "monthlyCredit": 10.28,
+      "termMonths": 36,
+      "totalMonthly": 65.0,
+      "totalCostTerm": 2340.0,
+      "vsLow": null
+     }
+    ],
+    "Apple iPhone 15 Plus (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 0.0,
+      "creditTotal": 382.99,
+      "monthlyCredit": 10.64,
+      "termMonths": 36,
+      "totalMonthly": 95.0,
+      "totalCostTerm": 3420.0,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0.0,
+       "netDeltaTerm": 1080.0
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 0.0,
+      "creditTotal": 382.99,
+      "monthlyCredit": 10.64,
+      "termMonths": 36,
+      "totalMonthly": 80.0,
+      "totalCostTerm": 2880.0,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0.0,
+       "netDeltaTerm": 540.0
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 0.0,
+      "creditTotal": 382.99,
+      "monthlyCredit": 10.64,
       "termMonths": 36,
       "totalMonthly": 65.0,
       "totalCostTerm": 2340.0,
@@ -4091,54 +4139,6 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 15 Plus (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 382.99,
-      "monthlyCredit": 10.64,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0.0,
-       "netDeltaTerm": 1080.0
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 382.99,
-      "monthlyCredit": 10.64,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0.0,
-       "netDeltaTerm": 540.0
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 382.99,
-      "monthlyCredit": 10.64,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
     "Galaxy S24+ (Certified Pre-Owned)": [
      {
       "label": "High",
@@ -4331,102 +4331,6 @@
       "vsLow": null
      }
     ],
-    "Galaxy S24 FE (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 259.99,
-      "monthlyCredit": 7.22,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0.0,
-       "netDeltaTerm": 1080.0
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 259.99,
-      "monthlyCredit": 7.22,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0.0,
-       "netDeltaTerm": 540.0
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 259.99,
-      "monthlyCredit": 7.22,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
-    "Apple iPhone 16 Plus (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 716.99,
-      "monthlyCredit": 19.92,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0.0,
-       "netDeltaTerm": 1080.0
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 716.99,
-      "monthlyCredit": 19.92,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0.0,
-       "netDeltaTerm": 540.0
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 716.99,
-      "monthlyCredit": 19.92,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
     "Google Pixel 9 Pro (Certified Pre-Owned)": [
      {
       "label": "High",
@@ -4469,6 +4373,102 @@
       "deviceMonthly": 0.0,
       "creditTotal": 419.99,
       "monthlyCredit": 11.67,
+      "termMonths": 36,
+      "totalMonthly": 65.0,
+      "totalCostTerm": 2340.0,
+      "vsLow": null
+     }
+    ],
+    "Apple iPhone 16 Plus (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 0.0,
+      "creditTotal": 515.99,
+      "monthlyCredit": 14.33,
+      "termMonths": 36,
+      "totalMonthly": 95.0,
+      "totalCostTerm": 3420.0,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0.0,
+       "netDeltaTerm": 1080.0
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 0.0,
+      "creditTotal": 515.99,
+      "monthlyCredit": 14.33,
+      "termMonths": 36,
+      "totalMonthly": 80.0,
+      "totalCostTerm": 2880.0,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0.0,
+       "netDeltaTerm": 540.0
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 0.0,
+      "creditTotal": 515.99,
+      "monthlyCredit": 14.33,
+      "termMonths": 36,
+      "totalMonthly": 65.0,
+      "totalCostTerm": 2340.0,
+      "vsLow": null
+     }
+    ],
+    "Galaxy S24 FE (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 0.0,
+      "creditTotal": 279.99,
+      "monthlyCredit": 7.78,
+      "termMonths": 36,
+      "totalMonthly": 95.0,
+      "totalCostTerm": 3420.0,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0.0,
+       "netDeltaTerm": 1080.0
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 0.0,
+      "creditTotal": 279.99,
+      "monthlyCredit": 7.78,
+      "termMonths": 36,
+      "totalMonthly": 80.0,
+      "totalCostTerm": 2880.0,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0.0,
+       "netDeltaTerm": 540.0
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 0.0,
+      "creditTotal": 279.99,
+      "monthlyCredit": 7.78,
       "termMonths": 36,
       "totalMonthly": 65.0,
       "totalCostTerm": 2340.0,
@@ -4769,8 +4769,8 @@
       "planName": "Unlimited Ultimate",
       "planMonthly": 95,
       "deviceMonthly": 0.0,
-      "creditTotal": 215.99,
-      "monthlyCredit": 6.0,
+      "creditTotal": 226.99,
+      "monthlyCredit": 6.31,
       "termMonths": 36,
       "totalMonthly": 95.0,
       "totalCostTerm": 3420.0,
@@ -4786,8 +4786,8 @@
       "planName": "Unlimited Plus",
       "planMonthly": 80,
       "deviceMonthly": 0.0,
-      "creditTotal": 215.99,
-      "monthlyCredit": 6.0,
+      "creditTotal": 226.99,
+      "monthlyCredit": 6.31,
       "termMonths": 36,
       "totalMonthly": 80.0,
       "totalCostTerm": 2880.0,
@@ -4803,8 +4803,8 @@
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
       "deviceMonthly": 0.0,
-      "creditTotal": 215.99,
-      "monthlyCredit": 6.0,
+      "creditTotal": 226.99,
+      "monthlyCredit": 6.31,
       "termMonths": 36,
       "totalMonthly": 65.0,
       "totalCostTerm": 2340.0,
@@ -6748,8 +6748,8 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 620.0,
+     "monthly": 7.77
     },
     {
      "tier": 3,
@@ -6781,7 +6781,8 @@
     "promoType=BIC",
     "campaignIds=['123790']",
     "sedOfferId=494180",
-    "isPortInRestricted=False"
+    "isPortInRestricted=False",
+    "UPG Mid via getSeoDetails EUP preselect rotation sibling"
    ],
    "source": {
     "type": "public_grid",
@@ -6796,13 +6797,12 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
-    "planTiers.mid(entity-ineligible-sibling-unknown)"
+    "planTiers.low(entity-ineligible-sibling-unknown)"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
+     "mid": "filled",
      "low": "ineligible"
     },
     "promotionId": "promo4406314",
@@ -6879,12 +6879,12 @@
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 7.77,
+     "creditTotal": 620.0,
+     "monthlyCredit": 17.22,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 87.77,
+     "totalCostTerm": 3159.72,
      "vsLow": null
     },
     {
@@ -8396,8 +8396,8 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 720.0,
+     "monthly": 7.77
     },
     {
      "tier": 3,
@@ -8430,6 +8430,7 @@
     "campaignIds=['123790']",
     "sedOfferId=494148",
     "isPortInRestricted=False",
+    "UPG Mid via getSeoDetails EUP preselect rotation sibling",
     "entity view: 1 promotion attached to 2 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
@@ -8445,13 +8446,12 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
-    "planTiers.mid(entity-ineligible-sibling-unknown)"
+    "planTiers.low(entity-ineligible-sibling-unknown)"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
+     "mid": "filled",
      "low": "ineligible"
     },
     "promotionId": "promo4406342",
@@ -8543,12 +8543,12 @@
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 7.77,
+     "creditTotal": 720.0,
+     "monthlyCredit": 20.0,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 87.77,
+     "totalCostTerm": 3159.72,
      "vsLow": null
     },
     {
@@ -8582,12 +8582,12 @@
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 7.77,
+      "creditTotal": 720.0,
+      "monthlyCredit": 20.0,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 87.77,
+      "totalCostTerm": 3159.72,
       "vsLow": null
      },
      {
@@ -8620,12 +8620,12 @@
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 7.77,
+      "creditTotal": 720.0,
+      "monthlyCredit": 20.0,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 87.77,
+      "totalCostTerm": 3159.72,
       "vsLow": null
      },
      {
@@ -14187,7 +14187,6 @@
     "Galaxy Z Fold7",
     "Galaxy Z Fold8",
     "Galaxy Z Fold8 Ultra",
-    "Google Pixel 10",
     "Google Pixel 10 Pro",
     "Google Pixel 10 Pro XL",
     "Google Pixel 10a",
@@ -14220,7 +14219,7 @@
     "Motorola razr+ 2026",
     "Orbic Trophy 5G"
    ],
-   "headlineModel": "Smartwatch (외 74개 모델 공통)",
+   "headlineModel": "Smartwatch (외 73개 모델 공통)",
    "benefitModel": "Smartwatch",
    "benefitType": "discount",
    "category": "ETC",
@@ -14284,7 +14283,7 @@
     "sedOfferId=487298",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 75 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 74 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -14326,7 +14325,7 @@
     "canonicalUrl": "smartphones/samsung-galaxy-z-fold8-ultra/",
     "sorId": "SMF976UZVV",
     "defaultSkuId": "sku6049270",
-    "modelCount": 75,
+    "modelCount": 74,
     "byModelRecordIds": [
      "verizon-dev21415482-promo4404686",
      "verizon-dev21416287-promo4404686",
@@ -14349,7 +14348,6 @@
      "verizon-dev21414993-promo4404686",
      "verizon-dev21414171-promo4404686",
      "verizon-dev21412290-promo4404686",
-     "verizon-dev21410631-promo4404686",
      "verizon-dev21412944-promo4404686",
      "verizon-dev21413074-promo4404686",
      "verizon-dev21410277-promo4404686",
@@ -14367,7 +14365,6 @@
      "verizon-dev18400342-promo4404686",
      "verizon-dev21412412-promo4404686",
      "verizon-dev21411752-promo4404686",
-     "verizon-dev21413277-promo4404686",
      "verizon-dev21412394-promo4404686",
      "verizon-dev21411188-promo4404686",
      "verizon-dev21413272-promo4404686",
@@ -14382,9 +14379,10 @@
      "verizon-dev21412383-promo4404686",
      "verizon-dev21413865-promo4404686",
      "verizon-dev21412898-promo4404686",
-     "verizon-dev21412513-promo4404686",
+     "verizon-dev21410631-promo4404686",
      "verizon-dev21413866-promo4404686",
      "verizon-dev21413279-promo4404686",
+     "verizon-dev21412513-promo4404686",
      "verizon-dev21413821-promo4404686",
      "verizon-dev21412875-promo4404686",
      "verizon-dev21413864-promo4404686",
@@ -14392,8 +14390,8 @@
      "verizon-dev21413882-promo4404686",
      "verizon-dev21412384-promo4404686",
      "verizon-dev20760018-promo4404686",
-     "verizon-dev21412397-promo4404686",
      "verizon-dev21412876-promo4404686",
+     "verizon-dev21412397-promo4404686",
      "verizon-dev21414894-promo4404686",
      "verizon-dev21412874-promo4404686",
      "verizon-dev21412897-promo4404686",
@@ -14532,12 +14530,6 @@
       "retail": 359.99
      },
      {
-      "model": "Galaxy S23 (Certified Pre-Owned)",
-      "credit": 430,
-      "monthly": 0,
-      "retail": 266.99
-     },
-     {
       "model": "Motorola razr 2025",
       "credit": 430,
       "monthly": 4.72,
@@ -14640,12 +14632,6 @@
       "retail": 1899.99
      },
      {
-      "model": "Google Pixel 10",
-      "credit": 430,
-      "monthly": 10.28,
-      "retail": 799.99
-     },
-     {
       "model": "Galaxy A16 5G",
       "credit": 430,
       "monthly": 0,
@@ -14720,8 +14706,8 @@
      {
       "model": "Galaxy S25 (Certified Pre-Owned)",
       "credit": 430,
-      "monthly": 0.19,
-      "retail": 436.99
+      "monthly": 0,
+      "retail": 417.99
      },
      {
       "model": "Google Pixel 8 (Certified Pre-Owned)",
@@ -14730,10 +14716,10 @@
       "retail": 206.99
      },
      {
-      "model": "Galaxy S23 FE (Certified Pre-Owned)",
+      "model": "Galaxy S23 (Certified Pre-Owned)",
       "credit": 430,
       "monthly": 0,
-      "retail": 239.99
+      "retail": 259.99
      },
      {
       "model": "Galaxy S25+ (Certified Pre-Owned)",
@@ -14745,7 +14731,13 @@
       "model": "Google Pixel 9 (Certified Pre-Owned)",
       "credit": 430,
       "monthly": 0,
-      "retail": 379.99
+      "retail": 359.99
+     },
+     {
+      "model": "Galaxy S23 FE (Certified Pre-Owned)",
+      "credit": 430,
+      "monthly": 0,
+      "retail": 215.99
      },
      {
       "model": "Galaxy Z Flip6 (Certified Pre-Owned)",
@@ -14790,16 +14782,16 @@
       "retail": 195.99
      },
      {
-      "model": "Galaxy S24 FE (Certified Pre-Owned)",
-      "credit": 430,
-      "monthly": 0,
-      "retail": 259.99
-     },
-     {
       "model": "Google Pixel 9 Pro (Certified Pre-Owned)",
       "credit": 430,
       "monthly": 0,
       "retail": 419.99
+     },
+     {
+      "model": "Galaxy S24 FE (Certified Pre-Owned)",
+      "credit": 430,
+      "monthly": 0,
+      "retail": 279.99
      },
      {
       "model": "Google Pixel 9a (Certified Pre-Owned)",
@@ -14853,7 +14845,7 @@
       "model": "Galaxy A36 5G (Certified Pre-Owned)",
       "credit": 430,
       "monthly": 0,
-      "retail": 215.99
+      "retail": 226.99
      }
     ]
    },
@@ -15950,54 +15942,6 @@
       "vsLow": null
      }
     ],
-    "Galaxy S23 (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
     "Motorola razr 2025": [
      {
       "label": "High",
@@ -16814,54 +16758,6 @@
       "vsLow": null
      }
     ],
-    "Google Pixel 10": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 10.28,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 105.28,
-      "totalCostTerm": 3790.08,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 10.28,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 90.28,
-      "totalCostTerm": 3250.08,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 10.28,
-      "creditTotal": 430,
-      "monthlyCredit": 11.94,
-      "termMonths": 36,
-      "totalMonthly": 75.28,
-      "totalCostTerm": 2710.08,
-      "vsLow": null
-     }
-    ],
     "Galaxy A16 5G": [
      {
       "label": "High",
@@ -17443,12 +17339,12 @@
       "label": "High",
       "planName": "Unlimited Ultimate",
       "planMonthly": 95,
-      "deviceMonthly": 0.19,
+      "deviceMonthly": 0.0,
       "creditTotal": 430,
       "monthlyCredit": 11.94,
       "termMonths": 36,
-      "totalMonthly": 95.19,
-      "totalCostTerm": 3426.84,
+      "totalMonthly": 95.0,
+      "totalCostTerm": 3420.0,
       "vsLow": {
        "planDeltaMonthly": 30,
        "planDeltaTerm": 1080,
@@ -17460,12 +17356,12 @@
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": 0.19,
+      "deviceMonthly": 0.0,
       "creditTotal": 430,
       "monthlyCredit": 11.94,
       "termMonths": 36,
-      "totalMonthly": 80.19,
-      "totalCostTerm": 2886.84,
+      "totalMonthly": 80.0,
+      "totalCostTerm": 2880.0,
       "vsLow": {
        "planDeltaMonthly": 15,
        "planDeltaTerm": 540,
@@ -17477,12 +17373,12 @@
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": 0.19,
+      "deviceMonthly": 0.0,
       "creditTotal": 430,
       "monthlyCredit": 11.94,
       "termMonths": 36,
-      "totalMonthly": 65.19,
-      "totalCostTerm": 2346.84,
+      "totalMonthly": 65.0,
+      "totalCostTerm": 2340.0,
       "vsLow": null
      }
     ],
@@ -17534,7 +17430,7 @@
       "vsLow": null
      }
     ],
-    "Galaxy S23 FE (Certified Pre-Owned)": [
+    "Galaxy S23 (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
@@ -17631,6 +17527,54 @@
      }
     ],
     "Google Pixel 9 (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 0.0,
+      "creditTotal": 430,
+      "monthlyCredit": 11.94,
+      "termMonths": 36,
+      "totalMonthly": 95.0,
+      "totalCostTerm": 3420.0,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0,
+       "netDeltaTerm": 1080
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 0.0,
+      "creditTotal": 430,
+      "monthlyCredit": 11.94,
+      "termMonths": 36,
+      "totalMonthly": 80.0,
+      "totalCostTerm": 2880.0,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0,
+       "netDeltaTerm": 540
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 0.0,
+      "creditTotal": 430,
+      "monthlyCredit": 11.94,
+      "termMonths": 36,
+      "totalMonthly": 65.0,
+      "totalCostTerm": 2340.0,
+      "vsLow": null
+     }
+    ],
+    "Galaxy S23 FE (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
@@ -18014,7 +17958,7 @@
       "vsLow": null
      }
     ],
-    "Galaxy S24 FE (Certified Pre-Owned)": [
+    "Google Pixel 9 Pro (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
@@ -18062,7 +18006,7 @@
       "vsLow": null
      }
     ],
-    "Google Pixel 9 Pro (Certified Pre-Owned)": [
+    "Galaxy S24 FE (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
@@ -18592,7 +18536,6 @@
     "Galaxy Z Fold7",
     "Galaxy Z Fold8",
     "Galaxy Z Fold8 Ultra",
-    "Google Pixel 10",
     "Google Pixel 10 Pro",
     "Google Pixel 10 Pro XL",
     "Google Pixel 10a",
@@ -18625,7 +18568,7 @@
     "Motorola razr+ 2026",
     "Orbic Trophy 5G"
    ],
-   "headlineModel": "moto watch ultra (외 74개 모델 공통)",
+   "headlineModel": "moto watch ultra (외 73개 모델 공통)",
    "benefitModel": "moto watch ultra",
    "benefitType": "discount",
    "category": "ETC",
@@ -18689,7 +18632,7 @@
     "sedOfferId=487310",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 75 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 74 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -18731,7 +18674,7 @@
     "canonicalUrl": "smartphones/samsung-galaxy-z-fold8-ultra/",
     "sorId": "SMF976UZVV",
     "defaultSkuId": "sku6049270",
-    "modelCount": 75,
+    "modelCount": 74,
     "byModelRecordIds": [
      "verizon-dev21415482-promo4404691",
      "verizon-dev21416287-promo4404691",
@@ -18754,7 +18697,6 @@
      "verizon-dev21414993-promo4404691",
      "verizon-dev21414171-promo4404691",
      "verizon-dev21412290-promo4404691",
-     "verizon-dev21410631-promo4404691",
      "verizon-dev21412944-promo4404691",
      "verizon-dev21413074-promo4404691",
      "verizon-dev21410277-promo4404691",
@@ -18772,7 +18714,6 @@
      "verizon-dev18400342-promo4404691",
      "verizon-dev21412412-promo4404691",
      "verizon-dev21411752-promo4404691",
-     "verizon-dev21413277-promo4404691",
      "verizon-dev21412394-promo4404691",
      "verizon-dev21411188-promo4404691",
      "verizon-dev21413272-promo4404691",
@@ -18787,9 +18728,10 @@
      "verizon-dev21412383-promo4404691",
      "verizon-dev21413865-promo4404691",
      "verizon-dev21412898-promo4404691",
-     "verizon-dev21412513-promo4404691",
+     "verizon-dev21410631-promo4404691",
      "verizon-dev21413866-promo4404691",
      "verizon-dev21413279-promo4404691",
+     "verizon-dev21412513-promo4404691",
      "verizon-dev21413821-promo4404691",
      "verizon-dev21412875-promo4404691",
      "verizon-dev21413864-promo4404691",
@@ -18797,8 +18739,8 @@
      "verizon-dev21413882-promo4404691",
      "verizon-dev21412384-promo4404691",
      "verizon-dev20760018-promo4404691",
-     "verizon-dev21412397-promo4404691",
      "verizon-dev21412876-promo4404691",
+     "verizon-dev21412397-promo4404691",
      "verizon-dev21414894-promo4404691",
      "verizon-dev21412874-promo4404691",
      "verizon-dev21412897-promo4404691",
@@ -18937,12 +18879,6 @@
       "retail": 359.99
      },
      {
-      "model": "Galaxy S23 (Certified Pre-Owned)",
-      "credit": 350,
-      "monthly": 0,
-      "retail": 266.99
-     },
-     {
       "model": "Motorola razr 2025",
       "credit": 350,
       "monthly": 6.94,
@@ -19045,12 +18981,6 @@
       "retail": 1899.99
      },
      {
-      "model": "Google Pixel 10",
-      "credit": 350,
-      "monthly": 12.5,
-      "retail": 799.99
-     },
-     {
       "model": "Galaxy A16 5G",
       "credit": 350,
       "monthly": 0,
@@ -19125,8 +19055,8 @@
      {
       "model": "Galaxy S25 (Certified Pre-Owned)",
       "credit": 350,
-      "monthly": 2.41,
-      "retail": 436.99
+      "monthly": 1.89,
+      "retail": 417.99
      },
      {
       "model": "Google Pixel 8 (Certified Pre-Owned)",
@@ -19135,10 +19065,10 @@
       "retail": 206.99
      },
      {
-      "model": "Galaxy S23 FE (Certified Pre-Owned)",
+      "model": "Galaxy S23 (Certified Pre-Owned)",
       "credit": 350,
       "monthly": 0,
-      "retail": 239.99
+      "retail": 259.99
      },
      {
       "model": "Galaxy S25+ (Certified Pre-Owned)",
@@ -19149,8 +19079,14 @@
      {
       "model": "Google Pixel 9 (Certified Pre-Owned)",
       "credit": 350,
-      "monthly": 0.83,
-      "retail": 379.99
+      "monthly": 0.27,
+      "retail": 359.99
+     },
+     {
+      "model": "Galaxy S23 FE (Certified Pre-Owned)",
+      "credit": 350,
+      "monthly": 0,
+      "retail": 215.99
      },
      {
       "model": "Galaxy Z Flip6 (Certified Pre-Owned)",
@@ -19195,16 +19131,16 @@
       "retail": 195.99
      },
      {
-      "model": "Galaxy S24 FE (Certified Pre-Owned)",
-      "credit": 350,
-      "monthly": 0,
-      "retail": 259.99
-     },
-     {
       "model": "Google Pixel 9 Pro (Certified Pre-Owned)",
       "credit": 350,
       "monthly": 1.94,
       "retail": 419.99
+     },
+     {
+      "model": "Galaxy S24 FE (Certified Pre-Owned)",
+      "credit": 350,
+      "monthly": 0,
+      "retail": 279.99
      },
      {
       "model": "Google Pixel 9a (Certified Pre-Owned)",
@@ -19258,7 +19194,7 @@
       "model": "Galaxy A36 5G (Certified Pre-Owned)",
       "credit": 350,
       "monthly": 0,
-      "retail": 215.99
+      "retail": 226.99
      }
     ]
    },
@@ -20355,54 +20291,6 @@
       "vsLow": null
      }
     ],
-    "Galaxy S23 (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
     "Motorola razr 2025": [
      {
       "label": "High",
@@ -21219,54 +21107,6 @@
       "vsLow": null
      }
     ],
-    "Google Pixel 10": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 12.5,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 107.5,
-      "totalCostTerm": 3870.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 12.5,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 92.5,
-      "totalCostTerm": 3330.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 12.5,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 77.5,
-      "totalCostTerm": 2790.0,
-      "vsLow": null
-     }
-    ],
     "Galaxy A16 5G": [
      {
       "label": "High",
@@ -21848,12 +21688,12 @@
       "label": "High",
       "planName": "Unlimited Ultimate",
       "planMonthly": 95,
-      "deviceMonthly": 2.42,
+      "deviceMonthly": 1.89,
       "creditTotal": 350,
       "monthlyCredit": 9.72,
       "termMonths": 36,
-      "totalMonthly": 97.42,
-      "totalCostTerm": 3507.12,
+      "totalMonthly": 96.89,
+      "totalCostTerm": 3488.04,
       "vsLow": {
        "planDeltaMonthly": 30,
        "planDeltaTerm": 1080,
@@ -21865,12 +21705,12 @@
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": 2.42,
+      "deviceMonthly": 1.89,
       "creditTotal": 350,
       "monthlyCredit": 9.72,
       "termMonths": 36,
-      "totalMonthly": 82.42,
-      "totalCostTerm": 2967.12,
+      "totalMonthly": 81.89,
+      "totalCostTerm": 2948.04,
       "vsLow": {
        "planDeltaMonthly": 15,
        "planDeltaTerm": 540,
@@ -21882,12 +21722,12 @@
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": 2.42,
+      "deviceMonthly": 1.89,
       "creditTotal": 350,
       "monthlyCredit": 9.72,
       "termMonths": 36,
-      "totalMonthly": 67.42,
-      "totalCostTerm": 2427.12,
+      "totalMonthly": 66.89,
+      "totalCostTerm": 2408.04,
       "vsLow": null
      }
     ],
@@ -21939,7 +21779,7 @@
       "vsLow": null
      }
     ],
-    "Galaxy S23 FE (Certified Pre-Owned)": [
+    "Galaxy S23 (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
@@ -22040,12 +21880,12 @@
       "label": "High",
       "planName": "Unlimited Ultimate",
       "planMonthly": 95,
-      "deviceMonthly": 0.83,
+      "deviceMonthly": 0.28,
       "creditTotal": 350,
       "monthlyCredit": 9.72,
       "termMonths": 36,
-      "totalMonthly": 95.83,
-      "totalCostTerm": 3449.88,
+      "totalMonthly": 95.28,
+      "totalCostTerm": 3430.08,
       "vsLow": {
        "planDeltaMonthly": 30,
        "planDeltaTerm": 1080,
@@ -22057,12 +21897,12 @@
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": 0.83,
+      "deviceMonthly": 0.28,
       "creditTotal": 350,
       "monthlyCredit": 9.72,
       "termMonths": 36,
-      "totalMonthly": 80.83,
-      "totalCostTerm": 2909.88,
+      "totalMonthly": 80.28,
+      "totalCostTerm": 2890.08,
       "vsLow": {
        "planDeltaMonthly": 15,
        "planDeltaTerm": 540,
@@ -22074,12 +21914,60 @@
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": 0.83,
+      "deviceMonthly": 0.28,
       "creditTotal": 350,
       "monthlyCredit": 9.72,
       "termMonths": 36,
-      "totalMonthly": 65.83,
-      "totalCostTerm": 2369.88,
+      "totalMonthly": 65.28,
+      "totalCostTerm": 2350.08,
+      "vsLow": null
+     }
+    ],
+    "Galaxy S23 FE (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 0.0,
+      "creditTotal": 350,
+      "monthlyCredit": 9.72,
+      "termMonths": 36,
+      "totalMonthly": 95.0,
+      "totalCostTerm": 3420.0,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0,
+       "netDeltaTerm": 1080
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 0.0,
+      "creditTotal": 350,
+      "monthlyCredit": 9.72,
+      "termMonths": 36,
+      "totalMonthly": 80.0,
+      "totalCostTerm": 2880.0,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0,
+       "netDeltaTerm": 540
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 0.0,
+      "creditTotal": 350,
+      "monthlyCredit": 9.72,
+      "termMonths": 36,
+      "totalMonthly": 65.0,
+      "totalCostTerm": 2340.0,
       "vsLow": null
      }
     ],
@@ -22419,54 +22307,6 @@
       "vsLow": null
      }
     ],
-    "Galaxy S24 FE (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 350,
-      "monthlyCredit": 9.72,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
     "Google Pixel 9 Pro (Certified Pre-Owned)": [
      {
       "label": "High",
@@ -22512,6 +22352,54 @@
       "termMonths": 36,
       "totalMonthly": 66.94,
       "totalCostTerm": 2409.84,
+      "vsLow": null
+     }
+    ],
+    "Galaxy S24 FE (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 0.0,
+      "creditTotal": 350,
+      "monthlyCredit": 9.72,
+      "termMonths": 36,
+      "totalMonthly": 95.0,
+      "totalCostTerm": 3420.0,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0,
+       "netDeltaTerm": 1080
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 0.0,
+      "creditTotal": 350,
+      "monthlyCredit": 9.72,
+      "termMonths": 36,
+      "totalMonthly": 80.0,
+      "totalCostTerm": 2880.0,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0,
+       "netDeltaTerm": 540
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 0.0,
+      "creditTotal": 350,
+      "monthlyCredit": 9.72,
+      "termMonths": 36,
+      "totalMonthly": 65.0,
+      "totalCostTerm": 2340.0,
       "vsLow": null
      }
     ],
@@ -22997,7 +22885,6 @@
     "Galaxy Z Fold7",
     "Galaxy Z Fold8",
     "Galaxy Z Fold8 Ultra",
-    "Google Pixel 10",
     "Google Pixel 10 Pro",
     "Google Pixel 10 Pro XL",
     "Google Pixel 10a",
@@ -23030,7 +22917,7 @@
     "Motorola razr+ 2026",
     "Orbic Trophy 5G"
    ],
-   "headlineModel": "Pixel Watch 5 (외 74개 모델 공통)",
+   "headlineModel": "Pixel Watch 5 (외 73개 모델 공통)",
    "benefitModel": "Pixel Watch 5",
    "benefitType": "discount",
    "category": "ETC",
@@ -23094,7 +22981,7 @@
     "sedOfferId=487296",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 75 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 74 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -23136,7 +23023,7 @@
     "canonicalUrl": "smartphones/samsung-galaxy-z-fold8-ultra/",
     "sorId": "SMF976UZVV",
     "defaultSkuId": "sku6049270",
-    "modelCount": 75,
+    "modelCount": 74,
     "byModelRecordIds": [
      "verizon-dev21415482-promo4404692",
      "verizon-dev21416287-promo4404692",
@@ -23159,7 +23046,6 @@
      "verizon-dev21414993-promo4404692",
      "verizon-dev21414171-promo4404692",
      "verizon-dev21412290-promo4404692",
-     "verizon-dev21410631-promo4404692",
      "verizon-dev21412944-promo4404692",
      "verizon-dev21413074-promo4404692",
      "verizon-dev21410277-promo4404692",
@@ -23177,7 +23063,6 @@
      "verizon-dev18400342-promo4404692",
      "verizon-dev21412412-promo4404692",
      "verizon-dev21411752-promo4404692",
-     "verizon-dev21413277-promo4404692",
      "verizon-dev21412394-promo4404692",
      "verizon-dev21411188-promo4404692",
      "verizon-dev21413272-promo4404692",
@@ -23192,9 +23077,10 @@
      "verizon-dev21412383-promo4404692",
      "verizon-dev21413865-promo4404692",
      "verizon-dev21412898-promo4404692",
-     "verizon-dev21412513-promo4404692",
+     "verizon-dev21410631-promo4404692",
      "verizon-dev21413866-promo4404692",
      "verizon-dev21413279-promo4404692",
+     "verizon-dev21412513-promo4404692",
      "verizon-dev21413821-promo4404692",
      "verizon-dev21412875-promo4404692",
      "verizon-dev21413864-promo4404692",
@@ -23202,8 +23088,8 @@
      "verizon-dev21413882-promo4404692",
      "verizon-dev21412384-promo4404692",
      "verizon-dev20760018-promo4404692",
-     "verizon-dev21412397-promo4404692",
      "verizon-dev21412876-promo4404692",
+     "verizon-dev21412397-promo4404692",
      "verizon-dev21414894-promo4404692",
      "verizon-dev21412874-promo4404692",
      "verizon-dev21412897-promo4404692",
@@ -23342,12 +23228,6 @@
       "retail": 359.99
      },
      {
-      "model": "Galaxy S23 (Certified Pre-Owned)",
-      "credit": 500,
-      "monthly": 0,
-      "retail": 266.99
-     },
-     {
       "model": "Motorola razr 2025",
       "credit": 500,
       "monthly": 2.77,
@@ -23450,12 +23330,6 @@
       "retail": 1899.99
      },
      {
-      "model": "Google Pixel 10",
-      "credit": 500,
-      "monthly": 8.33,
-      "retail": 799.99
-     },
-     {
       "model": "Galaxy A16 5G",
       "credit": 500,
       "monthly": 0,
@@ -23531,7 +23405,7 @@
       "model": "Galaxy S25 (Certified Pre-Owned)",
       "credit": 500,
       "monthly": 0,
-      "retail": 436.99
+      "retail": 417.99
      },
      {
       "model": "Google Pixel 8 (Certified Pre-Owned)",
@@ -23540,10 +23414,10 @@
       "retail": 206.99
      },
      {
-      "model": "Galaxy S23 FE (Certified Pre-Owned)",
+      "model": "Galaxy S23 (Certified Pre-Owned)",
       "credit": 500,
       "monthly": 0,
-      "retail": 239.99
+      "retail": 259.99
      },
      {
       "model": "Galaxy S25+ (Certified Pre-Owned)",
@@ -23555,7 +23429,13 @@
       "model": "Google Pixel 9 (Certified Pre-Owned)",
       "credit": 500,
       "monthly": 0,
-      "retail": 379.99
+      "retail": 359.99
+     },
+     {
+      "model": "Galaxy S23 FE (Certified Pre-Owned)",
+      "credit": 500,
+      "monthly": 0,
+      "retail": 215.99
      },
      {
       "model": "Galaxy Z Flip6 (Certified Pre-Owned)",
@@ -23600,16 +23480,16 @@
       "retail": 195.99
      },
      {
-      "model": "Galaxy S24 FE (Certified Pre-Owned)",
-      "credit": 500,
-      "monthly": 0,
-      "retail": 259.99
-     },
-     {
       "model": "Google Pixel 9 Pro (Certified Pre-Owned)",
       "credit": 500,
       "monthly": 0,
       "retail": 419.99
+     },
+     {
+      "model": "Galaxy S24 FE (Certified Pre-Owned)",
+      "credit": 500,
+      "monthly": 0,
+      "retail": 279.99
      },
      {
       "model": "Google Pixel 9a (Certified Pre-Owned)",
@@ -23663,7 +23543,7 @@
       "model": "Galaxy A36 5G (Certified Pre-Owned)",
       "credit": 500,
       "monthly": 0,
-      "retail": 215.99
+      "retail": 226.99
      }
     ]
    },
@@ -24760,54 +24640,6 @@
       "vsLow": null
      }
     ],
-    "Galaxy S23 (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
     "Motorola razr 2025": [
      {
       "label": "High",
@@ -25624,54 +25456,6 @@
       "vsLow": null
      }
     ],
-    "Google Pixel 10": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 8.33,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 103.33,
-      "totalCostTerm": 3719.88,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 8.33,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 88.33,
-      "totalCostTerm": 3179.88,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 8.33,
-      "creditTotal": 500,
-      "monthlyCredit": 13.89,
-      "termMonths": 36,
-      "totalMonthly": 73.33,
-      "totalCostTerm": 2639.88,
-      "vsLow": null
-     }
-    ],
     "Galaxy A16 5G": [
      {
       "label": "High",
@@ -26344,7 +26128,7 @@
       "vsLow": null
      }
     ],
-    "Galaxy S23 FE (Certified Pre-Owned)": [
+    "Galaxy S23 (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
@@ -26441,6 +26225,54 @@
      }
     ],
     "Google Pixel 9 (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 0.0,
+      "creditTotal": 500,
+      "monthlyCredit": 13.89,
+      "termMonths": 36,
+      "totalMonthly": 95.0,
+      "totalCostTerm": 3420.0,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0,
+       "netDeltaTerm": 1080
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 0.0,
+      "creditTotal": 500,
+      "monthlyCredit": 13.89,
+      "termMonths": 36,
+      "totalMonthly": 80.0,
+      "totalCostTerm": 2880.0,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0,
+       "netDeltaTerm": 540
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 0.0,
+      "creditTotal": 500,
+      "monthlyCredit": 13.89,
+      "termMonths": 36,
+      "totalMonthly": 65.0,
+      "totalCostTerm": 2340.0,
+      "vsLow": null
+     }
+    ],
+    "Galaxy S23 FE (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
@@ -26824,7 +26656,7 @@
       "vsLow": null
      }
     ],
-    "Galaxy S24 FE (Certified Pre-Owned)": [
+    "Google Pixel 9 Pro (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
@@ -26872,7 +26704,7 @@
       "vsLow": null
      }
     ],
-    "Google Pixel 9 Pro (Certified Pre-Owned)": [
+    "Galaxy S24 FE (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
@@ -27359,7 +27191,6 @@
    "carrier": "Verizon",
    "brand": "Motorola",
    "queryModels": [
-    "Google Pixel 10",
     "Google Pixel 10 Pro",
     "Google Pixel 10 Pro XL",
     "Google Pixel 10a",
@@ -27392,7 +27223,7 @@
     "Motorola razr+ 2026",
     "Orbic Trophy 5G"
    ],
-   "headlineModel": "Tablet (외 31개 모델 공통)",
+   "headlineModel": "Tablet (외 30개 모델 공통)",
    "benefitModel": "Tablet",
    "benefitType": "discount",
    "category": "ETC",
@@ -27456,7 +27287,7 @@
     "sedOfferId=493788",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 32 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 31 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -27498,7 +27329,7 @@
     "canonicalUrl": "smartphones/motorola-razr-2026-crystals-by-swarovski/",
     "sorId": "MOTXT2657VB",
     "defaultSkuId": "sku6052069",
-    "modelCount": 32,
+    "modelCount": 31,
     "byModelRecordIds": [
      "verizon-dev21416660-promo4405952",
      "verizon-dev21416051-promo4405952",
@@ -27520,7 +27351,6 @@
      "verizon-dev21411896-promo4405952",
      "verizon-dev17040036-promo4405952",
      "verizon-dev18400342-promo4405952",
-     "verizon-dev21413277-promo4405952",
      "verizon-dev21413272-promo4405952",
      "verizon-dev13040071-promo4405952",
      "verizon-dev21413278-promo4405952",
@@ -27655,12 +27485,6 @@
       "retail": 849.99
      },
      {
-      "model": "Google Pixel 10",
-      "credit": 650,
-      "monthly": 4.16,
-      "retail": 799.99
-     },
-     {
       "model": "Google Pixel 10 Pro",
       "credit": 650,
       "monthly": 4.16,
@@ -27688,7 +27512,7 @@
       "model": "Google Pixel 9 (Certified Pre-Owned)",
       "credit": 650,
       "monthly": 0,
-      "retail": 379.99
+      "retail": 359.99
      },
      {
       "model": "Google Pixel 8 Pro (Certified Pre-Owned)",
@@ -28773,54 +28597,6 @@
       "vsLow": null
      }
     ],
-    "Google Pixel 10": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 4.17,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 99.17,
-      "totalCostTerm": 3570.12,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 4.17,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 84.17,
-      "totalCostTerm": 3030.12,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 4.17,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 69.17,
-      "totalCostTerm": 2490.12,
-      "vsLow": null
-     }
-    ],
     "Google Pixel 10 Pro": [
      {
       "label": "High",
@@ -29356,7 +29132,6 @@
    "carrier": "Verizon",
    "brand": "Motorola",
    "queryModels": [
-    "Google Pixel 10",
     "Google Pixel 10 Pro",
     "Google Pixel 10 Pro XL",
     "Google Pixel 10a",
@@ -29389,7 +29164,7 @@
     "Motorola razr+ 2026",
     "Orbic Trophy 5G"
    ],
-   "headlineModel": "Galaxy Tab A11+ 5G (외 31개 모델 공통)",
+   "headlineModel": "Galaxy Tab A11+ 5G (외 30개 모델 공통)",
    "benefitModel": "Galaxy Tab A11+ 5G",
    "benefitType": "discount",
    "category": "ETC",
@@ -29453,7 +29228,7 @@
     "sedOfferId=493790",
     "isPortInRestricted=False",
     "bundle: headlineMonthly is headline-device DPP monthly from Grid API discountedPrice; headlineCredit applies to benefitModel",
-    "entity view: 1 promotion attached to 32 models; per-model amounts in legacy.modelVariants / by-model file"
+    "entity view: 1 promotion attached to 31 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
     "type": "public_grid",
@@ -29495,7 +29270,7 @@
     "canonicalUrl": "smartphones/motorola-razr-2026-crystals-by-swarovski/",
     "sorId": "MOTXT2657VB",
     "defaultSkuId": "sku6052069",
-    "modelCount": 32,
+    "modelCount": 31,
     "byModelRecordIds": [
      "verizon-dev21416660-promo4405953",
      "verizon-dev21416051-promo4405953",
@@ -29517,7 +29292,6 @@
      "verizon-dev21411896-promo4405953",
      "verizon-dev17040036-promo4405953",
      "verizon-dev18400342-promo4405953",
-     "verizon-dev21413277-promo4405953",
      "verizon-dev21413272-promo4405953",
      "verizon-dev13040071-promo4405953",
      "verizon-dev21413278-promo4405953",
@@ -29652,12 +29426,6 @@
       "retail": 849.99
      },
      {
-      "model": "Google Pixel 10",
-      "credit": 330,
-      "monthly": 13.05,
-      "retail": 799.99
-     },
-     {
       "model": "Google Pixel 10 Pro",
       "credit": 330,
       "monthly": 13.05,
@@ -29684,8 +29452,8 @@
      {
       "model": "Google Pixel 9 (Certified Pre-Owned)",
       "credit": 330,
-      "monthly": 1.38,
-      "retail": 379.99
+      "monthly": 0.82,
+      "retail": 359.99
      },
      {
       "model": "Google Pixel 8 Pro (Certified Pre-Owned)",
@@ -30770,54 +30538,6 @@
       "vsLow": null
      }
     ],
-    "Google Pixel 10": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 13.06,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 108.06,
-      "totalCostTerm": 3890.16,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 13.06,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 93.06,
-      "totalCostTerm": 3350.16,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 13.06,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 78.06,
-      "totalCostTerm": 2810.16,
-      "vsLow": null
-     }
-    ],
     "Google Pixel 10 Pro": [
      {
       "label": "High",
@@ -31015,12 +30735,12 @@
       "label": "High",
       "planName": "Unlimited Ultimate",
       "planMonthly": 95,
-      "deviceMonthly": 1.39,
+      "deviceMonthly": 0.83,
       "creditTotal": 330,
       "monthlyCredit": 9.17,
       "termMonths": 36,
-      "totalMonthly": 96.39,
-      "totalCostTerm": 3470.04,
+      "totalMonthly": 95.83,
+      "totalCostTerm": 3449.88,
       "vsLow": {
        "planDeltaMonthly": 30,
        "planDeltaTerm": 1080,
@@ -31032,12 +30752,12 @@
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": 1.39,
+      "deviceMonthly": 0.83,
       "creditTotal": 330,
       "monthlyCredit": 9.17,
       "termMonths": 36,
-      "totalMonthly": 81.39,
-      "totalCostTerm": 2930.04,
+      "totalMonthly": 80.83,
+      "totalCostTerm": 2909.88,
       "vsLow": {
        "planDeltaMonthly": 15,
        "planDeltaTerm": 540,
@@ -31049,12 +30769,12 @@
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": 1.39,
+      "deviceMonthly": 0.83,
       "creditTotal": 330,
       "monthlyCredit": 9.17,
       "termMonths": 36,
-      "totalMonthly": 66.39,
-      "totalCostTerm": 2390.04,
+      "totalMonthly": 65.83,
+      "totalCostTerm": 2369.88,
       "vsLow": null
      }
     ],
@@ -31504,13 +31224,12 @@
      "verizon-dev21416618-promo4405954",
      "verizon-dev21414360-promo4405954",
      "verizon-dev21410625-promo4405954",
-     "verizon-dev21410629-promo4405954",
      "verizon-dev21412086-promo4405954",
      "verizon-dev20120031-promo4405954",
-     "verizon-dev21410546-promo4405954",
      "verizon-dev21413633-promo4405954",
      "verizon-dev21413629-promo4405954",
      "verizon-dev21410694-promo4405954",
+     "verizon-dev21410546-promo4405954",
      "verizon-dev21413626-promo4405954",
      "verizon-dev21410627-promo4405954",
      "verizon-dev21413628-promo4405954",
@@ -31519,21 +31238,22 @@
      "verizon-dev21412084-promo4405954",
      "verizon-dev21410696-promo4405954",
      "verizon-dev21412089-promo4405954",
-     "verizon-dev20120028-promo4405954",
+     "verizon-dev21410629-promo4405954",
      "verizon-dev20120030-promo4405954",
+     "verizon-dev20120028-promo4405954",
+     "verizon-dev21414482-promo4405954",
      "verizon-dev21414481-promo4405954",
      "verizon-dev21413823-promo4405954",
-     "verizon-dev21414482-promo4405954",
      "verizon-dev21411858-promo4405954",
      "verizon-dev21414654-promo4405954",
-     "verizon-dev20720077-promo4405954",
      "verizon-dev21414480-promo4405954",
+     "verizon-dev20720077-promo4405954",
      "verizon-dev21412703-promo4405954",
      "verizon-dev21412704-promo4405954",
      "verizon-dev21412244-promo4405954",
+     "verizon-dev21412246-promo4405954",
      "verizon-dev21412702-promo4405954",
      "verizon-dev21412242-promo4405954",
-     "verizon-dev21412246-promo4405954",
      "verizon-dev21412782-promo4405954",
      "verizon-dev21413897-promo4405954"
     ],
@@ -31569,12 +31289,6 @@
       "retail": 415.99
      },
      {
-      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
-      "credit": 600,
-      "monthly": 0,
-      "retail": 379.99
-     },
-     {
       "model": "Apple iPhone 16",
       "credit": 600,
       "monthly": 6.38,
@@ -31585,12 +31299,6 @@
       "credit": 600,
       "monthly": 0,
       "retail": 362.99
-     },
-     {
-      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
-      "credit": 600,
-      "monthly": 0,
-      "retail": 281.99
      },
      {
       "model": "Apple iPhone 17 Pro",
@@ -31609,6 +31317,12 @@
       "credit": 600,
       "monthly": 0.82,
       "retail": 629.99
+     },
+     {
+      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
+      "credit": 600,
+      "monthly": 0,
+      "retail": 273.99
      },
      {
       "model": "Apple iPhone 17",
@@ -31659,10 +31373,10 @@
       "retail": 899.99
      },
      {
-      "model": "Apple iPhone 13 (Certified Pre-Owned)",
+      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
       "credit": 600,
       "monthly": 0,
-      "retail": 280.99
+      "retail": 420.99
      },
      {
       "model": "Apple iPhone 13 mini (Certified Pre-Owned)",
@@ -31671,22 +31385,28 @@
       "retail": 213.99
      },
      {
+      "model": "Apple iPhone 13 (Certified Pre-Owned)",
+      "credit": 600,
+      "monthly": 0,
+      "retail": 280.99
+     },
+     {
+      "model": "Apple iPhone 17 (Certified Pre-Owned)",
+      "credit": 600,
+      "monthly": 6.74,
+      "retail": 842.99
+     },
+     {
       "model": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
       "credit": 600,
-      "monthly": 12.35,
-      "retail": 1044.99
+      "monthly": 11.8,
+      "retail": 1024.99
      },
      {
       "model": "Apple iPhone 15 (Certified Pre-Owned)",
       "credit": 600,
       "monthly": 0,
       "retail": 348.99
-     },
-     {
-      "model": "Apple iPhone 17 (Certified Pre-Owned)",
-      "credit": 600,
-      "monthly": 3.6,
-      "retail": 729.99
      },
      {
       "model": "Apple iPhone 14 Pro Max (Certified Pre-Owned)",
@@ -31701,22 +31421,22 @@
       "retail": 639.99
      },
      {
-      "model": "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
-      "credit": 600,
-      "monthly": 0,
-      "retail": 418.99
-     },
-     {
       "model": "Apple iPhone 17 Pro (Certified Pre-Owned)",
       "credit": 600,
       "monthly": 10.19,
       "retail": 966.99
      },
      {
+      "model": "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
+      "credit": 600,
+      "monthly": 0,
+      "retail": 418.99
+     },
+     {
       "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
       "credit": 600,
-      "monthly": 3.91,
-      "retail": 740.99
+      "monthly": 4.46,
+      "retail": 760.99
      },
      {
       "model": "Apple iPhone 16 Pro (Certified Pre-Owned)",
@@ -31731,6 +31451,12 @@
       "retail": 528.99
      },
      {
+      "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
+      "credit": 600,
+      "monthly": 0,
+      "retail": 382.99
+     },
+     {
       "model": "Apple iPhone 16 (Certified Pre-Owned)",
       "credit": 600,
       "monthly": 0,
@@ -31743,16 +31469,10 @@
       "retail": 484.99
      },
      {
-      "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
-      "credit": 600,
-      "monthly": 0,
-      "retail": 382.99
-     },
-     {
       "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
       "credit": 600,
-      "monthly": 3.24,
-      "retail": 716.99
+      "monthly": 0,
+      "retail": 515.99
      },
      {
       "model": "Apple iPhone 16e (Certified Pre-Owned)",
@@ -32087,54 +31807,6 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 14 Pro (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
     "Apple iPhone 16": [
      {
       "label": "High",
@@ -32184,54 +31856,6 @@
      }
     ],
     "Apple iPhone 13 Pro (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
-    "Apple iPhone 14 Plus (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
@@ -32420,6 +32044,54 @@
       "termMonths": 36,
       "totalMonthly": 65.83,
       "totalCostTerm": 2369.88,
+      "vsLow": null
+     }
+    ],
+    "Apple iPhone 14 Plus (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 0.0,
+      "creditTotal": 600,
+      "monthlyCredit": 16.67,
+      "termMonths": 36,
+      "totalMonthly": 95.0,
+      "totalCostTerm": 3420.0,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0,
+       "netDeltaTerm": 1080
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 0.0,
+      "creditTotal": 600,
+      "monthlyCredit": 16.67,
+      "termMonths": 36,
+      "totalMonthly": 80.0,
+      "totalCostTerm": 2880.0,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0,
+       "netDeltaTerm": 540
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 0.0,
+      "creditTotal": 600,
+      "monthlyCredit": 16.67,
+      "termMonths": 36,
+      "totalMonthly": 65.0,
+      "totalCostTerm": 2340.0,
       "vsLow": null
      }
     ],
@@ -32807,7 +32479,7 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 13 (Certified Pre-Owned)": [
+    "Apple iPhone 14 Pro (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
@@ -32903,55 +32575,7 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 17 Pro Max (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 12.36,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 107.36,
-      "totalCostTerm": 3864.96,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 12.36,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 92.36,
-      "totalCostTerm": 3324.96,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 12.36,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 77.36,
-      "totalCostTerm": 2784.96,
-      "vsLow": null
-     }
-    ],
-    "Apple iPhone 15 (Certified Pre-Owned)": [
+    "Apple iPhone 13 (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
@@ -33004,12 +32628,12 @@
       "label": "High",
       "planName": "Unlimited Ultimate",
       "planMonthly": 95,
-      "deviceMonthly": 3.61,
+      "deviceMonthly": 6.75,
       "creditTotal": 600,
       "monthlyCredit": 16.67,
       "termMonths": 36,
-      "totalMonthly": 98.61,
-      "totalCostTerm": 3549.96,
+      "totalMonthly": 101.75,
+      "totalCostTerm": 3663.0,
       "vsLow": {
        "planDeltaMonthly": 30,
        "planDeltaTerm": 1080,
@@ -33021,12 +32645,12 @@
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": 3.61,
+      "deviceMonthly": 6.75,
       "creditTotal": 600,
       "monthlyCredit": 16.67,
       "termMonths": 36,
-      "totalMonthly": 83.61,
-      "totalCostTerm": 3009.96,
+      "totalMonthly": 86.75,
+      "totalCostTerm": 3123.0,
       "vsLow": {
        "planDeltaMonthly": 15,
        "planDeltaTerm": 540,
@@ -33038,12 +32662,108 @@
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": 3.61,
+      "deviceMonthly": 6.75,
       "creditTotal": 600,
       "monthlyCredit": 16.67,
       "termMonths": 36,
-      "totalMonthly": 68.61,
-      "totalCostTerm": 2469.96,
+      "totalMonthly": 71.75,
+      "totalCostTerm": 2583.0,
+      "vsLow": null
+     }
+    ],
+    "Apple iPhone 17 Pro Max (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 11.81,
+      "creditTotal": 600,
+      "monthlyCredit": 16.67,
+      "termMonths": 36,
+      "totalMonthly": 106.81,
+      "totalCostTerm": 3845.16,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0,
+       "netDeltaTerm": 1080
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 11.81,
+      "creditTotal": 600,
+      "monthlyCredit": 16.67,
+      "termMonths": 36,
+      "totalMonthly": 91.81,
+      "totalCostTerm": 3305.16,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0,
+       "netDeltaTerm": 540
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 11.81,
+      "creditTotal": 600,
+      "monthlyCredit": 16.67,
+      "termMonths": 36,
+      "totalMonthly": 76.81,
+      "totalCostTerm": 2765.16,
+      "vsLow": null
+     }
+    ],
+    "Apple iPhone 15 (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 0.0,
+      "creditTotal": 600,
+      "monthlyCredit": 16.67,
+      "termMonths": 36,
+      "totalMonthly": 95.0,
+      "totalCostTerm": 3420.0,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0,
+       "netDeltaTerm": 1080
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 0.0,
+      "creditTotal": 600,
+      "monthlyCredit": 16.67,
+      "termMonths": 36,
+      "totalMonthly": 80.0,
+      "totalCostTerm": 2880.0,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0,
+       "netDeltaTerm": 540
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 0.0,
+      "creditTotal": 600,
+      "monthlyCredit": 16.67,
+      "termMonths": 36,
+      "totalMonthly": 65.0,
+      "totalCostTerm": 2340.0,
       "vsLow": null
      }
     ],
@@ -33143,54 +32863,6 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 13 Pro Max (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
     "Apple iPhone 17 Pro (Certified Pre-Owned)": [
      {
       "label": "High",
@@ -33239,17 +32911,17 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 16 Pro Max (Certified Pre-Owned)": [
+    "Apple iPhone 13 Pro Max (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
       "planMonthly": 95,
-      "deviceMonthly": 3.92,
+      "deviceMonthly": 0.0,
       "creditTotal": 600,
       "monthlyCredit": 16.67,
       "termMonths": 36,
-      "totalMonthly": 98.92,
-      "totalCostTerm": 3561.12,
+      "totalMonthly": 95.0,
+      "totalCostTerm": 3420.0,
       "vsLow": {
        "planDeltaMonthly": 30,
        "planDeltaTerm": 1080,
@@ -33261,12 +32933,12 @@
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": 3.92,
+      "deviceMonthly": 0.0,
       "creditTotal": 600,
       "monthlyCredit": 16.67,
       "termMonths": 36,
-      "totalMonthly": 83.92,
-      "totalCostTerm": 3021.12,
+      "totalMonthly": 80.0,
+      "totalCostTerm": 2880.0,
       "vsLow": {
        "planDeltaMonthly": 15,
        "planDeltaTerm": 540,
@@ -33278,12 +32950,60 @@
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": 3.92,
+      "deviceMonthly": 0.0,
       "creditTotal": 600,
       "monthlyCredit": 16.67,
       "termMonths": 36,
-      "totalMonthly": 68.92,
-      "totalCostTerm": 2481.12,
+      "totalMonthly": 65.0,
+      "totalCostTerm": 2340.0,
+      "vsLow": null
+     }
+    ],
+    "Apple iPhone 16 Pro Max (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 4.47,
+      "creditTotal": 600,
+      "monthlyCredit": 16.67,
+      "termMonths": 36,
+      "totalMonthly": 99.47,
+      "totalCostTerm": 3580.92,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0,
+       "netDeltaTerm": 1080
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 4.47,
+      "creditTotal": 600,
+      "monthlyCredit": 16.67,
+      "termMonths": 36,
+      "totalMonthly": 84.47,
+      "totalCostTerm": 3040.92,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0,
+       "netDeltaTerm": 540
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 4.47,
+      "creditTotal": 600,
+      "monthlyCredit": 16.67,
+      "termMonths": 36,
+      "totalMonthly": 69.47,
+      "totalCostTerm": 2500.92,
       "vsLow": null
      }
     ],
@@ -33336,6 +33056,54 @@
      }
     ],
     "Apple iPhone 15 Pro Max (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 0.0,
+      "creditTotal": 600,
+      "monthlyCredit": 16.67,
+      "termMonths": 36,
+      "totalMonthly": 95.0,
+      "totalCostTerm": 3420.0,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0,
+       "netDeltaTerm": 1080
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 0.0,
+      "creditTotal": 600,
+      "monthlyCredit": 16.67,
+      "termMonths": 36,
+      "totalMonthly": 80.0,
+      "totalCostTerm": 2880.0,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0,
+       "netDeltaTerm": 540
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 0.0,
+      "creditTotal": 600,
+      "monthlyCredit": 16.67,
+      "termMonths": 36,
+      "totalMonthly": 65.0,
+      "totalCostTerm": 2340.0,
+      "vsLow": null
+     }
+    ],
+    "Apple iPhone 15 Plus (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
@@ -33479,7 +33247,7 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 15 Plus (Certified Pre-Owned)": [
+    "Apple iPhone 16 Plus (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
@@ -33524,54 +33292,6 @@
       "termMonths": 36,
       "totalMonthly": 65.0,
       "totalCostTerm": 2340.0,
-      "vsLow": null
-     }
-    ],
-    "Apple iPhone 16 Plus (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 3.25,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 98.25,
-      "totalCostTerm": 3537.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 3.25,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 83.25,
-      "totalCostTerm": 2997.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 3.25,
-      "creditTotal": 600,
-      "monthlyCredit": 16.67,
-      "termMonths": 36,
-      "totalMonthly": 68.25,
-      "totalCostTerm": 2457.0,
       "vsLow": null
      }
     ],
@@ -33781,13 +33501,12 @@
      "verizon-dev21416618-promo4405960",
      "verizon-dev21414360-promo4405960",
      "verizon-dev21410625-promo4405960",
-     "verizon-dev21410629-promo4405960",
      "verizon-dev21412086-promo4405960",
      "verizon-dev20120031-promo4405960",
-     "verizon-dev21410546-promo4405960",
      "verizon-dev21413633-promo4405960",
      "verizon-dev21413629-promo4405960",
      "verizon-dev21410694-promo4405960",
+     "verizon-dev21410546-promo4405960",
      "verizon-dev21413626-promo4405960",
      "verizon-dev21410627-promo4405960",
      "verizon-dev21413628-promo4405960",
@@ -33796,21 +33515,22 @@
      "verizon-dev21412084-promo4405960",
      "verizon-dev21410696-promo4405960",
      "verizon-dev21412089-promo4405960",
-     "verizon-dev20120028-promo4405960",
+     "verizon-dev21410629-promo4405960",
      "verizon-dev20120030-promo4405960",
+     "verizon-dev20120028-promo4405960",
+     "verizon-dev21414482-promo4405960",
      "verizon-dev21414481-promo4405960",
      "verizon-dev21413823-promo4405960",
-     "verizon-dev21414482-promo4405960",
      "verizon-dev21411858-promo4405960",
      "verizon-dev21414654-promo4405960",
-     "verizon-dev20720077-promo4405960",
      "verizon-dev21414480-promo4405960",
+     "verizon-dev20720077-promo4405960",
      "verizon-dev21412703-promo4405960",
      "verizon-dev21412704-promo4405960",
      "verizon-dev21412244-promo4405960",
+     "verizon-dev21412246-promo4405960",
      "verizon-dev21412702-promo4405960",
      "verizon-dev21412242-promo4405960",
-     "verizon-dev21412246-promo4405960",
      "verizon-dev21412782-promo4405960",
      "verizon-dev21413897-promo4405960"
     ],
@@ -33846,12 +33566,6 @@
       "retail": 415.99
      },
      {
-      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 3.61,
-      "retail": 379.99
-     },
-     {
       "model": "Apple iPhone 16",
       "credit": 250,
       "monthly": 16.11,
@@ -33862,12 +33576,6 @@
       "credit": 250,
       "monthly": 3.14,
       "retail": 362.99
-     },
-     {
-      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 0.89,
-      "retail": 281.99
      },
      {
       "model": "Apple iPhone 17 Pro",
@@ -33886,6 +33594,12 @@
       "credit": 250,
       "monthly": 10.55,
       "retail": 629.99
+     },
+     {
+      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 0.67,
+      "retail": 273.99
      },
      {
       "model": "Apple iPhone 17",
@@ -33936,10 +33650,10 @@
       "retail": 899.99
      },
      {
-      "model": "Apple iPhone 13 (Certified Pre-Owned)",
+      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 0.86,
-      "retail": 280.99
+      "monthly": 4.75,
+      "retail": 420.99
      },
      {
       "model": "Apple iPhone 13 mini (Certified Pre-Owned)",
@@ -33948,22 +33662,28 @@
       "retail": 213.99
      },
      {
+      "model": "Apple iPhone 13 (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 0.86,
+      "retail": 280.99
+     },
+     {
+      "model": "Apple iPhone 17 (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 16.47,
+      "retail": 842.99
+     },
+     {
       "model": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 22.08,
-      "retail": 1044.99
+      "monthly": 21.53,
+      "retail": 1024.99
      },
      {
       "model": "Apple iPhone 15 (Certified Pre-Owned)",
       "credit": 250,
       "monthly": 2.75,
       "retail": 348.99
-     },
-     {
-      "model": "Apple iPhone 17 (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 13.33,
-      "retail": 729.99
      },
      {
       "model": "Apple iPhone 14 Pro Max (Certified Pre-Owned)",
@@ -33978,22 +33698,22 @@
       "retail": 639.99
      },
      {
-      "model": "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 4.69,
-      "retail": 418.99
-     },
-     {
       "model": "Apple iPhone 17 Pro (Certified Pre-Owned)",
       "credit": 250,
       "monthly": 19.92,
       "retail": 966.99
      },
      {
+      "model": "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 4.69,
+      "retail": 418.99
+     },
+     {
       "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 13.64,
-      "retail": 740.99
+      "monthly": 14.19,
+      "retail": 760.99
      },
      {
       "model": "Apple iPhone 16 Pro (Certified Pre-Owned)",
@@ -34008,6 +33728,12 @@
       "retail": 528.99
      },
      {
+      "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
+      "credit": 250,
+      "monthly": 3.69,
+      "retail": 382.99
+     },
+     {
       "model": "Apple iPhone 16 (Certified Pre-Owned)",
       "credit": 250,
       "monthly": 6.83,
@@ -34020,16 +33746,10 @@
       "retail": 484.99
      },
      {
-      "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
-      "credit": 250,
-      "monthly": 3.69,
-      "retail": 382.99
-     },
-     {
       "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
       "credit": 250,
-      "monthly": 12.97,
-      "retail": 716.99
+      "monthly": 7.39,
+      "retail": 515.99
      },
      {
       "model": "Apple iPhone 16e (Certified Pre-Owned)",
@@ -34364,54 +34084,6 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 14 Pro (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 3.61,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 98.61,
-      "totalCostTerm": 3549.96,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 3.61,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 83.61,
-      "totalCostTerm": 3009.96,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 3.61,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 68.61,
-      "totalCostTerm": 2469.96,
-      "vsLow": null
-     }
-    ],
     "Apple iPhone 16": [
      {
       "label": "High",
@@ -34505,54 +34177,6 @@
       "termMonths": 36,
       "totalMonthly": 68.14,
       "totalCostTerm": 2453.04,
-      "vsLow": null
-     }
-    ],
-    "Apple iPhone 14 Plus (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.89,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 95.89,
-      "totalCostTerm": 3452.04,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.89,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 80.89,
-      "totalCostTerm": 2912.04,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.89,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 65.89,
-      "totalCostTerm": 2372.04,
       "vsLow": null
      }
     ],
@@ -34697,6 +34321,54 @@
       "termMonths": 36,
       "totalMonthly": 75.56,
       "totalCostTerm": 2720.16,
+      "vsLow": null
+     }
+    ],
+    "Apple iPhone 14 Plus (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 0.67,
+      "creditTotal": 250,
+      "monthlyCredit": 6.94,
+      "termMonths": 36,
+      "totalMonthly": 95.67,
+      "totalCostTerm": 3444.12,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0,
+       "netDeltaTerm": 1080
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 0.67,
+      "creditTotal": 250,
+      "monthlyCredit": 6.94,
+      "termMonths": 36,
+      "totalMonthly": 80.67,
+      "totalCostTerm": 2904.12,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0,
+       "netDeltaTerm": 540
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 0.67,
+      "creditTotal": 250,
+      "monthlyCredit": 6.94,
+      "termMonths": 36,
+      "totalMonthly": 65.67,
+      "totalCostTerm": 2364.12,
       "vsLow": null
      }
     ],
@@ -35084,17 +34756,17 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 13 (Certified Pre-Owned)": [
+    "Apple iPhone 14 Pro (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
       "planMonthly": 95,
-      "deviceMonthly": 0.86,
+      "deviceMonthly": 4.75,
       "creditTotal": 250,
       "monthlyCredit": 6.94,
       "termMonths": 36,
-      "totalMonthly": 95.86,
-      "totalCostTerm": 3450.96,
+      "totalMonthly": 99.75,
+      "totalCostTerm": 3591.0,
       "vsLow": {
        "planDeltaMonthly": 30,
        "planDeltaTerm": 1080,
@@ -35106,12 +34778,12 @@
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": 0.86,
+      "deviceMonthly": 4.75,
       "creditTotal": 250,
       "monthlyCredit": 6.94,
       "termMonths": 36,
-      "totalMonthly": 80.86,
-      "totalCostTerm": 2910.96,
+      "totalMonthly": 84.75,
+      "totalCostTerm": 3051.0,
       "vsLow": {
        "planDeltaMonthly": 15,
        "planDeltaTerm": 540,
@@ -35123,12 +34795,12 @@
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": 0.86,
+      "deviceMonthly": 4.75,
       "creditTotal": 250,
       "monthlyCredit": 6.94,
       "termMonths": 36,
-      "totalMonthly": 65.86,
-      "totalCostTerm": 2370.96,
+      "totalMonthly": 69.75,
+      "totalCostTerm": 2511.0,
       "vsLow": null
      }
     ],
@@ -35180,17 +34852,17 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 17 Pro Max (Certified Pre-Owned)": [
+    "Apple iPhone 13 (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
       "planMonthly": 95,
-      "deviceMonthly": 22.08,
+      "deviceMonthly": 0.86,
       "creditTotal": 250,
       "monthlyCredit": 6.94,
       "termMonths": 36,
-      "totalMonthly": 117.08,
-      "totalCostTerm": 4214.88,
+      "totalMonthly": 95.86,
+      "totalCostTerm": 3450.96,
       "vsLow": {
        "planDeltaMonthly": 30,
        "planDeltaTerm": 1080,
@@ -35202,12 +34874,12 @@
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": 22.08,
+      "deviceMonthly": 0.86,
       "creditTotal": 250,
       "monthlyCredit": 6.94,
       "termMonths": 36,
-      "totalMonthly": 102.08,
-      "totalCostTerm": 3674.88,
+      "totalMonthly": 80.86,
+      "totalCostTerm": 2910.96,
       "vsLow": {
        "planDeltaMonthly": 15,
        "planDeltaTerm": 540,
@@ -35219,12 +34891,108 @@
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": 22.08,
+      "deviceMonthly": 0.86,
       "creditTotal": 250,
       "monthlyCredit": 6.94,
       "termMonths": 36,
-      "totalMonthly": 87.08,
-      "totalCostTerm": 3134.88,
+      "totalMonthly": 65.86,
+      "totalCostTerm": 2370.96,
+      "vsLow": null
+     }
+    ],
+    "Apple iPhone 17 (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 16.47,
+      "creditTotal": 250,
+      "monthlyCredit": 6.94,
+      "termMonths": 36,
+      "totalMonthly": 111.47,
+      "totalCostTerm": 4012.92,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0,
+       "netDeltaTerm": 1080
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 16.47,
+      "creditTotal": 250,
+      "monthlyCredit": 6.94,
+      "termMonths": 36,
+      "totalMonthly": 96.47,
+      "totalCostTerm": 3472.92,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0,
+       "netDeltaTerm": 540
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 16.47,
+      "creditTotal": 250,
+      "monthlyCredit": 6.94,
+      "termMonths": 36,
+      "totalMonthly": 81.47,
+      "totalCostTerm": 2932.92,
+      "vsLow": null
+     }
+    ],
+    "Apple iPhone 17 Pro Max (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 21.53,
+      "creditTotal": 250,
+      "monthlyCredit": 6.94,
+      "termMonths": 36,
+      "totalMonthly": 116.53,
+      "totalCostTerm": 4195.08,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0,
+       "netDeltaTerm": 1080
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 21.53,
+      "creditTotal": 250,
+      "monthlyCredit": 6.94,
+      "termMonths": 36,
+      "totalMonthly": 101.53,
+      "totalCostTerm": 3655.08,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0,
+       "netDeltaTerm": 540
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 21.53,
+      "creditTotal": 250,
+      "monthlyCredit": 6.94,
+      "termMonths": 36,
+      "totalMonthly": 86.53,
+      "totalCostTerm": 3115.08,
       "vsLow": null
      }
     ],
@@ -35273,54 +35041,6 @@
       "termMonths": 36,
       "totalMonthly": 67.75,
       "totalCostTerm": 2439.0,
-      "vsLow": null
-     }
-    ],
-    "Apple iPhone 17 (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 13.33,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 108.33,
-      "totalCostTerm": 3899.88,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 13.33,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 93.33,
-      "totalCostTerm": 3359.88,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 13.33,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 78.33,
-      "totalCostTerm": 2819.88,
       "vsLow": null
      }
     ],
@@ -35420,54 +35140,6 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 13 Pro Max (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 4.69,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 99.69,
-      "totalCostTerm": 3588.84,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 4.69,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 84.69,
-      "totalCostTerm": 3048.84,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 4.69,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 69.69,
-      "totalCostTerm": 2508.84,
-      "vsLow": null
-     }
-    ],
     "Apple iPhone 17 Pro (Certified Pre-Owned)": [
      {
       "label": "High",
@@ -35516,17 +35188,17 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 16 Pro Max (Certified Pre-Owned)": [
+    "Apple iPhone 13 Pro Max (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
       "planMonthly": 95,
-      "deviceMonthly": 13.64,
+      "deviceMonthly": 4.69,
       "creditTotal": 250,
       "monthlyCredit": 6.94,
       "termMonths": 36,
-      "totalMonthly": 108.64,
-      "totalCostTerm": 3911.04,
+      "totalMonthly": 99.69,
+      "totalCostTerm": 3588.84,
       "vsLow": {
        "planDeltaMonthly": 30,
        "planDeltaTerm": 1080,
@@ -35538,12 +35210,12 @@
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": 13.64,
+      "deviceMonthly": 4.69,
       "creditTotal": 250,
       "monthlyCredit": 6.94,
       "termMonths": 36,
-      "totalMonthly": 93.64,
-      "totalCostTerm": 3371.04,
+      "totalMonthly": 84.69,
+      "totalCostTerm": 3048.84,
       "vsLow": {
        "planDeltaMonthly": 15,
        "planDeltaTerm": 540,
@@ -35555,12 +35227,60 @@
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": 13.64,
+      "deviceMonthly": 4.69,
       "creditTotal": 250,
       "monthlyCredit": 6.94,
       "termMonths": 36,
-      "totalMonthly": 78.64,
-      "totalCostTerm": 2831.04,
+      "totalMonthly": 69.69,
+      "totalCostTerm": 2508.84,
+      "vsLow": null
+     }
+    ],
+    "Apple iPhone 16 Pro Max (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 14.19,
+      "creditTotal": 250,
+      "monthlyCredit": 6.94,
+      "termMonths": 36,
+      "totalMonthly": 109.19,
+      "totalCostTerm": 3930.84,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0,
+       "netDeltaTerm": 1080
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 14.19,
+      "creditTotal": 250,
+      "monthlyCredit": 6.94,
+      "termMonths": 36,
+      "totalMonthly": 94.19,
+      "totalCostTerm": 3390.84,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0,
+       "netDeltaTerm": 540
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 14.19,
+      "creditTotal": 250,
+      "monthlyCredit": 6.94,
+      "termMonths": 36,
+      "totalMonthly": 79.19,
+      "totalCostTerm": 2850.84,
       "vsLow": null
      }
     ],
@@ -35660,6 +35380,54 @@
       "vsLow": null
      }
     ],
+    "Apple iPhone 15 Plus (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 3.69,
+      "creditTotal": 250,
+      "monthlyCredit": 6.94,
+      "termMonths": 36,
+      "totalMonthly": 98.69,
+      "totalCostTerm": 3552.84,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0,
+       "netDeltaTerm": 1080
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 3.69,
+      "creditTotal": 250,
+      "monthlyCredit": 6.94,
+      "termMonths": 36,
+      "totalMonthly": 83.69,
+      "totalCostTerm": 3012.84,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0,
+       "netDeltaTerm": 540
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 3.69,
+      "creditTotal": 250,
+      "monthlyCredit": 6.94,
+      "termMonths": 36,
+      "totalMonthly": 68.69,
+      "totalCostTerm": 2472.84,
+      "vsLow": null
+     }
+    ],
     "Apple iPhone 16 (Certified Pre-Owned)": [
      {
       "label": "High",
@@ -35756,65 +35524,17 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 15 Plus (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 3.69,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 98.69,
-      "totalCostTerm": 3552.84,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 3.69,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 83.69,
-      "totalCostTerm": 3012.84,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 3.69,
-      "creditTotal": 250,
-      "monthlyCredit": 6.94,
-      "termMonths": 36,
-      "totalMonthly": 68.69,
-      "totalCostTerm": 2472.84,
-      "vsLow": null
-     }
-    ],
     "Apple iPhone 16 Plus (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
       "planMonthly": 95,
-      "deviceMonthly": 12.97,
+      "deviceMonthly": 7.39,
       "creditTotal": 250,
       "monthlyCredit": 6.94,
       "termMonths": 36,
-      "totalMonthly": 107.97,
-      "totalCostTerm": 3886.92,
+      "totalMonthly": 102.39,
+      "totalCostTerm": 3686.04,
       "vsLow": {
        "planDeltaMonthly": 30,
        "planDeltaTerm": 1080,
@@ -35826,12 +35546,12 @@
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": 12.97,
+      "deviceMonthly": 7.39,
       "creditTotal": 250,
       "monthlyCredit": 6.94,
       "termMonths": 36,
-      "totalMonthly": 92.97,
-      "totalCostTerm": 3346.92,
+      "totalMonthly": 87.39,
+      "totalCostTerm": 3146.04,
       "vsLow": {
        "planDeltaMonthly": 15,
        "planDeltaTerm": 540,
@@ -35843,12 +35563,12 @@
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": 12.97,
+      "deviceMonthly": 7.39,
       "creditTotal": 250,
       "monthlyCredit": 6.94,
       "termMonths": 36,
-      "totalMonthly": 77.97,
-      "totalCostTerm": 2806.92,
+      "totalMonthly": 72.39,
+      "totalCostTerm": 2606.04,
       "vsLow": null
      }
     ],
@@ -36067,7 +35787,6 @@
      "verizon-dev21414260-promo4406062",
      "verizon-dev21414266-promo4406062",
      "verizon-dev21414268-promo4406062",
-     "verizon-dev21410631-promo4406062",
      "verizon-dev21413074-promo4406062",
      "verizon-dev21412320-promo4406062",
      "verizon-dev21412952-promo4406062",
@@ -36088,8 +35807,9 @@
      "verizon-dev21412432-promo4406062",
      "verizon-dev21412383-promo4406062",
      "verizon-dev21413865-promo4406062",
-     "verizon-dev21412513-promo4406062",
+     "verizon-dev21410631-promo4406062",
      "verizon-dev21413866-promo4406062",
+     "verizon-dev21412513-promo4406062",
      "verizon-dev21413821-promo4406062",
      "verizon-dev21413864-promo4406062",
      "verizon-dev21412512-promo4406062",
@@ -36151,12 +35871,6 @@
       "credit": 330,
       "monthly": 29.71,
       "retail": 1399.99
-     },
-     {
-      "model": "Galaxy S23 (Certified Pre-Owned)",
-      "credit": 330,
-      "monthly": 0,
-      "retail": 266.99
      },
      {
       "model": "Galaxy Z Flip7",
@@ -36275,20 +35989,26 @@
      {
       "model": "Galaxy S25 (Certified Pre-Owned)",
       "credit": 330,
-      "monthly": 2.96,
-      "retail": 436.99
+      "monthly": 2.44,
+      "retail": 417.99
      },
      {
-      "model": "Galaxy S23 FE (Certified Pre-Owned)",
+      "model": "Galaxy S23 (Certified Pre-Owned)",
       "credit": 330,
       "monthly": 0,
-      "retail": 239.99
+      "retail": 259.99
      },
      {
       "model": "Galaxy S25+ (Certified Pre-Owned)",
       "credit": 330,
       "monthly": 4.85,
       "retail": 504.99
+     },
+     {
+      "model": "Galaxy S23 FE (Certified Pre-Owned)",
+      "credit": 330,
+      "monthly": 0,
+      "retail": 215.99
      },
      {
       "model": "Galaxy Z Flip6 (Certified Pre-Owned)",
@@ -36330,7 +36050,7 @@
       "model": "Galaxy S24 FE (Certified Pre-Owned)",
       "credit": 330,
       "monthly": 0,
-      "retail": 259.99
+      "retail": 279.99
      },
      {
       "model": "Galaxy S25 Edge (Certified Pre-Owned)",
@@ -36360,7 +36080,7 @@
       "model": "Galaxy A36 5G (Certified Pre-Owned)",
       "credit": 330,
       "monthly": 0,
-      "retail": 215.99
+      "retail": 226.99
      }
     ]
    },
@@ -36830,54 +36550,6 @@
       "termMonths": 36,
       "totalMonthly": 94.72,
       "totalCostTerm": 3409.92,
-      "vsLow": null
-     }
-    ],
-    "Galaxy S23 (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 330,
-      "monthlyCredit": 9.17,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
       "vsLow": null
      }
     ],
@@ -37798,12 +37470,12 @@
       "label": "High",
       "planName": "Unlimited Ultimate",
       "planMonthly": 95,
-      "deviceMonthly": 2.97,
+      "deviceMonthly": 2.44,
       "creditTotal": 330,
       "monthlyCredit": 9.17,
       "termMonths": 36,
-      "totalMonthly": 97.97,
-      "totalCostTerm": 3526.92,
+      "totalMonthly": 97.44,
+      "totalCostTerm": 3507.84,
       "vsLow": {
        "planDeltaMonthly": 30,
        "planDeltaTerm": 1080,
@@ -37815,12 +37487,12 @@
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": 2.97,
+      "deviceMonthly": 2.44,
       "creditTotal": 330,
       "monthlyCredit": 9.17,
       "termMonths": 36,
-      "totalMonthly": 82.97,
-      "totalCostTerm": 2986.92,
+      "totalMonthly": 82.44,
+      "totalCostTerm": 2967.84,
       "vsLow": {
        "planDeltaMonthly": 15,
        "planDeltaTerm": 540,
@@ -37832,16 +37504,16 @@
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": 2.97,
+      "deviceMonthly": 2.44,
       "creditTotal": 330,
       "monthlyCredit": 9.17,
       "termMonths": 36,
-      "totalMonthly": 67.97,
-      "totalCostTerm": 2446.92,
+      "totalMonthly": 67.44,
+      "totalCostTerm": 2427.84,
       "vsLow": null
      }
     ],
-    "Galaxy S23 FE (Certified Pre-Owned)": [
+    "Galaxy S23 (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
@@ -37934,6 +37606,54 @@
       "termMonths": 36,
       "totalMonthly": 69.86,
       "totalCostTerm": 2514.96,
+      "vsLow": null
+     }
+    ],
+    "Galaxy S23 FE (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 0.0,
+      "creditTotal": 330,
+      "monthlyCredit": 9.17,
+      "termMonths": 36,
+      "totalMonthly": 95.0,
+      "totalCostTerm": 3420.0,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0,
+       "netDeltaTerm": 1080
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 0.0,
+      "creditTotal": 330,
+      "monthlyCredit": 9.17,
+      "termMonths": 36,
+      "totalMonthly": 80.0,
+      "totalCostTerm": 2880.0,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0,
+       "netDeltaTerm": 540
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 0.0,
+      "creditTotal": 330,
+      "monthlyCredit": 9.17,
+      "termMonths": 36,
+      "totalMonthly": 65.0,
+      "totalCostTerm": 2340.0,
       "vsLow": null
      }
     ],
@@ -38680,7 +38400,6 @@
      "verizon-dev21414260-promo4406070",
      "verizon-dev21414266-promo4406070",
      "verizon-dev21414268-promo4406070",
-     "verizon-dev21410631-promo4406070",
      "verizon-dev21413074-promo4406070",
      "verizon-dev21412320-promo4406070",
      "verizon-dev21412952-promo4406070",
@@ -38701,8 +38420,9 @@
      "verizon-dev21412432-promo4406070",
      "verizon-dev21412383-promo4406070",
      "verizon-dev21413865-promo4406070",
-     "verizon-dev21412513-promo4406070",
+     "verizon-dev21410631-promo4406070",
      "verizon-dev21413866-promo4406070",
+     "verizon-dev21412513-promo4406070",
      "verizon-dev21413821-promo4406070",
      "verizon-dev21413864-promo4406070",
      "verizon-dev21412512-promo4406070",
@@ -38764,12 +38484,6 @@
       "credit": 650,
       "monthly": 20.82,
       "retail": 1399.99
-     },
-     {
-      "model": "Galaxy S23 (Certified Pre-Owned)",
-      "credit": 650,
-      "monthly": 0,
-      "retail": 266.99
      },
      {
       "model": "Galaxy Z Flip7",
@@ -38889,19 +38603,25 @@
       "model": "Galaxy S25 (Certified Pre-Owned)",
       "credit": 650,
       "monthly": 0,
-      "retail": 436.99
+      "retail": 417.99
      },
      {
-      "model": "Galaxy S23 FE (Certified Pre-Owned)",
+      "model": "Galaxy S23 (Certified Pre-Owned)",
       "credit": 650,
       "monthly": 0,
-      "retail": 239.99
+      "retail": 259.99
      },
      {
       "model": "Galaxy S25+ (Certified Pre-Owned)",
       "credit": 650,
       "monthly": 0,
       "retail": 504.99
+     },
+     {
+      "model": "Galaxy S23 FE (Certified Pre-Owned)",
+      "credit": 650,
+      "monthly": 0,
+      "retail": 215.99
      },
      {
       "model": "Galaxy Z Flip6 (Certified Pre-Owned)",
@@ -38943,7 +38663,7 @@
       "model": "Galaxy S24 FE (Certified Pre-Owned)",
       "credit": 650,
       "monthly": 0,
-      "retail": 259.99
+      "retail": 279.99
      },
      {
       "model": "Galaxy S25 Edge (Certified Pre-Owned)",
@@ -38973,7 +38693,7 @@
       "model": "Galaxy A36 5G (Certified Pre-Owned)",
       "credit": 650,
       "monthly": 0,
-      "retail": 215.99
+      "retail": 226.99
      }
     ]
    },
@@ -39443,54 +39163,6 @@
       "termMonths": 36,
       "totalMonthly": 85.83,
       "totalCostTerm": 3089.88,
-      "vsLow": null
-     }
-    ],
-    "Galaxy S23 (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 650,
-      "monthlyCredit": 18.06,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
       "vsLow": null
      }
     ],
@@ -40454,7 +40126,7 @@
       "vsLow": null
      }
     ],
-    "Galaxy S23 FE (Certified Pre-Owned)": [
+    "Galaxy S23 (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
@@ -40503,6 +40175,54 @@
      }
     ],
     "Galaxy S25+ (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 0.0,
+      "creditTotal": 650,
+      "monthlyCredit": 18.06,
+      "termMonths": 36,
+      "totalMonthly": 95.0,
+      "totalCostTerm": 3420.0,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0,
+       "netDeltaTerm": 1080
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 0.0,
+      "creditTotal": 650,
+      "monthlyCredit": 18.06,
+      "termMonths": 36,
+      "totalMonthly": 80.0,
+      "totalCostTerm": 2880.0,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0,
+       "netDeltaTerm": 540
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 0.0,
+      "creditTotal": 650,
+      "monthlyCredit": 18.06,
+      "termMonths": 36,
+      "totalMonthly": 65.0,
+      "totalCostTerm": 2340.0,
+      "vsLow": null
+     }
+    ],
+    "Galaxy S23 FE (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
@@ -41284,13 +41004,12 @@
      "verizon-dev21416618-promo4406589",
      "verizon-dev21414360-promo4406589",
      "verizon-dev21410625-promo4406589",
-     "verizon-dev21410629-promo4406589",
      "verizon-dev21412086-promo4406589",
      "verizon-dev20120031-promo4406589",
-     "verizon-dev21410546-promo4406589",
      "verizon-dev21413633-promo4406589",
      "verizon-dev21413629-promo4406589",
      "verizon-dev21410694-promo4406589",
+     "verizon-dev21410546-promo4406589",
      "verizon-dev21413626-promo4406589",
      "verizon-dev21410627-promo4406589",
      "verizon-dev21413628-promo4406589",
@@ -41299,21 +41018,22 @@
      "verizon-dev21412084-promo4406589",
      "verizon-dev21410696-promo4406589",
      "verizon-dev21412089-promo4406589",
-     "verizon-dev20120028-promo4406589",
+     "verizon-dev21410629-promo4406589",
      "verizon-dev20120030-promo4406589",
+     "verizon-dev20120028-promo4406589",
+     "verizon-dev21414482-promo4406589",
      "verizon-dev21414481-promo4406589",
      "verizon-dev21413823-promo4406589",
-     "verizon-dev21414482-promo4406589",
      "verizon-dev21411858-promo4406589",
      "verizon-dev21414654-promo4406589",
-     "verizon-dev20720077-promo4406589",
      "verizon-dev21414480-promo4406589",
+     "verizon-dev20720077-promo4406589",
      "verizon-dev21412703-promo4406589",
      "verizon-dev21412704-promo4406589",
      "verizon-dev21412244-promo4406589",
+     "verizon-dev21412246-promo4406589",
      "verizon-dev21412702-promo4406589",
      "verizon-dev21412242-promo4406589",
-     "verizon-dev21412246-promo4406589",
      "verizon-dev21412782-promo4406589",
      "verizon-dev21413897-promo4406589"
     ],
@@ -41349,12 +41069,6 @@
       "retail": 415.99
      },
      {
-      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
-      "credit": 300,
-      "monthly": 2.22,
-      "retail": 379.99
-     },
-     {
       "model": "Apple iPhone 16",
       "credit": 300,
       "monthly": 14.72,
@@ -41365,12 +41079,6 @@
       "credit": 300,
       "monthly": 1.75,
       "retail": 362.99
-     },
-     {
-      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
-      "credit": 300,
-      "monthly": 0,
-      "retail": 281.99
      },
      {
       "model": "Apple iPhone 17 Pro",
@@ -41389,6 +41097,12 @@
       "credit": 300,
       "monthly": 9.16,
       "retail": 629.99
+     },
+     {
+      "model": "Apple iPhone 14 Plus (Certified Pre-Owned)",
+      "credit": 300,
+      "monthly": 0,
+      "retail": 273.99
      },
      {
       "model": "Apple iPhone 17",
@@ -41439,10 +41153,10 @@
       "retail": 899.99
      },
      {
-      "model": "Apple iPhone 13 (Certified Pre-Owned)",
+      "model": "Apple iPhone 14 Pro (Certified Pre-Owned)",
       "credit": 300,
-      "monthly": 0,
-      "retail": 280.99
+      "monthly": 3.36,
+      "retail": 420.99
      },
      {
       "model": "Apple iPhone 13 mini (Certified Pre-Owned)",
@@ -41451,22 +41165,28 @@
       "retail": 213.99
      },
      {
+      "model": "Apple iPhone 13 (Certified Pre-Owned)",
+      "credit": 300,
+      "monthly": 0,
+      "retail": 280.99
+     },
+     {
+      "model": "Apple iPhone 17 (Certified Pre-Owned)",
+      "credit": 300,
+      "monthly": 15.08,
+      "retail": 842.99
+     },
+     {
       "model": "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
       "credit": 300,
-      "monthly": 20.69,
-      "retail": 1044.99
+      "monthly": 20.14,
+      "retail": 1024.99
      },
      {
       "model": "Apple iPhone 15 (Certified Pre-Owned)",
       "credit": 300,
       "monthly": 1.36,
       "retail": 348.99
-     },
-     {
-      "model": "Apple iPhone 17 (Certified Pre-Owned)",
-      "credit": 300,
-      "monthly": 11.94,
-      "retail": 729.99
      },
      {
       "model": "Apple iPhone 14 Pro Max (Certified Pre-Owned)",
@@ -41481,22 +41201,22 @@
       "retail": 639.99
      },
      {
-      "model": "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
-      "credit": 300,
-      "monthly": 3.3,
-      "retail": 418.99
-     },
-     {
       "model": "Apple iPhone 17 Pro (Certified Pre-Owned)",
       "credit": 300,
       "monthly": 18.53,
       "retail": 966.99
      },
      {
+      "model": "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
+      "credit": 300,
+      "monthly": 3.3,
+      "retail": 418.99
+     },
+     {
       "model": "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
       "credit": 300,
-      "monthly": 12.25,
-      "retail": 740.99
+      "monthly": 12.8,
+      "retail": 760.99
      },
      {
       "model": "Apple iPhone 16 Pro (Certified Pre-Owned)",
@@ -41511,6 +41231,12 @@
       "retail": 528.99
      },
      {
+      "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
+      "credit": 300,
+      "monthly": 2.3,
+      "retail": 382.99
+     },
+     {
       "model": "Apple iPhone 16 (Certified Pre-Owned)",
       "credit": 300,
       "monthly": 5.44,
@@ -41523,16 +41249,10 @@
       "retail": 484.99
      },
      {
-      "model": "Apple iPhone 15 Plus (Certified Pre-Owned)",
-      "credit": 300,
-      "monthly": 2.3,
-      "retail": 382.99
-     },
-     {
       "model": "Apple iPhone 16 Plus (Certified Pre-Owned)",
       "credit": 300,
-      "monthly": 11.58,
-      "retail": 716.99
+      "monthly": 6,
+      "retail": 515.99
      },
      {
       "model": "Apple iPhone 16e (Certified Pre-Owned)",
@@ -41867,54 +41587,6 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 14 Pro (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 2.22,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 97.22,
-      "totalCostTerm": 3499.92,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 2.22,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 82.22,
-      "totalCostTerm": 2959.92,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 2.22,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 67.22,
-      "totalCostTerm": 2419.92,
-      "vsLow": null
-     }
-    ],
     "Apple iPhone 16": [
      {
       "label": "High",
@@ -42008,54 +41680,6 @@
       "termMonths": 36,
       "totalMonthly": 66.75,
       "totalCostTerm": 2403.0,
-      "vsLow": null
-     }
-    ],
-    "Apple iPhone 14 Plus (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 0.0,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 0.0,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 0.0,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
       "vsLow": null
      }
     ],
@@ -42200,6 +41824,54 @@
       "termMonths": 36,
       "totalMonthly": 74.17,
       "totalCostTerm": 2670.12,
+      "vsLow": null
+     }
+    ],
+    "Apple iPhone 14 Plus (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 0.0,
+      "creditTotal": 300,
+      "monthlyCredit": 8.33,
+      "termMonths": 36,
+      "totalMonthly": 95.0,
+      "totalCostTerm": 3420.0,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0,
+       "netDeltaTerm": 1080
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 0.0,
+      "creditTotal": 300,
+      "monthlyCredit": 8.33,
+      "termMonths": 36,
+      "totalMonthly": 80.0,
+      "totalCostTerm": 2880.0,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0,
+       "netDeltaTerm": 540
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 0.0,
+      "creditTotal": 300,
+      "monthlyCredit": 8.33,
+      "termMonths": 36,
+      "totalMonthly": 65.0,
+      "totalCostTerm": 2340.0,
       "vsLow": null
      }
     ],
@@ -42587,17 +42259,17 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 13 (Certified Pre-Owned)": [
+    "Apple iPhone 14 Pro (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
       "planMonthly": 95,
-      "deviceMonthly": 0.0,
+      "deviceMonthly": 3.36,
       "creditTotal": 300,
       "monthlyCredit": 8.33,
       "termMonths": 36,
-      "totalMonthly": 95.0,
-      "totalCostTerm": 3420.0,
+      "totalMonthly": 98.36,
+      "totalCostTerm": 3540.96,
       "vsLow": {
        "planDeltaMonthly": 30,
        "planDeltaTerm": 1080,
@@ -42609,12 +42281,12 @@
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": 0.0,
+      "deviceMonthly": 3.36,
       "creditTotal": 300,
       "monthlyCredit": 8.33,
       "termMonths": 36,
-      "totalMonthly": 80.0,
-      "totalCostTerm": 2880.0,
+      "totalMonthly": 83.36,
+      "totalCostTerm": 3000.96,
       "vsLow": {
        "planDeltaMonthly": 15,
        "planDeltaTerm": 540,
@@ -42626,12 +42298,12 @@
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": 0.0,
+      "deviceMonthly": 3.36,
       "creditTotal": 300,
       "monthlyCredit": 8.33,
       "termMonths": 36,
-      "totalMonthly": 65.0,
-      "totalCostTerm": 2340.0,
+      "totalMonthly": 68.36,
+      "totalCostTerm": 2460.96,
       "vsLow": null
      }
     ],
@@ -42683,17 +42355,17 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 17 Pro Max (Certified Pre-Owned)": [
+    "Apple iPhone 13 (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
       "planMonthly": 95,
-      "deviceMonthly": 20.69,
+      "deviceMonthly": 0.0,
       "creditTotal": 300,
       "monthlyCredit": 8.33,
       "termMonths": 36,
-      "totalMonthly": 115.69,
-      "totalCostTerm": 4164.84,
+      "totalMonthly": 95.0,
+      "totalCostTerm": 3420.0,
       "vsLow": {
        "planDeltaMonthly": 30,
        "planDeltaTerm": 1080,
@@ -42705,12 +42377,12 @@
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": 20.69,
+      "deviceMonthly": 0.0,
       "creditTotal": 300,
       "monthlyCredit": 8.33,
       "termMonths": 36,
-      "totalMonthly": 100.69,
-      "totalCostTerm": 3624.84,
+      "totalMonthly": 80.0,
+      "totalCostTerm": 2880.0,
       "vsLow": {
        "planDeltaMonthly": 15,
        "planDeltaTerm": 540,
@@ -42722,12 +42394,108 @@
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": 20.69,
+      "deviceMonthly": 0.0,
       "creditTotal": 300,
       "monthlyCredit": 8.33,
       "termMonths": 36,
-      "totalMonthly": 85.69,
-      "totalCostTerm": 3084.84,
+      "totalMonthly": 65.0,
+      "totalCostTerm": 2340.0,
+      "vsLow": null
+     }
+    ],
+    "Apple iPhone 17 (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 15.08,
+      "creditTotal": 300,
+      "monthlyCredit": 8.33,
+      "termMonths": 36,
+      "totalMonthly": 110.08,
+      "totalCostTerm": 3962.88,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0,
+       "netDeltaTerm": 1080
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 15.08,
+      "creditTotal": 300,
+      "monthlyCredit": 8.33,
+      "termMonths": 36,
+      "totalMonthly": 95.08,
+      "totalCostTerm": 3422.88,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0,
+       "netDeltaTerm": 540
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 15.08,
+      "creditTotal": 300,
+      "monthlyCredit": 8.33,
+      "termMonths": 36,
+      "totalMonthly": 80.08,
+      "totalCostTerm": 2882.88,
+      "vsLow": null
+     }
+    ],
+    "Apple iPhone 17 Pro Max (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 20.14,
+      "creditTotal": 300,
+      "monthlyCredit": 8.33,
+      "termMonths": 36,
+      "totalMonthly": 115.14,
+      "totalCostTerm": 4145.04,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0,
+       "netDeltaTerm": 1080
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 20.14,
+      "creditTotal": 300,
+      "monthlyCredit": 8.33,
+      "termMonths": 36,
+      "totalMonthly": 100.14,
+      "totalCostTerm": 3605.04,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0,
+       "netDeltaTerm": 540
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 20.14,
+      "creditTotal": 300,
+      "monthlyCredit": 8.33,
+      "termMonths": 36,
+      "totalMonthly": 85.14,
+      "totalCostTerm": 3065.04,
       "vsLow": null
      }
     ],
@@ -42776,54 +42544,6 @@
       "termMonths": 36,
       "totalMonthly": 66.36,
       "totalCostTerm": 2388.96,
-      "vsLow": null
-     }
-    ],
-    "Apple iPhone 17 (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 11.94,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 106.94,
-      "totalCostTerm": 3849.84,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 11.94,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 91.94,
-      "totalCostTerm": 3309.84,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 11.94,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 76.94,
-      "totalCostTerm": 2769.84,
       "vsLow": null
      }
     ],
@@ -42923,54 +42643,6 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 13 Pro Max (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 3.31,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 98.31,
-      "totalCostTerm": 3539.16,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 3.31,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 83.31,
-      "totalCostTerm": 2999.16,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 3.31,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 68.31,
-      "totalCostTerm": 2459.16,
-      "vsLow": null
-     }
-    ],
     "Apple iPhone 17 Pro (Certified Pre-Owned)": [
      {
       "label": "High",
@@ -43019,17 +42691,17 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 16 Pro Max (Certified Pre-Owned)": [
+    "Apple iPhone 13 Pro Max (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
       "planMonthly": 95,
-      "deviceMonthly": 12.25,
+      "deviceMonthly": 3.31,
       "creditTotal": 300,
       "monthlyCredit": 8.33,
       "termMonths": 36,
-      "totalMonthly": 107.25,
-      "totalCostTerm": 3861.0,
+      "totalMonthly": 98.31,
+      "totalCostTerm": 3539.16,
       "vsLow": {
        "planDeltaMonthly": 30,
        "planDeltaTerm": 1080,
@@ -43041,12 +42713,12 @@
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": 12.25,
+      "deviceMonthly": 3.31,
       "creditTotal": 300,
       "monthlyCredit": 8.33,
       "termMonths": 36,
-      "totalMonthly": 92.25,
-      "totalCostTerm": 3321.0,
+      "totalMonthly": 83.31,
+      "totalCostTerm": 2999.16,
       "vsLow": {
        "planDeltaMonthly": 15,
        "planDeltaTerm": 540,
@@ -43058,12 +42730,60 @@
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": 12.25,
+      "deviceMonthly": 3.31,
       "creditTotal": 300,
       "monthlyCredit": 8.33,
       "termMonths": 36,
-      "totalMonthly": 77.25,
-      "totalCostTerm": 2781.0,
+      "totalMonthly": 68.31,
+      "totalCostTerm": 2459.16,
+      "vsLow": null
+     }
+    ],
+    "Apple iPhone 16 Pro Max (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 12.81,
+      "creditTotal": 300,
+      "monthlyCredit": 8.33,
+      "termMonths": 36,
+      "totalMonthly": 107.81,
+      "totalCostTerm": 3881.16,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0,
+       "netDeltaTerm": 1080
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 12.81,
+      "creditTotal": 300,
+      "monthlyCredit": 8.33,
+      "termMonths": 36,
+      "totalMonthly": 92.81,
+      "totalCostTerm": 3341.16,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0,
+       "netDeltaTerm": 540
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 12.81,
+      "creditTotal": 300,
+      "monthlyCredit": 8.33,
+      "termMonths": 36,
+      "totalMonthly": 77.81,
+      "totalCostTerm": 2801.16,
       "vsLow": null
      }
     ],
@@ -43163,6 +42883,54 @@
       "vsLow": null
      }
     ],
+    "Apple iPhone 15 Plus (Certified Pre-Owned)": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 2.31,
+      "creditTotal": 300,
+      "monthlyCredit": 8.33,
+      "termMonths": 36,
+      "totalMonthly": 97.31,
+      "totalCostTerm": 3503.16,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 0,
+       "netDeltaTerm": 1080
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 2.31,
+      "creditTotal": 300,
+      "monthlyCredit": 8.33,
+      "termMonths": 36,
+      "totalMonthly": 82.31,
+      "totalCostTerm": 2963.16,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 0,
+       "netDeltaTerm": 540
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 2.31,
+      "creditTotal": 300,
+      "monthlyCredit": 8.33,
+      "termMonths": 36,
+      "totalMonthly": 67.31,
+      "totalCostTerm": 2423.16,
+      "vsLow": null
+     }
+    ],
     "Apple iPhone 16 (Certified Pre-Owned)": [
      {
       "label": "High",
@@ -43259,65 +43027,17 @@
       "vsLow": null
      }
     ],
-    "Apple iPhone 15 Plus (Certified Pre-Owned)": [
-     {
-      "label": "High",
-      "planName": "Unlimited Ultimate",
-      "planMonthly": 95,
-      "deviceMonthly": 2.31,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 97.31,
-      "totalCostTerm": 3503.16,
-      "vsLow": {
-       "planDeltaMonthly": 30,
-       "planDeltaTerm": 1080,
-       "creditGain": 0,
-       "netDeltaTerm": 1080
-      }
-     },
-     {
-      "label": "Mid",
-      "planName": "Unlimited Plus",
-      "planMonthly": 80,
-      "deviceMonthly": 2.31,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 82.31,
-      "totalCostTerm": 2963.16,
-      "vsLow": {
-       "planDeltaMonthly": 15,
-       "planDeltaTerm": 540,
-       "creditGain": 0,
-       "netDeltaTerm": 540
-      }
-     },
-     {
-      "label": "Low",
-      "planName": "Unlimited Welcome",
-      "planMonthly": 65,
-      "deviceMonthly": 2.31,
-      "creditTotal": 300,
-      "monthlyCredit": 8.33,
-      "termMonths": 36,
-      "totalMonthly": 67.31,
-      "totalCostTerm": 2423.16,
-      "vsLow": null
-     }
-    ],
     "Apple iPhone 16 Plus (Certified Pre-Owned)": [
      {
       "label": "High",
       "planName": "Unlimited Ultimate",
       "planMonthly": 95,
-      "deviceMonthly": 11.58,
+      "deviceMonthly": 6.0,
       "creditTotal": 300,
       "monthlyCredit": 8.33,
       "termMonths": 36,
-      "totalMonthly": 106.58,
-      "totalCostTerm": 3836.88,
+      "totalMonthly": 101.0,
+      "totalCostTerm": 3636.0,
       "vsLow": {
        "planDeltaMonthly": 30,
        "planDeltaTerm": 1080,
@@ -43329,12 +43049,12 @@
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": 11.58,
+      "deviceMonthly": 6.0,
       "creditTotal": 300,
       "monthlyCredit": 8.33,
       "termMonths": 36,
-      "totalMonthly": 91.58,
-      "totalCostTerm": 3296.88,
+      "totalMonthly": 86.0,
+      "totalCostTerm": 3096.0,
       "vsLow": {
        "planDeltaMonthly": 15,
        "planDeltaTerm": 540,
@@ -43346,12 +43066,12 @@
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": 11.58,
+      "deviceMonthly": 6.0,
       "creditTotal": 300,
       "monthlyCredit": 8.33,
       "termMonths": 36,
-      "totalMonthly": 76.58,
-      "totalCostTerm": 2756.88,
+      "totalMonthly": 71.0,
+      "totalCostTerm": 2556.0,
       "vsLow": null
      }
     ],
@@ -50422,7 +50142,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -56076,7 +55796,7 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       600.0,
+       550.0,
        null,
        null
       ],
@@ -58923,7 +58643,7 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       600.0,
+       550.0,
        null,
        null
       ],
