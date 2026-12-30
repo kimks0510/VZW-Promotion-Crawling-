@@ -174,21 +174,35 @@
      "tradeInCreditUpTo": null,
      "noTradeInDiscountUpTo": null,
      "financing": null,
-     "carrierLinkedExcerpts": []
+     "carrierLinkedExcerpts": [],
+     "diagnostics": {
+      "jsonLdProductNames": [
+       "Galaxy S26 Ultra 1TB (Unlocked)"
+      ],
+      "matchedProducts": 1,
+      "embeddedJsonBlocks": 1,
+      "embeddedPrices": [],
+      "tradeInExcerpts": [],
+      "financingExcerpts": []
+     }
     },
     {
      "model": "Galaxy S26+",
-     "products": [
-      {
-       "model": "Galaxy S26 256GB (Unlocked)",
-       "listPriceFrom": "849.99",
-       "listPriceTo": null
-      }
-     ],
+     "products": [],
      "tradeInCreditUpTo": null,
      "noTradeInDiscountUpTo": null,
      "financing": null,
-     "carrierLinkedExcerpts": []
+     "carrierLinkedExcerpts": [],
+     "diagnostics": {
+      "jsonLdProductNames": [
+       "Galaxy S26 256GB (Unlocked)"
+      ],
+      "matchedProducts": 0,
+      "embeddedJsonBlocks": 1,
+      "embeddedPrices": [],
+      "tradeInExcerpts": [],
+      "financingExcerpts": []
+     }
     },
     {
      "model": "Galaxy S26",
@@ -202,21 +216,35 @@
      "tradeInCreditUpTo": null,
      "noTradeInDiscountUpTo": null,
      "financing": null,
-     "carrierLinkedExcerpts": []
+     "carrierLinkedExcerpts": [],
+     "diagnostics": {
+      "jsonLdProductNames": [
+       "Galaxy S26 256GB (Unlocked)"
+      ],
+      "matchedProducts": 1,
+      "embeddedJsonBlocks": 1,
+      "embeddedPrices": [],
+      "tradeInExcerpts": [],
+      "financingExcerpts": []
+     }
     },
     {
      "model": "Galaxy S26 FE",
-     "products": [
-      {
-       "model": "Galaxy S26 256GB (Unlocked)",
-       "listPriceFrom": "849.99",
-       "listPriceTo": null
-      }
-     ],
+     "products": [],
      "tradeInCreditUpTo": null,
      "noTradeInDiscountUpTo": null,
      "financing": null,
-     "carrierLinkedExcerpts": []
+     "carrierLinkedExcerpts": [],
+     "diagnostics": {
+      "jsonLdProductNames": [
+       "Galaxy S26 256GB (Unlocked)"
+      ],
+      "matchedProducts": 0,
+      "embeddedJsonBlocks": 1,
+      "embeddedPrices": [],
+      "tradeInExcerpts": [],
+      "financingExcerpts": []
+     }
     },
     {
      "model": "Galaxy Z Fold8",
@@ -230,7 +258,17 @@
      "tradeInCreditUpTo": null,
      "noTradeInDiscountUpTo": null,
      "financing": null,
-     "carrierLinkedExcerpts": []
+     "carrierLinkedExcerpts": [],
+     "diagnostics": {
+      "jsonLdProductNames": [
+       "Galaxy Z Fold8 256GB (Unlocked)"
+      ],
+      "matchedProducts": 1,
+      "embeddedJsonBlocks": 1,
+      "embeddedPrices": [],
+      "tradeInExcerpts": [],
+      "financingExcerpts": []
+     }
     },
     {
      "model": "Galaxy Z Flip8",
@@ -244,7 +282,17 @@
      "tradeInCreditUpTo": null,
      "noTradeInDiscountUpTo": null,
      "financing": null,
-     "carrierLinkedExcerpts": []
+     "carrierLinkedExcerpts": [],
+     "diagnostics": {
+      "jsonLdProductNames": [
+       "Galaxy Z Flip8 256GB (Unlocked)"
+      ],
+      "matchedProducts": 1,
+      "embeddedJsonBlocks": 1,
+      "embeddedPrices": [],
+      "tradeInExcerpts": [],
+      "financingExcerpts": []
+     }
     }
    ],
    "tradeIn": {
