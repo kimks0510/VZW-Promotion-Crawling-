@@ -59,3 +59,17 @@ def test_stage_for_workflow_commit():
         assert args[:2] == ["git", "add"]
         assert "public/data/plan-catalog.json" in args
         assert "public/downloads/deep-promotions/plan-catalog.json" in args
+
+def test_economics_bundle_variant_retail():
+    # Bundle entity: record retail null, variant carries retail/credit.
+    # MRC must compute, not stay 미확인 (Verizon Z Fold8 Ultra case).
+    cat = load_catalog()
+    rec = {"carrier": "Verizon", "termMonths": 36, "retail": None,
+           "planTiers": [
+               {"label": "High", "planNames": ["Unlimited Ultimate"], "credit": 1200, "monthly": None},
+               {"label": "Low", "planNames": ["Unlimited Welcome"], "credit": None, "monthly": None}]}
+    variant = {"model": "Galaxy Z Fold8 Ultra", "credit": 1200, "monthly": 24.99, "retail": 2099.99}
+    rows = tier_economics(rec, cat, variant=variant)
+    assert rows[0]["deviceMonthly"] == 25.0
+    assert rows[0]["totalMonthly"] == 120.0
+    assert rows[1]["creditTotal"] == 1200  # variant credit fallback

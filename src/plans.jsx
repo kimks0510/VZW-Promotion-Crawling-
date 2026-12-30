@@ -18,19 +18,28 @@ export function findPlan(catalog, carrier, name) {
   }) || null;
 }
 // Economics for one tier row; mirrors plan_economics.py. Unknown stays null.
-export function tierEconomics(record, catalog, carrier) {
+// Bundle entities carry retail/credit per model in legacy.modelVariants
+// (record.retail is null); pass the selected model's variant (or
+// record._retail/_credit) so MRC computes instead of showing 미확인
+// when every input is in fact collected.
+export function tierEconomics(record, catalog, carrier, variant = null) {
   const term = record.termMonths;
+  const retail = variant?.retail ?? record._retail ?? record.retail;
   const rows = (record.planTiers || []).map((tier) => {
     const plan = findPlan(catalog, carrier, (tier.planNames || [])[0]);
     const planMonthly = plan?.monthlyPrice ?? null;
+    const tierState = record.legacy?.tierStatus?.[tier.label?.toLowerCase()];
+    const credit = tier.credit
+      ?? (tierState === "ineligible" || tierState === "not_applicable"
+        ? null : variant?.credit ?? record._credit ?? null);
     let device = tier.monthly;
-    if (device == null && tier.credit != null && term && record.retail != null)
-      device = Math.round(Math.max(record.retail - tier.credit, 0) / term * 100) / 100;
+    if (device == null && credit != null && term && retail != null)
+      device = Math.round(Math.max(retail - credit, 0) / term * 100) / 100;
     const totalMonthly = planMonthly != null && device != null
       ? Math.round((planMonthly + device) * 100) / 100 : null;
-    return { label: tier.label, plan, planMonthly, deviceMonthly: device,
-      creditTotal: tier.credit,
-      monthlyCredit: tier.credit != null && term ? Math.round(tier.credit / term * 100) / 100 : null,
+    return { label: tier.label, plan, planMonthly, deviceMonthly: device, tierState,
+      creditTotal: credit,
+      monthlyCredit: credit != null && term ? Math.round(credit / term * 100) / 100 : null,
       termMonths: term, totalMonthly,
       totalCostTerm: totalMonthly != null && term ? Math.round(totalMonthly * term * 100) / 100 : null };
   });

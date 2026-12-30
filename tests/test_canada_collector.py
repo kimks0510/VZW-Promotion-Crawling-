@@ -307,3 +307,30 @@ class TelusExactSchemaTest(unittest.TestCase):
         # Savings must not be relabeled as buyout.
         self.assertIsNone(pixel["returnProgram"]["buyout"])
         self.assertEqual(pixel["upfrontSavings"], 1465)
+
+
+class OwnershipClassificationTest(unittest.TestCase):
+    def test_bell_no_buyout_sentence_is_ownership(self):
+        html = BELL + """
+<h3 class="small-title">Samsung Galaxy A17 5G</h3>
+<p>$ 0 down</p><p>$ 11 .99 24 monthly payments</p>
+<p>Requires an eligible 2-year rate plan starting at $90.00/mo.
+*$18.55 monthly price before discount</p>
+<p>full price: $ 445 NOW SAVE $ 157 .24 Over 24 months on SmartPay</p>
+"""
+        cards = cc.parse_bell_cards(html)
+        a17 = [c for c in cards if "A17" in c["model"]][0]
+        self.assertIsNone(a17["returnProgram"])
+        self.assertEqual(a17["keepMonthly"], 11.99)
+
+    def test_rogers_no_rv_amount_is_ownership(self):
+        body = """{"devices":[
+         {"deviceName":"Samsung Galaxy S26","manufacturer":"Samsung",
+          "memory":"256GB","pricing":{"regularAmount":1435.68,
+          "monthlyInstallmentAmount":53.33,"monthlyStrikePrice":59.82,
+          "recurringCreditAmount":6.49,"totalRecurringCreditAmount":155.76,
+          "financingAmount":1435.68,"tierCode":"RFIN3HIGH",
+          "priceTier":"TIEREDHARDWARE","recurringChargePeriod":24}}]}"""
+        cards, _ = cc.parse_rogers_api(body)
+        self.assertIsNone(cards[0]["returnProgram"])
+        self.assertEqual(cards[0]["keepMonthly"], 53.33)
