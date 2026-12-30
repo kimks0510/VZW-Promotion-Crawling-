@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, Search } from "lucide-react";
 import { tierEconomics } from "./plans.jsx";
 import { tierCell } from "./deep.jsx";
@@ -120,6 +120,30 @@ function groupOf(brand, model = "") {
   if (/razr/.test(m)) return { rank: 8, label: "Motorola razr (폴더블)" };
   if (/moto|edge/.test(m)) return { rank: 9, label: "Motorola edge · moto" };
   return { rank: 10, label: "기타 · 요금제/혜택" };
+}
+
+
+// Samsung-anchor order (당사 기준): Z(N) -> S(N) -> FE -> A series,
+// N = current-year (2026) Z/S line. The matching Apple model sits
+// directly under its Samsung counterpart; everything else falls into
+// 기타 after the A series.
+function modelOrder(brand, model = "") {
+  const m = model.toLowerCase();
+  const pair = (section, label, rank, side) => ({ section, label, rank, side });
+  if (/z fold8/.test(m)) return pair(0, "Z (2026)", 0, 0);
+  if (/iphone duo/.test(m)) return pair(0, "Z (2026)", 0, 1);
+  if (/z flip8/.test(m)) return pair(0, "Z (2026)", 1, 0);
+  if (/galaxy s26 ultra/.test(m)) return pair(1, "S (2026)", 0, 0);
+  if (/iphone 18 pro max/.test(m)) return pair(1, "S (2026)", 0, 1);
+  if (/galaxy s26\+|galaxy s26 plus/.test(m)) return pair(1, "S (2026)", 1, 0);
+  if (/iphone 18 pro\b/.test(m)) return pair(1, "S (2026)", 1, 1);
+  if (/galaxy s26 fe/.test(m)) return pair(2, "FE", 0, 0);
+  if (/iphone 17e/.test(m)) return pair(2, "FE", 0, 1);
+  if (/galaxy s26\b/.test(m)) return pair(1, "S (2026)", 2, 0);
+  if (/iphone 17(?!\s*(?:pro|e\b|air))/.test(m)) return pair(1, "S (2026)", 2, 1);
+  const a = m.match(/galaxy a(\d+)/);
+  if (a) return pair(3, "A 시리즈", -(+a[1]), 0);
+  return pair(4, "기타", 0, brand === "Samsung" ? 0 : brand === "Apple" ? 1 : 2);
 }
 
 // ---- normalize US deep records into calendar offers (by-model expansion) ----
@@ -631,7 +655,18 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
     return { start: begin, weeks: list, today: anchor };
   }, [allOffers]);
   const totalDays = weeks.length * 7;
-  const x = (t) => Math.max(0, Math.min(totalDays, (t - start) / DAY)) * DAY_W;
+  const scrollRef = useRef(null);
+  const [scrollW, setScrollW] = useState(0);
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setScrollW(el.clientWidth));
+    ro.observe(el); setScrollW(el.clientWidth);
+    return () => ro.disconnect();
+  }, []);
+  const dayW = scrollW > LEFT_W + totalDays * DAY_W
+    ? Math.floor((scrollW - LEFT_W) / totalDays) : DAY_W;
+  const x = (t) => Math.max(0, Math.min(totalDays, (t - start) / DAY)) * dayW;
 
   // Group into carrier x brand x model x category rows with lane packing.
   const rows = useMemo(() => {
@@ -654,12 +689,13 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
       // label the AT&T row whose detail says $1,400.04).
       const own = row.offers.map((o) => o.retail).filter((v) => v != null);
       row.retail = own.length ? Math.min(...own) : null;
-      row.group = priceBand(row.retail, row.offers[0]?.currency || "USD");
+      row.group = modelOrder(row.brand, row.model);
     }
     const brandRank = (b) => b === "Samsung" ? 0 : b === "Apple" ? 1 : 2;
     const list = [...map.values()].sort((a, b) =>
-      a.group.rank - b.group.rank
-      || brandRank(a.brand) - brandRank(b.brand)
+      a.group.section - b.group.section
+      || a.group.rank - b.group.rank
+      || a.group.side - b.group.side
       || generationCohort(b.model) - generationCohort(a.model)
       || (b.retail ?? -1) - (a.retail ?? -1)
       || tierRank(a.model) - tierRank(b.model)
@@ -733,7 +769,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
   if (country === "US" && !deep) return <div className="overview-loading">딥 데이터 로딩 중…</div>;
   if (country === "CA" && !canada) return <div className="overview-loading">캐나다 데이터 로딩 중… (다음 수집 후 표시)</div>;
 
-  return <section className={`cal-shell ${panelOpen ? "panel-open" : "panel-closed"}`}>
+  return <section className={`cal-shell ${panelOpen ? "panel-open" : "panel-closed"} ${selected ? "detail-open" : ""}`}>
     <aside className="cal-filters">
       <button className="cal-panel-toggle" onClick={() => setPanelOpen(!panelOpen)}
         aria-expanded={panelOpen} title={panelOpen ? "필터 패널 접기" : "필터 패널 펼치기"}>
@@ -831,8 +867,8 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
         </div>
       </div>
 
-      <div className="cal-scroll">
-        <div className="cal-grid" style={{ width: LEFT_W + totalDays * DAY_W }}>
+      <div className="cal-scroll" ref={scrollRef}>
+        <div className="cal-grid" style={{ width: LEFT_W + totalDays * dayW }}>
           {/* gantt header */}
           <div className="cal-gantt-head cal-rowline">
             <div className="cal-left cal-colheads">
@@ -840,7 +876,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
               <span style={{ width: 148 }}>Model</span><span style={{ width: 70 }}>Category</span>
             </div>
             {weeks.map((w) => <div key={w} className={`cal-week ${w <= today && today < w + 7 * DAY ? "current" : ""}`}
-              style={{ width: 7 * DAY_W }}>W{isoWeek(w)}<small>{fmtDate(w).slice(5)}</small></div>)}
+              style={{ width: 7 * dayW }}>W{isoWeek(w)}<small>{fmtDate(w).slice(5)}</small></div>)}
           </div>
           <div className="cal-day-head cal-rowline">
             <div className="cal-left cal-axis-label" />
@@ -849,14 +885,14 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
               const dow = new Date(t).getUTCDay();
               return <div key={i} title={fmtDate(t)}
                 className={`cal-day ${dow === 1 ? "mon" : ""} ${dow === 0 || dow === 6 ? "weekend" : ""} ${t === today ? "today" : ""}`}
-                style={{ width: DAY_W }}>
+                style={{ width: dayW }}>
                 <small>{"일월화수목금토"[dow]}</small>{new Date(t).getUTCDate()}
               </div>;
             })}
           </div>
 
           <div className="cal-body">
-            <div className="cal-today" style={{ left: LEFT_W + x(today) + DAY_W / 2 }} title={`최신 관측 ${fmtDate(today)}`} />
+            <div className="cal-today" style={{ left: LEFT_W + x(today) + dayW / 2 }} title={`최신 관측 ${fmtDate(today)}`} />
             {rows.flatMap((row, ri) => [
               ...(ri === 0 || rows[ri - 1].group.label !== row.group.label
                 ? [<div key={`group-${row.group.label}`} className="cal-group-head cal-rowline">
@@ -873,7 +909,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
                 <span className="cal-model" style={{ width: 148 }} title={`${row.modelGroup.label}${row.retail != null ? ` · 출고가 ${money(row.retail, 0, row.offers[0]?.currency || "USD")}` : " · 출고가 미확인"}`}>{row.model}{row.retail != null && <small className="cal-model-price">{money(row.retail, 0, row.offers[0]?.currency || "USD")}</small>}</span>
                 <span style={{ width: 70 }}>{row.category === "T/I" ? "Trade-in" : row.category}</span>
               </div>
-              <div className="cal-timeline" style={{ width: totalDays * DAY_W }}>
+              <div className="cal-timeline" style={{ width: totalDays * dayW }}>
                 {row.offers.flatMap((o) => {
                   const segs = o.segments?.length ? o.segments : [{ first: o.first, last: o.last }];
                   return segs.map((seg, si) => {
@@ -883,7 +919,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
                     // never into the future. Single-observation markers
                     // stay one day wide (label may overflow, bar does not).
                     const segEnd = Math.min((seg.last ?? today) + DAY, today + DAY);
-                    const width = single ? DAY_W : Math.max(DAY_W, x(segEnd) - left);
+                    const width = single ? dayW : Math.max(dayW, x(segEnd) - left);
                     const lastSeg = si === segs.length - 1;
                     return <button key={`${o.id}-${si}`}
                       className={`cal-bar cat-${o.category.replace("/", "")} ${single ? "single" : ""} ${o.status !== "ongoing" ? "ended" : ""} ${selected?.id === o.id ? "selected" : ""}`}
@@ -901,7 +937,9 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
         </div>
       </div>
 
-      {selected && <div className="cal-detail">
+    </div>
+
+    {selected && <aside className="cal-detail cal-right-panel" aria-label="프로모션 상세">
         <div className="cal-detail-head">
           <strong>{selected.carrier} · {selected.brand} {selected.model} · {selected.category}</strong>
           <span>{selected.line} · {selected.periodText}</span>
@@ -965,7 +1003,6 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
         </aside>}
         </div>
         <OfferDetail key={selected.id} offer={selected} country={country} />
-      </div>}
-    </div>
+    </aside>}
   </section>;
 }
