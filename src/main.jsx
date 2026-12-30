@@ -301,7 +301,7 @@ function App() {
       setVerizonData(payload);
       setSelected(payload.promotions[0]);
     });
-    const fetchDeep = (name) => fetchJson(`data/${name}`).then((payload) => payload ?? fetchJson(`downloads/deep-promotions/${name}`));
+    const fetchDeep = (name) => fetchJson(`downloads/deep-promotions/${name}`).then((payload) => payload ?? fetchJson(`data/${name}`)); // mirror first: persisted copy, data/ deep copies go stale
     Promise.all([fetchDeep("verizon-deep-promotions.json"), fetchDeep("tmobile-deep-promotions.json"), fetchDeep("att-deep-promotions.json")])
       .then(([v, t, a]) => setDeep({ Verizon: v, "T-Mobile": t, "AT&T": a }));
     fetchDeep("deep-promotions-status.json").then(setDeepStatus);

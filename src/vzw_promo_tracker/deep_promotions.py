@@ -566,7 +566,51 @@ def _att_repair_and_expand(promos: list[dict]) -> list[dict]:
     promos = deepcopy(promos)
     existing = {model_key(p.get("model") or "") for p in promos}
     siblings: dict[str, dict] = {}
+    # Tier offers from every card's terms: a model whose own PDP capture
+    # has no tier sentences (Galaxy S26+, iPhone 17) is still named in
+    # a sibling card's terms with its Extra/Value credits.
+    all_offers = []
+    for _p in promos:
+        all_offers.extend(parse_att_tier_offers(
+            _p.get("detailText") or "", _p.get("model")))
     for promo in promos:
+        if not promo.get("tierCredits") and promo.get("mechanic") == "Trade-in":
+            cross = tier_credits_for_model(all_offers, promo.get("model") or "")
+            if cross and promo.get("retail") is not None:
+                term_x = promo.get("term") or 36
+                ladder_x = promo.setdefault(
+                    "tierLadder", {"low": None, "mid": None, "high": None})
+                credits_x = promo.setdefault("tierCredits", {})
+                for tier, (credit, _src) in cross.items():
+                    credits_x.setdefault(
+                        tier, round(min(credit, promo["retail"]), 2))
+                    # Recompute: a PDP record's ladder holds plain
+                    # retail/term, which the stated credit replaces.
+                    ladder_x[tier] = round(
+                        max(0.0, promo["retail"] - credit) / term_x, 2)
+                if promo.get("credit") in (None, 0):
+                    headline = next((cross[t][0] for t in ("high", "mid", "low")
+                                     if t in cross), None)
+                    if headline:
+                        promo["credit"] = round(
+                            min(headline, promo["retail"]), 2)
+                        promo["monthly"] = ladder_x.get("high", promo.get("monthly"))
+        # EIP single-credit offers: terms state a qualifying-unlimited
+        # requirement with no tier split (PDP captures: "new line on
+        # installment with qualifying unlimited plan. No trade-in
+        # required. Savings via bill credits"), and the cards whose
+        # terms do state a floor put it at Value 2.0 ($60/mo) with the
+        # same monthly at every tier. Fill all tiers with the
+        # advertised monthly instead of 미확인. Credit-0 PDP records
+        # are plain installment with no promotion credit at any tier:
+        # monthly is the same everywhere, credit 0, MRC computable.
+        if (promo.get("mechanic") == "EIP" and not promo.get("tierCredits")
+                and promo.get("monthly") is not None):
+            ladder_e = promo.setdefault(
+                "tierLadder", {"low": None, "mid": None, "high": None})
+            for tier in ("low", "mid", "high"):
+                if ladder_e.get(tier) is None:
+                    ladder_e[tier] = promo["monthly"]
         # Single-credit EIP offers whose terms state only a plan floor
         # ("eligible unlimited ... starting at $60/mo ... Value 2.0")
         # carry the same advertised monthly at the floor tier and
@@ -575,7 +619,9 @@ def _att_repair_and_expand(promos: list[dict]) -> list[dict]:
         # plan text instead of reporting 미확인.
         if not promo.get("tierCredits") and promo.get("monthly") is not None:
             floor_match = re.search(
-                r"starting at \$(\d+)/mo", str(promo.get("plan") or ""))
+                r"(?:starting at|min\.) \$(\d+)/mo",
+                str(promo.get("plan") or "") + " "
+                + str(promo.get("detailText") or ""))
             floor = {60: "low", 80: "mid", 100: "high"}.get(
                 int(floor_match.group(1))) if floor_match else None
             if floor:

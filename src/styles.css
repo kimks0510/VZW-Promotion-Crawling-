@@ -1375,3 +1375,43 @@ body{
 [data-theme="dark"] .cal-evidence-summary{background:rgba(49,130,246,.16)}
 .cal-offer-evidence-wrap{display:grid;gap:10px;align-content:start}
 .cal-offer-evidence-wrap .cal-evidence-summary{margin:0}
+
+/* --- 2026-12-31 fix: sticky frame, stacked detail, panel polish ---
+   Headers pin flush with fixed heights and opaque backgrounds so rows
+   never slide over/under them; detail explanation + evidence stack
+   vertically full-width; left panel gets Toss-clean spacing. */
+.cal-scroll{position:relative;overscroll-behavior:contain}
+.cal-gantt-head{position:sticky;top:0;z-index:12;height:36px;min-height:36px;background:#f9fafb;overflow:hidden}
+.cal-gantt-head .cal-left{background:#f9fafb;z-index:13;height:36px}
+.cal-day-head{position:sticky;top:36px;z-index:11;height:30px;min-height:30px;background:#fff;overflow:hidden}
+.cal-day-head .cal-left{background:#fff;z-index:13;height:30px}
+.cal-left{background:#fff;z-index:6}
+.cal-row{background:#fff}
+.cal-row:nth-child(even){background:#fcfcfd}
+.cal-group-head{position:relative;z-index:2;background:#f2f4f6}
+.cal-group-head .cal-left{background:#f2f4f6}
+.cal-today{z-index:3}
+.cal-bar{z-index:2}
+.cal-offer-detail{grid-template-columns:1fr;gap:12px}
+.cal-offer-evidence img{max-height:420px}
+.cal-chip-empty{opacity:.45;cursor:default}
+.cal-filters{padding:16px 14px;border-radius:16px;background:rgba(255,255,255,.92);box-shadow:var(--glass-shadow)}
+.cal-filters h3{font-size:10px;letter-spacing:.14em;color:#b0b8c1;margin:2px 0 4px}
+.cal-filter-label{margin:16px 0 7px;font-size:11px;font-weight:800;color:#4e5968}
+.cal-filter-sublabel{margin:10px 0 5px;font-size:10px;font-weight:800;letter-spacing:.06em;color:#b0b8c1}
+.cal-chip-row{gap:5px}
+.cal-chip-row button{border:0;background:#f2f4f6;border-radius:9px;padding:6px 9px;font-size:11.5px;font-weight:650;color:#4e5968}
+.cal-chip-row button:hover{background:#e5e8eb}
+.cal-chip-row button.active{background:#3182f6;color:#fff}
+.cal-chip-row button small{opacity:.65;font-weight:600}
+.cal-country{background:#f2f4f6;border-radius:11px;padding:3px;display:flex;gap:3px}
+.cal-country button{border:0;background:transparent;border-radius:8px;padding:7px 4px;font-weight:700;color:#6b7684;cursor:pointer}
+.cal-country button.active{background:#fff;color:#191f28;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.cal-panel-toggle{border:0;background:#f2f4f6;border-radius:10px;padding:8px;font-weight:700;color:#4e5968}
+.cal-panel-toggle:hover{background:#e5e8eb}
+.cal-search{border-radius:10px;background:#f2f4f6;height:34px;margin-top:14px}
+.cal-row-count{border-radius:11px;background:#e8f3ff;color:#1b64da;padding:9px 11px;margin-top:12px}
+.cal-legend{margin-top:12px;color:#8b95a1}
+[data-theme="dark"] .cal-gantt-head,[data-theme="dark"] .cal-gantt-head .cal-left{background:#1e1e24}
+[data-theme="dark"] .cal-day-head,[data-theme="dark"] .cal-day-head .cal-left,[data-theme="dark"] .cal-left,[data-theme="dark"] .cal-row{background:#17171c}
+[data-theme="dark"] .cal-group-head,[data-theme="dark"] .cal-group-head .cal-left{background:#1e1e24}
