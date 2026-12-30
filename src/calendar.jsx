@@ -212,7 +212,7 @@ export function usOffers(deep, catalog, manufacturer, history) {
         offers.push({
           id: `${r.id}::${model}`, carrier, brand,
           model: cleanModel(model, brand), category: r.category,
-          categoryLabel: isBundle ? "ETC·동반" : isByod ? "BYOD" : r.category,
+          categoryLabel: isBundle ? "ETC·번들" : isByod ? "BYOD" : r.category,
           benefitModel: r.benefitModel || null, isBundle, isByod,
           credit: variant?.credit ?? r.headlineCredit,
           // Bundle headlineMonthly is the PHONE's DPP monthly, not the
@@ -400,21 +400,40 @@ export function channelOffers(channels) {
   return offers;
 }
 
+// Plan gate, said once: most "미적용" cells are not missing data — the
+// offer itself is plan-gated (T-Mobile flagship $95+/mo Loaded only,
+// Verizon UPG Ultimate only), so lower tiers have no amount by design.
+// Repeating 미적용 per tier reads like a crawl gap; name the gate instead.
+function planGate(o) {
+  const notes = (o.record?.eligibilityNotes || []).join(" ");
+  const th = notes.match(/\$(\d+)\+\/mo/);
+  if (th) return `$${th[1]}+ 요금제 전용`;
+  if (/unlimited ultimate plan required/i.test(notes)) return "Ultimate 전용";
+  const filled = ["H", "M", "L"].filter((t, i) => /^\d+$/.test(o.tierLabels?.[i] || ""));
+  if (filled.length === 1) return `${filled[0]} 전용`;
+  if (filled.length) return `${filled[filled.length - 1]} 이상`;
+  return "상위 요금제 전용";
+}
+
 function barLabel(o) {
-  // Bundle ETC: credit is for the companion device, never phone MRC.
+  // Bundle ETC: credit is for the bundled device, never phone MRC.
   if (o.isBundle)
-    return `동반 ${o.benefitModel || "기기"} 최대 ${o.credit != null ? money(o.credit, 0, o.currency) : "미확인"} 할인`;
+    return `번들 ${o.benefitModel || "기기"} 최대 ${o.credit != null ? money(o.credit, 0, o.currency) : "미확인"} 할인`;
   if (o.isByod)
     return `BYOD Simplicity ${o.monthly != null ? `${money(o.monthly, 0, o.currency)}/mo` : "미확인"} · 번호이동 할인`;
   // Bar = MRC + per-plan-tier credits, 탁탁탁. Category/Condition live
   // in their own columns now, so they are not repeated on the bar.
+  // Ineligible tiers are plan-gated by design (see planGate): show the
+  // gate once instead of 미적용 on every gated tier.
   const mrc = o.mrcHigh != null ? `MRC ${money(o.mrcHigh, 2, o.currency)}` : null;
   if (o.tierLabels?.some((v) => v !== "해당 없음")) {
+    const gated = o.tierLabels.some((v) => v === "미적용");
     const tiers = ["H", "M", "L"].map((t, i) => {
       const v = o.tierLabels[i];
+      if (v === "미적용" || v === "해당 없음") return null;
       return `${t} ${/^\d+$/.test(v) ? money(+v, 0, o.currency) : v}`;
-    }).join(" · ");
-    return [mrc, tiers].filter(Boolean).join(" · ");
+    }).filter(Boolean).join(" · ");
+    return [mrc, tiers, gated ? planGate(o) : null].filter(Boolean).join(" · ");
   }
   if (o.category === "참고") {
     return o.netPrice != null
@@ -515,7 +534,7 @@ export function explainOffer(o, country) {
     // on installment, add a companion device, or bring their own.
     const ti0 = r.tradeIn || {};
     add("할 일", o.isBundle
-      ? `이 폰 개통에 붙은 동반기기(${o.benefitModel || "태블릿/워치"}) 할인 · 동반기기 추가 구매 · 반납 불필요`
+      ? `폰 개통 시 번들 기기(${o.benefitModel || "태블릿/워치"}) 할인 · 번들 기기 동시구매 · 반납 불필요`
       : o.isByod
         ? "내 기기 그대로 사용 · 번호이동 + Simplicity 개통 · 새 기기 구매/반납 없음"
         : ti0.required
@@ -528,7 +547,7 @@ export function explainOffer(o, country) {
     // Benefit headline from category + recorded credit/monthly/retail.
     const bits = [];
     if (o.isBundle) {
-      bits.push(`동반기기 ${o.benefitModel || ""} 최대 ${o.credit != null ? money(o.credit, 0, cur) : "미확인"} 할인`);
+      bits.push(`번들 기기 ${o.benefitModel || ""} 최대 ${o.credit != null ? money(o.credit, 0, cur) : "미확인"} 할인`);
       if (termTxt) bits.push(`${termTxt} 분할 차감`);
       bits.push("폰 가격 할인 아님");
     } else if (o.isByod) {
@@ -551,7 +570,7 @@ export function explainOffer(o, country) {
         plan: cleanPlanName((t.planNames || [])[0] || t.label).replace(/^AT&T |^Verizon |^T-Mobile /, ""),
         tier: t.label,
         planMonthly: e?.planMonthly != null ? money(e.planMonthly, 0, cur) : "—",
-        credit: t.credit != null ? money(t.credit, 0, cur) : (o.tierLabels?.[i] || "미확인"),
+        credit: t.credit != null ? money(t.credit, 0, cur) : (o.tierLabels?.[i] === "미적용" ? "—" : (o.tierLabels?.[i] || "미확인")),
         device: t.credit != null && dev != null ? money(dev, 2, cur) : "—",
         mrc: e?.totalMonthly != null ? money(e.totalMonthly, 2, cur) : "—",
         core: planCore(e?.plan).replace(/^ — /, ""),
@@ -573,6 +592,8 @@ export function explainOffer(o, country) {
     const th = notes.join(" ").match(/\$(\d+)\+?\/mo/);
     if (th && tierLines.length)
       add("요금제 조건", `AutoPay 월 $${th[1]}+`);
+    else if (tierLines.length && o.tierLabels?.some((v) => v === "미적용"))
+      add("요금제 조건", `${planGate(o)} · 하위 요금제는 이 오퍼 적용 안 됨`);
 
     const lines = [...new Set((r.lineActions || []).map((a) => LINE_KO[a]).filter(Boolean))];
     add("Line", lines.length ? lines.join(" · ") : "미확인");
@@ -684,7 +705,7 @@ export function explainOffer(o, country) {
   }
 
   const summary = o.isBundle
-    ? `${o.carrier} ${displayModel(o.model)} 개통 시 동반 ${o.benefitModel || "기기"} 최대 ${o.credit != null ? money(o.credit, 0, cur) : "미확인"} 할인${termTxt ? ` · ${termTxt}` : ""}`
+    ? `${o.carrier} ${displayModel(o.model)} 개통 시 번들 ${o.benefitModel || "기기"} 최대 ${o.credit != null ? money(o.credit, 0, cur) : "미확인"} 할인${termTxt ? ` · ${termTxt}` : ""}`
     : o.isByod
       ? `${o.carrier} BYOD · Simplicity ${o.monthly != null ? `${money(o.monthly, 0, cur)}/mo` : "미확인"} · 번호이동 할인`
       : `${o.carrier} ${vendorLabel(o.brand)} ${displayModel(o.model)} · ${o.category}`
@@ -1151,11 +1172,11 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
         <div className={`cal-detail-layout ${planPanel ? "with-panel" : ""}`}>
         <div className="cal-detail-body">
           <div className="cal-detail-mrc">
-            <small>{selected.isBundle ? `동반기기 할인 (폰 MRC 아님)` : selected.isByod ? "BYOD 요금 (기기값 없음)" : country === "CA" ? "MRC (요금제 하한+반납형 월액, CAD)" : "MRC High (요금제+기기)"}</small>
-            <strong>{selected.isBundle ? `${selected.benefitModel || "동반기기"} 최대 ${selected.credit != null ? money(selected.credit, 0, selected.currency) : "미확인"}`
+            <small>{selected.isBundle ? `번들 기기 할인 (폰 MRC 아님)` : selected.isByod ? "BYOD 요금 (기기값 없음)" : country === "CA" ? "MRC (요금제 하한+반납형 월액, CAD)" : "MRC High (요금제+기기)"}</small>
+            <strong>{selected.isBundle ? `${selected.benefitModel || "번들 기기"} 최대 ${selected.credit != null ? money(selected.credit, 0, selected.currency) : "미확인"}`
               : selected.isByod ? `${selected.monthly != null ? `${money(selected.monthly, 0, selected.currency)}/mo` : "미확인"}`
               : selected.mrcHigh != null ? `${money(selected.mrcHigh, 2, selected.currency)}/mo` : "미확인"}</strong>
-            <span>{selected.isBundle ? "폰 개통 시 동반기기 추가 구매 · 반납 불필요" : selected.isByod ? "내 기기 그대로 · 번호이동 + Simplicity · 반납/구매 없음" : ""}{!selected.isBundle && !selected.isByod && selected.upfront != null ? `일시불 ${money(selected.upfront, 2, selected.currency)}` : ""}{selected.upfront != null && selected.credit != null && !selected.isBundle ? " · " : ""}{!selected.isBundle && !selected.isByod && selected.credit != null ? `크레딧 ${money(selected.credit, 0, selected.currency)}` : !selected.isBundle && !selected.isByod && selected.saveOverTerm != null ? `24개월 절감 ${money(selected.saveOverTerm, 2, selected.currency)}` : selected.upfront != null || selected.isBundle || selected.isByod ? "" : "크레딧 해당 없음"}
+            <span>{selected.isBundle ? "폰 개통 시 번들 기기 동시구매 · 반납 불필요" : selected.isByod ? "내 기기 그대로 · 번호이동 + Simplicity · 반납/구매 없음" : ""}{!selected.isBundle && !selected.isByod && selected.upfront != null ? `일시불 ${money(selected.upfront, 2, selected.currency)}` : ""}{selected.upfront != null && selected.credit != null && !selected.isBundle ? " · " : ""}{!selected.isBundle && !selected.isByod && selected.credit != null ? `크레딧 ${money(selected.credit, 0, selected.currency)}` : !selected.isBundle && !selected.isByod && selected.saveOverTerm != null ? `24개월 절감 ${money(selected.saveOverTerm, 2, selected.currency)}` : selected.upfront != null || selected.isBundle || selected.isByod ? "" : "크레딧 해당 없음"}
               {!selected.isByod && selected.monthly != null ? ` · 기기 ${money(selected.monthly, 2, selected.currency)}/mo` : ""}
               {selected.buyout != null ? ` · buyout ${money(selected.buyout, 2, selected.currency)}` : ""}
               {selected.planFrom != null ? ` · 요금제 ${money(selected.planFrom, 0, selected.currency)}+/mo` : ""}
@@ -1166,10 +1187,10 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
             <div key={e.label} className="cal-detail-tier">
               <small>{e.label} · {e.plan?.name || "요금제명 미확인"}</small>
               <strong>{e.totalMonthly != null ? `MRC ${money(e.totalMonthly, 2)}/mo`
-                : e.tierState === "ineligible" ? "이 요금제 미적용"
+                : e.tierState === "ineligible" ? "이 요금제 적용 안 됨"
                 : e.tierState === "not_applicable" ? "해당 없음" : "MRC 미확인"}</strong>
-              <span>요금제 {e.planMonthly != null ? money(e.planMonthly) : "미확인"} + 기기 {e.deviceMonthly != null ? money(e.deviceMonthly, 2) : e.tierState === "ineligible" ? "미적용" : e.tierState === "not_applicable" ? "해당 없음" : "미확인"}
-                {e.creditTotal != null ? ` · 크레딧 ${money(e.creditTotal)}` : e.tierState === "ineligible" ? " · 크레딧 미적용" : e.tierState === "not_applicable" ? "" : " · 크레딧 미확인"}</span>
+              <span>요금제 {e.planMonthly != null ? money(e.planMonthly) : "미확인"} + 기기 {e.deviceMonthly != null ? money(e.deviceMonthly, 2) : e.tierState === "ineligible" ? "—" : e.tierState === "not_applicable" ? "해당 없음" : "미확인"}
+                {e.creditTotal != null ? ` · 크레딧 ${money(e.creditTotal)}` : e.tierState === "ineligible" ? " · 상위 요금제 전용" : e.tierState === "not_applicable" ? "" : " · 크레딧 미확인"}</span>
               {e.plan && <button className={`cal-plan-open ${planPanel?.label === e.label ? "active" : ""}`}
                 onClick={() => setPlanPanel(planPanel?.label === e.label ? null : e)}>
                 요금제 혜택 {planPanel?.label === e.label ? "닫기" : "보기 ›"}</button>}
