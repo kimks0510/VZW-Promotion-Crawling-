@@ -133,6 +133,7 @@ def main() -> None:
     run_plan_catalog()
     run_forward_programs()
     run_manufacturer_direct()
+    run_canada()
     run_deep_promotions()
 
 
@@ -168,6 +169,17 @@ def run_manufacturer_direct() -> None:
         print(f"Manufacturer direct check exited {result.returncode}")
     except Exception as exc:
         print(f"Manufacturer direct check FAILED to run ({exc}); continuing.")
+
+
+def run_canada() -> None:
+    """Daily Canada collection + probes (failure-isolated; collector
+    self-stages public/data/ca + mirror copies)."""
+    script = ROOT / "scripts" / "collect_canada.py"
+    try:
+        result = subprocess.run([sys.executable, str(script)], timeout=180, check=False)
+        print(f"Canada check exited {result.returncode}")
+    except Exception as exc:
+        print(f"Canada check FAILED to run ({exc}); continuing.")
 
 
 def run_deep_promotions() -> None:
