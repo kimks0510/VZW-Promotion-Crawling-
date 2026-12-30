@@ -1,0 +1,287 @@
+{
+ "meta": {
+  "lastCheckedDate": "2026-12-30"
+ },
+ "manufacturers": {
+  "Apple": {
+   "channel": "manufacturer",
+   "brand": "Apple",
+   "observedDate": "2026-12-30",
+   "stale": false,
+   "products": [
+    {
+     "model": "iPhone 18 Pro",
+     "listPriceFrom": 1199.0,
+     "listPriceTo": 2399.0
+    },
+    {
+     "model": "iPhone 18 Pro Max",
+     "listPriceFrom": 1299.0,
+     "listPriceTo": 2499.0
+    }
+   ],
+   "tradeIn": {
+    "perModelTable": [
+     {
+      "device": "iPhone 17 Pro Max",
+      "maxCredit": 855,
+      "category": "iPhone Trade-In Values"
+     },
+     {
+      "device": "iPhone 17 Pro",
+      "maxCredit": 740,
+      "category": "iPhone Trade-In Values"
+     },
+     {
+      "device": "iPhone Air",
+      "maxCredit": 615,
+      "category": "iPhone Trade-In Values"
+     },
+     {
+      "device": "iPhone 17",
+      "maxCredit": 615,
+      "category": "iPhone Trade-In Values"
+     },
+     {
+      "device": "Apple Watch Ultra 3",
+      "maxCredit": 430,
+      "category": "Apple Watch Trade In Values"
+     },
+     {
+      "device": "Apple Watch Series 11",
+      "maxCredit": 200,
+      "category": "Apple Watch Trade In Values"
+     },
+     {
+      "device": "Apple Watch SE (3rd generation)",
+      "maxCredit": 115,
+      "category": "Apple Watch Trade In Values"
+     },
+     {
+      "device": "Apple Watch Series 10",
+      "maxCredit": 155,
+      "category": "Apple Watch Trade In Values"
+     },
+     {
+      "device": "iPad Pro",
+      "maxCredit": 915,
+      "category": "iPad Trade In Values"
+     },
+     {
+      "device": "iPad",
+      "maxCredit": 300,
+      "category": "iPad Trade In Values"
+     },
+     {
+      "device": "iPad Air",
+      "maxCredit": 525,
+      "category": "iPad Trade In Values"
+     },
+     {
+      "device": "iPad mini",
+      "maxCredit": 340,
+      "category": "iPad Trade In Values"
+     },
+     {
+      "device": "MacBook Pro",
+      "maxCredit": 1435,
+      "category": "Mac Trade In Values"
+     },
+     {
+      "device": "MacBook Air",
+      "maxCredit": 795,
+      "category": "Mac Trade In Values"
+     },
+     {
+      "device": "iMac",
+      "maxCredit": 440,
+      "category": "Mac Trade In Values"
+     },
+     {
+      "device": "Mac mini",
+      "maxCredit": 645,
+      "category": "Mac Trade In Values"
+     },
+     {
+      "device": "Samsung Galaxy S22 Ultra 5G",
+      "maxCredit": 125,
+      "category": null
+     },
+     {
+      "device": "Samsung Galaxy S22 5G",
+      "maxCredit": 80,
+      "category": null
+     },
+     {
+      "device": "Google Pixel 9 Pro",
+      "maxCredit": 265,
+      "category": null
+     },
+     {
+      "device": "OnePlus 13",
+      "maxCredit": 250,
+      "category": null
+     }
+    ],
+    "maxCredit": 1435
+   },
+   "financing": {
+    "aprNote": "Apple Card Monthly Installments (ACMI) 0% APR",
+    "tradeInRange": {
+     "min": 35,
+     "max": 855
+    }
+   },
+   "carrierLinkedOffers": {
+    "maxCredit": 1200,
+    "excerpts": [
+     "Add-a-Line customers: Buy an iPhone 18 Pro, iPhone 18 Pro Max, or iPhone Air and get up to $1200 in bill credits applied over the loan term (24 or 36 months) for customers on an Experience Beyond 2.",
+     "New customers: Buy an iPhone 18 Pro, iPhone 18 Pro Max, or iPhone Air and get up to $1200 in bill credits applied over the loan term (24 or 36 months) for customers on an Experience Beyond 2.",
+     "Add-a-line Customers: Buy an iPhone 17 and get up to $1200 in bill credits applied over the loan term (24 or 36 months) for customers on an Experience Beyond 2.",
+     "New Customers: Buy an iPhone 17 and get up to $1200 in bill credits applied over the loan term (24 or 36 months) for customers on an Experience Beyond 2.",
+     "Add-a-line Customers: Buy an iPhone 17e and get up to $700 in bill credits applied over the loan term (24 or 36 months) for customers on an Experience Beyond 2.",
+     "New Customers: Buy an iPhone 17e and get up to $700 in bill credits applied over the loan term (24 or 36 months) for customers on an Experience Beyond 2.",
+     "plan after AutoPay discount and plus taxes & fees if applicable) get up to $700 in credits.",
+     "plan after AutoPay discount; plus taxes & fees) get up to $315 in credits; max 12 discounted devices per account.",
+     "Add-a-line Customers: Buy an iPhone Duo and get up to $1200 in bill credits applied over the loan term (24 or 36 months) for customers on an Experience Beyond 2.",
+     "New Customers: Buy an iPhone Duo and get up to $1200 in bill credits applied over the loan term (24 or 36 months) for customers on an Experience Beyond 2."
+    ]
+   },
+   "source": {
+    "type": "public_page",
+    "urls": {
+     "buy": "https://www.apple.com/shop/buy-iphone/iphone-18-pro",
+     "tradeIn": "https://www.apple.com/shop/trade-in",
+     "carrierOffers": "https://www.apple.com/shop/buy-iphone/carrier-offers"
+    }
+   }
+  },
+  "Samsung": {
+   "channel": "manufacturer",
+   "brand": "Samsung",
+   "probeDate": "2026-12-30",
+   "probeOnly": true,
+   "routes": [
+    {
+     "route": "buy",
+     "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/",
+     "status": 200
+    },
+    {
+     "route": "tradeIn",
+     "url": "https://www.samsung.com/us/trade-in/",
+     "status": 200
+    }
+   ],
+   "note": "Status-only egress probe; no body collected. 200 here means a real Samsung collector can be built."
+  }
+ },
+ "tradeInHistory": [
+  {
+   "date": "2026-12-30",
+   "brand": "Apple",
+   "perModelTable": [
+    {
+     "device": "iPhone 17 Pro Max",
+     "maxCredit": 855,
+     "category": "iPhone Trade-In Values"
+    },
+    {
+     "device": "iPhone 17 Pro",
+     "maxCredit": 740,
+     "category": "iPhone Trade-In Values"
+    },
+    {
+     "device": "iPhone Air",
+     "maxCredit": 615,
+     "category": "iPhone Trade-In Values"
+    },
+    {
+     "device": "iPhone 17",
+     "maxCredit": 615,
+     "category": "iPhone Trade-In Values"
+    },
+    {
+     "device": "Apple Watch Ultra 3",
+     "maxCredit": 430,
+     "category": "Apple Watch Trade In Values"
+    },
+    {
+     "device": "Apple Watch Series 11",
+     "maxCredit": 200,
+     "category": "Apple Watch Trade In Values"
+    },
+    {
+     "device": "Apple Watch SE (3rd generation)",
+     "maxCredit": 115,
+     "category": "Apple Watch Trade In Values"
+    },
+    {
+     "device": "Apple Watch Series 10",
+     "maxCredit": 155,
+     "category": "Apple Watch Trade In Values"
+    },
+    {
+     "device": "iPad Pro",
+     "maxCredit": 915,
+     "category": "iPad Trade In Values"
+    },
+    {
+     "device": "iPad",
+     "maxCredit": 300,
+     "category": "iPad Trade In Values"
+    },
+    {
+     "device": "iPad Air",
+     "maxCredit": 525,
+     "category": "iPad Trade In Values"
+    },
+    {
+     "device": "iPad mini",
+     "maxCredit": 340,
+     "category": "iPad Trade In Values"
+    },
+    {
+     "device": "MacBook Pro",
+     "maxCredit": 1435,
+     "category": "Mac Trade In Values"
+    },
+    {
+     "device": "MacBook Air",
+     "maxCredit": 795,
+     "category": "Mac Trade In Values"
+    },
+    {
+     "device": "iMac",
+     "maxCredit": 440,
+     "category": "Mac Trade In Values"
+    },
+    {
+     "device": "Mac mini",
+     "maxCredit": 645,
+     "category": "Mac Trade In Values"
+    },
+    {
+     "device": "Samsung Galaxy S22 Ultra 5G",
+     "maxCredit": 125,
+     "category": null
+    },
+    {
+     "device": "Samsung Galaxy S22 5G",
+     "maxCredit": 80,
+     "category": null
+    },
+    {
+     "device": "Google Pixel 9 Pro",
+     "maxCredit": 265,
+     "category": null
+    },
+    {
+     "device": "OnePlus 13",
+     "maxCredit": 250,
+     "category": null
+    }
+   ]
+  }
+ ]
+}
