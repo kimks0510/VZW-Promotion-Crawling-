@@ -405,13 +405,32 @@ function evidenceImages(o) {
 // explains what they mean. Only recorded fields are used: anything the
 // public page did not state is said to be 미확인, never invented, and
 // internal collector notes (grid/API provenance) never reach the screen.
+// English pillar stays the main label; Korean gloss auxiliary beside it.
 const LINE_KO = {
-  NEW_PORT: "NEW Port-in", NEW_NON_PORT: "NEW Non-Port",
-  NEW: "NEW", AAL_PORT: "AAL Port-in",
-  AAL_NON_PORT: "AAL Non-Port", AAL: "AAL",
-  UPG: "UPG", UPG_NON_HPU: "UPG Non-HPU",
-  BYOD_PLUS: "BYOD+", PORT_IN: "Port-in",
+  NEW_PORT: "NEW Port-in (신규가입·번호이동)",
+  NEW_NON_PORT: "NEW Non-Port (신규가입·새 번호)",
+  NEW: "NEW (신규가입)",
+  AAL_PORT: "AAL Port-in (회선추가·번호이동)",
+  AAL_NON_PORT: "AAL Non-Port (회선추가·새 번호)",
+  AAL: "AAL (회선추가)",
+  UPG: "UPG (기기변경)", UPG_NON_HPU: "UPG Non-HPU (기기변경)",
+  BYOD_PLUS: "BYOD+ (기기 그대로·회선만)", PORT_IN: "Port-in (번호이동)",
 };
+// Why a plan sits in its tier, in two items only: premium-data amount
+// and hotspot amount, from the crawled plan catalog. Nothing else.
+function planCore(plan) {
+  if (!plan) return "";
+  const prem = plan.premiumData || "", hot = plan.hotspot || "";
+  const premGb = prem.match(/(\d+)GB/);
+  const premTxt = /unlimited|no .*cap|no on-device/i.test(prem) && !/^\d+GB/.test(prem)
+    ? "프리미엄 무제한" : premGb ? `프리미엄 ${premGb[1]}GB` : null;
+  const hotGb = hot.match(/(\d+)GB/);
+  const hotTxt = /not included/i.test(hot) ? "핫스팟 없음"
+    : /3G/i.test(hot) && !hotGb ? "핫스팟 3G만"
+    : hotGb ? `핫스팟 ${hotGb[1]}GB` : null;
+  const bits = [premTxt, hotTxt].filter(Boolean);
+  return bits.length ? ` — ${bits.join(" · ")}` : "";
+}
 const CATEGORY_KO = {
   "T/I": "반납 크레딧",
   EIP: "할부 할인",
@@ -449,10 +468,11 @@ export function explainOffer(o, country) {
         const dev = e?.deviceMonthly ?? t.monthly;
         return `${name} ${t.label}${planBit}: 크레딧 ${money(t.credit, 0, cur)}`
           + `${dev != null ? ` · 기기 ${money(dev, 2, cur)}` : ""}`
-          + `${e?.totalMonthly != null ? ` · MRC ${money(e.totalMonthly, 2, cur)}` : ""}`;
+          + `${e?.totalMonthly != null ? ` · MRC ${money(e.totalMonthly, 2, cur)}` : ""}`
+          + planCore(e?.plan);
       }
       const state = o.tierLabels?.[i];
-      return `${name} ${t.label}${planBit}: ${state || "미확인"}`;
+      return `${name} ${t.label}${planBit}: ${state || "미확인"}` + planCore(e?.plan);
     });
     if (tierLines.length) add("요금제별", tierLines.join("\n"));
     else {
@@ -487,7 +507,13 @@ export function explainOffer(o, country) {
         ? [...anchors.matchAll(/\$[\d,]+/g)].map((m) => m[0]) : [];
       add("반납", ["필수", ti.anyCondition ? "상태 무관" : null,
         gens.length ? gens.join(" / ") : null,
-        anchorAmts.length ? `가치 기준 ${anchorAmts.join(" / ")}` : null,
+        // The $ amounts are trade-in-value band boundaries in the
+        // terms: the higher the band the traded device's appraised
+        // value lands in, the larger the credit (max credit at the
+        // top band). Per-band credits stay in the evidence original.
+        anchorAmts.length
+          ? `감정가 구간 ${anchorAmts.join(" / ")} (높은 구간일수록 크레딧↑, 최대 크레딧은 최고 구간)`
+          : null,
       ].filter(Boolean).join(" · "));
     } else if (ti.required === false && o.category !== "ETC") {
       add("반납", "불필요");
