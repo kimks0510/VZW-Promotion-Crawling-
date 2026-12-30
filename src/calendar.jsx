@@ -43,6 +43,24 @@ const brandOfModel = (m = "") => /iphone|ipad|apple watch|mac/i.test(m) ? "Apple
   : /galaxy|z fold|z flip|samsung/i.test(m) ? "Samsung"
   : /pixel/i.test(m) ? "Google" : /razr|moto/i.test(m) ? "Motorola" : "기타";
 
+// Model grouping for section headers: Samsung Flagship (S vs Z) vs A series,
+// iPhone Pro line vs the rest, Pixel Pro vs the rest. Rows sort by group,
+// then model retail price descending, so price order reads top-down.
+function groupOf(brand, model = "") {
+  const m = model.toLowerCase();
+  if (/galaxy z (fold|flip)/.test(m)) return { rank: 1, label: "Samsung Flagship · Z 시리즈 (폴더블)" };
+  if (/galaxy s\d/.test(m)) return { rank: 0, label: "Samsung Flagship · S 시리즈" };
+  if (/galaxy a\d/.test(m)) return { rank: 2, label: "Samsung A 시리즈" };
+  if (/galaxy/.test(m)) return { rank: 3, label: "Samsung 기타 (Tab · Watch · Ring)" };
+  if (/iphone/.test(m) && /\bpro\b|duo/.test(m)) return { rank: 4, label: "Apple iPhone Pro군" };
+  if (/iphone/.test(m)) return { rank: 5, label: "Apple iPhone 일반" };
+  if (/pixel/.test(m) && /pro|fold/.test(m)) return { rank: 6, label: "Google Pixel Pro군" };
+  if (/pixel/.test(m)) return { rank: 7, label: "Google Pixel 일반" };
+  if (/razr/.test(m)) return { rank: 8, label: "Motorola razr (폴더블)" };
+  if (/moto|edge/.test(m)) return { rank: 9, label: "Motorola edge · moto" };
+  return { rank: 10, label: "기타 · 요금제/혜택" };
+}
+
 // ---- normalize US deep records into calendar offers (by-model expansion) ----
 function usOffers(deep, catalog, manufacturer, history) {
   const offers = [];
@@ -256,9 +274,22 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
     }
     const carrierRank = (c) => { const i = [...US_CARRIERS, ...CA_CARRIERS].indexOf(c); return i < 0 ? 9 : i; };
     const catRank = (c) => CATEGORIES.indexOf(c);
+    // Model retail price (max observed across carriers/offers) drives the
+    // price-descending order; models without a known retail sink to the
+    // bottom of their group, never sorted by an invented price.
+    const modelRetail = {};
+    for (const o of allOffers) if (o.retail != null)
+      modelRetail[o.model] = Math.max(modelRetail[o.model] || 0, o.retail);
+    for (const row of map.values()) {
+      row.group = groupOf(row.brand, row.model);
+      row.retail = modelRetail[row.model] ?? null;
+    }
     const list = [...map.values()].sort((a, b) =>
-      carrierRank(a.carrier) - carrierRank(b.carrier)
-      || a.model.localeCompare(b.model) || catRank(a.category) - catRank(b.category));
+      a.group.rank - b.group.rank
+      || (b.retail ?? -1) - (a.retail ?? -1)
+      || a.model.localeCompare(b.model)
+      || carrierRank(a.carrier) - carrierRank(b.carrier)
+      || catRank(a.category) - catRank(b.category));
     for (const row of list) {
       row.offers.sort((a, b) => (b.credit || 0) - (a.credit || 0));
       const laneEnds = [];
@@ -271,7 +302,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
       row.lanes = Math.max(1, laneEnds.length);
     }
     return list;
-  }, [filtered, start, today]);
+  }, [filtered, allOffers, start, today]);
 
   // Weekly metric strip: active offers per week from observed periods.
   const metricRows = useMemo(() => {
@@ -359,18 +390,19 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
           {metricRows.map((row) => <div key={row.label} className="cal-metric-row cal-rowline">
             <div className="cal-left cal-metric-label">{row.label}</div>
             {row.cells.map((v, i) => {
+              const future = weeks[i] > today; // not observed yet: no count, no delta
               const prev = i ? row.cells[i - 1] : null;
-              const delta = prev == null ? 0 : v - prev;
+              const delta = future || prev == null ? 0 : v - prev;
               return <div key={i} className={`cal-metric-cell ${delta > 0 ? "up" : delta < 0 ? "down" : ""}`}
-                style={{ width: 7 * DAY_W }}>{v || "—"}{delta !== 0 && <small>{delta > 0 ? `+${delta}` : delta}</small>}</div>;
+                style={{ width: 7 * DAY_W }}>{future ? "—" : v || "—"}{delta !== 0 && <small>{delta > 0 ? `+${delta}` : delta}</small>}</div>;
             })}
           </div>)}
 
           {/* gantt header */}
           <div className="cal-gantt-head cal-rowline">
             <div className="cal-left cal-colheads">
-              <span style={{ width: 66 }}>Act</span><span style={{ width: 54 }}>Seg</span>
-              <span style={{ width: 158 }}>Model</span><span style={{ width: 70 }}>Category</span>
+              <span style={{ width: 64 }}>Act</span><span style={{ width: 66 }}>Seg</span>
+              <span style={{ width: 148 }}>Model</span><span style={{ width: 70 }}>Category</span>
             </div>
             {weeks.map((w) => <div key={w} className={`cal-week ${w <= today && today < w + 7 * DAY ? "current" : ""}`}
               style={{ width: 7 * DAY_W }}>W{isoWeek(w)}<small>{fmtDate(w).slice(5)}</small></div>)}
@@ -386,12 +418,21 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
 
           <div className="cal-body">
             <div className="cal-today" style={{ left: LEFT_W + x(today) + DAY_W / 2 }} title={`최신 관측 ${fmtDate(today)}`} />
-            {rows.map((row) => <div key={row.key} className="cal-row cal-rowline"
-              style={{ height: Math.max(22, row.lanes * 19 + 4) }}>
+            {rows.flatMap((row, ri) => [
+              ...(ri === 0 || rows[ri - 1].group.label !== row.group.label
+                ? [<div key={`group-${row.group.label}`} className="cal-group-head cal-rowline">
+                    <div className="cal-left cal-group-label">
+                      <span className="cal-group-pill">{row.group.label}</span>
+                      <small>{rows.filter((r) => r.group.label === row.group.label).length}행 · 가격순</small>
+                    </div>
+                  </div>]
+                : []),
+              <div key={row.key} className="cal-row cal-rowline"
+              style={{ height: Math.max(28, row.lanes * 25 + 7) }}>
               <div className="cal-left cal-rowlabel">
-                <span className={`cal-act act-${row.carrier.replace(/[^a-z]/gi, "")}`} style={{ width: 66 }}>{row.carrier}</span>
-                <span style={{ width: 54 }}>{row.brand}</span>
-                <span className="cal-model" style={{ width: 158 }} title={row.model}>{row.model}</span>
+                <span className={`cal-act act-${row.carrier.replace(/[^a-z]/gi, "")}`} style={{ width: 64 }}>{row.carrier}</span>
+                <span style={{ width: 66 }}>{row.brand}</span>
+                <span className="cal-model" style={{ width: 148 }} title={`${row.model}${row.retail != null ? ` · 출고가 ${money(row.retail, 0, row.offers[0]?.currency || "USD")}` : " · 출고가 미확인"}`}>{row.model}{row.retail != null && <small className="cal-model-price">{money(row.retail, 0, row.offers[0]?.currency || "USD")}</small>}</span>
                 <span style={{ width: 70 }}>{row.category === "T/I" ? "Trade-in" : row.category}</span>
               </div>
               <div className="cal-timeline" style={{ width: totalDays * DAY_W }}>
@@ -404,7 +445,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
                     const lastSeg = si === segs.length - 1;
                     return <button key={`${o.id}-${si}`}
                       className={`cal-bar cat-${o.category.replace("/", "")} ${single ? "single" : ""} ${o.status !== "ongoing" ? "ended" : ""} ${selected?.id === o.id ? "selected" : ""}`}
-                      style={{ left, width, top: 2 + o._lane * 19 }}
+                      style={{ left, width, top: 4 + o._lane * 25 }}
                       title={`${row.carrier} ${row.model} ${o.category}\n${barLabel(o)}\n${o.periodText}${o.previousIds?.length ? `\nID 교체 이력 ${o.previousIds.join(", ")} (기간 상속)` : ""}${o.title ? `\n${o.title}` : ""}`}
                       onClick={() => setSelected(o)}>
                       <span>{si === 0 ? barLabel(o) : "↳ 재개"}{lastSeg && o.status === "ongoing" && !single ? " ▸" : ""}{lastSeg && o.status !== "ongoing" ? " ■ 종료" : ""}</span>
@@ -412,7 +453,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
                   });
                 })}
               </div>
-            </div>)}
+            </div>])}
             {!rows.length && <p className="empty">조건에 맞는 프로모션이 없습니다. 필터를 넓혀보세요.</p>}
           </div>
         </div>
