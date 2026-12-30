@@ -259,10 +259,15 @@ def _telus_price_fields(price):
     if monthly_key in leaves:
         monthly = leaves[monthly_key]
         upfront = leaves.get("promotionalDiscount.amount")
+        term = int(leaves["financing.installment.duration"]) \
+            if "financing.installment.duration" in leaves else 24
+        if upfront is None and leaves.get("msrp") is not None:
+            # Some variants omit the savings leaf (2026-12-30: 3 of
+            # 31 cards); it is exactly retail - monthly x term.
+            upfront = round(leaves["msrp"] - monthly * term, 2)
         fields = {
             "retail": leaves.get("msrp"),
-            "termMonths": int(leaves["financing.installment.duration"])
-            if "financing.installment.duration" in leaves else 24,
+            "termMonths": term,
             # Upfront savings, not a pure promo credit and not buyout.
             "upfrontSavings": upfront,
             "promoDiscount": None,

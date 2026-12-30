@@ -278,6 +278,22 @@ class TelusExactSchemaTest(unittest.TestCase):
         self.assertEqual(iphone["keepProgram"]["monthly"], 42.79)
         self.assertEqual(iphone["upfrontSavings"], 0)
 
+    def test_missing_savings_leaf_derived_from_retail(self):
+        # Variants without promotionalDiscount: savings is exactly
+        # retail - monthly x term; ~0 means keep monthly.
+        fields, _ = cc._telus_price_fields({
+            "msrp": 1027,
+            "financing": {"installment": {
+                "amountAfterDiscounts": 42.79, "duration": 24}}})
+        self.assertEqual(fields["keepMonthly"], 42.79)
+        self.assertAlmostEqual(fields["upfrontSavings"], 0.04)
+        fields, _ = cc._telus_price_fields({
+            "msrp": 2480,
+            "financing": {"installment": {
+                "amountAfterDiscounts": 24, "duration": 24}}})
+        self.assertEqual(fields["returnMonthly"], 24)
+        self.assertEqual(fields["upfrontSavings"], 1904)
+
     def test_zero_monthly_full_savings_buyout_unknown(self):
         cards, _ = cc.parse_telus_next_data(TELUS_EXACT)
         pixel = [c for c in cards if "Pixel" in c["model"]][0]
