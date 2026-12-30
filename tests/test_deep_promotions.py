@@ -307,6 +307,87 @@ class ObservedPeriodTests(unittest.TestCase):
                                 collection_ok=False, stale_source=True)
         self.assertEqual(history["entities"]["Verizon:promo1"]["status"], "ongoing")
 
+    def test_id_swap_inherits_observed_period(self):
+        # Same offer reissued under a new promo id (model/category/
+        # credit/line actions unchanged): period must not reset.
+        history = empty_history()
+        update_observed_history(history, "Verizon", self.records("promo1"),
+                                "2026-01-01")
+        update_observed_history(history, "Verizon", self.records("promo9"),
+                                "2026-01-02")
+        self.assertNotIn("Verizon:promo1", history["entities"])
+        entry = history["entities"]["Verizon:promo9"]
+        self.assertEqual(entry["firstSeenDate"], "2026-01-01")
+        self.assertEqual(entry["lastSeenDate"], "2026-01-02")
+        self.assertEqual(entry["status"], "ongoing")
+        self.assertEqual(entry["previousIds"], ["promo1"])
+        self.assertTrue(entry["seeded"])
+
+    def test_changed_credit_is_not_an_id_swap(self):
+        history = empty_history()
+        update_observed_history(history, "Verizon", self.records("promo1"),
+                                "2026-01-01")
+        payload = {"productListById": {"p1": product(
+            "p1", "Samsung Galaxy Example Ultra", "Samsung", 1000.0,
+            [promo("promo9", "BIC", 200, 22.22, ["NSE"])])}}
+        update_observed_history(
+            history, "Verizon", verizon_records(payload, "2026-01-02")[0],
+            "2026-01-02")
+        self.assertEqual(
+            history["entities"]["Verizon:promo1"]["status"],
+            "ended_observed")
+        self.assertEqual(
+            history["entities"]["Verizon:promo9"]["firstSeenDate"],
+            "2026-01-02")
+
+    def test_ambiguous_id_swap_never_guesses(self):
+        # Two identical offers end and two identical new ids appear:
+        # no unique pairing, so no period is inherited.
+        history = empty_history()
+        update_observed_history(
+            history, "Verizon", self.records("promo1", "promo2"),
+            "2026-01-01")
+        # records() gives both promos the same signature; swap both ids.
+        update_observed_history(
+            history, "Verizon", self.records("promo8", "promo9"),
+            "2026-01-02")
+        for pid in ("promo8", "promo9"):
+            self.assertEqual(
+                history["entities"][f"Verizon:{pid}"]["firstSeenDate"],
+                "2026-01-02")
+
+    def test_already_reset_period_is_repaired(self):
+        # Pre-fix state: old id ended 2026-01-02, identical offer under
+        # a new id first seen 2026-01-03 with a reset period. The next
+        # successful run merges the old period back.
+        history = {"meta": {}, "entities": {
+            "Verizon:promo1": {
+                "carrier": "Verizon", "promotionId": "promo1",
+                "category": "EIP", "benefitModel": "Galaxy Example Ultra",
+                "headlineModel": "Galaxy Example Ultra",
+                "firstSeenDate": "2026-01-01", "lastSeenDate": "2026-01-02",
+                "status": "ended_observed", "seeded": True,
+                "periods": [{"firstSeenDate": "2026-01-01",
+                             "lastSeenDate": "2026-01-02"}]},
+            "Verizon:promo9": {
+                "carrier": "Verizon", "promotionId": "promo9",
+                "category": "EIP", "benefitModel": "Galaxy Example Ultra",
+                "headlineModel": "Galaxy Example Ultra",
+                "firstSeenDate": "2026-01-03", "lastSeenDate": "2026-01-03",
+                "status": "ongoing", "seeded": False,
+                "periods": [{"firstSeenDate": "2026-01-03",
+                             "lastSeenDate": "2026-01-03"}]},
+        }}
+        update_observed_history(history, "Verizon", self.records("promo9"),
+                                "2026-01-04")
+        self.assertNotIn("Verizon:promo1", history["entities"])
+        entry = history["entities"]["Verizon:promo9"]
+        self.assertEqual(entry["firstSeenDate"], "2026-01-01")
+        self.assertEqual(entry["periods"], [
+            {"firstSeenDate": "2026-01-01", "lastSeenDate": "2026-01-04"}])
+        self.assertTrue(entry["seeded"])
+        self.assertEqual(entry["previousIds"], ["promo1"])
+
     def test_report_shows_observed_period(self):
         history = empty_history()
         records = self.records("promo1")
