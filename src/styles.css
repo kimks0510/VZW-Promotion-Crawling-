@@ -1455,3 +1455,34 @@ body{
 .cal-tier-table th:nth-child(4){width:16%}
 .cal-tier-table th:nth-child(5){width:20%}
 .cal-tier-table td:first-child{white-space:normal}
+
+/* --- 2026-12-31 live-fix: bar text, tier table, brand split, borders --- */
+.cal-bar{height:22px;font-size:12px;line-height:20px;padding:0 8px;font-weight:750}
+.cal-bar span{overflow:visible;text-overflow:clip}
+.cal-right-panel{width:min(460px,94vw)}
+.cal-tier-table{font-size:11.5px}
+.cal-tier-table th,.cal-tier-table td{padding:6px 3px}
+.cal-tier-table th:nth-child(1){width:42%}
+.cal-tier-table th:nth-child(2){width:12%}
+.cal-tier-table th:nth-child(3){width:16%}
+.cal-tier-table th:nth-child(4){width:14%}
+.cal-tier-table th:nth-child(5){width:16%}
+.cal-tier-table td:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-tier-table td small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Samsung vs Apple rows visually split */
+.cal-row.brand-Samsung .cal-left{background:#eef4ff;box-shadow:inset 4px 0 0 #3182f6}
+.cal-row.brand-Apple .cal-left{background:#f2f2f4;box-shadow:inset 4px 0 0 #191f28}
+.cal-seg{font-weight:800}
+.seg-Samsung{color:#1b64da}.seg-Apple{color:#191f28}
+.cal-row.brand-Samsung .cal-model{color:#123a7a}
+.cal-row.brand-Apple .cal-model{color:#191f28}
+[data-theme="dark"] .cal-row.brand-Samsung .cal-left{background:#16233d}
+[data-theme="dark"] .cal-row.brand-Apple .cal-left{background:#232328}
+/* column borders strong enough to see */
+.cal-left{border-right:2px solid #8b95a1}
+.cal-rowlabel span,.cal-colheads span{border-right:1px solid rgba(0,27,55,.32);height:100%;display:flex;align-items:center}
+.cal-rowlabel .cal-model{flex-direction:column;align-items:flex-start;justify-content:center}
+.cal-rowline{border-bottom:1px solid rgba(0,27,55,.22)}
+.cal-week{border-left:1px solid rgba(0,27,55,.28)}
+.cal-day.mon{border-left:1px solid rgba(0,27,55,.28)}
+.cal-gantt-head,.cal-day-head{border-bottom:2px solid #8b95a1}

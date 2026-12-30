@@ -251,9 +251,21 @@ export function usOffers(deep, catalog, manufacturer, history) {
     // list price - max trade-in appraisal, monthly over 24 months.
     const maxTiv = Math.max(0, ...(entry.tradeIn?.perModelTable || [])
       .filter((t) => /iphone/i.test(t.device)).map((t) => t.maxCredit || 0)) || null;
+    // Samsung.com serves the base-model page for S26+/FE, so their own
+    // list price is unknown; fall back to the carrier-collected retail
+    // for the same model (provenance stated) so 실구매가 still shows.
+    const retailCounts = {};
+    for (const o of offers) if (o.retail != null && o.brand === brand) {
+      retailCounts[o.model] = retailCounts[o.model] || {};
+      retailCounts[o.model][o.retail] = (retailCounts[o.model][o.retail] || 0) + 1;
+    }
+    const carrierRetail = Object.fromEntries(Object.entries(retailCounts).map(([m, counts]) =>
+      [m, +Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0]]));
     const rows = brand === "Samsung"
       ? (entry.models || []).map((m) => ({ model: m.model, credit: m.tradeInCreditUpTo,
-          retail: m.products?.[0]?.listPriceFrom ?? null, note: "삼성닷컴 instant trade-in credit 최대" }))
+          retail: m.products?.[0]?.listPriceFrom ?? carrierRetail[cleanModel(m.model, brand)] ?? null,
+          retailFallback: m.products?.[0]?.listPriceFrom == null && carrierRetail[cleanModel(m.model, brand)] != null,
+          note: "삼성닷컴 instant trade-in credit 최대" }))
       : (entry.products || []).map((pr) => ({ model: pr.model, credit: maxTiv,
           retail: pr.listPriceFrom ?? null, note: "애플닷컴 Trade In 감정가 최대" }));
     for (const row of rows) {
@@ -268,7 +280,7 @@ export function usOffers(deep, catalog, manufacturer, history) {
         first, last, status: entry.stale ? "stale_source" : "ongoing", seeded: false,
         periodText: first && last && first !== last
           ? `${fmtDate(first)} ~ ${fmtDate(last)} (TIV 관측)` : `${entry.observedDate || "미확인"} 단일 관측`,
-        title: row.note, termMonths: 24, currency: "USD", record: null,
+        title: row.note + (row.retailFallback ? " · 출고가는 통신사 수집 기준 (삼성닷컴 페이지가 기본 모델로 대체됨)" : ""), termMonths: 24, currency: "USD", record: null,
       });
     }
   }
@@ -635,6 +647,20 @@ export function OfferDetail({ offer: o, country }) {
   // headed by a one-line Korean summary of what it proves.
   const { rows, summary } = explainOffer(o, country);
   return <div className="cal-offer-detail">
+    <div className="cal-offer-evidence-wrap">
+      <p className="cal-evidence-summary">{summary}</p>
+    <details className="cal-dropdown cal-offer-evidence" open>
+      <summary>크롤링 증거 {observed && <small>· 수집 {observed}</small>}</summary>
+      {sourceUrl && <p><a href={sourceUrl} target="_blank" rel="noreferrer">출처 원본 페이지 ↗</a>
+        {r?.source?.label && <span> {r.source.label}</span>}</p>}
+      {img
+        ? <a href={img} target="_blank" rel="noreferrer">
+            <img src={img} alt="수집 시점 오퍼 상세 캡처" loading="lazy"
+              onError={() => setImgIdx(imgIdx + 1)} /></a>
+        : <p className="cal-evidence-none">캡처 이미지 없음 — 아래 원본 텍스트가 증거</p>}
+      {raw && <pre className="cal-raw-text">{raw.slice(0, 1200)}</pre>}
+    </details>
+    </div>
     <details className="cal-dropdown cal-offer-conditions" open>
       <summary>프로모션 설명</summary>
       {rows.length
@@ -651,20 +677,6 @@ export function OfferDetail({ offer: o, country }) {
               : text}</dd></div>)}</dl>
          : <p>미확인</p>}
     </details>
-    <div className="cal-offer-evidence-wrap">
-      <p className="cal-evidence-summary">{summary}</p>
-    <details className="cal-dropdown cal-offer-evidence" open>
-      <summary>크롤링 증거 {observed && <small>· 수집 {observed}</small>}</summary>
-      {sourceUrl && <p><a href={sourceUrl} target="_blank" rel="noreferrer">출처 원본 페이지 ↗</a>
-        {r?.source?.label && <span> {r.source.label}</span>}</p>}
-      {img
-        ? <a href={img} target="_blank" rel="noreferrer">
-            <img src={img} alt="수집 시점 오퍼 상세 캡처" loading="lazy"
-              onError={() => setImgIdx(imgIdx + 1)} /></a>
-        : <p className="cal-evidence-none">캡처 이미지 없음 — 아래 원본 텍스트가 증거</p>}
-      {raw && <pre className="cal-raw-text">{raw.slice(0, 1200)}</pre>}
-    </details>
-    </div>
   </div>;
 }
 
@@ -848,12 +860,18 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
     const maxCredit = [...ongoing.values()]
       .filter((o) => o.credit != null || o.saveOverTerm != null)
       .sort((a, b) => (b.credit ?? b.saveOverTerm) - (a.credit ?? a.saveOverTerm))[0] || null;
+    // Prepaid/NR channels state upfront prices, not credits: summarize
+    // on that basis instead of 미확인/해당 오퍼 없음.
+    const upfrontOffers = [...ongoing.values()].filter((o) => o.upfront != null);
+    const bestUpfront = upfrontOffers.length
+      ? [...upfrontOffers].sort((a, b) => a.upfront - b.upfront)[0] : null;
+    const freeCount = upfrontOffers.filter((o) => o.upfront === 0).length;
     return {
       account: carriers?.length === 1 ? carriers[0] : "전체 어카운트",
       ongoing: ongoing.size, fresh: fresh.size, ended: ended.size,
       samsungMrc, appleMrc, samsungCredit, appleCredit,
       gap: samsungMrc != null && appleMrc != null ? Math.round((samsungMrc - appleMrc) * 100) / 100 : null,
-      maxCredit,
+      maxCredit, bestUpfront, freeCount,
     };
   }, [allOffers, carriers, today]);
 
@@ -945,10 +963,14 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
             ? `삼성 ${summary.gap > 0 ? "+" : ""}${money(summary.gap, 2, country === "CA" ? "CAD" : "USD")}/mo`
             : summary.samsungCredit != null || summary.appleCredit != null
               ? `삼성 ${summary.samsungCredit != null ? money(summary.samsungCredit, 0) : "—"} · 애플 ${summary.appleCredit != null ? money(summary.appleCredit, 0) : "—"}`
-              : "해당 오퍼 없음"}</strong>
+              : summary.bestUpfront
+                ? `${summary.bestUpfront.model} ${summary.bestUpfront.upfront === 0 ? "무료" : money(summary.bestUpfront.upfront, 2)}`
+                : "해당 오퍼 없음"}</strong>
           <span>{summary.gap != null
             ? <>S26 Ultra {money(summary.samsungMrc, 2, country === "CA" ? "CAD" : "USD")}/mo vs iPhone 18 Pro Max {money(summary.appleMrc, 2, country === "CA" ? "CAD" : "USD")}/mo</>
-            : "이 채널은 MRC 없음 · 크레딧/실구매가 기준"}</span>
+            : summary.bestUpfront
+              ? `일시불 기준${summary.freeCount ? ` · 무료 ${summary.freeCount}건` : ""} · ${summary.bestUpfront.line}`
+              : "이 채널은 MRC 없음 · 크레딧/실구매가 기준"}</span>
         </div>
         <div className="cal-summary-card">
           <small>이번 주 변동 (관측)</small>
@@ -956,9 +978,12 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
           <span>최근 7일 관측 기준 · 관측 시작 전부터 있던 오퍼 제외</span>
         </div>
         <div className="cal-summary-card">
-          <small>최대 크레딧 오퍼</small>
-          <strong>{summary.maxCredit ? money(summary.maxCredit.credit ?? summary.maxCredit.saveOverTerm, 0, summary.maxCredit.currency) : "미확인"}</strong>
-          <span>{summary.maxCredit ? `${summary.maxCredit.model} · ${summary.maxCredit.category} · ${summary.maxCredit.line}${summary.maxCredit.credit == null ? " · 24개월 절감" : ""}` : "크레딧 금액 미확인 (반납형 월액 기준)"}</span>
+          <small>{summary.maxCredit ? "최대 크레딧 오퍼" : "최저 일시불 오퍼"}</small>
+          <strong>{summary.maxCredit ? money(summary.maxCredit.credit ?? summary.maxCredit.saveOverTerm, 0, summary.maxCredit.currency)
+            : summary.bestUpfront ? (summary.bestUpfront.upfront === 0 ? "무료" : money(summary.bestUpfront.upfront, 2)) : "미확인"}</strong>
+          <span>{summary.maxCredit ? `${summary.maxCredit.model} · ${summary.maxCredit.category} · ${summary.maxCredit.line}${summary.maxCredit.credit == null ? " · 24개월 절감" : ""}`
+            : summary.bestUpfront ? `${summary.bestUpfront.model} · ${summary.bestUpfront.category} · ${summary.bestUpfront.line}${summary.freeCount ? ` · 무료 ${summary.freeCount}건` : ""}`
+            : "크레딧 금액 미확인 (반납형 월액 기준)"}</span>
         </div>
         <div className="cal-summary-card">
           <small>진행 중 오퍼</small>
@@ -1006,11 +1031,11 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
                     </div>
                   </div>]
                 : []),
-              <div key={row.key} className="cal-row cal-rowline"
-              style={{ height: Math.max(28, row.lanes * 25 + 7) }}>
+              <div key={row.key} className={`cal-row cal-rowline brand-${row.brand}`}
+              style={{ height: Math.max(32, row.lanes * 29 + 8) }}>
               <div className="cal-left cal-rowlabel">
                 <span className={`cal-act act-${row.carrier.replace(/[^a-z]/gi, "")}`} style={{ width: colW.act }}>{row.carrier}</span>
-                <span style={{ width: colW.seg }}>{row.brand}</span>
+                <span className={`cal-seg seg-${row.brand}`} style={{ width: colW.seg }}>{row.brand}</span>
                 <span className="cal-model" style={{ width: colW.model }} title={`${row.modelGroup.label}${row.retail != null ? ` · 출고가 ${money(row.retail, 0, row.offers[0]?.currency || "USD")}` : " · 출고가 미확인"}`}>{row.model}{row.retail != null && <small className="cal-model-price">{money(row.retail, 0, row.offers[0]?.currency || "USD")}</small>}</span>
                 <span style={{ width: colW.cat }}>{row.category === "T/I" ? "Trade-in" : row.category}</span>
                 <span style={{ width: colW.cond }} title={row.condition}>{row.condition}</span>
@@ -1025,14 +1050,15 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
                     // never into the future. Single-observation markers
                     // stay one day wide (label may overflow, bar does not).
                     const segEnd = Math.min((seg.last ?? today) + DAY, today + DAY);
-                    const width = single ? Math.max(dayW, 190) : Math.max(dayW, x(segEnd) - left);
+                    const label = si === 0 ? barLabel(o) : "↳ 재개";
+                    const width = Math.max(single ? Math.max(dayW, 190) : Math.max(dayW, x(segEnd) - left), Math.min(360, label.length * 7.4 + 22));
                     const lastSeg = si === segs.length - 1;
                     return <button key={`${o.id}-${si}`}
                       className={`cal-bar cat-${o.category.replace("/", "")} ${single ? "single" : ""} ${o.status !== "ongoing" ? "ended" : ""} ${selected?.id === o.id ? "selected" : ""}`}
-                      style={{ left, width, top: 4 + o._lane * 25 }}
+                      style={{ left, width, top: 4 + o._lane * 29 }}
                       title={`${row.carrier} ${row.model} ${o.category}\n${barLabel(o)}\n${o.periodText}${o.tierReasons ? `\n${o.tierReasons}` : ""}${o.previousIds?.length ? `\nID 교체 이력 ${o.previousIds.join(", ")} (기간 상속)` : ""}${o.title ? `\n${o.title}` : ""}`}
                       onClick={() => { setSelected(o); setPlanPanel(null); }}>
-                      <span>{si === 0 ? barLabel(o) : "↳ 재개"}{lastSeg && o.status === "ongoing" && !single ? " ▸" : ""}{lastSeg && o.status !== "ongoing" ? " ■ 종료" : ""}</span>
+                      <span>{label}{lastSeg && o.status === "ongoing" && !single ? " ▸" : ""}{lastSeg && o.status !== "ongoing" ? " ■ 종료" : ""}</span>
                     </button>;
                   });
                 })}
