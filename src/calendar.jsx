@@ -788,7 +788,6 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
       <div className="cal-row-count"><strong>{rows.length}</strong> ROWS · 오퍼 {filtered.length}건</div>
       <div className="cal-legend">
         {CATEGORIES.map((c) => <span key={c}><i className={`cal-swatch cat-${c.replace("/", "")}`} />{c}</span>)}
-        <p>바 = 관측 기간 · MRC = 요금제+기기 (High 기준)</p>
       </div>
       </>}
     </aside>
@@ -844,7 +843,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
               style={{ width: 7 * DAY_W }}>W{isoWeek(w)}<small>{fmtDate(w).slice(5)}</small></div>)}
           </div>
           <div className="cal-day-head cal-rowline">
-            <div className="cal-left cal-axis-label">위 주차 · 아래 일자 (바 길이 = 관측 기간)</div>
+            <div className="cal-left cal-axis-label" />
             {Array.from({ length: totalDays }, (_, i) => {
               const t = start + i * DAY;
               const dow = new Date(t).getUTCDay();
@@ -863,7 +862,6 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
                 ? [<div key={`group-${row.group.label}`} className="cal-group-head cal-rowline">
                     <div className="cal-left cal-group-label">
                       <span className="cal-group-pill">{row.group.label}</span>
-                      <small>{rows.filter((r) => r.group.label === row.group.label).length}행 · 삼성·애플 가격순</small>
                     </div>
                   </div>]
                 : []),
