@@ -569,12 +569,18 @@
     "retail": 1799.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 15.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 15.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 1439.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -586,12 +592,18 @@
     "retail": 1335.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 5.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 5.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 1215.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -603,12 +615,18 @@
     "retail": 1230.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 0.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 0.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 1230.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -620,12 +638,18 @@
     "retail": 1465.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 0.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 0.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 1465.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -637,12 +661,18 @@
     "retail": 1799.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 33.63,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 33.63,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 992.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -654,12 +684,18 @@
     "retail": 1695.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 0.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 0.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 1695.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -671,12 +707,18 @@
     "retail": 2480.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 24.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 24.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 1904.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -688,12 +730,18 @@
     "retail": 1755.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 0.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 0.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 1755.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -705,12 +753,18 @@
     "retail": 2925.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 40.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 40.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 1965.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -722,12 +776,18 @@
     "retail": 2105.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 0.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 0.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 2105.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -739,12 +799,18 @@
     "retail": 1953.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 37.46,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 37.46,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 1054.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -756,12 +822,18 @@
     "retail": 2900.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 55.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 55.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 1580.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -773,12 +845,18 @@
     "retail": 3265.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 75.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 75.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 1465.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -790,12 +868,18 @@
     "retail": 1875.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 24.96,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 24.96,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 1276.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -807,12 +891,18 @@
     "retail": 1644.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 10.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 10.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 1404.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -829,7 +919,13 @@
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 42.79,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": null,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -841,12 +937,18 @@
     "retail": 1181.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 38.79,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 38.79,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 250.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -858,12 +960,18 @@
     "retail": 3005.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 50.63,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 50.63,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 1790.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -875,12 +983,18 @@
     "retail": 1770.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 15.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 15.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 1410.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -892,12 +1006,18 @@
     "retail": 1740.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 3.33,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 3.33,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 1660.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -909,12 +1029,18 @@
     "retail": 1285.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 5.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 5.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 1165.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -926,12 +1052,18 @@
     "retail": 459.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 12.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 12.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 171.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -943,12 +1075,18 @@
     "retail": 649.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 22.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 22.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 121.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -960,12 +1098,18 @@
     "retail": 609.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 11.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 11.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 345.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -982,7 +1126,13 @@
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 42.88,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": null,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -999,7 +1149,13 @@
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 25.38,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": null,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -1011,12 +1167,18 @@
     "retail": 1009.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 19.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 19.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 553.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -1028,12 +1190,18 @@
     "retail": 849.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 13.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 13.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 537.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -1045,12 +1213,18 @@
     "retail": 339.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 10.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 10.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 99.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -1062,12 +1236,18 @@
     "retail": 1229.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 25.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 25.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 629.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    },
@@ -1079,12 +1259,18 @@
     "retail": 899.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 19.0,
      "termMonths": 24,
      "buyout": null
     },
     "keepMonthly": null,
-    "promoDiscount": 19.0,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 443.0,
+    "promoDiscount": null,
     "planCondition": null,
     "flags": []
    }
@@ -1112,6 +1298,7 @@
     "promotions",
     "redirectionUrl"
    ],
+   "promotionsSample": "[{\"amount\": 1439, \"icon\": \"Deals\", \"label\": \"Save up to $1,439 upfront with Bring-It-Back on select plans${LEGAL.catalogue-savings-ribbon-with-bib}\"}, {\"icon\": \"Gift\", \"label\": \"Get 3 months of Apple Music free.${LEGAL.apple-music}\"}]",
    "priceLeavesSample": {
     "msrp": 1799.0,
     "financing.installment.amount": 0.0,
@@ -2918,7 +3105,7 @@
    "site": "AppleCA",
    "url": "https://www.apple.com/ca/shop/trade-in",
    "status": 200,
-   "bytes": 350711
+   "bytes": 350687
   }
  ],
  "manufacturers": {
