@@ -5397,7 +5397,7 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": null,
+     "credit": 720.0,
      "monthly": null
     },
     {
@@ -5554,8 +5554,8 @@
      "planName": "Unlimited Plus",
      "planMonthly": 80,
      "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "creditTotal": 720.0,
+     "monthlyCredit": 20.0,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -6620,7 +6620,7 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": null,
+     "credit": 840.0,
      "monthly": null
     },
     {
@@ -6798,8 +6798,8 @@
      "planName": "Unlimited Plus",
      "planMonthly": 80,
      "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "creditTotal": 840.0,
+     "monthlyCredit": 23.33,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -18219,7 +18219,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -27978,7 +27978,7 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       550.0,
+       600.0,
        null,
        null
       ],
@@ -30727,7 +30727,7 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       550.0,
+       600.0,
        null,
        null
       ],

@@ -5266,6 +5266,7 @@
      "iPhone 18 Pro"
     ],
     "lineActions": [
+     "NEW_NON_PORT",
      "UPG"
     ],
     "headlineCredits": [
@@ -5725,7 +5726,8 @@
      "razr ultra - 2025"
     ],
     "lineActions": [
-     "UNKNOWN"
+     "NEW_NON_PORT",
+     "UPG"
     ],
     "headlineCredits": [
      1320.12

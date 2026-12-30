@@ -552,59 +552,1845 @@
     "planMonthlyFrom": 90.0
    }
   ],
+  "observedDate": "2026-12-30",
   "source": {
    "type": "public_page",
    "url": "https://www.bell.ca/Accessibility_services/Mobile_handsets"
   }
  },
+ "telus": {
+  "stale": true,
+  "cards": [],
+  "observedDate": null,
+  "diagnostics": {
+   "hasNextData": true,
+   "keyPaths": [
+    ".props.pageProps.filterGroups[1].filters[2]",
+    ".props.pageProps.filterGroups[4].filters[2]",
+    ".props.pageProps.initialState.legal.legalConditions.when-device-price-is-with-bib",
+    ".props.pageProps.initialState.legal.legalConditions.catalogue-savings-ribbon-with-bib",
+    ".props.pageProps.initialState.app.translations",
+    ".props.pageProps.initialState.products.all[0].variants[0].price",
+    ".props.pageProps.initialState.products.all[0].variants[0].price.promotionalDiscount",
+    ".props.pageProps.initialState.products.all[0].variants[0].promotions[0]",
+    ".props.pageProps.initialState.products.all[1].variants[0].price",
+    ".props.pageProps.initialState.products.all[1].variants[0].price.promotionalDiscount",
+    ".props.pageProps.initialState.products.all[1].variants[0].promotions[0]",
+    ".props.pageProps.initialState.products.all[2].variants[0].price",
+    ".props.pageProps.initialState.products.all[2].variants[0].price.promotionalDiscount",
+    ".props.pageProps.initialState.products.all[2].variants[0].promotions[0]",
+    ".props.pageProps.initialState.products.all[3].variants[0].price",
+    ".props.pageProps.initialState.products.all[3].variants[0].price.promotionalDiscount",
+    ".props.pageProps.initialState.products.all[3].variants[0].promotions[0]",
+    ".props.pageProps.initialState.products.all[4].variants[0].price",
+    ".props.pageProps.initialState.products.all[4].variants[0].price.promotionalDiscount",
+    ".props.pageProps.initialState.products.all[4].variants[0].promotions[0]"
+   ]
+  },
+  "source": {
+   "type": "public_page",
+   "urls": [
+    "https://www.telus.com/en/mobility/devices/category/phones",
+    "https://www.telus.com/en/mobility/phones"
+   ]
+  }
+ },
+ "rogers": {
+  "stale": false,
+  "cards": [
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPhone 17",
+    "memory": "256GB",
+    "manufacturer": "Apple",
+    "retail": 1335.84,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 4.99,
+     "termMonths": 24,
+     "credit": 816.0,
+     "buyout": 816.0
+    },
+    "monthlyStrikePrice": 21.66,
+    "recurringCreditMonthly": 16.67,
+    "totalRecurringCredit": 400.08,
+    "financingAmount": 519.84,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPhone 18 Pro",
+    "memory": "256GB",
+    "manufacturer": "Apple",
+    "retail": 1799.28,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 33.6,
+     "termMonths": 24,
+     "credit": 993.0,
+     "buyout": 993.0
+    },
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 806.28,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "UPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Google Pixel 11",
+    "memory": "256GB",
+    "manufacturer": "Google",
+    "retail": 1462.32,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 0.0,
+     "termMonths": 24,
+     "credit": 480.0,
+     "buyout": 480.0
+    },
+    "monthlyStrikePrice": 40.93,
+    "recurringCreditMonthly": 40.93,
+    "totalRecurringCredit": 982.32,
+    "financingAmount": 982.32,
+    "tierCode": "EDGEFIN2TAB",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Google Pixel 11 Pro",
+    "memory": "256GB",
+    "manufacturer": "Google",
+    "retail": 1754.88,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 0.0,
+     "termMonths": 24,
+     "credit": 360.0,
+     "buyout": 360.0
+    },
+    "monthlyStrikePrice": 58.12,
+    "recurringCreditMonthly": 58.12,
+    "totalRecurringCredit": 1394.88,
+    "financingAmount": 1394.88,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy S26 FE",
+    "memory": "128GB",
+    "manufacturer": "Samsung",
+    "retail": 1228.32,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 0.0,
+     "termMonths": 24,
+     "credit": 360.0,
+     "buyout": 360.0
+    },
+    "monthlyStrikePrice": 36.18,
+    "recurringCreditMonthly": 36.18,
+    "totalRecurringCredit": 868.32,
+    "financingAmount": 868.32,
+    "tierCode": "EDGEFIN2TAB",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy S26",
+    "memory": "256GB",
+    "manufacturer": "Samsung",
+    "retail": 1511.28,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 0.0,
+     "termMonths": 24,
+     "credit": 480.0,
+     "buyout": 480.0
+    },
+    "monthlyStrikePrice": 42.97,
+    "recurringCreditMonthly": 42.97,
+    "totalRecurringCredit": 1031.28,
+    "financingAmount": 1031.28,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Google Pixel 11 Pro XL",
+    "memory": "256GB",
+    "manufacturer": "Google",
+    "retail": 2106.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 0.0,
+     "termMonths": 24,
+     "credit": 600.0,
+     "buyout": 600.0
+    },
+    "monthlyStrikePrice": 62.75,
+    "recurringCreditMonthly": 62.75,
+    "totalRecurringCredit": 1506.0,
+    "financingAmount": 1506.0,
+    "tierCode": "RFIN3_ULTI",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPhone 18 Pro Max",
+    "memory": "256GB",
+    "manufacturer": "Apple",
+    "retail": 1953.6,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 37.45,
+     "termMonths": 24,
+     "credit": 1055.0,
+     "buyout": 1055.0
+    },
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 898.6,
+    "tierCode": "RFIN3_ULTI",
+    "priceTier": "UPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPhone Air",
+    "memory": "256GB",
+    "manufacturer": "Apple",
+    "retail": 1644.72,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 5.0,
+     "termMonths": 24,
+     "credit": 456.0,
+     "buyout": 456.0
+    },
+    "monthlyStrikePrice": 49.53,
+    "recurringCreditMonthly": 44.53,
+    "totalRecurringCredit": 1068.72,
+    "financingAmount": 1188.72,
+    "tierCode": "RFIN3_ULTI",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy Z Flip8",
+    "memory": "256GB",
+    "manufacturer": "Samsung",
+    "retail": 1873.92,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 15.0,
+     "termMonths": 24,
+     "credit": 840.0,
+     "buyout": 840.0
+    },
+    "monthlyStrikePrice": 43.08,
+    "recurringCreditMonthly": 28.08,
+    "totalRecurringCredit": 673.92,
+    "financingAmount": 1033.92,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Apple iPhone 18 Pro & Accessories",
+    "memory": "256GB",
+    "manufacturer": "Apple",
+    "retail": 2279.28,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 53.6,
+     "termMonths": 24,
+     "credit": 993.0,
+     "buyout": 993.0
+    },
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 1286.28,
+    "tierCode": "RFIN3_ULTI",
+    "priceTier": "UPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Apple iPhone 18 Pro Max & Accessories",
+    "memory": "256GB",
+    "manufacturer": "Apple",
+    "retail": 2433.6,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 57.45,
+     "termMonths": 24,
+     "credit": 1055.0,
+     "buyout": 1055.0
+    },
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 1378.6,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "UPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPhone 17 Pro Max & AirPods Pro (3rd Gen)",
+    "memory": "256GB",
+    "manufacturer": "Apple",
+    "retail": 2199.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 31.67,
+     "termMonths": 24,
+     "credit": 815.0,
+     "buyout": 815.0
+    },
+    "monthlyStrikePrice": 57.67,
+    "recurringCreditMonthly": 26.0,
+    "totalRecurringCredit": 624.0,
+    "financingAmount": 1384.0,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy S26 Ultra",
+    "memory": "256GB",
+    "manufacturer": "Samsung",
+    "retail": 2297.04,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 25.0,
+     "termMonths": 24,
+     "credit": 960.0,
+     "buyout": 960.0
+    },
+    "monthlyStrikePrice": 55.71,
+    "recurringCreditMonthly": 30.71,
+    "totalRecurringCredit": 737.04,
+    "financingAmount": 1337.04,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Apple Watch SE 3",
+    "memory": "40mm",
+    "manufacturer": "Apple",
+    "retail": 422.94,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 10.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 17.63,
+    "recurringCreditMonthly": 7.63,
+    "totalRecurringCredit": 183.12,
+    "financingAmount": 422.94,
+    "tierCode": "EDGEFIN2TAB",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy S26 Ultra & Accessories",
+    "memory": "256GB",
+    "manufacturer": "Samsung",
+    "retail": 2687.04,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 41.25,
+     "termMonths": 24,
+     "credit": 960.0,
+     "buyout": 960.0
+    },
+    "monthlyStrikePrice": 71.96,
+    "recurringCreditMonthly": 30.71,
+    "totalRecurringCredit": 737.04,
+    "financingAmount": 1727.04,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy S26 & Accessories",
+    "memory": "256GB",
+    "manufacturer": "Samsung",
+    "retail": 1841.28,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 13.75,
+     "termMonths": 24,
+     "credit": 480.0,
+     "buyout": 480.0
+    },
+    "monthlyStrikePrice": 56.72,
+    "recurringCreditMonthly": 42.97,
+    "totalRecurringCredit": 1031.28,
+    "financingAmount": 1361.28,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy Watch9",
+    "memory": "40mm",
+    "manufacturer": "Samsung",
+    "retail": 599.99,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 25.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 599.99,
+    "tierCode": "DATAONLY_R",
+    "priceTier": "FINANCING",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Google Pixel 11 Pro Fold",
+    "memory": "256GB",
+    "manufacturer": "Google",
+    "retail": 2924.88,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 40.0,
+     "termMonths": 24,
+     "credit": 360.0,
+     "buyout": 360.0
+    },
+    "monthlyStrikePrice": 106.87,
+    "recurringCreditMonthly": 66.87,
+    "totalRecurringCredit": 1604.88,
+    "financingAmount": 2564.88,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPhone Duo",
+    "memory": "256GB",
+    "manufacturer": "Apple",
+    "retail": 3084.48,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 77.02,
+     "termMonths": 24,
+     "credit": 1236.0,
+     "buyout": 1236.0
+    },
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 1848.48,
+    "tierCode": "RFIN3_ULTI",
+    "priceTier": "UPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Apple iPhone Duo & Accessories",
+    "memory": "256GB",
+    "manufacturer": "Apple",
+    "retail": 3663.48,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 101.15,
+     "termMonths": 24,
+     "credit": 1236.0,
+     "buyout": 1236.0
+    },
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 2427.48,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "UPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Apple Watch Series 12",
+    "memory": "42mm",
+    "manufacturer": "Apple",
+    "retail": 719.52,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 29.98,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 719.52,
+    "tierCode": "EDGEFIN2TAB",
+    "priceTier": "FINANCING",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Apple Watch Ultra 4",
+    "memory": "49mm",
+    "manufacturer": "Apple",
+    "retail": 1106.64,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 46.11,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 1106.64,
+    "tierCode": "DATAONLY_R",
+    "priceTier": "FINANCING",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy Z Fold8 & Accessories",
+    "memory": "256GB",
+    "manufacturer": "Samsung",
+    "retail": 3215.28,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 58.08,
+     "termMonths": 24,
+     "credit": 1320.0,
+     "buyout": 1320.0
+    },
+    "monthlyStrikePrice": 78.97,
+    "recurringCreditMonthly": 20.89,
+    "totalRecurringCredit": 501.36,
+    "financingAmount": 1895.28,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Apple iPhone 17 & Beats Solo 4",
+    "memory": "256GB",
+    "manufacturer": "Apple",
+    "retail": 1614.84,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 16.62,
+     "termMonths": 24,
+     "credit": 816.0,
+     "buyout": 816.0
+    },
+    "monthlyStrikePrice": 33.29,
+    "recurringCreditMonthly": 16.67,
+    "totalRecurringCredit": 400.08,
+    "financingAmount": 798.84,
+    "tierCode": "RFIN3_ULTI",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPhone 16",
+    "memory": "128GB",
+    "manufacturer": "Apple",
+    "retail": 1181.52,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 5.0,
+     "termMonths": 24,
+     "credit": 720.0,
+     "buyout": 720.0
+    },
+    "monthlyStrikePrice": 19.23,
+    "recurringCreditMonthly": 14.23,
+    "totalRecurringCredit": 341.52,
+    "financingAmount": 461.52,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy Z Fold8 Ultra",
+    "memory": "256GB",
+    "manufacturer": "Samsung",
+    "retail": 3264.24,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 65.0,
+     "termMonths": 24,
+     "credit": 1140.0,
+     "buyout": 1140.0
+    },
+    "monthlyStrikePrice": 88.51,
+    "recurringCreditMonthly": 23.51,
+    "totalRecurringCredit": 564.24,
+    "financingAmount": 2124.24,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy Z Fold8",
+    "memory": "256GB",
+    "manufacturer": "Samsung",
+    "retail": 2901.36,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 45.0,
+     "termMonths": 24,
+     "credit": 1320.0,
+     "buyout": 1320.0
+    },
+    "monthlyStrikePrice": 65.89,
+    "recurringCreditMonthly": 20.89,
+    "totalRecurringCredit": 501.36,
+    "financingAmount": 1581.36,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "motorola razr fold",
+    "memory": "512GB",
+    "manufacturer": "Motorola",
+    "retail": 2895.12,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 69.0,
+     "termMonths": 24,
+     "credit": 480.0,
+     "buyout": 480.0
+    },
+    "monthlyStrikePrice": 100.63,
+    "recurringCreditMonthly": 31.63,
+    "totalRecurringCredit": 759.12,
+    "financingAmount": 2415.12,
+    "tierCode": "EDGEFIN2TAB",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy S26",
+    "memory": "256GB",
+    "manufacturer": "Samsung",
+    "retail": 1435.68,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 53.33,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 59.82,
+    "recurringCreditMonthly": 6.49,
+    "totalRecurringCredit": 155.76,
+    "financingAmount": 1435.68,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy S26 Ultra",
+    "memory": "256GB",
+    "manufacturer": "Samsung",
+    "retail": 2182.08,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 80.42,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 90.92,
+    "recurringCreditMonthly": 10.5,
+    "totalRecurringCredit": 252.0,
+    "financingAmount": 2182.08,
+    "tierCode": "EDGEFIN2TAB",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy S24",
+    "memory": "128GB",
+    "manufacturer": "Samsung",
+    "retail": 1044.99,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 0.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 43.55,
+    "recurringCreditMonthly": 43.55,
+    "totalRecurringCredit": 1045.2,
+    "financingAmount": 1045.2,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPhone 15 Pro",
+    "memory": "128GB",
+    "manufacturer": "Apple",
+    "retail": 1237.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 10.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 51.55,
+    "recurringCreditMonthly": 41.55,
+    "totalRecurringCredit": 997.2,
+    "financingAmount": 1237.0,
+    "tierCode": "EDGEFIN2TAB",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPhone 17",
+    "memory": "256GB",
+    "manufacturer": "Apple",
+    "retail": 1102.95,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 15.0,
+     "termMonths": 24,
+     "credit": 360.0,
+     "buyout": 360.0
+    },
+    "monthlyStrikePrice": 30.96,
+    "recurringCreditMonthly": 15.96,
+    "totalRecurringCredit": 383.04,
+    "financingAmount": 742.95,
+    "tierCode": "RFIN3_ULTI",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy S24 Ultra",
+    "memory": "256GB",
+    "manufacturer": "Samsung",
+    "retail": 1709.99,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 10.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 71.25,
+    "recurringCreditMonthly": 61.25,
+    "totalRecurringCredit": 1470.0,
+    "financingAmount": 1709.99,
+    "tierCode": "EDGEFIN2TAB",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy S25",
+    "memory": "128GB",
+    "manufacturer": "Samsung",
+    "retail": 1115.06,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 15.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 46.47,
+    "recurringCreditMonthly": 31.47,
+    "totalRecurringCredit": 755.28,
+    "financingAmount": 1115.06,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPhone 17e",
+    "memory": "256GB",
+    "manufacturer": "Apple",
+    "retail": 1026.96,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 42.79,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 1026.96,
+    "tierCode": "RFIN3LOW",
+    "priceTier": "FINANCING",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Google Pixel Watch 5",
+    "memory": "41mm",
+    "manufacturer": "Google",
+    "retail": 679.99,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 28.34,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 679.99,
+    "tierCode": "DATAONLY_R",
+    "priceTier": "FINANCING",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Google Pixel Watch 4 45mm",
+    "memory": "45mm",
+    "manufacturer": "Google",
+    "retail": 679.99,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 28.34,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 679.99,
+    "tierCode": "DATAONLY_R",
+    "priceTier": "FINANCING",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "moto g - 2026",
+    "memory": "128GB",
+    "manufacturer": "Motorola",
+    "retail": 469.7,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 0.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 19.58,
+    "recurringCreditMonthly": 19.58,
+    "totalRecurringCredit": 469.92,
+    "financingAmount": 469.92,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "motorola edge - 2026",
+    "memory": "128GB",
+    "manufacturer": "motorola",
+    "retail": 1054.3,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 0.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 43.93,
+    "recurringCreditMonthly": 43.93,
+    "totalRecurringCredit": 1054.32,
+    "financingAmount": 1054.32,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Motorola moto g play - 2024",
+    "memory": "64GB",
+    "manufacturer": "Motorola",
+    "retail": 205.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 6.25,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 8.55,
+    "recurringCreditMonthly": 2.3,
+    "totalRecurringCredit": 55.2,
+    "financingAmount": 205.0,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "motorola razr 2025",
+    "memory": "256GB",
+    "manufacturer": "Motorola",
+    "retail": 1131.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 0.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 47.13,
+    "recurringCreditMonthly": 47.13,
+    "totalRecurringCredit": 1131.12,
+    "financingAmount": 1131.12,
+    "tierCode": "RFIN3_ULTI",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "motorola razr+ 2024",
+    "memory": "256GB",
+    "manufacturer": "Motorola",
+    "retail": 1560.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 27.5,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 65.0,
+    "recurringCreditMonthly": 37.5,
+    "totalRecurringCredit": 900.0,
+    "financingAmount": 1560.0,
+    "tierCode": "RFIN3_ULTI",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy Watch Ultra2",
+    "memory": "47mm",
+    "manufacturer": "Samsung",
+    "retail": 949.99,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 39.59,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 949.99,
+    "tierCode": "DATAONLY_R",
+    "priceTier": "FINANCING",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Sonim XP Pro",
+    "memory": "256GB",
+    "manufacturer": "Sonim",
+    "retail": 850.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 35.42,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 850.0,
+    "tierCode": "EDGEFIN2TAB",
+    "priceTier": "FINANCING",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "TCL K70 NXTPAPER",
+    "memory": "128GB",
+    "manufacturer": "TCL",
+    "retail": 351.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 12.92,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 14.63,
+    "recurringCreditMonthly": 1.71,
+    "totalRecurringCredit": 41.04,
+    "financingAmount": 351.0,
+    "tierCode": "RFIN3_ULTI",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Nubia Cymbal 2",
+    "memory": "8GB",
+    "manufacturer": "Nubia",
+    "retail": 80.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 3.34,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 80.0,
+    "tierCode": "RFIN3LOW",
+    "priceTier": "FINANCING",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "TCL K12",
+    "memory": "64GB",
+    "manufacturer": "TCL",
+    "retail": 145.6,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 6.07,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 145.6,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "FINANCING",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "TCL Flip",
+    "memory": "8GB",
+    "manufacturer": "TCL",
+    "retail": 111.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 4.13,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 4.63,
+    "recurringCreditMonthly": 0.5,
+    "totalRecurringCredit": 12.0,
+    "financingAmount": 111.0,
+    "tierCode": "TALKTEXTFIN",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPhone 15 Pro Max",
+    "memory": "256GB",
+    "manufacturer": "Apple",
+    "retail": 1523.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 10.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 63.46,
+    "recurringCreditMonthly": 53.46,
+    "totalRecurringCredit": 1283.04,
+    "financingAmount": 1523.0,
+    "tierCode": "EDGEFIN2TAB",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPhone 17 Pro Max",
+    "memory": "256GB",
+    "manufacturer": "Apple",
+    "retail": 1666.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 45.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 69.42,
+    "recurringCreditMonthly": 24.42,
+    "totalRecurringCredit": 586.08,
+    "financingAmount": 1666.0,
+    "tierCode": "RFIN3_ULTI",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPhone 17 Pro",
+    "memory": "256GB",
+    "manufacturer": "Apple",
+    "retail": 1523.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 40.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 63.46,
+    "recurringCreditMonthly": 23.46,
+    "totalRecurringCredit": 563.04,
+    "financingAmount": 1523.0,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPhone 15",
+    "memory": "128GB",
+    "manufacturer": "Apple",
+    "retail": 809.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 5.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 33.71,
+    "recurringCreditMonthly": 28.71,
+    "totalRecurringCredit": 689.04,
+    "financingAmount": 809.0,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Google Pixel 10",
+    "memory": "128GB",
+    "manufacturer": "Google",
+    "retail": 990.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 10.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 41.25,
+    "recurringCreditMonthly": 31.25,
+    "totalRecurringCredit": 750.0,
+    "financingAmount": 990.0,
+    "tierCode": "RFIN3_ULTI",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPhone 15 Plus",
+    "memory": "128GB",
+    "manufacturer": "Apple",
+    "retail": 1094.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 7.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 45.59,
+    "recurringCreditMonthly": 38.59,
+    "totalRecurringCredit": 926.16,
+    "financingAmount": 1094.0,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPhone Air",
+    "memory": "256GB",
+    "manufacturer": "Apple",
+    "retail": 1380.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 29.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 57.5,
+    "recurringCreditMonthly": 28.5,
+    "totalRecurringCredit": 684.0,
+    "financingAmount": 1380.0,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Google Pixel 9",
+    "memory": "128GB",
+    "manufacturer": "Google",
+    "retail": 990.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 0.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 41.25,
+    "recurringCreditMonthly": 41.25,
+    "totalRecurringCredit": 990.0,
+    "financingAmount": 990.0,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPhone 16",
+    "memory": "128GB",
+    "manufacturer": "Apple",
+    "retail": 951.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 10.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 39.63,
+    "recurringCreditMonthly": 29.63,
+    "totalRecurringCredit": 711.12,
+    "financingAmount": 951.0,
+    "tierCode": "EDGEFIN2TAB",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPhone 16 Plus",
+    "memory": "128GB",
+    "manufacturer": "Apple",
+    "retail": 1094.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 15.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 45.59,
+    "recurringCreditMonthly": 30.59,
+    "totalRecurringCredit": 734.16,
+    "financingAmount": 1094.0,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPhone 16 Pro Max",
+    "memory": "256GB",
+    "manufacturer": "Apple",
+    "retail": 1523.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 20.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 63.46,
+    "recurringCreditMonthly": 43.46,
+    "totalRecurringCredit": 1043.04,
+    "financingAmount": 1523.0,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy S24 FE",
+    "memory": "128GB",
+    "manufacturer": "Samsung",
+    "retail": 854.99,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 5.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 35.63,
+    "recurringCreditMonthly": 30.63,
+    "totalRecurringCredit": 735.12,
+    "financingAmount": 854.99,
+    "tierCode": "RFIN3_ULTI",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy S24+",
+    "memory": "256GB",
+    "manufacturer": "Samsung",
+    "retail": 1329.99,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 10.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 55.42,
+    "recurringCreditMonthly": 45.42,
+    "totalRecurringCredit": 1090.08,
+    "financingAmount": 1329.99,
+    "tierCode": "EDGEFIN2TAB",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPad A16",
+    "memory": "128GB",
+    "manufacturer": "Apple",
+    "retail": 848.88,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 35.37,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 848.88,
+    "tierCode": "DATAONLY_R",
+    "priceTier": "FINANCING",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPad Air 11-in. (M4)",
+    "memory": "128GB",
+    "manufacturer": "Apple",
+    "retail": 1198.8,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 49.95,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 1198.8,
+    "tierCode": "DATAONLY_R",
+    "priceTier": "FINANCING",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPad Air 13-in. (M4)",
+    "memory": "128GB",
+    "manufacturer": "Apple",
+    "retail": 1499.04,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 62.46,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 1499.04,
+    "tierCode": "DATAONLY_R",
+    "priceTier": "FINANCING",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPad Pro 11-in. (M5)",
+    "memory": "256GB",
+    "manufacturer": "Apple",
+    "retail": 1979.52,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 82.48,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 1979.52,
+    "tierCode": "DATAONLY_R",
+    "priceTier": "FINANCING",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPad Pro 13-in. (M5)",
+    "memory": "256GB",
+    "manufacturer": "Apple",
+    "retail": 2379.12,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 99.13,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 2379.12,
+    "tierCode": "DATAONLY_R",
+    "priceTier": "FINANCING",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy S25 Ultra",
+    "memory": "256GB",
+    "manufacturer": "Samsung",
+    "retail": 1784.66,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 25.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 74.37,
+    "recurringCreditMonthly": 49.37,
+    "totalRecurringCredit": 1184.88,
+    "financingAmount": 1784.66,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy S25 Edge",
+    "memory": "256GB",
+    "manufacturer": "Samsung",
+    "retail": 1928.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 30.97,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 80.34,
+    "recurringCreditMonthly": 49.37,
+    "totalRecurringCredit": 1184.88,
+    "financingAmount": 1928.0,
+    "tierCode": "EDGEFIN2TAB",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy S25 FE",
+    "memory": "128GB",
+    "manufacturer": "Samsung",
+    "retail": 855.59,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 10.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 35.65,
+    "recurringCreditMonthly": 25.65,
+    "totalRecurringCredit": 615.6,
+    "financingAmount": 855.59,
+    "tierCode": "EDGEFIN2TAB",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPhone 16e",
+    "memory": "128GB",
+    "manufacturer": "Apple",
+    "retail": 856.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 20.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 35.67,
+    "recurringCreditMonthly": 15.67,
+    "totalRecurringCredit": 376.08,
+    "financingAmount": 856.0,
+    "tierCode": "RFIN3_ULTI",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "iPhone 16 Pro",
+    "memory": "128GB",
+    "manufacturer": "Apple",
+    "retail": 1237.0,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 15.0,
+     "termMonths": 24,
+     "credit": null,
+     "buyout": null
+    },
+    "monthlyStrikePrice": 51.55,
+    "recurringCreditMonthly": 36.55,
+    "totalRecurringCredit": 877.2,
+    "financingAmount": 1237.0,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWARE",
+    "planCondition": null
+   }
+  ],
+  "observedDate": "2026-12-30",
+  "probeOnly": false,
+  "diagnostics": {
+   "apiDevices": 77,
+   "headlineOnly": true
+  },
+  "source": {
+   "type": "public_api",
+   "url": "https://www.rogers.com/api/catalogds/v1/local/devices/search?activityType=NAC",
+   "province": "ON"
+  }
+ },
  "probes": [
+  {
+   "site": "Telus",
+   "url": "https://www.telus.com/en/mobility/devices/category/phones",
+   "status": 200,
+   "bytes": 586242,
+   "hasNextData": true
+  },
   {
    "site": "Telus",
    "url": "https://www.telus.com/en/mobility/phones",
    "status": 200,
-   "bytes": 586242,
-   "hasNextData": true,
-   "hasJsonLd": false,
-   "priceSnippets": [
-    "$19.99",
-    "$12.99",
-    "$24.67",
-    "$24.67",
-    "$19.99"
-   ]
+   "bytes": 586243,
+   "hasNextData": true
   },
   {
    "site": "Rogers",
-   "url": "https://www.rogers.com/phones",
+   "url": "https://www.rogers.com/api/catalogds/v1/local/devices/search?activityType=NAC",
    "status": 200,
-   "bytes": 31187,
-   "hasNextData": false,
-   "hasJsonLd": false,
-   "priceSnippets": []
-  },
-  {
-   "site": "SamsungCA",
-   "url": "https://www.samsung.com/ca/smartphones/galaxy-s26-ultra/buy/",
-   "status": 200,
-   "bytes": 1269410,
-   "hasNextData": false,
-   "hasJsonLd": true,
-   "priceSnippets": [
-    "$2049.99",
-    "$2,049.99",
-    "$2049.99",
-    "$2,049.99",
-    "$2049.99"
-   ]
+   "bytes": 123761,
+   "apiDevices": 77,
+   "headlineOnly": true
   },
   {
    "site": "AppleCA",
    "url": "https://www.apple.com/ca/shop/trade-in",
    "status": 200,
-   "bytes": 350712,
-   "hasNextData": false,
-   "hasJsonLd": true,
-   "priceSnippets": []
+   "bytes": 350695
   }
  ],
  "manufacturers": {
@@ -613,6 +2399,7 @@
    "country": "CA",
    "currency": "CAD",
    "stale": false,
+   "observedDate": "2026-12-30",
    "tradeIn": {
     "perModelTable": [
      {
@@ -700,13 +2487,464 @@
   },
   "SamsungCA": {
    "channel": "manufacturer",
+   "brand": "Samsung",
    "country": "CA",
    "currency": "CAD",
-   "probeOnly": true,
-   "stale": true,
+   "observedDate": "2026-12-30",
+   "stale": false,
+   "models": [
+    {
+     "model": "Galaxy S26 Ultra",
+     "products": [
+      {
+       "model": "Galaxy S26 Ultra 256 GB｜12 GB Pink Gold",
+       "listPriceFrom": 2049.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy S26 Ultra 256 GB｜12 GB Silver Shadow",
+       "listPriceFrom": 2049.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy S26 Ultra 256 GB｜12 GB Cobalt Violet",
+       "listPriceFrom": 2049.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy S26 Ultra 256 GB｜12 GB Black",
+       "listPriceFrom": 2049.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy S26 Ultra 256 GB｜12 GB Sky Blue",
+       "listPriceFrom": 2049.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy S26 Ultra 512 GB｜12 GB Pink Gold",
+       "listPriceFrom": 2329.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy S26 Ultra 512 GB｜12 GB Silver Shadow",
+       "listPriceFrom": 2329.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy S26 Ultra 512 GB｜12 GB Cobalt Violet",
+       "listPriceFrom": 2329.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy S26 Ultra 512 GB｜12 GB Black",
+       "listPriceFrom": 2329.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy S26 Ultra 512 GB｜12 GB Sky Blue",
+       "listPriceFrom": 2329.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy S26 Ultra 1 TB｜16 GB Black",
+       "listPriceFrom": 2849.99,
+       "listPriceTo": null
+      }
+     ],
+     "tradeInCreditUpTo": 1153,
+     "noTradeInDiscountUpTo": null,
+     "financing": {
+      "aprNote": "Samsung Financing 0% APR",
+      "termMonths": 36
+     },
+     "carrierLinkedExcerpts": [],
+     "diagnostics": {
+      "jsonLdProductNames": [
+       "Galaxy S26 Ultra 256 GB｜12 GB Pink Gold",
+       "Galaxy S26 Ultra 256 GB｜12 GB Silver Shadow",
+       "Galaxy S26 Ultra 256 GB｜12 GB Cobalt Violet",
+       "Galaxy S26 Ultra 256 GB｜12 GB Black",
+       "Galaxy S26 Ultra 256 GB｜12 GB Sky Blue",
+       "Galaxy S26 Ultra 512 GB｜12 GB Pink Gold",
+       "Galaxy S26 Ultra 512 GB｜12 GB Silver Shadow",
+       "Galaxy S26 Ultra 512 GB｜12 GB Cobalt Violet",
+       "Galaxy S26 Ultra 512 GB｜12 GB Black",
+       "Galaxy S26 Ultra 512 GB｜12 GB Sky Blue",
+       "Galaxy S26 Ultra 1 TB｜16 GB Black"
+      ],
+      "matchedProducts": 11,
+      "embeddedJsonBlocks": 0,
+      "embeddedPrices": [],
+      "scriptOfferBlocks": 4,
+      "scriptTradeInCredits": [
+       250,
+       1153
+      ],
+      "tradeInExcerpts": [
+       "ck to Expand A. Yes, you can trade in your current phone when you buy Galaxy S26 Ultra, and in return you can receive a trade-in credit for an instant discount on your purchase. ● Samsung offers a robust Trade-In program where you can send in your old device for a discount on your new Galaxy. Just answer a few questions about the old devi",
+       "wer a few questions about the old device you want to trade in, like the model and condition, and Samsung will provide a trade-in credit estimate if it qualifies. ● You can trade in various types of devices, including smartphones, tablets and wearables. There are even options to send in multiple devices at once to stack your discount and g",
+       "blets and wearables. There are even options to send in multiple devices at once to stack your discount and get a bigger trade-in credit. ● You can also trade in devices from different brands — they don’t necessarily have to be Samsung Galaxy. ● You can even trade in devices with cracked screens, though your device generally has to be in g"
+      ],
+      "financingExcerpts": [
+       "es Compare Reviews Previous Next Save up to $1,153 on Galaxy S26 Ultra with eligible device trade-in Pay over time with 0% APR for up to 36 months Terms and Conditions Click to Expand Save 40% on eligible Accessories Offer ends Jan 7, 2027 Learn more Click to Expand \" style=\"background-color:; color:; fill:\"> Save 10% on eligible Galaxy W"
+      ]
+     }
+    },
+    {
+     "model": "Galaxy S26",
+     "products": [
+      {
+       "model": "Galaxy S26 256 GB｜12 GB Pink Gold",
+       "listPriceFrom": 1399.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy S26 256 GB｜12 GB Silver Shadow",
+       "listPriceFrom": 1399.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy S26 256 GB｜12 GB Cobalt Violet",
+       "listPriceFrom": 1399.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy S26 256 GB｜12 GB Black",
+       "listPriceFrom": 1399.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy S26 256 GB｜12 GB Sky Blue",
+       "listPriceFrom": 1399.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy S26 512 GB｜12 GB Pink Gold",
+       "listPriceFrom": 1679.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy S26 512 GB｜12 GB Silver Shadow",
+       "listPriceFrom": 1679.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy S26 512 GB｜12 GB Cobalt Violet",
+       "listPriceFrom": 1679.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy S26 512 GB｜12 GB Black",
+       "listPriceFrom": 1679.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy S26 512 GB｜12 GB Sky Blue",
+       "listPriceFrom": 1679.99,
+       "listPriceTo": null
+      }
+     ],
+     "tradeInCreditUpTo": 888,
+     "noTradeInDiscountUpTo": null,
+     "financing": {
+      "aprNote": "Samsung Financing 0% APR",
+      "termMonths": 36
+     },
+     "carrierLinkedExcerpts": [],
+     "diagnostics": {
+      "jsonLdProductNames": [
+       "Galaxy S26+ 256 GB｜12 GB Pink Gold",
+       "Galaxy S26+ 256 GB｜12 GB Silver Shadow",
+       "Galaxy S26+ 256 GB｜12 GB Cobalt Violet",
+       "Galaxy S26+ 256 GB｜12 GB Black",
+       "Galaxy S26+ 256 GB｜12 GB Sky Blue",
+       "Galaxy S26+ 512 GB｜12 GB Pink Gold",
+       "Galaxy S26+ 512 GB｜12 GB Silver Shadow",
+       "Galaxy S26+ 512 GB｜12 GB Cobalt Violet",
+       "Galaxy S26+ 512 GB｜12 GB Black",
+       "Galaxy S26+ 512 GB｜12 GB Sky Blue",
+       "Galaxy S26 256 GB｜12 GB Pink Gold",
+       "Galaxy S26 256 GB｜12 GB Silver Shadow",
+       "Galaxy S26 256 GB｜12 GB Cobalt Violet",
+       "Galaxy S26 256 GB｜12 GB Black",
+       "Galaxy S26 256 GB｜12 GB Sky Blue",
+       "Galaxy S26 512 GB｜12 GB Pink Gold",
+       "Galaxy S26 512 GB｜12 GB Silver Shadow",
+       "Galaxy S26 512 GB｜12 GB Cobalt Violet",
+       "Galaxy S26 512 GB｜12 GB Black",
+       "Galaxy S26 512 GB｜12 GB Sky Blue",
+       "Galaxy S26 FE 128 GB｜8 GB Pistachio",
+       "Galaxy S26 FE 256 GB｜8 GB  Pistachio",
+       "Galaxy S26 FE 128 GB｜8 GB Graphite ",
+       "Galaxy S26 FE 256 GB｜8 GB  Graphite ",
+       "Galaxy S26 FE 128 GB｜8 GB Blueberry",
+       "Galaxy S26 FE 256 GB｜8 GB  Blueberry"
+      ],
+      "matchedProducts": 10,
+      "embeddedJsonBlocks": 0,
+      "embeddedPrices": [],
+      "scriptOfferBlocks": 5,
+      "scriptTradeInCredits": [
+       150,
+       340,
+       708,
+       888
+      ],
+      "tradeInExcerpts": [
+       "to Expand A. Yes, you can trade in your current phone when you buy Galaxy S26 or S26+, and in return you can receive a trade-in credit for an instant discount on your purchase. ● Samsung offers a robust Trade-In program where you can send in your old device for a discount on your new Galaxy. Just answer a few questions about the old devi",
+       "wer a few questions about the old device you want to trade in, like the model and condition, and Samsung will provide a trade-in credit estimate if it qualifies. ● You can trade in various types of devices, including smartphones, tablets and wearables. There are even options to send in multiple devices at once to stack your discount and g",
+       "blets and wearables. There are even options to send in multiple devices at once to stack your discount and get a bigger trade-in credit. ● You can also trade in devices from different brands — they don’t necessarily have to be Samsung Galaxy. ● You can even trade in devices with cracked screens, though your device generally has to be in g"
+      ],
+      "financingExcerpts": [
+       "Compare Reviews Previous Next Save up to $888 on Galaxy S26+ (512 GB) with eligible device trade-in Pay over time with 0% APR for up to 36 months Terms and Conditions Click to Expand Save 40% on eligible Accessories Offer ends Jan 7, 2027 Learn more Click to Expand Save 10% on eligible Galaxy Watch or Buds With purchase of an eligible Ga"
+      ]
+     }
+    },
+    {
+     "model": "Galaxy Z Fold8",
+     "products": [
+      {
+       "model": "Galaxy Z Fold8 256 GB｜12 GB Pistachio",
+       "listPriceFrom": 2399.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Fold8 256 GB｜12 GB Lavender",
+       "listPriceFrom": 2399.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Fold8 256 GB｜12 GB Graphite",
+       "listPriceFrom": 2399.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Fold8 256 GB｜12 GB Cream",
+       "listPriceFrom": 2399.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Fold8 512 GB｜12 GB Pistachio",
+       "listPriceFrom": 2679.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Fold8 512 GB｜12 GB Lavender",
+       "listPriceFrom": 2679.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Fold8 512 GB｜12 GB Graphite",
+       "listPriceFrom": 2679.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Fold8 512 GB｜12 GB Cream",
+       "listPriceFrom": 2679.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Fold8 1 TB｜16 GB Lavender",
+       "listPriceFrom": 3239.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Fold8 1 TB｜16 GB Graphite",
+       "listPriceFrom": 3239.99,
+       "listPriceTo": null
+      }
+     ],
+     "tradeInCreditUpTo": 1450,
+     "noTradeInDiscountUpTo": null,
+     "financing": {
+      "aprNote": "Samsung Financing 0% APR",
+      "termMonths": 36
+     },
+     "carrierLinkedExcerpts": [],
+     "diagnostics": {
+      "jsonLdProductNames": [
+       "Galaxy Z Fold8 256 GB｜12 GB Pistachio",
+       "Galaxy Z Fold8 256 GB｜12 GB Lavender",
+       "Galaxy Z Fold8 256 GB｜12 GB Graphite",
+       "Galaxy Z Fold8 256 GB｜12 GB Cream",
+       "Galaxy Z Fold8 512 GB｜12 GB Pistachio",
+       "Galaxy Z Fold8 512 GB｜12 GB Lavender",
+       "Galaxy Z Fold8 512 GB｜12 GB Graphite",
+       "Galaxy Z Fold8 512 GB｜12 GB Cream",
+       "Galaxy Z Fold8 1 TB｜16 GB Lavender",
+       "Galaxy Z Fold8 1 TB｜16 GB Graphite"
+      ],
+      "matchedProducts": 10,
+      "embeddedJsonBlocks": 0,
+      "embeddedPrices": [],
+      "scriptOfferBlocks": 5,
+      "scriptTradeInCredits": [
+       1204,
+       1430,
+       1450
+      ],
+      "tradeInExcerpts": [
+       "? Click to Expand Yes, you can trade in your current phone when you buy Galaxy Z Fold8, and in return you can receive a Trade-In credit for instant savings on your purchase. ● Samsung offers a robust Trade-In program where you can send in your old device for savings on your new Galaxy. Just answer a few questions about the old device you",
+       "wer a few questions about the old device you want to trade in, like the model and condition, and Samsung will provide a Trade-In credit estimate if it qualifies. ● You can trade in various types of devices, including smartphones, tablets and wearables. There are even options to send in multiple devices at once to get a bigger Trade-In cre",
+       "ncluding smartphones, tablets and wearables. There are even options to send in multiple devices at once to get a bigger Trade-In credit. ● You can also trade in devices from different brands — they don’t necessarily have to be Samsung Galaxy. ● You can even trade in devices with cracked screens, though your device generally has to be in g"
+      ],
+      "financingExcerpts": [
+       "mpare Reviews Offers Previous Next Save up to $1,204 on Galaxy Z Fold8 with eligible device trade-in Pay over time with 0% APR for up to 36 months Terms and Conditions Click to Expand \" style=\"background-color:; color:; fill:\"> Save 40% on eligible Accessories Offer ends Jan 7, 2027 Learm more Click to Expand Save 10% on eligible Galaxy W"
+      ]
+     }
+    },
+    {
+     "model": "Galaxy Z Flip8",
+     "products": [
+      {
+       "model": "Galaxy Z Flip8 256 GB｜12 GB Mint",
+       "listPriceFrom": 1549.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Flip8 512 GB｜12 GB Mint",
+       "listPriceFrom": 1829.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Flip8 256 GB｜12 GB Pink",
+       "listPriceFrom": 1549.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Flip8 512 GB｜12 GB Pink",
+       "listPriceFrom": 1829.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Flip8 512 GB｜12 GB Graphite",
+       "listPriceFrom": 1829.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Flip8 256 GB｜12 GB Graphite",
+       "listPriceFrom": 1549.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Flip8 512 GB｜12 GB Cream",
+       "listPriceFrom": 1829.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Flip8 256 GB｜12 GB Cream",
+       "listPriceFrom": 1549.99,
+       "listPriceTo": null
+      }
+     ],
+     "tradeInCreditUpTo": 1430,
+     "noTradeInDiscountUpTo": null,
+     "financing": {
+      "aprNote": "Samsung Financing 0% APR",
+      "termMonths": 36
+     },
+     "carrierLinkedExcerpts": [],
+     "diagnostics": {
+      "jsonLdProductNames": [
+       "Galaxy Z Flip8 256 GB｜12 GB Mint",
+       "Galaxy Z Flip8 512 GB｜12 GB Mint",
+       "Galaxy Z Flip8 256 GB｜12 GB Pink",
+       "Galaxy Z Flip8 512 GB｜12 GB Pink",
+       "Galaxy Z Flip8 512 GB｜12 GB Graphite",
+       "Galaxy Z Flip8 256 GB｜12 GB Graphite",
+       "Galaxy Z Flip8 512 GB｜12 GB Cream",
+       "Galaxy Z Flip8 256 GB｜12 GB Cream"
+      ],
+      "matchedProducts": 8,
+      "embeddedJsonBlocks": 0,
+      "embeddedPrices": [],
+      "scriptOfferBlocks": 5,
+      "scriptTradeInCredits": [
+       738,
+       920,
+       1430
+      ],
+      "tradeInExcerpts": [
+       "? Click to Expand Yes, you can trade in your current phone when you buy Galaxy Z Flip8, and in return you can receive a Trade-In credit for instant savings on your purchase. ● Samsung offers a robust Trade-In program where you can send in your old device for savings on your new Galaxy. Just answer a few questions about the old device you",
+       "wer a few questions about the old device you want to trade in, like the model and condition, and Samsung will provide a Trade-In credit estimate if it qualifies. ● You can trade in various types of devices, including smartphones, tablets and wearables. There are even options to send in multiple devices at once to get a bigger Trade-In cre",
+       "ncluding smartphones, tablets and wearables. There are even options to send in multiple devices at once to get a bigger Trade-In credit. ● You can also trade in devices from different brands — they don’t necessarily have to be Samsung Galaxy. ● You can even trade in devices with cracked screens, though your device generally has to be in g"
+      ],
+      "financingExcerpts": [
+       "Compare Reviews Offers Previous Next Save up to $738 on Galaxy Z Flip8 with eligible device trade-in Pay over time with 0% APR for up to 36 months Terms and Conditions Click to Expand Save 40% on eligible Accessories Offer ends Jan 7, 2027 Learm more Click to Expand Save 10% on eligible Galaxy Watch or Buds With purchase of an eligible Ga"
+      ]
+     }
+    }
+   ],
    "tradeIn": {
-    "perModelTable": []
+    "perModelTable": [
+     {
+      "device": "toward Galaxy S26 Ultra",
+      "maxCredit": 1153,
+      "currency": "CAD",
+      "category": "instant trade-in credit"
+     },
+     {
+      "device": "toward Galaxy S26",
+      "maxCredit": 888,
+      "currency": "CAD",
+      "category": "instant trade-in credit"
+     },
+     {
+      "device": "toward Galaxy Z Fold8",
+      "maxCredit": 1450,
+      "currency": "CAD",
+      "category": "instant trade-in credit"
+     },
+     {
+      "device": "toward Galaxy Z Flip8",
+      "maxCredit": 1430,
+      "currency": "CAD",
+      "category": "instant trade-in credit"
+     }
+    ],
+    "maxCredit": 1450
+   },
+   "routes": [
+    {
+     "route": "buy:Galaxy S26 Ultra",
+     "url": "https://www.samsung.com/ca/smartphones/galaxy-s26-ultra/buy/",
+     "status": 200
+    },
+    {
+     "route": "buy:Galaxy S26",
+     "url": "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/",
+     "status": 200
+    },
+    {
+     "route": "buy:Galaxy Z Fold8",
+     "url": "https://www.samsung.com/ca/smartphones/galaxy-z-fold8/buy/",
+     "status": 200
+    },
+    {
+     "route": "buy:Galaxy Z Flip8",
+     "url": "https://www.samsung.com/ca/smartphones/galaxy-z-flip8/buy/",
+     "status": 200
+    },
+    {
+     "route": "tradeIn",
+     "url": "https://www.samsung.com/ca/trade-in/",
+     "status": 200
+    }
+   ],
+   "source": {
+    "type": "public_page",
+    "urls": {
+     "buy": {
+      "Galaxy S26 Ultra": "https://www.samsung.com/ca/smartphones/galaxy-s26-ultra/buy/",
+      "Galaxy S26": "https://www.samsung.com/ca/smartphones/galaxy-s26/buy/",
+      "Galaxy Z Fold8": "https://www.samsung.com/ca/smartphones/galaxy-z-fold8/buy/",
+      "Galaxy Z Flip8": "https://www.samsung.com/ca/smartphones/galaxy-z-flip8/buy/"
+     },
+     "tradeIn": "https://www.samsung.com/ca/trade-in/"
+    }
    }
   }
- }
+ },
+ "lastCheckedDate": "2026-12-30"
 }

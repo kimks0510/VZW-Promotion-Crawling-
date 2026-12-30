@@ -11204,7 +11204,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -28532,8 +28532,8 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 720.0,
+     "monthly": 32.77
     },
     {
      "tier": 3,
@@ -28565,7 +28565,8 @@
     "promoType=BIC",
     "campaignIds=['123790']",
     "sedOfferId=494142",
-    "isPortInRestricted=False"
+    "isPortInRestricted=False",
+    "UPG Mid via getSeoDetails EUP preselect rotation sibling"
    ],
    "source": {
     "type": "public_grid",
@@ -28580,13 +28581,12 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
-    "planTiers.mid(entity-ineligible-sibling-unknown)"
+    "planTiers.low(entity-ineligible-sibling-unknown)"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
+     "mid": "filled",
      "low": "ineligible"
     },
     "promotionId": "promo4406324",
@@ -28659,12 +28659,12 @@
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 32.77,
+     "creditTotal": 720.0,
+     "monthlyCredit": 20.0,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 112.77,
+     "totalCostTerm": 4059.72,
      "vsLow": null
     },
     {
@@ -32540,7 +32540,7 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       550.0,
+       600.0,
        null,
        null
       ],
@@ -59928,7 +59928,7 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       550.0,
+       600.0,
        null,
        null
       ],
@@ -76360,8 +76360,8 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 840.0,
+     "monthly": 7.22
     },
     {
      "tier": 3,
@@ -76393,7 +76393,8 @@
     "promoType=BIC",
     "campaignIds=['123790']",
     "sedOfferId=494206",
-    "isPortInRestricted=False"
+    "isPortInRestricted=False",
+    "UPG Mid via getSeoDetails EUP preselect rotation sibling"
    ],
    "source": {
     "type": "public_grid",
@@ -76408,13 +76409,12 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
-    "planTiers.mid(entity-ineligible-sibling-unknown)"
+    "planTiers.low(entity-ineligible-sibling-unknown)"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
+     "mid": "filled",
      "low": "ineligible"
     },
     "promotionId": "promo4406344",
@@ -76487,12 +76487,12 @@
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 7.22,
+     "creditTotal": 840.0,
+     "monthlyCredit": 23.33,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 87.22,
+     "totalCostTerm": 3139.92,
      "vsLow": null
     },
     {
