@@ -185,3 +185,44 @@ class RogersApiTest(unittest.TestCase):
         cards, diag = cc.parse_rogers_api("<html></html>")
         self.assertEqual(cards, [])
         self.assertTrue(diag["apiParseError"])
+
+
+TELUS_PRODUCTS = """<script id="__NEXT_DATA__" type="application/json">
+{"props":{"pageProps":{"initialState":{"products":{"all":[
+ {"name":"Samsung Galaxy S26 Ultra","variants":[
+   {"price":{"retailPrice":2480,"bringItBackMonthly":24,
+             "bibAmount":1904,"easyPaymentMonthly":64.33,
+             "promotionalDiscount":576,"termMonths":24}}]},
+ {"name":"Apple iPhone 18 Pro Max","variants":[
+   {"price":{"fullPrice":1953,"monthlyWithBib":37.45,
+             "deferredAmount":1054.2,"promotionalDiscount":0}}]},
+ {"name":"Mystery Phone","variants":[
+   {"price":{"a":1800,"b":25,"c":1200}}]}
+]}}}}}</script>"""
+
+
+class TelusProductsSchemaTest(unittest.TestCase):
+    def test_products_all_schema_cards(self):
+        cards, diag = cc.parse_telus_next_data(TELUS_PRODUCTS)
+        self.assertEqual(diag["schema"], "initialState.products.all")
+        self.assertEqual(diag["productCount"], 3)
+        ultra = [c for c in cards if "Ultra" in c["model"]][0]
+        self.assertEqual(ultra["retail"], 2480)
+        self.assertEqual(ultra["returnProgram"]["monthly"], 24)
+        self.assertEqual(ultra["returnProgram"]["buyout"], 1904)
+        self.assertEqual(ultra["returnProgram"]["termMonths"], 24)
+        self.assertEqual(ultra["keepMonthly"], 64.33)
+        self.assertEqual(ultra["flags"], [])
+        iphone = [c for c in cards if "iPhone" in c["model"]][0]
+        self.assertEqual(iphone["retail"], 1953)
+        self.assertEqual(iphone["returnProgram"]["monthly"], 37.45)
+        self.assertEqual(iphone["returnProgram"]["buyout"], 1054.2)
+        # Unknown model names are not fabricated into cards.
+        self.assertEqual(len(cards), 2)
+        self.assertIn("priceLeavesSample", diag)
+
+    def test_invariant_classifies_unlabeled_leaves(self):
+        fields, _ = cc._telus_price_fields({"x": 2480, "y": 24, "z": 1904})
+        self.assertEqual(fields["retail"], 2480)
+        self.assertEqual(fields["returnMonthly"], 24)
+        self.assertEqual(fields["buyout"], 1904)
