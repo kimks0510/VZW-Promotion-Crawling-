@@ -1651,3 +1651,4 @@ body{
 .cal-stale{color:#e42939;font-weight:700}
 .cal-rowlabel>span:not(.cal-model),.cal-colheads>span{justify-content:center;text-align:center}
 .cal-rowlabel>.cal-cond{white-space:normal;line-height:1.2;font-size:11px}
+.cal-bar .cal-bt-short{display:block;position:static;text-align:center;font-size:11.5px;font-weight:750}

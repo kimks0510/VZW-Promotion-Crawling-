@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, Search } from "lucide-react";
 import { findPlan, tierEconomics } from "./plans.jsx";
-import { tierCell } from "./deep.jsx";
+import { T_MIX_PICKS, tierCell } from "./deep.jsx";
 
 // North America Promotion Calendar view: dense work grid in the style of an
 // internal promotion calendar. Rows are carrier x brand x model x category,
@@ -17,9 +17,9 @@ const loadRange = () => { try { return localStorage.getItem("cal-range") || "14"
 const DEFAULT_COL_W = { act: 72, vendor: 54, seg: 76, model: 180, cat: 66, cond: 104 };
 // Amounts printed at the start of the bar: MRC High/Mid/Low, then credit
 // High/Mid/Low. Bars too short for that show less; hover has everything.
-const BAR_FULL_W = 458, BAR_MRC_W = 236, BAR_KEY_W = 56;
+const BAR_FULL_W = 458, BAR_MRC_W = 236;
 const LANE_H = 27;
-const T_MIX_PICKS = { Loaded: 3, More: 2, Standard: 1 };
+const T_MIX_NAMES = { High: "Loaded", Mid: "More", Low: "Standard" };
 // Device sold at list price with no credit: listed for MRC comparison but
 // never counted or labelled as a promotion.
 const PLAIN = "PLAIN";
@@ -453,6 +453,8 @@ function planGate(o) {
   const notes = (o.record?.eligibilityNotes || []).join(" ");
   const th = notes.match(/\$(\d+)\+\/mo/);
   const filled = ["High", "Mid", "Low"].filter((t, i) => /^\d+$/.test(o.tierLabels?.[i] || ""));
+  if (o.record?.legacy?.picksRequired && filled.length)
+    return filled.length === 1 ? "Loaded 전용" : `${T_MIX_NAMES[filled[filled.length - 1]]} 이상`;
   if (th) return `$${th[1]}+ 전용`;
   if (filled.length <= 1 && /unlimited ultimate plan required/i.test(notes)) return "Ultimate 전용";
   if (filled.length === 1) return `${filled[0]} 전용`;
@@ -509,13 +511,21 @@ const mmdd = (t) => fmtDate(t).slice(5).replace("-", "/");
 function BarText({ offer: o, width }) {
   const cells = tierCells(o);
   const line = (text) => <span className="cal-bt cal-bt-line">{text}</span>;
+  // Too short for the full text: one whole-dollar amount if it fits, else
+  // nothing. Digits are never cut; the hover card has the exact figures.
+  const short = (v) => {
+    const fits = (t) => width >= t.length * 7 + 6;
+    const full = v == null ? "" : money(v, 0, o.currency);
+    const text = fits(full) ? full : full.replace(",", "");
+    return text && fits(text) ? <span className="cal-bt cal-bt-short">{text}</span> : null;
+  };
   if (!cells) {
     const text = amountText(o);
-    return line(width >= BAR_KEY_W ? text : text.replace(/^[^$]*(?=(?:CA)?\$)/, ""));
+    if (width >= text.length * 7.5 + 16) return line(text);
+    return short(o.netPrice ?? o.mrcSimple ?? o.mrcHigh ?? o.upfront ?? o.monthly ?? o.credit);
   }
   if (width < BAR_MRC_W) {
-    // Same amounts as a long bar, cut off by the bar's edge.
-    return line(cells.filter((c) => c.mrc != null).map((c) => money(c.mrc, 2, o.currency)).join(" · ") || amountText(o));
+    return short(cells.find((c) => c.mrc != null)?.mrc);
   }
   const full = width >= BAR_FULL_W;
   const on = cells.filter((c) => !c.gated);
@@ -716,8 +726,8 @@ export function explainOffer(o, country) {
     // from the plan catalog (the calendar's MRC is one line too).
     const picks = r.legacy?.picksRequired;
     if (picks) {
-      const ok = Object.entries(T_MIX_PICKS).filter(([, n]) => n >= picks).map(([name]) => name);
-      add("T-Mix", `혜택을 Pick으로 골라 쓰는 요금제 · 1회선 기준 ${Object.entries(T_MIX_PICKS).map(([name, n]) => `${name} ${n}개`).join(", ")}`);
+      const ok = Object.entries(T_MIX_PICKS).filter(([, n]) => n >= picks).map(([label]) => T_MIX_NAMES[label]);
+      add("T-Mix", `혜택을 Pick으로 골라 쓰는 요금제 · 1회선 기준 ${Object.entries(T_MIX_PICKS).map(([label, n]) => `${T_MIX_NAMES[label]} ${n}개`).join(", ")}`);
       add("필요 Pick", `${picks}개 (할부 기간 내내 유지) · 1회선이면 ${ok.join(", ")}${ok.length > 1 ? " 가능" : "만 가능"}`);
     }
     // Benefit headline from category + recorded credit/monthly/retail.

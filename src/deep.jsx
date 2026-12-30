@@ -43,8 +43,27 @@ function tierReasonCode(record, label) {
   if (global) return global.match(/\(([^)]+)\)/)?.[1] || "not_applicable";
   return null;
 }
+// Picks a T-Mix plan gives on one line (plan catalog). An offer needing more
+// than the plan has is not available there, whatever its price threshold says.
+export const T_MIX_PICKS = { High: 3, Mid: 2, Low: 1 };
+export function applyPicks(data) {
+  return data && { ...data, promotions: (data.promotions || []).map((r) => {
+    const need = r.legacy?.picksRequired;
+    const short = (t) => need > T_MIX_PICKS[t.label];
+    if (!need || !(r.planTiers || []).some(short)) return r;
+    const tierStatus = { ...r.legacy.tierStatus };
+    const planTiers = r.planTiers.map((t) => {
+      if (!short(t)) return t;
+      tierStatus[t.label.toLowerCase()] = "ineligible";
+      return { ...t, credit: null, monthly: null, picksShort: need };
+    });
+    return { ...r, planTiers, legacy: { ...r.legacy, tierStatus } };
+  }) };
+}
 export function tierCell(record, tier) {
   const plans = (tier?.planNames || []).join(", ");
+  if (tier?.picksShort) return { text: "미적용", cls: "ineligible",
+    reason: `Pick ${tier.picksShort}개 필요 · ${plans}는 1회선 기준 ${T_MIX_PICKS[tier.label]}개` };
   if (tier && tier.monthly === 0) return { text: "ON US", cls: "free", reason: `${plans} 적용 시 월 기기값 $0 (bill credits 후)` };
   if (tier && tier.credit !== null && tier.credit !== undefined) {
     return { text: money(tier.credit), cls: "paid", reason: `${plans} 적용 지원금 ${money(tier.credit)}${tier.monthly != null ? ` · ${money(tier.monthly, 2)}/mo` : ""}` };

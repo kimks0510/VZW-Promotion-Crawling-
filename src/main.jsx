@@ -11,7 +11,7 @@ import {
   Tooltip, XAxis, YAxis
 } from "recharts";
 import "./styles.css";
-import { DeepView } from "./deep.jsx";
+import { applyPicks, DeepView } from "./deep.jsx";
 import { HolisticPlansView } from "./plans.jsx";
 import { MrcCompareView } from "./compare.jsx";
 import { GlossaryView } from "./glossary.jsx";
@@ -303,7 +303,7 @@ function App() {
     });
     const fetchDeep = (name) => fetchJson(`downloads/deep-promotions/${name}`).then((payload) => payload ?? fetchJson(`data/${name}`)); // mirror first: persisted copy, data/ deep copies go stale
     Promise.all([fetchDeep("verizon-deep-promotions.json"), fetchDeep("tmobile-deep-promotions.json"), fetchDeep("att-deep-promotions.json")])
-      .then(([v, t, a]) => setDeep({ Verizon: v, "T-Mobile": t, "AT&T": a }));
+      .then(([v, t, a]) => setDeep({ Verizon: v, "T-Mobile": applyPicks(t), "AT&T": a }));
     fetchDeep("deep-promotions-status.json").then(setDeepStatus);
     // Mirror first: it is the copy the daily workflow commit persists.
     fetchJson("downloads/deep-promotions/forward-programs.json").then((payload) => payload ?? fetchDeep("forward-programs.json")).then(setForwardPrograms).catch(() => null);
