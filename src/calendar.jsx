@@ -450,13 +450,21 @@ const LINE_KO = {
 function planCore(plan) {
   if (!plan) return "";
   const prem = plan.premiumData || "", hot = plan.hotspot || "";
+  // Concrete data terms, not "프리미엄 무제한": cap amount and what
+  // happens after it (deprioritization / speed cap), from the catalog.
+  let premTxt = null;
   const premGb = prem.match(/(\d+)GB/);
-  const premTxt = /unlimited|no .*cap|no on-device/i.test(prem) && !/^\d+GB/.test(prem)
-    ? "프리미엄 무제한" : premGb ? `프리미엄 ${premGb[1]}GB` : null;
+  if (/can't slow by usage/i.test(prem)) premTxt = "데이터 무제한 · 사용량 감속 없음";
+  else if (/no on-device cap|no cap stated/i.test(prem)) premTxt = "데이터 무제한 · 감속 상한 없음";
+  else if (/unlimited premium/i.test(prem)) premTxt = "프리미엄 데이터 무제한 · 감속 없음";
+  else if (/500GB\/mo then 4Mbps/i.test(prem) && /unlimited/i.test(prem)) premTxt = "데이터 무제한 · 500GB 후 4Mbps";
+  else if (/may slow when congested/i.test(prem)) premTxt = "혼잡 시 감속 · UW 25Mbps 상한";
+  else if (premGb) premTxt = `고속 ${premGb[1]}GB 후 혼잡 시 감속 가능`;
   const hotGb = hot.match(/(\d+)GB/);
+  const hotAfter = hot.match(/then (?:unlimited )?(\d+(?:\.\d+)?(?:Kbps|Mbps)|3G)/i);
   const hotTxt = /not included/i.test(hot) ? "핫스팟 없음"
-    : /3G/i.test(hot) && !hotGb ? "핫스팟 3G만"
-    : hotGb ? `핫스팟 ${hotGb[1]}GB` : null;
+    : /unlimited at 3g/i.test(hot) ? "핫스팟 3G 속도만"
+    : hotGb ? `핫스팟 ${hotGb[1]}GB${hotAfter ? ` 후 ${hotAfter[1]}` : ""}` : null;
   const bits = [premTxt, hotTxt].filter(Boolean);
   return bits.length ? ` — ${bits.join(" · ")}` : "";
 }
@@ -666,7 +674,7 @@ export function OfferDetail({ offer: o, country }) {
       {rows.length
         ? <dl className="cal-explain">{rows.map(([label, text], i) =>
             <div key={i} className={text?.tierTable ? "cal-explain-wide" : ""}><dt>{label}</dt><dd>{text?.tierTable
-              ? <table className="cal-tier-table"><thead><tr>
+              ? <table className="cal-tier-table"><colgroup><col style={{width:"44%"}}/><col style={{width:"11%"}}/><col style={{width:"15%"}}/><col style={{width:"14%"}}/><col style={{width:"16%"}}/></colgroup><thead><tr>
                   <th>요금제</th><th>월액</th><th>크레딧</th><th>기기</th><th>MRC</th>
                 </tr></thead><tbody>
                 {text.tierTable.map((t) => <tr key={t.tier}>

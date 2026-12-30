@@ -1486,3 +1486,11 @@ body{
 .cal-week{border-left:1px solid rgba(0,27,55,.28)}
 .cal-day.mon{border-left:1px solid rgba(0,27,55,.28)}
 .cal-gantt-head,.cal-day-head{border-bottom:2px solid #8b95a1}
+
+/* plan panel = same fixed overlay form as the detail panel */
+.cal-plan-panel{top:12px;right:12px;width:min(460px,94vw);height:calc(100vh - 24px);
+  border-radius:16px;padding:16px;z-index:61;background:#fff;opacity:1}
+.cal-tier-table{table-layout:fixed;width:100%}
+.cal-tier-table th,.cal-tier-table td{text-align:right;vertical-align:top}
+.cal-tier-table th:first-child,.cal-tier-table td:first-child{text-align:left;white-space:normal;word-break:keep-all}
+.cal-tier-table td small{white-space:normal;line-height:1.35}
