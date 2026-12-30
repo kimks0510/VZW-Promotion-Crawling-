@@ -23,6 +23,7 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
+    "NEW_NON_PORT",
     "UPG"
    ],
    "lineActionRaw": "Offer-dependent",
@@ -87,6 +88,7 @@
    "unknownFields": [
     "crm",
     "followUp",
+    "lineActions.new_vs_aal",
     "lineCharge",
     "tradeIn.generationTiers"
    ],
@@ -4412,7 +4414,7 @@
    },
    "observedDate": "2026-12-30",
    "confidence": "High",
-   "rawText": " slide 2 of 6 Show slide 3 of 6 Show slide 4 of 6 Show slide 5 of 6 Show slide 6 of 6 Rated 4.2 out of 5 stars with 66 reviews 4.2 66 Write a review Learn more about this device Samsung Galaxy A37 5G Was $13.62 per month.. Now $2.99. per month. Retail price: $489.99 $ 13.62 /mo. $ 2.99 /mo. Retail price: $489.99 Requires new line & eligible plan. Price after credits over 36 mos. Other terms apply. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 2 offers available Unlimit",
+   "rawText": " slide 2 of 6 Show slide 3 of 6 Show slide 4 of 6 Show slide 5 of 6 Show slide 6 of 6 Rated 4.2 out of 5 stars with 66 reviews 4.2 66 Write a review Learn more about this device Samsung Galaxy A37 5G Was $13.62 per month.. Now $2.99. per month. Retail price: $489.99 $ 13.62 /mo. $ 2.99 /mo. Retail price: $489.99 Requires new line & eligible plan. Price after credits over 36 mos. Other terms apply. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 5 offers available Get the",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -4790,7 +4792,7 @@
    "lineCharge": null,
    "eligibilityNotes": [
     "Eligible unlimited plan",
-    "trade-in device amounts (public terms): $33",
+    "trade-in device amounts (public terms): $0 / $33",
     "Direct AT&T product page (model absent from SSR brand grid)."
    ],
    "source": {
@@ -4815,7 +4817,7 @@
     "plan": "Eligible unlimited plan",
     "lineAction": "Offer-dependent",
     "headline": "$1,200 off",
-    "tiv": "$33",
+    "tiv": "$0 / $33",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
@@ -5775,7 +5777,7 @@
    },
    "observedDate": "2026-12-30",
    "confidence": "High",
-   "rawText": "how slide 3 of 7 Show slide 4 of 7 Show slide 5 of 7 Show slide 6 of 7 Show slide 7 of 7 Rated 3.8 out of 5 stars with 2434 reviews 3.8 2K Write a review Learn more about this device Apple iPhone 17e Was $19.45 per month.. Now $0.00. per month. Retail price: $699.99 $ 19.45 /mo. $ 0.00 /mo. Retail price: $699.99 Requires new line & eligible plan. Price after credits over 36 mos. Other terms apply. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all iPhones You have 5 offers available Get iPhone 17e",
+   "rawText": "how slide 3 of 7 Show slide 4 of 7 Show slide 5 of 7 Show slide 6 of 7 Show slide 7 of 7 Rated 3.8 out of 5 stars with 2434 reviews 3.8 2K Write a review Learn more about this device Apple iPhone 17e Was $19.45 per month.. Now $0.00. per month. Retail price: $699.99 $ 19.45 /mo. $ 0.00 /mo. Retail price: $699.99 All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all iPhones You have 4 offers available Get iPhone 17e 256GB for $0 Save when you order a new line on installment with eligible plan. No trade-in required. Pri",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -5989,8 +5991,8 @@
     "portIn": null,
     "status": "Live direct",
     "tierCredits": {
-     "low": 500.0,
      "mid": 929.99,
+     "low": 500.0,
      "high": 929.99
     },
     "retailSource": null,
