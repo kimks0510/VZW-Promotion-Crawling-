@@ -567,6 +567,47 @@ def carry_detail_terms(offers: list[dict], previous: list[dict]) -> int:
     return carried
 
 
+REGIONAL_TERMS = re.compile(r"available in select locations", re.I)
+
+
+def prefer_national_terms(offers: list[dict]) -> int:
+    """Swap region-limited terms for the national ones naming the same model.
+
+    AT&T answers the iPhone 18 Pro card at random with either the national
+    offer (new line or upgrade) or an upgrade-only one "available in select
+    locations", so the line action flipped between runs (2026-12-30) while
+    the credits stayed equal. A sibling card's national terms are used only
+    when they name this model and state the same credit for every tier.
+    """
+    def stated(text, model):
+        tiers = parse_att_tier_offers(text, model)
+        named = any(model_key(model) in {model_key(m) for m in t["models"] or []}
+                    for t in tiers)
+        return named, {tier: credit for tier, (credit, _src)
+                       in tier_credits_for_model(tiers, model).items()}
+
+    swapped = 0
+    for offer in offers:
+        text = offer.get("detailText") or ""
+        if not REGIONAL_TERMS.search(text):
+            continue
+        _named, own = stated(text, offer["model"])
+        for other in offers:
+            national = other.get("detailText")
+            if (other is offer or other.get("brand") != offer.get("brand")
+                    or not is_terms_text(national) or REGIONAL_TERMS.search(national)):
+                continue
+            named, credits = stated(national, offer["model"])
+            if named and own and credits == own:
+                for field in CARRIED_FIELDS:
+                    if other.get(field) is not None:
+                        offer[field] = other[field]
+                offer["regionalTerms"] = text[:400]
+                swapped += 1
+                break
+    return swapped
+
+
 def capture_brand_evidence(offers: list[dict], output_dir: Path) -> None:
     from playwright.sync_api import sync_playwright
 
@@ -838,6 +879,7 @@ def collect_att(output_path: Path, evidence_dir: Path,
             print(f"AT&T evidence capture failed: {exc}")
         print("AT&T terms carried from the previous run: "
               f"{carry_detail_terms(fresh, previous.get('promotions') or [])}")
+        print(f"AT&T regional terms replaced by national: {prefer_national_terms(fresh)}")
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     return payload
