@@ -1415,3 +1415,23 @@ body{
 [data-theme="dark"] .cal-gantt-head,[data-theme="dark"] .cal-gantt-head .cal-left{background:#1e1e24}
 [data-theme="dark"] .cal-day-head,[data-theme="dark"] .cal-day-head .cal-left,[data-theme="dark"] .cal-left,[data-theme="dark"] .cal-row{background:#17171c}
 [data-theme="dark"] .cal-group-head,[data-theme="dark"] .cal-group-head .cal-left{background:#1e1e24}
+
+/* Right detail panel: offer detail + plan explanation fixed on the
+   right, never a separate tab or below the grid. */
+.cal-shell.panel-open.detail-open{grid-template-columns:188px minmax(0,1fr) 400px}
+.cal-shell.panel-closed.detail-open{grid-template-columns:54px minmax(0,1fr) 400px}
+.cal-right-panel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;
+  border:1px solid #d9dde1;border-radius:16px;background:rgba(255,255,255,.92);
+  box-shadow:var(--glass-shadow,0 8px 28px rgba(0,0,0,.08));padding:16px}
+.cal-right-panel .cal-detail-body{flex-direction:column;flex-wrap:nowrap}
+.cal-right-panel .cal-detail-mrc,.cal-right-panel .cal-detail-tier{min-width:0;width:100%}
+.cal-right-panel .cal-detail-layout{display:grid;gap:10px}
+.cal-right-panel .cal-offer-detail{grid-template-columns:1fr}
+.cal-right-panel .cal-plan-panel{width:100%}
+@media (max-width:1280px){
+  .cal-shell.panel-open.detail-open,.cal-shell.panel-closed.detail-open{grid-template-columns:188px minmax(0,1fr)}
+  .cal-shell.panel-closed.detail-open{grid-template-columns:54px minmax(0,1fr)}
+  .cal-right-panel{position:fixed;top:12px;right:12px;bottom:12px;width:min(420px,92vw);
+    max-height:none;z-index:60}
+}
+[data-theme="dark"] .cal-right-panel{background:rgba(22,26,32,.94);border-color:#2a3038}
