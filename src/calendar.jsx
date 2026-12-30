@@ -273,16 +273,19 @@ function OfferDetail({ offer: o, country }) {
     o.title && country === "CA" ? o.title : null,
   ].filter(Boolean);
   const raw = r?.rawText || o.evidenceText;
+  // Core stays visible in the detail strip (MRC + tier cards); everything
+  // long (conditions, tier reasons, crawl evidence, raw text) folds into
+  // dropdowns that open on demand.
   return <div className="cal-offer-detail">
-    <div className="cal-offer-conditions">
-      <h4>프로모션 조건</h4>
+    <details className="cal-dropdown cal-offer-conditions">
+      <summary>프로모션 조건 상세</summary>
       {conditions.length
         ? <ul>{[...new Set(conditions)].map((c, i) => <li key={i}>{c}</li>)}</ul>
         : <p>조건 텍스트 미수집</p>}
       {o.tierReasons && <pre className="cal-tier-reasons">{o.tierReasons}</pre>}
-    </div>
-    <div className="cal-offer-evidence">
-      <h4>크롤링 증거 {observed && <small>· 수집 {observed}</small>}</h4>
+    </details>
+    <details className="cal-dropdown cal-offer-evidence">
+      <summary>크롤링 증거 {observed && <small>· 수집 {observed}</small>}</summary>
       {sourceUrl && <p><a href={sourceUrl} target="_blank" rel="noreferrer">출처 원본 페이지 ↗</a>
         {r?.source?.label && <span> {r.source.label}</span>}</p>}
       {img && imgOk
@@ -291,7 +294,7 @@ function OfferDetail({ offer: o, country }) {
               onError={() => setImgOk(false)} /></a>
         : <p className="cal-evidence-none">캡처 이미지 없음 — 아래 원본 텍스트가 증거</p>}
       {raw && <pre className="cal-raw-text">{raw.slice(0, 1200)}</pre>}
-    </div>
+    </details>
   </div>;
 }
 
@@ -300,7 +303,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
   const [brand, setBrand] = useState("삼성+애플"); // default: AT&T account, Samsung+Apple side by side by price
   const [category, setCategory] = useState("All");
   const [statusFilter, setStatusFilter] = useState("ongoing");
-  const [majorOnly, setMajorOnly] = useState(true);
+  const [majorOnly, setMajorOnly] = useState(false); // default: every model shown (A series included)
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(null);
   const [panelOpen, setPanelOpen] = useState(true); // left panel: open by default at narrow 188px, toggle to collapse
@@ -459,8 +462,8 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
         className={category === c ? "active" : ""} onClick={() => setCategory(c)}>{c}</button>)}</div>
       <p className="cal-filter-label">모델 범위</p>
       <div className="cal-chip-row">
-        <button className={majorOnly ? "active" : ""} onClick={() => setMajorOnly(true)}>주요 모델</button>
         <button className={!majorOnly ? "active" : ""} onClick={() => setMajorOnly(false)}>전체 모델</button>
+        <button className={majorOnly ? "active" : ""} onClick={() => setMajorOnly(true)}>주요 모델</button>
       </div>
       <p className="cal-filter-label">상태</p>
       <div className="cal-chip-row">
@@ -606,12 +609,15 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
               <strong>{e.totalMonthly != null ? `MRC ${money(e.totalMonthly, 2)}/mo` : "MRC 미확인"}</strong>
               <span>요금제 {e.planMonthly != null ? money(e.planMonthly) : "미확인"} + 기기 {e.deviceMonthly != null ? money(e.deviceMonthly, 2) : "미확인"}
                 {e.creditTotal != null ? ` · 크레딧 ${money(e.creditTotal)}` : " · 크레딧 미확인"}</span>
-              {e.plan && <span className="cal-plan-benefits">
-                {[e.plan.premiumData, e.plan.hotspot && `핫스팟 ${e.plan.hotspot}`,
-                  e.plan.streaming, e.plan.perks, e.plan.international]
-                  .filter(Boolean).join(" · ")}
-                {e.plan.differentiator && <em>{e.plan.differentiator}</em>}
-              </span>}
+              {e.plan && <details className="cal-dropdown cal-plan-dropdown">
+                <summary>요금제 혜택</summary>
+                <span className="cal-plan-benefits">
+                  {[e.plan.premiumData, e.plan.hotspot && `핫스팟 ${e.plan.hotspot}`,
+                    e.plan.streaming, e.plan.perks, e.plan.international]
+                    .filter(Boolean).join(" · ")}
+                  {e.plan.differentiator && <em>{e.plan.differentiator}</em>}
+                </span>
+              </details>}
             </div>)}
         </div>
         <OfferDetail offer={selected} country={country} />
