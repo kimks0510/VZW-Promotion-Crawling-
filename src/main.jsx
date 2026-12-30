@@ -15,6 +15,7 @@ import { DeepView } from "./deep.jsx";
 import { HolisticPlansView } from "./plans.jsx";
 import { MrcCompareView } from "./compare.jsx";
 import { GlossaryView } from "./glossary.jsx";
+import { CalendarView } from "./calendar.jsx";
 
 // Bot collection commits are pushed with GITHUB_TOKEN, which does not
 // trigger the Pages deploy workflow, so data baked into dist goes stale
@@ -235,7 +236,7 @@ function sortOffers(a, b, mode, maxGenByBrand) {
 
 function App() {
   const [carrier, setCarrier] = useState("Verizon");
-  const [lang, setLang] = useState(() => localStorage.getItem("vzw-radar-language") || "en");
+  const [lang, setLang] = useState(() => localStorage.getItem("vzw-radar-language") || "ko");
   const [theme, setTheme] = useState(() => localStorage.getItem("vzw-radar-theme") || "light");
   const [verizonData, setVerizonData] = useState(null);
   const [attData, setAttData] = useState(null);
@@ -244,7 +245,8 @@ function App() {
   const [tmobileEvidence, setTmobileEvidence] = useState(null);
   const [attHistory, setAttHistory] = useState(null);
   const [tmobileHistory, setTmobileHistory] = useState(null);
-  const [tab, setTab] = useState("deep");
+  const [tab, setTab] = useState("calendar");
+  const [country, setCountry] = useState("US");
   const [brand, setBrand] = useState("All");
   const [mechanic, setMechanic] = useState("All");
   const [query, setQuery] = useState("");
@@ -259,6 +261,9 @@ function App() {
   const [deepStatus, setDeepStatus] = useState(null);
   const [planCatalog, setPlanCatalog] = useState(null);
   const [forwardPrograms, setForwardPrograms] = useState(null);
+  const [manufacturer, setManufacturer] = useState(null);
+  const [canada, setCanada] = useState(null);
+  const [deepHistory, setDeepHistory] = useState(null);
   const ui = localeCopy[lang];
 
   // GitHub Pages serves index.html with Cache-Control: max-age=600, so a
@@ -302,6 +307,9 @@ function App() {
     // Mirror first: it is the copy the daily workflow commit persists.
     fetchJson("downloads/deep-promotions/forward-programs.json").then((payload) => payload ?? fetchDeep("forward-programs.json")).then(setForwardPrograms).catch(() => null);
     fetchJson("downloads/deep-promotions/plan-catalog.json").then((payload) => payload ?? fetchDeep("plan-catalog.json")).then(setPlanCatalog).catch(() => null);
+    fetchJson("data/manufacturer-direct.json").then((payload) => payload ?? fetchJson("downloads/deep-promotions/manufacturer-direct.json")).then(setManufacturer).catch(() => null);
+    fetchJson("data/ca/canada.json").then(setCanada).catch(() => null);
+    fetchJson("downloads/deep-promotions/deep-promotions-history.json").then(setDeepHistory).catch(() => null);
     fetchJson("data/collection-status.json").then(setCollection).catch(() => setCollection(null));
     fetchJson("data/history.json").then((payload) => { if (payload) setHistory(payload); });
     fetchJson("data/scenario-results.json").then(setScenarios).catch(() => setScenarios(null));
@@ -334,7 +342,7 @@ function App() {
   };
 
   const resetHome = () => {
-    setTab("market");
+    setTab("calendar");
     setBrand("All");
     setMechanic("All");
     setQuery("");
@@ -379,14 +387,19 @@ function App() {
         <span className="brand-mark"><Radar size={17} strokeWidth={2.4} /></span><span>Promotion Radar</span>
       </button>
       <nav className="primary-nav">
-        <button className={tab === "deep" ? "active" : ""} onClick={() => setTab("deep")}><Database size={15} /> 딥 프로모션</button>
+        <button className={tab === "calendar" ? "active" : ""} onClick={() => setTab("calendar")}><Database size={15} /> 프로모션 캘린더</button>
         <button className={tab === "compare" ? "active" : ""} onClick={() => setTab("compare")}><Table2 size={15} /> MRC 비교</button>
-        <button className={tab === "market" ? "active" : ""} onClick={() => setTab("market")}><Globe2 size={15} /> {ui.market}</button>
-        <button className={tab === "overview" ? "active" : ""} onClick={() => setTab("overview")}><Home size={15} /> {ui.overview}</button>
-        <button className={tab === "matrix" ? "active" : ""} onClick={() => setTab("matrix")}><Table2 size={15} /> {ui.matrix}</button>
         <button className={tab === "plans" ? "active" : ""} onClick={() => setTab("plans")}><Wifi size={15} /> {ui.plans}</button>
-        <button className={tab === "sources" ? "active" : ""} onClick={() => setTab("sources")}><Database size={15} /> {ui.sources}</button>
         <button className={tab === "glossary" ? "active" : ""} onClick={() => setTab("glossary")}><BookOpen size={15} /> 용어 설명</button>
+        <label className="nav-more"><select value={["deep","market","overview","matrix","sources"].includes(tab) ? tab : ""}
+          onChange={(e) => e.target.value && setTab(e.target.value)} aria-label="보조 뷰">
+          <option value="">보조 뷰</option>
+          <option value="deep">딥 프로모션 상세</option>
+          <option value="market">{ui.market}</option>
+          <option value="overview">{ui.overview}</option>
+          <option value="matrix">{ui.matrix}</option>
+          <option value="sources">{ui.sources}</option>
+        </select></label>
       </nav>
       <div className="header-actions">
         <label className="global-search"><Search size={15} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={ui.search} /></label>
@@ -396,14 +409,20 @@ function App() {
     </header>
 
     <main>
-      <section className="page-title">
-        <div><p>{tab === "market" ? "NORTH AMERICA · MULTI-CARRIER" : `${carrier.toUpperCase()} · US CONSUMER`}</p><h1>{tab === "market" ? localize(lang,"북미 시장 인텔리전스","Market intelligence") : ui.title}</h1><div className="carrier-switch">{["Verizon","AT&T","T-Mobile"].map((item)=><button key={item} className={tab !== "market" && carrier===item?"active":""} disabled={item==="AT&T"?!attData:item==="T-Mobile"?!tmobileData:false} onClick={()=>changeCarrier(item)}>{item}</button>)}</div></div>
+      <section className="page-title compact">
+        <div><p>{country === "CA" ? "CANADA · BELL / TELUS / ROGERS · CAD" : "NORTH AMERICA · VERIZON / T-MOBILE / AT&T + 제조사 직판"}</p>
+        <h1>{tab === "calendar" ? (country === "CA" ? "Canada Promotion Calendar" : "North America Promotion Calendar") : ui.title}</h1></div>
         <div className="page-actions">
+          <div className="country-toggle" role="tablist" aria-label="국가">
+            <button className={country === "US" ? "active" : ""} onClick={() => setCountry("US")}>🇺🇸 미국</button>
+            <button className={country === "CA" ? "active" : ""} onClick={() => { setCountry("CA"); setTab("calendar"); }}>🇨🇦 캐나다</button>
+          </div>
+          {tab !== "calendar" && <div className="carrier-switch">{["Verizon","AT&T","T-Mobile"].map((item)=><button key={item} className={tab !== "market" && carrier===item?"active":""} disabled={item==="AT&T"?!attData:item==="T-Mobile"?!tmobileData:false} onClick={()=>changeCarrier(item)}>{item}</button>)}</div>}
           <span><Clock3 size={14} /> {ui.observed} {data.meta.snapshotDate}</span>
-          <button onClick={() => setTab("sources")}>{ui.crawlSources} <ChevronRight size={16} /></button>
         </div>
       </section>
 
+      {tab === "calendar" && <CalendarView deep={deep} status={deepStatus} catalog={planCatalog} manufacturer={manufacturer} canada={canada} history={deepHistory} country={country} onCountryChange={setCountry} />}
       {tab === "deep" && <DeepView deep={deep} status={deepStatus} catalog={planCatalog} lang={lang} carrier={carrier} onCarrierChange={(next) => changeCarrier(next, "deep")} />}
       {tab === "compare" && <MrcCompareView deep={deep} catalog={planCatalog} forward={forwardPrograms} carrier={carrier} onCarrierChange={(next) => changeCarrier(next, "compare")} />}
       {tab === "market" && <MarketOverview verizonData={verizonData} attData={attData} tmobileData={tmobileData} setCarrier={(next) => changeCarrier(next, "overview")} lang={lang} />}
