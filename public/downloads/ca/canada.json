@@ -559,33 +559,568 @@
   }
  },
  "telus": {
-  "stale": true,
-  "cards": [],
-  "observedDate": null,
+  "stale": false,
+  "cards": [
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "iPhone 17 Pro Max",
+    "retail": 1799.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 15.0,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "iPhone 17",
+    "retail": 1335.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 5.0,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "Galaxy S26 FE",
+    "retail": 1230.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 0.0,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "Pixel 11",
+    "retail": 1465.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 0.0,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "iPhone 18 Pro",
+    "retail": 1799.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 33.63,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "Galaxy S26",
+    "retail": 1695.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 0.0,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "Galaxy S26 Ultra",
+    "retail": 2480.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 24.0,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "Pixel 11 Pro",
+    "retail": 1755.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 0.0,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "Pixel 11 Pro Fold",
+    "retail": 2925.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 40.0,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "Pixel 11 Pro XL",
+    "retail": 2105.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 0.0,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "iPhone 18 Pro Max",
+    "retail": 1953.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 37.46,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "Galaxy Z Fold8",
+    "retail": 2900.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 55.0,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "Galaxy Z Fold8 Ultra",
+    "retail": 3265.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 75.0,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "Galaxy Z Flip8",
+    "retail": 1875.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 24.96,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "iPhone 17 Pro",
+    "retail": 1644.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 10.0,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "iPhone 17e",
+    "retail": 1027.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 42.79,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "iPhone 16",
+    "retail": 1181.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 38.79,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "Pixel 10 Pro Fold",
+    "retail": 3005.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 50.63,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "Galaxy Z Flip7",
+    "retail": 1770.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 15.0,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "Galaxy S25+",
+    "retail": 1740.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 3.33,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "Pixel 9",
+    "retail": 1285.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 5.0,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "Galaxy S24",
+    "retail": 459.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 12.0,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "Galaxy S24 Ultra",
+    "retail": 649.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 22.0,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "iPhone 15",
+    "retail": 609.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 11.0,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "iPhone 16 Pro",
+    "retail": 1029.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 42.88,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "iPhone 15 Plus",
+    "retail": 609.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 25.38,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "iPhone 15 Pro Max",
+    "retail": 1009.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 19.0,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "iPhone 15 Pro",
+    "retail": 849.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 13.0,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "Galaxy S23",
+    "retail": 339.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 10.0,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "iPhone 16 Pro Max",
+    "retail": 1229.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 25.0,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "iPhone 16 Plus",
+    "retail": 899.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "promoDiscount": 19.0,
+    "planCondition": null,
+    "flags": []
+   }
+  ],
+  "observedDate": "2026-12-30",
   "diagnostics": {
    "hasNextData": true,
-   "keyPaths": [
-    ".props.pageProps.filterGroups[1].filters[2]",
-    ".props.pageProps.filterGroups[4].filters[2]",
-    ".props.pageProps.initialState.legal.legalConditions.when-device-price-is-with-bib",
-    ".props.pageProps.initialState.legal.legalConditions.catalogue-savings-ribbon-with-bib",
-    ".props.pageProps.initialState.app.translations",
-    ".props.pageProps.initialState.products.all[0].variants[0].price",
-    ".props.pageProps.initialState.products.all[0].variants[0].price.promotionalDiscount",
-    ".props.pageProps.initialState.products.all[0].variants[0].promotions[0]",
-    ".props.pageProps.initialState.products.all[1].variants[0].price",
-    ".props.pageProps.initialState.products.all[1].variants[0].price.promotionalDiscount",
-    ".props.pageProps.initialState.products.all[1].variants[0].promotions[0]",
-    ".props.pageProps.initialState.products.all[2].variants[0].price",
-    ".props.pageProps.initialState.products.all[2].variants[0].price.promotionalDiscount",
-    ".props.pageProps.initialState.products.all[2].variants[0].promotions[0]",
-    ".props.pageProps.initialState.products.all[3].variants[0].price",
-    ".props.pageProps.initialState.products.all[3].variants[0].price.promotionalDiscount",
-    ".props.pageProps.initialState.products.all[3].variants[0].promotions[0]",
-    ".props.pageProps.initialState.products.all[4].variants[0].price",
-    ".props.pageProps.initialState.products.all[4].variants[0].price.promotionalDiscount",
-    ".props.pageProps.initialState.products.all[4].variants[0].promotions[0]"
-   ]
+   "keyPaths": [],
+   "productCount": 49,
+   "productKeys": [
+    "brand",
+    "compatibleProducts",
+    "condition",
+    "filters",
+    "fiveGeeBadge",
+    "name",
+    "type",
+    "variants",
+    "wrappedRibbon"
+   ],
+   "variantKeys": [
+    "colour",
+    "image",
+    "price",
+    "promotions",
+    "redirectionUrl"
+   ],
+   "priceLeavesSample": {
+    "msrp": 1799.0,
+    "financing.installment.amount": 0.0,
+    "financing.installment.amountAfterDiscounts": 15.0,
+    "financing.installment.duration": 24.0,
+    "financing.upfrontAfterDiscounts": 0.0,
+    "promotionalDiscount.amount": 1439.0
+   },
+   "schema": "initialState.products.all"
   },
   "source": {
    "type": "public_page",
@@ -2368,13 +2903,6 @@
    "site": "Telus",
    "url": "https://www.telus.com/en/mobility/devices/category/phones",
    "status": 200,
-   "bytes": 586242,
-   "hasNextData": true
-  },
-  {
-   "site": "Telus",
-   "url": "https://www.telus.com/en/mobility/phones",
-   "status": 200,
    "bytes": 586243,
    "hasNextData": true
   },
@@ -2390,7 +2918,7 @@
    "site": "AppleCA",
    "url": "https://www.apple.com/ca/shop/trade-in",
    "status": 200,
-   "bytes": 350695
+   "bytes": 350711
   }
  ],
  "manufacturers": {
