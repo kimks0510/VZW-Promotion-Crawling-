@@ -640,8 +640,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": 560.52,
-     "monthly": 14.99
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 3,
@@ -649,8 +649,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": 560.52,
-     "monthly": 14.99
+     "credit": null,
+     "monthly": null
     }
    ],
    "headlineCredit": null,
@@ -669,8 +669,7 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
-    "trade-in device amounts (public terms): $35",
+    "Eligible unlimited plan",
     "Direct AT&T Grid card and offer terms.",
     "headline credit unresolved: card states an additional monthly bill credit that may already be inside the advertised monthly (double-count guard); monthly kept, credit not published until detail terms resolve it"
    ],
@@ -688,28 +687,30 @@
     "followUp",
     "headlineCredit(double-count-unresolved)",
     "lineActions.new_vs_aal",
-    "lineCharge"
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
    ],
    "legacy": {
     "offerId": "70106a1224519974",
     "mechanic": "EIP",
-    "plan": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
+    "plan": "Eligible unlimited plan",
     "lineAction": "New line",
     "headline": "$561 off",
-    "tiv": "$35",
+    "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
     "tierCredits": null,
     "retailSource": null,
     "siblingOf": null,
-    "detailScreenshot": "./att-evidence/details/70106a1224519974-expanded.jpg",
-    "detailInitialScreenshot": "./att-evidence/details/70106a1224519974-offer.jpg",
+    "detailScreenshot": null,
+    "detailInitialScreenshot": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "filled",
-     "low": "filled"
+     "mid": "unknown",
+     "low": "unknown"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -737,21 +738,7 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Extra 2.0",
-     "tier": "Mid",
-     "status": "current",
-     "requirement": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Value 2.0",
-     "tier": "Low",
-     "status": "current",
-     "requirement": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
+     "requirement": "Eligible unlimited plan",
      "planIds": []
     }
    ],
@@ -766,40 +753,30 @@
      "termMonths": 36,
      "totalMonthly": 104.99,
      "totalCostTerm": 3779.64,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 0.0,
-      "netDeltaTerm": 1440.0
-     }
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
-     "deviceMonthly": 14.99,
-     "creditTotal": 560.52,
-     "monthlyCredit": 15.57,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 84.99,
-     "totalCostTerm": 3059.64,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 0.0,
-      "netDeltaTerm": 720.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
-     "deviceMonthly": 14.99,
-     "creditTotal": 560.52,
-     "monthlyCredit": 15.57,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 64.99,
-     "totalCostTerm": 2339.64,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -836,8 +813,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": 480.6,
-     "monthly": 19.99
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 3,
@@ -845,8 +822,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": 480.6,
-     "monthly": 19.99
+     "credit": null,
+     "monthly": null
     }
    ],
    "headlineCredit": null,
@@ -865,8 +842,7 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
-    "trade-in device amounts (public terms): $35",
+    "Eligible unlimited plan",
     "Direct AT&T Grid card and offer terms.",
     "headline credit unresolved: card states an additional monthly bill credit that may already be inside the advertised monthly (double-count guard); monthly kept, credit not published until detail terms resolve it"
    ],
@@ -884,28 +860,30 @@
     "followUp",
     "headlineCredit(double-count-unresolved)",
     "lineActions.new_vs_aal",
-    "lineCharge"
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
    ],
    "legacy": {
     "offerId": "2aa25b8449005ce1",
     "mechanic": "EIP",
-    "plan": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
+    "plan": "Eligible unlimited plan",
     "lineAction": "New line",
     "headline": "$481 off",
-    "tiv": "$35",
+    "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
     "tierCredits": null,
     "retailSource": null,
     "siblingOf": null,
-    "detailScreenshot": "./att-evidence/details/2aa25b8449005ce1-expanded.jpg",
-    "detailInitialScreenshot": "./att-evidence/details/2aa25b8449005ce1-offer.jpg",
+    "detailScreenshot": null,
+    "detailInitialScreenshot": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "filled",
-     "low": "filled"
+     "mid": "unknown",
+     "low": "unknown"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -933,21 +911,7 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Extra 2.0",
-     "tier": "Mid",
-     "status": "current",
-     "requirement": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Value 2.0",
-     "tier": "Low",
-     "status": "current",
-     "requirement": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
+     "requirement": "Eligible unlimited plan",
      "planIds": []
     }
    ],
@@ -962,40 +926,203 @@
      "termMonths": 36,
      "totalMonthly": 109.99,
      "totalCostTerm": 3959.64,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 0.0,
-      "netDeltaTerm": 1440.0
-     }
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
-     "deviceMonthly": 19.99,
-     "creditTotal": 480.6,
-     "monthlyCredit": 13.35,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 89.99,
-     "totalCostTerm": 3239.64,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 0.0,
-      "netDeltaTerm": 720.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
-     "deviceMonthly": 19.99,
-     "creditTotal": 480.6,
-     "monthlyCredit": 13.35,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 69.99,
-     "totalCostTerm": 2519.64,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "att-23ea4aaa89fba13f",
+   "carrier": "AT&T",
+   "brand": "Apple",
+   "queryModels": [
+    "iPhone with AT"
+   ],
+   "headlineModel": "iPhone with AT",
+   "benefitModel": "iPhone with AT",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "New line",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 1200.24,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": null,
+   "headlineMonthly": 0.0,
+   "retail": 1200.24,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": true,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Eligible unlimited plan",
+    "Direct AT&T Grid card and offer terms.",
+    "headline credit unresolved: card states an additional monthly bill credit that may already be inside the advertised monthly (double-count guard); monthly kept, credit not published until detail terms resolve it"
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.att.com/buy/phones/browse/apple/",
+    "label": "AT&T Apple phones"
+   },
+   "observedDate": "2026-12-30",
+   "confidence": "High",
+   "rawText": "Shop new iPhones Step 1 of 5 Shop and purchase 1 . Pick your device 2 . Customize your phone 3 . Choose your plan 4 . Get add-ons 5 . Review your cart Checkout Checkout Phones Phones AT&T Prepaid AT&T Prepaid Tablets Tablets Smartwatches Smartwatches Hotspots & more Hotspots & more Accessories Accessories Filter & sort Filters Clear all Show prices with trade-in On Bring your own device Get started Brand Brand Apple (42) Google (8) Motorola (5) Samsung (28) Sonim (6) [+] Show all Featured Featured 5G capable (42) Deals (4) Low cost (3) Foldables (1) eSIM capable (42) [+] Show all Color Color Black (35) Blue (20) Gold (3) Green (4) Orange (6) [+] Show all Delivery method Delivery method Free shipping Pick up at store Price range Price range FREE (2) $10 or less (3) $10 - $25 (31) $25 - $50 (18) $50 - $100 (2) Device condition Device condition New (14) AT&T Certified Pre-Owned (28) 0 items Hide filters Sort-by: Best-selling Best-selling Featured Price: low to high Price: high to low Newest Rating: high to low Show prices with trade-in Price with trade-in On Apple iPhone + iPad + Apple Watch Save up to $1,900 Learn how to get iPhone 18 Pro for $0. Plus, get iPad for $3.99/mo. and Apple Watch SE 3 for $0.99/mo. iPhone 18 Pro 256GB for $0, Watch SE 3 40mm for $0.99/mo. & iPad A16 2025 128GB for $3.99/mo. after 36 monthly credits. Requires new line and purchase on 0% APR 36-mo. installment plans. Well-qualified customers only. Watch and iPad require new lines. If svc. canc., credits stop & device balance due. $35 activ./Upgrade, addnl fees, taxes, & restr’s. apply. Subj. to change. See offer details $0 with trade-in Burgundy Quick view Apple Rated4out of 5 stars with3333reviews 4.0 3K iPhone 18 Pro Price was $33.34 per month, now As low as $0.00 per month As low as $0.00 /mo. $33.34 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers Any condition trade-in Burgundy Quick view Apple Rated3.6out of 5 stars with6704reviews 3.6 6K iPhone 18 Pro Max Price was $36.12 per month, now As low as $2.78 per month As low as $2.78 /mo. $36.12 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other term",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "headlineCredit(double-count-unresolved)",
+    "lineActions.new_vs_aal",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "23ea4aaa89fba13f",
+    "mechanic": "EIP",
+    "plan": "Eligible unlimited plan",
+    "lineAction": "New line",
+    "headline": "$1,200 off",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
+    "detailScreenshot": null,
+    "detailInitialScreenshot": null,
+    "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
+    "picksRequired": null
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-30",
+    "lastSeenDate": "2026-12-30",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-30"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "AT&T Premium 2.0",
+     "tier": "High",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "AT&T Premium 2.0",
+     "planMonthly": 90,
+     "deviceMonthly": 0.0,
+     "creditTotal": 1200.24,
+     "monthlyCredit": 33.34,
+     "termMonths": 36,
+     "totalMonthly": 90.0,
+     "totalCostTerm": 3240.0,
+     "vsLow": null
+    },
+    {
+     "label": "Mid",
+     "planName": "AT&T Extra 2.0",
+     "planMonthly": 70,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    },
+    {
+     "label": "Low",
+     "planName": "AT&T Value 2.0",
+     "planMonthly": 50,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -1232,8 +1359,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": 700.2,
-     "monthly": 0.0
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 3,
@@ -1241,8 +1368,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": 700.2,
-     "monthly": 0.0
+     "credit": null,
+     "monthly": null
     }
    ],
    "headlineCredit": 700.2,
@@ -1261,8 +1388,7 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
-    "trade-in device amounts (public terms): $35 / $699",
+    "Eligible unlimited plan",
     "Direct AT&T Grid card and offer terms."
    ],
    "source": {
@@ -1278,28 +1404,30 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge"
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
    ],
    "legacy": {
     "offerId": "5c16014a6d18870f",
     "mechanic": "EIP",
-    "plan": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
+    "plan": "Eligible unlimited plan",
     "lineAction": "New line",
     "headline": "$700 off",
-    "tiv": "$35 / $699",
+    "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
     "tierCredits": null,
     "retailSource": null,
     "siblingOf": null,
-    "detailScreenshot": "./att-evidence/details/5c16014a6d18870f-expanded.jpg",
-    "detailInitialScreenshot": "./att-evidence/details/5c16014a6d18870f-offer.jpg",
+    "detailScreenshot": null,
+    "detailInitialScreenshot": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "filled",
-     "low": "filled"
+     "mid": "unknown",
+     "low": "unknown"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -1327,21 +1455,7 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Extra 2.0",
-     "tier": "Mid",
-     "status": "current",
-     "requirement": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Value 2.0",
-     "tier": "Low",
-     "status": "current",
-     "requirement": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
+     "requirement": "Eligible unlimited plan",
      "planIds": []
     }
    ],
@@ -1356,40 +1470,30 @@
      "termMonths": 36,
      "totalMonthly": 90.0,
      "totalCostTerm": 3240.0,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 0.0,
-      "netDeltaTerm": 1440.0
-     }
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
-     "deviceMonthly": 0.0,
-     "creditTotal": 700.2,
-     "monthlyCredit": 19.45,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 70.0,
-     "totalCostTerm": 2520.0,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 0.0,
-      "netDeltaTerm": 720.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
-     "deviceMonthly": 0.0,
-     "creditTotal": 700.2,
-     "monthlyCredit": 19.45,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 50.0,
-     "totalCostTerm": 1800.0,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -1607,8 +1711,7 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "NEW_NON_PORT",
-    "UPG"
+    "UNKNOWN"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -1618,7 +1721,7 @@
      "planNames": [
       "AT&T Premium 2.0"
      ],
-     "credit": 1900.0,
+     "credit": 1900.08,
      "monthly": 5.56
     },
     {
@@ -1627,8 +1730,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": 1000.0,
-     "monthly": 30.56
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 3,
@@ -1636,8 +1739,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": 500.0,
-     "monthly": 44.45
+     "credit": null,
+     "monthly": null
     }
    ],
    "headlineCredit": 1900.08,
@@ -1656,8 +1759,7 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Premium 2.0 or higher: up to $1,900 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
-    "trade-in device amounts (public terms): $35 / $60 / $80 / $95 / $290",
+    "Eligible unlimited plan",
     "Direct AT&T Grid card and offer terms."
    ],
    "source": {
@@ -1672,34 +1774,32 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.new_vs_aal",
+    "lineActions",
     "lineCharge",
+    "planTiers.low",
+    "planTiers.mid",
     "tradeIn.generationTiers"
    ],
    "legacy": {
     "offerId": "fbb69ba2cf14e722",
     "mechanic": "Trade-in",
-    "plan": "Premium 2.0 or higher: up to $1,900 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
+    "plan": "Eligible unlimited plan",
     "lineAction": "Offer-dependent",
     "headline": "$1,900 off",
-    "tiv": "$35 / $60 / $80 / $95 / $290",
+    "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
-    "tierCredits": {
-     "high": 1900.0,
-     "mid": 1000.0,
-     "low": 500.0
-    },
+    "tierCredits": null,
     "retailSource": null,
     "siblingOf": null,
-    "detailScreenshot": "./att-evidence/details/fbb69ba2cf14e722-expanded.jpg",
-    "detailInitialScreenshot": "./att-evidence/details/fbb69ba2cf14e722-offer.jpg",
+    "detailScreenshot": null,
+    "detailInitialScreenshot": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "filled",
-     "low": "filled"
+     "mid": "unknown",
+     "low": "unknown"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -1727,21 +1827,7 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Premium 2.0 or higher: up to $1,900 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Extra 2.0",
-     "tier": "Mid",
-     "status": "current",
-     "requirement": "Premium 2.0 or higher: up to $1,900 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Value 2.0",
-     "tier": "Low",
-     "status": "current",
-     "requirement": "Premium 2.0 or higher: up to $1,900 credit; Extra 2.0: up to $1,000 credit; Value 2.0: up to $500 credit",
+     "requirement": "Eligible unlimited plan",
      "planIds": []
     }
    ],
@@ -1751,45 +1837,35 @@
      "planName": "AT&T Premium 2.0",
      "planMonthly": 90,
      "deviceMonthly": 5.56,
-     "creditTotal": 1900.0,
+     "creditTotal": 1900.08,
      "monthlyCredit": 52.78,
      "termMonths": 36,
      "totalMonthly": 95.56,
      "totalCostTerm": 3440.16,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 1400.0,
-      "netDeltaTerm": 40.0
-     }
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
-     "deviceMonthly": 30.56,
-     "creditTotal": 1000.0,
-     "monthlyCredit": 27.78,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 100.56,
-     "totalCostTerm": 3620.16,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 500.0,
-      "netDeltaTerm": 220.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
-     "deviceMonthly": 44.45,
-     "creditTotal": 500.0,
-     "monthlyCredit": 13.89,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 94.45,
-     "totalCostTerm": 3400.2,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -1994,6 +2070,177 @@
    ]
   },
   {
+   "id": "att-a2d8801d7607717e",
+   "carrier": "AT&T",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy Z Flip8 is built for easy content capture"
+   ],
+   "headlineModel": "Galaxy Z Flip8 is built for easy content capture",
+   "benefitModel": "Galaxy Z Flip8 is built for easy content capture",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "New line",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 1199.88,
+     "monthly": 5.56
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 1199.88,
+   "headlineMonthly": 5.56,
+   "retail": 1400.04,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": true,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Eligible unlimited plan",
+    "Direct AT&T Grid card and offer terms."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.att.com/buy/phones/browse/samsung/",
+    "label": "AT&T Samsung phones"
+   },
+   "observedDate": "2026-12-30",
+   "confidence": "High",
+   "rawText": "Shop Samsung Galaxy phones Step 1 of 5 Shop and purchase 1 . Pick your device 2 . Customize your phone 3 . Choose your plan 4 . Get add-ons 5 . Review your cart Checkout Checkout Phones Phones AT&T Prepaid AT&T Prepaid Tablets Tablets Smartwatches Smartwatches Hotspots & more Hotspots & more Accessories Accessories Filter & sort Help me choose Filters Clear all Show prices with trade-in On Bring your own device Get started Brand Brand Apple (42) Google (8) Motorola (5) Samsung (28) Sonim (6) [+] Show all Featured Featured 5G capable (28) Deals (14) Low cost (6) Foldables (6) eSIM capable (28) [+] Show all Color Color Black (15) Blue (10) Gray (4) Pink (1) Silver (6) [+] Show all Delivery method Delivery method Free shipping Pick up at store Price range Price range FREE (6) $10 or less (15) $10 - $25 (12) $25 - $50 (4) $50 - $100 (2) Device condition Device condition New (19) AT&T Certified Pre-Owned (9) 28 items Help me choose Hide filters Sort-by: Best-selling Best-selling Featured Price: low to high Price: high to low Newest Rating: high to low Show prices with trade-in Price with trade-in On Samsung Phone + Watch + Tab Get all three for $0 Learn how to get Samsung Galaxy Z Fold8 for $0 with eligible trade-in. Plus, get Galaxy Watch9 and Tab A11+ 5G for $0. Z Fold8 256GB, Watch9 40mm and Tab A11+ 5G for $0 each after 36 monthly credits. Req. trade-in of $290 or more, 0% APR 36-mo installment plans & elig. wireless plans. Well-qualified customers. Watch & tablet req. new lines. Restrictions apply. Subj. to change. GREMLINS and all related characters and elements © & ™ Warner Bros. Entertainment Inc. (s26). See offer details Any condition trade-in Black Quick view Samsung Rated4.7out of 5 stars with25692reviews 4.7 25K Galaxy S26 Ultra Price was $38.89 per month, now As low as $5.56 per month As low as $5.56 /mo. $38.89 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers New lines only. No trade-in Graphite Quick view Samsung Rated4.6out of 5 stars with711reviews 4.6 711 Galaxy S26 FE Price was $19.45 per month, now $0.00 per month $0.00 /mo. $19.45 /mo. Requires new line & eligible plan. Price after cr",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "a2d8801d7607717e",
+    "mechanic": "EIP",
+    "plan": "Eligible unlimited plan",
+    "lineAction": "New line",
+    "headline": "$1,200 off",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
+    "detailScreenshot": null,
+    "detailInitialScreenshot": null,
+    "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
+    "picksRequired": null
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-30",
+    "lastSeenDate": "2026-12-30",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-30"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "AT&T Premium 2.0",
+     "tier": "High",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "AT&T Premium 2.0",
+     "planMonthly": 90,
+     "deviceMonthly": 5.56,
+     "creditTotal": 1199.88,
+     "monthlyCredit": 33.33,
+     "termMonths": 36,
+     "totalMonthly": 95.56,
+     "totalCostTerm": 3440.16,
+     "vsLow": null
+    },
+    {
+     "label": "Mid",
+     "planName": "AT&T Extra 2.0",
+     "planMonthly": 70,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    },
+    {
+     "label": "Low",
+     "planName": "AT&T Value 2.0",
+     "planMonthly": 50,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    }
+   ]
+  },
+  {
    "id": "att-57cb18ef0a70c5f2",
    "carrier": "AT&T",
    "brand": "Google",
@@ -2006,8 +2253,7 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "NEW_NON_PORT",
-    "UPG"
+    "UNKNOWN"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -2017,7 +2263,7 @@
      "planNames": [
       "AT&T Premium 2.0"
      ],
-     "credit": 1150.0,
+     "credit": 1150.2,
      "monthly": 0.0
     },
     {
@@ -2026,8 +2272,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": 1150.0,
-     "monthly": 0.01
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 3,
@@ -2035,8 +2281,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": 500.0,
-     "monthly": 18.06
+     "credit": null,
+     "monthly": null
     }
    ],
    "headlineCredit": 1150.2,
@@ -2045,7 +2291,7 @@
    "termMonths": 36,
    "tradeIn": {
     "required": true,
-    "anyCondition": true,
+    "anyCondition": false,
     "generationTiers": []
    },
    "startDate": null,
@@ -2055,8 +2301,7 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Extra 2.0 or higher: up to $1,150 credit; Extra 2.0 or higher: up to $1,150 credit; Value 2.0: up to $500 credit",
-    "trade-in device amounts (public terms): $35 / $60 / $95",
+    "Eligible unlimited plan",
     "Direct AT&T Grid card and offer terms."
    ],
    "source": {
@@ -2071,34 +2316,32 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.new_vs_aal",
+    "lineActions",
     "lineCharge",
+    "planTiers.low",
+    "planTiers.mid",
     "tradeIn.generationTiers"
    ],
    "legacy": {
     "offerId": "57cb18ef0a70c5f2",
     "mechanic": "Trade-in",
-    "plan": "Extra 2.0 or higher: up to $1,150 credit; Extra 2.0 or higher: up to $1,150 credit; Value 2.0: up to $500 credit",
+    "plan": "Eligible unlimited plan",
     "lineAction": "Offer-dependent",
     "headline": "$1,150 off",
-    "tiv": "$35 / $60 / $95",
+    "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
-    "tierCredits": {
-     "mid": 1150.0,
-     "low": 500.0,
-     "high": 1150.0
-    },
+    "tierCredits": null,
     "retailSource": null,
     "siblingOf": null,
-    "detailScreenshot": "./att-evidence/details/57cb18ef0a70c5f2-expanded.jpg",
-    "detailInitialScreenshot": "./att-evidence/details/57cb18ef0a70c5f2-offer.jpg",
+    "detailScreenshot": null,
+    "detailInitialScreenshot": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "filled",
-     "low": "filled"
+     "mid": "unknown",
+     "low": "unknown"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -2126,21 +2369,7 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,150 credit; Extra 2.0 or higher: up to $1,150 credit; Value 2.0: up to $500 credit",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Extra 2.0",
-     "tier": "Mid",
-     "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,150 credit; Extra 2.0 or higher: up to $1,150 credit; Value 2.0: up to $500 credit",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Value 2.0",
-     "tier": "Low",
-     "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,150 credit; Extra 2.0 or higher: up to $1,150 credit; Value 2.0: up to $500 credit",
+     "requirement": "Eligible unlimited plan",
      "planIds": []
     }
    ],
@@ -2150,45 +2379,35 @@
      "planName": "AT&T Premium 2.0",
      "planMonthly": 90,
      "deviceMonthly": 0.0,
-     "creditTotal": 1150.0,
-     "monthlyCredit": 31.94,
+     "creditTotal": 1150.2,
+     "monthlyCredit": 31.95,
      "termMonths": 36,
      "totalMonthly": 90.0,
      "totalCostTerm": 3240.0,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 650.0,
-      "netDeltaTerm": 790.0
-     }
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
-     "deviceMonthly": 0.01,
-     "creditTotal": 1150.0,
-     "monthlyCredit": 31.94,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 70.01,
-     "totalCostTerm": 2520.36,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 650.0,
-      "netDeltaTerm": 70.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
-     "deviceMonthly": 18.06,
-     "creditTotal": 500.0,
-     "monthlyCredit": 13.89,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 68.06,
-     "totalCostTerm": 2450.16,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -2206,8 +2425,7 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "NEW_NON_PORT",
-    "UPG"
+    "UNKNOWN"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -2226,8 +2444,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": 1350.0,
-     "monthly": 0.0
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 3,
@@ -2235,8 +2453,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": 500.0,
-     "monthly": 23.61
+     "credit": null,
+     "monthly": null
     }
    ],
    "headlineCredit": 1350.0,
@@ -2255,8 +2473,7 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Extra 2.0 or higher: up to $1,350 credit; Extra 2.0 or higher: up to $1,350 credit; Value 2.0: up to $500 credit",
-    "trade-in device amounts (public terms): $35 / $60 / $95",
+    "Eligible unlimited plan",
     "Direct AT&T Grid card and offer terms."
    ],
    "source": {
@@ -2271,34 +2488,32 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.new_vs_aal",
+    "lineActions",
     "lineCharge",
+    "planTiers.low",
+    "planTiers.mid",
     "tradeIn.generationTiers"
    ],
    "legacy": {
     "offerId": "161875dab936e2ff",
     "mechanic": "Trade-in",
-    "plan": "Extra 2.0 or higher: up to $1,350 credit; Extra 2.0 or higher: up to $1,350 credit; Value 2.0: up to $500 credit",
+    "plan": "Eligible unlimited plan",
     "lineAction": "Offer-dependent",
     "headline": "$1,350 off",
-    "tiv": "$35 / $60 / $95",
+    "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
-    "tierCredits": {
-     "mid": 1350.0,
-     "low": 500.0,
-     "high": 1350.0
-    },
+    "tierCredits": null,
     "retailSource": null,
     "siblingOf": null,
-    "detailScreenshot": "./att-evidence/details/161875dab936e2ff-expanded.jpg",
+    "detailScreenshot": "./att-evidence/details/161875dab936e2ff-offer.jpg",
     "detailInitialScreenshot": "./att-evidence/details/161875dab936e2ff-offer.jpg",
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "filled",
-     "low": "filled"
+     "mid": "unknown",
+     "low": "unknown"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -2326,21 +2541,7 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,350 credit; Extra 2.0 or higher: up to $1,350 credit; Value 2.0: up to $500 credit",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Extra 2.0",
-     "tier": "Mid",
-     "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,350 credit; Extra 2.0 or higher: up to $1,350 credit; Value 2.0: up to $500 credit",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Value 2.0",
-     "tier": "Low",
-     "status": "current",
-     "requirement": "Extra 2.0 or higher: up to $1,350 credit; Extra 2.0 or higher: up to $1,350 credit; Value 2.0: up to $500 credit",
+     "requirement": "Eligible unlimited plan",
      "planIds": []
     }
    ],
@@ -2355,40 +2556,30 @@
      "termMonths": 36,
      "totalMonthly": 90.0,
      "totalCostTerm": 3240.0,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 850.0,
-      "netDeltaTerm": 590.0
-     }
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
-     "deviceMonthly": 0.0,
-     "creditTotal": 1350.0,
-     "monthlyCredit": 37.5,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 70.0,
-     "totalCostTerm": 2520.0,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 850.0,
-      "netDeltaTerm": -130.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
-     "deviceMonthly": 23.61,
-     "creditTotal": 500.0,
-     "monthlyCredit": 13.89,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 73.61,
-     "totalCostTerm": 2649.96,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -2425,8 +2616,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": 940.32,
-     "monthly": 0.0
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 3,
@@ -2434,8 +2625,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": 940.32,
-     "monthly": 0.0
+     "credit": null,
+     "monthly": null
     }
    ],
    "headlineCredit": 940.32,
@@ -2454,8 +2645,7 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
-    "trade-in device amounts (public terms): $35 / $939",
+    "Eligible unlimited plan",
     "Direct AT&T Grid card and offer terms."
    ],
    "source": {
@@ -2471,15 +2661,17 @@
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
-    "lineCharge"
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
    ],
    "legacy": {
     "offerId": "3d4be8b4ab5a3d38",
     "mechanic": "EIP",
-    "plan": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
+    "plan": "Eligible unlimited plan",
     "lineAction": "New line",
     "headline": "$940 off",
-    "tiv": "$35 / $939",
+    "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
@@ -2491,8 +2683,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "filled",
-     "low": "filled"
+     "mid": "unknown",
+     "low": "unknown"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -2520,21 +2712,7 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Extra 2.0",
-     "tier": "Mid",
-     "status": "current",
-     "requirement": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Value 2.0",
-     "tier": "Low",
-     "status": "current",
-     "requirement": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
+     "requirement": "Eligible unlimited plan",
      "planIds": []
     }
    ],
@@ -2549,40 +2727,30 @@
      "termMonths": 36,
      "totalMonthly": 90.0,
      "totalCostTerm": 3240.0,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 0.0,
-      "netDeltaTerm": 1440.0
-     }
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
-     "deviceMonthly": 0.0,
-     "creditTotal": 940.32,
-     "monthlyCredit": 26.12,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 70.0,
-     "totalCostTerm": 2520.0,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 0.0,
-      "netDeltaTerm": 720.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
-     "deviceMonthly": 0.0,
-     "creditTotal": 940.32,
-     "monthlyCredit": 26.12,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 50.0,
-     "totalCostTerm": 1800.0,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -2759,14 +2927,14 @@
    ]
   },
   {
-   "id": "att-ad5cb9e292fab87d",
+   "id": "att-e8f5c65ade206f3d",
    "carrier": "AT&T",
    "brand": "Google",
    "queryModels": [
-    "Pixel 10 Price is"
+    "Pixel 10"
    ],
-   "headlineModel": "Pixel 10 Price is",
-   "benefitModel": "Pixel 10 Price is",
+   "headlineModel": "Pixel 10",
+   "benefitModel": "Pixel 10",
    "benefitType": "bill_credits",
    "category": "EIP",
    "title": null,
@@ -2840,7 +3008,7 @@
     "planTiers.mid"
    ],
    "legacy": {
-    "offerId": "ad5cb9e292fab87d",
+    "offerId": "e8f5c65ade206f3d",
     "mechanic": "EIP",
     "plan": "Eligible unlimited plan",
     "lineAction": "New line",
@@ -2961,8 +3129,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": 314.64,
-     "monthly": 5.99
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 3,
@@ -2970,8 +3138,8 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": 314.64,
-     "monthly": 5.99
+     "credit": null,
+     "monthly": null
     }
    ],
    "headlineCredit": null,
@@ -2990,8 +3158,7 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
-    "trade-in device amounts (public terms): $35",
+    "Eligible unlimited plan",
     "Direct AT&T Grid card and offer terms.",
     "headline credit unresolved: card states an additional monthly bill credit that may already be inside the advertised monthly (double-count guard); monthly kept, credit not published until detail terms resolve it"
    ],
@@ -3009,28 +3176,30 @@
     "followUp",
     "headlineCredit(double-count-unresolved)",
     "lineActions.new_vs_aal",
-    "lineCharge"
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
    ],
    "legacy": {
     "offerId": "61322a1dfdb32a00",
     "mechanic": "EIP",
-    "plan": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
+    "plan": "Eligible unlimited plan",
     "lineAction": "New line",
     "headline": "$315 off",
-    "tiv": "$35",
+    "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
     "tierCredits": null,
     "retailSource": null,
     "siblingOf": null,
-    "detailScreenshot": "./att-evidence/details/61322a1dfdb32a00-offer.jpg",
-    "detailInitialScreenshot": "./att-evidence/details/61322a1dfdb32a00-offer.jpg",
+    "detailScreenshot": null,
+    "detailInitialScreenshot": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "filled",
-     "low": "filled"
+     "mid": "unknown",
+     "low": "unknown"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -3058,21 +3227,7 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Extra 2.0",
-     "tier": "Mid",
-     "status": "current",
-     "requirement": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Value 2.0",
-     "tier": "Low",
-     "status": "current",
-     "requirement": "Eligible unlimited plan starting at $60/mo (AT&T Value 2.0 price point)",
+     "requirement": "Eligible unlimited plan",
      "planIds": []
     }
    ],
@@ -3087,40 +3242,30 @@
      "termMonths": 36,
      "totalMonthly": 95.99,
      "totalCostTerm": 3455.64,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 0.0,
-      "netDeltaTerm": 1440.0
-     }
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
-     "deviceMonthly": 5.99,
-     "creditTotal": 314.64,
-     "monthlyCredit": 8.74,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 75.99,
-     "totalCostTerm": 2735.64,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 0.0,
-      "netDeltaTerm": 720.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
-     "deviceMonthly": 5.99,
-     "creditTotal": 314.64,
-     "monthlyCredit": 8.74,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 55.99,
-     "totalCostTerm": 2015.64,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
@@ -3219,8 +3364,8 @@
     "tierCredits": null,
     "retailSource": null,
     "siblingOf": null,
-    "detailScreenshot": null,
-    "detailInitialScreenshot": null,
+    "detailScreenshot": "./att-evidence/details/22ce4ec4b7a36d05-offer.jpg",
+    "detailInitialScreenshot": "./att-evidence/details/22ce4ec4b7a36d05-offer.jpg",
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -3391,8 +3536,8 @@
     "tierCredits": null,
     "retailSource": null,
     "siblingOf": null,
-    "detailScreenshot": null,
-    "detailInitialScreenshot": null,
+    "detailScreenshot": "./att-evidence/details/a29c41599e4c8e8c-offer.jpg",
+    "detailInitialScreenshot": "./att-evidence/details/a29c41599e4c8e8c-offer.jpg",
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -3469,14 +3614,14 @@
    ]
   },
   {
-   "id": "att-72632d3386ecd79e",
+   "id": "att-cf92426b79e8675f",
    "carrier": "AT&T",
    "brand": "Motorola",
    "queryModels": [
-    "moto g stylus - 2025 Price is"
+    "moto g stylus - 2025"
    ],
-   "headlineModel": "moto g stylus - 2025 Price is",
-   "benefitModel": "moto g stylus - 2025 Price is",
+   "headlineModel": "moto g stylus - 2025",
+   "benefitModel": "moto g stylus - 2025",
    "benefitType": "bill_credits",
    "category": "EIP",
    "title": null,
@@ -3553,7 +3698,7 @@
     "planTiers.mid"
    ],
    "legacy": {
-    "offerId": "72632d3386ecd79e",
+    "offerId": "cf92426b79e8675f",
     "mechanic": "EIP",
     "plan": "Eligible unlimited plan",
     "lineAction": "New line",
@@ -3565,8 +3710,8 @@
     "tierCredits": null,
     "retailSource": null,
     "siblingOf": null,
-    "detailScreenshot": "./att-evidence/details/72632d3386ecd79e-offer.jpg",
-    "detailInitialScreenshot": "./att-evidence/details/72632d3386ecd79e-offer.jpg",
+    "detailScreenshot": "./att-evidence/details/cf92426b79e8675f-offer.jpg",
+    "detailInitialScreenshot": "./att-evidence/details/cf92426b79e8675f-offer.jpg",
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
@@ -3643,7 +3788,1729 @@
    ]
   },
   {
-   "id": "att-813167eb91e756d0",
+   "id": "att-95b153ad1428bee6",
+   "carrier": "AT&T",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy A17 5G"
+   ],
+   "headlineModel": "Galaxy A17 5G",
+   "benefitModel": "Galaxy A17 5G",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "New line",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 269.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 269.99,
+   "headlineMonthly": 0.0,
+   "retail": 269.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Eligible unlimited plan",
+    "trade-in device amounts (public terms): $0",
+    "Direct AT&T product page (model absent from SSR brand grid)."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.att.com/buy/phones/samsung-galaxy-a17-5g.html",
+    "label": "AT&T Samsung product page"
+   },
+   "observedDate": "2026-12-30",
+   "confidence": "High",
+   "rawText": "lide 2 of 6 Show slide 3 of 6 Show slide 4 of 6 Show slide 5 of 6 Show slide 6 of 6 Rated 4.1 out of 5 stars with 4431 reviews 4.1 4K Write a review Learn more about this device Samsung Galaxy A17 5G Was $7.50 per month.. Now $0.00. per month. Retail price: $269.99 $ 7.50 /mo. $ 0.00 /mo. Retail price: $269.99 Req’s new line & elig. unlimited svc (speed restr's apply). Price after credits over 36 mos. Other terms apply. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 6 ",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "95b153ad1428bee6",
+    "mechanic": "EIP",
+    "plan": "Eligible unlimited plan",
+    "lineAction": "New line",
+    "headline": "$270 off",
+    "tiv": "$0",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
+    "detailScreenshot": null,
+    "detailInitialScreenshot": null,
+    "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
+    "picksRequired": null
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-30",
+    "lastSeenDate": "2026-12-30",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-30"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "AT&T Premium 2.0",
+     "tier": "High",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "AT&T Premium 2.0",
+     "planMonthly": 90,
+     "deviceMonthly": 0.0,
+     "creditTotal": 269.99,
+     "monthlyCredit": 7.5,
+     "termMonths": 36,
+     "totalMonthly": 90.0,
+     "totalCostTerm": 3240.0,
+     "vsLow": null
+    },
+    {
+     "label": "Mid",
+     "planName": "AT&T Extra 2.0",
+     "planMonthly": 70,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    },
+    {
+     "label": "Low",
+     "planName": "AT&T Value 2.0",
+     "planMonthly": 50,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "att-159b1ee3a44a1bc9",
+   "carrier": "AT&T",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy A37 5G"
+   ],
+   "headlineModel": "Galaxy A37 5G",
+   "benefitModel": "Galaxy A37 5G",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "New line",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 382.35,
+     "monthly": 2.99
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 382.35,
+   "headlineMonthly": 2.99,
+   "retail": 489.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Eligible unlimited plan",
+    "trade-in device amounts (public terms): $2",
+    "Direct AT&T product page (model absent from SSR brand grid)."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.att.com/buy/phones/samsung-galaxy-a37-5g.html",
+    "label": "AT&T Samsung product page"
+   },
+   "observedDate": "2026-12-30",
+   "confidence": "High",
+   "rawText": " slide 2 of 6 Show slide 3 of 6 Show slide 4 of 6 Show slide 5 of 6 Show slide 6 of 6 Rated 4.2 out of 5 stars with 66 reviews 4.2 66 Write a review Learn more about this device Samsung Galaxy A37 5G Was $13.62 per month.. Now $2.99. per month. Retail price: $489.99 $ 13.62 /mo. $ 2.99 /mo. Retail price: $489.99 Requires new line & eligible plan. Price after credits over 36 mos. Other terms apply. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 5 offers available Get the",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "159b1ee3a44a1bc9",
+    "mechanic": "EIP",
+    "plan": "Eligible unlimited plan",
+    "lineAction": "New line",
+    "headline": "$382 off",
+    "tiv": "$2",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
+    "detailScreenshot": null,
+    "detailInitialScreenshot": null,
+    "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
+    "picksRequired": null
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-30",
+    "lastSeenDate": "2026-12-30",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-30"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "AT&T Premium 2.0",
+     "tier": "High",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "AT&T Premium 2.0",
+     "planMonthly": 90,
+     "deviceMonthly": 2.99,
+     "creditTotal": 382.35,
+     "monthlyCredit": 10.62,
+     "termMonths": 36,
+     "totalMonthly": 92.99,
+     "totalCostTerm": 3347.64,
+     "vsLow": null
+    },
+    {
+     "label": "Mid",
+     "planName": "AT&T Extra 2.0",
+     "planMonthly": 70,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    },
+    {
+     "label": "Low",
+     "planName": "AT&T Value 2.0",
+     "planMonthly": 50,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "att-d78f807a67724223",
+   "carrier": "AT&T",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy A57 5G for"
+   ],
+   "headlineModel": "Galaxy A57 5G for",
+   "benefitModel": "Galaxy A57 5G for",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "New line",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 384.35,
+     "monthly": 5.99
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 384.35,
+   "headlineMonthly": 5.99,
+   "retail": 599.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Eligible unlimited plan",
+    "trade-in device amounts (public terms): $5",
+    "Direct AT&T product page (model absent from SSR brand grid)."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.att.com/buy/phones/samsung-galaxy-a57-5g.html",
+    "label": "AT&T Samsung product page"
+   },
+   "observedDate": "2026-12-30",
+   "confidence": "High",
+   "rawText": " slide 2 of 6 Show slide 3 of 6 Show slide 4 of 6 Show slide 5 of 6 Show slide 6 of 6 Rated 4.4 out of 5 stars with 15 reviews 4.4 15 Write a review Learn more about this device Samsung Galaxy A57 5G Was $16.67 per month.. Now $5.99. per month. Retail price: $599.99 $ 16.67 /mo. $ 5.99 /mo. Retail price: $599.99 When you order online. New line required. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 4 offers available Get the new Samsung Galaxy A57 5G for $5.99/mo. Save",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "d78f807a67724223",
+    "mechanic": "EIP",
+    "plan": "Eligible unlimited plan",
+    "lineAction": "New line",
+    "headline": "$384 off",
+    "tiv": "$5",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
+    "detailScreenshot": null,
+    "detailInitialScreenshot": null,
+    "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
+    "picksRequired": null
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-30",
+    "lastSeenDate": "2026-12-30",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-30"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "AT&T Premium 2.0",
+     "tier": "High",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "AT&T Premium 2.0",
+     "planMonthly": 90,
+     "deviceMonthly": 5.99,
+     "creditTotal": 384.35,
+     "monthlyCredit": 10.68,
+     "termMonths": 36,
+     "totalMonthly": 95.99,
+     "totalCostTerm": 3455.64,
+     "vsLow": null
+    },
+    {
+     "label": "Mid",
+     "planName": "AT&T Extra 2.0",
+     "planMonthly": 70,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    },
+    {
+     "label": "Low",
+     "planName": "AT&T Value 2.0",
+     "planMonthly": 50,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "att-99883422c9d797c8",
+   "carrier": "AT&T",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy Z Flip8"
+   ],
+   "headlineModel": "Galaxy Z Flip8",
+   "benefitModel": "Galaxy Z Flip8",
+   "benefitType": "bill_credits",
+   "category": "T/I",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 0.0,
+     "monthly": 33.34
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 0.0,
+   "headlineMonthly": 33.34,
+   "retail": 1199.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": true,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Eligible unlimited plan",
+    "trade-in device amounts (public terms): $0 / $33",
+    "Direct AT&T product page (model absent from SSR brand grid)."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.att.com/buy/phones/samsung-galaxy-z-flip8.html",
+    "label": "AT&T Samsung product page"
+   },
+   "observedDate": "2026-12-30",
+   "confidence": "High",
+   "rawText": "ow slide 7 of 9 Show slide 8 of 9 Show slide 9 of 9 | Experience this in 3D/AR Rated 4.7 out of 5 stars with 1487 reviews 4.7 1K Write a review Learn more about this device Samsung Galaxy Z Flip8 Was $33.34 per month. As low as. Now $0.00. per month. with eligible trade-inRetail price: $1199.99 $ 33.34 /mo. As low as $ 0.00 /mo. with eligible trade-in Retail price: $1199.99 Requires trade-in of eligible device and eligible plan. Price after up to $1200 in credits over 36 mos. Credits may vary by trade-in and wireless plan combination and may be less. Other terms apply. See offer details All monthly pricing re",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid",
+    "tradeIn.generationTiers"
+   ],
+   "legacy": {
+    "offerId": "99883422c9d797c8",
+    "mechanic": "Trade-in",
+    "plan": "Eligible unlimited plan",
+    "lineAction": "Offer-dependent",
+    "headline": "$0 off",
+    "tiv": "$0 / $33",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
+    "detailScreenshot": null,
+    "detailInitialScreenshot": null,
+    "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
+    "picksRequired": null
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-30",
+    "lastSeenDate": "2026-12-30",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-30"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "AT&T Premium 2.0",
+     "tier": "High",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "AT&T Premium 2.0",
+     "planMonthly": 90,
+     "deviceMonthly": 33.34,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
+     "termMonths": 36,
+     "totalMonthly": 123.34,
+     "totalCostTerm": 4440.24,
+     "vsLow": null
+    },
+    {
+     "label": "Mid",
+     "planName": "AT&T Extra 2.0",
+     "planMonthly": 70,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    },
+    {
+     "label": "Low",
+     "planName": "AT&T Value 2.0",
+     "planMonthly": 50,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "att-55d7cc8a9967bec6",
+   "carrier": "AT&T",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy S26+"
+   ],
+   "headlineModel": "Galaxy S26+",
+   "benefitModel": "Galaxy S26+",
+   "benefitType": "bill_credits",
+   "category": "T/I",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 0.0,
+     "monthly": 33.34
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 0.0,
+   "headlineMonthly": 33.34,
+   "retail": 1199.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": true,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Eligible unlimited plan",
+    "trade-in device amounts (public terms): $0 / $33",
+    "Direct AT&T product page (model absent from SSR brand grid)."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.att.com/buy/phones/samsung-galaxy-s26plus.html",
+    "label": "AT&T Samsung product page"
+   },
+   "observedDate": "2026-12-30",
+   "confidence": "High",
+   "rawText": " Show slide 6 of 8 Show slide 7 of 8 Show slide 8 of 8 | Experience this in 3D/AR Rated 4.6 out of 5 stars with 2541 reviews 4.6 2K Write a review Learn more about this device Samsung Galaxy S26+ Was $33.34 per month. As low as. Now $0.00. per month. with eligible trade-inRetail price: $1199.99 $ 33.34 /mo. As low as $ 0.00 /mo. with eligible trade-in Retail price: $1199.99 Requires trade-in of eligible device and eligible plan. Price after up to $1200 in credits over 36 mos. Credits may vary by trade-in and wireless plan combination and may be less. Other terms apply. See offer details All monthly pricing re",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid",
+    "tradeIn.generationTiers"
+   ],
+   "legacy": {
+    "offerId": "55d7cc8a9967bec6",
+    "mechanic": "Trade-in",
+    "plan": "Eligible unlimited plan",
+    "lineAction": "Offer-dependent",
+    "headline": "$0 off",
+    "tiv": "$0 / $33",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
+    "detailScreenshot": null,
+    "detailInitialScreenshot": null,
+    "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
+    "picksRequired": null
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-30",
+    "lastSeenDate": "2026-12-30",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-30"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "AT&T Premium 2.0",
+     "tier": "High",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "AT&T Premium 2.0",
+     "planMonthly": 90,
+     "deviceMonthly": 33.34,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
+     "termMonths": 36,
+     "totalMonthly": 123.34,
+     "totalCostTerm": 4440.24,
+     "vsLow": null
+    },
+    {
+     "label": "Mid",
+     "planName": "AT&T Extra 2.0",
+     "planMonthly": 70,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    },
+    {
+     "label": "Low",
+     "planName": "AT&T Value 2.0",
+     "planMonthly": 50,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "att-53d9d7f46107f32a",
+   "carrier": "AT&T",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy XCover7 Pro"
+   ],
+   "headlineModel": "Galaxy XCover7 Pro",
+   "benefitModel": "Galaxy XCover7 Pro",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "New line",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 0.0,
+     "monthly": 16.67
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 0.0,
+   "headlineMonthly": 16.67,
+   "retail": 599.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Eligible unlimited plan",
+    "trade-in device amounts (public terms): $16",
+    "Direct AT&T product page (model absent from SSR brand grid)."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.att.com/buy/phones/samsung-galaxy-xcover7-pro.html",
+    "label": "AT&T Samsung product page"
+   },
+   "observedDate": "2026-12-30",
+   "confidence": "High",
+   "rawText": "e 2 of 6 Show slide 3 of 6 Show slide 4 of 6 Show slide 5 of 6 Show slide 6 of 6 Learn more about this device Rated 3.5 out of 5 stars with 82 reviews 3.5 82 Write a review Samsung Galaxy XCover7 Pro $16.67 per month. Retail price: $599.99 $ 16.67 /mo. Retail price: $599.99 When you order online. New line required. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 4 offers available Unlimited wireless for $30/mo. per line and a great deal on a gr",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "53d9d7f46107f32a",
+    "mechanic": "EIP",
+    "plan": "Eligible unlimited plan",
+    "lineAction": "New line",
+    "headline": "$0 off",
+    "tiv": "$16",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
+    "detailScreenshot": null,
+    "detailInitialScreenshot": null,
+    "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
+    "picksRequired": null
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-30",
+    "lastSeenDate": "2026-12-30",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-30"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "AT&T Premium 2.0",
+     "tier": "High",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "AT&T Premium 2.0",
+     "planMonthly": 90,
+     "deviceMonthly": 16.67,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
+     "termMonths": 36,
+     "totalMonthly": 106.67,
+     "totalCostTerm": 3840.12,
+     "vsLow": null
+    },
+    {
+     "label": "Mid",
+     "planName": "AT&T Extra 2.0",
+     "planMonthly": 70,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    },
+    {
+     "label": "Low",
+     "planName": "AT&T Value 2.0",
+     "planMonthly": 50,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "att-f852aec965ae3038",
+   "carrier": "AT&T",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy S25 FE"
+   ],
+   "headlineModel": "Galaxy S25 FE",
+   "benefitModel": "Galaxy S25 FE",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "New line",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 0.0,
+     "monthly": 18.06
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 0.0,
+   "headlineMonthly": 18.06,
+   "retail": 649.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Eligible unlimited plan",
+    "trade-in device amounts (public terms): $18",
+    "Direct AT&T product page (model absent from SSR brand grid)."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.att.com/buy/phones/samsung-galaxy-s25-fe.html",
+    "label": "AT&T Samsung product page"
+   },
+   "observedDate": "2026-12-30",
+   "confidence": "High",
+   "rawText": "lide 4 of 8 Show slide 5 of 8 Show slide 6 of 8 Show slide 7 of 8 Show slide 8 of 8 Rated 4.6 out of 5 stars with 3780 reviews 4.6 3K Write a review Learn more about this device Samsung Galaxy S25 FE $18.06 per month. Retail price: $649.99 $ 18.06 /mo. Retail price: $649.99 When you order online. New line required. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 5 offers available Save 50% on Samsung accessories When you buy an eligible Samsung",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "f852aec965ae3038",
+    "mechanic": "EIP",
+    "plan": "Eligible unlimited plan",
+    "lineAction": "New line",
+    "headline": "$0 off",
+    "tiv": "$18",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
+    "detailScreenshot": null,
+    "detailInitialScreenshot": null,
+    "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
+    "picksRequired": null
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-30",
+    "lastSeenDate": "2026-12-30",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-30"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "AT&T Premium 2.0",
+     "tier": "High",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "AT&T Premium 2.0",
+     "planMonthly": 90,
+     "deviceMonthly": 18.06,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
+     "termMonths": 36,
+     "totalMonthly": 108.06,
+     "totalCostTerm": 3890.16,
+     "vsLow": null
+    },
+    {
+     "label": "Mid",
+     "planName": "AT&T Extra 2.0",
+     "planMonthly": 70,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    },
+    {
+     "label": "Low",
+     "planName": "AT&T Value 2.0",
+     "planMonthly": 50,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "att-282244f0eaf661b4",
+   "carrier": "AT&T",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy S25 Ultra"
+   ],
+   "headlineModel": "Galaxy S25 Ultra",
+   "benefitModel": "Galaxy S25 Ultra",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "New line",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 0.0,
+     "monthly": 36.12
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 0.0,
+   "headlineMonthly": 36.12,
+   "retail": 1299.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Eligible unlimited plan",
+    "trade-in device amounts (public terms): $36",
+    "Direct AT&T product page (model absent from SSR brand grid)."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.att.com/buy/phones/samsung-galaxy-s25-ultra.html",
+    "label": "AT&T Samsung product page"
+   },
+   "observedDate": "2026-12-30",
+   "confidence": "High",
+   "rawText": "ow slide 6 of 8 Show slide 7 of 8 Show slide 8 of 8 | Experience this in 3D/AR Rated 4.7 out of 5 stars with 38809 reviews 4.7 38K Write a review Learn more about this device Samsung Galaxy S25 Ultra $36.12 per month. Retail price: $1299.99 $ 36.12 /mo. Retail price: $1299.99 When you order online. New line required. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 5 offers available Save 50% on Samsung accessories When you buy an eligible Samsu",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "282244f0eaf661b4",
+    "mechanic": "EIP",
+    "plan": "Eligible unlimited plan",
+    "lineAction": "New line",
+    "headline": "$0 off",
+    "tiv": "$36",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
+    "detailScreenshot": null,
+    "detailInitialScreenshot": null,
+    "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
+    "picksRequired": null
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-30",
+    "lastSeenDate": "2026-12-30",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-30"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "AT&T Premium 2.0",
+     "tier": "High",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "AT&T Premium 2.0",
+     "planMonthly": 90,
+     "deviceMonthly": 36.12,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
+     "termMonths": 36,
+     "totalMonthly": 126.12,
+     "totalCostTerm": 4540.32,
+     "vsLow": null
+    },
+    {
+     "label": "Mid",
+     "planName": "AT&T Extra 2.0",
+     "planMonthly": 70,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    },
+    {
+     "label": "Low",
+     "planName": "AT&T Value 2.0",
+     "planMonthly": 50,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "att-38421c4470796932",
+   "carrier": "AT&T",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy Z Fold7"
+   ],
+   "headlineModel": "Galaxy Z Fold7",
+   "benefitModel": "Galaxy Z Fold7",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "New line",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 0.0,
+     "monthly": 55.56
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 0.0,
+   "headlineMonthly": 55.56,
+   "retail": 1999.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Eligible unlimited plan",
+    "trade-in device amounts (public terms): $55",
+    "Direct AT&T product page (model absent from SSR brand grid)."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.att.com/buy/phones/samsung-galaxy-z-fold7.html",
+    "label": "AT&T Samsung product page"
+   },
+   "observedDate": "2026-12-30",
+   "confidence": "High",
+   "rawText": "slide 9 of 11 Show slide 10 of 11 Show slide 11 of 11 | Experience this in 3D/AR Rated 4.6 out of 5 stars with 10416 reviews 4.6 10K Write a review Learn more about this device Samsung Galaxy Z Fold7 $55.56 per month. Retail price: $1999.99 $ 55.56 /mo. Retail price: $1999.99 When you order online. New line required. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 5 offers available Save 50% on Samsung accessories When you buy an eligible Samsu",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "38421c4470796932",
+    "mechanic": "EIP",
+    "plan": "Eligible unlimited plan",
+    "lineAction": "New line",
+    "headline": "$0 off",
+    "tiv": "$55",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
+    "detailScreenshot": null,
+    "detailInitialScreenshot": null,
+    "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
+    "picksRequired": null
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-30",
+    "lastSeenDate": "2026-12-30",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-30"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "AT&T Premium 2.0",
+     "tier": "High",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "AT&T Premium 2.0",
+     "planMonthly": 90,
+     "deviceMonthly": 55.56,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
+     "termMonths": 36,
+     "totalMonthly": 145.56,
+     "totalCostTerm": 5240.16,
+     "vsLow": null
+    },
+    {
+     "label": "Mid",
+     "planName": "AT&T Extra 2.0",
+     "planMonthly": 70,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    },
+    {
+     "label": "Low",
+     "planName": "AT&T Value 2.0",
+     "planMonthly": 50,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "att-e73e4fca1c1e1c0a",
+   "carrier": "AT&T",
+   "brand": "Apple",
+   "queryModels": [
+    "iPhone 17e 256GB for"
+   ],
+   "headlineModel": "iPhone 17e 256GB for",
+   "benefitModel": "iPhone 17e 256GB for",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "New line",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 699.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 699.99,
+   "headlineMonthly": 0.0,
+   "retail": 699.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Eligible unlimited plan",
+    "trade-in device amounts (public terms): $0",
+    "Direct AT&T product page (model absent from SSR brand grid)."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.att.com/buy/phones/apple-iphone-17e.html",
+    "label": "AT&T Apple product page"
+   },
+   "observedDate": "2026-12-30",
+   "confidence": "High",
+   "rawText": "how slide 3 of 7 Show slide 4 of 7 Show slide 5 of 7 Show slide 6 of 7 Show slide 7 of 7 Rated 3.8 out of 5 stars with 2434 reviews 3.8 2K Write a review Learn more about this device Apple iPhone 17e Was $19.45 per month.. Now $0.00. per month. Retail price: $699.99 $ 19.45 /mo. $ 0.00 /mo. Retail price: $699.99 All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all iPhones You have 4 offers available Get iPhone 17e 256GB for $0 Save when you order a new line on installment with eligible plan. No trade-in required. Pri",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "e73e4fca1c1e1c0a",
+    "mechanic": "EIP",
+    "plan": "Eligible unlimited plan",
+    "lineAction": "New line",
+    "headline": "$700 off",
+    "tiv": "$0",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
+    "detailScreenshot": null,
+    "detailInitialScreenshot": null,
+    "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
+    "picksRequired": null
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-30",
+    "lastSeenDate": "2026-12-30",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-30"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "AT&T Premium 2.0",
+     "tier": "High",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "AT&T Premium 2.0",
+     "planMonthly": 90,
+     "deviceMonthly": 0.0,
+     "creditTotal": 699.99,
+     "monthlyCredit": 19.44,
+     "termMonths": 36,
+     "totalMonthly": 90.0,
+     "totalCostTerm": 3240.0,
+     "vsLow": null
+    },
+    {
+     "label": "Mid",
+     "planName": "AT&T Extra 2.0",
+     "planMonthly": 70,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    },
+    {
+     "label": "Low",
+     "planName": "AT&T Value 2.0",
+     "planMonthly": 50,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "att-24ee81139637968b",
    "carrier": "AT&T",
    "brand": "Apple",
    "queryModels": [
@@ -3655,8 +5522,7 @@
    "category": "T/I",
    "title": null,
    "lineActions": [
-    "NEW_NON_PORT",
-    "UPG"
+    "NEW_NON_PORT"
    ],
    "lineActionRaw": "Offer-dependent",
    "planTiers": [
@@ -3666,8 +5532,8 @@
      "planNames": [
       "AT&T Premium 2.0"
      ],
-     "credit": 929.99,
-     "monthly": 0.0
+     "credit": 0.0,
+     "monthly": 25.84
     },
     {
      "tier": 2,
@@ -3675,8 +5541,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": 929.99,
-     "monthly": 0.0
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 3,
@@ -3684,12 +5550,12 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": 500.0,
-     "monthly": 11.94
+     "credit": null,
+     "monthly": null
     }
    ],
-   "headlineCredit": 929.99,
-   "headlineMonthly": 0.0,
+   "headlineCredit": 0.0,
+   "headlineMonthly": 25.84,
    "retail": 929.99,
    "termMonths": 36,
    "tradeIn": {
@@ -3704,53 +5570,48 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "High tier: up to $930 credit; Mid tier: up to $930 credit; Low tier: up to $500 credit",
-    "trade-in device amounts (public terms): $35 / $80 / $130 / $180",
-    "No AT&T Grid card for iPhone 17; expanded from the offer terms collected on iPhone 18 Pro Max, iPhone Duo card(s) (see rawText evidence). Retail: cross-carrier base-storage retail (Verizon/T-Mobile deep data); not AT&T-collected. Credits capped at retail."
+    "Eligible unlimited plan",
+    "trade-in device amounts (public terms): $0 / $25",
+    "Direct AT&T product page (model absent from SSR brand grid)."
    ],
    "source": {
     "type": "public_grid",
-    "url": "https://www.att.com/buy/phones/browse/apple/",
-    "label": "AT&T Apple phones"
+    "url": "https://www.att.com/buy/phones/apple-iphone-17.html",
+    "label": "AT&T Apple product page"
    },
    "observedDate": "2026-12-30",
    "confidence": "High",
-   "rawText": "Up to $930 off iPhone 18 Pro, iPhone 18 Pro Max, iPhone Duo, and iPhone 17 with activation on AT&T Extra 2.0 plan or higher (min. $80/mo. plus taxes and fees, before discounts for single line) and trade-in of an iPhone 14 or higher (excl. 16e), in any condition; or an eligible smartphone with min. trade-in value of $130 or more. Customers on AT&T Extra 2.0 or legacy AT&T Extra, St Max credit of up to $500 off all eligible devices with activation on Value 2.0 plan and trade-in of an iPhone 14 or higher (excl. 16e), in any condition; or an eligible smartphone with min. trade-in value of $130 or more. Max credit of up to $350 off all eligible devices with activation on any eligible unlimited plan and trade-in of any iPho",
+   "rawText": "ow slide 5 of 9 Show slide 6 of 9 Show slide 7 of 9 Show slide 8 of 9 Show slide 9 of 9 Rated 4 out of 5 stars with 4296 reviews 4.0 4K Write a review Learn more about this device Apple iPhone 17 Was $25.84 per month. As low as. Now $0.00. per month. with eligible trade-inRetail price: $929.99 $ 25.84 /mo. As low as $ 0.00 /mo. with eligible trade-in Retail price: $929.99 Requires trade-in of eligible device and eligible plan. Price after up to $930 in credits over 36 mos. Credits may vary by trade-in and wireless plan combination and may be less. Other terms apply. See offer details All monthly pricing req's",
    "evidence": null,
    "unknownFields": [
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
     "lineCharge",
+    "planTiers.low",
+    "planTiers.mid",
     "tradeIn.generationTiers"
    ],
    "legacy": {
-    "offerId": "813167eb91e756d0",
+    "offerId": "24ee81139637968b",
     "mechanic": "Trade-in",
-    "plan": "High tier: up to $930 credit; Mid tier: up to $930 credit; Low tier: up to $500 credit",
+    "plan": "Eligible unlimited plan",
     "lineAction": "Offer-dependent",
-    "headline": "$930 off",
-    "tiv": "$35 / $80 / $130 / $180",
+    "headline": "$0 off",
+    "tiv": "$0 / $25",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct (sibling in offer terms)",
-    "tierCredits": {
-     "mid": 929.99,
-     "low": 500.0,
-     "high": 929.99
-    },
-    "retailSource": "cross-carrier base-storage retail (Verizon/T-Mobile deep data); not AT&T-collected",
-    "siblingOf": [
-     "iPhone 18 Pro Max",
-     "iPhone Duo"
-    ],
+    "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "detailScreenshot": null,
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "filled",
-     "low": "filled"
+     "mid": "unknown",
+     "low": "unknown"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -3761,12 +5622,12 @@
     "picksRequired": null
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-12-21",
+    "firstSeenDate": "2026-12-30",
     "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-12-21",
+      "firstSeenDate": "2026-12-30",
       "lastSeenDate": "2026-12-30"
      }
     ],
@@ -3778,21 +5639,7 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "High tier: up to $930 credit; Mid tier: up to $930 credit; Low tier: up to $500 credit",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Extra 2.0",
-     "tier": "Mid",
-     "status": "current",
-     "requirement": "High tier: up to $930 credit; Mid tier: up to $930 credit; Low tier: up to $500 credit",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Value 2.0",
-     "tier": "Low",
-     "status": "current",
-     "requirement": "High tier: up to $930 credit; Mid tier: up to $930 credit; Low tier: up to $500 credit",
+     "requirement": "Eligible unlimited plan",
      "planIds": []
     }
    ],
@@ -3801,67 +5648,56 @@
      "label": "High",
      "planName": "AT&T Premium 2.0",
      "planMonthly": 90,
-     "deviceMonthly": 0.0,
-     "creditTotal": 929.99,
-     "monthlyCredit": 25.83,
+     "deviceMonthly": 25.84,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
      "termMonths": 36,
-     "totalMonthly": 90.0,
-     "totalCostTerm": 3240.0,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 429.99,
-      "netDeltaTerm": 1010.01
-     }
+     "totalMonthly": 115.84,
+     "totalCostTerm": 4170.24,
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
-     "deviceMonthly": 0.0,
-     "creditTotal": 929.99,
-     "monthlyCredit": 25.83,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 70.0,
-     "totalCostTerm": 2520.0,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 429.99,
-      "netDeltaTerm": 290.01
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
-     "deviceMonthly": 11.94,
-     "creditTotal": 500.0,
-     "monthlyCredit": 13.89,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 61.94,
-     "totalCostTerm": 2229.84,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
   },
   {
-   "id": "att-e5a1cb770e16c7b9",
+   "id": "att-afc5610f78c38545",
    "carrier": "AT&T",
-   "brand": "Samsung",
+   "brand": "Apple",
    "queryModels": [
-    "Galaxy S26+"
+    "iPhone Air 256GB for"
    ],
-   "headlineModel": "Galaxy S26+",
-   "benefitModel": "Galaxy S26+",
+   "headlineModel": "iPhone Air 256GB for",
+   "benefitModel": "iPhone Air 256GB for",
    "benefitType": "bill_credits",
-   "category": "T/I",
+   "category": "EIP",
    "title": null,
    "lineActions": [
-    "NEW_NON_PORT",
-    "UPG"
+    "NEW_NON_PORT"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "New line",
    "planTiers": [
     {
      "tier": 1,
@@ -3869,7 +5705,7 @@
      "planNames": [
       "AT&T Premium 2.0"
      ],
-     "credit": 1199.99,
+     "credit": 1099.99,
      "monthly": 0.0
     },
     {
@@ -3878,8 +5714,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": 1000.0,
-     "monthly": 5.56
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 3,
@@ -3887,16 +5723,16 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": 500.0,
-     "monthly": 19.44
+     "credit": null,
+     "monthly": null
     }
    ],
-   "headlineCredit": 1199.99,
+   "headlineCredit": 1099.99,
    "headlineMonthly": 0.0,
-   "retail": 1199.99,
+   "retail": 1099.99,
    "termMonths": 36,
    "tradeIn": {
-    "required": true,
+    "required": false,
     "anyCondition": false,
     "generationTiers": []
    },
@@ -3907,53 +5743,47 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "High tier: up to $1,200 credit; Mid tier: up to $1,000 credit; Low tier: up to $500 credit",
-    "trade-in device amounts (public terms): $35 / $60 / $80 / $95",
-    "No AT&T Grid card for Galaxy S26+; expanded from the offer terms collected on Galaxy S26 Ultra, Galaxy S26 card(s) (see rawText evidence). Retail: cross-carrier base-storage retail (Verizon/T-Mobile deep data); not AT&T-collected. Credits capped at retail."
+    "Eligible unlimited plan",
+    "trade-in device amounts (public terms): $0",
+    "Direct AT&T product page (model absent from SSR brand grid)."
    ],
    "source": {
     "type": "public_grid",
-    "url": "https://www.att.com/buy/phones/browse/samsung/",
-    "label": "AT&T Samsung phones"
+    "url": "https://www.att.com/buy/phones/apple-iphone-air.html",
+    "label": "AT&T Apple product page"
    },
    "observedDate": "2026-12-30",
    "confidence": "High",
-   "rawText": "Up to $1,200 off Galaxy S26+ and S26 Ultra with activation on AT&T Premium 2.0 plan or higher (starting at $100/mo. plus taxes and fees, before discounts for single line) or select retired/legacy unlimited plans and trade-in of a Galaxy S22+, Z Flip4, Z Fold3 or higher smartphone, in any condition; or an eligible smartphone with min. trade-in value of Up to $1,000 off Galaxy S26+, and S26 Ultra with activation on AT&T Extra 2.0 plan (starting at $80/mo. plus taxes and fees, before discounts for single line) or select retired/legacy unlimited plans and trade-in of a Galaxy S22+, Z Flip4, Z Fold3 or higher smartphone, in any condition; or an eligible smartphone with min. trade-in value of Up to $500 off eligible devices with activation on AT&T Value 2.0 plan (starting at $60/mo. plus taxes and fees, before discounts for single line) and trade-in of a Galaxy S10, Note10, Z Flip3 or higher smartphone, in any condition; or an eligible smartphone with min. trade-in value of $35 or more.",
+   "rawText": "ide 6 of 10 Show slide 7 of 10 Show slide 8 of 10 Show slide 9 of 10 Show slide 10 of 10 Rated 3.7 out of 5 stars with 2268 reviews 3.7 2K Write a review Learn more about this device Apple iPhone Air Was $30.56 per month.. Now $0.00. per month. Retail price: $1099.99 $ 30.56 /mo. $ 0.00 /mo. Retail price: $1099.99 All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all iPhones You have 6 offers available Get iPhone Air 256GB for $0 Save when you order a new line on installment with eligible plan. No trade-in required. P",
    "evidence": null,
    "unknownFields": [
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
     "lineCharge",
-    "tradeIn.generationTiers"
+    "planTiers.low",
+    "planTiers.mid"
    ],
    "legacy": {
-    "offerId": "e5a1cb770e16c7b9",
-    "mechanic": "Trade-in",
-    "plan": "High tier: up to $1,200 credit; Mid tier: up to $1,000 credit; Low tier: up to $500 credit",
-    "lineAction": "Offer-dependent",
-    "headline": "$1,200 off",
-    "tiv": "$35 / $60 / $80 / $95",
+    "offerId": "afc5610f78c38545",
+    "mechanic": "EIP",
+    "plan": "Eligible unlimited plan",
+    "lineAction": "New line",
+    "headline": "$1,100 off",
+    "tiv": "$0",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct (sibling in offer terms)",
-    "tierCredits": {
-     "high": 1199.99,
-     "mid": 1000.0,
-     "low": 500.0
-    },
-    "retailSource": "cross-carrier base-storage retail (Verizon/T-Mobile deep data); not AT&T-collected",
-    "siblingOf": [
-     "Galaxy S26 Ultra",
-     "Galaxy S26"
-    ],
+    "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "detailScreenshot": null,
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "filled",
-     "low": "filled"
+     "mid": "unknown",
+     "low": "unknown"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -3964,12 +5794,12 @@
     "picksRequired": null
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-12-21",
+    "firstSeenDate": "2026-12-30",
     "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-12-21",
+      "firstSeenDate": "2026-12-30",
       "lastSeenDate": "2026-12-30"
      }
     ],
@@ -3981,21 +5811,7 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "High tier: up to $1,200 credit; Mid tier: up to $1,000 credit; Low tier: up to $500 credit",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Extra 2.0",
-     "tier": "Mid",
-     "status": "current",
-     "requirement": "High tier: up to $1,200 credit; Mid tier: up to $1,000 credit; Low tier: up to $500 credit",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Value 2.0",
-     "tier": "Low",
-     "status": "current",
-     "requirement": "High tier: up to $1,200 credit; Mid tier: up to $1,000 credit; Low tier: up to $500 credit",
+     "requirement": "Eligible unlimited plan",
      "planIds": []
     }
    ],
@@ -4005,66 +5821,55 @@
      "planName": "AT&T Premium 2.0",
      "planMonthly": 90,
      "deviceMonthly": 0.0,
-     "creditTotal": 1199.99,
-     "monthlyCredit": 33.33,
+     "creditTotal": 1099.99,
+     "monthlyCredit": 30.56,
      "termMonths": 36,
      "totalMonthly": 90.0,
      "totalCostTerm": 3240.0,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 699.99,
-      "netDeltaTerm": 740.01
-     }
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
-     "deviceMonthly": 5.56,
-     "creditTotal": 1000.0,
-     "monthlyCredit": 27.78,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 75.56,
-     "totalCostTerm": 2720.16,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 500.0,
-      "netDeltaTerm": 220.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
-     "deviceMonthly": 19.44,
-     "creditTotal": 500.0,
-     "monthlyCredit": 13.89,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 69.44,
-     "totalCostTerm": 2499.84,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]
   },
   {
-   "id": "att-78c076cf40620200",
+   "id": "att-4affb56e0ba61cdc",
    "carrier": "AT&T",
-   "brand": "Samsung",
+   "brand": "Apple",
    "queryModels": [
-    "Galaxy Z Flip8"
+    "iPhone 16"
    ],
-   "headlineModel": "Galaxy Z Flip8",
-   "benefitModel": "Galaxy Z Flip8",
+   "headlineModel": "iPhone 16",
+   "benefitModel": "iPhone 16",
    "benefitType": "bill_credits",
-   "category": "T/I",
+   "category": "EIP",
    "title": null,
    "lineActions": [
-    "NEW_NON_PORT",
-    "UPG"
+    "NEW_NON_PORT"
    ],
-   "lineActionRaw": "Offer-dependent",
+   "lineActionRaw": "New line",
    "planTiers": [
     {
      "tier": 1,
@@ -4072,8 +5877,8 @@
      "planNames": [
       "AT&T Premium 2.0"
      ],
-     "credit": 1199.99,
-     "monthly": 0.0
+     "credit": 0.0,
+     "monthly": 23.06
     },
     {
      "tier": 2,
@@ -4081,8 +5886,8 @@
      "planNames": [
       "AT&T Extra 2.0"
      ],
-     "credit": 1000.0,
-     "monthly": 5.56
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 3,
@@ -4090,16 +5895,16 @@
      "planNames": [
       "AT&T Value 2.0"
      ],
-     "credit": 500.0,
-     "monthly": 19.44
+     "credit": null,
+     "monthly": null
     }
    ],
-   "headlineCredit": 1199.99,
-   "headlineMonthly": 0.0,
-   "retail": 1199.99,
+   "headlineCredit": 0.0,
+   "headlineMonthly": 23.06,
+   "retail": 829.99,
    "termMonths": 36,
    "tradeIn": {
-    "required": true,
+    "required": false,
     "anyCondition": false,
     "generationTiers": []
    },
@@ -4110,53 +5915,47 @@
    "crm": null,
    "lineCharge": null,
    "eligibilityNotes": [
-    "High tier: up to $1,200 credit; Mid tier: up to $1,000 credit; Low tier: up to $500 credit",
-    "trade-in device amounts (public terms): $35 / $60 / $80 / $95 / $290",
-    "No AT&T Grid card for Galaxy Z Flip8; expanded from the offer terms collected on Galaxy Z Fold8, Galaxy Z Fold8 Ultra card(s) (see rawText evidence). Retail: cross-carrier base-storage retail (Verizon/T-Mobile deep data); not AT&T-collected. Credits capped at retail."
+    "Eligible unlimited plan",
+    "trade-in device amounts (public terms): $23",
+    "Direct AT&T product page (model absent from SSR brand grid)."
    ],
    "source": {
     "type": "public_grid",
-    "url": "https://www.att.com/buy/phones/browse/samsung/",
-    "label": "AT&T Samsung phones"
+    "url": "https://www.att.com/buy/phones/apple-iphone-16.html",
+    "label": "AT&T Apple product page"
    },
    "observedDate": "2026-12-30",
    "confidence": "High",
-   "rawText": "Up to $1,200 off Galaxy Z Flip8, Z Fold8 and Z Fold8 Ultra with activation on AT&T Premium 2.0 plan or higher (starting at $100/mo. plus taxes and fees, before discounts for single line) or select retired/legacy unlimited plans and trade-in of a Galaxy S22+, Z Flip4, Z Fold3 or higher smartphone, in any condition; or an eligible smartphone with min. trade-in value of Up to $1,000 off Galaxy Z Flip8, Z Fold8, and Z Fold8 Ultra with activation on AT&T Extra 2.0 plan (starting at $80/mo. plus taxes and fees, before discounts for single line) or select retired/legacy unlimited plans and trade-in of a Galaxy S22+, Z Flip4, Z Fold3 or higher smartphone, in any condition; or an eligible smartphone with min. trade-in value of Up to $500 off eligible devices with activation on AT&T Value 2.0 plan (starting at $60/mo. plus taxes and fees, before discounts for single line) and trade-in of a Galaxy S10, Note10, Z Flip3 or higher smartphone, in any condition; or an eligible smartphone with min. trade-in value of $35 or more.",
+   "rawText": "ide 7 of 11 Show slide 8 of 11 Show slide 9 of 11 Show slide 10 of 11 Show slide 11 of 11 Rated 4.1 out of 5 stars with 4584 reviews 4.1 4K Write a review Learn more about this device Apple iPhone 16 $23.06 per month. Retail price: $829.99 $ 23.06 /mo. Retail price: $829.99 When you order online. New line required. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details You have 4 offers available Unlimited wireless for $30/mo. per line and a great deal on a great phone Price for 12 mos.",
    "evidence": null,
    "unknownFields": [
     "crm",
     "followUp",
     "lineActions.new_vs_aal",
     "lineCharge",
-    "tradeIn.generationTiers"
+    "planTiers.low",
+    "planTiers.mid"
    ],
    "legacy": {
-    "offerId": "78c076cf40620200",
-    "mechanic": "Trade-in",
-    "plan": "High tier: up to $1,200 credit; Mid tier: up to $1,000 credit; Low tier: up to $500 credit",
-    "lineAction": "Offer-dependent",
-    "headline": "$1,200 off",
-    "tiv": "$35 / $60 / $80 / $95 / $290",
+    "offerId": "4affb56e0ba61cdc",
+    "mechanic": "EIP",
+    "plan": "Eligible unlimited plan",
+    "lineAction": "New line",
+    "headline": "$0 off",
+    "tiv": "$23",
     "eligibleGenerations": null,
     "portIn": null,
-    "status": "Live direct (sibling in offer terms)",
-    "tierCredits": {
-     "high": 1199.99,
-     "mid": 1000.0,
-     "low": 500.0
-    },
-    "retailSource": "cross-carrier base-storage retail (Verizon/T-Mobile deep data); not AT&T-collected",
-    "siblingOf": [
-     "Galaxy Z Fold8",
-     "Galaxy Z Fold8 Ultra"
-    ],
+    "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
     "detailScreenshot": null,
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "filled",
-     "low": "filled"
+     "mid": "unknown",
+     "low": "unknown"
     },
     "lineChargeUpTo": null,
     "fees": {
@@ -4167,12 +5966,12 @@
     "picksRequired": null
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-12-21",
+    "firstSeenDate": "2026-12-30",
     "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-12-21",
+      "firstSeenDate": "2026-12-30",
       "lastSeenDate": "2026-12-30"
      }
     ],
@@ -4184,21 +5983,7 @@
      "name": "AT&T Premium 2.0",
      "tier": "High",
      "status": "current",
-     "requirement": "High tier: up to $1,200 credit; Mid tier: up to $1,000 credit; Low tier: up to $500 credit",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Extra 2.0",
-     "tier": "Mid",
-     "status": "current",
-     "requirement": "High tier: up to $1,200 credit; Mid tier: up to $1,000 credit; Low tier: up to $500 credit",
-     "planIds": []
-    },
-    {
-     "name": "AT&T Value 2.0",
-     "tier": "Low",
-     "status": "current",
-     "requirement": "High tier: up to $1,200 credit; Mid tier: up to $1,000 credit; Low tier: up to $500 credit",
+     "requirement": "Eligible unlimited plan",
      "planIds": []
     }
    ],
@@ -4207,46 +5992,380 @@
      "label": "High",
      "planName": "AT&T Premium 2.0",
      "planMonthly": 90,
-     "deviceMonthly": 0.0,
-     "creditTotal": 1199.99,
-     "monthlyCredit": 33.33,
+     "deviceMonthly": 23.06,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
      "termMonths": 36,
-     "totalMonthly": 90.0,
-     "totalCostTerm": 3240.0,
-     "vsLow": {
-      "planDeltaMonthly": 40,
-      "planDeltaTerm": 1440,
-      "creditGain": 699.99,
-      "netDeltaTerm": 740.01
-     }
+     "totalMonthly": 113.06,
+     "totalCostTerm": 4070.16,
+     "vsLow": null
     },
     {
      "label": "Mid",
      "planName": "AT&T Extra 2.0",
      "planMonthly": 70,
-     "deviceMonthly": 5.56,
-     "creditTotal": 1000.0,
-     "monthlyCredit": 27.78,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 75.56,
-     "totalCostTerm": 2720.16,
-     "vsLow": {
-      "planDeltaMonthly": 20,
-      "planDeltaTerm": 720,
-      "creditGain": 500.0,
-      "netDeltaTerm": 220.0
-     }
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
     },
     {
      "label": "Low",
      "planName": "AT&T Value 2.0",
      "planMonthly": 50,
-     "deviceMonthly": 19.44,
-     "creditTotal": 500.0,
-     "monthlyCredit": 13.89,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 69.44,
-     "totalCostTerm": 2499.84,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "att-1e64a95e004e703c",
+   "carrier": "AT&T",
+   "brand": "Google",
+   "queryModels": [
+    "Pixel 10 Pro XL"
+   ],
+   "headlineModel": "Pixel 10 Pro XL",
+   "benefitModel": "Pixel 10 Pro XL",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "New line",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 0.0,
+     "monthly": 34.73
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 0.0,
+   "headlineMonthly": 34.73,
+   "retail": 1249.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Eligible unlimited plan",
+    "trade-in device amounts (public terms): $34",
+    "Direct AT&T product page (model absent from SSR brand grid)."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.att.com/buy/phones/google-pixel-10-pro-xl.html",
+    "label": "AT&T Google product page"
+   },
+   "observedDate": "2026-12-30",
+   "confidence": "High",
+   "rawText": "slide 4 of 8 Show slide 5 of 8 Show slide 6 of 8 Show slide 7 of 8 Show slide 8 of 8 Rated 4 out of 5 stars with 511 reviews 4.0 511 Write a review Learn more about this device Google Pixel 10 Pro XL $34.73 per month. Retail price: $1249.99 $ 34.73 /mo. Retail price: $1249.99 When you order online. New line required. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details You have 4 offers available Unlimited wireless for $30/mo. per line and a great deal on a great phone Price for 12 mo",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "1e64a95e004e703c",
+    "mechanic": "EIP",
+    "plan": "Eligible unlimited plan",
+    "lineAction": "New line",
+    "headline": "$0 off",
+    "tiv": "$34",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
+    "detailScreenshot": null,
+    "detailInitialScreenshot": null,
+    "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
+    "picksRequired": null
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-30",
+    "lastSeenDate": "2026-12-30",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-30"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "AT&T Premium 2.0",
+     "tier": "High",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "AT&T Premium 2.0",
+     "planMonthly": 90,
+     "deviceMonthly": 34.73,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
+     "termMonths": 36,
+     "totalMonthly": 124.73,
+     "totalCostTerm": 4490.28,
+     "vsLow": null
+    },
+    {
+     "label": "Mid",
+     "planName": "AT&T Extra 2.0",
+     "planMonthly": 70,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    },
+    {
+     "label": "Low",
+     "planName": "AT&T Value 2.0",
+     "planMonthly": 50,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "att-2fa1ebed66cf80e7",
+   "carrier": "AT&T",
+   "brand": "Google",
+   "queryModels": [
+    "Pixel 10 Pro"
+   ],
+   "headlineModel": "Pixel 10 Pro",
+   "benefitModel": "Pixel 10 Pro",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "New line",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 0.0,
+     "monthly": 29.17
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 0.0,
+   "headlineMonthly": 29.17,
+   "retail": 1049.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Eligible unlimited plan",
+    "trade-in device amounts (public terms): $29",
+    "Direct AT&T product page (model absent from SSR brand grid)."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.att.com/buy/phones/google-pixel-10-pro.html",
+    "label": "AT&T Google product page"
+   },
+   "observedDate": "2026-12-30",
+   "confidence": "High",
+   "rawText": " slide 4 of 8 Show slide 5 of 8 Show slide 6 of 8 Show slide 7 of 8 Show slide 8 of 8 Rated 4.1 out of 5 stars with 265 reviews 4.1 265 Write a review Learn more about this device Google Pixel 10 Pro $29.17 per month. Retail price: $1049.99 $ 29.17 /mo. Retail price: $1049.99 When you order online. New line required. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details You have 4 offers available Unlimited wireless for $30/mo. per line and a great deal on a great phone Price for 12 mo",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal",
+    "lineCharge",
+    "planTiers.low",
+    "planTiers.mid"
+   ],
+   "legacy": {
+    "offerId": "2fa1ebed66cf80e7",
+    "mechanic": "EIP",
+    "plan": "Eligible unlimited plan",
+    "lineAction": "New line",
+    "headline": "$0 off",
+    "tiv": "$29",
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
+    "detailScreenshot": null,
+    "detailInitialScreenshot": null,
+    "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "filled",
+     "mid": "unknown",
+     "low": "unknown"
+    },
+    "lineChargeUpTo": null,
+    "fees": {
+     "activationUpgradeFee": 35.0,
+     "adminRegulatoryMonthly": 4.99,
+     "source": "AT&T legal fee schedule (public)"
+    },
+    "picksRequired": null
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-30",
+    "lastSeenDate": "2026-12-30",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-30"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "AT&T Premium 2.0",
+     "tier": "High",
+     "status": "current",
+     "requirement": "Eligible unlimited plan",
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "AT&T Premium 2.0",
+     "planMonthly": 90,
+     "deviceMonthly": 29.17,
+     "creditTotal": 0.0,
+     "monthlyCredit": 0.0,
+     "termMonths": 36,
+     "totalMonthly": 119.17,
+     "totalCostTerm": 4290.12,
+     "vsLow": null
+    },
+    {
+     "label": "Mid",
+     "planName": "AT&T Extra 2.0",
+     "planMonthly": 70,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    },
+    {
+     "label": "Low",
+     "planName": "AT&T Value 2.0",
+     "planMonthly": 50,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     }
    ]

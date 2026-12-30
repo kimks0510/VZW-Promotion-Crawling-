@@ -10760,7 +10760,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -11030,7 +11030,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -34451,8 +34451,8 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 420.0,
+     "monthly": 1.94
     }
    ],
    "headlineCredit": 490,
@@ -34475,7 +34475,8 @@
     "promoType=BIC",
     "campaignIds=['123790']",
     "sedOfferId=494166",
-    "isPortInRestricted=False"
+    "isPortInRestricted=False",
+    "UPG Low via getSeoDetails EUP preselect rotation sibling"
    ],
    "source": {
     "type": "public_grid",
@@ -34489,14 +34490,13 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)"
+    "lineCharge"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "promotionId": "promo4406354",
     "promoType": "BIC",
@@ -34572,7 +34572,12 @@
      "termMonths": 36,
      "totalMonthly": 95,
      "totalCostTerm": 3420,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 70.0,
+      "netDeltaTerm": 1010.0
+     }
     },
     {
      "label": "Mid",
@@ -34584,18 +34589,23 @@
      "termMonths": 36,
      "totalMonthly": 80,
      "totalCostTerm": 2880,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 70.0,
+      "netDeltaTerm": 470.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 1.94,
+     "creditTotal": 420.0,
+     "monthlyCredit": 11.67,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 66.94,
+     "totalCostTerm": 2409.84,
      "vsLow": null
     }
    ]

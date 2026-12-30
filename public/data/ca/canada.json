@@ -371,15 +371,15 @@
     "carrier": "Bell",
     "model": "Google Pixel 11 Pro XL",
     "retail": 2105.0,
-    "saveOverTerm": 1505.0,
+    "saveOverTerm": 2081.0,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
-    "evidenceText": "Google Pixel 11 Pro XL $ 0 down $ 25 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$87.71 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information Google Pixel 11 Pro XL Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$87.71 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-origi",
+    "evidenceText": "Google Pixel 11 Pro XL $ 0 down $ 1 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan with Flex Option Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month Taxes extra and are based on our device full price after discount, before Flex Option amount is applied, financed over 24 months. At the end of the 2-year term, pay $576.00 (0% APR) or return your phone in good working condition. \"> Tooltip - Additional information Google Pixel 11 Pro XL Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month Taxes extra and are based on ou",
     "downPayment": 0.0,
     "returnProgram": {
      "name": "Flex Option",
-     "monthly": 25.0,
+     "monthly": 1.0,
      "termMonths": 24,
-     "buyout": null
+     "buyout": 576.0
     },
     "planMonthlyFrom": 90.0
    },
@@ -3222,7 +3222,7 @@
    "site": "Telus",
    "url": "https://www.telus.com/en/mobility/devices/category/phones",
    "status": 200,
-   "bytes": 586243,
+   "bytes": 586242,
    "hasNextData": true
   },
   {
@@ -3237,7 +3237,7 @@
    "site": "AppleCA",
    "url": "https://www.apple.com/ca/shop/trade-in",
    "status": 200,
-   "bytes": 350725
+   "bytes": 350703
   }
  ],
  "manufacturers": {

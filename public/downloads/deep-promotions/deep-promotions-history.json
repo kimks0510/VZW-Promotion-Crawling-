@@ -3,7 +3,7 @@
   "description": "Observed promotion periods from daily collection runs. firstSeenDate is the first day we observed the promotion (seeded entries may have started earlier); ended_observed means absent from a later successful collection.",
   "seeding": "Aggregate history files carry no per-promotion keys, so tracking starts at the first deep run; entries present then are seeded=true.",
   "updatedDate": "2026-12-30",
-  "entities": 200
+  "entities": 219
  },
  "entities": {
   "Verizon:promo4407073": {
@@ -5535,8 +5535,7 @@
      "Pixel 11 Pro"
     ],
     "lineActions": [
-     "NEW_NON_PORT",
-     "UPG"
+     "UNKNOWN"
     ],
     "headlineCredits": [
      1150.2
@@ -5571,8 +5570,7 @@
      "Pixel 11 Pro XL"
     ],
     "lineActions": [
-     "NEW_NON_PORT",
-     "UPG"
+     "UNKNOWN"
     ],
     "headlineCredits": [
      1350.0
@@ -6799,8 +6797,7 @@
      "Galaxy Z Fold8 Ultra"
     ],
     "lineActions": [
-     "NEW_NON_PORT",
-     "UPG"
+     "UNKNOWN"
     ],
     "headlineCredits": [
      1900.08
@@ -7616,6 +7613,671 @@
     ],
     "headlineCredits": [
      null
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:23ea4aaa89fba13f": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "iPhone with AT",
+   "headlineModel": "iPhone with AT",
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone with AT",
+    "models": [
+     "iPhone with AT"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     null
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:a2d8801d7607717e": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy Z Flip8 is built for easy content capture",
+   "headlineModel": "Galaxy Z Flip8 is built for easy content capture",
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Flip8 is built for easy content capture",
+    "models": [
+     "Galaxy Z Flip8 is built for easy content capture"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     1199.88
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:e8f5c65ade206f3d": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Pixel 10",
+   "headlineModel": "Pixel 10",
+   "signature": {
+    "brand": "Google",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Pixel 10",
+    "models": [
+     "Pixel 10"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     1150.2
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:cf92426b79e8675f": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "moto g stylus - 2025",
+   "headlineModel": "moto g stylus - 2025",
+   "signature": {
+    "brand": "Motorola",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "moto g stylus - 2025",
+    "models": [
+     "moto g stylus - 2025"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     null
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:95b153ad1428bee6": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy A17 5G",
+   "headlineModel": "Galaxy A17 5G",
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy A17 5G",
+    "models": [
+     "Galaxy A17 5G"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     269.99
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:159b1ee3a44a1bc9": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy A37 5G",
+   "headlineModel": "Galaxy A37 5G",
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy A37 5G",
+    "models": [
+     "Galaxy A37 5G"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     382.35
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:d78f807a67724223": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy A57 5G for",
+   "headlineModel": "Galaxy A57 5G for",
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy A57 5G for",
+    "models": [
+     "Galaxy A57 5G for"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     384.35
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:99883422c9d797c8": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy Z Flip8",
+   "headlineModel": "Galaxy Z Flip8",
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Flip8",
+    "models": [
+     "Galaxy Z Flip8"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     0.0
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:55d7cc8a9967bec6": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy S26+",
+   "headlineModel": "Galaxy S26+",
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26+",
+    "models": [
+     "Galaxy S26+"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     0.0
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:53d9d7f46107f32a": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy XCover7 Pro",
+   "headlineModel": "Galaxy XCover7 Pro",
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy XCover7 Pro",
+    "models": [
+     "Galaxy XCover7 Pro"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     0.0
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:f852aec965ae3038": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy S25 FE",
+   "headlineModel": "Galaxy S25 FE",
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S25 FE",
+    "models": [
+     "Galaxy S25 FE"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     0.0
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:282244f0eaf661b4": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy S25 Ultra",
+   "headlineModel": "Galaxy S25 Ultra",
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S25 Ultra",
+    "models": [
+     "Galaxy S25 Ultra"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     0.0
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:38421c4470796932": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy Z Fold7",
+   "headlineModel": "Galaxy Z Fold7",
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Fold7",
+    "models": [
+     "Galaxy Z Fold7"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     0.0
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:e73e4fca1c1e1c0a": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "iPhone 17e 256GB for",
+   "headlineModel": "iPhone 17e 256GB for",
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone 17e 256GB for",
+    "models": [
+     "iPhone 17e 256GB for"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     699.99
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:24ee81139637968b": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "iPhone 17",
+   "headlineModel": "iPhone 17",
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone 17",
+    "models": [
+     "iPhone 17"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     0.0
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:afc5610f78c38545": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "iPhone Air 256GB for",
+   "headlineModel": "iPhone Air 256GB for",
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone Air 256GB for",
+    "models": [
+     "iPhone Air 256GB for"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     1099.99
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:4affb56e0ba61cdc": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "iPhone 16",
+   "headlineModel": "iPhone 16",
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone 16",
+    "models": [
+     "iPhone 16"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     0.0
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:1e64a95e004e703c": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Pixel 10 Pro XL",
+   "headlineModel": "Pixel 10 Pro XL",
+   "signature": {
+    "brand": "Google",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Pixel 10 Pro XL",
+    "models": [
+     "Pixel 10 Pro XL"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     0.0
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:2fa1ebed66cf80e7": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Pixel 10 Pro",
+   "headlineModel": "Pixel 10 Pro",
+   "signature": {
+    "brand": "Google",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Pixel 10 Pro",
+    "models": [
+     "Pixel 10 Pro"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     0.0
     ],
     "termMonths": [
      36

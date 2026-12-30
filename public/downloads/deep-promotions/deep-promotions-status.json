@@ -8,7 +8,7 @@
   "upgMidFilled": 24,
   "upgRotationFilled": {
    "mid": 24,
-   "low": 2
+   "low": 3
   },
   "failures": 0
  },
@@ -68,15 +68,15 @@
      "not_applicable": 23
     },
     "low": {
-     "filled": 594,
-     "ineligible": 65,
+     "filled": 595,
+     "ineligible": 64,
      "not_applicable": 23
     }
    },
    "planTierCreditFilled": {
     "high": 659,
     "mid": 620,
-    "low": 594
+    "low": 595
    },
    "generationTiersFilled": 71,
    "lineActionKnown": 677,
@@ -105,15 +105,15 @@
      "ineligible": 19
     },
     "low": {
-     "filled": 62,
-     "ineligible": 30,
+     "filled": 63,
+     "ineligible": 29,
      "not_applicable": 22
     }
    },
    "planTierCreditFilled": {
     "high": 91,
     "mid": 72,
-    "low": 61
+    "low": 62
    },
    "generationTiersFilled": 41,
    "lineActionKnown": 109,
@@ -198,50 +198,50 @@
   "ok": true,
   "date": "2026-12-30",
   "stale": false,
-  "records": 26,
+  "records": 40,
   "byCategory": {
    "T/I": 13,
-   "EIP": 9,
+   "EIP": 23,
    "ETC": 4
   },
   "byBrand": {
-   "Apple": 6,
-   "Samsung": 7,
-   "Google": 5,
+   "Apple": 10,
+   "Samsung": 15,
+   "Google": 7,
    "Motorola": 4,
    "AT&T": 4
   },
   "coverage": {
-   "records": 26,
+   "records": 40,
    "planTierDenominator": {
-    "high": 22,
-    "mid": 22,
-    "low": 22
+    "high": 36,
+    "mid": 36,
+    "low": 36
    },
    "planTierStatus": {
     "high": {
-     "filled": 22,
+     "filled": 36,
      "not_applicable": 4
     },
     "mid": {
-     "filled": 17,
-     "unknown": 5,
+     "filled": 6,
+     "unknown": 30,
      "not_applicable": 4
     },
     "low": {
-     "filled": 17,
-     "unknown": 5,
+     "filled": 6,
+     "unknown": 30,
      "not_applicable": 4
     }
    },
    "planTierCreditFilled": {
-    "high": 22,
-    "mid": 17,
-    "low": 17
+    "high": 36,
+    "mid": 6,
+    "low": 6
    },
    "generationTiersFilled": 0,
-   "lineActionKnown": 21,
-   "portSplitKnown": 20,
+   "lineActionKnown": 32,
+   "portSplitKnown": 31,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 0,
@@ -250,5 +250,5 @@
   },
   "reports": []
  },
- "historyEntities": 200
+ "historyEntities": 219
 }
