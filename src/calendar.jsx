@@ -157,12 +157,13 @@ function caOffers(canada) {
         id: `ca-${carrier}-${c.model}`, carrier, brand: brandOfModel(c.model),
         model: cleanModel(c.model, brandOfModel(c.model)), category: "EIP",
         credit: c.saveAndReturnCredit ?? c.credit ?? null,
-        monthly: rp.monthly ?? c.monthly ?? null,
+        monthly: rp.monthly ?? c.keepMonthly ?? c.monthly ?? null,
         retail: c.retail ?? c.fullPrice ?? null,
-        line: rp.name || "반납형",
-        title: `${rp.name || "반납형"} ${rp.monthly != null ? `CAD ${rp.monthly}/mo × ${rp.termMonths || 24}` : "월액 미확인"}`
+        line: rp.monthly != null ? (rp.name || "반납형") : "소유형",
+        title: `${rp.monthly != null ? `${rp.name || "반납형"} CAD ${rp.monthly}/mo × ${rp.termMonths || 24}` : "반납형 월액 미확인"}`
           + `${rp.buyout != null ? ` · buyout CAD ${rp.buyout}` : ""}`
-          + `${keep.monthly != null ? ` · 소유형 CAD ${keep.monthly}/mo` : ""}`
+          + `${c.upfrontSavings != null && c.upfrontSavings > 0 ? ` · upfront savings CAD ${c.upfrontSavings}` : ""}`
+          + `${(keep.monthly ?? c.keepMonthly) != null ? ` · 소유형 CAD ${keep.monthly ?? c.keepMonthly}/mo` : ""}`
           + `${c.planMonthlyFrom != null ? ` · 요금제 CAD ${c.planMonthlyFrom}+` : ""}`,
         mrcHigh: rp.monthly != null && c.planMonthlyFrom != null
           ? Math.round((rp.monthly + c.planMonthlyFrom) * 100) / 100 : null,

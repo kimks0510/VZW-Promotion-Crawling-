@@ -3,9 +3,12 @@
 Bell device listing is SSR. Telus returns 403 from the Muse VM but
 200 with __NEXT_DATA__ on the GitHub runner (2026-12-30 probe), so
 Telus cards parse from initialState.products.all[].variants[].price
-(runner diagnostics 2026-12-30), leaves classified by key pattern
-plus the BIB invariant monthly*24 + BIB amount = retail, with
-price-leaf diagnostics recorded to pin exact key names. Rogers static HTML is an Angular shell, but its public catalog API
+(runner diagnostics 2026-12-30): msrp,
+financing.installment.amountAfterDiscounts is the headline monthly
+(Bring-It-Back-applied when promotionalDiscount.amount, the
+upfront savings, is positive; plain Easy Payment keep monthly
+when it is zero), and buyout comes only from an explicit BIB leaf
+or variant.promotions, never derived from upfront savings. Rogers static HTML is an Angular shell, but its public catalog API
 (local/devices/search?activityType=NAC, applicationid/lang/province
 headers from the public bundle, no auth) returns headline pricing:
 regularAmount, rvAmount (Save & Return residual), monthly
@@ -234,18 +237,52 @@ def _flatten_numbers(node, prefix=""):
 def _telus_price_fields(price):
     """Classify a Telus variant price object (2026-12-30 schema).
 
-    Runner diagnostics pinned the path
-    initialState.products.all[].variants[].price (with a
-    promotionalDiscount child) but not the leaf key names, so leaves
-    are classified by key pattern first and then by the published
-    invariant: Bring-It-Back monthly x 24 + BIB amount = retail
-    (e.g. S26 Ultra $24/mo, save $1,904 upfront, retail $2,480).
-    Ambiguous leaves stay unassigned rather than guessed.
+    Runner diagnostics pinned the exact leaves:
+    msrp, financing.installment.amountAfterDiscounts (headline
+    monthly), financing.installment.duration and
+    promotionalDiscount.amount (upfront savings: retail minus
+    monthly x term, e.g. S26 Ultra $24/mo, save $1,904 upfront,
+    retail $2,480). The headline monthly is Bring-It-Back-applied
+    when upfront savings are positive; with zero savings it is the
+    plain Easy Payment keep monthly. promotionalDiscount.amount is
+    NOT the buyout: it bundles the promo credit with the deferred
+    Bring-It-Back amount, so buyout stays unknown unless an
+    explicit BIB leaf is present. Older/other shapes fall back to
+    key-pattern classification plus the BIB invariant. Ambiguous
+    leaves stay unassigned rather than guessed.
     """
     leaves = _flatten_numbers(price)
     # Normalize cents-denominated leaves (>3500 that /100 lands in range).
     leaves = {k: (v / 100 if v > 3500 and v / 100 <= 3500 else v)
               for k, v in leaves.items()}
+    monthly_key = "financing.installment.amountAfterDiscounts"
+    if monthly_key in leaves:
+        monthly = leaves[monthly_key]
+        upfront = leaves.get("promotionalDiscount.amount")
+        fields = {
+            "retail": leaves.get("msrp"),
+            "termMonths": int(leaves["financing.installment.duration"])
+            if "financing.installment.duration" in leaves else 24,
+            # Upfront savings, not a pure promo credit and not buyout.
+            "upfrontSavings": upfront,
+            "promoDiscount": None,
+        }
+        # Explicit buyout leaf only; never derive it from savings.
+        for k, v in leaves.items():
+            if re.search(r"(bring|bib|deferred|balloon)", k, re.I) \
+                    and not re.search(r"month|payment|discount", k, re.I) \
+                    and 0 < v <= 3000:
+                fields["buyout"] = v
+                break
+        if upfront is not None and upfront > 1:
+            fields["returnMonthly"] = monthly
+        elif upfront is not None:
+            fields["keepMonthly"] = monthly
+        else:
+            # No savings leaf: cannot tell BIB from keep; leave both
+            # unknown rather than guessing.
+            fields["headlineMonthly"] = monthly
+        return fields, leaves
     fields = {}
 
     used = set()
@@ -256,7 +293,8 @@ def _telus_price_fields(price):
             ("keepMonthly", r"(easy|keep|financ).*(month|payment)|(month|payment).*(easy|keep)",
              0, 200, r"bring|bib"),
             ("buyout", r"bring|bib|deferred|balloon", 0, 3000, r"month|payment"),
-            ("promoDiscount", r"promotionalDiscount|promo.*discount|discount", 0, 3000, None),
+            ("promoDiscount", r"promotionalDiscount\.amount$|promoDiscount$",
+             0, 3000, r"afterDiscounts"),
             ("termMonths", r"term|months", 12, 36, None)):
         for k, v in leaves.items():
             if k in used or (excl and re.search(excl, k, re.I)):
@@ -280,7 +318,8 @@ def _telus_price_fields(price):
                 if bib < 0:
                     continue
                 for bk, bv in rest.items():
-                    if bk in (rk, mk):
+                    if bk in (rk, mk) or re.search(r"discount", bk, re.I):
+                        # A discount leaf is upfront savings, not buyout.
                         continue
                     if abs(bv - bib) <= 1.0:
                         fields.setdefault("retail", retail)
@@ -288,6 +327,29 @@ def _telus_price_fields(price):
                         fields.setdefault("buyout", bv)
                         break
     return fields, leaves
+
+
+def _telus_promotions_buyout(variant, diagnostics):
+    """Explicit Bring-It-Back amount from variant.promotions, if any.
+
+    The price object carries no buyout leaf (2026-12-30 diagnostics),
+    so search promotions for a BIB-named numeric leaf. Record a
+    small promotions sample in diagnostics to pin the shape on the
+    next runner run. Returns None when nothing explicit is found;
+    buyout is never derived from upfront savings.
+    """
+    promotions = variant.get("promotions")
+    if promotions in (None, [], {}):
+        return None
+    if "promotionsSample" not in diagnostics:
+        sample = json.dumps(promotions)[:600]
+        diagnostics["promotionsSample"] = sample
+    for k, v in _flatten_numbers(promotions).items():
+        if re.search(r"(bring|bib)", k, re.I) \
+                and not re.search(r"month|discount|save", k, re.I) \
+                and 0 < v <= 3000:
+            return v
+    return None
 
 
 def _telus_product_cards(payload, diagnostics):
@@ -322,13 +384,18 @@ def _telus_product_cards(payload, diagnostics):
             price = variant.get("price") if isinstance(
                 variant.get("price"), (dict, list)) else variant
             fields, leaves = _telus_price_fields(price)
+            if fields.get("buyout") is None:
+                fields["buyout"] = _telus_promotions_buyout(
+                    variant, diagnostics)
             if "priceLeavesSample" not in diagnostics and leaves:
                 diagnostics["priceLeavesSample"] = {
                     k: leaves[k] for k in list(leaves)[:25]}
-            if not (fields.get("retail") or fields.get("returnMonthly")):
+            if not (fields.get("retail") or fields.get("returnMonthly")
+                    or fields.get("keepMonthly")):
                 continue
-            if best is None or (fields.get("returnMonthly") or 999) < (
-                    best.get("returnMonthly") or 999):
+            headline = lambda f: (f.get("returnMonthly")
+                                  or f.get("keepMonthly") or 999)
+            if best is None or headline(fields) < headline(best):
                 best = fields
         if not best:
             continue
@@ -339,9 +406,12 @@ def _telus_product_cards(payload, diagnostics):
             flags.append("keepMonthly*24>retail")
         if keep and ret and ret > keep:
             flags.append("returnMonthly>keepMonthly")
-        if ret is not None and best.get("buyout") is not None and retail \
-                and abs(ret * 24 + best["buyout"] - retail) > 1.0:
-            flags.append("bibMonthly*24+buyout!=retail")
+        # ret*24 + buyout need not equal retail (promo credit sits
+        # between them); the checkable invariant is upfront savings.
+        upfront = best.get("upfrontSavings")
+        if ret is not None and upfront is not None and retail \
+                and abs(ret * 24 + upfront - retail) > 1.0:
+            flags.append("bibMonthly*24+upfrontSavings!=retail")
         cards.append({
             "country": "CA", "currency": "CAD", "carrier": "Telus",
             "model": model,
@@ -353,6 +423,9 @@ def _telus_product_cards(payload, diagnostics):
                 "buyout": best.get("buyout"),
             },
             "keepMonthly": keep,
+            "keepProgram": {"name": "Easy Payment", "monthly": keep,
+                            "termMonths": best.get("termMonths", 24)},
+            "upfrontSavings": best.get("upfrontSavings"),
             "promoDiscount": best.get("promoDiscount"),
             "planCondition": None,
             "flags": flags,
@@ -361,8 +434,9 @@ def _telus_product_cards(payload, diagnostics):
     by_model = {}
     for card in cards:
         cur = by_model.get(card["model"])
-        if cur is None or (card["returnProgram"]["monthly"] or 999) < (
-                cur["returnProgram"]["monthly"] or 999):
+        headline = lambda c: (c["returnProgram"]["monthly"]
+                              or c.get("keepMonthly") or 999)
+        if cur is None or headline(card) < headline(cur):
             by_model[card["model"]] = card
     return list(by_model.values())
 

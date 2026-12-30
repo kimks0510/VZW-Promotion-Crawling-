@@ -226,3 +226,62 @@ class TelusProductsSchemaTest(unittest.TestCase):
         self.assertEqual(fields["retail"], 2480)
         self.assertEqual(fields["returnMonthly"], 24)
         self.assertEqual(fields["buyout"], 1904)
+
+
+# Exact runner-pinned leaves (2026-12-30 diagnostics): headline
+# monthly is financing.installment.amountAfterDiscounts and
+# promotionalDiscount.amount is upfront savings, not buyout and
+# not the monthly. Synthetic values.
+TELUS_EXACT = """<script id="__NEXT_DATA__" type="application/json">
+{"props":{"pageProps":{"initialState":{"products":{"all":[
+ {"name":"Samsung Galaxy S26 Ultra","variants":[
+   {"price":{"msrp":2480,
+             "financing":{"installment":{"amount":0,
+               "amountAfterDiscounts":24,"duration":24},
+               "upfrontAfterDiscounts":0},
+             "promotionalDiscount":{"amount":1904}},
+    "promotions":[{"bringItBackAmount":494}]}]},
+ {"name":"Apple iPhone 17e","variants":[
+   {"price":{"msrp":1027,
+             "financing":{"installment":{"amount":42.79,
+               "amountAfterDiscounts":42.79,"duration":24},
+               "upfrontAfterDiscounts":0},
+             "promotionalDiscount":{"amount":0}}}]},
+ {"name":"Google Pixel 11","variants":[
+   {"price":{"msrp":1465,
+             "financing":{"installment":{"amount":0,
+               "amountAfterDiscounts":0,"duration":24},
+               "upfrontAfterDiscounts":0},
+             "promotionalDiscount":{"amount":1465}}}]}
+]}}}}}</script>"""
+
+
+class TelusExactSchemaTest(unittest.TestCase):
+    def test_amount_after_discounts_is_return_monthly(self):
+        cards, diag = cc.parse_telus_next_data(TELUS_EXACT)
+        ultra = [c for c in cards if "Ultra" in c["model"]][0]
+        self.assertEqual(ultra["retail"], 2480)
+        self.assertEqual(ultra["returnProgram"]["monthly"], 24)
+        # Buyout from explicit promotions leaf, not from savings.
+        self.assertEqual(ultra["returnProgram"]["buyout"], 494)
+        self.assertEqual(ultra["upfrontSavings"], 1904)
+        self.assertIsNone(ultra["promoDiscount"])
+        self.assertIsNone(ultra["keepMonthly"])
+        self.assertEqual(ultra["flags"], [])
+
+    def test_zero_savings_is_keep_monthly(self):
+        cards, _ = cc.parse_telus_next_data(TELUS_EXACT)
+        iphone = [c for c in cards if "iPhone" in c["model"]][0]
+        self.assertIsNone(iphone["returnProgram"]["monthly"])
+        self.assertIsNone(iphone["returnProgram"]["buyout"])
+        self.assertEqual(iphone["keepMonthly"], 42.79)
+        self.assertEqual(iphone["keepProgram"]["monthly"], 42.79)
+        self.assertEqual(iphone["upfrontSavings"], 0)
+
+    def test_zero_monthly_full_savings_buyout_unknown(self):
+        cards, _ = cc.parse_telus_next_data(TELUS_EXACT)
+        pixel = [c for c in cards if "Pixel" in c["model"]][0]
+        self.assertEqual(pixel["returnProgram"]["monthly"], 0)
+        # Savings must not be relabeled as buyout.
+        self.assertIsNone(pixel["returnProgram"]["buyout"])
+        self.assertEqual(pixel["upfrontSavings"], 1465)
