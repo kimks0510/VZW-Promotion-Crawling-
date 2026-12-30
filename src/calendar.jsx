@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, Search } from "lucide-react";
 import { tierEconomics } from "./plans.jsx";
 import { tierCell } from "./deep.jsx";
@@ -655,7 +655,18 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
     return { start: begin, weeks: list, today: anchor };
   }, [allOffers]);
   const totalDays = weeks.length * 7;
-  const x = (t) => Math.max(0, Math.min(totalDays, (t - start) / DAY)) * DAY_W;
+  const scrollRef = useRef(null);
+  const [scrollW, setScrollW] = useState(0);
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setScrollW(el.clientWidth));
+    ro.observe(el); setScrollW(el.clientWidth);
+    return () => ro.disconnect();
+  }, []);
+  const dayW = scrollW > LEFT_W + totalDays * DAY_W
+    ? Math.floor((scrollW - LEFT_W) / totalDays) : DAY_W;
+  const x = (t) => Math.max(0, Math.min(totalDays, (t - start) / DAY)) * dayW;
 
   // Group into carrier x brand x model x category rows with lane packing.
   const rows = useMemo(() => {
@@ -856,8 +867,8 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
         </div>
       </div>
 
-      <div className="cal-scroll">
-        <div className="cal-grid" style={{ width: LEFT_W + totalDays * DAY_W }}>
+      <div className="cal-scroll" ref={scrollRef}>
+        <div className="cal-grid" style={{ width: LEFT_W + totalDays * dayW }}>
           {/* gantt header */}
           <div className="cal-gantt-head cal-rowline">
             <div className="cal-left cal-colheads">
@@ -865,7 +876,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
               <span style={{ width: 148 }}>Model</span><span style={{ width: 70 }}>Category</span>
             </div>
             {weeks.map((w) => <div key={w} className={`cal-week ${w <= today && today < w + 7 * DAY ? "current" : ""}`}
-              style={{ width: 7 * DAY_W }}>W{isoWeek(w)}<small>{fmtDate(w).slice(5)}</small></div>)}
+              style={{ width: 7 * dayW }}>W{isoWeek(w)}<small>{fmtDate(w).slice(5)}</small></div>)}
           </div>
           <div className="cal-day-head cal-rowline">
             <div className="cal-left cal-axis-label" />
@@ -874,14 +885,14 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
               const dow = new Date(t).getUTCDay();
               return <div key={i} title={fmtDate(t)}
                 className={`cal-day ${dow === 1 ? "mon" : ""} ${dow === 0 || dow === 6 ? "weekend" : ""} ${t === today ? "today" : ""}`}
-                style={{ width: DAY_W }}>
+                style={{ width: dayW }}>
                 <small>{"일월화수목금토"[dow]}</small>{new Date(t).getUTCDate()}
               </div>;
             })}
           </div>
 
           <div className="cal-body">
-            <div className="cal-today" style={{ left: LEFT_W + x(today) + DAY_W / 2 }} title={`최신 관측 ${fmtDate(today)}`} />
+            <div className="cal-today" style={{ left: LEFT_W + x(today) + dayW / 2 }} title={`최신 관측 ${fmtDate(today)}`} />
             {rows.flatMap((row, ri) => [
               ...(ri === 0 || rows[ri - 1].group.label !== row.group.label
                 ? [<div key={`group-${row.group.label}`} className="cal-group-head cal-rowline">
@@ -898,7 +909,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
                 <span className="cal-model" style={{ width: 148 }} title={`${row.modelGroup.label}${row.retail != null ? ` · 출고가 ${money(row.retail, 0, row.offers[0]?.currency || "USD")}` : " · 출고가 미확인"}`}>{row.model}{row.retail != null && <small className="cal-model-price">{money(row.retail, 0, row.offers[0]?.currency || "USD")}</small>}</span>
                 <span style={{ width: 70 }}>{row.category === "T/I" ? "Trade-in" : row.category}</span>
               </div>
-              <div className="cal-timeline" style={{ width: totalDays * DAY_W }}>
+              <div className="cal-timeline" style={{ width: totalDays * dayW }}>
                 {row.offers.flatMap((o) => {
                   const segs = o.segments?.length ? o.segments : [{ first: o.first, last: o.last }];
                   return segs.map((seg, si) => {
@@ -908,7 +919,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
                     // never into the future. Single-observation markers
                     // stay one day wide (label may overflow, bar does not).
                     const segEnd = Math.min((seg.last ?? today) + DAY, today + DAY);
-                    const width = single ? DAY_W : Math.max(DAY_W, x(segEnd) - left);
+                    const width = single ? dayW : Math.max(dayW, x(segEnd) - left);
                     const lastSeg = si === segs.length - 1;
                     return <button key={`${o.id}-${si}`}
                       className={`cal-bar cat-${o.category.replace("/", "")} ${single ? "single" : ""} ${o.status !== "ongoing" ? "ended" : ""} ${selected?.id === o.id ? "selected" : ""}`}
