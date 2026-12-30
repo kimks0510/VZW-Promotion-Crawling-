@@ -136,8 +136,8 @@ export function tierBriefing(record, tier, econ) {
 function periodText(r) {
   const p = r.observedPeriod;
   if (!p) return "미확인";
-  const end = p.status === "ongoing" ? "진행중" : p.status === "stale_source" ? "보존본" : `종료 관측 ${p.lastSeenDate}`;
-  return `${p.firstSeenDate} ~ ${end} (관측)${p.seeded ? " · seeded" : ""}`;
+  const end = p.status === "ongoing" ? "진행중" : p.status === "stale_source" ? "보존본" : `종료 ${p.lastSeenDate}`;
+  return `${p.firstSeenDate} ~ ${end}`;
 }
 
 // Carrier selection is owned by App (header switch + snapshot views share
@@ -337,7 +337,7 @@ function DeepDetail({ record: r, carrier, catalog }) {
       <div><dt>출고가 / 월액</dt><dd>{money(r._retail, 2)} / {r._monthly != null ? `${money(r._monthly, 2)}/mo` : "미확인"}</dd></div>
       <div><dt>지원금</dt><dd className="red">{money(r._credit, 2)}</dd></div>
       <div><dt>기간 (term)</dt><dd>{r.termMonths ? `${r.termMonths}개월` : "미확인"}</dd></div>
-      <div><dt>관측 기간</dt><dd>{periodText(r)}</dd></div>
+      <div><dt>기간</dt><dd>{periodText(r)}</dd></div>
       <div><dt>사이트 표기 기간</dt><dd>{r.startDate || r.endDate ? `${r.startDate || "?"} ~ ${r.endDate || (r.endDateUndetermined ? "미정" : "?")}` : "미확인 (사이트 미표기)"}</dd></div>
       <div><dt>Line Charge</dt><dd>{r.lineCharge != null ? `${money(r.lineCharge, 2)}/mo` : "미확인"}</dd></div>
       {feeEntries.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{String(v)}</dd></div>)}
@@ -368,6 +368,6 @@ function DeepDetail({ record: r, carrier, catalog }) {
       <div className="deep-unknown-chips">{r.unknownFields.map((u) => <span key={u}>{u}</span>)}</div></section>}
 
     {r.rawText && <section className="raw-evidence"><div><Database size={15} /><strong>수집 원문</strong></div><blockquote>{r.rawText}</blockquote></section>}
-    <p className="deep-note"><ShieldCheck size={12} /> 공개 소스만 수집 · 미확인은 추정하지 않음 · <Clock3 size={12} /> 기간은 일일 실행 관측 기준</p>
+    <p className="deep-note"><ShieldCheck size={12} /> 공개 소스만 수집 · 미확인은 추정하지 않음 · <Clock3 size={12} /> 매일 1회 수집</p>
   </aside>;
 }
