@@ -134,6 +134,7 @@ def main() -> None:
     run_forward_programs()
     run_manufacturer_direct()
     run_canada()
+    run_channels()
     run_deep_promotions()
 
 
@@ -180,6 +181,17 @@ def run_canada() -> None:
         print(f"Canada check exited {result.returncode}")
     except Exception as exc:
         print(f"Canada check FAILED to run ({exc}); continuing.")
+
+
+def run_channels() -> None:
+    """Daily STR/NR channel collection (failure-isolated; collector
+    self-stages public/data/channels.json + deep-promotions mirror)."""
+    script = ROOT / "scripts" / "collect_channels.py"
+    try:
+        result = subprocess.run([sys.executable, str(script)], timeout=300, check=False)
+        print(f"Channels check exited {result.returncode}")
+    except Exception as exc:
+        print(f"Channels check FAILED to run ({exc}); continuing.")
 
 
 def run_deep_promotions() -> None:

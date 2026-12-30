@@ -16,6 +16,17 @@ const LEFT_W = 348; // Act 66 + Seg 54 + Model 158 + Category 70
 const CATEGORIES = ["T/I", "EIP", "CRM", "ETC", "TIV"];
 const US_CARRIERS = ["Verizon", "T-Mobile", "AT&T"];
 const CA_CARRIERS = ["Bell", "Telus", "Rogers"];
+// Company channel taxonomy: STR = Comcast/Charter/Tracfone/Dish +
+// Cricket (AT&T-owned), NR = Amazon/BBY. Manufacturer-direct rows are
+// the Apple닷컴/Samsung닷컴 accounts from usOffers.
+const STR_ACCOUNTS = ["Comcast", "Charter", "Tracfone", "Dish", "Cricket"];
+const NR_ACCOUNTS = ["Amazon", "BBY"];
+const ACCOUNT_GROUPS = [
+  { label: "빅3", accounts: US_CARRIERS },
+  { label: "STR", accounts: STR_ACCOUNTS },
+  { label: "NR", accounts: NR_ACCOUNTS },
+  { label: "제조사", accounts: ["Apple닷컴", "Samsung닷컴"] },
+];
 const RAW_BASE = "https://raw.githubusercontent.com/kimks0510/VZW-Promotion-Crawling-/main/public/";
 const LINE_SHORT = {
   NEW_PORT: "NEW Port", NEW_NON_PORT: "NEW Non-Port", NEW: "NEW",
@@ -233,10 +244,46 @@ function caOffers(canada) {
   return offers;
 }
 
+// ---- normalize STR/NR channel offers. Cable MVNO bill-credit offers
+// carry credit + plan; prepaid/NR upfront prices stay separate from
+// MRC (mrcHigh null, upfront shown on the bar). Single-observation
+// marker until daily history accumulates, never a fake span.
+function channelOffers(channels) {
+  const offers = [];
+  for (const [account, section] of Object.entries(channels?.channels || {})) {
+    const observed = parseDate(section.observedDate || channels?.observedDate);
+    for (const c of section.offers || []) {
+      offers.push({
+        id: `ch-${account}-${c.model}-${c.category}`,
+        carrier: account, brand: c.brand || brandOfModel(c.model),
+        model: cleanModel(c.model, c.brand), category: c.category,
+        credit: c.credit ?? null, monthly: c.monthly ?? null,
+        retail: c.retailPrice ?? null, upfront: c.upfrontPrice ?? null,
+        line: c.channelGroup === "NR" ? "언락"
+          : c.requiresBroadband ? "인터넷 필수" : "선불",
+        tierCredits: [null, null, null], tierLabels: ["해당 없음", "해당 없음", "해당 없음"],
+        mrcHigh: null, econ: [],
+        first: observed, last: observed,
+        status: section.stale ? "stale_source" : "ongoing", seeded: true,
+        segments: [],
+        periodText: `${section.observedDate || channels?.observedDate || "미확인"} 단일 관측 (기간 이력 축적 전)${section.stale ? " · 이전 수집본" : ""}`,
+        title: [c.headline, c.planCondition,
+          c.parentCarrier ? `${c.parentCarrier} 하위` : null,
+          c.statedEndDate ? `종료 ${c.statedEndDate}` : null].filter(Boolean).join(" · "),
+        termMonths: c.termMonths ?? null, currency: "USD", record: null,
+        sourceUrl: c.sourceUrl || section.source?.url || null,
+        evidenceText: c.evidenceText || null, channelGroup: c.channelGroup,
+      });
+    }
+  }
+  return offers;
+}
+
 function barLabel(o) {
   // Canada return-type cards state a monthly + buyout, not a bill credit:
   // show those instead of a misleading credit 미확인.
-  const credit = o.credit != null ? money(o.credit, 0, o.currency)
+  const credit = o.upfront != null ? `일시불 ${money(o.upfront, 2, o.currency)}${o.credit != null ? ` · 할인 ${money(o.credit, 0, o.currency)}` : ""}`
+    : o.credit != null ? money(o.credit, 0, o.currency)
     : o.monthly != null ? `${money(o.monthly, 2, o.currency)}/mo${o.buyout != null ? ` · buyout ${money(o.buyout, 0, o.currency)}` : ""}`
     : "미확인";
   const tiers = o.tierLabels?.some((v) => v !== "해당 없음")
@@ -298,7 +345,7 @@ function OfferDetail({ offer: o, country }) {
   </div>;
 }
 
-export function CalendarView({ deep, status, catalog, manufacturer, canada, history, country, onCountryChange }) {
+export function CalendarView({ deep, status, catalog, manufacturer, canada, channels, history, country, onCountryChange }) {
   const [carriers, setCarriers] = useState(() => [country === "CA" ? "Bell" : "AT&T"]); // default: one account only (AT&T first), null = all
   const [brand, setBrand] = useState("삼성+애플"); // default: AT&T account, Samsung+Apple side by side by price
   const [category, setCategory] = useState("All");
@@ -309,8 +356,9 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
   const [panelOpen, setPanelOpen] = useState(true); // left panel: open by default at narrow 188px, toggle to collapse
 
   const allOffers = useMemo(
-    () => (country === "CA" ? caOffers(canada) : usOffers(deep, catalog, manufacturer, history)),
-    [country, deep, catalog, manufacturer, canada, history]);
+    () => (country === "CA" ? caOffers(canada)
+      : [...usOffers(deep, catalog, manufacturer, history), ...channelOffers(channels)]),
+    [country, deep, catalog, manufacturer, canada, channels, history]);
   const carrierNames = useMemo(() => [...new Set(allOffers.map((o) => o.carrier))], [allOffers]);
   const brands = useMemo(() => ["삼성+애플", "All", ...new Set(allOffers.map((o) => o.brand))], [allOffers]);
 
@@ -355,7 +403,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
       if (!map.has(key)) map.set(key, { key, carrier: o.carrier, brand: o.brand, model: o.model, category: o.category, offers: [] });
       map.get(key).offers.push(o);
     }
-    const carrierRank = (c) => { const i = [...US_CARRIERS, ...CA_CARRIERS].indexOf(c); return i < 0 ? 9 : i; };
+    const carrierRank = (c) => { const i = [...US_CARRIERS, ...STR_ACCOUNTS, ...NR_ACCOUNTS, ...CA_CARRIERS].indexOf(c); return i < 0 ? 9 : i; };
     const catRank = (c) => CATEGORIES.indexOf(c);
     // Model retail price (max observed across carriers/offers) drives the
     // price-descending order; models without a known retail sink to the
@@ -448,10 +496,19 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
       {panelOpen && <>
       <h3>FILTERS</h3>
       <p className="cal-filter-label">어카운트 (기본 1개만 표시)</p>
+      {(country === "US" ? ACCOUNT_GROUPS : [{ label: "캐나다", accounts: carrierNames }]).map((g) => {
+        const present = g.accounts.filter((c) => carrierNames.includes(c));
+        if (!present.length) return null;
+        return <div key={g.label}>
+          <p className="cal-filter-sublabel">{g.label}</p>
+          <div className="cal-chip-row cal-account-row">
+            {present.map((c) => <button key={c}
+              className={carriers?.length === 1 && carriers[0] === c ? "active" : ""}
+              onClick={() => { setCarriers([c]); setSelected(null); }}>{c} <small>{allOffers.filter((o) => o.carrier === c).length}</small></button>)}
+          </div>
+        </div>;
+      })}
       <div className="cal-chip-row cal-account-row">
-        {carrierNames.map((c) => <button key={c}
-          className={carriers?.length === 1 && carriers[0] === c ? "active" : ""}
-          onClick={() => { setCarriers([c]); setSelected(null); }}>{c} <small>{allOffers.filter((o) => o.carrier === c).length}</small></button>)}
         <button className={!carriers ? "active" : ""}
           onClick={() => { setCarriers(null); setSelected(null); }}>전체</button>
       </div>
@@ -597,7 +654,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
           <div className="cal-detail-mrc">
             <small>{country === "CA" ? "MRC (요금제 하한+반납형 월액, CAD)" : "MRC High (요금제+기기)"}</small>
             <strong>{selected.mrcHigh != null ? `${money(selected.mrcHigh, 2, selected.currency)}/mo` : "미확인"}</strong>
-            <span>{selected.credit != null ? `크레딧 ${money(selected.credit, 0, selected.currency)}` : selected.saveOverTerm != null ? `24개월 절감 ${money(selected.saveOverTerm, 2, selected.currency)}` : "크레딧 해당 없음"}
+            <span>{selected.upfront != null ? `일시불 ${money(selected.upfront, 2, selected.currency)}` : ""}{selected.upfront != null && selected.credit != null ? " · " : ""}{selected.credit != null ? `크레딧 ${money(selected.credit, 0, selected.currency)}` : selected.saveOverTerm != null ? `24개월 절감 ${money(selected.saveOverTerm, 2, selected.currency)}` : selected.upfront != null ? "" : "크레딧 해당 없음"}
               {selected.monthly != null ? ` · 기기 ${money(selected.monthly, 2, selected.currency)}/mo` : ""}
               {selected.buyout != null ? ` · buyout ${money(selected.buyout, 2, selected.currency)}` : ""}
               {selected.planFrom != null ? ` · 요금제 ${money(selected.planFrom, 0, selected.currency)}+/mo` : ""}

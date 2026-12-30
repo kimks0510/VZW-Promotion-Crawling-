@@ -717,6 +717,7 @@ main{padding:18px 16px 34px}
 .cal-country button{flex:1;padding:8px 4px}
 .cal-filters h3{color:var(--ink-3);letter-spacing:.14em}
 .cal-filter-label{margin:16px 0 7px;color:var(--ink-3);letter-spacing:.06em}
+.cal-filter-sublabel{margin:8px 0 3px;font-size:10px;font-weight:800;color:var(--ink-3);letter-spacing:.08em}
 .cal-check{
   padding:6px 10px;border-radius:999px;color:var(--ink-2);font-weight:600;
   transition:background .15s;
