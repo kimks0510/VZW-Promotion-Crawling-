@@ -389,23 +389,28 @@ def parse_comcast(page_html, url, date=None):
 
 
 # ---- Charter via comparison site: one block per Spectrum plan ----
-CHARTER_BLOCK = re.compile(
-    r"Spectrum Mobile (Unlimited Plus Premium|Unlimited Plus|Unlimited) "
-    r"\$[0-9,]+ \$\d+/mo Runs on Verizon · (\w+) · (\w+) priority · "
+ALT_BLOCK = (
+    r" \$[0-9,]+ \$\d+/mo Runs on Verizon · (\w+) · (\w+) priority · "
     r"(\w+) hotspot .{0,80}?(\d+)-mo credits · Checked (\w{3} \d{1,2}) "
     r"\$([0-9,]+) off (with your phone trade-in|no trade-in needed)")
 
 
-def parse_charter_alt(page_html, model, url, date):
+ALT_BLOCKS = {
+    "Charter": re.compile(r"Spectrum Mobile (Unlimited Plus Premium|Unlimited Plus|Unlimited)" + ALT_BLOCK),
+    "Comcast": re.compile(r"Xfinity (Mobile Plus|Mobile Select)" + ALT_BLOCK),
+}
+
+
+def parse_charter_alt(page_html, model, url, date, account="Charter"):
     text = _text(page_html)
     retail = re.search(r"List price \$([0-9,]+)", text)
     if not retail:
         return []
     retail = _money(retail.group(1))
-    plans = {p["name"]: p for p in PLANS["Charter"]}
+    plans = {p["name"]: p for p in PLANS[account]}
     today = datetime.strptime(date, "%Y-%m-%d")
     groups = {}
-    for m in CHARTER_BLOCK.finditer(text):
+    for m in ALT_BLOCKS[account].finditer(text):
         plan, _data, priority, hotspot, term, checked, amount, trade = m.groups()
         seen = datetime.strptime(f"{checked} {today.year}", "%b %d %Y")
         if seen > today:
@@ -426,7 +431,7 @@ def parse_charter_alt(page_html, model, url, date):
         tiers = [g["tiers"][t] for t in ("High", "Mid", "Low") if t in g["tiers"]]
         checked = g["seen"].date().isoformat()
         offers.append(_offer(
-            "Charter", model, category="T/I" if "with your" in trade else "EIP",
+            account, model, category="T/I" if "with your" in trade else "EIP",
             credit=max(t["credit"] for t in tiers), monthly=tiers[0]["monthly"],
             retailPrice=retail, termMonths=g["term"], planTiers=tiers,
             planCondition="Trade-in required" if "with your" in trade else None,
@@ -598,20 +603,29 @@ def collect_channels(date, fetcher=fetch, sleep=time.sleep):
               f"offers {len(offers)}")
         sections[account] = _section(account, offers, date, url)
 
+    alt_pages = {}
+
+    def alt_offers(account, slugs):
+        """Comparison-site offers; each page is fetched once for both accounts."""
+        found = []
+        for slug in slugs:
+            url = CHARTER_ALT_URL + slug
+            if slug not in alt_pages:
+                alt_pages[slug] = fetcher(url)
+                sleep(SPACING_SECONDS)
+            status, body = alt_pages[slug]
+            got = (parse_charter_alt(body, CHARTER_MODELS[slug], url, date, account)
+                   if status == 200 and body else [])
+            probes.append({"site": account, "url": url, "status": status,
+                           "bytes": len(body), "offers": len(got)})
+            found.extend(got)
+        print(f"Channels {account} (third-party): offers {len(found)}")
+        return found
+
     run("Charter", CHARTER_URL,
         lambda b: parse_cable("Charter", b, CHARTER_URL))
     if not sections["Charter"]["offers"]:
-        found = []
-        for slug, model in CHARTER_MODELS.items():
-            url = CHARTER_ALT_URL + slug
-            status, body = fetcher(url)
-            sleep(SPACING_SECONDS)
-            got = (parse_charter_alt(body, model, url, date)
-                   if status == 200 and body else [])
-            probes.append({"site": "Charter", "url": url, "status": status,
-                           "bytes": len(body), "offers": len(got)})
-            found.extend(got)
-        print(f"Channels Charter (third-party): offers {len(found)}")
+        found = alt_offers("Charter", CHARTER_MODELS)
         sections["Charter"] = _section("Charter", found, date, CHARTER_ALT_URL)
     run("Dish", BOOST_URL, parse_boost)
     run("Cricket", CRICKET_URL, parse_cricket)
@@ -620,8 +634,10 @@ def collect_channels(date, fetcher=fetch, sleep=time.sleep):
     samsung = sections["Comcast"]["offers"]
     run("Comcast", COMCAST_APPLE_URL,
         lambda b: parse_comcast(b, COMCAST_APPLE_URL, date))
-    sections["Comcast"] = _section(
-        "Comcast", samsung + sections["Comcast"]["offers"], date, COMCAST_URL)
+    apple = sections["Comcast"]["offers"]
+    if not apple:  # the Apple page refuses GitHub's servers
+        apple = alt_offers("Comcast", [x for x in CHARTER_MODELS if "iphone" in x])
+    sections["Comcast"] = _section("Comcast", samsung + apple, date, COMCAST_URL)
     run("Tracfone", TRACFONE_URL, parse_tracfone)
 
     bby_offers = []

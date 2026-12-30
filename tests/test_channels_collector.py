@@ -141,6 +141,14 @@ class ChannelsCollectorTest(unittest.TestCase):
         self.assertEqual(offer["sourceCheckedDate"], "2026-12-14")
         self.assertEqual(ch.parse_charter_alt(page, "Galaxy S26", "u", "2027-03-02"), [])
 
+    def test_comcast_iphone_from_comparison_site(self):
+        page = ("List price $1,299 Details Xfinity Mobile Plus $2,063 $57/mo Runs on Verizon · Unlimited · "
+                "Unlimited priority · 50GB hotspot · 4K video New line required · Xfinity Internet required · "
+                "36-mo credits · Checked Dec 14 $1,200 off with your phone trade-in")
+        offer, = ch.parse_charter_alt(page, "iPhone 18 Pro Max", "u", "2026-12-30", "Comcast")
+        self.assertEqual((offer["credit"], offer["monthly"], offer["category"]), (1200, 2.75, "T/I"))
+        self.assertEqual(ch.parse_charter_alt(page, "x", "u", "2026-12-30"), [])
+
     def test_first_seen_carries_while_terms_match(self):
         def data(date, credit):
             return {"observedDate": date, "channels": {"Comcast": ch._section(

@@ -1301,11 +1301,11 @@ def _offer_line(p: dict) -> str:
         obs = p["observedPeriod"]
         first = _short_date(obs["firstSeenDate"])
         if obs["status"] == "ongoing":
-            parts.append(f"{first}~진행중 (관측)")
+            parts.append(f"{first}~진행중")
         elif obs["status"] == "ended_observed":
-            parts.append(f"{first}~{_short_date(obs['lastSeenDate'])} 종료 (관측)")
+            parts.append(f"{first}~{_short_date(obs['lastSeenDate'])} 종료")
         else:
-            parts.append(f"{first}~{_short_date(obs['lastSeenDate'])} (관측, 소스 stale)")
+            parts.append(f"{first}~{_short_date(obs['lastSeenDate'])} (이전 수집본)")
         if len(obs.get("periods") or []) > 1:
             parts[-1] += " · 재등장"
     else:
@@ -1325,7 +1325,7 @@ def render_report(records: list[dict], carrier: str, model: str,
     lines = [f"미국 {carrier} {model} 프로모션은 {int(month)}/{int(day)} 기준 "
              f"{len(sel)}건, T/I {counts['T/I']}건, EIP {counts['EIP']}건, "
              f"CRM {counts['CRM']}건, ETC {counts['ETC']}건 "
-             f"(관측 진행중 {ongoing}건)", ""]
+             f"(진행중 {ongoing}건)", ""]
     for category in CATEGORIES:
         lines.append(SECTION_TITLES[category])
         offers = [r for r in sel if r["category"] == category]

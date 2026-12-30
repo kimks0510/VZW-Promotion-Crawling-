@@ -416,8 +416,8 @@ class ObservedPeriodTests(unittest.TestCase):
         attach_observed_period(records, history)
         text = render_report(records, "Verizon", "Galaxy Example Ultra",
                              "2026-01-01", "synthetic")
-        self.assertIn("1/1~진행중 (관측)", text)
-        self.assertIn("관측 진행중 1건", text)
+        self.assertIn("1/1~진행중", text)
+        self.assertIn("진행중 1건", text)
         # Observed period validates against the schema too.
         env = envelope("Verizon", "2026-01-01", "synthetic", records)
         self.assertEqual(validate_envelope(env), [])

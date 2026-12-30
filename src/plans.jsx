@@ -81,7 +81,7 @@ export function HolisticPlansView({ catalog, deep, carrier, lang }) {
         {entry?.checkedDate ? ` · 가격 재확인 ${entry.checkedDate}` : ""}
         {entry?.stale ? " · STALE 보존본" : ""}</span></div>
     <p className="holistic-note">기기 크레딧은 요금제에서 나온다. 요금제 월액, 핵심 지원, 인접 티어와의 차이,
-      그 티어에서 실제 관측된 크레딧 범위와 MRC(요금제+기기 월 청구액, 세금·수수료 제외)을 한 번에 본다.
+      그 티어에서 실제 나온 크레딧 범위와 MRC(요금제+기기 월 청구액, 세금·수수료 제외)을 한 번에 본다.
       세금·수수료 별도. 미확인은 추정하지 않음.</p>
     <div className="holistic-grid">
       {plans.map((plan) => {
@@ -102,7 +102,7 @@ export function HolisticPlansView({ catalog, deep, carrier, lang }) {
             <div><dt>프로모션 자격</dt><dd>{plan.promoEligibility || "미확인"}</dd></div>
           </dl>
           <p className="holistic-diff"><b>인접 티어와 차이</b> {plan.differentiator || "미확인"}</p>
-          {stats && <p className="holistic-credit">관측 크레딧 ({plan.tier}): 최대 {money(stats.max)} ·
+          {stats && <p className="holistic-credit">크레딧 ({plan.tier}): 최대 {money(stats.max)} ·
             {stats.n}건 중 ON US {stats.onUs}건
             {plan.monthlyPrice != null && <> · ON US 시 MRC {money(plan.monthlyPrice)} (요금제만)</>}</p>}
         </article>;

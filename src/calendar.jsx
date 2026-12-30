@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, Search } from "lucide-react";
 import { findPlan, tierEconomics } from "./plans.jsx";
 import { tierCell } from "./deep.jsx";
@@ -244,7 +244,7 @@ export function usOffers(deep, catalog, manufacturer, history) {
           segments: (r.observedPeriod?.periods || []).map((p) => ({ first: parseDate(p.firstSeenDate), last: parseDate(p.lastSeenDate) })),
           previousIds: prevByPromo[`${carrier}:${(r.id || '').split('-').pop()}`] || [],
           periodText: r.observedPeriod
-            ? `${r.observedPeriod.firstSeenDate} ~ ${r.observedPeriod.status === "ongoing" ? "진행중" : r.observedPeriod.lastSeenDate} (관측)${r.observedPeriod.seeded ? " · 관측 시작 전부터 진행 중" : ""}`
+            ? `${r.observedPeriod.firstSeenDate} ~ ${r.observedPeriod.status === "ongoing" ? "진행중" : r.observedPeriod.lastSeenDate}`
             : "미확인",
           title: r.title, termMonths: r.termMonths, currency: "USD", record: r,
         });
@@ -276,8 +276,8 @@ export function usOffers(deep, catalog, manufacturer, history) {
         segments: (e.periods || []).map((p) => ({ first: parseDate(p.firstSeenDate), last: parseDate(p.lastSeenDate) })),
         previousIds: e.previousIds || [],
         status: e.status, seeded: !!e.seeded,
-        periodText: `${e.firstSeenDate} ~ ${e.lastSeenDate} (관측 종료${e.status === "stale_source" ? " · 보존본" : ""})`,
-        title: "종료 관측 오퍼 (history)", termMonths: sig.termMonths?.[0] ?? null,
+        periodText: `${e.firstSeenDate} ~ ${e.lastSeenDate} 종료`,
+        title: "종료된 오퍼", termMonths: sig.termMonths?.[0] ?? null,
         currency: "USD", record: null,
       });
     }
@@ -322,7 +322,7 @@ export function usOffers(deep, catalog, manufacturer, history) {
         line: "직판", tierCredits: [null, null, null], mrcHigh: null, econ: [],
         first, last, status: "ongoing", stale: !!entry.stale, seeded: false,
         periodText: first && last && first !== last
-          ? `${fmtDate(first)} ~ ${fmtDate(last)} (TIV 관측)` : `${entry.observedDate || "미확인"} 단일 관측`,
+          ? `${fmtDate(first)} ~ ${fmtDate(last)}` : `${entry.observedDate || "미확인"} 확인`,
         title: row.note + (row.retailFallback ? " · 출고가는 통신사 수집 기준 (삼성닷컴 페이지에 기본 용량 가격 없음)" : ""), termMonths: 24, currency: "USD", record: null,
       });
     }
@@ -346,7 +346,7 @@ export function caOffers(canada) {
   const push = (o) => offers.push({
     monthly: null, retail: null, tierCredits: [null, null, null], mrcHigh: null, econ: [],
     first: observed, last: observed, status: "ongoing", seeded: true, // first-observation baseline: never counted as new
-    periodText: `${canada?.observedDate || "미확인"} 단일 관측 (기간 이력 축적 전)`,
+    periodText: `${canada?.observedDate || "미확인"} 확인`,
     termMonths: 24, currency: "CAD", record: null, ...o,
   });
   for (const carrier of CA_CARRIERS) {
@@ -428,7 +428,7 @@ export function channelOffers(channels) {
         first: parseDate(c.firstSeenDate) || observed, last: observed,
         status: "ongoing", stale: !!section.stale, seeded: true,
         segments: [],
-        periodText: `${c.firstSeenDate && c.firstSeenDate !== section.observedDate ? `${c.firstSeenDate} ~ 진행중 (관측)` : `${section.observedDate || channels?.observedDate || "미확인"} 첫 관측`}${section.stale ? " · 이전 수집본" : ""}`,
+        periodText: `${c.firstSeenDate && c.firstSeenDate !== section.observedDate ? `${c.firstSeenDate} ~ 진행중` : `${section.observedDate || channels?.observedDate || "미확인"} ~ 진행중`}${section.stale ? " · 이전 수집본" : ""}`,
         title: [c.headline, c.planCondition,
           c.parentCarrier ? `${c.parentCarrier} 하위` : null,
           c.statedEndDate ? `종료 ${c.statedEndDate}` : null].filter(Boolean).join(" · "),
@@ -512,11 +512,11 @@ function BarText({ offer: o, width }) {
     const text = amountText(o);
     if (width >= text.length * 7.5 + 16) return line(text);
     const key = o.netPrice ?? o.upfront ?? o.mrcSimple ?? o.mrcHigh ?? o.monthly ?? o.credit;
-    return width >= BAR_KEY_W && key != null ? line(money(key, 0, o.currency)) : null;
+    return width >= BAR_KEY_W && key != null ? line(money(key, 0, o.currency)) : line("…");
   }
   if (width < BAR_MRC_W) {
     const first = cells.find((c) => c.mrc != null);
-    return width >= BAR_KEY_W && first ? line(money(first.mrc, 2, o.currency)) : null;
+    return width >= BAR_KEY_W && first ? line(money(first.mrc, 2, o.currency)) : line("…");
   }
   const full = width >= BAR_FULL_W;
   const on = cells.filter((c) => !c.gated);
@@ -561,7 +561,7 @@ function HoverCard({ root, offers, country }) {
   const o = tip && offers.find((v) => v.id === tip.id);
   if (!o) return null;
   const cells = tierCells(o);
-  const todo = explainOffer(o, country).rows.find(([k]) => k === "할 일")?.[1];
+  const todo = explainOffer(o, country).rows.find(([k]) => k === "조건")?.[1];
   const style = { left: Math.min(tip.x + 14, window.innerWidth - 356) };
   if (tip.y > window.innerHeight - 260) style.bottom = window.innerHeight - tip.y + 14;
   else style.top = tip.y + 16;
@@ -574,7 +574,7 @@ function HoverCard({ root, offers, country }) {
       <tr><th>크레딧</th>{cells.map((c) => <td key={c.label}>{c.gated || o.isPlain ? "없음" : money(c.credit, 0, o.currency)}</td>)}</tr>
     </tbody></table> : <p><b>{amountText(o)}</b></p>}
     {cells?.some((c) => c.gated) && <p>크레딧은 {planGate(o)}</p>}
-    {todo && <p><b>할 일</b> {todo}</p>}
+    {todo && <p><b>조건:</b> {todo}</p>}
     <p>{o.periodText}</p>
   </div>;
 }
@@ -695,18 +695,18 @@ export function explainOffer(o, country) {
   const add = (label, text) => { if (text) rows.push([label, text]); };
   const creditTxt = o.credit != null ? `최대 ${money(o.credit, 0, cur)}` : null;
   const termTxt = o.termMonths ? `${o.termMonths}개월` : null;
-  const pt = (o.periodText || "").replace(/ · 관측 시작 전부터 진행 중| \(기간 이력 축적 전\)/g, "");
+  const pt = o.periodText || "";
 
   if (r) {
     // What the customer actually has to DO, first: trade in, just buy
     // on installment, add a companion device, or bring their own.
     const ti0 = r.tradeIn || {};
-    add("할 일", o.isBundle
+    add("조건", o.isBundle
       ? `폰 개통하면서 ${o.benefitModel || "번들 기기"} 함께 구매 · 반납 불필요`
       : o.isByod
         ? "내 기기 그대로 사용 · 번호이동 + Simplicity 개통 · 새 기기 구매/반납 없음"
         : ti0.required
-          ? "기기 반납 + 개통 (반납 조건 아래)"
+          ? "기기 반납 + 개통"
           : o.isPlain ? "진행 중인 기기 할인 없음 · 정가 할부"
           : o.category === "EIP"
             ? "반납 불필요 · 할부 개통만"
@@ -840,14 +840,12 @@ export function explainOffer(o, country) {
         : "가입 필수, 요금제 이름은 미확인");
       if (o.prepayTotal != null) add("개통일 결제", `기기 ${money(o.upfront, 2, cur)} + 요금제 ${o.prepayMonths}개월 ${money(o.prepayTotal, 0, cur)} = ${money(o.upfront + o.prepayTotal, 2, cur)} (세금 별도)`);
     }
-    if (o.requiresBroadband) add("할 일", `${o.category === "T/I" ? "기기 반납 + " : ""}휴대폰 회선 개통 (자사 인터넷 가입자만 가능)`);
     const cond = [];
     if (o.planName && o.upfront == null) cond.push(`${o.planName}${o.planMonthly != null ? ` $${o.planMonthly}` : ""} 요금제 신규 회선`);
     if (o.parentCarrier) cond.push(`${o.parentCarrier} 하위`);
-    if (o.requiresBroadband) cond.push("인터넷 필수");
     const pc = o.planCondition || "";
     if (/switch|port/i.test(pc)) cond.push("번호이동 필수");
-    if (/trade-in/i.test(pc)) cond.push("반납 필수");
+    if (/trade-in/i.test(pc) && !o.requiresBroadband) cond.push("반납 필수");
     const prepay = pc.match(/prepay for (\d+) months/i);
     if (prepay) cond.push(`요금제 ${prepay[1]}개월 선납`);
     const planName = pc.match(/on (?:a |our )?([A-Z][A-Za-z ]*?(?:Unlimited|Plan)[A-Za-z ]*?)(?: plan)?(?:\.| when| Find|$)/)
@@ -856,6 +854,7 @@ export function explainOffer(o, country) {
     const months = pc.match(/(\d+)-month .*?\(\$(\d+)\)/i) || pc.match(/(\d+)-month \$(\d+)/i);
     if (months && !o.planName) cond.push(`${months[1]}개월 $${months[2]} 요금제`);
     if (!cond.length && pc) cond.push(pc);
+    if (o.requiresBroadband) cond.unshift(`${o.category === "T/I" ? "기기 반납 + " : ""}휴대폰 회선 개통 (자사 인터넷 가입자만 가능)`);
     add("조건", cond.join(" · "));
     add("출처", o.sourceNote);
     add("기간", o.statedEndDate ? `종료 ${o.statedEndDate}` : `종료일 없음 · ${pt}`);
@@ -867,7 +866,7 @@ export function explainOffer(o, country) {
   } else {
     // Ended history entities and anything else without a live record.
     add("혜택", `${CATEGORY_KO[o.category] || o.category}${creditTxt ? ` ${creditTxt}` : ""}`);
-    add("기간", `${pt} · 종료 관측`);
+    add("기간", pt);
   }
 
   const summary = o.isBundle
@@ -1027,8 +1026,8 @@ export function buildInsights(offers, today) {
   const ended = names(offers.filter((o) => !o.isPlain && o.status !== "ongoing" && recent(o.last)));
   const some = (list) => list.slice(0, 3).join(", ") + (list.length > 3 ? ` 외 ${list.length - 3}` : "");
   const ends = live.map((o) => o.statedEndDate || o.record?.endDate).filter((d) => d && parseDate(d) >= today).sort()[0];
-  cards.push({ tag: "최근 7일", title: fresh.length || ended.length ? `처음 관측 ${fresh.length} · 종료 ${ended.length}` : "변동 없음",
-    lines: [fresh.length ? `관측: ${some(fresh)}` : null, ended.length ? `종료: ${some(ended)}` : null,
+  cards.push({ tag: "최근 7일", title: fresh.length || ended.length ? `새로 수집 ${fresh.length} · 종료 ${ended.length}` : "변동 없음",
+    lines: [fresh.length ? `새로 수집: ${some(fresh)}` : null, ended.length ? `종료: ${some(ended)}` : null,
       ends ? `다음 종료 예정 ${ends}` : null].filter(Boolean) });
   return cards;
 }
@@ -1356,25 +1355,15 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
                     const segEnd = Math.min((seg.last ?? today) + DAY, today + DAY);
                     const width = Math.max(dayW, x(segEnd) - left);
                     const from = seg.first != null && seg.first < start ? `${mmdd(seg.first)}~` : "";
-                    // A bar too short for its text gets it alongside, in the
-                    // empty area after today.
-                    const room = totalDays * dayW - left - width - 8;
-                    const short = si === segs.length - 1 && width < BAR_MRC_W;
-                    // No space on the right (detail column open): use the left.
-                    const beside = short && room >= BAR_MRC_W ? "right" : short && left >= BAR_MRC_W ? "left" : null;
-                    return <Fragment key={`${o.id}-${si}`}><button
+                    return <button key={`${o.id}-${si}`}
                       className={`cal-bar cat-${o.category.replace("/", "")} ${single ? "single" : ""} ${o.status !== "ongoing" ? "ended" : ""} ${selected?.id === o.id ? "selected" : ""}`}
                       style={{ left, width, top: 6 + o._lane * LANE_H }}
                       data-offer={o.id}
                       aria-label={`${row.carrier} ${displayModel(row.model)} ${row.categoryLabel || categoryLabel(o.category)} 상세`}
                       onClick={() => openDetail(o)}>
-                      {si === segs.length - 1 && !beside && <BarText offer={o} width={width} />}
+                      {si === segs.length - 1 && <BarText offer={o} width={width} />}
                       {from && width > BAR_FULL_W + 60 && <span className="cal-bar-from">{from}</span>}
-                    </button>
-                    {beside && <span className="cal-bar-beside" data-offer={o.id} onClick={() => openDetail(o)}
-                      style={{ top: 6 + o._lane * LANE_H, ...(beside === "right" ? { left: left + width + 4 }
-                        : { right: totalDays * dayW - left + 4 }) }}><BarText offer={o} width={(beside === "right" ? room : left) - 30} /></span>}
-                    </Fragment>;
+                    </button>;
                   });
                 })}
               </div>
