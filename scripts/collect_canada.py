@@ -134,13 +134,18 @@ def parse_bell_cards(page_html):
             "sourceUrl": BELL_URL,
             "evidenceText": text[:600],
             "downPayment": float(down.group(1)) if down else None,
-            "returnProgram": {
+            # Only cards stating the Flex buyout sentence are return
+            # type. The rest are SmartPay ownership ("monthly price
+            # before discount" x term ~= full price); labelling them
+            # Flex left buyout 미확인 on 22/39 cards (2026-12-30).
+            "returnProgram": ({
                 "name": "Flex Option",
                 "monthly": float(monthly.group(1).replace(" ", "")),
                 "termMonths": int(monthly.group(2)),
-                "buyout": (float(buyout.group(1).replace(",", ""))
-                           if buyout else None),
-            },
+                "buyout": float(buyout.group(1).replace(",", "")),
+            } if buyout else None),
+            "keepMonthly": (None if buyout else
+                            float(monthly.group(1).replace(" ", ""))),
             "planMonthlyFrom": float(plan.group(1)) if plan else None,
         })
     # Dedupe by model, keep first.
@@ -633,13 +638,20 @@ def parse_rogers_api(body):
             "memory": dev.get("memory"),
             "manufacturer": dev.get("manufacturer"),
             "retail": pricing.get("regularAmount"),
-            "returnProgram": {
+            # rvAmount present = Save & Return headline. Without it
+            # (TIEREDHARDWARE/FINANCING tiers, financingAmount ==
+            # retail) the monthly is ownership after recurring
+            # credit; labelling it Save & Return left buyout/credit
+            # 미확인 on 47/72 cards (2026-12-30).
+            "returnProgram": ({
                 "name": "Save & Return",
                 "monthly": pricing.get("monthlyInstallmentAmount"),
                 "termMonths": pricing.get("recurringChargePeriod", 24),
                 "credit": pricing.get("rvAmount"),
                 "buyout": pricing.get("rvAmount"),
-            },
+            } if pricing.get("rvAmount") is not None else None),
+            "keepMonthly": (None if pricing.get("rvAmount") is not None
+                            else pricing.get("monthlyInstallmentAmount")),
             "monthlyStrikePrice": pricing.get("monthlyStrikePrice"),
             "recurringCreditMonthly": pricing.get("recurringCreditAmount"),
             "totalRecurringCredit": pricing.get("totalRecurringCreditAmount"),

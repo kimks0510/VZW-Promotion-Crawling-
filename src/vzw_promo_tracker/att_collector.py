@@ -584,7 +584,13 @@ def capture_brand_evidence(offers: list[dict], output_dir: Path) -> None:
                     # and Mid/Low 미확인 for edge/razr on 2026-12-30
                     # with no recorded reason.
                     visible_dialog = None
-                    for _attempt in range(2):
+                    for _attempt in range(3):
+                        # Lazy-loaded cards below the fold: a click on
+                        # an off-screen control silently missed the
+                        # dialog (Pixel 10a/moto g/razr detailText
+                        # empty 2026-12-30, Mid/Low left 미확인).
+                        control.scroll_into_view_if_needed(timeout=5000)
+                        page.wait_for_timeout(300)
                         control.click(timeout=5000)
                         page.wait_for_timeout(600)
                         dialogs = page.locator("[role='dialog']")

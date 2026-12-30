@@ -249,6 +249,19 @@ def collect_grid(output_path: Path, screenshot_dir: Path) -> dict:
                         if detail_text and "unable to process your request" not in detail_text.lower():
                             offer.detail_text = detail_text[:12000]
                             offer.evidence_level = "details_confirmed"
+                            # Per-offer evidence capture, named by promoId so
+                            # the dashboard can show the exact dialog this
+                            # offer's terms came from (grid-evidence/details/).
+                            promo_id = offer.detail_params.get("promoId")
+                            if promo_id:
+                                try:
+                                    details_dir = screenshot_dir / "details"
+                                    details_dir.mkdir(parents=True, exist_ok=True)
+                                    page.screenshot(
+                                        path=details_dir / f"{promo_id}.jpg",
+                                        type="jpeg", quality=72)
+                                except Exception as exc:
+                                    errors.append(f"evidence capture {promo_id}: {exc}")
                         else:
                             offer.detail_error = detail_text[:500] or "Details iframe returned no readable terms"
                     offers.append(offer)

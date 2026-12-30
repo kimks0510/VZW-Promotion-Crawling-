@@ -37,8 +37,14 @@ def plan_by_name(catalog, carrier, name):
     return None
 
 
-def tier_economics(record, catalog):
-    """Per-tier economics rows for one deep record (list, H/M/L order)."""
+def tier_economics(record, catalog, variant=None):
+    """Per-tier economics rows for one deep record (list, H/M/L order).
+
+    Bundle entities carry retail/credit per model in
+    legacy.modelVariants (record retail is null); pass the model's
+    variant so device monthly/MRC compute instead of staying null
+    when every input is in fact collected.
+    """
     carrier = record.get("carrier")
     term = record.get("termMonths")
     rows = []
@@ -48,8 +54,13 @@ def tier_economics(record, catalog):
         plan_price = plan.get("monthlyPrice") if plan else None
         device = tier.get("monthly")
         credit = tier.get("credit")
+        tier_state = ((record.get("legacy") or {}).get("tierStatus") or {}
+                      ).get((tier.get("label") or "").lower())
+        if credit is None and variant is not None and tier_state not in (
+                "ineligible", "not_applicable"):
+            credit = variant.get("credit")
         if device is None and credit is not None and term:
-            retail = record.get("retail")
+            retail = (variant or {}).get("retail", record.get("retail"))
             if retail is not None:
                 device = round(max(retail - credit, 0) / term, 2)
         total_monthly = (round(plan_price + device, 2)
@@ -93,4 +104,10 @@ def attach_plan_economics(records, catalog=None):
         rows = tier_economics(rec, catalog)
         if rows:
             rec["planEconomics"] = rows
+        variants = (rec.get("legacy") or {}).get("modelVariants") or []
+        if variants and rec.get("planTiers"):
+            rec["variantEconomics"] = {
+                v["model"]: tier_economics(rec, catalog, variant=v)
+                for v in variants if v.get("model")
+            }
     return records
