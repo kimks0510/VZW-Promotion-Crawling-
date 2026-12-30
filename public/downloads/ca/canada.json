@@ -1469,6 +1469,30 @@
     "currency": "CAD",
     "carrier": "Rogers",
     "province": "ON",
+    "model": "Samsung Galaxy S26 Ultra",
+    "memory": "256GB",
+    "manufacturer": "Samsung",
+    "retail": 2297.04,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 5.0,
+     "termMonths": 24,
+     "credit": 840.0,
+     "buyout": 840.0
+    },
+    "monthlyStrikePrice": 60.71,
+    "recurringCreditMonthly": 55.71,
+    "totalRecurringCredit": 1337.04,
+    "financingAmount": 1457.04,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
     "model": "Google Pixel 11 Pro XL",
     "memory": "256GB",
     "manufacturer": "Google",
@@ -1486,30 +1510,6 @@
     "financingAmount": 1506.0,
     "tierCode": "RFIN3_ULTI",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
-   },
-   {
-    "country": "CA",
-    "currency": "CAD",
-    "carrier": "Rogers",
-    "province": "ON",
-    "model": "iPhone 18 Pro Max",
-    "memory": "256GB",
-    "manufacturer": "Apple",
-    "retail": 1953.6,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 37.45,
-     "termMonths": 24,
-     "credit": 1055.0,
-     "buyout": 1055.0
-    },
-    "monthlyStrikePrice": null,
-    "recurringCreditMonthly": 0.0,
-    "totalRecurringCredit": null,
-    "financingAmount": 898.6,
-    "tierCode": "RFIN3_ULTI",
-    "priceTier": "UPFRONTEDGE",
     "planCondition": null
    },
    {
@@ -1541,23 +1541,23 @@
     "currency": "CAD",
     "carrier": "Rogers",
     "province": "ON",
-    "model": "Samsung Galaxy Z Flip8",
+    "model": "iPhone 18 Pro Max",
     "memory": "256GB",
-    "manufacturer": "Samsung",
-    "retail": 1873.92,
+    "manufacturer": "Apple",
+    "retail": 1953.6,
     "returnProgram": {
      "name": "Save & Return",
-     "monthly": 15.0,
+     "monthly": 37.45,
      "termMonths": 24,
-     "credit": 840.0,
-     "buyout": 840.0
+     "credit": 1055.0,
+     "buyout": 1055.0
     },
-    "monthlyStrikePrice": 43.08,
-    "recurringCreditMonthly": 28.08,
-    "totalRecurringCredit": 673.92,
-    "financingAmount": 1033.92,
-    "tierCode": "RFIN3HIGH",
-    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "monthlyStrikePrice": null,
+    "recurringCreditMonthly": 0.0,
+    "totalRecurringCredit": null,
+    "financingAmount": 898.6,
+    "tierCode": "RFIN3_ULTI",
+    "priceTier": "UPFRONTEDGE",
     "planCondition": null
    },
    {
@@ -1637,21 +1637,45 @@
     "currency": "CAD",
     "carrier": "Rogers",
     "province": "ON",
-    "model": "Samsung Galaxy S26 Ultra",
+    "model": "Samsung Galaxy Z Flip8",
     "memory": "256GB",
     "manufacturer": "Samsung",
-    "retail": 2297.04,
+    "retail": 1873.92,
     "returnProgram": {
      "name": "Save & Return",
-     "monthly": 25.0,
+     "monthly": 15.0,
      "termMonths": 24,
-     "credit": 960.0,
-     "buyout": 960.0
+     "credit": 840.0,
+     "buyout": 840.0
     },
-    "monthlyStrikePrice": 55.71,
-    "recurringCreditMonthly": 30.71,
-    "totalRecurringCredit": 737.04,
-    "financingAmount": 1337.04,
+    "monthlyStrikePrice": 43.08,
+    "recurringCreditMonthly": 28.08,
+    "totalRecurringCredit": 673.92,
+    "financingAmount": 1033.92,
+    "tierCode": "RFIN3HIGH",
+    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
+    "planCondition": null
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Rogers",
+    "province": "ON",
+    "model": "Samsung Galaxy Z Fold8",
+    "memory": "256GB",
+    "manufacturer": "Samsung",
+    "retail": 2901.36,
+    "returnProgram": {
+     "name": "Save & Return",
+     "monthly": 45.0,
+     "termMonths": 24,
+     "credit": 1320.0,
+     "buyout": 1320.0
+    },
+    "monthlyStrikePrice": 65.89,
+    "recurringCreditMonthly": 20.89,
+    "totalRecurringCredit": 501.36,
+    "financingAmount": 1581.36,
     "tierCode": "RFIN3HIGH",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
     "planCondition": null
@@ -1691,15 +1715,15 @@
     "retail": 2687.04,
     "returnProgram": {
      "name": "Save & Return",
-     "monthly": 41.25,
+     "monthly": 21.25,
      "termMonths": 24,
-     "credit": 960.0,
-     "buyout": 960.0
+     "credit": 840.0,
+     "buyout": 840.0
     },
-    "monthlyStrikePrice": 71.96,
-    "recurringCreditMonthly": 30.71,
-    "totalRecurringCredit": 737.04,
-    "financingAmount": 1727.04,
+    "monthlyStrikePrice": 76.96,
+    "recurringCreditMonthly": 55.71,
+    "totalRecurringCredit": 1337.04,
+    "financingAmount": 1847.04,
     "tierCode": "RFIN3HIGH",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
     "planCondition": null
@@ -1797,30 +1821,6 @@
     "totalRecurringCredit": null,
     "financingAmount": 1848.48,
     "tierCode": "RFIN3_ULTI",
-    "priceTier": "UPFRONTEDGE",
-    "planCondition": null
-   },
-   {
-    "country": "CA",
-    "currency": "CAD",
-    "carrier": "Rogers",
-    "province": "ON",
-    "model": "Apple iPhone Duo & Accessories",
-    "memory": "256GB",
-    "manufacturer": "Apple",
-    "retail": 3663.48,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 101.15,
-     "termMonths": 24,
-     "credit": 1236.0,
-     "buyout": 1236.0
-    },
-    "monthlyStrikePrice": null,
-    "recurringCreditMonthly": 0.0,
-    "totalRecurringCredit": null,
-    "financingAmount": 2427.48,
-    "tierCode": "RFIN3HIGH",
     "priceTier": "UPFRONTEDGE",
     "planCondition": null
    },
@@ -1964,30 +1964,6 @@
     "recurringCreditMonthly": 23.51,
     "totalRecurringCredit": 564.24,
     "financingAmount": 2124.24,
-    "tierCode": "RFIN3HIGH",
-    "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
-   },
-   {
-    "country": "CA",
-    "currency": "CAD",
-    "carrier": "Rogers",
-    "province": "ON",
-    "model": "Samsung Galaxy Z Fold8",
-    "memory": "256GB",
-    "manufacturer": "Samsung",
-    "retail": 2901.36,
-    "returnProgram": {
-     "name": "Save & Return",
-     "monthly": 45.0,
-     "termMonths": 24,
-     "credit": 1320.0,
-     "buyout": 1320.0
-    },
-    "monthlyStrikePrice": 65.89,
-    "recurringCreditMonthly": 20.89,
-    "totalRecurringCredit": 501.36,
-    "financingAmount": 1581.36,
     "tierCode": "RFIN3HIGH",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
     "planCondition": null
@@ -3076,7 +3052,7 @@
   "observedDate": "2026-12-30",
   "probeOnly": false,
   "diagnostics": {
-   "apiDevices": 77,
+   "apiDevices": 76,
    "headlineOnly": true
   },
   "source": {
@@ -3090,22 +3066,22 @@
    "site": "Telus",
    "url": "https://www.telus.com/en/mobility/devices/category/phones",
    "status": 200,
-   "bytes": 586243,
+   "bytes": 586242,
    "hasNextData": true
   },
   {
    "site": "Rogers",
    "url": "https://www.rogers.com/api/catalogds/v1/local/devices/search?activityType=NAC",
    "status": 200,
-   "bytes": 123761,
-   "apiDevices": 77,
+   "bytes": 122154,
+   "apiDevices": 76,
    "headlineOnly": true
   },
   {
    "site": "AppleCA",
    "url": "https://www.apple.com/ca/shop/trade-in",
    "status": 200,
-   "bytes": 350683
+   "bytes": 350723
   }
  ],
  "manufacturers": {
@@ -3291,7 +3267,7 @@
       "matchedProducts": 11,
       "embeddedJsonBlocks": 0,
       "embeddedPrices": [],
-      "scriptOfferBlocks": 4,
+      "scriptOfferBlocks": 5,
       "scriptTradeInCredits": [
        250,
        1153

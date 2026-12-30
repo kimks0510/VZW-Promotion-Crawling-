@@ -4423,8 +4423,8 @@
      "monthly": null
     }
    ],
-   "headlineCredit": 430.0,
-   "headlineMonthly": 7.5,
+   "headlineCredit": 600.99,
+   "headlineMonthly": 2.75,
    "retail": 699.99,
    "termMonths": 36,
    "tradeIn": {
@@ -4449,12 +4449,11 @@
    },
    "observedDate": "2026-12-30",
    "confidence": "High",
-   "rawText": "Get the Galaxy Watch Ultra2 for $269.99. If you cancel entire account before receiving all bill credits, credits stop and balance on required finance agreements for all devices is due (e.g., $699.99 - Samsung Galaxy Watch Ultra2 47mm). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit & wearable service ($15+/mo. plan w/AutoPay; plus taxes & fees) required. If you have canceled wearable lines in past 90 days, you may need to reactivate them first. $430 via bill credits; line on promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "rawText": "Galaxy Watch Ultra2. Now only $99. If you cancel entire account before receiving all bill credits, credits stop and balance on required finance agreement is due (e.g., $699.99 - Samsung Galaxy Watch Ultra2 47mm 64GB). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit, add a new wearable line, and qualifying service ($15+/mo. plan w/AutoPay, plus taxes & fees) required. If you have canceled wearable lines in past 90 days, you may need to reactivate them first. $35 device connection charge due at sale. $600.99 via bill credits; line on promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
    "evidence": null,
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.wearable_inferred",
     "planTiers(not_applicable-wearable-accessory)"
    ],
    "legacy": {
@@ -4462,7 +4461,7 @@
     "mechanic": "EIP",
     "plan": "$15+/mo. plan w/AutoPay",
     "lineAction": "Offer-dependent",
-    "headline": "With up to 36 monthly bill credits. For well-qualified customers; plus tax & $35 device connection charge. Bill credits end if you pay off device early. Get ful",
+    "headline": "Go further with fitness tracking, sleep insights, and wellness tools. Save $600 with up to 36 monthly bill credits when you add a line on an eligible wearable p",
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
@@ -4548,14 +4547,14 @@
    ]
   },
   {
-   "id": "tmobile-d4ba1f46795b43bc",
+   "id": "tmobile-41a8e4f73d99948f",
    "carrier": "T-Mobile",
    "brand": "Samsung",
    "queryModels": [
-    "Galaxy Watch9 40mm"
+    "Galaxy Watch9 40MM"
    ],
-   "headlineModel": "Galaxy Watch9 40mm",
-   "benefitModel": "Galaxy Watch9 40mm",
+   "headlineModel": "Galaxy Watch9 40MM",
+   "benefitModel": "Galaxy Watch9 40MM",
    "benefitType": "bill_credits",
    "category": "EIP",
    "title": null,
@@ -4595,7 +4594,7 @@
    "headlineCredit": 429.99,
    "headlineMonthly": 0.0,
    "retail": 429.99,
-   "termMonths": 36,
+   "termMonths": 24,
    "tradeIn": {
     "required": false,
     "anyCondition": false,
@@ -4608,7 +4607,7 @@
    "crm": null,
    "lineCharge": 35.0,
    "eligibilityNotes": [
-    "$15+/mo. plan w/AutoPay",
+    "$10+/mo. plan w/AutoPay",
     "Direct T-Mobile offer card and full-terms modal."
    ],
    "source": {
@@ -4618,7 +4617,7 @@
    },
    "observedDate": "2026-12-30",
    "confidence": "High",
-   "rawText": "Get the new Galaxy Watch9 On Us. If you cancel entire account before receiving all bill credits, credits stop and balance on required finance agreements for all devices is due (e.g., $429.99 - Samsung Galaxy Watch9 40mm). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit & wearable service ($15+/mo. plan w/AutoPay; plus taxes & fees) required. If you have canceled wearable lines in past 90 days, you may need to reactivate them first. $430 via bill credits; line on promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "rawText": "Galaxy Watch9 On Us. If you cancel entire account before receiving all bill credits, credits stop and balance on required finance agreement is due (e.g., $429.99 – Samsung Galaxy Watch9 40MM). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit, add a new wearable line, and qualifying service ($10+/mo. plan w/AutoPay, plus taxes & fees) required. If you have cancelled wearable lines in past 90 days, you may need to reactivate them first. $430 via bill credits; allow 2 bill cycles. $35 device connection charge due at sale. May not be combinable with some offers, discounts, or promotions.",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -4627,11 +4626,11 @@
     "planTiers(not_applicable-wearable-accessory)"
    ],
    "legacy": {
-    "offerId": "d4ba1f46795b43bc",
+    "offerId": "41a8e4f73d99948f",
     "mechanic": "EIP",
-    "plan": "$15+/mo. plan w/AutoPay",
+    "plan": "$10+/mo. plan w/AutoPay",
     "lineAction": "Offer-dependent",
-    "headline": "With up to 36 monthly bill credits. Bill credits end if you pay off device early. Get full terms",
+    "headline": "Your personalized coach for your fitness goals. Get one On Us when you add a new watch line on a qualifying Watch Plan. Get full terms",
     "tiv": null,
     "eligibleGenerations": null,
     "portIn": null,
@@ -4656,24 +4655,24 @@
     "picksRequired": null
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-12-19",
+    "firstSeenDate": "2026-12-30",
     "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-12-19",
+      "firstSeenDate": "2026-12-30",
       "lastSeenDate": "2026-12-30"
      }
     ],
-    "seeded": true,
+    "seeded": false,
     "source": "observed_daily_runs"
    },
    "matchedPlans": [
     {
-     "name": "Watch Plan Plus 3.0",
+     "name": "$10+/mo. plan w/AutoPay",
      "tier": null,
-     "status": "wearable",
-     "requirement": "$15+/mo. plan w/AutoPay",
+     "status": "unknown",
+     "requirement": "$10+/mo. plan w/AutoPay",
      "planIds": []
     }
    ],
@@ -4685,7 +4684,7 @@
      "deviceMonthly": null,
      "creditTotal": null,
      "monthlyCredit": null,
-     "termMonths": 36,
+     "termMonths": 24,
      "totalMonthly": null,
      "totalCostTerm": null,
      "vsLow": null
@@ -4697,7 +4696,7 @@
      "deviceMonthly": null,
      "creditTotal": null,
      "monthlyCredit": null,
-     "termMonths": 36,
+     "termMonths": 24,
      "totalMonthly": null,
      "totalCostTerm": null,
      "vsLow": null
@@ -4709,7 +4708,7 @@
      "deviceMonthly": null,
      "creditTotal": null,
      "monthlyCredit": null,
-     "termMonths": 36,
+     "termMonths": 24,
      "totalMonthly": null,
      "totalCostTerm": null,
      "vsLow": null
@@ -4792,9 +4791,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "planTiers.high",
-    "planTiers.low",
-    "planTiers.mid"
+    "planTiers(not_applicable-wearable-accessory)"
    ],
    "legacy": {
     "offerId": "690dd98bd0a4cf35",
@@ -4811,9 +4808,9 @@
     "siblingOf": null,
     "tradeInAnchors": [],
     "tierStatus": {
-     "high": "unknown",
-     "mid": "unknown",
-     "low": "unknown"
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -4880,6 +4877,174 @@
      "creditTotal": null,
      "monthlyCredit": null,
      "termMonths": 36,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "tmobile-d437894f0b5943fc",
+   "carrier": "T-Mobile",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy Watch8 Classic 46mm"
+   ],
+   "headlineModel": "Galaxy Watch8 Classic 46mm",
+   "benefitModel": "Galaxy Watch8 Classic 46mm",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "AAL"
+   ],
+   "lineActionRaw": "Offer-dependent",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "T-Mix Loaded"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "T-Mix More"
+     ],
+     "credit": null,
+     "monthly": null
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "T-Mix Standard"
+     ],
+     "credit": null,
+     "monthly": null
+    }
+   ],
+   "headlineCredit": 430.0,
+   "headlineMonthly": 5.0,
+   "retail": 549.99,
+   "termMonths": 24,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": false,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": 35.0,
+   "eligibilityNotes": [
+    "$10+/mo. plan w/AutoPay",
+    "Direct T-Mobile offer card and full-terms modal."
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.t-mobile.com/offers/samsung-phone-deals",
+    "label": "T-Mobile Samsung offers"
+   },
+   "observedDate": "2026-12-30",
+   "confidence": "High",
+   "rawText": "Galaxy Watch8 Classic. Yours for under $120. If you cancel entire account before receiving all bill credits, credits stop and balance on required finance agreement is due (e.g., $549.99 - Samsung Galaxy Watch8 Classic 46mm). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit, add a new wearable line, and qualifying service ($10+/mo. plan w/AutoPay, plus taxes & fees) required. If you have cancelled wearable lines in past 90 days, you may need to reactivate them first. $430 via bill credits; allow 2 bill cycles. $35 device connection charge due at sale. May not be combinable with some offers, discounts, or promotions.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "planTiers(not_applicable-wearable-accessory)"
+   ],
+   "legacy": {
+    "offerId": "d437894f0b5943fc",
+    "mechanic": "EIP",
+    "plan": "$10+/mo. plan w/AutoPay",
+    "lineAction": "Offer-dependent",
+    "headline": "A health coach and tracker that fits your wrist and your lifestyle. Save $430 on a new Samsung Galaxy Watch8 Classic when you add a line on an eligible wearable",
+    "tiv": null,
+    "eligibleGenerations": null,
+    "portIn": null,
+    "status": "Live direct",
+    "tierCredits": null,
+    "retailSource": null,
+    "siblingOf": null,
+    "tradeInAnchors": [],
+    "tierStatus": {
+     "high": "not_applicable",
+     "mid": "not_applicable",
+     "low": "not_applicable"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
+    "picksRequired": null
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-30",
+    "lastSeenDate": "2026-12-30",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-30"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "$10+/mo. plan w/AutoPay",
+     "tier": null,
+     "status": "unknown",
+     "requirement": "$10+/mo. plan w/AutoPay",
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "T-Mix Loaded",
+     "planMonthly": 95,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 24,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    },
+    {
+     "label": "Mid",
+     "planName": "T-Mix More",
+     "planMonthly": 75,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 24,
+     "totalMonthly": null,
+     "totalCostTerm": null,
+     "vsLow": null
+    },
+    {
+     "label": "Low",
+     "planName": "T-Mix Standard",
+     "planMonthly": 55,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
+     "termMonths": 24,
      "totalMonthly": null,
      "totalCostTerm": null,
      "vsLow": null
@@ -5480,7 +5645,7 @@
       "label": "Tier1",
       "generationRule": "full-anchor device",
       "eligibleDevices": [
-       "Pixel 9"
+       "Pixel 10"
       ],
       "amountsByPlanTier": [
        1100.0,
@@ -5512,7 +5677,7 @@
    "lineCharge": 35.0,
    "eligibilityNotes": [
     "$75+/mo. plan w/AutoPay",
-    "trade-in device amounts (public terms): $1,100: Pixel 9 / $550: Pixel 4",
+    "trade-in device amounts (public terms): $1,100: Pixel 10 / $550: Pixel 4",
     "Direct T-Mobile offer card and full-terms modal."
    ],
    "source": {
@@ -5522,7 +5687,7 @@
    },
    "observedDate": "2026-12-30",
    "confidence": "High",
-   "rawText": "Upgrade to Pixel 11 Pro XL for under $200 with trade. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,299.99 – Google Pixel 11 Pro XL 256 GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, and service ($75+/mo. plan w/AutoPay; plus taxes/fees), and trade-in (e.g., Save $1,100: Pixel 9 / Save $550: Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. Up to $1,100 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "rawText": "Upgrade to Pixel 11 Pro XL for under $200 with trade. Find out how to use your Picks for new phones. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,299.99 – Google Pixel 11 Pro XL 256 GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $1,100: Pixel 10; Save $550: Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -5536,7 +5701,7 @@
     "plan": "$75+/mo. plan w/AutoPay",
     "lineAction": "Upgrade (trade-in, existing line)",
     "headline": "Save $1,100 when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
-    "tiv": "$1,100: Pixel 9 / $550: Pixel 4",
+    "tiv": "$1,100: Pixel 10 / $550: Pixel 4",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
@@ -5545,9 +5710,9 @@
     "siblingOf": null,
     "tradeInAnchors": [
      {
-      "device": "Pixel 9",
+      "device": "Pixel 10",
       "credit": 1100.0,
-      "deviceNameTruncated": true
+      "deviceNameTruncated": false
      },
      {
       "device": "Pixel 4",
@@ -5887,10 +6052,23 @@
       "label": "Tier1",
       "generationRule": "full-anchor device",
       "eligibleDevices": [
-       "Google Pixel 4"
+       "Pixel 10"
       ],
       "amountsByPlanTier": [
        1100.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
+       "Pixel 4"
+      ],
+      "amountsByPlanTier": [
+       550.0,
        null,
        null
       ],
@@ -5906,7 +6084,7 @@
    "lineCharge": 35.0,
    "eligibilityNotes": [
     "$75+/mo. plan w/AutoPay",
-    "trade-in device amounts (public terms): $1,100: Google Pixel 4",
+    "trade-in device amounts (public terms): $1,100: Pixel 10 / $550: Pixel 4",
     "Direct T-Mobile offer card and full-terms modal."
    ],
    "source": {
@@ -5916,7 +6094,7 @@
    },
    "observedDate": "2026-12-30",
    "confidence": "High",
-   "rawText": "Upgrade to Pixel 11 Pro On Us. Find out how to use your Picks for new phones. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,099.99 – Google Pixel 11 Pro 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $1,100: Google Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "rawText": "Upgrade to Pixel 11 Pro On Us. Find out how to use your Picks for new phones. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,099.99 – Google Pixel 11 Pro 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $1,100: Pixel 10; Save $550: Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -5930,7 +6108,7 @@
     "plan": "$75+/mo. plan w/AutoPay",
     "lineAction": "Upgrade (trade-in, existing line)",
     "headline": "Designed for Gemini Intelligence. On Us when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
-    "tiv": "$1,100: Google Pixel 4",
+    "tiv": "$1,100: Pixel 10 / $550: Pixel 4",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
@@ -5939,8 +6117,13 @@
     "siblingOf": null,
     "tradeInAnchors": [
      {
-      "device": "Google Pixel 4",
+      "device": "Pixel 10",
       "credit": 1100.0,
+      "deviceNameTruncated": false
+     },
+     {
+      "device": "Pixel 4",
+      "credit": 550.0,
       "deviceNameTruncated": true
      }
     ],
@@ -6028,182 +6211,6 @@
    ]
   },
   {
-   "id": "tmobile-58b2e9c00546c0d2",
-   "carrier": "T-Mobile",
-   "brand": "Google",
-   "queryModels": [
-    "Pixel 11 Pro XL"
-   ],
-   "headlineModel": "Pixel 11 Pro XL",
-   "benefitModel": "Pixel 11 Pro XL",
-   "benefitType": "bill_credits",
-   "category": "EIP",
-   "title": null,
-   "lineActions": [
-    "NEW_NON_PORT"
-   ],
-   "lineActionRaw": "New line",
-   "planTiers": [
-    {
-     "tier": 1,
-     "label": "High",
-     "planNames": [
-      "T-Mix Loaded"
-     ],
-     "credit": 1100.0,
-     "monthly": 5.56
-    },
-    {
-     "tier": 2,
-     "label": "Mid",
-     "planNames": [
-      "T-Mix More"
-     ],
-     "credit": 1100.0,
-     "monthly": 5.56
-    },
-    {
-     "tier": 3,
-     "label": "Low",
-     "planNames": [
-      "T-Mix Standard"
-     ],
-     "credit": null,
-     "monthly": null
-    }
-   ],
-   "headlineCredit": 1100.0,
-   "headlineMonthly": 5.56,
-   "retail": 1299.99,
-   "termMonths": 36,
-   "tradeIn": {
-    "required": false,
-    "anyCondition": false,
-    "generationTiers": []
-   },
-   "startDate": null,
-   "endDate": null,
-   "endDateUndetermined": false,
-   "followUp": null,
-   "crm": null,
-   "lineCharge": 35.0,
-   "eligibilityNotes": [
-    "$75+/mo. plan w/AutoPay",
-    "Direct T-Mobile offer card and full-terms modal."
-   ],
-   "source": {
-    "type": "public_grid",
-    "url": "https://www.t-mobile.com/offers/google-phone-deals",
-    "label": "T-Mobile Google offers"
-   },
-   "observedDate": "2026-12-30",
-   "confidence": "High",
-   "rawText": "Pixel 11 Pro XL under $200. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,299.99 – Pixel 11 Pro XL 256 GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited-time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, and service ($75+/mo. plan w/AutoPay; plus taxes/fees) required. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. If you have cancelled lines in past 90 days, you may need to reactivate them first. $1,100 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
-   "evidence": null,
-   "unknownFields": [
-    "crm",
-    "followUp",
-    "lineActions.new_vs_aal",
-    "planTiers.low(ineligible-below-threshold)"
-   ],
-   "legacy": {
-    "offerId": "58b2e9c00546c0d2",
-    "mechanic": "EIP",
-    "plan": "$75+/mo. plan w/AutoPay",
-    "lineAction": "New line",
-    "headline": "Exceptional feels effortless. Get yours when you activate a new line on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
-    "tiv": null,
-    "eligibleGenerations": null,
-    "portIn": null,
-    "status": "Live direct",
-    "tierCredits": null,
-    "retailSource": null,
-    "siblingOf": null,
-    "tradeInAnchors": [],
-    "tierStatus": {
-     "high": "filled",
-     "mid": "filled",
-     "low": "ineligible"
-    },
-    "lineChargeUpTo": true,
-    "fees": {
-     "deviceConnectionCharge": 35.0,
-     "deviceConnectionChargeUpTo": true,
-     "autopayDiscountPerLine": 10.0,
-     "regulatoryTelcoFeePerLine": 3.99,
-     "source": "T-Mobile plan/PDP pages (public)"
-    },
-    "picksRequired": 2
-   },
-   "observedPeriod": {
-    "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-30",
-    "status": "ongoing",
-    "periods": [
-     {
-      "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-30"
-     }
-    ],
-    "seeded": true,
-    "source": "observed_daily_runs"
-   },
-   "matchedPlans": [
-    {
-     "name": "T-Mix Loaded",
-     "tier": "High",
-     "status": "current",
-     "requirement": "$75+/mo. plan w/AutoPay",
-     "planIds": []
-    },
-    {
-     "name": "T-Mix More",
-     "tier": "Mid",
-     "status": "current",
-     "requirement": "$75+/mo. plan w/AutoPay",
-     "planIds": []
-    }
-   ],
-   "planEconomics": [
-    {
-     "label": "High",
-     "planName": "T-Mix Loaded",
-     "planMonthly": 95,
-     "deviceMonthly": 5.56,
-     "creditTotal": 1100.0,
-     "monthlyCredit": 30.56,
-     "termMonths": 36,
-     "totalMonthly": 100.56,
-     "totalCostTerm": 3620.16,
-     "vsLow": null
-    },
-    {
-     "label": "Mid",
-     "planName": "T-Mix More",
-     "planMonthly": 75,
-     "deviceMonthly": 5.56,
-     "creditTotal": 1100.0,
-     "monthlyCredit": 30.56,
-     "termMonths": 36,
-     "totalMonthly": 80.56,
-     "totalCostTerm": 2900.16,
-     "vsLow": null
-    },
-    {
-     "label": "Low",
-     "planName": "T-Mix Standard",
-     "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
-     "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
-    }
-   ]
-  },
-  {
    "id": "tmobile-655e5bb5a7c7ab26",
    "carrier": "T-Mobile",
    "brand": "Google",
@@ -6260,10 +6267,23 @@
       "label": "Tier1",
       "generationRule": "full-anchor device",
       "eligibleDevices": [
-       "Google Pixel 4"
+       "Pixel 10"
       ],
       "amountsByPlanTier": [
-       900.0,
+       1100.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
+       "Pixel 4"
+      ],
+      "amountsByPlanTier": [
+       550.0,
        null,
        null
       ],
@@ -6279,7 +6299,7 @@
    "lineCharge": 35.0,
    "eligibilityNotes": [
     "$75+/mo. plan w/AutoPay",
-    "trade-in device amounts (public terms): $900: Google Pixel 4",
+    "trade-in device amounts (public terms): $1,100: Pixel 10 / $550: Pixel 4",
     "Direct T-Mobile offer card and full-terms modal."
    ],
    "source": {
@@ -6289,7 +6309,7 @@
    },
    "observedDate": "2026-12-30",
    "confidence": "High",
-   "rawText": "Upgrade to Pixel 11 On Us with trade. Find out how to use your Picks for new phones. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $899.99 – Google Pixel 11 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $900: Google Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $900 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "rawText": "Upgrade to Pixel 11 On Us with trade. Find out how to use your Picks for new phones. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $899.99 – Google Pixel 11 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $1,100: Pixel 10; Save $550: Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -6302,8 +6322,8 @@
     "mechanic": "Trade-in",
     "plan": "$75+/mo. plan w/AutoPay",
     "lineAction": "Upgrade (trade-in, existing line)",
-    "headline": "Anything but ordinary. Get yours when you trade in an eligible phone on a qualifying T-Mix plan. Find out how. With 36 monthly bill credits. Get full terms",
-    "tiv": "$900: Google Pixel 4",
+    "headline": "Anything but ordinary. Get yours when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
+    "tiv": "$1,100: Pixel 10 / $550: Pixel 4",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
@@ -6312,8 +6332,13 @@
     "siblingOf": null,
     "tradeInAnchors": [
      {
-      "device": "Google Pixel 4",
-      "credit": 900.0,
+      "device": "Pixel 10",
+      "credit": 1100.0,
+      "deviceNameTruncated": false
+     },
+     {
+      "device": "Pixel 4",
+      "credit": 550.0,
       "deviceNameTruncated": true
      }
     ],
@@ -6688,10 +6713,23 @@
       "label": "Tier1",
       "generationRule": "full-anchor device",
       "eligibleDevices": [
-       "Google Pixel 4"
+       "Pixel 10"
       ],
       "amountsByPlanTier": [
        1100.0,
+       null,
+       null
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "reduced-anchor device",
+      "eligibleDevices": [
+       "Pixel 4"
+      ],
+      "amountsByPlanTier": [
+       550.0,
        null,
        null
       ],
@@ -6707,7 +6745,7 @@
    "lineCharge": 35.0,
    "eligibilityNotes": [
     "$75+/mo. plan w/AutoPay",
-    "trade-in device amounts (public terms): $1,100: Google Pixel 4",
+    "trade-in device amounts (public terms): $1,100: Pixel 10 / $550: Pixel 4",
     "Direct T-Mobile offer card and full-terms modal."
    ],
    "source": {
@@ -6717,7 +6755,7 @@
    },
    "observedDate": "2026-12-30",
    "confidence": "High",
-   "rawText": "Get $1,100 off Pixel 11 Pro Fold. Find out how to use your Picks for new phones. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,899.99 – Pixel 11 Pro Fold 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $1,100: Google Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+   "rawText": "Get $1,100 off Pixel 11 Pro Fold. Find out how to use your Picks for new phones. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,899.99 – Pixel 11 Pro Fold 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $1,100: Pixel 10; Save $550: Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -6731,7 +6769,7 @@
     "plan": "$75+/mo. plan w/AutoPay",
     "lineAction": "Upgrade (trade-in, existing line)",
     "headline": "Eye-opening performance. Save up to $1,100 when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
-    "tiv": "$1,100: Google Pixel 4",
+    "tiv": "$1,100: Pixel 10 / $550: Pixel 4",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
@@ -6740,8 +6778,13 @@
     "siblingOf": null,
     "tradeInAnchors": [
      {
-      "device": "Google Pixel 4",
+      "device": "Pixel 10",
       "credit": 1100.0,
+      "deviceNameTruncated": false
+     },
+     {
+      "device": "Pixel 4",
+      "credit": 550.0,
       "deviceNameTruncated": true
      }
     ],

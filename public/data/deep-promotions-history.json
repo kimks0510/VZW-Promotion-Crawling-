@@ -3,7 +3,7 @@
   "description": "Observed promotion periods from daily collection runs. firstSeenDate is the first day we observed the promotion (seeded entries may have started earlier); ended_observed means absent from a later successful collection.",
   "seeding": "Aggregate history files carry no per-promotion keys, so tracking starts at the first deep run; entries present then are seeded=true.",
   "updatedDate": "2026-12-30",
-  "entities": 193
+  "entities": 197
  },
  "entities": {
   "Verizon:promo4407073": {
@@ -4778,7 +4778,7 @@
      "AAL"
     ],
     "headlineCredits": [
-     430.0
+     600.99
     ],
     "termMonths": [
      36
@@ -5725,7 +5725,8 @@
      "razr ultra - 2025"
     ],
     "lineActions": [
-     "UNKNOWN"
+     "NEW_NON_PORT",
+     "UPG"
     ],
     "headlineCredits": [
      1320.12
@@ -7375,6 +7376,152 @@
    },
    "previousIds": [
     "promo4407306"
+   ]
+  },
+  "Verizon:promo4407310": {
+   "carrier": "Verizon",
+   "promotionId": "promo4407310",
+   "category": "EIP",
+   "benefitModel": "Google Pixel 11",
+   "headlineModel": "Google Pixel 11",
+   "signature": {
+    "brand": "Google",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Google Pixel 11",
+    "models": [
+     "Google Pixel 11"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     900
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "Verizon:promo4407289": {
+   "carrier": "Verizon",
+   "promotionId": "promo4407289",
+   "category": "EIP",
+   "benefitModel": "Google Pixel 11 Pro XL",
+   "headlineModel": "Google Pixel 11 Pro XL",
+   "signature": {
+    "brand": "Google",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Google Pixel 11 Pro XL",
+    "models": [
+     "Google Pixel 11 Pro XL"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1300
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "T-Mobile:41a8e4f73d99948f": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy Watch9 40MM",
+   "headlineModel": "Galaxy Watch9 40MM",
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Watch9 40MM",
+    "models": [
+     "Galaxy Watch9 40MM"
+    ],
+    "lineActions": [
+     "AAL"
+    ],
+    "headlineCredits": [
+     429.99
+    ],
+    "termMonths": [
+     24
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "T-Mobile:d437894f0b5943fc": {
+   "carrier": "T-Mobile",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy Watch8 Classic 46mm",
+   "headlineModel": "Galaxy Watch8 Classic 46mm",
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Watch8 Classic 46mm",
+    "models": [
+     "Galaxy Watch8 Classic 46mm"
+    ],
+    "lineActions": [
+     "AAL"
+    ],
+    "headlineCredits": [
+     430.0
+    ],
+    "termMonths": [
+     24
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
    ]
   }
  }

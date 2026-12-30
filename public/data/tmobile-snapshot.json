@@ -806,20 +806,20 @@
       "brand": "Samsung",
       "model": "Galaxy Watch Ultra2 47mm",
       "mechanic": "EIP",
-      "internalShorthand": "$7.5 / $7.5 / $7.5",
+      "internalShorthand": "$2.75 / $2.75 / $2.75",
       "anyCondition": false,
       "tiv": null,
       "eligibleGenerations": null,
       "tierLadder": {
-        "low": 7.5,
-        "mid": 7.5,
-        "high": 7.5
+        "low": 2.75,
+        "mid": 2.75,
+        "high": 2.75
       },
-      "headline": "With up to 36 monthly bill credits. For well-qualified customers; plus tax & $35 device connection charge. Bill credits end if you pay off device early. Get ful",
-      "verizonDisplay": "$7.5/mo after 36-month bill credits",
-      "rawText": "Get the Galaxy Watch Ultra2 for $269.99. If you cancel entire account before receiving all bill credits, credits stop and balance on required finance agreements for all devices is due (e.g., $699.99 - Samsung Galaxy Watch Ultra2 47mm). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit & wearable service ($15+/mo. plan w/AutoPay; plus taxes & fees) required. If you have canceled wearable lines in past 90 days, you may need to reactivate them first. $430 via bill credits; line on promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
-      "credit": 430.0,
-      "monthly": 7.5,
+      "headline": "Go further with fitness tracking, sleep insights, and wellness tools. Save $600 with up to 36 monthly bill credits when you add a line on an eligible wearable p",
+      "verizonDisplay": "$2.75/mo after 36-month bill credits",
+      "rawText": "Galaxy Watch Ultra2. Now only $99. If you cancel entire account before receiving all bill credits, credits stop and balance on required finance agreement is due (e.g., $699.99 - Samsung Galaxy Watch Ultra2 47mm 64GB). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit, add a new wearable line, and qualifying service ($15+/mo. plan w/AutoPay, plus taxes & fees) required. If you have canceled wearable lines in past 90 days, you may need to reactivate them first. $35 device connection charge due at sale. $600.99 via bill credits; line on promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+      "credit": 600.99,
+      "monthly": 2.75,
       "retail": 699.99,
       "plan": "$15+/mo. plan w/AutoPay",
       "lineAction": "Offer-dependent",
@@ -833,14 +833,14 @@
       "observed": "2026-12-30",
       "note": "Direct T-Mobile offer card and full-terms modal.",
       "detailScreenshot": "./tmobile-evidence/details/e703c8ef1f7f2c7f.jpg",
-      "detailText": "Get the Galaxy Watch Ultra2 for $269.99.\n\nIf you cancel entire account before receiving all bill credits, credits stop and balance on required finance agreements for all devices is due (e.g., $699.99 - Samsung Galaxy Watch Ultra2 47mm). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit & wearable service ($15+/mo. plan w/AutoPay; plus taxes & fees) required. If you have canceled wearable lines in past 90 days, you may need to reactivate them first. $430 via bill credits; line on promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
+      "detailText": "Galaxy Watch Ultra2. Now only $99.\n\nIf you cancel entire account before receiving all bill credits, credits stop and balance on required finance agreement is due (e.g., $699.99 - Samsung Galaxy Watch Ultra2 47mm 64GB). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit, add a new wearable line, and qualifying service ($15+/mo. plan w/AutoPay, plus taxes & fees) required. If you have canceled wearable lines in past 90 days, you may need to reactivate them first. $35 device connection charge due at sale. $600.99 via bill credits; line on promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.\u00a0"
     },
     {
-      "id": "tmobile-d4ba1f46795b43bc",
-      "offerId": "d4ba1f46795b43bc",
+      "id": "tmobile-41a8e4f73d99948f",
+      "offerId": "41a8e4f73d99948f",
       "carrier": "T-Mobile",
       "brand": "Samsung",
-      "model": "Galaxy Watch9 40mm",
+      "model": "Galaxy Watch9 40MM",
       "mechanic": "EIP",
       "internalShorthand": "free / free / free",
       "anyCondition": false,
@@ -851,25 +851,25 @@
         "mid": 0.0,
         "high": 0.0
       },
-      "headline": "With up to 36 monthly bill credits. Bill credits end if you pay off device early. Get full terms",
-      "verizonDisplay": "$0/mo after 36-month bill credits",
-      "rawText": "Get the new Galaxy Watch9 On Us. If you cancel entire account before receiving all bill credits, credits stop and balance on required finance agreements for all devices is due (e.g., $429.99 - Samsung Galaxy Watch9 40mm). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit & wearable service ($15+/mo. plan w/AutoPay; plus taxes & fees) required. If you have canceled wearable lines in past 90 days, you may need to reactivate them first. $430 via bill credits; line on promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+      "headline": "Your personalized coach for your fitness goals. Get one On Us when you add a new watch line on a qualifying Watch Plan. Get full terms",
+      "verizonDisplay": "$0/mo after 24-month bill credits",
+      "rawText": "Galaxy Watch9 On Us. If you cancel entire account before receiving all bill credits, credits stop and balance on required finance agreement is due (e.g., $429.99 \u2013 Samsung Galaxy Watch9 40MM). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit, add a new wearable line, and qualifying service ($10+/mo. plan w/AutoPay, plus taxes & fees) required. If you have cancelled wearable lines in past 90 days, you may need to reactivate them first. $430 via bill credits; allow 2 bill cycles. $35 device connection charge due at sale. May not be combinable with some offers, discounts, or promotions.",
       "credit": 429.99,
       "monthly": 0.0,
       "retail": 429.99,
-      "plan": "$15+/mo. plan w/AutoPay",
+      "plan": "$10+/mo. plan w/AutoPay",
       "lineAction": "Offer-dependent",
       "tradeIn": false,
       "portIn": null,
-      "term": 36,
+      "term": 24,
       "confidence": "High",
       "status": "Live direct",
       "source": "https://www.t-mobile.com/offers/samsung-phone-deals",
       "sourceLabel": "T-Mobile Samsung offers",
       "observed": "2026-12-30",
       "note": "Direct T-Mobile offer card and full-terms modal.",
-      "detailScreenshot": "./tmobile-evidence/details/d4ba1f46795b43bc.jpg",
-      "detailText": "Get the new Galaxy Watch9 On Us.\n\nIf you cancel entire account before receiving all bill credits, credits stop and balance on required finance agreements for all devices is due (e.g., $429.99 - Samsung Galaxy Watch9 40mm). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit & wearable service ($15+/mo. plan w/AutoPay; plus taxes & fees) required. If you have canceled wearable lines in past 90 days, you may need to reactivate them first. $430 via bill credits; line on promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
+      "detailScreenshot": "./tmobile-evidence/details/41a8e4f73d99948f.jpg",
+      "detailText": "Galaxy Watch9 On Us.\n\nIf you cancel entire account before receiving all bill credits, credits stop and balance on required finance agreement is due (e.g., $429.99 \u2013 Samsung Galaxy Watch9 40MM). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit, add a new wearable line, and qualifying service ($10+/mo. plan w/AutoPay, plus taxes & fees) required. If you have cancelled wearable lines in past 90 days, you may need to reactivate them first. $430 via bill credits; allow 2 bill cycles. $35 device connection charge due at sale. May not be combinable with some offers, discounts, or promotions."
     },
     {
       "id": "tmobile-690dd98bd0a4cf35",
@@ -906,6 +906,42 @@
       "note": "Direct T-Mobile offer card and full-terms modal.",
       "detailScreenshot": "./tmobile-evidence/details/690dd98bd0a4cf35.jpg",
       "detailText": "Get a new Galaxy Tab A11+ 5G On Us.\n\nIf you cancel wireless account before receiving all bill credits, credits stop and balance on required finance agreement is due (e.g., $339.99 - Samsung Galaxy Tab A11+ 5G 128GB). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit and mobile internet line of service ($60 w/AutoPay before account discount, $20 after account discount; plus taxes & fees) required. If you have cancelled mobile lines in past 90 days, you may need to reactivate them first. Up to $339.99 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
+    },
+    {
+      "id": "tmobile-d437894f0b5943fc",
+      "offerId": "d437894f0b5943fc",
+      "carrier": "T-Mobile",
+      "brand": "Samsung",
+      "model": "Galaxy Watch8 Classic 46mm",
+      "mechanic": "EIP",
+      "internalShorthand": "$5 / $5 / $5",
+      "anyCondition": false,
+      "tiv": null,
+      "eligibleGenerations": null,
+      "tierLadder": {
+        "low": 5.0,
+        "mid": 5.0,
+        "high": 5.0
+      },
+      "headline": "A health coach and tracker that fits your wrist and your lifestyle. Save $430 on a new Samsung Galaxy Watch8 Classic when you add a line on an eligible wearable",
+      "verizonDisplay": "$5/mo after 24-month bill credits",
+      "rawText": "Galaxy Watch8 Classic. Yours for under $120. If you cancel entire account before receiving all bill credits, credits stop and balance on required finance agreement is due (e.g., $549.99 - Samsung Galaxy Watch8 Classic 46mm). Bill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit, add a new wearable line, and qualifying service ($10+/mo. plan w/AutoPay, plus taxes & fees) required. If you have cancelled wearable lines in past 90 days, you may need to reactivate them first. $430 via bill credits; allow 2 bill cycles. $35 device connection charge due at sale. May not be combinable with some offers, discounts, or promotions.",
+      "credit": 430.0,
+      "monthly": 5.0,
+      "retail": 549.99,
+      "plan": "$10+/mo. plan w/AutoPay",
+      "lineAction": "Offer-dependent",
+      "tradeIn": false,
+      "portIn": null,
+      "term": 24,
+      "confidence": "High",
+      "status": "Live direct",
+      "source": "https://www.t-mobile.com/offers/samsung-phone-deals",
+      "sourceLabel": "T-Mobile Samsung offers",
+      "observed": "2026-12-30",
+      "note": "Direct T-Mobile offer card and full-terms modal.",
+      "detailScreenshot": "./tmobile-evidence/details/d437894f0b5943fc.jpg",
+      "detailText": "Galaxy Watch8 Classic. Yours for under $120.\u00a0\n\nIf you cancel entire account before receiving all bill credits, credits stop and balance on required finance agreement is due (e.g., $549.99 - Samsung Galaxy Watch8\u202fClassic 46mm).\u202fBill credits end if you pay off early. Tax on pre-credit price due at sale. Limited-time; subject to change. Qualifying credit, add a new wearable line, and qualifying service ($10+/mo. plan w/AutoPay, plus taxes & fees) required. If you have cancelled wearable lines in past 90 days, you may need to reactivate them first. $430 via bill credits; allow 2 bill cycles. $35 device connection charge due at sale. May not be combinable with some offers, discounts, or promotions."
     },
     {
       "id": "tmobile-b1b2a269f3237794",
@@ -1024,7 +1060,7 @@
       "mechanic": "Trade-in",
       "internalShorthand": "$5.56 / $5.56 / N/C",
       "anyCondition": false,
-      "tiv": "$1,100: Pixel 9 / $550: Pixel 4",
+      "tiv": "$1,100: Pixel 10 / $550: Pixel 4",
       "eligibleGenerations": null,
       "tierLadder": {
         "low": null,
@@ -1033,7 +1069,7 @@
       },
       "headline": "Save $1,100 when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
       "verizonDisplay": "$5.56/mo after 36-month bill credits",
-      "rawText": "Upgrade to Pixel 11 Pro XL for under $200 with trade. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,299.99 \u2013 Google Pixel 11 Pro XL 256 GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, and service ($75+/mo. plan w/AutoPay; plus taxes/fees), and trade-in (e.g., Save $1,100: Pixel 9 / Save $550: Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. Up to $1,100 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+      "rawText": "Upgrade to Pixel 11 Pro XL for under $200 with trade. Find out how to use your Picks for new phones. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,299.99 \u2013 Google Pixel 11 Pro XL 256 GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $1,100: Pixel 10; Save $550: Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
       "credit": 1100.0,
       "monthly": 5.56,
       "retail": 1299.99,
@@ -1049,7 +1085,7 @@
       "observed": "2026-12-30",
       "note": "Direct T-Mobile offer card and full-terms modal.",
       "detailScreenshot": "./tmobile-evidence/details/aba457c52db85286.jpg",
-      "detailText": "Upgrade to Pixel 11 Pro XL for under $200 with trade.\n\nContact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,299.99 \u2013 Google Pixel 11 Pro XL 256 GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale.\u202fLimited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, and service ($75+/mo. plan w/AutoPay; plus taxes/fees), and trade-in (e.g., Save $1,100: Pixel 9 / Save $550: Pixel 4) required.\u202fTrade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. Up to $1,100 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
+      "detailText": "Upgrade to Pixel 11 Pro XL for under $200 with trade.\n\nFind out how to use your Picks for new phones.\n\nContact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,299.99 \u2013 Google Pixel 11 Pro XL 256 GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $1,100: Pixel 10; Save $550: Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
     },
     {
       "id": "tmobile-fc7690512f442d74",
@@ -1096,7 +1132,7 @@
       "mechanic": "Trade-in",
       "internalShorthand": "free / free / N/C",
       "anyCondition": false,
-      "tiv": "$1,100: Google Pixel 4",
+      "tiv": "$1,100: Pixel 10 / $550: Pixel 4",
       "eligibleGenerations": null,
       "tierLadder": {
         "low": null,
@@ -1105,7 +1141,7 @@
       },
       "headline": "Designed for Gemini Intelligence. On Us when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
       "verizonDisplay": "$0/mo after 36-month bill credits",
-      "rawText": "Upgrade to Pixel 11 Pro On Us. Find out how to use your Picks for new phones. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,099.99 \u2013 Google Pixel 11 Pro 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $1,100: Google Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+      "rawText": "Upgrade to Pixel 11 Pro On Us. Find out how to use your Picks for new phones. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,099.99 \u2013 Google Pixel 11 Pro 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $1,100: Pixel 10; Save $550: Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
       "credit": 1099.99,
       "monthly": 0.0,
       "retail": 1099.99,
@@ -1121,43 +1157,7 @@
       "observed": "2026-12-30",
       "note": "Direct T-Mobile offer card and full-terms modal.",
       "detailScreenshot": "./tmobile-evidence/details/577f7b7f2c942b87.jpg",
-      "detailText": "Upgrade to Pixel 11 Pro On Us.\n\nFind out how to use your Picks for new phones.\n\nContact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,099.99 \u2013 Google Pixel 11 Pro 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $1,100: Google Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
-    },
-    {
-      "id": "tmobile-58b2e9c00546c0d2",
-      "offerId": "58b2e9c00546c0d2",
-      "carrier": "T-Mobile",
-      "brand": "Google",
-      "model": "Pixel 11 Pro XL",
-      "mechanic": "EIP",
-      "internalShorthand": "$5.56 / $5.56 / N/C",
-      "anyCondition": false,
-      "tiv": null,
-      "eligibleGenerations": null,
-      "tierLadder": {
-        "low": null,
-        "mid": 5.56,
-        "high": 5.56
-      },
-      "headline": "Exceptional feels effortless. Get yours when you activate a new line on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
-      "verizonDisplay": "$5.56/mo after 36-month bill credits",
-      "rawText": "Pixel 11 Pro XL under $200. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,299.99 \u2013 Pixel 11 Pro XL 256 GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited-time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, and service ($75+/mo. plan w/AutoPay; plus taxes/fees) required. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. If you have cancelled lines in past 90 days, you may need to reactivate them first. $1,100 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
-      "credit": 1100.0,
-      "monthly": 5.56,
-      "retail": 1299.99,
-      "plan": "$75+/mo. plan w/AutoPay",
-      "lineAction": "New line",
-      "tradeIn": false,
-      "portIn": null,
-      "term": 36,
-      "confidence": "High",
-      "status": "Live direct",
-      "source": "https://www.t-mobile.com/offers/google-phone-deals",
-      "sourceLabel": "T-Mobile Google offers",
-      "observed": "2026-12-30",
-      "note": "Direct T-Mobile offer card and full-terms modal.",
-      "detailScreenshot": "./tmobile-evidence/details/58b2e9c00546c0d2.jpg",
-      "detailText": "Pixel 11 Pro XL under $200.\n\nContact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,299.99 \u2013 Pixel 11 Pro XL 256 GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited-time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, new voice line, and service ($75+/mo. plan w/AutoPay; plus taxes/fees) required. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $35 device connection charge due at sale. If you have cancelled lines in past 90 days, you may need to reactivate them first. $1,100 via bill credits; line with promo must be active and in good standing to receive credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
+      "detailText": "Upgrade to Pixel 11 Pro On Us.\n\nFind out how to use your Picks for new phones.\n\nContact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,099.99 \u2013 Google Pixel 11 Pro 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $1,100: Pixel 10; Save $550: Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
     },
     {
       "id": "tmobile-655e5bb5a7c7ab26",
@@ -1168,16 +1168,16 @@
       "mechanic": "Trade-in",
       "internalShorthand": "free / free / N/C",
       "anyCondition": false,
-      "tiv": "$900: Google Pixel 4",
+      "tiv": "$1,100: Pixel 10 / $550: Pixel 4",
       "eligibleGenerations": null,
       "tierLadder": {
         "low": null,
         "mid": 0.0,
         "high": 0.0
       },
-      "headline": "Anything but ordinary. Get yours when you trade in an eligible phone on a qualifying T-Mix plan. Find out how. With 36 monthly bill credits. Get full terms",
+      "headline": "Anything but ordinary. Get yours when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
       "verizonDisplay": "$0/mo after 36-month bill credits",
-      "rawText": "Upgrade to Pixel 11 On Us with trade. Find out how to use your Picks for new phones. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $899.99 \u2013 Google Pixel 11 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $900: Google Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $900 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+      "rawText": "Upgrade to Pixel 11 On Us with trade. Find out how to use your Picks for new phones. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $899.99 \u2013 Google Pixel 11 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $1,100: Pixel 10; Save $550: Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
       "credit": 899.99,
       "monthly": 0.0,
       "retail": 899.99,
@@ -1193,7 +1193,7 @@
       "observed": "2026-12-30",
       "note": "Direct T-Mobile offer card and full-terms modal.",
       "detailScreenshot": "./tmobile-evidence/details/655e5bb5a7c7ab26.jpg",
-      "detailText": "Upgrade to Pixel 11 On Us with trade.\n\nFind out how to use your Picks for new phones.\n\nContact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $899.99 \u2013 Google Pixel 11 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $900: Google Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $900 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
+      "detailText": "Upgrade to Pixel 11 On Us with trade.\n\nFind out how to use your Picks for new phones.\n\nContact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $899.99 \u2013 Google Pixel 11 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $1,100: Pixel 10; Save $550: Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
     },
     {
       "id": "tmobile-e82f528f4b8fcca1",
@@ -1240,7 +1240,7 @@
       "mechanic": "Trade-in",
       "internalShorthand": "$22.22 / $22.22 / N/C",
       "anyCondition": false,
-      "tiv": "$1,100: Google Pixel 4",
+      "tiv": "$1,100: Pixel 10 / $550: Pixel 4",
       "eligibleGenerations": null,
       "tierLadder": {
         "low": null,
@@ -1249,7 +1249,7 @@
       },
       "headline": "Eye-opening performance. Save up to $1,100 when you trade in an eligible phone on a qualifying T-Mix plan. With 36 monthly bill credits. Get full terms",
       "verizonDisplay": "$22.22/mo after 36-month bill credits",
-      "rawText": "Get $1,100 off Pixel 11 Pro Fold. Find out how to use your Picks for new phones. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,899.99 \u2013 Pixel 11 Pro Fold 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $1,100: Google Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
+      "rawText": "Get $1,100 off Pixel 11 Pro Fold. Find out how to use your Picks for new phones. Contact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,899.99 \u2013 Pixel 11 Pro Fold 256GB). Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $1,100: Pixel 10; Save $550: Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions.",
       "credit": 1100.0,
       "monthly": 22.22,
       "retail": 1899.99,
@@ -1265,7 +1265,7 @@
       "observed": "2026-12-30",
       "note": "Direct T-Mobile offer card and full-terms modal.",
       "detailScreenshot": "./tmobile-evidence/details/ceba38e8e5a9ec7d.jpg",
-      "detailText": "Get $1,100 off Pixel 11 Pro Fold.\n\nFind out how to use your Picks for new phones.\n\nContact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,899.99 \u2013 Pixel 11 Pro Fold 256GB).\u00a0Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $1,100: Google Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
+      "detailText": "Get $1,100 off Pixel 11 Pro Fold.\n\nFind out how to use your Picks for new phones.\n\nContact us before cancelling entire account to continue remaining bill credits, or credits stop & balance on required finance agreement is due (e.g., $1,899.99 \u2013 Pixel 11 Pro Fold 256GB).\u00a0Bill credits end if you pay off device early. Tax on pre-credit price due at sale. Limited time; subject to change. Requires 2 Picks for duration of finance agreement, subject to Pick rules. Qualifying credit, qualifying service ($75+/mo. plan w/AutoPay; plus taxes/fees) & eligible trade-in (e.g., Save $1,100: Pixel 10; Save $550: Pixel 4) required. Trade-in terms and conditions apply. If you don't satisfy offer requirements we will return your Picks; other device promos may not be available. $1,100 via bill credits; allow 2 bill cycles. May not be combinable with some offers, discounts, or promotions."
     },
     {
       "id": "tmobile-ef684c32d03d8a2c",
@@ -1620,13 +1620,13 @@
       "label": "T-Mobile Samsung",
       "url": "https://www.t-mobile.com/offers/samsung-phone-deals",
       "priority": "P0",
-      "capture": "16 direct offer cards"
+      "capture": "17 direct offer cards"
     },
     {
       "label": "T-Mobile Google",
       "url": "https://www.t-mobile.com/offers/google-phone-deals",
       "priority": "P0",
-      "capture": "10 direct offer cards"
+      "capture": "9 direct offer cards"
     }
   ]
 }

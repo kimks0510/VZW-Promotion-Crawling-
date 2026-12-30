@@ -3775,214 +3775,6 @@
    ]
   },
   {
-   "id": "verizon-entity-promo4406236",
-   "carrier": "Verizon",
-   "brand": "Google",
-   "queryModels": [
-    "Google Pixel 11 Pro XL"
-   ],
-   "headlineModel": "Google Pixel 11 Pro XL",
-   "benefitModel": "Google Pixel 11 Pro XL",
-   "benefitType": "bill_credits",
-   "category": "EIP",
-   "title": null,
-   "lineActions": [
-    "AAL_PORT",
-    "AAL_NON_PORT",
-    "NEW_PORT",
-    "NEW_NON_PORT"
-   ],
-   "lineActionRaw": "AAL/NSE (Save $1300. New line req'd.)",
-   "planTiers": [
-    {
-     "tier": 1,
-     "label": "High",
-     "planNames": [
-      "Unlimited Ultimate"
-     ],
-     "credit": 1300.0,
-     "monthly": 0.0
-    },
-    {
-     "tier": 2,
-     "label": "Mid",
-     "planNames": [
-      "Unlimited Plus"
-     ],
-     "credit": 1300.0,
-     "monthly": 0.0
-    },
-    {
-     "tier": 3,
-     "label": "Low",
-     "planNames": [
-      "Unlimited Welcome"
-     ],
-     "credit": 900.0,
-     "monthly": 11.11
-    }
-   ],
-   "headlineCredit": 1300,
-   "headlineMonthly": 0,
-   "retail": 1299.99,
-   "termMonths": 36,
-   "tradeIn": {
-    "required": false,
-    "anyCondition": null,
-    "generationTiers": []
-   },
-   "startDate": null,
-   "endDate": null,
-   "endDateUndetermined": false,
-   "followUp": null,
-   "crm": null,
-   "lineCharge": null,
-   "eligibilityNotes": [
-    "Unlimited Plus or Unlimited Ultimate plan required.",
-    "promoType=BIC",
-    "campaignIds=['123774']",
-    "sedOfferId=494068",
-    "isPortInRestricted=False",
-    "plan-tier ladder via prospect getEligiblePlanPricePromotions (BIC NEW/AAL)"
-   ],
-   "source": {
-    "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406236&deviceId=dev21416023&skuId=sku6051002&flow=NSE&loanTerm=36",
-    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
-   },
-   "observedDate": "2026-12-30",
-   "confidence": "High",
-   "rawText": "Save $1300. New line req'd.",
-   "evidence": null,
-   "unknownFields": [
-    "crm",
-    "followUp",
-    "lineCharge"
-   ],
-   "legacy": {
-    "tierStatus": {
-     "high": "filled",
-     "mid": "filled",
-     "low": "unknown"
-    },
-    "promotionId": "promo4406236",
-    "promoType": "BIC",
-    "campaignIds": [
-     "123774"
-    ],
-    "planIds": [
-     "63217",
-     "69185",
-     "74500"
-    ],
-    "eligibleFlows": [
-     "AAL",
-     "NSE"
-    ],
-    "storage": "256 GB",
-    "productId": "dev21416023",
-    "sedOfferId": "494068",
-    "isPortInRestricted": false,
-    "canonicalUrl": "smartphones/google-pixel-11-pro-xl/",
-    "sorId": "GA12043-US",
-    "defaultSkuId": "sku6051002",
-    "modelCount": 1,
-    "byModelRecordIds": [
-     "verizon-dev21416023-promo4406236"
-    ]
-   },
-   "observedPeriod": {
-    "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-30",
-    "status": "ongoing",
-    "periods": [
-     {
-      "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-30"
-     }
-    ],
-    "seeded": true,
-    "source": "observed_daily_runs"
-   },
-   "matchedPlans": [
-    {
-     "name": "Unlimited Plus",
-     "tier": "Mid",
-     "status": "current",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "63217"
-     ]
-    },
-    {
-     "name": "Unlimited Ultimate (planId 69185, 변형 미확인)",
-     "tier": "High",
-     "status": "unresolved-variant",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "69185"
-     ]
-    },
-    {
-     "name": "Unlimited Ultimate",
-     "tier": "High",
-     "status": "current",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "74500"
-     ]
-    }
-   ],
-   "planEconomics": [
-    {
-     "label": "High",
-     "planName": "Unlimited Ultimate",
-     "planMonthly": 95,
-     "deviceMonthly": 0.0,
-     "creditTotal": 1300.0,
-     "monthlyCredit": 36.11,
-     "termMonths": 36,
-     "totalMonthly": 95.0,
-     "totalCostTerm": 3420.0,
-     "vsLow": {
-      "planDeltaMonthly": 30,
-      "planDeltaTerm": 1080,
-      "creditGain": 400.0,
-      "netDeltaTerm": 680.0
-     }
-    },
-    {
-     "label": "Mid",
-     "planName": "Unlimited Plus",
-     "planMonthly": 80,
-     "deviceMonthly": 0.0,
-     "creditTotal": 1300.0,
-     "monthlyCredit": 36.11,
-     "termMonths": 36,
-     "totalMonthly": 80.0,
-     "totalCostTerm": 2880.0,
-     "vsLow": {
-      "planDeltaMonthly": 15,
-      "planDeltaTerm": 540,
-      "creditGain": 400.0,
-      "netDeltaTerm": 140.0
-     }
-    },
-    {
-     "label": "Low",
-     "planName": "Unlimited Welcome",
-     "planMonthly": 65,
-     "deviceMonthly": 11.11,
-     "creditTotal": 900.0,
-     "monthlyCredit": 25.0,
-     "termMonths": 36,
-     "totalMonthly": 76.11,
-     "totalCostTerm": 2739.96,
-     "vsLow": null
-    }
-   ]
-  },
-  {
    "id": "verizon-entity-promo4406237",
    "carrier": "Verizon",
    "brand": "Apple",
@@ -4176,214 +3968,6 @@
      "termMonths": 36,
      "totalMonthly": 72.49,
      "totalCostTerm": 2609.64,
-     "vsLow": null
-    }
-   ]
-  },
-  {
-   "id": "verizon-entity-promo4406249",
-   "carrier": "Verizon",
-   "brand": "Google",
-   "queryModels": [
-    "Google Pixel 11"
-   ],
-   "headlineModel": "Google Pixel 11",
-   "benefitModel": "Google Pixel 11",
-   "benefitType": "bill_credits",
-   "category": "EIP",
-   "title": null,
-   "lineActions": [
-    "AAL_PORT",
-    "AAL_NON_PORT",
-    "NEW_PORT",
-    "NEW_NON_PORT"
-   ],
-   "lineActionRaw": "AAL/NSE (Save $900. New line req'd.)",
-   "planTiers": [
-    {
-     "tier": 1,
-     "label": "High",
-     "planNames": [
-      "Unlimited Ultimate"
-     ],
-     "credit": 900.0,
-     "monthly": 0.0
-    },
-    {
-     "tier": 2,
-     "label": "Mid",
-     "planNames": [
-      "Unlimited Plus"
-     ],
-     "credit": 900.0,
-     "monthly": 0.0
-    },
-    {
-     "tier": 3,
-     "label": "Low",
-     "planNames": [
-      "Unlimited Welcome"
-     ],
-     "credit": 720.0,
-     "monthly": 4.99
-    }
-   ],
-   "headlineCredit": 900,
-   "headlineMonthly": 0,
-   "retail": 899.99,
-   "termMonths": 36,
-   "tradeIn": {
-    "required": false,
-    "anyCondition": null,
-    "generationTiers": []
-   },
-   "startDate": null,
-   "endDate": null,
-   "endDateUndetermined": false,
-   "followUp": null,
-   "crm": null,
-   "lineCharge": null,
-   "eligibilityNotes": [
-    "Unlimited Plus or Unlimited Ultimate plan required.",
-    "promoType=BIC",
-    "campaignIds=['123774']",
-    "sedOfferId=494060",
-    "isPortInRestricted=False",
-    "plan-tier ladder via prospect getEligiblePlanPricePromotions (BIC NEW/AAL)"
-   ],
-   "source": {
-    "type": "public_grid",
-    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406249&deviceId=dev21416007&skuId=sku6051035&flow=NSE&loanTerm=36",
-    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
-   },
-   "observedDate": "2026-12-30",
-   "confidence": "High",
-   "rawText": "Save $900. New line req'd.",
-   "evidence": null,
-   "unknownFields": [
-    "crm",
-    "followUp",
-    "lineCharge"
-   ],
-   "legacy": {
-    "tierStatus": {
-     "high": "filled",
-     "mid": "filled",
-     "low": "unknown"
-    },
-    "promotionId": "promo4406249",
-    "promoType": "BIC",
-    "campaignIds": [
-     "123774"
-    ],
-    "planIds": [
-     "63217",
-     "69185",
-     "74500"
-    ],
-    "eligibleFlows": [
-     "AAL",
-     "NSE"
-    ],
-    "storage": "256 GB",
-    "productId": "dev21416007",
-    "sedOfferId": "494060",
-    "isPortInRestricted": false,
-    "canonicalUrl": "smartphones/google-pixel-11/",
-    "sorId": "GA11795-US",
-    "defaultSkuId": "sku6051035",
-    "modelCount": 1,
-    "byModelRecordIds": [
-     "verizon-dev21416007-promo4406249"
-    ]
-   },
-   "observedPeriod": {
-    "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-30",
-    "status": "ongoing",
-    "periods": [
-     {
-      "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-30"
-     }
-    ],
-    "seeded": true,
-    "source": "observed_daily_runs"
-   },
-   "matchedPlans": [
-    {
-     "name": "Unlimited Plus",
-     "tier": "Mid",
-     "status": "current",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "63217"
-     ]
-    },
-    {
-     "name": "Unlimited Ultimate (planId 69185, 변형 미확인)",
-     "tier": "High",
-     "status": "unresolved-variant",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "69185"
-     ]
-    },
-    {
-     "name": "Unlimited Ultimate",
-     "tier": "High",
-     "status": "current",
-     "requirement": "Unlimited Plus or Unlimited Ultimate plan required.",
-     "planIds": [
-      "74500"
-     ]
-    }
-   ],
-   "planEconomics": [
-    {
-     "label": "High",
-     "planName": "Unlimited Ultimate",
-     "planMonthly": 95,
-     "deviceMonthly": 0.0,
-     "creditTotal": 900.0,
-     "monthlyCredit": 25.0,
-     "termMonths": 36,
-     "totalMonthly": 95.0,
-     "totalCostTerm": 3420.0,
-     "vsLow": {
-      "planDeltaMonthly": 30,
-      "planDeltaTerm": 1080,
-      "creditGain": 180.0,
-      "netDeltaTerm": 900.0
-     }
-    },
-    {
-     "label": "Mid",
-     "planName": "Unlimited Plus",
-     "planMonthly": 80,
-     "deviceMonthly": 0.0,
-     "creditTotal": 900.0,
-     "monthlyCredit": 25.0,
-     "termMonths": 36,
-     "totalMonthly": 80.0,
-     "totalCostTerm": 2880.0,
-     "vsLow": {
-      "planDeltaMonthly": 15,
-      "planDeltaTerm": 540,
-      "creditGain": 180.0,
-      "netDeltaTerm": 360.0
-     }
-    },
-    {
-     "label": "Low",
-     "planName": "Unlimited Welcome",
-     "planMonthly": 65,
-     "deviceMonthly": 4.99,
-     "creditTotal": 720.0,
-     "monthlyCredit": 20.0,
-     "termMonths": 36,
-     "totalMonthly": 69.99,
-     "totalCostTerm": 2519.64,
      "vsLow": null
     }
    ]
@@ -10808,6 +10392,442 @@
      "planIds": [
       "75769"
      ]
+    }
+   ]
+  },
+  {
+   "id": "verizon-entity-promo4407289",
+   "carrier": "Verizon",
+   "brand": "Google",
+   "queryModels": [
+    "Google Pixel 11 Pro XL"
+   ],
+   "headlineModel": "Google Pixel 11 Pro XL",
+   "benefitModel": "Google Pixel 11 Pro XL",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "AAL_PORT",
+    "AAL_NON_PORT",
+    "NEW_PORT",
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "AAL/NSE (Save $1300. New line req'd.)",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Unlimited Ultimate"
+     ],
+     "credit": 1300.0,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Unlimited Plus"
+     ],
+     "credit": 1300.0,
+     "monthly": 0.0
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Unlimited Welcome"
+     ],
+     "credit": 1300.0,
+     "monthly": 0.0
+    }
+   ],
+   "headlineCredit": 1300,
+   "headlineMonthly": 0,
+   "retail": 1299.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Unlimited Welcome, Unlimited Plus or Unlimited Ultimate plans required.",
+    "promoType=BIC",
+    "campaignIds=['123774']",
+    "sedOfferId=495728",
+    "isPortInRestricted=False",
+    "plan-tier ladder via prospect getEligiblePlanPricePromotions (BIC NEW/AAL)"
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4407289&deviceId=dev21416023&skuId=sku6051002&flow=NSE&loanTerm=36",
+    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
+   },
+   "observedDate": "2026-12-30",
+   "confidence": "High",
+   "rawText": "Save $1300. New line req'd.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge"
+   ],
+   "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "promotionId": "promo4407289",
+    "promoType": "BIC",
+    "campaignIds": [
+     "123774"
+    ],
+    "planIds": [
+     "63215",
+     "63217",
+     "69185",
+     "74500"
+    ],
+    "eligibleFlows": [
+     "AAL",
+     "NSE"
+    ],
+    "storage": "256 GB",
+    "productId": "dev21416023",
+    "sedOfferId": "495728",
+    "isPortInRestricted": false,
+    "canonicalUrl": "smartphones/google-pixel-11-pro-xl/",
+    "sorId": "GA12043-US",
+    "defaultSkuId": "sku6051002",
+    "modelCount": 1,
+    "byModelRecordIds": [
+     "verizon-dev21416023-promo4407289"
+    ]
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-30",
+    "lastSeenDate": "2026-12-30",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-30"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "Unlimited Welcome",
+     "tier": "Low",
+     "status": "current",
+     "requirement": null,
+     "planIds": [
+      "63215"
+     ]
+    },
+    {
+     "name": "Unlimited Plus",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": null,
+     "planIds": [
+      "63217"
+     ]
+    },
+    {
+     "name": "Unlimited Ultimate (planId 69185, 변형 미확인)",
+     "tier": "High",
+     "status": "unresolved-variant",
+     "requirement": null,
+     "planIds": [
+      "69185"
+     ]
+    },
+    {
+     "name": "Unlimited Ultimate",
+     "tier": "High",
+     "status": "current",
+     "requirement": null,
+     "planIds": [
+      "74500"
+     ]
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "Unlimited Ultimate",
+     "planMonthly": 95,
+     "deviceMonthly": 0.0,
+     "creditTotal": 1300.0,
+     "monthlyCredit": 36.11,
+     "termMonths": 36,
+     "totalMonthly": 95.0,
+     "totalCostTerm": 3420.0,
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 0.0,
+      "netDeltaTerm": 1080.0
+     }
+    },
+    {
+     "label": "Mid",
+     "planName": "Unlimited Plus",
+     "planMonthly": 80,
+     "deviceMonthly": 0.0,
+     "creditTotal": 1300.0,
+     "monthlyCredit": 36.11,
+     "termMonths": 36,
+     "totalMonthly": 80.0,
+     "totalCostTerm": 2880.0,
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 0.0,
+      "netDeltaTerm": 540.0
+     }
+    },
+    {
+     "label": "Low",
+     "planName": "Unlimited Welcome",
+     "planMonthly": 65,
+     "deviceMonthly": 0.0,
+     "creditTotal": 1300.0,
+     "monthlyCredit": 36.11,
+     "termMonths": 36,
+     "totalMonthly": 65.0,
+     "totalCostTerm": 2340.0,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "verizon-entity-promo4407310",
+   "carrier": "Verizon",
+   "brand": "Google",
+   "queryModels": [
+    "Google Pixel 11"
+   ],
+   "headlineModel": "Google Pixel 11",
+   "benefitModel": "Google Pixel 11",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "AAL_PORT",
+    "AAL_NON_PORT",
+    "NEW_PORT",
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "AAL/NSE (Save $900. New line req'd.)",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "Unlimited Ultimate"
+     ],
+     "credit": 900.0,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "Unlimited Plus"
+     ],
+     "credit": 900.0,
+     "monthly": 0.0
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "Unlimited Welcome"
+     ],
+     "credit": 900.0,
+     "monthly": 0.0
+    }
+   ],
+   "headlineCredit": 900,
+   "headlineMonthly": 0,
+   "retail": 899.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Unlimited Welcome, Unlimited Plus or Unlimited Ultimate plans required.",
+    "promoType=BIC",
+    "campaignIds=['123774']",
+    "sedOfferId=495724",
+    "isPortInRestricted=False",
+    "plan-tier ladder via prospect getEligiblePlanPricePromotions (BIC NEW/AAL)"
+   ],
+   "source": {
+    "type": "public_grid",
+    "url": "https://www.verizon.com/us/promotion/details?promoId=promo4407310&deviceId=dev21416007&skuId=sku6051035&flow=NSE&loanTerm=36",
+    "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
+   },
+   "observedDate": "2026-12-30",
+   "confidence": "High",
+   "rawText": "Save $900. New line req'd.",
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineCharge"
+   ],
+   "legacy": {
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "promotionId": "promo4407310",
+    "promoType": "BIC",
+    "campaignIds": [
+     "123774"
+    ],
+    "planIds": [
+     "63215",
+     "63217",
+     "69185",
+     "74500"
+    ],
+    "eligibleFlows": [
+     "AAL",
+     "NSE"
+    ],
+    "storage": "256 GB",
+    "productId": "dev21416007",
+    "sedOfferId": "495724",
+    "isPortInRestricted": false,
+    "canonicalUrl": "smartphones/google-pixel-11/",
+    "sorId": "GA11795-US",
+    "defaultSkuId": "sku6051035",
+    "modelCount": 1,
+    "byModelRecordIds": [
+     "verizon-dev21416007-promo4407310"
+    ]
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-30",
+    "lastSeenDate": "2026-12-30",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-30",
+      "lastSeenDate": "2026-12-30"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "Unlimited Welcome",
+     "tier": "Low",
+     "status": "current",
+     "requirement": null,
+     "planIds": [
+      "63215"
+     ]
+    },
+    {
+     "name": "Unlimited Plus",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": null,
+     "planIds": [
+      "63217"
+     ]
+    },
+    {
+     "name": "Unlimited Ultimate (planId 69185, 변형 미확인)",
+     "tier": "High",
+     "status": "unresolved-variant",
+     "requirement": null,
+     "planIds": [
+      "69185"
+     ]
+    },
+    {
+     "name": "Unlimited Ultimate",
+     "tier": "High",
+     "status": "current",
+     "requirement": null,
+     "planIds": [
+      "74500"
+     ]
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "Unlimited Ultimate",
+     "planMonthly": 95,
+     "deviceMonthly": 0.0,
+     "creditTotal": 900.0,
+     "monthlyCredit": 25.0,
+     "termMonths": 36,
+     "totalMonthly": 95.0,
+     "totalCostTerm": 3420.0,
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 0.0,
+      "netDeltaTerm": 1080.0
+     }
+    },
+    {
+     "label": "Mid",
+     "planName": "Unlimited Plus",
+     "planMonthly": 80,
+     "deviceMonthly": 0.0,
+     "creditTotal": 900.0,
+     "monthlyCredit": 25.0,
+     "termMonths": 36,
+     "totalMonthly": 80.0,
+     "totalCostTerm": 2880.0,
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 0.0,
+      "netDeltaTerm": 540.0
+     }
+    },
+    {
+     "label": "Low",
+     "planName": "Unlimited Welcome",
+     "planMonthly": 65,
+     "deviceMonthly": 0.0,
+     "creditTotal": 900.0,
+     "monthlyCredit": 25.0,
+     "termMonths": 36,
+     "totalMonthly": 65.0,
+     "totalCostTerm": 2340.0,
+     "vsLow": null
     }
    ]
   },
@@ -34341,9 +34361,9 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       550.0,
        null,
-       null
+       null,
+       420.0
       ],
       "amountUnit": "credit_total"
      }
