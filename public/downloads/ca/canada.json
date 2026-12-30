@@ -918,13 +918,13 @@
      "termMonths": 24,
      "buyout": null
     },
-    "keepMonthly": null,
+    "keepMonthly": 42.79,
     "keepProgram": {
      "name": "Easy Payment",
-     "monthly": null,
+     "monthly": 42.79,
      "termMonths": 24
     },
-    "upfrontSavings": null,
+    "upfrontSavings": 0.04,
     "promoDiscount": null,
     "planCondition": null,
     "flags": []
@@ -934,20 +934,20 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "iPhone 16",
-    "retail": 1181.0,
+    "retail": 899.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": 38.79,
+     "monthly": null,
      "termMonths": 24,
      "buyout": null
     },
-    "keepMonthly": null,
+    "keepMonthly": 37.46,
     "keepProgram": {
      "name": "Easy Payment",
-     "monthly": null,
+     "monthly": 37.46,
      "termMonths": 24
     },
-    "upfrontSavings": 250.0,
+    "upfrontSavings": -0.04,
     "promoDiscount": null,
     "planCondition": null,
     "flags": []
@@ -1125,13 +1125,13 @@
      "termMonths": 24,
      "buyout": null
     },
-    "keepMonthly": null,
+    "keepMonthly": 42.88,
     "keepProgram": {
      "name": "Easy Payment",
-     "monthly": null,
+     "monthly": 42.88,
      "termMonths": 24
     },
-    "upfrontSavings": null,
+    "upfrontSavings": -0.12,
     "promoDiscount": null,
     "planCondition": null,
     "flags": []
@@ -1148,13 +1148,13 @@
      "termMonths": 24,
      "buyout": null
     },
-    "keepMonthly": null,
+    "keepMonthly": 25.38,
     "keepProgram": {
      "name": "Easy Payment",
-     "monthly": null,
+     "monthly": 25.38,
      "termMonths": 24
     },
-    "upfrontSavings": null,
+    "upfrontSavings": -0.12,
     "promoDiscount": null,
     "planCondition": null,
     "flags": []
@@ -3105,7 +3105,7 @@
    "site": "AppleCA",
    "url": "https://www.apple.com/ca/shop/trade-in",
    "status": 200,
-   "bytes": 350687
+   "bytes": 350683
   }
  ],
  "manufacturers": {

@@ -20495,7 +20495,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       1020.0,
+       700.0,
        null,
        null
       ],
@@ -27978,7 +27978,7 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       600.0,
+       550.0,
        null,
        null
       ],
@@ -30727,7 +30727,7 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       600.0,
+       550.0,
        null,
        null
       ],
@@ -34341,9 +34341,9 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
+       550.0,
        null,
-       null,
-       420.0
+       null
       ],
       "amountUnit": "credit_total"
      }
