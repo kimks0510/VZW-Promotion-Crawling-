@@ -37,7 +37,7 @@ import hashlib
 import re
 from collections import Counter, defaultdict
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -934,6 +934,160 @@ def empty_history() -> dict:
             "entities": {}}
 
 
+def _offer_signature(records: list[dict]) -> dict:
+    """Stable identity of an offer, independent of its promotion id.
+
+    Carriers occasionally reissue the same offer under a new promo id
+    (observed 2026-12-29: seven Verizon offers swapped ids with model,
+    category, credit and line actions unchanged), which used to reset
+    the observed period. The signature deliberately excludes plan-tier
+    amounts (enrichment fills Mid/Low inconsistently between runs) and
+    retail price, and aggregates models/credits across the by-model
+    records sharing one promotion id so bundle attachment order cannot
+    change it.
+    """
+    return {
+        "brand": records[0].get("brand"),
+        "category": records[0].get("category"),
+        "benefitType": records[0].get("benefitType"),
+        "benefitModel": records[0].get("benefitModel"),
+        "models": sorted({m for r in records
+                          for m in (r.get("queryModels") or [])}),
+        "lineActions": sorted({a for r in records
+                               for a in (r.get("lineActions") or [])}),
+        "headlineCredits": sorted({r.get("headlineCredit") for r in records},
+                                  key=lambda v: (v is None, v)),
+        "termMonths": sorted({r.get("termMonths") for r in records},
+                             key=lambda v: (v is None, v)),
+    }
+
+
+def _days_between(earlier: str, later: str) -> int | None:
+    try:
+        return (date.fromisoformat(later) - date.fromisoformat(earlier)).days
+    except (TypeError, ValueError):
+        return None
+
+
+# An id swap is only inferred when the old id was seen in a very recent
+# run and the match is unique on both sides; a genuinely new offer that
+# merely resembles one ended weeks ago must stay new.
+_ID_SWAP_MAX_GAP_DAYS = 4
+
+
+def _inherit_id_swaps(entities: dict, carrier: str, seen: dict,
+                      signatures: dict, run_date: str) -> None:
+    """Move history entries onto new promo ids for identical offers."""
+    new_keys = [k for k in seen if k not in entities]
+    if not new_keys:
+        return
+    by_signature: dict[str, list[str]] = defaultdict(list)
+    for key in new_keys:
+        by_signature[json.dumps(signatures[key], sort_keys=True)].append(key)
+    candidates: dict[str, list[str]] = defaultdict(list)
+    for key, entry in entities.items():
+        if entry.get("carrier") != carrier or key in seen:
+            continue
+        if entry.get("status") not in ("ongoing", "ended_observed"):
+            continue
+        gap = _days_between(entry.get("lastSeenDate", ""), run_date)
+        if gap is None or not 0 < gap <= _ID_SWAP_MAX_GAP_DAYS:
+            continue
+        sig = entry.get("signature")
+        if sig:
+            candidates[json.dumps(sig, sort_keys=True)].append(key)
+    for sig_json, keys in by_signature.items():
+        old_keys = candidates.get(sig_json) or []
+        if len(keys) != 1 or len(old_keys) != 1:
+            continue  # ambiguous: never guess, period starts fresh
+        old_key, new_key = old_keys[0], keys[0]
+        entry = entities.pop(old_key)
+        entry.setdefault("previousIds", []).append(
+            old_key.split(":", 1)[-1])
+        entry["promotionId"] = (seen[new_key].get("legacy") or {}).get(
+            "promotionId")
+        entities[new_key] = entry
+
+
+def _repair_reset_periods(entities: dict, carrier: str) -> None:
+    """Restore periods already reset by an id swap before this fix.
+
+    An ongoing entry whose firstSeenDate falls within a few days after
+    an ended entry's lastSeenDate, matching uniquely on the stored
+    signature (or, for pre-fix entries without one, on the recorded
+    category/headline/benefit models), is the same offer under a new
+    id: merge the ended entry's period back in and drop it, so weekly
+    diffs do not count the swap as one ended + one new offer. The
+    adjacency window means signature-less legacy entries can only ever
+    match a swap that already happened, never a future offer.
+    """
+    ended = {k: e for k, e in entities.items()
+             if e.get("carrier") == carrier
+             and e.get("status") == "ended_observed"}
+    if not ended:
+        return
+
+    def match_key(entry: dict, use_signature: bool):
+        if use_signature:
+            sig = entry.get("signature")
+            return json.dumps(sig, sort_keys=True) if sig else None
+        return json.dumps([entry.get("category"),
+                           entry.get("headlineModel"),
+                           entry.get("benefitModel")])
+
+    for use_signature in (True, False):
+        ended_by: dict[str, list[str]] = defaultdict(list)
+        for key, entry in ended.items():
+            mk = match_key(entry, use_signature)
+            if mk:
+                ended_by[mk].append(key)
+        ongoing_by: dict[str, list[str]] = defaultdict(list)
+        for key, entry in entities.items():
+            if (entry.get("carrier") != carrier
+                    or entry.get("status") != "ongoing"
+                    or entry.get("seeded")):
+                continue
+            mk = match_key(entry, use_signature)
+            if mk:
+                ongoing_by[mk].append(key)
+        for mk, new_keys in ongoing_by.items():
+            old_keys = ended_by.get(mk) or []
+            if len(new_keys) != 1 or len(old_keys) != 1:
+                continue
+            new_key, old_key = new_keys[0], old_keys[0]
+            if old_key not in entities or new_key not in entities:
+                continue
+            new_entry, old_entry = entities[new_key], entities[old_key]
+            if not use_signature and new_entry.get("signature") \
+                    and old_entry.get("signature"):
+                # Both signatures known and unequal (first pass): a
+                # changed offer, not an id swap. The legacy fallback
+                # only bridges pre-fix entries that lack a signature.
+                continue
+            gap = _days_between(old_entry.get("lastSeenDate", ""),
+                                new_entry.get("firstSeenDate", ""))
+            if gap is None or not 0 < gap <= _ID_SWAP_MAX_GAP_DAYS:
+                continue
+            periods = list(old_entry.get("periods") or [])
+            for period in new_entry.get("periods") or []:
+                if periods and _days_between(
+                        periods[-1]["lastSeenDate"],
+                        period["firstSeenDate"]) is not None and \
+                        0 < _days_between(periods[-1]["lastSeenDate"],
+                                          period["firstSeenDate"]) \
+                        <= _ID_SWAP_MAX_GAP_DAYS:
+                    periods[-1]["lastSeenDate"] = period["lastSeenDate"]
+                else:
+                    periods.append(period)
+            new_entry["periods"] = periods
+            new_entry["firstSeenDate"] = old_entry["firstSeenDate"]
+            new_entry["seeded"] = bool(old_entry.get("seeded"))
+            new_entry.setdefault("previousIds", []).append(
+                old_key.split(":", 1)[-1])
+            del entities[old_key]
+            del ended[old_key]
+
+
 def update_observed_history(history: dict, carrier: str, records: list[dict],
                             run_date: str, collection_ok: bool = True,
                             stale_source: bool = False) -> dict:
@@ -944,9 +1098,16 @@ def update_observed_history(history: dict, carrier: str, records: list[dict],
     evidence when that carrier was actually collected that day.
     """
     entities = history.setdefault("entities", {})
-    seen = {}
+    seen: dict[str, dict] = {}
+    grouped: dict[str, list[dict]] = defaultdict(list)
     for rec in records:
-        seen.setdefault(entity_key(rec), rec)
+        key = entity_key(rec)
+        seen.setdefault(key, rec)
+        grouped[key].append(rec)
+    signatures = {key: _offer_signature(recs)
+                  for key, recs in grouped.items()}
+    if collection_ok and not stale_source:
+        _inherit_id_swaps(entities, carrier, seen, signatures, run_date)
     first_run_for_carrier = not any(
         e.get("carrier") == carrier for e in entities.values())
     for key, rec in seen.items():
@@ -958,6 +1119,7 @@ def update_observed_history(history: dict, carrier: str, records: list[dict],
                 "category": rec.get("category"),
                 "benefitModel": rec.get("benefitModel"),
                 "headlineModel": rec.get("headlineModel"),
+                "signature": signatures[key],
                 "firstSeenDate": run_date, "lastSeenDate": run_date,
                 "status": "stale_source" if stale_source else "ongoing",
                 "seeded": first_run_for_carrier,
@@ -966,6 +1128,10 @@ def update_observed_history(history: dict, carrier: str, records: list[dict],
             continue
         if stale_source:
             continue  # preserved snapshot is not a fresh observation
+        entry["signature"] = signatures[key]
+        entry["category"] = rec.get("category")
+        entry["benefitModel"] = rec.get("benefitModel")
+        entry["headlineModel"] = rec.get("headlineModel")
         if entry.get("status") == "ended_observed":
             # Reappearance starts a new observed period; history is kept.
             entry.setdefault("periods", []).append(
@@ -981,6 +1147,7 @@ def update_observed_history(history: dict, carrier: str, records: list[dict],
                     and entry.get("status") == "ongoing"
                     and entry.get("lastSeenDate", "") < run_date):
                 entry["status"] = "ended_observed"
+        _repair_reset_periods(entities, carrier)
     return history
 
 
