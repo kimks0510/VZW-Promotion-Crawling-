@@ -132,6 +132,7 @@ def main() -> None:
     print(f"History updated for: {', '.join(updated) if updated else 'nothing (no collector output found)'}")
     run_plan_catalog()
     run_forward_programs()
+    run_manufacturer_direct()
     run_deep_promotions()
 
 
@@ -156,6 +157,17 @@ def run_forward_programs() -> None:
         print(f"Forward programs check exited {result.returncode}")
     except Exception as exc:
         print(f"Forward programs check FAILED to run ({exc}); continuing.")
+
+
+def run_manufacturer_direct() -> None:
+    """Daily Apple manufacturer-direct collection + Samsung egress probe
+    (failure-isolated; collector self-stages data + mirror copies)."""
+    script = ROOT / "scripts" / "collect_manufacturer.py"
+    try:
+        result = subprocess.run([sys.executable, str(script)], timeout=180, check=False)
+        print(f"Manufacturer direct check exited {result.returncode}")
+    except Exception as exc:
+        print(f"Manufacturer direct check FAILED to run ({exc}); continuing.")
 
 
 def run_deep_promotions() -> None:
