@@ -1518,3 +1518,18 @@ body{
 [data-theme="dark"] .cal-row.brand-Apple .cal-left{background:#2a2a33}
 [data-theme="dark"] .cal-row.brand-Samsung .cal-model{color:#bcd6ff}
 [data-theme="dark"] .cal-row.brand-Apple .cal-model{color:#f2f2f4}
+
+/* --- 2026-12-31: brand blocks, no grid/bands --- */
+/* SS rows 쫙, then Co.A rows 쫙 (sort in calendar.jsx). Remove the
+   whole-row brand bands, thick dividers and strong column grid. */
+.cal-row.brand-Samsung,.cal-row.brand-Apple{background:transparent}
+.cal-row.brand-Samsung:hover,.cal-row.brand-Apple:hover{background:rgba(0,27,55,.03)}
+.cal-row.brand-Samsung .cal-left,.cal-row.brand-Apple .cal-left{background:inherit;box-shadow:none}
+.cal-row.brand-start{border-top:0}
+.cal-left{border-right:1px solid rgba(0,27,55,.08)}
+.cal-rowlabel span,.cal-colheads span{border-right:0}
+.cal-rowline{border-bottom:1px solid rgba(0,27,55,.05)}
+.cal-week,.cal-day.mon{border-left:1px solid rgba(0,27,55,.06)}
+.cal-gantt-head,.cal-day-head{border-bottom:1px solid rgba(0,27,55,.08)}
+[data-theme="dark"] .cal-row.brand-Samsung,[data-theme="dark"] .cal-row.brand-Apple{background:transparent}
+[data-theme="dark"] .cal-row.brand-Samsung .cal-left,[data-theme="dark"] .cal-row.brand-Apple .cal-left{background:inherit;box-shadow:none}

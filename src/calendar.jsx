@@ -129,10 +129,9 @@ function groupOf(brand, model = "") {
 }
 
 
-// Samsung-anchor order (당사 기준): Z(N) -> S(N) -> FE -> A series,
-// N = current-year (2026) Z/S line. The matching Apple model sits
-// directly under its Samsung counterpart; everything else falls into
-// 기타 after the A series.
+// Series order inside each brand block: Z(N) -> S(N) -> FE -> A series,
+// N = current-year (2026) Z/S line. Rows sort SS block first, then the
+// Co.A block in the same series order; everything else falls into 기타.
 function modelOrder(brand, model = "") {
   const m = model.toLowerCase();
   const pair = (section, label, rank, side) => ({ section, label, rank, side });
@@ -799,30 +798,26 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
       row.group = modelOrder(row.brand, row.model);
     }
     const brandRank = (b) => b === "Samsung" ? 0 : b === "Apple" ? 1 : 2;
-    // Paired sections (Z(N)/S(N)/FE): Samsung row, then its Apple
-    // counterpart directly underneath, per Category+Condition — never
-    // all Samsung categories first and Apple after.
+    // Brand blocks (2026-12-31 user direction): all SS models first
+    // (Z(N) -> S(N) -> FE -> A -> 기타), then all Co.A models in the
+    // same series order, then other brands. No SS/Co.A interleaving.
     const condRank = (c) => {
       const order = ["NEW Port-in", "AAL Port-in", "NEW Non-Port", "AAL Non-Port", "NEW", "AAL", "UPG", "BYOD+"];
       const i = order.findIndex((k) => c.startsWith(k));
       return i < 0 ? 99 : i;
     };
-    const list = [...map.values()].sort((a, b) => {
-      const paired = a.group.section < 3 && b.group.section < 3;
-      return a.group.section - b.group.section
-        || a.group.rank - b.group.rank
-        || (paired ? catRank(a.category) - catRank(b.category)
-            || condRank(a.condition) - condRank(b.condition)
-            || a.group.side - b.group.side
-            || a.condition.localeCompare(b.condition) : 0)
-        || generationCohort(b.model) - generationCohort(a.model)
-        || (b.retail ?? -1) - (a.retail ?? -1)
-        || tierRank(a.model) - tierRank(b.model)
-        || a.model.localeCompare(b.model)
-        || carrierRank(a.carrier) - carrierRank(b.carrier)
-        || catRank(a.category) - catRank(b.category)
-        || condRank(a.condition) - condRank(b.condition);
-    });
+    const list = [...map.values()].sort((a, b) =>
+      brandRank(a.brand) - brandRank(b.brand)
+      || a.group.section - b.group.section
+      || a.group.rank - b.group.rank
+      || generationCohort(b.model) - generationCohort(a.model)
+      || (b.retail ?? -1) - (a.retail ?? -1)
+      || tierRank(a.model) - tierRank(b.model)
+      || a.model.localeCompare(b.model)
+      || carrierRank(a.carrier) - carrierRank(b.carrier)
+      || catRank(a.category) - catRank(b.category)
+      || condRank(a.condition) - condRank(b.condition)
+      || a.condition.localeCompare(b.condition));
     for (const row of list) {
       const seen = new Set();
       row.offers = row.offers.filter((o) => {
@@ -1047,15 +1042,15 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
           <div className="cal-body">
             <div className="cal-today" style={{ left: LEFT_W + x(today) + dayW / 2 }} title={`최신 관측 ${fmtDate(today)}`} />
             {rows.flatMap((row, ri) => [
-              ...(ri === 0 || rows[ri - 1].group.label !== row.group.label
-                ? [<div key={`group-${row.group.label}`} className="cal-group-head cal-rowline">
+              ...(ri === 0 || rows[ri - 1].brand !== row.brand || rows[ri - 1].group.label !== row.group.label
+                ? [<div key={`group-${row.brand}-${row.group.label}`} className="cal-group-head cal-rowline">
                     <div className="cal-left cal-group-label">
-                      <span className="cal-group-pill">{row.group.label}</span>
+                      <span className="cal-group-pill">{vendorLabel(row.brand)} · {row.group.label}</span>
                     </div>
                   </div>]
                 : []),
               <div key={row.key} title={row.hover}
-              className={`cal-row cal-rowline brand-${row.brand}${ri === 0 || rows[ri - 1].brand !== row.brand || rows[ri - 1].group.label !== row.group.label ? " brand-start" : ""}`}
+              className={`cal-row cal-rowline brand-${row.brand}`}
               style={{ height: Math.max(32, row.lanes * 29 + 8) }}>
               <div className="cal-left cal-rowlabel" title={row.hover}>
                 <span className={`cal-act act-${row.carrier.replace(/[^a-z]/gi, "")}`} style={{ width: colW.act }}>{row.carrier}</span>
