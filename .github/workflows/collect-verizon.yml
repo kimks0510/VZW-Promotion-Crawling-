@@ -89,5 +89,11 @@ jobs:
           git add public/data/scenario-results.json public/scenario-evidence/
           for f in public/data/*deep-promotions*.json public/reports public/data/internal-calendar.csv public/data/internal-calendar.json; do [ -e "$f" ] && git add "$f"; done || true
           git diff --cached --quiet || git commit -m "chore: update Verizon collection status"
-          git pull --rebase origin main
-          git push
+          # main can move during the run. Replay this run's data on top of it;
+          # on a conflict the fresh collection wins (-X theirs = our commit).
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash -X theirs origin main && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          exit 1

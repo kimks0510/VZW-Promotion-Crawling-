@@ -291,6 +291,22 @@ class AttCollectorTests(unittest.TestCase):
         self.assertEqual(offer["mechanic"], "EIP")
         self.assertEqual(offer["lineAction"], "New line")
 
+    def test_pdp_model_survives_truncated_price_window(self):
+        # Filler places the next "iPhone Air" mention across the 400-char cut.
+        head = "Was $30.56 per month.. Now $0.00. per month. Retail price: $1099.99 "
+        for pad in range(300, 400):
+            html = (f"<html><body>Apple iPhone Air {head}{'x' * pad} "
+                    "iPhone Air more</body></html>")
+            offer = parse_pdp_offer(html, "Apple", "https://www.att.com/x", "iPhone Air")
+            self.assertEqual(offer["model"], "iPhone Air")
+
+    def test_pdp_as_low_as_trade_in_price(self):
+        html = ("<html><body>Samsung Galaxy S26+ Was $33.34 per month. As low as. "
+                "Now $0.00. per month. with eligible trade-in. "
+                "Retail price: $1199.99</body></html>")
+        offer = parse_pdp_offer(html, "Samsung", "https://www.att.com/x", "Galaxy S26+")
+        self.assertEqual((offer["monthly"], offer["credit"]), (0, 1199.99))
+
     def test_pdp_get_for_offer_and_discontinued(self):
         html = """<html><head><title>Samsung Galaxy A17 5G | AT&T</title>
         </head><body>Get Samsung Galaxy A17 5G for $0/mo.
