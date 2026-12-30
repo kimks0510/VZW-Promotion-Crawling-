@@ -1,5 +1,5 @@
 {
- "generatedDate": "2026-12-29",
+ "generatedDate": "2026-12-30",
  "verizonEnrichment": {
   "modelsEnriched": 111,
   "ladders": 102,
@@ -15,7 +15,7 @@
  "verizon": {
   "ok": true,
   "httpStatus": 200,
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "byModel": {
    "records": 677,
    "byCategory": {
@@ -137,7 +137,7 @@
  },
  "tmobile": {
   "ok": true,
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "stale": false,
   "records": 41,
   "byCategory": {
@@ -199,7 +199,7 @@
  },
  "at&t": {
   "ok": true,
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "stale": false,
   "records": 24,
   "byCategory": {
@@ -244,7 +244,7 @@
    },
    "generationTiersFilled": 0,
    "lineActionKnown": 21,
-   "portSplitKnown": 21,
+   "portSplitKnown": 20,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 0,
@@ -253,5 +253,5 @@
   },
   "reports": []
  },
- "historyEntities": 200
+ "historyEntities": 193
 }

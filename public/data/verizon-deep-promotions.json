@@ -1,7 +1,7 @@
 {
  "meta": {
   "carrier": "Verizon",
-  "snapshotDate": "2026-12-29",
+  "snapshotDate": "2026-12-30",
   "sourceLabel": "Verizon 공개 Grid API allPromotions 전 모델",
   "market": "US",
   "verification": "public sources only; no login / no personal info; unknown fields are null + unknownFields (미확인)",
@@ -85,7 +85,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4402749&deviceId=dev21414360&skuId=sku6045043&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $700. New line req'd.",
    "evidence": null,
@@ -129,12 +129,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -305,7 +305,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4402754&deviceId=dev21412086&skuId=sku6016063&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $830. New line req'd.",
    "evidence": null,
@@ -364,12 +364,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -538,7 +538,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4402755&deviceId=dev21412320&skuId=sku6019325&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $800. New line req'd.",
    "evidence": null,
@@ -582,12 +582,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -756,7 +756,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4402759&deviceId=dev21412544&skuId=sku6021671&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $600. New line req'd.",
    "evidence": null,
@@ -800,12 +800,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -974,7 +974,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4402764&deviceId=dev21412290&skuId=sku6043915&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $360. New line req'd.",
    "evidence": null,
@@ -1018,12 +1018,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -1192,7 +1192,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4402767&deviceId=dev21414584&skuId=sku6046814&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $490. New line req'd.",
    "evidence": null,
@@ -1236,12 +1236,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -1410,7 +1410,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4402769&deviceId=dev21414090&skuId=sku6043656&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $270. New line req'd.",
    "evidence": null,
@@ -1454,12 +1454,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -1628,7 +1628,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4402920&deviceId=dev21414993&skuId=sku6048563&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $630. New line req'd.",
    "evidence": null,
@@ -1672,12 +1672,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -1846,7 +1846,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4402922&deviceId=dev21414866&skuId=sku6048157&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $300. New line req'd.",
    "evidence": null,
@@ -1890,12 +1890,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -2064,7 +2064,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4402927&deviceId=dev21410277&skuId=sku6001174&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $360. New line req'd.",
    "evidence": null,
@@ -2108,12 +2108,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -2323,7 +2323,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4403843&deviceId=dev21410625&skuId=sku5780621&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $415.99. New line req'd.",
    "evidence": null,
@@ -2657,12 +2657,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -2823,7 +2823,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406197&deviceId=dev21412321&skuId=sku6019387&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $1000. New line req'd.",
    "evidence": null,
@@ -2883,12 +2883,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -3048,7 +3048,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406206&deviceId=dev21416287&skuId=sku6052170&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $700. New line req'd.",
    "evidence": null,
@@ -3091,12 +3091,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -3256,7 +3256,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406219&deviceId=dev21414266&skuId=sku6044451&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $1200. New line req'd.",
    "evidence": null,
@@ -3298,12 +3298,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -3454,7 +3454,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406223&deviceId=dev21416015&skuId=sku6051037&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $1020. New line req'd.",
    "evidence": null,
@@ -3496,12 +3496,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -3652,7 +3652,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406228&deviceId=dev21416051&skuId=sku6051012&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $1100. New line req'd.",
    "evidence": null,
@@ -3693,16 +3693,16 @@
     ]
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-12-29",
-    "lastSeenDate": "2026-12-29",
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-29"
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-30"
      }
     ],
-    "seeded": false,
+    "seeded": true,
     "source": "observed_daily_runs"
    },
    "matchedPlans": [
@@ -3850,7 +3850,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406236&deviceId=dev21416023&skuId=sku6051002&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $1300. New line req'd.",
    "evidence": null,
@@ -3892,16 +3892,16 @@
     ]
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-12-29",
-    "lastSeenDate": "2026-12-29",
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-29"
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-30"
      }
     ],
-    "seeded": false,
+    "seeded": true,
     "source": "observed_daily_runs"
    },
    "matchedPlans": [
@@ -4058,7 +4058,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406237&deviceId=dev21413626&skuId=sku6037251&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $930. New line req'd.",
    "evidence": null,
@@ -4100,12 +4100,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -4256,7 +4256,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406249&deviceId=dev21416007&skuId=sku6051035&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $900. New line req'd.",
    "evidence": null,
@@ -4298,16 +4298,16 @@
     ]
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-12-29",
-    "lastSeenDate": "2026-12-29",
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-29"
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-30"
      }
     ],
-    "seeded": false,
+    "seeded": true,
     "source": "observed_daily_runs"
    },
    "matchedPlans": [
@@ -4464,7 +4464,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406251&deviceId=dev21414260&skuId=sku6044535&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $1000. New line req'd.",
    "evidence": null,
@@ -4507,12 +4507,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -4669,7 +4669,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406310&deviceId=dev21414993&skuId=sku6048563&flow=EUP&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $630. Upgrade req'd.",
    "evidence": null,
@@ -4711,12 +4711,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -4854,7 +4854,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406311&deviceId=dev21413626&skuId=sku6037251&flow=EUP&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $930. Upgrade req'd.",
    "evidence": null,
@@ -4896,12 +4896,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -5039,7 +5039,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406314&deviceId=dev21414883&skuId=sku6048181&flow=EUP&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $900. Upgrade req'd.",
    "evidence": null,
@@ -5081,12 +5081,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -5227,7 +5227,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406318&deviceId=dev21416660&skuId=sku6052069&flow=EUP&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $920. Upgrade req'd.",
    "evidence": null,
@@ -5293,12 +5293,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -5439,7 +5439,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406324&deviceId=dev21416051&skuId=sku6051012&flow=EUP&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $920. Upgrade req'd.",
    "evidence": null,
@@ -5505,12 +5505,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -5647,7 +5647,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406327&deviceId=dev21412290&skuId=sku6043915&flow=EUP&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $360. Upgrade req'd.",
    "evidence": null,
@@ -5690,12 +5690,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -5861,7 +5861,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406330&deviceId=dev21414360&skuId=sku6045043&flow=EUP&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $700. Upgrade req'd.",
    "evidence": null,
@@ -5903,12 +5903,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -6065,7 +6065,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406331&deviceId=dev21416007&skuId=sku6051035&flow=EUP&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $900. Upgrade req'd.",
    "evidence": null,
@@ -6107,12 +6107,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -6250,7 +6250,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406337&deviceId=dev21416287&skuId=sku6052170&flow=EUP&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $700. Upgrade req'd.",
    "evidence": null,
@@ -6292,12 +6292,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -6456,7 +6456,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406342&deviceId=dev21414260&skuId=sku6044535&flow=EUP&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $1000. Upgrade req'd.",
    "evidence": null,
@@ -6513,12 +6513,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -6662,7 +6662,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406344&deviceId=dev21416628&skuId=sku6053346&flow=EUP&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $1020. Upgrade req'd.",
    "evidence": null,
@@ -6749,12 +6749,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -6898,7 +6898,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406352&deviceId=dev21415482&skuId=sku6049270&flow=EUP&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $1020. Upgrade req'd.",
    "evidence": null,
@@ -6985,12 +6985,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -7128,7 +7128,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406354&deviceId=dev21414584&skuId=sku6046814&flow=EUP&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $490. Upgrade req'd.",
    "evidence": null,
@@ -7170,12 +7170,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -7331,7 +7331,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406362&deviceId=dev21414090&skuId=sku6043656&flow=EUP&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $270. Upgrade req'd.",
    "evidence": null,
@@ -7374,12 +7374,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -7548,7 +7548,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406635&deviceId=dev21414883&skuId=sku6048181&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $900. New line req'd.",
    "evidence": null,
@@ -7590,12 +7590,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -7718,7 +7718,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406744&deviceId=dev21416023&skuId=sku6051002&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $580.",
    "evidence": null,
@@ -7764,12 +7764,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -7862,7 +7862,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406745&deviceId=dev21416051&skuId=sku6051012&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $620.",
    "evidence": null,
@@ -7908,12 +7908,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -8008,7 +8008,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406841&deviceId=dev21414171&skuId=sku6044033&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $359.99.",
    "evidence": null,
@@ -8069,12 +8069,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -8167,7 +8167,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406860&deviceId=dev21416454&skuId=sku6053091&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $379.99.",
    "evidence": null,
@@ -8213,12 +8213,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -8311,7 +8311,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406875&deviceId=dev21416660&skuId=sku6052069&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $519.99.",
    "evidence": null,
@@ -8357,12 +8357,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -8455,7 +8455,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406877&deviceId=dev21416106&skuId=sku6051112&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $749.99.",
    "evidence": null,
@@ -8501,12 +8501,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -8599,7 +8599,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406883&deviceId=dev21415577&skuId=sku6049305&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $460.",
    "evidence": null,
@@ -8645,12 +8645,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -8743,7 +8743,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406886&deviceId=dev21415482&skuId=sku6049270&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $420.",
    "evidence": null,
@@ -8789,12 +8789,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -8887,7 +8887,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406891&deviceId=dev21414268&skuId=sku6044537&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $296.",
    "evidence": null,
@@ -8933,12 +8933,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -9031,7 +9031,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406897&deviceId=dev21416287&skuId=sku6052170&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $220.",
    "evidence": null,
@@ -9077,12 +9077,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -9175,7 +9175,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406915&deviceId=dev21414993&skuId=sku6048563&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $389.99.",
    "evidence": null,
@@ -9221,12 +9221,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -9347,7 +9347,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4407049&deviceId=dev21412952&skuId=sku6031896&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $1100. New line req'd.",
    "evidence": null,
@@ -9389,12 +9389,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -9545,7 +9545,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4407056&deviceId=dev21413628&skuId=sku6037390&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $1100. New line req'd.",
    "evidence": null,
@@ -9587,12 +9587,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -9743,7 +9743,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4407057&deviceId=dev21413629&skuId=sku6037281&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $1200. New line req'd.",
    "evidence": null,
@@ -9784,16 +9784,16 @@
     ]
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-12-29",
-    "lastSeenDate": "2026-12-29",
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-29"
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-30"
      }
     ],
-    "seeded": false,
+    "seeded": true,
     "source": "observed_daily_runs"
    },
    "matchedPlans": [
@@ -9944,7 +9944,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4407068&deviceId=dev21415482&skuId=sku6049270&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $1200. New line req'd.",
    "evidence": null,
@@ -10010,12 +10010,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -10166,7 +10166,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4407069&deviceId=dev21413633&skuId=sku6037286&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $1100. New line req'd.",
    "evidence": null,
@@ -10208,16 +10208,16 @@
     ]
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-12-29",
-    "lastSeenDate": "2026-12-29",
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-29"
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-30"
      }
     ],
-    "seeded": false,
+    "seeded": true,
     "source": "observed_daily_runs"
    },
    "matchedPlans": [
@@ -10377,7 +10377,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4407073&deviceId=dev21416628&skuId=sku6053346&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $1200. New line req'd.",
    "evidence": null,
@@ -10443,12 +10443,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -10571,7 +10571,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4407258&deviceId=dev21414266&skuId=sku6044451&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $240.",
    "evidence": null,
@@ -10617,12 +10617,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -10715,7 +10715,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4407263&deviceId=dev21414260&skuId=sku6044535&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save $184.",
    "evidence": null,
@@ -10761,12 +10761,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -10852,7 +10852,7 @@
     "url": "https://www.verizon.com/bring-your-own-device/",
     "label": "Verizon BYOD page fine print"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": null,
    "evidence": null,
@@ -10870,12 +10870,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": false,
@@ -11042,7 +11042,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4404686&deviceId=dev21415482&skuId=sku6049270&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save up to $430 on a Smartwatch",
    "evidence": null,
@@ -11603,12 +11603,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -11837,7 +11837,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4404691&deviceId=dev21415482&skuId=sku6049270&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save up to $350 on a moto watch ultra",
    "evidence": null,
@@ -12398,12 +12398,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -12632,7 +12632,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4404692&deviceId=dev21415482&skuId=sku6049270&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save up to $500 on a Pixel Watch 5",
    "evidence": null,
@@ -13193,12 +13193,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -13384,7 +13384,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405952&deviceId=dev21416660&skuId=sku6052069&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save up to $650 on a Tablet",
    "evidence": null,
@@ -13644,12 +13644,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -13835,7 +13835,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405953&deviceId=dev21416660&skuId=sku6052069&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save up to $330 on a Galaxy Tab A11+ 5G",
    "evidence": null,
@@ -14095,12 +14095,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -14292,7 +14292,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405954&deviceId=dev21416628&skuId=sku6053346&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save up to $600 on a Tablet",
    "evidence": null,
@@ -14594,12 +14594,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -14791,7 +14791,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405960&deviceId=dev21416628&skuId=sku6053346&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save up to $250 on a Watch SE (2nd Gen)",
    "evidence": null,
@@ -15093,12 +15093,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -15296,7 +15296,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406062&deviceId=dev21415482&skuId=sku6049270&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save up to $330 on a Galaxy Tab A11+ 5G",
    "evidence": null,
@@ -15640,12 +15640,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -15843,7 +15843,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406070&deviceId=dev21415482&skuId=sku6049270&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save up to $650 on a Tablet",
    "evidence": null,
@@ -16187,12 +16187,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -16384,7 +16384,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406589&deviceId=dev21416628&skuId=sku6053346&flow=NSE&loanTerm=36",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Save up to $300 on a Smartwatch",
    "evidence": null,
@@ -16686,12 +16686,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -16810,7 +16810,7 @@
     "url": "https://www.verizon.com/accessories/",
     "label": "Verizon public terms/offers page"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": null,
    "evidence": null,
@@ -16837,12 +16837,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": false,
@@ -16893,7 +16893,7 @@
     "url": "https://www.verizon.com/support/important-plan-information/",
     "label": "Verizon public terms/offers page"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": null,
    "evidence": null,
@@ -16920,12 +16920,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": false,
@@ -16973,7 +16973,7 @@
     "url": "https://www.verizon.com/support/auto-pay-faqs/",
     "label": "Verizon public terms/offers page"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": null,
    "evidence": null,
@@ -16999,12 +16999,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": false,
@@ -17053,7 +17053,7 @@
     "url": "https://www.verizon.com/support/bring-a-number-discount-faqs/",
     "label": "Verizon public terms/offers page"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": null,
    "evidence": null,
@@ -17079,12 +17079,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": false,
@@ -17140,7 +17140,7 @@
     "url": "https://www.verizon.com/support/college-students-discount-faqs/",
     "label": "Verizon public terms/offers page"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": null,
    "evidence": null,
@@ -17169,12 +17169,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": false,
@@ -17222,7 +17222,7 @@
     "url": "https://www.verizon.com/loyalty/",
     "label": "Verizon public terms/offers page"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": null,
    "evidence": null,
@@ -17248,12 +17248,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": false,
@@ -17301,7 +17301,7 @@
     "url": "https://www.verizon.com/support/mobile-home-discount-legal/",
     "label": "Verizon public terms/offers page"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": null,
    "evidence": null,
@@ -17328,12 +17328,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": false,
@@ -17382,7 +17382,7 @@
     "url": "https://www.verizon.com/support/switcher-discount-faqs/",
     "label": "Verizon public terms/offers page"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": null,
    "evidence": null,
@@ -17408,12 +17408,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": false,
@@ -17561,7 +17561,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -17974,7 +17974,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4402974&deviceId=dev21414090&skuId=sku6043656&flow=EUP&loanTerm=36&tradeinMarketingId=122758&selectedOfferId=484174",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $270. Upgrade req'd.",
    "evidence": null,
@@ -18017,12 +18017,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -18247,7 +18247,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4402989&deviceId=dev21416287&skuId=sku6052170&flow=EUP&loanTerm=36&tradeinMarketingId=122758&selectedOfferId=484172",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $700. Upgrade req'd.",
    "evidence": null,
@@ -18291,12 +18291,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -18830,7 +18830,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4402991&deviceId=dev21414584&skuId=sku6046814&flow=EUP&loanTerm=36&tradeinMarketingId=122780&selectedOfferId=484212",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $490. Upgrade req'd.",
    "evidence": null,
@@ -18874,12 +18874,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -19104,7 +19104,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4403019&deviceId=dev21416007&skuId=sku6051035&flow=EUP&loanTerm=36&tradeinMarketingId=122786&selectedOfferId=484258",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $900. Upgrade req'd.",
    "evidence": null,
@@ -19148,12 +19148,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -19378,7 +19378,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4403020&deviceId=dev21414993&skuId=sku6048563&flow=EUP&loanTerm=36&tradeinMarketingId=122800&selectedOfferId=484282",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $630. Upgrade req'd.",
    "evidence": null,
@@ -19422,12 +19422,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -19652,7 +19652,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4403035&deviceId=dev21414883&skuId=sku6048181&flow=EUP&loanTerm=36&tradeinMarketingId=122800&selectedOfferId=484586",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $900. Upgrade req'd.",
    "evidence": null,
@@ -19696,12 +19696,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -19929,7 +19929,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4403046&deviceId=dev21416660&skuId=sku6052069&flow=EUP&loanTerm=36&tradeinMarketingId=122800&selectedOfferId=484590",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $920. Upgrade req'd.",
    "evidence": null,
@@ -19997,12 +19997,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -20200,7 +20200,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -20229,7 +20229,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4404170&deviceId=dev21414260&skuId=sku6044535&flow=EUP&loanTerm=36&tradeinMarketingId=122758&selectedOfferId=486584",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $1000. Upgrade req'd.",
    "evidence": null,
@@ -20288,12 +20288,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -20495,7 +20495,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -20524,7 +20524,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4404173&deviceId=dev21415482&skuId=sku6049270&flow=EUP&loanTerm=36&tradeinMarketingId=122758&selectedOfferId=486574",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $1020. Upgrade req'd.",
    "evidence": null,
@@ -20613,12 +20613,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -20843,7 +20843,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405880&deviceId=dev21413626&skuId=sku6037251&flow=EUP&loanTerm=36&tradeinMarketingId=123700&selectedOfferId=493592",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $930. Upgrade req'd.",
    "evidence": null,
@@ -20887,12 +20887,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -21502,7 +21502,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405888&deviceId=dev21414360&skuId=sku6045043&flow=EUP&loanTerm=36&tradeinMarketingId=123700&selectedOfferId=493604",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $700. Upgrade req'd.",
    "evidence": null,
@@ -21545,12 +21545,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -21778,7 +21778,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405895&deviceId=dev21416051&skuId=sku6051012&flow=EUP&loanTerm=36&tradeinMarketingId=123702&selectedOfferId=493652",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $1020. Upgrade req'd.",
    "evidence": null,
@@ -21846,12 +21846,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -22076,7 +22076,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405896&deviceId=dev21416007&skuId=sku6051035&flow=EUP&loanTerm=36&tradeinMarketingId=123702&selectedOfferId=493654",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $900. Upgrade req'd.",
    "evidence": null,
@@ -22120,12 +22120,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -22356,7 +22356,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405989&deviceId=dev21415482&skuId=sku6049270&flow=EUP&loanTerm=36&tradeinMarketingId=123734&selectedOfferId=493740",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $1020. Upgrade req'd.",
    "evidence": null,
@@ -22445,12 +22445,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -22677,7 +22677,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4405990&deviceId=dev21414260&skuId=sku6044535&flow=EUP&loanTerm=36&tradeinMarketingId=123734&selectedOfferId=493738",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $1000. Upgrade req'd.",
    "evidence": null,
@@ -22736,12 +22736,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -23266,7 +23266,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406039&deviceId=dev21414090&skuId=sku6043656&flow=EUP&loanTerm=36&tradeinMarketingId=123736&selectedOfferId=493838",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $270. Upgrade req'd.",
    "evidence": null,
@@ -23310,12 +23310,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -23953,7 +23953,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406048&deviceId=dev21414584&skuId=sku6046814&flow=EUP&loanTerm=36&tradeinMarketingId=123734&selectedOfferId=493822",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $490. Upgrade req'd.",
    "evidence": null,
@@ -23996,12 +23996,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -24554,7 +24554,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406061&deviceId=dev21414360&skuId=sku6045043&flow=EUP&loanTerm=36&tradeinMarketingId=123726&selectedOfferId=493848",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $700. Upgrade req'd.",
    "evidence": null,
@@ -24598,12 +24598,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -25216,7 +25216,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406122&deviceId=dev21412952&skuId=sku6031896&flow=NSE&loanTerm=36&tradeinMarketingId=123770",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $1100. New line req'd.",
    "evidence": null,
@@ -25259,12 +25259,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -25898,7 +25898,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406124&deviceId=dev21414260&skuId=sku6044535&flow=NSE&loanTerm=36&tradeinMarketingId=123770",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $1000. New line req'd.",
    "evidence": null,
@@ -25956,12 +25956,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -26598,7 +26598,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406126&deviceId=dev21415482&skuId=sku6049270&flow=NSE&loanTerm=36&tradeinMarketingId=123770",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $1200. New line req'd.",
    "evidence": null,
@@ -26679,12 +26679,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -27316,7 +27316,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406128&deviceId=dev21414584&skuId=sku6046814&flow=NSE&loanTerm=36&tradeinMarketingId=123770",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $490. New line req'd.",
    "evidence": null,
@@ -27360,12 +27360,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -28006,7 +28006,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406136&deviceId=dev21414090&skuId=sku6043656&flow=NSE&loanTerm=36&tradeinMarketingId=123770",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $270. New line req'd.",
    "evidence": null,
@@ -28050,12 +28050,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -28696,7 +28696,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406169&deviceId=dev21416660&skuId=sku6052069&flow=NSE&loanTerm=36&tradeinMarketingId=123770",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $1000. New line req'd.",
    "evidence": null,
@@ -28739,12 +28739,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -29378,7 +29378,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406182&deviceId=dev21416106&skuId=sku6051112&flow=NSE&loanTerm=36&tradeinMarketingId=123770",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $1100. New line req'd.",
    "evidence": null,
@@ -29438,12 +29438,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -30075,7 +30075,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406186&deviceId=dev21414993&skuId=sku6048563&flow=NSE&loanTerm=36&tradeinMarketingId=123770",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $630. New line req'd.",
    "evidence": null,
@@ -30118,12 +30118,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -30755,7 +30755,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406189&deviceId=dev21412290&skuId=sku6043915&flow=NSE&loanTerm=36&tradeinMarketingId=123770",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $360. New line req'd.",
    "evidence": null,
@@ -30799,12 +30799,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -31445,7 +31445,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406191&deviceId=dev21414883&skuId=sku6048181&flow=NSE&loanTerm=36&tradeinMarketingId=123770",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $900. New line req'd.",
    "evidence": null,
@@ -31488,12 +31488,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -32125,7 +32125,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406204&deviceId=dev21413626&skuId=sku6037251&flow=NSE&loanTerm=36&tradeinMarketingId=123770",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $930. New line req'd.",
    "evidence": null,
@@ -32168,12 +32168,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -32419,7 +32419,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406605&deviceId=dev21413633&skuId=sku6037286&flow=EUP&loanTerm=36&tradeinMarketingId=123826&selectedOfferId=494588",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $1100. Upgrade req'd.",
    "evidence": null,
@@ -32478,12 +32478,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -32708,7 +32708,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406610&deviceId=dev21413626&skuId=sku6037251&flow=EUP&loanTerm=36&tradeinMarketingId=123826&selectedOfferId=494590",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $930. Upgrade req'd.",
    "evidence": null,
@@ -32752,12 +32752,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -32986,7 +32986,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406616&deviceId=dev21416628&skuId=sku6053346&flow=EUP&loanTerm=36&tradeinMarketingId=123826&selectedOfferId=494586",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $1200. Upgrade req'd.",
    "evidence": null,
@@ -33061,12 +33061,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -33679,7 +33679,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406964&deviceId=dev21414360&skuId=sku6045043&flow=NSE&loanTerm=36&tradeinMarketingId=123770",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $700. New line req'd.",
    "evidence": null,
@@ -33723,12 +33723,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -34369,7 +34369,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4406980&deviceId=dev21416287&skuId=sku6052170&flow=NSE&loanTerm=36&tradeinMarketingId=123770",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $700. New line req'd.",
    "evidence": null,
@@ -34413,12 +34413,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -34671,7 +34671,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4407065&deviceId=dev21416287&skuId=sku6052170&flow=EUP&loanTerm=36&tradeinMarketingId=124018&selectedOfferId=495456",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $700. Upgrade req'd.",
    "evidence": null,
@@ -34745,12 +34745,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -35510,7 +35510,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4407291&deviceId=dev21416051&skuId=sku6051012&flow=NSE&loanTerm=36&tradeinMarketingId=123770",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $1100. New line req'd.",
    "evidence": null,
@@ -35578,12 +35578,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -36224,7 +36224,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4407308&deviceId=dev21416007&skuId=sku6051035&flow=NSE&loanTerm=36&tradeinMarketingId=123770",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $900. New line req'd.",
    "evidence": null,
@@ -36268,12 +36268,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -36914,7 +36914,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4407357&deviceId=dev21413628&skuId=sku6037390&flow=NSE&loanTerm=36&tradeinMarketingId=123770",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $1100. New line req'd.",
    "evidence": null,
@@ -36956,12 +36956,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -37586,7 +37586,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4407366&deviceId=dev21416628&skuId=sku6053346&flow=NSE&loanTerm=36&tradeinMarketingId=123770",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $1200. New line req'd.",
    "evidence": null,
@@ -37645,12 +37645,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-29",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-29"
+      "lastSeenDate": "2026-12-30"
      }
     ],
     "seeded": true,
@@ -38275,7 +38275,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4407696&deviceId=dev21416584&skuId=sku6053373&flow=NSE&loanTerm=36&tradeinMarketingId=123770",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $1200. New line req'd.",
    "evidence": null,
@@ -38331,16 +38331,16 @@
     ]
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-12-29",
-    "lastSeenDate": "2026-12-29",
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-29"
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-30"
      }
     ],
-    "seeded": false,
+    "seeded": true,
     "source": "observed_daily_runs"
    },
    "matchedPlans": [
@@ -38960,7 +38960,7 @@
     "url": "https://www.verizon.com/us/promotion/details?promoId=promo4407700&deviceId=dev21413633&skuId=sku6037286&flow=NSE&loanTerm=36&tradeinMarketingId=123770",
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
-   "observedDate": "2026-12-29",
+   "observedDate": "2026-12-30",
    "confidence": "High",
    "rawText": "Trade in and save up to $1100. New line req'd.",
    "evidence": null,
@@ -39001,16 +39001,16 @@
     ]
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-12-29",
-    "lastSeenDate": "2026-12-29",
+    "firstSeenDate": "2026-12-19",
+    "lastSeenDate": "2026-12-30",
     "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-29"
+      "firstSeenDate": "2026-12-19",
+      "lastSeenDate": "2026-12-30"
      }
     ],
-    "seeded": false,
+    "seeded": true,
     "source": "observed_daily_runs"
    },
    "matchedPlans": [

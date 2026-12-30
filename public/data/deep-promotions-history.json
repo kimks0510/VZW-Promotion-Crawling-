@@ -2,8 +2,8 @@
  "meta": {
   "description": "Observed promotion periods from daily collection runs. firstSeenDate is the first day we observed the promotion (seeded entries may have started earlier); ended_observed means absent from a later successful collection.",
   "seeding": "Aggregate history files carry no per-promotion keys, so tracking starts at the first deep run; entries present then are seeded=true.",
-  "updatedDate": "2026-12-29",
-  "entities": 200
+  "updatedDate": "2026-12-30",
+  "entities": 193
  },
  "entities": {
   "Verizon:promo4407073": {
@@ -13,15 +13,38 @@
    "benefitModel": "Apple iPhone Duo",
    "headlineModel": "Apple iPhone Duo",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone Duo",
+    "models": [
+     "Apple iPhone 18 Pro",
+     "Apple iPhone 18 Pro Max",
+     "Apple iPhone Duo"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1200
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406344": {
    "carrier": "Verizon",
@@ -30,15 +53,38 @@
    "benefitModel": "Apple iPhone Duo",
    "headlineModel": "Apple iPhone Duo",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone Duo",
+    "models": [
+     "Apple iPhone 17 Pro",
+     "Apple iPhone 17 Pro Max",
+     "Apple iPhone 18 Pro",
+     "Apple iPhone 18 Pro Max",
+     "Apple iPhone Air",
+     "Apple iPhone Duo"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1020
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4405954": {
    "carrier": "Verizon",
@@ -47,15 +93,73 @@
    "benefitModel": "Tablet",
    "headlineModel": "Apple iPhone Duo",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Tablet",
+    "models": [
+     "Apple iPhone 13 (Certified Pre-Owned)",
+     "Apple iPhone 13 Pro (Certified Pre-Owned)",
+     "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
+     "Apple iPhone 13 mini (Certified Pre-Owned)",
+     "Apple iPhone 14 (Certified Pre-Owned)",
+     "Apple iPhone 14 Plus (Certified Pre-Owned)",
+     "Apple iPhone 14 Pro (Certified Pre-Owned)",
+     "Apple iPhone 14 Pro Max (Certified Pre-Owned)",
+     "Apple iPhone 15",
+     "Apple iPhone 15 (Certified Pre-Owned)",
+     "Apple iPhone 15 Plus (Certified Pre-Owned)",
+     "Apple iPhone 15 Pro (Certified Pre-Owned)",
+     "Apple iPhone 15 Pro Max",
+     "Apple iPhone 15 Pro Max (Certified Pre-Owned)",
+     "Apple iPhone 16",
+     "Apple iPhone 16 (Certified Pre-Owned)",
+     "Apple iPhone 16 Plus",
+     "Apple iPhone 16 Plus (Certified Pre-Owned)",
+     "Apple iPhone 16 Pro",
+     "Apple iPhone 16 Pro (Certified Pre-Owned)",
+     "Apple iPhone 16 Pro Max",
+     "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
+     "Apple iPhone 16e",
+     "Apple iPhone 16e (Certified Pre-Owned)",
+     "Apple iPhone 17",
+     "Apple iPhone 17 (Certified Pre-Owned)",
+     "Apple iPhone 17 Pro",
+     "Apple iPhone 17 Pro (Certified Pre-Owned)",
+     "Apple iPhone 17 Pro Max",
+     "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
+     "Apple iPhone 17e",
+     "Apple iPhone 18 Pro",
+     "Apple iPhone 18 Pro Max",
+     "Apple iPhone Air",
+     "Apple iPhone Air (Certified Pre-Owned)",
+     "Apple iPhone Duo",
+     "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     600
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406589": {
    "carrier": "Verizon",
@@ -64,15 +168,73 @@
    "benefitModel": "Smartwatch",
    "headlineModel": "Apple iPhone Duo",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Smartwatch",
+    "models": [
+     "Apple iPhone 13 (Certified Pre-Owned)",
+     "Apple iPhone 13 Pro (Certified Pre-Owned)",
+     "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
+     "Apple iPhone 13 mini (Certified Pre-Owned)",
+     "Apple iPhone 14 (Certified Pre-Owned)",
+     "Apple iPhone 14 Plus (Certified Pre-Owned)",
+     "Apple iPhone 14 Pro (Certified Pre-Owned)",
+     "Apple iPhone 14 Pro Max (Certified Pre-Owned)",
+     "Apple iPhone 15",
+     "Apple iPhone 15 (Certified Pre-Owned)",
+     "Apple iPhone 15 Plus (Certified Pre-Owned)",
+     "Apple iPhone 15 Pro (Certified Pre-Owned)",
+     "Apple iPhone 15 Pro Max",
+     "Apple iPhone 15 Pro Max (Certified Pre-Owned)",
+     "Apple iPhone 16",
+     "Apple iPhone 16 (Certified Pre-Owned)",
+     "Apple iPhone 16 Plus",
+     "Apple iPhone 16 Plus (Certified Pre-Owned)",
+     "Apple iPhone 16 Pro",
+     "Apple iPhone 16 Pro (Certified Pre-Owned)",
+     "Apple iPhone 16 Pro Max",
+     "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
+     "Apple iPhone 16e",
+     "Apple iPhone 16e (Certified Pre-Owned)",
+     "Apple iPhone 17",
+     "Apple iPhone 17 (Certified Pre-Owned)",
+     "Apple iPhone 17 Pro",
+     "Apple iPhone 17 Pro (Certified Pre-Owned)",
+     "Apple iPhone 17 Pro Max",
+     "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
+     "Apple iPhone 17e",
+     "Apple iPhone 18 Pro",
+     "Apple iPhone 18 Pro Max",
+     "Apple iPhone Air",
+     "Apple iPhone Air (Certified Pre-Owned)",
+     "Apple iPhone Duo",
+     "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     300
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4405960": {
    "carrier": "Verizon",
@@ -81,15 +243,73 @@
    "benefitModel": "Watch SE (2nd Gen)",
    "headlineModel": "Apple iPhone Duo",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Watch SE (2nd Gen)",
+    "models": [
+     "Apple iPhone 13 (Certified Pre-Owned)",
+     "Apple iPhone 13 Pro (Certified Pre-Owned)",
+     "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
+     "Apple iPhone 13 mini (Certified Pre-Owned)",
+     "Apple iPhone 14 (Certified Pre-Owned)",
+     "Apple iPhone 14 Plus (Certified Pre-Owned)",
+     "Apple iPhone 14 Pro (Certified Pre-Owned)",
+     "Apple iPhone 14 Pro Max (Certified Pre-Owned)",
+     "Apple iPhone 15",
+     "Apple iPhone 15 (Certified Pre-Owned)",
+     "Apple iPhone 15 Plus (Certified Pre-Owned)",
+     "Apple iPhone 15 Pro (Certified Pre-Owned)",
+     "Apple iPhone 15 Pro Max",
+     "Apple iPhone 15 Pro Max (Certified Pre-Owned)",
+     "Apple iPhone 16",
+     "Apple iPhone 16 (Certified Pre-Owned)",
+     "Apple iPhone 16 Plus",
+     "Apple iPhone 16 Plus (Certified Pre-Owned)",
+     "Apple iPhone 16 Pro",
+     "Apple iPhone 16 Pro (Certified Pre-Owned)",
+     "Apple iPhone 16 Pro Max",
+     "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
+     "Apple iPhone 16e",
+     "Apple iPhone 16e (Certified Pre-Owned)",
+     "Apple iPhone 17",
+     "Apple iPhone 17 (Certified Pre-Owned)",
+     "Apple iPhone 17 Pro",
+     "Apple iPhone 17 Pro (Certified Pre-Owned)",
+     "Apple iPhone 17 Pro Max",
+     "Apple iPhone 17 Pro Max (Certified Pre-Owned)",
+     "Apple iPhone 17e",
+     "Apple iPhone 18 Pro",
+     "Apple iPhone 18 Pro Max",
+     "Apple iPhone Air",
+     "Apple iPhone Air (Certified Pre-Owned)",
+     "Apple iPhone Duo",
+     "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     250
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4404675": {
    "carrier": "Verizon",
@@ -115,15 +335,37 @@
    "benefitModel": "Apple iPhone Duo",
    "headlineModel": "Apple iPhone Duo",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone Duo",
+    "models": [
+     "Apple iPhone 18 Pro Max",
+     "Apple iPhone Duo"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1200
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406616": {
    "carrier": "Verizon",
@@ -132,15 +374,36 @@
    "benefitModel": "Apple iPhone Duo",
    "headlineModel": "Apple iPhone Duo",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone Duo",
+    "models": [
+     "Apple iPhone 17 Pro Max",
+     "Apple iPhone 18 Pro",
+     "Apple iPhone 18 Pro Max",
+     "Apple iPhone Duo"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1200
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406318": {
    "carrier": "Verizon",
@@ -149,15 +412,35 @@
    "benefitModel": "Motorola razr 2026 - with Crystals by Swarovski®",
    "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Motorola razr 2026 - with Crystals by Swarovski®",
+    "models": [
+     "Motorola razr 2026 - with Crystals by Swarovski®",
+     "Motorola razr fold 2026",
+     "Motorola razr+ 2026"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     920
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4405952": {
    "carrier": "Verizon",
@@ -166,15 +449,67 @@
    "benefitModel": "Tablet",
    "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Tablet",
+    "models": [
+     "Google Pixel 10 Pro",
+     "Google Pixel 10 Pro XL",
+     "Google Pixel 10a",
+     "Google Pixel 11",
+     "Google Pixel 11 Pro",
+     "Google Pixel 11 Pro Fold",
+     "Google Pixel 11 Pro XL",
+     "Google Pixel 8 (Certified Pre-Owned)",
+     "Google Pixel 8 Pro (Certified Pre-Owned)",
+     "Google Pixel 8a (Certified Pre-Owned)",
+     "Google Pixel 9 (Certified Pre-Owned)",
+     "Google Pixel 9 Pro",
+     "Google Pixel 9 Pro (Certified Pre-Owned)",
+     "Google Pixel 9 Pro Fold (Certified Pre-Owned)",
+     "Google Pixel 9 Pro XL (Certified Pre-Owned)",
+     "Google Pixel 9a (Certified Pre-Owned)",
+     "Kyocera DuraForce PRO 3",
+     "Kyocera DuraForce Ultra 5G UW",
+     "Kyocera DuraSport 5G UW",
+     "Motorola edge - 2025",
+     "Motorola edge - 2026",
+     "Motorola edge+",
+     "Motorola edge+ 5G UW",
+     "Motorola moto g - 2026",
+     "Motorola razr - 2026",
+     "Motorola razr 2025",
+     "Motorola razr 2026 - with Crystals by Swarovski®",
+     "Motorola razr FIFA World Cup 26™ Edition",
+     "Motorola razr fold 2026",
+     "Motorola razr+ 2026",
+     "Orbic Trophy 5G"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     650
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406875": {
    "carrier": "Verizon",
@@ -183,66 +518,373 @@
    "benefitModel": "Motorola razr 2026 - with Crystals by Swarovski®",
    "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Motorola razr 2026 - with Crystals by Swarovski®",
+    "models": [
+     "Motorola razr 2026 - with Crystals by Swarovski®"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     519.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4404692": {
    "carrier": "Verizon",
    "promotionId": "promo4404692",
    "category": "ETC",
    "benefitModel": "Pixel Watch 5",
-   "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
+   "headlineModel": "Galaxy Z Fold8 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Pixel Watch 5",
+    "models": [
+     "Galaxy A15 5G (Certified Pre-Owned)",
+     "Galaxy A16 5G",
+     "Galaxy A16 5G (Certified Pre-Owned)",
+     "Galaxy A17 5G",
+     "Galaxy A36 5G",
+     "Galaxy A36 5G (Certified Pre-Owned)",
+     "Galaxy A37 5G",
+     "Galaxy S22 (Certified Pre-Owned)",
+     "Galaxy S23 (Certified Pre-Owned)",
+     "Galaxy S23 FE (Certified Pre-Owned)",
+     "Galaxy S23 Ultra (Certified Pre-Owned)",
+     "Galaxy S23+ (Certified Pre-Owned)",
+     "Galaxy S24 (Certified Pre-Owned)",
+     "Galaxy S24 FE (Certified Pre-Owned)",
+     "Galaxy S24 Ultra",
+     "Galaxy S24 Ultra (Certified Pre-Owned)",
+     "Galaxy S24+",
+     "Galaxy S24+ (Certified Pre-Owned)",
+     "Galaxy S25",
+     "Galaxy S25 (Certified Pre-Owned)",
+     "Galaxy S25 Edge",
+     "Galaxy S25 Edge (Certified Pre-Owned)",
+     "Galaxy S25 Ultra",
+     "Galaxy S25 Ultra (Certified Pre-Owned)",
+     "Galaxy S25+",
+     "Galaxy S25+ (Certified Pre-Owned)",
+     "Galaxy S26",
+     "Galaxy S26 (Certified Pre-Owned)",
+     "Galaxy S26 FE",
+     "Galaxy S26 Ultra",
+     "Galaxy S26+",
+     "Galaxy S26+ (Certified Pre-Owned)",
+     "Galaxy Z Flip3 5G",
+     "Galaxy Z Flip5",
+     "Galaxy Z Flip6 (Certified Pre-Owned)",
+     "Galaxy Z Flip7",
+     "Galaxy Z Flip7 (Certified Pre-Owned)",
+     "Galaxy Z Fold5",
+     "Galaxy Z Fold6",
+     "Galaxy Z Fold6 (Certified Pre-Owned)",
+     "Galaxy Z Fold7",
+     "Galaxy Z Fold8",
+     "Galaxy Z Fold8 Ultra",
+     "Google Pixel 10 Pro",
+     "Google Pixel 10 Pro XL",
+     "Google Pixel 10a",
+     "Google Pixel 11",
+     "Google Pixel 11 Pro",
+     "Google Pixel 11 Pro Fold",
+     "Google Pixel 11 Pro XL",
+     "Google Pixel 8 (Certified Pre-Owned)",
+     "Google Pixel 8 Pro (Certified Pre-Owned)",
+     "Google Pixel 8a (Certified Pre-Owned)",
+     "Google Pixel 9 (Certified Pre-Owned)",
+     "Google Pixel 9 Pro",
+     "Google Pixel 9 Pro (Certified Pre-Owned)",
+     "Google Pixel 9 Pro Fold (Certified Pre-Owned)",
+     "Google Pixel 9 Pro XL (Certified Pre-Owned)",
+     "Google Pixel 9a (Certified Pre-Owned)",
+     "Kyocera DuraForce PRO 3",
+     "Kyocera DuraForce Ultra 5G UW",
+     "Kyocera DuraSport 5G UW",
+     "Motorola edge - 2025",
+     "Motorola edge - 2026",
+     "Motorola edge+",
+     "Motorola edge+ 5G UW",
+     "Motorola moto g - 2026",
+     "Motorola razr - 2026",
+     "Motorola razr 2025",
+     "Motorola razr 2026 - with Crystals by Swarovski®",
+     "Motorola razr FIFA World Cup 26™ Edition",
+     "Motorola razr fold 2026",
+     "Motorola razr+ 2026",
+     "Orbic Trophy 5G"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     500
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4404686": {
    "carrier": "Verizon",
    "promotionId": "promo4404686",
    "category": "ETC",
    "benefitModel": "Smartwatch",
-   "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
+   "headlineModel": "Galaxy Z Fold8 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Smartwatch",
+    "models": [
+     "Galaxy A15 5G (Certified Pre-Owned)",
+     "Galaxy A16 5G",
+     "Galaxy A16 5G (Certified Pre-Owned)",
+     "Galaxy A17 5G",
+     "Galaxy A36 5G",
+     "Galaxy A36 5G (Certified Pre-Owned)",
+     "Galaxy A37 5G",
+     "Galaxy S22 (Certified Pre-Owned)",
+     "Galaxy S23 (Certified Pre-Owned)",
+     "Galaxy S23 FE (Certified Pre-Owned)",
+     "Galaxy S23 Ultra (Certified Pre-Owned)",
+     "Galaxy S23+ (Certified Pre-Owned)",
+     "Galaxy S24 (Certified Pre-Owned)",
+     "Galaxy S24 FE (Certified Pre-Owned)",
+     "Galaxy S24 Ultra",
+     "Galaxy S24 Ultra (Certified Pre-Owned)",
+     "Galaxy S24+",
+     "Galaxy S24+ (Certified Pre-Owned)",
+     "Galaxy S25",
+     "Galaxy S25 (Certified Pre-Owned)",
+     "Galaxy S25 Edge",
+     "Galaxy S25 Edge (Certified Pre-Owned)",
+     "Galaxy S25 Ultra",
+     "Galaxy S25 Ultra (Certified Pre-Owned)",
+     "Galaxy S25+",
+     "Galaxy S25+ (Certified Pre-Owned)",
+     "Galaxy S26",
+     "Galaxy S26 (Certified Pre-Owned)",
+     "Galaxy S26 FE",
+     "Galaxy S26 Ultra",
+     "Galaxy S26+",
+     "Galaxy S26+ (Certified Pre-Owned)",
+     "Galaxy Z Flip3 5G",
+     "Galaxy Z Flip5",
+     "Galaxy Z Flip6 (Certified Pre-Owned)",
+     "Galaxy Z Flip7",
+     "Galaxy Z Flip7 (Certified Pre-Owned)",
+     "Galaxy Z Fold5",
+     "Galaxy Z Fold6",
+     "Galaxy Z Fold6 (Certified Pre-Owned)",
+     "Galaxy Z Fold7",
+     "Galaxy Z Fold8",
+     "Galaxy Z Fold8 Ultra",
+     "Google Pixel 10 Pro",
+     "Google Pixel 10 Pro XL",
+     "Google Pixel 10a",
+     "Google Pixel 11",
+     "Google Pixel 11 Pro",
+     "Google Pixel 11 Pro Fold",
+     "Google Pixel 11 Pro XL",
+     "Google Pixel 8 (Certified Pre-Owned)",
+     "Google Pixel 8 Pro (Certified Pre-Owned)",
+     "Google Pixel 8a (Certified Pre-Owned)",
+     "Google Pixel 9 (Certified Pre-Owned)",
+     "Google Pixel 9 Pro",
+     "Google Pixel 9 Pro (Certified Pre-Owned)",
+     "Google Pixel 9 Pro Fold (Certified Pre-Owned)",
+     "Google Pixel 9 Pro XL (Certified Pre-Owned)",
+     "Google Pixel 9a (Certified Pre-Owned)",
+     "Kyocera DuraForce PRO 3",
+     "Kyocera DuraForce Ultra 5G UW",
+     "Kyocera DuraSport 5G UW",
+     "Motorola edge - 2025",
+     "Motorola edge - 2026",
+     "Motorola edge+",
+     "Motorola edge+ 5G UW",
+     "Motorola moto g - 2026",
+     "Motorola razr - 2026",
+     "Motorola razr 2025",
+     "Motorola razr 2026 - with Crystals by Swarovski®",
+     "Motorola razr FIFA World Cup 26™ Edition",
+     "Motorola razr fold 2026",
+     "Motorola razr+ 2026",
+     "Orbic Trophy 5G"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     430
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4404691": {
    "carrier": "Verizon",
    "promotionId": "promo4404691",
    "category": "ETC",
    "benefitModel": "moto watch ultra",
-   "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
+   "headlineModel": "Galaxy Z Fold8 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "moto watch ultra",
+    "models": [
+     "Galaxy A15 5G (Certified Pre-Owned)",
+     "Galaxy A16 5G",
+     "Galaxy A16 5G (Certified Pre-Owned)",
+     "Galaxy A17 5G",
+     "Galaxy A36 5G",
+     "Galaxy A36 5G (Certified Pre-Owned)",
+     "Galaxy A37 5G",
+     "Galaxy S22 (Certified Pre-Owned)",
+     "Galaxy S23 (Certified Pre-Owned)",
+     "Galaxy S23 FE (Certified Pre-Owned)",
+     "Galaxy S23 Ultra (Certified Pre-Owned)",
+     "Galaxy S23+ (Certified Pre-Owned)",
+     "Galaxy S24 (Certified Pre-Owned)",
+     "Galaxy S24 FE (Certified Pre-Owned)",
+     "Galaxy S24 Ultra",
+     "Galaxy S24 Ultra (Certified Pre-Owned)",
+     "Galaxy S24+",
+     "Galaxy S24+ (Certified Pre-Owned)",
+     "Galaxy S25",
+     "Galaxy S25 (Certified Pre-Owned)",
+     "Galaxy S25 Edge",
+     "Galaxy S25 Edge (Certified Pre-Owned)",
+     "Galaxy S25 Ultra",
+     "Galaxy S25 Ultra (Certified Pre-Owned)",
+     "Galaxy S25+",
+     "Galaxy S25+ (Certified Pre-Owned)",
+     "Galaxy S26",
+     "Galaxy S26 (Certified Pre-Owned)",
+     "Galaxy S26 FE",
+     "Galaxy S26 Ultra",
+     "Galaxy S26+",
+     "Galaxy S26+ (Certified Pre-Owned)",
+     "Galaxy Z Flip3 5G",
+     "Galaxy Z Flip5",
+     "Galaxy Z Flip6 (Certified Pre-Owned)",
+     "Galaxy Z Flip7",
+     "Galaxy Z Flip7 (Certified Pre-Owned)",
+     "Galaxy Z Fold5",
+     "Galaxy Z Fold6",
+     "Galaxy Z Fold6 (Certified Pre-Owned)",
+     "Galaxy Z Fold7",
+     "Galaxy Z Fold8",
+     "Galaxy Z Fold8 Ultra",
+     "Google Pixel 10 Pro",
+     "Google Pixel 10 Pro XL",
+     "Google Pixel 10a",
+     "Google Pixel 11",
+     "Google Pixel 11 Pro",
+     "Google Pixel 11 Pro Fold",
+     "Google Pixel 11 Pro XL",
+     "Google Pixel 8 (Certified Pre-Owned)",
+     "Google Pixel 8 Pro (Certified Pre-Owned)",
+     "Google Pixel 8a (Certified Pre-Owned)",
+     "Google Pixel 9 (Certified Pre-Owned)",
+     "Google Pixel 9 Pro",
+     "Google Pixel 9 Pro (Certified Pre-Owned)",
+     "Google Pixel 9 Pro Fold (Certified Pre-Owned)",
+     "Google Pixel 9 Pro XL (Certified Pre-Owned)",
+     "Google Pixel 9a (Certified Pre-Owned)",
+     "Kyocera DuraForce PRO 3",
+     "Kyocera DuraForce Ultra 5G UW",
+     "Kyocera DuraSport 5G UW",
+     "Motorola edge - 2025",
+     "Motorola edge - 2026",
+     "Motorola edge+",
+     "Motorola edge+ 5G UW",
+     "Motorola moto g - 2026",
+     "Motorola razr - 2026",
+     "Motorola razr 2025",
+     "Motorola razr 2026 - with Crystals by Swarovski®",
+     "Motorola razr FIFA World Cup 26™ Edition",
+     "Motorola razr fold 2026",
+     "Motorola razr+ 2026",
+     "Orbic Trophy 5G"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     350
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4405953": {
    "carrier": "Verizon",
@@ -251,15 +893,67 @@
    "benefitModel": "Galaxy Tab A11+ 5G",
    "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Galaxy Tab A11+ 5G",
+    "models": [
+     "Google Pixel 10 Pro",
+     "Google Pixel 10 Pro XL",
+     "Google Pixel 10a",
+     "Google Pixel 11",
+     "Google Pixel 11 Pro",
+     "Google Pixel 11 Pro Fold",
+     "Google Pixel 11 Pro XL",
+     "Google Pixel 8 (Certified Pre-Owned)",
+     "Google Pixel 8 Pro (Certified Pre-Owned)",
+     "Google Pixel 8a (Certified Pre-Owned)",
+     "Google Pixel 9 (Certified Pre-Owned)",
+     "Google Pixel 9 Pro",
+     "Google Pixel 9 Pro (Certified Pre-Owned)",
+     "Google Pixel 9 Pro Fold (Certified Pre-Owned)",
+     "Google Pixel 9 Pro XL (Certified Pre-Owned)",
+     "Google Pixel 9a (Certified Pre-Owned)",
+     "Kyocera DuraForce PRO 3",
+     "Kyocera DuraForce Ultra 5G UW",
+     "Kyocera DuraSport 5G UW",
+     "Motorola edge - 2025",
+     "Motorola edge - 2026",
+     "Motorola edge+",
+     "Motorola edge+ 5G UW",
+     "Motorola moto g - 2026",
+     "Motorola razr - 2026",
+     "Motorola razr 2025",
+     "Motorola razr 2026 - with Crystals by Swarovski®",
+     "Motorola razr FIFA World Cup 26™ Edition",
+     "Motorola razr fold 2026",
+     "Motorola razr+ 2026",
+     "Orbic Trophy 5G"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     330
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406169": {
    "carrier": "Verizon",
@@ -268,15 +962,36 @@
    "benefitModel": "Motorola razr 2026 - with Crystals by Swarovski®",
    "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Motorola razr 2026 - with Crystals by Swarovski®",
+    "models": [
+     "Motorola razr 2026 - with Crystals by Swarovski®"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1000
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4403046": {
    "carrier": "Verizon",
@@ -285,15 +1000,35 @@
    "benefitModel": "Motorola razr 2026 - with Crystals by Swarovski®",
    "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Motorola razr 2026 - with Crystals by Swarovski®",
+    "models": [
+     "Motorola razr 2026 - with Crystals by Swarovski®",
+     "Motorola razr fold 2026",
+     "Motorola razr+ 2026"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     920
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406877": {
    "carrier": "Verizon",
@@ -302,15 +1037,37 @@
    "benefitModel": "Motorola razr fold 2026",
    "headlineModel": "Motorola razr fold 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Motorola razr fold 2026",
+    "models": [
+     "Motorola razr fold 2026"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     749.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406182": {
    "carrier": "Verizon",
@@ -319,15 +1076,37 @@
    "benefitModel": "Motorola razr fold 2026",
    "headlineModel": "Motorola razr fold 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Motorola razr fold 2026",
+    "models": [
+     "Motorola razr fold 2026",
+     "Motorola razr+ 2026"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1100
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4407302": {
    "carrier": "Verizon",
@@ -346,73 +1125,166 @@
     }
    ]
   },
-  "Verizon:promo4407300": {
-   "carrier": "Verizon",
-   "promotionId": "promo4407300",
-   "category": "T/I",
-   "benefitModel": "Apple iPhone 18 Pro",
-   "headlineModel": "Apple iPhone 18 Pro",
-   "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-28",
-   "status": "ended_observed",
-   "seeded": true,
-   "periods": [
-    {
-     "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-28"
-    }
-   ]
-  },
   "Verizon:promo4407068": {
    "carrier": "Verizon",
    "promotionId": "promo4407068",
    "category": "EIP",
-   "benefitModel": "Galaxy Z Fold8",
-   "headlineModel": "Galaxy Z Fold8",
+   "benefitModel": "Galaxy Z Fold8 Ultra",
+   "headlineModel": "Galaxy Z Fold8 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Fold8 Ultra",
+    "models": [
+     "Galaxy S26 Ultra",
+     "Galaxy Z Fold8",
+     "Galaxy Z Fold8 Ultra"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1200
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406352": {
    "carrier": "Verizon",
    "promotionId": "promo4406352",
    "category": "EIP",
-   "benefitModel": "Galaxy Z Fold8",
-   "headlineModel": "Galaxy Z Fold8",
+   "benefitModel": "Galaxy Z Fold8 Ultra",
+   "headlineModel": "Galaxy Z Fold8 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Fold8 Ultra",
+    "models": [
+     "Galaxy S25 Edge",
+     "Galaxy S25 Ultra",
+     "Galaxy S26 Ultra",
+     "Galaxy S26+",
+     "Galaxy Z Fold8",
+     "Galaxy Z Fold8 Ultra"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1020
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406070": {
    "carrier": "Verizon",
    "promotionId": "promo4406070",
    "category": "ETC",
    "benefitModel": "Tablet",
-   "headlineModel": "Galaxy Z Fold8",
+   "headlineModel": "Galaxy Z Fold8 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Tablet",
+    "models": [
+     "Galaxy A15 5G (Certified Pre-Owned)",
+     "Galaxy A16 5G",
+     "Galaxy A16 5G (Certified Pre-Owned)",
+     "Galaxy A17 5G",
+     "Galaxy A36 5G",
+     "Galaxy A36 5G (Certified Pre-Owned)",
+     "Galaxy A37 5G",
+     "Galaxy S22 (Certified Pre-Owned)",
+     "Galaxy S23 (Certified Pre-Owned)",
+     "Galaxy S23 FE (Certified Pre-Owned)",
+     "Galaxy S23 Ultra (Certified Pre-Owned)",
+     "Galaxy S23+ (Certified Pre-Owned)",
+     "Galaxy S24 (Certified Pre-Owned)",
+     "Galaxy S24 FE (Certified Pre-Owned)",
+     "Galaxy S24 Ultra",
+     "Galaxy S24 Ultra (Certified Pre-Owned)",
+     "Galaxy S24+",
+     "Galaxy S24+ (Certified Pre-Owned)",
+     "Galaxy S25",
+     "Galaxy S25 (Certified Pre-Owned)",
+     "Galaxy S25 Edge",
+     "Galaxy S25 Edge (Certified Pre-Owned)",
+     "Galaxy S25 Ultra",
+     "Galaxy S25 Ultra (Certified Pre-Owned)",
+     "Galaxy S25+",
+     "Galaxy S25+ (Certified Pre-Owned)",
+     "Galaxy S26",
+     "Galaxy S26 (Certified Pre-Owned)",
+     "Galaxy S26 FE",
+     "Galaxy S26 Ultra",
+     "Galaxy S26+",
+     "Galaxy S26+ (Certified Pre-Owned)",
+     "Galaxy Z Flip3 5G",
+     "Galaxy Z Flip5",
+     "Galaxy Z Flip6 (Certified Pre-Owned)",
+     "Galaxy Z Flip7",
+     "Galaxy Z Flip7 (Certified Pre-Owned)",
+     "Galaxy Z Fold5",
+     "Galaxy Z Fold6",
+     "Galaxy Z Fold6 (Certified Pre-Owned)",
+     "Galaxy Z Fold7",
+     "Galaxy Z Fold8",
+     "Galaxy Z Fold8 Ultra"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     650
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406883": {
    "carrier": "Verizon",
@@ -421,83 +1293,240 @@
    "benefitModel": "Galaxy Z Fold8",
    "headlineModel": "Galaxy Z Fold8",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Fold8",
+    "models": [
+     "Galaxy Z Fold8"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     460
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406062": {
    "carrier": "Verizon",
    "promotionId": "promo4406062",
    "category": "ETC",
    "benefitModel": "Galaxy Tab A11+ 5G",
-   "headlineModel": "Galaxy Z Fold8",
+   "headlineModel": "Galaxy Z Fold8 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Galaxy Tab A11+ 5G",
+    "models": [
+     "Galaxy A15 5G (Certified Pre-Owned)",
+     "Galaxy A16 5G",
+     "Galaxy A16 5G (Certified Pre-Owned)",
+     "Galaxy A17 5G",
+     "Galaxy A36 5G",
+     "Galaxy A36 5G (Certified Pre-Owned)",
+     "Galaxy A37 5G",
+     "Galaxy S22 (Certified Pre-Owned)",
+     "Galaxy S23 (Certified Pre-Owned)",
+     "Galaxy S23 FE (Certified Pre-Owned)",
+     "Galaxy S23 Ultra (Certified Pre-Owned)",
+     "Galaxy S23+ (Certified Pre-Owned)",
+     "Galaxy S24 (Certified Pre-Owned)",
+     "Galaxy S24 FE (Certified Pre-Owned)",
+     "Galaxy S24 Ultra",
+     "Galaxy S24 Ultra (Certified Pre-Owned)",
+     "Galaxy S24+",
+     "Galaxy S24+ (Certified Pre-Owned)",
+     "Galaxy S25",
+     "Galaxy S25 (Certified Pre-Owned)",
+     "Galaxy S25 Edge",
+     "Galaxy S25 Edge (Certified Pre-Owned)",
+     "Galaxy S25 Ultra",
+     "Galaxy S25 Ultra (Certified Pre-Owned)",
+     "Galaxy S25+",
+     "Galaxy S25+ (Certified Pre-Owned)",
+     "Galaxy S26",
+     "Galaxy S26 (Certified Pre-Owned)",
+     "Galaxy S26 FE",
+     "Galaxy S26 Ultra",
+     "Galaxy S26+",
+     "Galaxy S26+ (Certified Pre-Owned)",
+     "Galaxy Z Flip3 5G",
+     "Galaxy Z Flip5",
+     "Galaxy Z Flip6 (Certified Pre-Owned)",
+     "Galaxy Z Flip7",
+     "Galaxy Z Flip7 (Certified Pre-Owned)",
+     "Galaxy Z Fold5",
+     "Galaxy Z Fold6",
+     "Galaxy Z Fold6 (Certified Pre-Owned)",
+     "Galaxy Z Fold7",
+     "Galaxy Z Fold8",
+     "Galaxy Z Fold8 Ultra"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     330
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406126": {
    "carrier": "Verizon",
    "promotionId": "promo4406126",
    "category": "T/I",
-   "benefitModel": "Galaxy Z Fold8",
-   "headlineModel": "Galaxy Z Fold8",
+   "benefitModel": "Galaxy Z Fold8 Ultra",
+   "headlineModel": "Galaxy Z Fold8 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Fold8 Ultra",
+    "models": [
+     "Galaxy S25 Ultra",
+     "Galaxy S26 Ultra",
+     "Galaxy S26+",
+     "Galaxy Z Fold8",
+     "Galaxy Z Fold8 Ultra"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1200
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4405989": {
    "carrier": "Verizon",
    "promotionId": "promo4405989",
    "category": "T/I",
-   "benefitModel": "Galaxy Z Fold8",
-   "headlineModel": "Galaxy Z Fold8",
+   "benefitModel": "Galaxy Z Fold8 Ultra",
+   "headlineModel": "Galaxy Z Fold8 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Fold8 Ultra",
+    "models": [
+     "Galaxy S25 Edge",
+     "Galaxy S25 Ultra",
+     "Galaxy S26 Ultra",
+     "Galaxy S26+",
+     "Galaxy Z Fold8",
+     "Galaxy Z Fold8 Ultra"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1020
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4404173": {
    "carrier": "Verizon",
    "promotionId": "promo4404173",
    "category": "T/I",
-   "benefitModel": "Galaxy Z Fold8",
-   "headlineModel": "Galaxy Z Fold8",
+   "benefitModel": "Galaxy Z Fold8 Ultra",
+   "headlineModel": "Galaxy Z Fold8 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Fold8 Ultra",
+    "models": [
+     "Galaxy S25 Edge",
+     "Galaxy S25 Ultra",
+     "Galaxy S26 Ultra",
+     "Galaxy S26+",
+     "Galaxy Z Fold8",
+     "Galaxy Z Fold8 Ultra"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1020
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406206": {
    "carrier": "Verizon",
@@ -506,15 +1535,36 @@
    "benefitModel": "Galaxy S26 FE",
    "headlineModel": "Galaxy S26 FE",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26 FE",
+    "models": [
+     "Galaxy S26 FE"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     700
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406337": {
    "carrier": "Verizon",
@@ -523,15 +1573,33 @@
    "benefitModel": "Galaxy S26 FE",
    "headlineModel": "Galaxy S26 FE",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26 FE",
+    "models": [
+     "Galaxy S26 FE"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     700
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406897": {
    "carrier": "Verizon",
@@ -540,15 +1608,37 @@
    "benefitModel": "Galaxy S26 FE",
    "headlineModel": "Galaxy S26 FE",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26 FE",
+    "models": [
+     "Galaxy S26 FE"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     220
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406980": {
    "carrier": "Verizon",
@@ -557,15 +1647,36 @@
    "benefitModel": "Galaxy S26 FE",
    "headlineModel": "Galaxy S26 FE",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26 FE",
+    "models": [
+     "Galaxy S26 FE"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     700
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4407065": {
    "carrier": "Verizon",
@@ -574,15 +1685,33 @@
    "benefitModel": "Galaxy S26 FE",
    "headlineModel": "Galaxy S26 FE",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26 FE",
+    "models": [
+     "Galaxy S26 FE"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     700
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4402989": {
    "carrier": "Verizon",
@@ -591,32 +1720,33 @@
    "benefitModel": "Galaxy S26 FE",
    "headlineModel": "Galaxy S26 FE",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
-  },
-  "Verizon:promo4407299": {
-   "carrier": "Verizon",
-   "promotionId": "promo4407299",
-   "category": "EIP",
-   "benefitModel": "Google Pixel 11 Pro",
-   "headlineModel": "Google Pixel 11 Pro",
-   "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-28",
-   "status": "ended_observed",
-   "seeded": true,
-   "periods": [
-    {
-     "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-28"
-    }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26 FE",
+    "models": [
+     "Galaxy S26 FE"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     700
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406324": {
    "carrier": "Verizon",
@@ -625,15 +1755,35 @@
    "benefitModel": "Google Pixel 11 Pro",
    "headlineModel": "Google Pixel 11 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Google Pixel 11 Pro",
+    "models": [
+     "Google Pixel 11 Pro",
+     "Google Pixel 11 Pro Fold",
+     "Google Pixel 11 Pro XL"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     920
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406745": {
    "carrier": "Verizon",
@@ -642,15 +1792,37 @@
    "benefitModel": "Google Pixel 11 Pro",
    "headlineModel": "Google Pixel 11 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Google Pixel 11 Pro",
+    "models": [
+     "Google Pixel 11 Pro"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     620
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4407291": {
    "carrier": "Verizon",
@@ -659,15 +1831,38 @@
    "benefitModel": "Google Pixel 11 Pro",
    "headlineModel": "Google Pixel 11 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Google Pixel 11 Pro",
+    "models": [
+     "Google Pixel 11 Pro",
+     "Google Pixel 11 Pro Fold",
+     "Google Pixel 11 Pro XL"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1100
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4405895": {
    "carrier": "Verizon",
@@ -676,15 +1871,35 @@
    "benefitModel": "Google Pixel 11 Pro",
    "headlineModel": "Google Pixel 11 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Google Pixel 11 Pro",
+    "models": [
+     "Google Pixel 11 Pro",
+     "Google Pixel 11 Pro Fold",
+     "Google Pixel 11 Pro XL"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1020
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406886": {
    "carrier": "Verizon",
@@ -693,15 +1908,37 @@
    "benefitModel": "Galaxy Z Fold8 Ultra",
    "headlineModel": "Galaxy Z Fold8 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Fold8 Ultra",
+    "models": [
+     "Galaxy Z Fold8 Ultra"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     420
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406860": {
    "carrier": "Verizon",
@@ -710,32 +1947,37 @@
    "benefitModel": "Motorola razr+ 2026",
    "headlineModel": "Motorola razr+ 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
-  },
-  "Verizon:promo4407310": {
-   "carrier": "Verizon",
-   "promotionId": "promo4407310",
-   "category": "EIP",
-   "benefitModel": "Google Pixel 11",
-   "headlineModel": "Google Pixel 11",
-   "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-28",
-   "status": "ended_observed",
-   "seeded": true,
-   "periods": [
-    {
-     "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-28"
-    }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Motorola razr+ 2026",
+    "models": [
+     "Motorola razr+ 2026"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     379.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406331": {
    "carrier": "Verizon",
@@ -744,15 +1986,33 @@
    "benefitModel": "Google Pixel 11",
    "headlineModel": "Google Pixel 11",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Google Pixel 11",
+    "models": [
+     "Google Pixel 11"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     900
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4407308": {
    "carrier": "Verizon",
@@ -761,15 +2021,36 @@
    "benefitModel": "Google Pixel 11",
    "headlineModel": "Google Pixel 11",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Google Pixel 11",
+    "models": [
+     "Google Pixel 11"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     900
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4403019": {
    "carrier": "Verizon",
@@ -778,15 +2059,33 @@
    "benefitModel": "Google Pixel 11",
    "headlineModel": "Google Pixel 11",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Google Pixel 11",
+    "models": [
+     "Google Pixel 11"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     900
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4405896": {
    "carrier": "Verizon",
@@ -795,32 +2094,33 @@
    "benefitModel": "Google Pixel 11",
    "headlineModel": "Google Pixel 11",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
-  },
-  "Verizon:promo4407289": {
-   "carrier": "Verizon",
-   "promotionId": "promo4407289",
-   "category": "EIP",
-   "benefitModel": "Google Pixel 11 Pro XL",
-   "headlineModel": "Google Pixel 11 Pro XL",
-   "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-28",
-   "status": "ended_observed",
-   "seeded": true,
-   "periods": [
-    {
-     "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-28"
-    }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Google Pixel 11",
+    "models": [
+     "Google Pixel 11"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     900
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406744": {
    "carrier": "Verizon",
@@ -829,15 +2129,37 @@
    "benefitModel": "Google Pixel 11 Pro XL",
    "headlineModel": "Google Pixel 11 Pro XL",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Google Pixel 11 Pro XL",
+    "models": [
+     "Google Pixel 11 Pro XL"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     580
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406223": {
    "carrier": "Verizon",
@@ -846,15 +2168,36 @@
    "benefitModel": "Google Pixel 11 Pro Fold",
    "headlineModel": "Google Pixel 11 Pro Fold",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Google Pixel 11 Pro Fold",
+    "models": [
+     "Google Pixel 11 Pro Fold"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1020
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406251": {
    "carrier": "Verizon",
@@ -863,15 +2206,36 @@
    "benefitModel": "Galaxy S26",
    "headlineModel": "Galaxy S26",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26",
+    "models": [
+     "Galaxy S26"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1000
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406342": {
    "carrier": "Verizon",
@@ -880,15 +2244,34 @@
    "benefitModel": "Galaxy S26",
    "headlineModel": "Galaxy S26",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26",
+    "models": [
+     "Galaxy S25+",
+     "Galaxy S26"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1000
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4407263": {
    "carrier": "Verizon",
@@ -897,15 +2280,37 @@
    "benefitModel": "Galaxy S26",
    "headlineModel": "Galaxy S26",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26",
+    "models": [
+     "Galaxy S26"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     184
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406124": {
    "carrier": "Verizon",
@@ -914,15 +2319,37 @@
    "benefitModel": "Galaxy S26",
    "headlineModel": "Galaxy S26",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26",
+    "models": [
+     "Galaxy S25+",
+     "Galaxy S26"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1000
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4405990": {
    "carrier": "Verizon",
@@ -931,15 +2358,34 @@
    "benefitModel": "Galaxy S26",
    "headlineModel": "Galaxy S26",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26",
+    "models": [
+     "Galaxy S25+",
+     "Galaxy S26"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1000
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4404170": {
    "carrier": "Verizon",
@@ -948,15 +2394,34 @@
    "benefitModel": "Galaxy S26",
    "headlineModel": "Galaxy S26",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26",
+    "models": [
+     "Galaxy S25+",
+     "Galaxy S26"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1000
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4402769": {
    "carrier": "Verizon",
@@ -965,15 +2430,36 @@
    "benefitModel": "Galaxy A17 5G",
    "headlineModel": "Galaxy A17 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy A17 5G",
+    "models": [
+     "Galaxy A17 5G"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     270
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406362": {
    "carrier": "Verizon",
@@ -982,15 +2468,33 @@
    "benefitModel": "Galaxy A17 5G",
    "headlineModel": "Galaxy A17 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy A17 5G",
+    "models": [
+     "Galaxy A17 5G"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     270
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406136": {
    "carrier": "Verizon",
@@ -999,15 +2503,36 @@
    "benefitModel": "Galaxy A17 5G",
    "headlineModel": "Galaxy A17 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy A17 5G",
+    "models": [
+     "Galaxy A17 5G"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     270
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406039": {
    "carrier": "Verizon",
@@ -1016,15 +2541,33 @@
    "benefitModel": "Galaxy A17 5G",
    "headlineModel": "Galaxy A17 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy A17 5G",
+    "models": [
+     "Galaxy A17 5G"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     270
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4402974": {
    "carrier": "Verizon",
@@ -1033,15 +2576,33 @@
    "benefitModel": "Galaxy A17 5G",
    "headlineModel": "Galaxy A17 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy A17 5G",
+    "models": [
+     "Galaxy A17 5G"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     270
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406219": {
    "carrier": "Verizon",
@@ -1050,15 +2611,36 @@
    "benefitModel": "Galaxy S26+",
    "headlineModel": "Galaxy S26+",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26+",
+    "models": [
+     "Galaxy S26+"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1200
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4407258": {
    "carrier": "Verizon",
@@ -1067,15 +2649,37 @@
    "benefitModel": "Galaxy S26+",
    "headlineModel": "Galaxy S26+",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26+",
+    "models": [
+     "Galaxy S26+"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     240
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406891": {
    "carrier": "Verizon",
@@ -1084,15 +2688,37 @@
    "benefitModel": "Galaxy S26 Ultra",
    "headlineModel": "Galaxy S26 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26 Ultra",
+    "models": [
+     "Galaxy S26 Ultra"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     296
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4402922": {
    "carrier": "Verizon",
@@ -1101,15 +2727,36 @@
    "benefitModel": "Motorola moto g - 2026",
    "headlineModel": "Motorola moto g - 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Motorola moto g - 2026",
+    "models": [
+     "Motorola moto g - 2026"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     300
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406635": {
    "carrier": "Verizon",
@@ -1118,15 +2765,36 @@
    "benefitModel": "Motorola razr - 2026",
    "headlineModel": "Motorola razr - 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Motorola razr - 2026",
+    "models": [
+     "Motorola razr - 2026"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     900
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406314": {
    "carrier": "Verizon",
@@ -1135,15 +2803,33 @@
    "benefitModel": "Motorola razr - 2026",
    "headlineModel": "Motorola razr - 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Motorola razr - 2026",
+    "models": [
+     "Motorola razr - 2026"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     900
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406191": {
    "carrier": "Verizon",
@@ -1152,15 +2838,36 @@
    "benefitModel": "Motorola razr - 2026",
    "headlineModel": "Motorola razr - 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Motorola razr - 2026",
+    "models": [
+     "Motorola razr - 2026"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     900
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4403035": {
    "carrier": "Verizon",
@@ -1169,15 +2876,33 @@
    "benefitModel": "Motorola razr - 2026",
    "headlineModel": "Motorola razr - 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Motorola razr - 2026",
+    "models": [
+     "Motorola razr - 2026"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     900
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4402767": {
    "carrier": "Verizon",
@@ -1186,15 +2911,36 @@
    "benefitModel": "Galaxy A37 5G",
    "headlineModel": "Galaxy A37 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy A37 5G",
+    "models": [
+     "Galaxy A37 5G"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     490
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406354": {
    "carrier": "Verizon",
@@ -1203,15 +2949,33 @@
    "benefitModel": "Galaxy A37 5G",
    "headlineModel": "Galaxy A37 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy A37 5G",
+    "models": [
+     "Galaxy A37 5G"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     490
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406128": {
    "carrier": "Verizon",
@@ -1220,15 +2984,36 @@
    "benefitModel": "Galaxy A37 5G",
    "headlineModel": "Galaxy A37 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy A37 5G",
+    "models": [
+     "Galaxy A37 5G"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     490
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406048": {
    "carrier": "Verizon",
@@ -1237,15 +3022,33 @@
    "benefitModel": "Galaxy A37 5G",
    "headlineModel": "Galaxy A37 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy A37 5G",
+    "models": [
+     "Galaxy A37 5G"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     490
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4402991": {
    "carrier": "Verizon",
@@ -1254,15 +3057,33 @@
    "benefitModel": "Galaxy A37 5G",
    "headlineModel": "Galaxy A37 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy A37 5G",
+    "models": [
+     "Galaxy A37 5G"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     490
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4402920": {
    "carrier": "Verizon",
@@ -1271,15 +3092,36 @@
    "benefitModel": "Motorola edge - 2026",
    "headlineModel": "Motorola edge - 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Motorola edge - 2026",
+    "models": [
+     "Motorola edge - 2026"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     630
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406310": {
    "carrier": "Verizon",
@@ -1288,15 +3130,33 @@
    "benefitModel": "Motorola edge - 2026",
    "headlineModel": "Motorola edge - 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Motorola edge - 2026",
+    "models": [
+     "Motorola edge - 2026"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     630
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406915": {
    "carrier": "Verizon",
@@ -1305,15 +3165,37 @@
    "benefitModel": "Motorola edge - 2026",
    "headlineModel": "Motorola edge - 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Motorola edge - 2026",
+    "models": [
+     "Motorola edge - 2026"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     389.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406186": {
    "carrier": "Verizon",
@@ -1322,15 +3204,36 @@
    "benefitModel": "Motorola edge - 2026",
    "headlineModel": "Motorola edge - 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Motorola edge - 2026",
+    "models": [
+     "Motorola edge - 2026"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     630
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4403020": {
    "carrier": "Verizon",
@@ -1339,15 +3242,33 @@
    "benefitModel": "Motorola edge - 2026",
    "headlineModel": "Motorola edge - 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Motorola edge - 2026",
+    "models": [
+     "Motorola edge - 2026"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     630
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4402749": {
    "carrier": "Verizon",
@@ -1356,15 +3277,36 @@
    "benefitModel": "Apple iPhone 17e",
    "headlineModel": "Apple iPhone 17e",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone 17e",
+    "models": [
+     "Apple iPhone 17e"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     700
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406330": {
    "carrier": "Verizon",
@@ -1373,15 +3315,33 @@
    "benefitModel": "Apple iPhone 17e",
    "headlineModel": "Apple iPhone 17e",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone 17e",
+    "models": [
+     "Apple iPhone 17e"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     700
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406964": {
    "carrier": "Verizon",
@@ -1390,15 +3350,36 @@
    "benefitModel": "Apple iPhone 17e",
    "headlineModel": "Apple iPhone 17e",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone 17e",
+    "models": [
+     "Apple iPhone 17e"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     700
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406061": {
    "carrier": "Verizon",
@@ -1407,15 +3388,33 @@
    "benefitModel": "Apple iPhone 17e",
    "headlineModel": "Apple iPhone 17e",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone 17e",
+    "models": [
+     "Apple iPhone 17e"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     700
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4405888": {
    "carrier": "Verizon",
@@ -1424,15 +3423,33 @@
    "benefitModel": "Apple iPhone 17e",
    "headlineModel": "Apple iPhone 17e",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone 17e",
+    "models": [
+     "Apple iPhone 17e"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     700
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406841": {
    "carrier": "Verizon",
@@ -1441,15 +3458,38 @@
    "benefitModel": "Motorola razr FIFA World Cup 26™ Edition",
    "headlineModel": "Motorola razr FIFA World Cup 26™ Edition",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Motorola razr FIFA World Cup 26™ Edition",
+    "models": [
+     "Motorola razr 2025",
+     "Motorola razr FIFA World Cup 26™ Edition"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     359.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4403843": {
    "carrier": "Verizon",
@@ -1458,15 +3498,115 @@
    "benefitModel": "Apple iPhone 14 (Certified Pre-Owned)",
    "headlineModel": "Apple iPhone 14 (Certified Pre-Owned)",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone 14 (Certified Pre-Owned)",
+    "models": [
+     "Apple iPhone 13 (Certified Pre-Owned)",
+     "Apple iPhone 13 Pro (Certified Pre-Owned)",
+     "Apple iPhone 13 Pro Max (Certified Pre-Owned)",
+     "Apple iPhone 13 mini (Certified Pre-Owned)",
+     "Apple iPhone 14 (Certified Pre-Owned)",
+     "Apple iPhone 14 Plus (Certified Pre-Owned)",
+     "Apple iPhone 14 Pro (Certified Pre-Owned)",
+     "Apple iPhone 14 Pro Max (Certified Pre-Owned)",
+     "Apple iPhone 15 (Certified Pre-Owned)",
+     "Apple iPhone 15 Plus (Certified Pre-Owned)",
+     "Apple iPhone 15 Pro (Certified Pre-Owned)",
+     "Apple iPhone 15 Pro Max (Certified Pre-Owned)",
+     "Apple iPhone 16 (Certified Pre-Owned)",
+     "Apple iPhone 16 Plus (Certified Pre-Owned)",
+     "Apple iPhone 16 Pro (Certified Pre-Owned)",
+     "Apple iPhone 16 Pro Max (Certified Pre-Owned)",
+     "Apple iPhone 16e (Certified Pre-Owned)",
+     "Apple iPhone SE (3rd Gen) (Certified Pre-Owned)",
+     "Galaxy A36 5G (Certified Pre-Owned)",
+     "Galaxy S22 (Certified Pre-Owned)",
+     "Galaxy S23 (Certified Pre-Owned)",
+     "Galaxy S23 FE (Certified Pre-Owned)",
+     "Galaxy S23 Ultra (Certified Pre-Owned)",
+     "Galaxy S23+ (Certified Pre-Owned)",
+     "Galaxy S24 (Certified Pre-Owned)",
+     "Galaxy S24 FE (Certified Pre-Owned)",
+     "Galaxy S24 Ultra (Certified Pre-Owned)",
+     "Galaxy S24+ (Certified Pre-Owned)",
+     "Galaxy S25 (Certified Pre-Owned)",
+     "Galaxy S25 Edge (Certified Pre-Owned)",
+     "Galaxy S25 Ultra (Certified Pre-Owned)",
+     "Galaxy S25+ (Certified Pre-Owned)",
+     "Galaxy Z Flip6 (Certified Pre-Owned)",
+     "Galaxy Z Fold6 (Certified Pre-Owned)",
+     "Google Pixel 8 (Certified Pre-Owned)",
+     "Google Pixel 8 Pro (Certified Pre-Owned)",
+     "Google Pixel 8a (Certified Pre-Owned)",
+     "Google Pixel 9 (Certified Pre-Owned)",
+     "Google Pixel 9 Pro (Certified Pre-Owned)",
+     "Google Pixel 9 Pro XL (Certified Pre-Owned)",
+     "Google Pixel 9a (Certified Pre-Owned)"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     116.99,
+     195.99,
+     206.99,
+     213.99,
+     215.99,
+     219.99,
+     226.99,
+     250.99,
+     259.99,
+     273.99,
+     279.99,
+     280.99,
+     284.99,
+     319.99,
+     330.99,
+     348.99,
+     349.99,
+     359.99,
+     362.99,
+     369.99,
+     382.99,
+     396.99,
+     415.99,
+     417.99,
+     418.99,
+     419.99,
+     420.99,
+     458.99,
+     484.99,
+     495.99,
+     504.99,
+     515.99,
+     528.99,
+     535.99,
+     555.99,
+     590.99,
+     604.99,
+     606.99,
+     629.99,
+     760.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4402754": {
    "carrier": "Verizon",
@@ -1475,49 +3615,37 @@
    "benefitModel": "Apple iPhone 16",
    "headlineModel": "Apple iPhone 16",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
-  },
-  "Verizon:promo4407293": {
-   "carrier": "Verizon",
-   "promotionId": "promo4407293",
-   "category": "EIP",
-   "benefitModel": "Apple iPhone 17 Pro",
-   "headlineModel": "Apple iPhone 17 Pro",
-   "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-28",
-   "status": "ended_observed",
-   "seeded": true,
-   "periods": [
-    {
-     "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-28"
-    }
-   ]
-  },
-  "Verizon:promo4407303": {
-   "carrier": "Verizon",
-   "promotionId": "promo4407303",
-   "category": "T/I",
-   "benefitModel": "Apple iPhone 17 Pro",
-   "headlineModel": "Apple iPhone 17 Pro",
-   "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-28",
-   "status": "ended_observed",
-   "seeded": true,
-   "periods": [
-    {
-     "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-28"
-    }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone 16",
+    "models": [
+     "Apple iPhone 16",
+     "Apple iPhone 16 Plus"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     830
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406605": {
    "carrier": "Verizon",
@@ -1526,15 +3654,34 @@
    "benefitModel": "Apple iPhone 17 Pro",
    "headlineModel": "Apple iPhone 17 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone 17 Pro",
+    "models": [
+     "Apple iPhone 17 Pro",
+     "Apple iPhone Air"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1100
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4402764": {
    "carrier": "Verizon",
@@ -1543,15 +3690,36 @@
    "benefitModel": "Orbic Trophy 5G",
    "headlineModel": "Orbic Trophy 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Orbic",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Orbic Trophy 5G",
+    "models": [
+     "Orbic Trophy 5G"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     360
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406327": {
    "carrier": "Verizon",
@@ -1560,15 +3728,33 @@
    "benefitModel": "Orbic Trophy 5G",
    "headlineModel": "Orbic Trophy 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Orbic",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Orbic Trophy 5G",
+    "models": [
+     "Orbic Trophy 5G"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     360
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406839": {
    "carrier": "Verizon",
@@ -1594,15 +3780,36 @@
    "benefitModel": "Orbic Trophy 5G",
    "headlineModel": "Orbic Trophy 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Orbic",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Orbic Trophy 5G",
+    "models": [
+     "Orbic Trophy 5G"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     360
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406237": {
    "carrier": "Verizon",
@@ -1611,15 +3818,36 @@
    "benefitModel": "Apple iPhone 17",
    "headlineModel": "Apple iPhone 17",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone 17",
+    "models": [
+     "Apple iPhone 17"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     930
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406311": {
    "carrier": "Verizon",
@@ -1628,15 +3856,33 @@
    "benefitModel": "Apple iPhone 17",
    "headlineModel": "Apple iPhone 17",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone 17",
+    "models": [
+     "Apple iPhone 17"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     930
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406204": {
    "carrier": "Verizon",
@@ -1645,15 +3891,36 @@
    "benefitModel": "Apple iPhone 17",
    "headlineModel": "Apple iPhone 17",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone 17",
+    "models": [
+     "Apple iPhone 17"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     930
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4405880": {
    "carrier": "Verizon",
@@ -1662,15 +3929,33 @@
    "benefitModel": "Apple iPhone 17",
    "headlineModel": "Apple iPhone 17",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone 17",
+    "models": [
+     "Apple iPhone 17"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     930
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406610": {
    "carrier": "Verizon",
@@ -1679,32 +3964,33 @@
    "benefitModel": "Apple iPhone 17",
    "headlineModel": "Apple iPhone 17",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
-  },
-  "Verizon:promo4407306": {
-   "carrier": "Verizon",
-   "promotionId": "promo4407306",
-   "category": "EIP",
-   "benefitModel": "Apple iPhone 17 Pro Max",
-   "headlineModel": "Apple iPhone 17 Pro Max",
-   "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-28",
-   "status": "ended_observed",
-   "seeded": true,
-   "periods": [
-    {
-     "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-28"
-    }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone 17",
+    "models": [
+     "Apple iPhone 17"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     930
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4407056": {
    "carrier": "Verizon",
@@ -1713,15 +3999,36 @@
    "benefitModel": "Apple iPhone Air",
    "headlineModel": "Apple iPhone Air",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone Air",
+    "models": [
+     "Apple iPhone Air"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1100
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4407357": {
    "carrier": "Verizon",
@@ -1730,15 +4037,36 @@
    "benefitModel": "Apple iPhone Air",
    "headlineModel": "Apple iPhone Air",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone Air",
+    "models": [
+     "Apple iPhone Air"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1100
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4402927": {
    "carrier": "Verizon",
@@ -1747,15 +4075,36 @@
    "benefitModel": "Kyocera DuraForce PRO 3",
    "headlineModel": "Kyocera DuraForce PRO 3",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Kyocera",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Kyocera DuraForce PRO 3",
+    "models": [
+     "Kyocera DuraForce PRO 3"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     360
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4402755": {
    "carrier": "Verizon",
@@ -1764,15 +4113,36 @@
    "benefitModel": "Galaxy S25",
    "headlineModel": "Galaxy S25",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S25",
+    "models": [
+     "Galaxy S25"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     800
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4407049": {
    "carrier": "Verizon",
@@ -1781,15 +4151,36 @@
    "benefitModel": "Galaxy S25 Edge",
    "headlineModel": "Galaxy S25 Edge",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S25 Edge",
+    "models": [
+     "Galaxy S25 Edge"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1100
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406122": {
    "carrier": "Verizon",
@@ -1798,15 +4189,36 @@
    "benefitModel": "Galaxy S25 Edge",
    "headlineModel": "Galaxy S25 Edge",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S25 Edge",
+    "models": [
+     "Galaxy S25 Edge"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1100
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4406197": {
    "carrier": "Verizon",
@@ -1815,15 +4227,37 @@
    "benefitModel": "Galaxy S25 Ultra",
    "headlineModel": "Galaxy S25 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S25 Ultra",
+    "models": [
+     "Galaxy S25 Ultra",
+     "Galaxy S25+"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1000
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4402759": {
    "carrier": "Verizon",
@@ -1832,15 +4266,36 @@
    "benefitModel": "Apple iPhone 16e",
    "headlineModel": "Apple iPhone 16e",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone 16e",
+    "models": [
+     "Apple iPhone 16e"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     600
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:b7820af927513044": {
    "carrier": "T-Mobile",
@@ -1849,15 +4304,33 @@
    "benefitModel": "iPhone 18 Pro",
    "headlineModel": "iPhone 18 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone 18 Pro",
+    "models": [
+     "iPhone 18 Pro"
+    ],
+    "lineActions": [
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1199.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:fbca6b51956a5721": {
    "carrier": "T-Mobile",
@@ -1866,15 +4339,33 @@
    "benefitModel": "iPhone Duo",
    "headlineModel": "iPhone Duo",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone Duo",
+    "models": [
+     "iPhone Duo"
+    ],
+    "lineActions": [
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1200.0
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:92dae5ecfe29d22e": {
    "carrier": "T-Mobile",
@@ -1883,15 +4374,33 @@
    "benefitModel": "iPhone 18 Pro Max",
    "headlineModel": "iPhone 18 Pro Max",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone 18 Pro Max",
+    "models": [
+     "iPhone 18 Pro Max"
+    ],
+    "lineActions": [
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1200.0
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:b8bffa7b59af5623": {
    "carrier": "T-Mobile",
@@ -1900,15 +4409,33 @@
    "benefitModel": "iPhone 17",
    "headlineModel": "iPhone 17",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone 17",
+    "models": [
+     "iPhone 17"
+    ],
+    "lineActions": [
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     929.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:9513a2e74e132a92": {
    "carrier": "T-Mobile",
@@ -1934,15 +4461,33 @@
    "benefitModel": "iPhone 17 Pro",
    "headlineModel": "iPhone 17 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone 17 Pro",
+    "models": [
+     "iPhone 17 Pro"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     930.0
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:a3031902d25073b1": {
    "carrier": "T-Mobile",
@@ -1951,15 +4496,33 @@
    "benefitModel": "iPhone 17e",
    "headlineModel": "iPhone 17e",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone 17e",
+    "models": [
+     "iPhone 17e"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     350.0
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:68bf90b65c3b83b6": {
    "carrier": "T-Mobile",
@@ -1985,15 +4548,33 @@
    "benefitModel": "Galaxy Z Fold8",
    "headlineModel": "Galaxy Z Fold8",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Fold8",
+    "models": [
+     "Galaxy Z Fold8"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     1200.0
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:f4f28a1a62105225": {
    "carrier": "T-Mobile",
@@ -2002,15 +4583,33 @@
    "benefitModel": "Galaxy S26 Ultra",
    "headlineModel": "Galaxy S26 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26 Ultra",
+    "models": [
+     "Galaxy S26 Ultra"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     1200.0
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:e8ed67c6138447c4": {
    "carrier": "T-Mobile",
@@ -2036,15 +4635,33 @@
    "benefitModel": "Galaxy S26 FE",
    "headlineModel": "Galaxy S26 FE",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26 FE",
+    "models": [
+     "Galaxy S26 FE"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     600.0
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:31f2989dcfd80d84": {
    "carrier": "T-Mobile",
@@ -2053,32 +4670,68 @@
    "benefitModel": "Galaxy Z Fold8 Ultra",
    "headlineModel": "Galaxy Z Fold8 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Fold8 Ultra",
+    "models": [
+     "Galaxy Z Fold8 Ultra"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     1200.0
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:5033833c19008c52": {
    "carrier": "T-Mobile",
    "promotionId": null,
-   "category": "EIP",
+   "category": "T/I",
    "benefitModel": "Galaxy S26",
    "headlineModel": "Galaxy S26",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26",
+    "models": [
+     "Galaxy S26"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     999.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:4d4dbc7b2989c08f": {
    "carrier": "T-Mobile",
@@ -2104,15 +4757,33 @@
    "benefitModel": "Galaxy Watch Ultra2 47mm",
    "headlineModel": "Galaxy Watch Ultra2 47mm",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Watch Ultra2 47mm",
+    "models": [
+     "Galaxy Watch Ultra2 47mm"
+    ],
+    "lineActions": [
+     "AAL"
+    ],
+    "headlineCredits": [
+     430.0
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:d4ba1f46795b43bc": {
    "carrier": "T-Mobile",
@@ -2121,15 +4792,33 @@
    "benefitModel": "Galaxy Watch9 40mm",
    "headlineModel": "Galaxy Watch9 40mm",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Watch9 40mm",
+    "models": [
+     "Galaxy Watch9 40mm"
+    ],
+    "lineActions": [
+     "AAL"
+    ],
+    "headlineCredits": [
+     429.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:b1b2a269f3237794": {
    "carrier": "T-Mobile",
@@ -2138,15 +4827,33 @@
    "benefitModel": "Galaxy Ring",
    "headlineModel": "Galaxy Ring",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Ring",
+    "models": [
+     "Galaxy Ring"
+    ],
+    "lineActions": [
+     "UNKNOWN"
+    ],
+    "headlineCredits": [
+     0.0
+    ],
+    "termMonths": [
+     24
+    ]
+   }
   },
   "T-Mobile:caad11e5196b7353": {
    "carrier": "T-Mobile",
@@ -2155,15 +4862,33 @@
    "benefitModel": "Pixel 11 Pro",
    "headlineModel": "Pixel 11 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Pixel 11 Pro",
+    "models": [
+     "Pixel 11 Pro"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     1099.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:0d46fad31088b437": {
    "carrier": "T-Mobile",
@@ -2172,15 +4897,33 @@
    "benefitModel": "Pixel 11",
    "headlineModel": "Pixel 11",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Pixel 11",
+    "models": [
+     "Pixel 11"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     899.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:aba457c52db85286": {
    "carrier": "T-Mobile",
@@ -2189,15 +4932,33 @@
    "benefitModel": "Pixel 11 Pro XL",
    "headlineModel": "Pixel 11 Pro XL",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Pixel 11 Pro XL",
+    "models": [
+     "Pixel 11 Pro XL"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1100.0
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:fc7690512f442d74": {
    "carrier": "T-Mobile",
@@ -2206,15 +4967,33 @@
    "benefitModel": "Pixel 11 Pro Fold",
    "headlineModel": "Pixel 11 Pro Fold",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Pixel 11 Pro Fold",
+    "models": [
+     "Pixel 11 Pro Fold"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     900.0
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:577f7b7f2c942b87": {
    "carrier": "T-Mobile",
@@ -2223,15 +5002,33 @@
    "benefitModel": "Pixel 11 Pro",
    "headlineModel": "Pixel 11 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Pixel 11 Pro",
+    "models": [
+     "Pixel 11 Pro"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1099.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:58b2e9c00546c0d2": {
    "carrier": "T-Mobile",
@@ -2240,15 +5037,33 @@
    "benefitModel": "Pixel 11 Pro XL",
    "headlineModel": "Pixel 11 Pro XL",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Pixel 11 Pro XL",
+    "models": [
+     "Pixel 11 Pro XL"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     1100.0
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:655e5bb5a7c7ab26": {
    "carrier": "T-Mobile",
@@ -2257,15 +5072,33 @@
    "benefitModel": "Pixel 11",
    "headlineModel": "Pixel 11",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Pixel 11",
+    "models": [
+     "Pixel 11"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     899.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:e82f528f4b8fcca1": {
    "carrier": "T-Mobile",
@@ -2274,15 +5107,33 @@
    "benefitModel": "Pixel 10",
    "headlineModel": "Pixel 10",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Pixel 10",
+    "models": [
+     "Pixel 10"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     500.0
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:ceba38e8e5a9ec7d": {
    "carrier": "T-Mobile",
@@ -2291,15 +5142,33 @@
    "benefitModel": "Pixel 11 Pro Fold",
    "headlineModel": "Pixel 11 Pro Fold",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Pixel 11 Pro Fold",
+    "models": [
+     "Pixel 11 Pro Fold"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1100.0
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:ef684c32d03d8a2c": {
    "carrier": "T-Mobile",
@@ -2308,15 +5177,33 @@
    "benefitModel": "Pixel Watch 5 41mm",
    "headlineModel": "Pixel Watch 5 41mm",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Pixel Watch 5 41mm",
+    "models": [
+     "Pixel Watch 5 41mm"
+    ],
+    "lineActions": [
+     "AAL"
+    ],
+    "headlineCredits": [
+     499.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "AT&T:9330728b325eddcf": {
    "carrier": "AT&T",
@@ -2325,15 +5212,34 @@
    "benefitModel": "iPhone Duo",
    "headlineModel": "iPhone Duo",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone Duo",
+    "models": [
+     "iPhone Duo"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     1199.88
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "AT&T:b1df94a702d21a9a": {
    "carrier": "AT&T",
@@ -2342,15 +5248,33 @@
    "benefitModel": "iPhone 18 Pro",
    "headlineModel": "iPhone 18 Pro",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone 18 Pro",
+    "models": [
+     "iPhone 18 Pro"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1200.24
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "AT&T:4f29c7a0d7bf83f2": {
    "carrier": "AT&T",
@@ -2359,15 +5283,34 @@
    "benefitModel": "iPhone 18 Pro Max",
    "headlineModel": "iPhone 18 Pro Max",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone 18 Pro Max",
+    "models": [
+     "iPhone 18 Pro Max"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     1200.24
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "AT&T:70106a1224519974": {
    "carrier": "AT&T",
@@ -2376,15 +5319,33 @@
    "benefitModel": "iPhone 17 Pro",
    "headlineModel": "iPhone 17 Pro",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone 17 Pro",
+    "models": [
+     "iPhone 17 Pro"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     null
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "AT&T:2aa25b8449005ce1": {
    "carrier": "AT&T",
@@ -2393,15 +5354,33 @@
    "benefitModel": "iPhone 17 Pro Max",
    "headlineModel": "iPhone 17 Pro Max",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone 17 Pro Max",
+    "models": [
+     "iPhone 17 Pro Max"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     null
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "AT&T:fe90cc44bf76509a": {
    "carrier": "AT&T",
@@ -2410,15 +5389,34 @@
    "benefitModel": "Galaxy S26 Ultra",
    "headlineModel": "Galaxy S26 Ultra",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26 Ultra",
+    "models": [
+     "Galaxy S26 Ultra"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     1199.88
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "AT&T:d691fab9bc52302f": {
    "carrier": "AT&T",
@@ -2478,15 +5476,34 @@
    "benefitModel": "Galaxy S26",
    "headlineModel": "Galaxy S26",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26",
+    "models": [
+     "Galaxy S26"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     1000.08
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "AT&T:57cb18ef0a70c5f2": {
    "carrier": "AT&T",
@@ -2495,15 +5512,34 @@
    "benefitModel": "Pixel 11 Pro",
    "headlineModel": "Pixel 11 Pro",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Pixel 11 Pro",
+    "models": [
+     "Pixel 11 Pro"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     1150.2
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "AT&T:161875dab936e2ff": {
    "carrier": "AT&T",
@@ -2512,15 +5548,34 @@
    "benefitModel": "Pixel 11 Pro XL",
    "headlineModel": "Pixel 11 Pro XL",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Pixel 11 Pro XL",
+    "models": [
+     "Pixel 11 Pro XL"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     1350.0
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "AT&T:0e58af319274c4ac": {
    "carrier": "AT&T",
@@ -2546,15 +5601,34 @@
    "benefitModel": "Pixel 10a",
    "headlineModel": "Pixel 10a",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Pixel 10a",
+    "models": [
+     "Pixel 10a"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     301.68
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "AT&T:61322a1dfdb32a00": {
    "carrier": "AT&T",
@@ -2563,15 +5637,33 @@
    "benefitModel": "edge 2026",
    "headlineModel": "edge 2026",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "edge 2026",
+    "models": [
+     "edge 2026"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     null
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "AT&T:22ce4ec4b7a36d05": {
    "carrier": "AT&T",
@@ -2580,15 +5672,33 @@
    "benefitModel": "moto g - 2026",
    "headlineModel": "moto g - 2026",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "moto g - 2026",
+    "models": [
+     "moto g - 2026"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     263.16
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "AT&T:a29c41599e4c8e8c": {
    "carrier": "AT&T",
@@ -2597,15 +5707,34 @@
    "benefitModel": "razr ultra - 2025",
    "headlineModel": "razr ultra - 2025",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Motorola",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "razr ultra - 2025",
+    "models": [
+     "razr ultra - 2025"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     1320.12
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:byod-switch-discount": {
    "carrier": "Verizon",
@@ -2614,15 +5743,34 @@
    "benefitModel": "Simplicity Plan (BYOD)",
    "headlineModel": "BYOD (bring your own device)",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Verizon",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Simplicity Plan (BYOD)",
+    "models": [
+     "BYOD (bring your own device)"
+    ],
+    "lineActions": [
+     "BYOD_PLUS",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     null
+    ],
+    "termMonths": [
+     null
+    ]
+   }
   },
   "T-Mobile:2a1bf6edb68bc8d0": {
    "carrier": "T-Mobile",
@@ -2631,15 +5779,33 @@
    "benefitModel": "Galaxy Z Fold8",
    "headlineModel": "Galaxy Z Fold8",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Fold8",
+    "models": [
+     "Galaxy Z Fold8"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1200.0
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:10509f3de98bdc9a": {
    "carrier": "T-Mobile",
@@ -2648,15 +5814,33 @@
    "benefitModel": "Galaxy Z Flip8",
    "headlineModel": "Galaxy Z Flip8",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Flip8",
+    "models": [
+     "Galaxy Z Flip8"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1199.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:87fe3157b14f0ec9": {
    "carrier": "T-Mobile",
@@ -2665,15 +5849,33 @@
    "benefitModel": "Galaxy Z Fold8 Ultra",
    "headlineModel": "Galaxy Z Fold8 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Fold8 Ultra",
+    "models": [
+     "Galaxy Z Fold8 Ultra"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1200.0
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:60790e87878bf349": {
    "carrier": "T-Mobile",
@@ -2682,15 +5884,33 @@
    "benefitModel": "Galaxy S26 Ultra",
    "headlineModel": "Galaxy S26 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26 Ultra",
+    "models": [
+     "Galaxy S26 Ultra"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1200.0
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:verizon-etc-activation_fee": {
    "carrier": "Verizon",
@@ -2699,15 +5919,35 @@
    "benefitModel": "Activation/Upgrade fee (one-time, per line)",
    "headlineModel": "Activation/Upgrade fee (one-time, per line)",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Verizon",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Activation/Upgrade fee (one-time, per line)",
+    "models": [
+     "Activation/Upgrade fee (one-time, per line)"
+    ],
+    "lineActions": [
+     "AAL",
+     "NEW",
+     "UPG"
+    ],
+    "headlineCredits": [
+     null
+    ],
+    "termMonths": [
+     null
+    ]
+   }
   },
   "Verizon:verizon-etc-switch_save": {
    "carrier": "Verizon",
@@ -2716,15 +5956,33 @@
    "benefitModel": "Switch & Save discount",
    "headlineModel": "Switch & Save discount",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Verizon",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Switch & Save discount",
+    "models": [
+     "Switch & Save discount"
+    ],
+    "lineActions": [
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     null
+    ],
+    "termMonths": [
+     null
+    ]
+   }
   },
   "Verizon:verizon-etc-bring_a_number": {
    "carrier": "Verizon",
@@ -2733,15 +5991,33 @@
    "benefitModel": "Bring a Number discount",
    "headlineModel": "Bring a Number discount",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Verizon",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Bring a Number discount",
+    "models": [
+     "Bring a Number discount"
+    ],
+    "lineActions": [
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     null
+    ],
+    "termMonths": [
+     null
+    ]
+   }
   },
   "Verizon:verizon-etc-autopay": {
    "carrier": "Verizon",
@@ -2750,15 +6026,33 @@
    "benefitModel": "AutoPay discount (per line)",
    "headlineModel": "AutoPay discount (per line)",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Verizon",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "AutoPay discount (per line)",
+    "models": [
+     "AutoPay discount (per line)"
+    ],
+    "lineActions": [
+     "UNKNOWN"
+    ],
+    "headlineCredits": [
+     null
+    ],
+    "termMonths": [
+     null
+    ]
+   }
   },
   "Verizon:verizon-etc-mobile_home": {
    "carrier": "Verizon",
@@ -2767,15 +6061,33 @@
    "benefitModel": "Mobile + Home discount",
    "headlineModel": "Mobile + Home discount",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Verizon",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Mobile + Home discount",
+    "models": [
+     "Mobile + Home discount"
+    ],
+    "lineActions": [
+     "UNKNOWN"
+    ],
+    "headlineCredits": [
+     null
+    ],
+    "termMonths": [
+     null
+    ]
+   }
   },
   "Verizon:verizon-etc-accessory_bundle": {
    "carrier": "Verizon",
@@ -2784,15 +6096,33 @@
    "benefitModel": "Accessory bundle discount",
    "headlineModel": "Accessory bundle discount",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Verizon",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Accessory bundle discount",
+    "models": [
+     "Accessory bundle discount"
+    ],
+    "lineActions": [
+     "UNKNOWN"
+    ],
+    "headlineCredits": [
+     null
+    ],
+    "termMonths": [
+     null
+    ]
+   }
   },
   "Verizon:verizon-etc-loyalty": {
    "carrier": "Verizon",
@@ -2801,15 +6131,33 @@
    "benefitModel": "Verizon Loyalty (Verizon Dollars)",
    "headlineModel": "Verizon Loyalty (Verizon Dollars)",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Verizon",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Verizon Loyalty (Verizon Dollars)",
+    "models": [
+     "Verizon Loyalty (Verizon Dollars)"
+    ],
+    "lineActions": [
+     "UNKNOWN"
+    ],
+    "headlineCredits": [
+     null
+    ],
+    "termMonths": [
+     null
+    ]
+   }
   },
   "Verizon:verizon-etc-group-student": {
    "carrier": "Verizon",
@@ -2818,15 +6166,33 @@
    "benefitModel": "Group discount (student)",
    "headlineModel": "Group discount (student)",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Verizon",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Group discount (student)",
+    "models": [
+     "Group discount (student)"
+    ],
+    "lineActions": [
+     "UNKNOWN"
+    ],
+    "headlineCredits": [
+     null
+    ],
+    "termMonths": [
+     null
+    ]
+   }
   },
   "T-Mobile:03b8648cecdfbd6c": {
    "carrier": "T-Mobile",
@@ -2835,15 +6201,33 @@
    "benefitModel": "iPhone Duo",
    "headlineModel": "iPhone Duo",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone Duo",
+    "models": [
+     "iPhone Duo"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1200.0
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:f72f3cf1f6c7202e": {
    "carrier": "T-Mobile",
@@ -2852,15 +6236,33 @@
    "benefitModel": "iPhone 18 Pro",
    "headlineModel": "iPhone 18 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone 18 Pro",
+    "models": [
+     "iPhone 18 Pro"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1199.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:f78580f555b4ab11": {
    "carrier": "T-Mobile",
@@ -2869,15 +6271,33 @@
    "benefitModel": "iPhone Air",
    "headlineModel": "iPhone Air",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone Air",
+    "models": [
+     "iPhone Air"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1099.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:9f252a710c501c53": {
    "carrier": "T-Mobile",
@@ -2886,15 +6306,33 @@
    "benefitModel": "iPhone 17 Pro Max",
    "headlineModel": "iPhone 17 Pro Max",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone 17 Pro Max",
+    "models": [
+     "iPhone 17 Pro Max"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1199.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:093e629be9bd2b1e": {
    "carrier": "T-Mobile",
@@ -2903,15 +6341,33 @@
    "benefitModel": "Galaxy S26+",
    "headlineModel": "Galaxy S26+",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26+",
+    "models": [
+     "Galaxy S26+"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     1199.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:05ef5b7e8a45514a": {
    "carrier": "T-Mobile",
@@ -2920,15 +6376,33 @@
    "benefitModel": "Galaxy S26",
    "headlineModel": "Galaxy S26",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26",
+    "models": [
+     "Galaxy S26"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     999.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:4fc96cbe176c3321": {
    "carrier": "T-Mobile",
@@ -2937,15 +6411,33 @@
    "benefitModel": "Galaxy S26+",
    "headlineModel": "Galaxy S26+",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26+",
+    "models": [
+     "Galaxy S26+"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1199.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:690dd98bd0a4cf35": {
    "carrier": "T-Mobile",
@@ -2954,15 +6446,33 @@
    "benefitModel": "Galaxy Tab A11+ 5G",
    "headlineModel": "Galaxy Tab A11+ 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Tab A11+ 5G",
+    "models": [
+     "Galaxy Tab A11+ 5G"
+    ],
+    "lineActions": [
+     "AAL"
+    ],
+    "headlineCredits": [
+     339.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:tmobile-etc-switch_payoff": {
    "carrier": "T-Mobile",
@@ -2971,15 +6481,33 @@
    "benefitModel": "Switch payoff (per line)",
    "headlineModel": "Switch payoff (per line)",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "T-Mobile",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Switch payoff (per line)",
+    "models": [
+     "Switch payoff (per line)"
+    ],
+    "lineActions": [
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     800.0
+    ],
+    "termMonths": [
+     null
+    ]
+   }
   },
   "T-Mobile:tmobile-etc-byod_saver": {
    "carrier": "T-Mobile",
@@ -2988,15 +6516,33 @@
    "benefitModel": "BYOD Saver plan credit",
    "headlineModel": "BYOD Saver plan credit",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "T-Mobile",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "BYOD Saver plan credit",
+    "models": [
+     "BYOD Saver plan credit"
+    ],
+    "lineActions": [
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     540.0
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "T-Mobile:tmobile-etc-internet_bundle": {
    "carrier": "T-Mobile",
@@ -3005,15 +6551,33 @@
    "benefitModel": "Home Internet bundle discount",
    "headlineModel": "Home Internet bundle discount",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "T-Mobile",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Home Internet bundle discount",
+    "models": [
+     "Home Internet bundle discount"
+    ],
+    "lineActions": [
+     "AAL"
+    ],
+    "headlineCredits": [
+     null
+    ],
+    "termMonths": [
+     null
+    ]
+   }
   },
   "T-Mobile:tmobile-etc-multiline_bogo": {
    "carrier": "T-Mobile",
@@ -3022,15 +6586,33 @@
    "benefitModel": "Multi-line BOGO (4 lines)",
    "headlineModel": "Multi-line BOGO (4 lines)",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "T-Mobile",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Multi-line BOGO (4 lines)",
+    "models": [
+     "Multi-line BOGO (4 lines)"
+    ],
+    "lineActions": [
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     null
+    ],
+    "termMonths": [
+     null
+    ]
+   }
   },
   "T-Mobile:tmobile-etc-accessory": {
    "carrier": "T-Mobile",
@@ -3039,15 +6621,33 @@
    "benefitModel": "Accessory bundle discount",
    "headlineModel": "Accessory bundle discount",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "T-Mobile",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Accessory bundle discount",
+    "models": [
+     "Accessory bundle discount"
+    ],
+    "lineActions": [
+     "UNKNOWN"
+    ],
+    "headlineCredits": [
+     null
+    ],
+    "termMonths": [
+     null
+    ]
+   }
   },
   "AT&T:b9d97809655eafd3": {
    "carrier": "AT&T",
@@ -3107,15 +6707,33 @@
    "benefitModel": "Galaxy S26 FE",
    "headlineModel": "Galaxy S26 FE",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26 FE",
+    "models": [
+     "Galaxy S26 FE"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     700.2
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "AT&T:fdc2a8eb1bc4ebd6": {
    "carrier": "AT&T",
@@ -3124,15 +6742,34 @@
    "benefitModel": "Galaxy Z Fold8",
    "headlineModel": "Galaxy Z Fold8",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Fold8",
+    "models": [
+     "Galaxy Z Fold8"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     1900.08
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "AT&T:fbb69ba2cf14e722": {
    "carrier": "AT&T",
@@ -3141,15 +6778,34 @@
    "benefitModel": "Galaxy Z Fold8 Ultra",
    "headlineModel": "Galaxy Z Fold8 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Fold8 Ultra",
+    "models": [
+     "Galaxy Z Fold8 Ultra"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     1900.08
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "AT&T:3d4be8b4ab5a3d38": {
    "carrier": "AT&T",
@@ -3158,15 +6814,33 @@
    "benefitModel": "Pixel 11",
    "headlineModel": "Pixel 11",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Pixel 11",
+    "models": [
+     "Pixel 11"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     940.32
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "AT&T:att-etc-switch": {
    "carrier": "AT&T",
@@ -3175,15 +6849,33 @@
    "benefitModel": "Switch/port-in reward card",
    "headlineModel": "Switch/port-in reward card",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "AT&T",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Switch/port-in reward card",
+    "models": [
+     "Switch/port-in reward card"
+    ],
+    "lineActions": [
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     800.0
+    ],
+    "termMonths": [
+     null
+    ]
+   }
   },
   "AT&T:att-etc-appreciation": {
    "carrier": "AT&T",
@@ -3192,15 +6884,33 @@
    "benefitModel": "Appreciation discount (military/teachers/responders)",
    "headlineModel": "Appreciation discount (military/teachers/responders)",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "AT&T",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Appreciation discount (military/teachers/responders)",
+    "models": [
+     "Appreciation discount (military/teachers/responders)"
+    ],
+    "lineActions": [
+     "UNKNOWN"
+    ],
+    "headlineCredits": [
+     null
+    ],
+    "termMonths": [
+     null
+    ]
+   }
   },
   "AT&T:att-etc-bundle": {
    "carrier": "AT&T",
@@ -3209,15 +6919,33 @@
    "benefitModel": "Wireless + fiber bundle",
    "headlineModel": "Wireless + fiber bundle",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "AT&T",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "Wireless + fiber bundle",
+    "models": [
+     "Wireless + fiber bundle"
+    ],
+    "lineActions": [
+     "UNKNOWN"
+    ],
+    "headlineCredits": [
+     null
+    ],
+    "termMonths": [
+     null
+    ]
+   }
   },
   "AT&T:att-etc-autopay": {
    "carrier": "AT&T",
@@ -3226,15 +6954,33 @@
    "benefitModel": "AutoPay/paperless discount",
    "headlineModel": "AutoPay/paperless discount",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "AT&T",
+    "category": "ETC",
+    "benefitType": "discount",
+    "benefitModel": "AutoPay/paperless discount",
+    "models": [
+     "AutoPay/paperless discount"
+    ],
+    "lineActions": [
+     "UNKNOWN"
+    ],
+    "headlineCredits": [
+     null
+    ],
+    "termMonths": [
+     null
+    ]
+   }
   },
   "AT&T:813167eb91e756d0": {
    "carrier": "AT&T",
@@ -3243,15 +6989,34 @@
    "benefitModel": "iPhone 17",
    "headlineModel": "iPhone 17",
    "firstSeenDate": "2026-12-21",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-21",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone 17",
+    "models": [
+     "iPhone 17"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     929.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "AT&T:e5a1cb770e16c7b9": {
    "carrier": "AT&T",
@@ -3260,15 +7025,34 @@
    "benefitModel": "Galaxy S26+",
    "headlineModel": "Galaxy S26+",
    "firstSeenDate": "2026-12-21",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-21",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26+",
+    "models": [
+     "Galaxy S26+"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     1199.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "AT&T:78c076cf40620200": {
    "carrier": "AT&T",
@@ -3277,15 +7061,34 @@
    "benefitModel": "Galaxy Z Flip8",
    "headlineModel": "Galaxy Z Flip8",
    "firstSeenDate": "2026-12-21",
-   "lastSeenDate": "2026-12-29",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-21",
-     "lastSeenDate": "2026-12-29"
+     "lastSeenDate": "2026-12-30"
     }
-   ]
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Flip8",
+    "models": [
+     "Galaxy Z Flip8"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     1199.99
+    ],
+    "termMonths": [
+     36
+    ]
+   }
   },
   "Verizon:promo4407696": {
    "carrier": "Verizon",
@@ -3293,15 +7096,40 @@
    "category": "T/I",
    "benefitModel": "Apple iPhone 18 Pro",
    "headlineModel": "Apple iPhone 18 Pro",
-   "firstSeenDate": "2026-12-29",
-   "lastSeenDate": "2026-12-29",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
-   "seeded": false,
+   "seeded": true,
    "periods": [
     {
-     "firstSeenDate": "2026-12-29",
-     "lastSeenDate": "2026-12-29"
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-30"
     }
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone 18 Pro",
+    "models": [
+     "Apple iPhone 17 Pro Max",
+     "Apple iPhone 18 Pro"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1200
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "previousIds": [
+    "promo4407300"
    ]
   },
   "Verizon:promo4406228": {
@@ -3310,15 +7138,39 @@
    "category": "EIP",
    "benefitModel": "Google Pixel 11 Pro",
    "headlineModel": "Google Pixel 11 Pro",
-   "firstSeenDate": "2026-12-29",
-   "lastSeenDate": "2026-12-29",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
-   "seeded": false,
+   "seeded": true,
    "periods": [
     {
-     "firstSeenDate": "2026-12-29",
-     "lastSeenDate": "2026-12-29"
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-30"
     }
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Google Pixel 11 Pro",
+    "models": [
+     "Google Pixel 11 Pro"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1100
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "previousIds": [
+    "promo4407299"
    ]
   },
   "Verizon:promo4406249": {
@@ -3327,15 +7179,39 @@
    "category": "EIP",
    "benefitModel": "Google Pixel 11",
    "headlineModel": "Google Pixel 11",
-   "firstSeenDate": "2026-12-29",
-   "lastSeenDate": "2026-12-29",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
-   "seeded": false,
+   "seeded": true,
    "periods": [
     {
-     "firstSeenDate": "2026-12-29",
-     "lastSeenDate": "2026-12-29"
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-30"
     }
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Google Pixel 11",
+    "models": [
+     "Google Pixel 11"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     900
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "previousIds": [
+    "promo4407310"
    ]
   },
   "Verizon:promo4406236": {
@@ -3344,15 +7220,39 @@
    "category": "EIP",
    "benefitModel": "Google Pixel 11 Pro XL",
    "headlineModel": "Google Pixel 11 Pro XL",
-   "firstSeenDate": "2026-12-29",
-   "lastSeenDate": "2026-12-29",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
-   "seeded": false,
+   "seeded": true,
    "periods": [
     {
-     "firstSeenDate": "2026-12-29",
-     "lastSeenDate": "2026-12-29"
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-30"
     }
+   ],
+   "signature": {
+    "brand": "Google",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Google Pixel 11 Pro XL",
+    "models": [
+     "Google Pixel 11 Pro XL"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1300
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "previousIds": [
+    "promo4407289"
    ]
   },
   "Verizon:promo4407069": {
@@ -3361,15 +7261,39 @@
    "category": "EIP",
    "benefitModel": "Apple iPhone 17 Pro",
    "headlineModel": "Apple iPhone 17 Pro",
-   "firstSeenDate": "2026-12-29",
-   "lastSeenDate": "2026-12-29",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
-   "seeded": false,
+   "seeded": true,
    "periods": [
     {
-     "firstSeenDate": "2026-12-29",
-     "lastSeenDate": "2026-12-29"
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-30"
     }
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone 17 Pro",
+    "models": [
+     "Apple iPhone 17 Pro"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1100
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "previousIds": [
+    "promo4407293"
    ]
   },
   "Verizon:promo4407700": {
@@ -3378,15 +7302,39 @@
    "category": "T/I",
    "benefitModel": "Apple iPhone 17 Pro",
    "headlineModel": "Apple iPhone 17 Pro",
-   "firstSeenDate": "2026-12-29",
-   "lastSeenDate": "2026-12-29",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
-   "seeded": false,
+   "seeded": true,
    "periods": [
     {
-     "firstSeenDate": "2026-12-29",
-     "lastSeenDate": "2026-12-29"
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-30"
     }
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone 17 Pro",
+    "models": [
+     "Apple iPhone 17 Pro"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1100
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "previousIds": [
+    "promo4407303"
    ]
   },
   "Verizon:promo4407057": {
@@ -3395,15 +7343,39 @@
    "category": "EIP",
    "benefitModel": "Apple iPhone 17 Pro Max",
    "headlineModel": "Apple iPhone 17 Pro Max",
-   "firstSeenDate": "2026-12-29",
-   "lastSeenDate": "2026-12-29",
+   "firstSeenDate": "2026-12-19",
+   "lastSeenDate": "2026-12-30",
    "status": "ongoing",
-   "seeded": false,
+   "seeded": true,
    "periods": [
     {
-     "firstSeenDate": "2026-12-29",
-     "lastSeenDate": "2026-12-29"
+     "firstSeenDate": "2026-12-19",
+     "lastSeenDate": "2026-12-30"
     }
+   ],
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Apple iPhone 17 Pro Max",
+    "models": [
+     "Apple iPhone 17 Pro Max"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1200
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "previousIds": [
+    "promo4407306"
    ]
   }
  }
