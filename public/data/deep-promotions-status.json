@@ -1,7 +1,7 @@
 {
  "generatedDate": "2026-12-30",
  "verizonEnrichment": {
-  "modelsEnriched": 112,
+  "modelsEnriched": 111,
   "ladders": 102,
   "laddersFailed": 0,
   "generationTierRecords": 71,
@@ -17,17 +17,17 @@
   "httpStatus": 200,
   "date": "2026-12-30",
   "byModel": {
-   "records": 682,
+   "records": 677,
    "byCategory": {
     "EIP": 116,
-    "ETC": 495,
+    "ETC": 490,
     "T/I": 71
    },
    "byBrand": {
     "Apple": 166,
     "Samsung": 293,
     "Motorola": 79,
-    "Google": 111,
+    "Google": 106,
     "Orbic": 8,
     "Kyocera": 16,
     "Verizon": 9
@@ -51,36 +51,36 @@
    }
   },
   "coverageByModel": {
-   "records": 682,
+   "records": 677,
    "planTierDenominator": {
-    "high": 659,
-    "mid": 659,
-    "low": 659
+    "high": 654,
+    "mid": 654,
+    "low": 654
    },
    "planTierStatus": {
     "high": {
-     "filled": 659,
+     "filled": 654,
      "not_applicable": 23
     },
     "mid": {
-     "filled": 620,
+     "filled": 615,
      "ineligible": 39,
      "not_applicable": 23
     },
     "low": {
-     "filled": 595,
+     "filled": 590,
      "ineligible": 64,
      "not_applicable": 23
     }
    },
    "planTierCreditFilled": {
-    "high": 659,
-    "mid": 620,
-    "low": 595
+    "high": 654,
+    "mid": 615,
+    "low": 590
    },
    "generationTiersFilled": 71,
-   "lineActionKnown": 677,
-   "portSplitKnown": 605,
+   "lineActionKnown": 672,
+   "portSplitKnown": 600,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 1,
@@ -124,7 +124,7 @@
    "unmappedPlanIds": 0,
    "matchedPlansEmpty": 6
   },
-  "productsSkipped": 17,
+  "productsSkipped": 18,
   "reports": [
    "public/reports/deep/verizon-galaxy-s26-ultra.md",
    "public/reports/deep/verizon-galaxy-s26-plus.md",
@@ -198,50 +198,50 @@
   "ok": true,
   "date": "2026-12-30",
   "stale": false,
-  "records": 40,
+  "records": 39,
   "byCategory": {
-   "T/I": 13,
+   "T/I": 12,
    "EIP": 23,
    "ETC": 4
   },
   "byBrand": {
    "Apple": 10,
-   "Samsung": 15,
+   "Samsung": 14,
    "Google": 7,
    "Motorola": 4,
    "AT&T": 4
   },
   "coverage": {
-   "records": 40,
+   "records": 39,
    "planTierDenominator": {
-    "high": 36,
-    "mid": 36,
-    "low": 36
+    "high": 35,
+    "mid": 35,
+    "low": 35
    },
    "planTierStatus": {
     "high": {
-     "filled": 36,
+     "filled": 35,
      "not_applicable": 4
     },
     "mid": {
-     "filled": 6,
-     "unknown": 30,
+     "filled": 13,
+     "unknown": 22,
      "not_applicable": 4
     },
     "low": {
-     "filled": 6,
-     "unknown": 30,
+     "filled": 13,
+     "unknown": 22,
      "not_applicable": 4
     }
    },
    "planTierCreditFilled": {
-    "high": 36,
-    "mid": 6,
-    "low": 6
+    "high": 35,
+    "mid": 13,
+    "low": 13
    },
    "generationTiersFilled": 0,
-   "lineActionKnown": 32,
-   "portSplitKnown": 31,
+   "lineActionKnown": 36,
+   "portSplitKnown": 36,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 0,
@@ -250,5 +250,5 @@
   },
   "reports": []
  },
- "historyEntities": 219
+ "historyEntities": 224
 }

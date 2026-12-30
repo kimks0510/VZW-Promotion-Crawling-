@@ -3,7 +3,7 @@
   "description": "Observed promotion periods from daily collection runs. firstSeenDate is the first day we observed the promotion (seeded entries may have started earlier); ended_observed means absent from a later successful collection.",
   "seeding": "Aggregate history files carry no per-promotion keys, so tracking starts at the first deep run; entries present then are seeded=true.",
   "updatedDate": "2026-12-30",
-  "entities": 219
+  "entities": 224
  },
  "entities": {
   "Verizon:promo4407073": {
@@ -464,7 +464,6 @@
     "benefitType": "discount",
     "benefitModel": "Tablet",
     "models": [
-     "Google Pixel 10",
      "Google Pixel 10 Pro",
      "Google Pixel 10 Pro XL",
      "Google Pixel 10a",
@@ -616,7 +615,6 @@
      "Galaxy Z Fold7",
      "Galaxy Z Fold8",
      "Galaxy Z Fold8 Ultra",
-     "Google Pixel 10",
      "Google Pixel 10 Pro",
      "Google Pixel 10 Pro XL",
      "Google Pixel 10a",
@@ -729,7 +727,6 @@
      "Galaxy Z Fold7",
      "Galaxy Z Fold8",
      "Galaxy Z Fold8 Ultra",
-     "Google Pixel 10",
      "Google Pixel 10 Pro",
      "Google Pixel 10 Pro XL",
      "Google Pixel 10a",
@@ -842,7 +839,6 @@
      "Galaxy Z Fold7",
      "Galaxy Z Fold8",
      "Galaxy Z Fold8 Ultra",
-     "Google Pixel 10",
      "Google Pixel 10 Pro",
      "Google Pixel 10 Pro XL",
      "Google Pixel 10a",
@@ -912,7 +908,6 @@
     "benefitType": "discount",
     "benefitModel": "Galaxy Tab A11+ 5G",
     "models": [
-     "Google Pixel 10",
      "Google Pixel 10 Pro",
      "Google Pixel 10 Pro XL",
      "Google Pixel 10a",
@@ -3573,31 +3568,32 @@
      213.99,
      215.99,
      219.99,
-     239.99,
+     226.99,
      250.99,
      259.99,
-     266.99,
+     273.99,
+     279.99,
      280.99,
-     281.99,
      284.99,
      319.99,
      330.99,
      348.99,
      349.99,
+     359.99,
      362.99,
      369.99,
-     379.99,
      382.99,
      396.99,
      415.99,
+     417.99,
      418.99,
      419.99,
      420.99,
-     436.99,
      458.99,
      484.99,
      495.99,
      504.99,
+     515.99,
      528.99,
      535.99,
      555.99,
@@ -3605,8 +3601,7 @@
      604.99,
      606.99,
      629.99,
-     716.99,
-     740.99
+     760.99
     ],
     "termMonths": [
      36
@@ -5271,6 +5266,7 @@
      "iPhone 18 Pro"
     ],
     "lineActions": [
+     "NEW_NON_PORT",
      "UPG"
     ],
     "headlineCredits": [
@@ -5535,7 +5531,8 @@
      "Pixel 11 Pro"
     ],
     "lineActions": [
-     "UNKNOWN"
+     "NEW_NON_PORT",
+     "UPG"
     ],
     "headlineCredits": [
      1150.2
@@ -5570,7 +5567,8 @@
      "Pixel 11 Pro XL"
     ],
     "lineActions": [
-     "UNKNOWN"
+     "NEW_NON_PORT",
+     "UPG"
     ],
     "headlineCredits": [
      1350.0
@@ -5622,7 +5620,8 @@
      "Pixel 10a"
     ],
     "lineActions": [
-     "UNKNOWN"
+     "NEW_NON_PORT",
+     "UPG"
     ],
     "headlineCredits": [
      301.68
@@ -5727,7 +5726,8 @@
      "razr ultra - 2025"
     ],
     "lineActions": [
-     "UNKNOWN"
+     "NEW_NON_PORT",
+     "UPG"
     ],
     "headlineCredits": [
      1320.12
@@ -6797,7 +6797,8 @@
      "Galaxy Z Fold8 Ultra"
     ],
     "lineActions": [
-     "UNKNOWN"
+     "NEW_NON_PORT",
+     "UPG"
     ],
     "headlineCredits": [
      1900.08
@@ -8278,6 +8279,181 @@
     ],
     "headlineCredits": [
      0.0
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:29c24159dcd5e8ae": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "iPhone",
+   "headlineModel": "iPhone",
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone",
+    "models": [
+     "iPhone"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     null
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:8cd7d1fc62aa48fd": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy Z Flip8",
+   "headlineModel": "Galaxy Z Flip8",
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Flip8",
+    "models": [
+     "Galaxy Z Flip8"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     1199.88
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:e5bedd27f431d7dc": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Galaxy A57 5G",
+   "headlineModel": "Galaxy A57 5G",
+   "signature": {
+    "brand": "Samsung",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy A57 5G",
+    "models": [
+     "Galaxy A57 5G"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     384.35
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:32b1ce5817f35ec6": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "iPhone 17e",
+   "headlineModel": "iPhone 17e",
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone 17e",
+    "models": [
+     "iPhone 17e"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     699.99
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:f54cc666315e4af8": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "iPhone Air",
+   "headlineModel": "iPhone Air",
+   "signature": {
+    "brand": "Apple",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone Air",
+    "models": [
+     "iPhone Air"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     1099.99
     ],
     "termMonths": [
      36
