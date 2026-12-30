@@ -74,18 +74,20 @@ CHARTER_MODELS = {
 }
 # BBY search cards carry title + price + comp value in SSR text.
 # One query per model family; Samsung and Apple both, A-series too.
-BBY_QUERIES = [
-    ("Samsung", "galaxy s26 ultra unlocked"),
-    ("Samsung", "galaxy s26 unlocked"),
-    ("Samsung", "galaxy z fold8 unlocked"),
-    ("Samsung", "galaxy z flip8 unlocked"),
-    ("Samsung", "galaxy a37 unlocked"),
-    ("Apple", "iphone 18 pro max unlocked"),
-    ("Apple", "iphone 18 pro unlocked"),
-    ("Apple", "iphone 17 unlocked"),
-    ("Apple", "iphone 17e unlocked"),
-]
-AMAZON_PROBE_URL = "https://www.amazon.com/s?k=galaxy+s26+ultra+unlocked"
+BBY_QUERIES = [(brand, f"{model} unlocked") for brand, models in (
+    ("Samsung", ("galaxy z fold8 ultra", "galaxy z fold8", "galaxy z flip8",
+                 "galaxy s26 ultra", "galaxy s26 plus", "galaxy s26",
+                 "galaxy s26 fe", "galaxy a57", "galaxy a37", "galaxy a27",
+                 "galaxy a17", "galaxy s25 ultra", "galaxy s25")),
+    ("Apple", ("iphone duo", "iphone 18 pro max", "iphone 18 pro",
+               "iphone 17 pro max", "iphone 17", "iphone 17e", "iphone air",
+               "iphone 16")),
+) for model in models]
+AMAZON_URL = "https://www.amazon.com/s?k="
+AMAZON_QUERIES = ("samsung galaxy s26 unlocked", "samsung galaxy s26 ultra unlocked",
+                  "samsung galaxy z fold8 unlocked", "samsung galaxy z flip8 unlocked",
+                  "samsung galaxy a57 a37 a17 unlocked", "samsung galaxy s25 unlocked",
+                  "apple iphone 18 pro unlocked", "apple iphone 17 unlocked")
 
 CHANNEL_META = {
     "Charter": {"channelGroup": "STR", "brandLabel": "Spectrum Mobile",
@@ -122,10 +124,12 @@ PLANS = {
         {"name": "Global Connection", "tier": "Low", "monthly": 40},
     ],
     "Cricket": [
-        {"name": "Supreme Unlimited", "tier": "High", "monthly": 60},
+        # $60, or $55 with Auto Pay (cricketwireless.com/plans/phone, 2026-12-31)
+        {"name": "Supreme Unlimited", "tier": "High", "monthly": 55},
     ],
     "Tracfone": [
-        {"name": "Tracfone Freedom", "tier": "High", "monthly": 50},
+        # $50 buys 90 days of service, not one month.
+        {"name": "3개월 $50 플랜", "tier": "High", "monthly": 16.67},
     ],
     "BBY": [],
     "Amazon": [],
@@ -221,7 +225,7 @@ def parse_boost(page_html):
             upfrontPrice=upfront, retailPrice=retail,
             planCondition=condition, headline=text[m.start():m.end()][:220],
             sourceUrl=BOOST_URL, evidenceText=text[m.start():m.end()][:400]))
-    return offers
+    return attach_plans("Dish", offers)
 
 
 # ---- Cricket: deal table + headline offers with end dates ----
@@ -257,7 +261,7 @@ def parse_cricket(page_html):
                 statedEndDate=ends.group(1) if ends else None,
                 headline=window[:220], sourceUrl=CRICKET_URL,
                 evidenceText=window[:400]))
-    return offers
+    return attach_plans("Cricket", offers, text)
 
 
 # ---- Tracfone: bundle headlines in static HTML, prices JS-templated ----
@@ -280,11 +284,9 @@ def parse_tracfone(page_html):
             window = text[max(0, m.start() - 60):m.start() + 260]
             offers.append(_offer(
                 "Tracfone", model, upfrontPrice=upfront,
-                planCondition="3-month Tracfone Freedom ($50) plan or higher"
-                if "Freedom" in window or fixed == 0.0 else None,
                 headline=window[:220], sourceUrl=TRACFONE_URL,
                 evidenceText=window[:400]))
-    return offers
+    return attach_plans("Tracfone", offers)
 
 
 # ---- Cable MVNO headline offers (Charter / Comcast) ----
@@ -499,19 +501,71 @@ def parse_bby(page_html, query):
     return list(best.values())
 
 
-def parse_amazon(page_html):
-    """Only collect when a real price block parses; never guess."""
-    text = _text(page_html)
-    offers = []
-    for m in re.finditer(
-            r"(Galaxy S[0-9]+ Ultra|iPhone [0-9]+ Pro Max)[^$]{0,160}?"
-            r"\$([0-9,]+\.[0-9]{2})", text):
-        offers.append(_offer(
-            "Amazon", m.group(1), upfrontPrice=_money(m.group(2)),
-            headline="Amazon unlocked search result",
-            sourceUrl=AMAZON_PROBE_URL,
-            evidenceText=text[m.start():m.end()][:400]))
-        break
+AMAZON_MODEL = re.compile(
+    r"(Galaxy (?:S\d+(?: Ultra| Plus|\+| FE| Edge)?|Z (?:Fold|Flip) ?\d+(?: Ultra| FE)?|A\d+)|"
+    r"iPhone (?:\d+ Pro Max|\d+ Pro|\d+ Plus|\d+e?|Air|Duo))\b\+?", re.I)
+
+
+def parse_amazon(page_html, query=""):
+    """New unlocked phones from the result cards, lowest price per model.
+    Renewed/used, accessories and import models are not the US retail offer."""
+    best = {}
+    for card in re.split(r'(?=<div[^>]+data-component-type="s-search-result")',
+                         page_html)[1:]:
+        title = " ".join(_text(h) for h in re.findall(r"(?s)<h2[^>]*>.*?</h2>", card))
+        m = AMAZON_MODEL.search(title)
+        if (not m or not re.search(r"unlocked", title, re.I)
+                or not re.search(r"\d+ ?(?:GB|TB)", title)
+                or re.search(r"renewed|refurb|pre-?owned|used|international|global|dual sim|"
+                             r"/DS|case|protector|cover|charger|\bfor\b(?! US)", title, re.I)):
+            continue
+        price = re.search(r'class="a-offscreen">\s*\$([0-9,]+\.[0-9]{2})', card)
+        price = _money(price.group(1)) if price else None
+        if price is None or price < 100:
+            continue
+        listed = re.search(r'(?:List|Typical)(?: Price)?:.{0,300}?\$([0-9,]+\.[0-9]{2})', card, re.S)
+        listed = _money(listed.group(1)) if listed else None
+        model = re.sub(r"(Fold|Flip) (\d)", r"\1\2", m.group(0).strip()).replace(" Plus", "+")
+        if model not in best or price < best[model]["upfrontPrice"]:
+            best[model] = _offer(
+                "Amazon", model, upfrontPrice=price, retailPrice=listed,
+                credit=round(listed - price, 2) if listed and listed > price else None,
+                headline=title[:220], sourceUrl=AMAZON_URL + query.replace(" ", "+"),
+                evidenceText=f"{title[:300]} ${price:,.2f}")
+    return list(best.values())
+
+
+# ---- Prepaid brands: a "$0 phone" always comes with a required plan ----
+def attach_plans(account, offers, page_text=""):
+    """Adds the plan the offer requires, its price and what is paid up front.
+    Left empty when the page does not name one."""
+    for o in offers:
+        cond = f"{o.get('planCondition') or ''} {o.get('evidenceText') or ''}"
+        if account == "Cricket":
+            # Terms sit in a "Close <model> ..." block further down the page.
+            legal = " ".join(re.findall(
+                rf"Close (?:[^.]{{0,40}} or )?{re.escape(o['model'])}\b.{{0,420}}", page_text))
+            cond = f"{cond} {legal}"
+        plan = next((p for p in PLANS[account] if p["name"].lower() in cond.lower()), None)
+        if account == "Cricket" and not plan and "$60/mo. plan" in cond:
+            plan = PLANS[account][0]
+        if account == "Tracfone" and re.search(r"3-month \$50", cond):
+            plan = PLANS[account][0]
+        if not plan:
+            continue
+        o["planName"], o["planMonthly"] = plan["name"], plan["monthly"]
+        months = re.search(r"(?:prepay for|first) (\d+|two|three) months", cond)
+        if account == "Tracfone":
+            o["prepayMonths"], o["prepayTotal"] = 3, 50
+        elif months:
+            n = {"two": 2, "three": 3}.get(months.group(1)) or int(months.group(1))
+            o["prepayMonths"], o["prepayTotal"] = n, n * 60
+        elif account == "Cricket":
+            o["prepayMonths"], o["prepayTotal"] = 1, 60
+        if account == "Cricket":
+            o["planCondition"] = f"switch/port-in on {plan['name']}"
+        if account == "Tracfone":
+            o["planCondition"] = "3개월 $50 플랜 이상 구매"
     return offers
 
 
@@ -593,7 +647,21 @@ def collect_channels(date, fetcher=fetch, sleep=time.sleep):
     sections["BBY"] = _section("BBY", list(by_model.values()), date,
                                "https://www.bestbuy.com")
 
-    run("Amazon", AMAZON_PROBE_URL, parse_amazon)
+    amazon = {}
+    for query in AMAZON_QUERIES:
+        url = AMAZON_URL + query.replace(" ", "+")
+        status, body = fetcher(url)
+        sleep(SPACING_SECONDS)
+        found = parse_amazon(body, query) if status == 200 and body else []
+        probes.append({"site": "Amazon", "url": url, "status": status,
+                       "bytes": len(body), "offers": len(found)})
+        print(f"Channels Amazon '{query}': HTTP {status} offers {len(found)}")
+        for o in found:
+            cur = amazon.get(o["model"])
+            if cur is None or o["upfrontPrice"] < cur["upfrontPrice"]:
+                amazon[o["model"]] = o
+    sections["Amazon"] = _section("Amazon", list(amazon.values()), date,
+                                  "https://www.amazon.com")
     return {"country": "US", "currency": "USD", "observedDate": date,
             "channels": sections, "probes": probes}
 

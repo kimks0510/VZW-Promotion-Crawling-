@@ -67,7 +67,7 @@ class ParseTest(unittest.TestCase):
 
 class CollectTest(unittest.TestCase):
     def test_collect_apple_uses_injected_fetcher(self):
-        pages = {cm.APPLE_ROUTES["buy"]: BUY, cm.APPLE_ROUTES["tradeIn"]: TRADE,
+        pages = {cm.APPLE_LIST_URL: "", cm.APPLE_ROUTES["buy"]: BUY, cm.APPLE_ROUTES["tradeIn"]: TRADE,
                  cm.APPLE_ROUTES["carrierOffers"]: CARRIER}
         calls = []
 
@@ -77,7 +77,7 @@ class CollectTest(unittest.TestCase):
 
         record = cm.collect_apple("2026-12-30", fetcher=fake_fetch,
                                   sleep=lambda _: None)
-        self.assertEqual(len(calls), 3)
+        self.assertEqual(len(calls), 4)
         self.assertEqual(record["channel"], "manufacturer")
         self.assertFalse(record["stale"])
         self.assertEqual(record["tradeIn"]["maxCredit"], 1050)
@@ -113,7 +113,7 @@ class CollectTest(unittest.TestCase):
 
         record = cm.collect_samsung("2026-12-30", fetcher=fake_fetch,
                                     sleep=lambda _: None)
-        self.assertEqual(len(calls), len(cm.SAMSUNG_BUY_ROUTES) + 1)
+        self.assertEqual(len(calls), len(cm.SAMSUNG_BUY_ROUTES) + 2)  # + list + trade-in
         self.assertEqual(record["brand"], "Samsung")
         self.assertFalse(record["stale"])
         self.assertEqual(record["tradeIn"]["maxCredit"], 720)
@@ -121,6 +121,16 @@ class CollectTest(unittest.TestCase):
             len([r for r in record["tradeIn"]["perModelTable"]
                  if r["category"] == "instant trade-in credit"]),
             len(cm.SAMSUNG_BUY_ROUTES))
+
+    def test_store_lists_add_every_phone(self):
+        routes = cm.samsung_routes('<a href="/us/smartphones/galaxy-a17-5g/buy/">'
+                                   '<a href="/us/smartphones/galaxy-z-fold8-ultra/buy/">'
+                                   '<a href="/us/smartphones/galaxy-s26-plus/buy/">')
+        self.assertIn("Galaxy A17 5G", routes)
+        self.assertIn("Galaxy Z Fold8 Ultra", routes)
+        self.assertEqual(len(routes), len(cm.SAMSUNG_BUY_ROUTES) + 2)
+        self.assertEqual(cm.apple_routes('"/shop/buy-iphone/iphone-duo" "/shop/buy-iphone/iphone-18-pro"'),
+                         ["https://www.apple.com/shop/buy-iphone/iphone-duo"])
 
     def test_collect_samsung_blocked_returns_none(self):
         record = cm.collect_samsung("2026-12-30",

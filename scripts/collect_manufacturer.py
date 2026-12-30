@@ -63,6 +63,30 @@ SAMSUNG_BUY_ROUTES = {
 }
 SAMSUNG_TRADE_IN_URL = "https://www.samsung.com/us/trade-in/"
 SPACING_SECONDS = 2.0
+APPLE_LIST_URL = "https://www.apple.com/shop/buy-iphone"
+SAMSUNG_LIST_URL = "https://www.samsung.com/us/smartphones/all-smartphones/"
+
+
+def samsung_routes(list_html):
+    """Every Galaxy phone with a buy page on the store's own list page, on
+    top of the known flagships (which survive a failed list page)."""
+    routes = dict(SAMSUNG_BUY_ROUTES)
+    known = set(routes.values())
+    for slug in sorted(set(re.findall(
+            r"/us/smartphones/(galaxy-[a-z0-9-]+)/buy", list_html))):
+        url = f"https://www.samsung.com/us/smartphones/{slug}/buy/"
+        if url in known:
+            continue
+        name = " ".join(w.upper() if re.fullmatch(r"5g|fe|[as]\d+", w) else w.title()
+                        for w in slug.split("-")).replace(" Plus", "+")
+        routes[name] = url
+    return routes
+
+
+def apple_routes(list_html):
+    return [f"{APPLE_LIST_URL}/{slug}" for slug in sorted(set(re.findall(
+        r"/shop/buy-iphone/(iphone-[a-z0-9-]+)", list_html)))
+        if f"{APPLE_LIST_URL}/{slug}" != APPLE_ROUTES["buy"]]
 
 
 def fetch(url, timeout=30):
@@ -190,6 +214,14 @@ def collect_apple(date, fetcher=fetch, sleep=time.sleep):
         pages[name] = body if status == 200 else ""
         sleep(SPACING_SECONDS)
     products = parse_products(pages["buy"])
+    status, body = fetcher(APPLE_LIST_URL)
+    print(f"Apple list: HTTP {status} bytes {len(body)}")
+    for url in apple_routes(body if status == 200 else ""):
+        sleep(SPACING_SECONDS)
+        status, page = fetcher(url)
+        found = parse_products(page) if status == 200 else []
+        print(f"Apple {url.rsplit('/', 1)[1]}: HTTP {status} products {len(found)}")
+        products += [f for f in found if f["model"] not in {x["model"] for x in products}]
     table = parse_trade_in_table(pages["tradeIn"])
     if not products and not table:
         return None
@@ -418,7 +450,11 @@ def collect_samsung(date, fetcher=fetch, sleep=time.sleep):
     """
     routes = []
     models = []
-    for model, url in SAMSUNG_BUY_ROUTES.items():
+    status, body = fetcher(SAMSUNG_LIST_URL)
+    print(f"Samsung list: HTTP {status} bytes {len(body)}")
+    sleep(SPACING_SECONDS)
+    buy_routes = samsung_routes(body if status == 200 else "")
+    for model, url in buy_routes.items():
         status, body = fetcher(url)
         print(f"Samsung buy {model}: HTTP {status} bytes {len(body)}")
         routes.append({"route": f"buy:{model}", "url": url, "status": status})
@@ -452,7 +488,7 @@ def collect_samsung(date, fetcher=fetch, sleep=time.sleep):
                                      default=None)},
         "routes": routes,
         "source": {"type": "public_page",
-                   "urls": {"buy": SAMSUNG_BUY_ROUTES,
+                   "urls": {"buy": buy_routes,
                             "tradeIn": SAMSUNG_TRADE_IN_URL}},
     }
 

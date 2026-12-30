@@ -384,5 +384,21 @@ class AttCollectorTests(unittest.TestCase):
                       result["catalogModels"]["Samsung"])
 
 
+
+class CarryDetailTermsTest(unittest.TestCase):
+    def test_error_dialog_keeps_last_good_terms(self):
+        from vzw_promo_tracker.att_collector import carry_detail_terms
+        base = {"offerId": "x", "model": "Galaxy S26", "credit": 1000.08, "monthly": 0.0,
+                "retail": 1000.08, "term": 36, "plan": "", "observed": "2026-12-30"}
+        good = {**base, "tierLadder": {"low": None, "mid": None, "high": 0.0}, "detailText": "Legal details. Trade-in any year, any condition."}
+        bad = {**base, "tierLadder": {"low": None, "mid": None, "high": 0.0}, "observed": "2026-12-31",
+               "detailText": "Something isn't working We can't show you this offer right now."}
+        self.assertEqual(carry_detail_terms([bad], [good]), 1)
+        self.assertEqual(bad["detailText"], good["detailText"])
+        self.assertEqual(bad["detailTextObserved"], "2026-12-30")
+        changed = {**base, "credit": 800.0, "tierLadder": {"low": None, "mid": None, "high": 0.0}, "detailText": ""}
+        self.assertEqual(carry_detail_terms([changed], [good]), 0)
+
+
 if __name__ == "__main__":
     unittest.main()
