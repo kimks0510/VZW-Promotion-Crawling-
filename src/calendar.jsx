@@ -303,7 +303,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, hist
   const [majorOnly, setMajorOnly] = useState(true);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(null);
-  const [panelOpen, setPanelOpen] = useState(false); // left panel: toggle to expand
+  const [panelOpen, setPanelOpen] = useState(true); // left panel: open by default at narrow 188px, toggle to collapse
 
   const allOffers = useMemo(
     () => (country === "CA" ? caOffers(canada) : usOffers(deep, catalog, manufacturer, history)),
