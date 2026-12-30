@@ -232,7 +232,7 @@ def apply_detail_terms(offer: dict, detail_text: str) -> None:
     # Exact stated credits are kept in tierCredits (capped at retail:
     # "Max credit will not exceed device cost") so the deep layer does
     # not re-derive them from rounded monthlies (cents artifacts).
-    tier_offers = parse_att_tier_offers(detail_text)
+    tier_offers = parse_att_tier_offers(detail_text, offer["model"])
     applicable = tier_credits_for_model(tier_offers, offer["model"])
     if applicable:
         offer["tierCredits"] = {
@@ -286,10 +286,20 @@ def apply_detail_terms(offer: dict, detail_text: str) -> None:
     if matched_plans:
         offer["plan"] = "; ".join(matched_plans)
     elif (m := ELIGIBLE_UNLIMITED_FROM.search(detail_text)):
-        # No per-tier credit split stated, but the matched-plan floor is:
-        # eligible unlimited starting at the Value 2.0 price point. Keep
-        # that requirement instead of a bare "eligible unlimited" so the
-        # offer's plan matching is never blank; tier amounts stay unknown.
+        # No per-tier credit split anywhere in the terms, but the
+        # matched-plan floor is stated: eligible unlimited starting at
+        # the Value 2.0 price point ($60/mo before discounts; Extra
+        # $80, Premium $100). The Discounts section states one single
+        # credit for the offer, so the card's advertised monthly is
+        # the amount at the floor tier and every tier above it --
+        # leaving Mid/Low 미확인 overstated the gap (2026-12-30: six
+        # EIP offers showed H/M/L credit/미확인/미확인 while their
+        # terms required only a Value 2.0-or-higher plan).
+        floor = {60: "low", 80: "mid", 100: "high"}.get(int(m.group(1)))
+        if floor:
+            for tier in TIER_ORDER[TIER_ORDER.index(floor):]:
+                if offer["tierLadder"].get(tier) is None:
+                    offer["tierLadder"][tier] = offer["monthly"]
         offer["plan"] = (f"Eligible unlimited plan starting at ${m.group(1)}/mo "
                          f"(AT&T Value 2.0 price point)")
 
@@ -372,10 +382,23 @@ def capture_brand_evidence(offers: list[dict], output_dir: Path) -> None:
                 if not target:
                     continue
                 try:
-                    control.click(timeout=5000)
-                    page.wait_for_timeout(600)
-                    dialogs = page.locator("[role='dialog']")
-                    visible_dialog = next((dialog for dialog in dialogs.all() if dialog.is_visible()), None)
+                    # One retry: a missed dialog left detailText empty
+                    # and Mid/Low 미확인 for edge/razr on 2026-12-30
+                    # with no recorded reason.
+                    visible_dialog = None
+                    for _attempt in range(2):
+                        control.click(timeout=5000)
+                        page.wait_for_timeout(600)
+                        dialogs = page.locator("[role='dialog']")
+                        visible_dialog = next(
+                            (dialog for dialog in dialogs.all()
+                             if dialog.is_visible()), None)
+                        if visible_dialog:
+                            break
+                        page.keyboard.press("Escape")
+                        page.wait_for_timeout(400)
+                    if not visible_dialog:
+                        target["detailCaptureError"] = "dialog-not-visible"
                     if visible_dialog:
                         initial_filename = f"{target['offerId']}-offer.jpg"
                         visible_dialog.screenshot(path=output_dir / "details" / initial_filename, type="jpeg", quality=82)
