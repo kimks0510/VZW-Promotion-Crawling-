@@ -6748,8 +6748,8 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": 620.0,
-     "monthly": 7.77
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 3,
@@ -6781,8 +6781,7 @@
     "promoType=BIC",
     "campaignIds=['123790']",
     "sedOfferId=494180",
-    "isPortInRestricted=False",
-    "UPG Mid via getSeoDetails EUP preselect rotation sibling"
+    "isPortInRestricted=False"
    ],
    "source": {
     "type": "public_grid",
@@ -6797,12 +6796,13 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)"
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "filled",
+     "mid": "ineligible",
      "low": "ineligible"
     },
     "promotionId": "promo4406314",
@@ -6879,12 +6879,12 @@
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": 7.77,
-     "creditTotal": 620.0,
-     "monthlyCredit": 17.22,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 87.77,
-     "totalCostTerm": 3159.72,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
@@ -8396,8 +8396,8 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": 720.0,
-     "monthly": 7.77
+     "credit": null,
+     "monthly": null
     },
     {
      "tier": 3,
@@ -8430,7 +8430,6 @@
     "campaignIds=['123790']",
     "sedOfferId=494148",
     "isPortInRestricted=False",
-    "UPG Mid via getSeoDetails EUP preselect rotation sibling",
     "entity view: 1 promotion attached to 2 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
@@ -8446,12 +8445,13 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)"
+    "planTiers.low(entity-ineligible-sibling-unknown)",
+    "planTiers.mid(entity-ineligible-sibling-unknown)"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "filled",
+     "mid": "ineligible",
      "low": "ineligible"
     },
     "promotionId": "promo4406342",
@@ -8543,12 +8543,12 @@
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": 7.77,
-     "creditTotal": 720.0,
-     "monthlyCredit": 20.0,
+     "deviceMonthly": null,
+     "creditTotal": null,
+     "monthlyCredit": null,
      "termMonths": 36,
-     "totalMonthly": 87.77,
-     "totalCostTerm": 3159.72,
+     "totalMonthly": null,
+     "totalCostTerm": null,
      "vsLow": null
     },
     {
@@ -8582,12 +8582,12 @@
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": 7.77,
-      "creditTotal": 720.0,
-      "monthlyCredit": 20.0,
+      "deviceMonthly": null,
+      "creditTotal": null,
+      "monthlyCredit": null,
       "termMonths": 36,
-      "totalMonthly": 87.77,
-      "totalCostTerm": 3159.72,
+      "totalMonthly": null,
+      "totalCostTerm": null,
       "vsLow": null
      },
      {
@@ -8620,12 +8620,12 @@
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": 7.77,
-      "creditTotal": 720.0,
-      "monthlyCredit": 20.0,
+      "deviceMonthly": null,
+      "creditTotal": null,
+      "monthlyCredit": null,
       "termMonths": 36,
-      "totalMonthly": 87.77,
-      "totalCostTerm": 3159.72,
+      "totalMonthly": null,
+      "totalCostTerm": null,
       "vsLow": null
      },
      {
@@ -44197,7 +44197,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -46952,7 +46952,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -47325,7 +47325,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -49503,7 +49503,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -50054,7 +50054,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -51298,7 +51298,7 @@
        "Samsung Galaxy Z Fold7"
       ],
       "amountsByPlanTier": [
-       700.0,
+       1020.0,
        null,
        null
       ],
@@ -56076,7 +56076,7 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       550.0,
+       600.0,
        null,
        null
       ],
@@ -58923,7 +58923,7 @@
        "TCL 50 XL NXTPAPER 5G Prepaid"
       ],
       "amountsByPlanTier": [
-       550.0,
+       600.0,
        null,
        null
       ],

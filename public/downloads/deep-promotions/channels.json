@@ -489,6 +489,10 @@
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
      "evidenceText": "iPhone 16e on us $0.00 $599.99 With device trade-in when you prepay for 2 months of our Unlimited Premium Plan Find a Store Terms apply.",
+     "planName": "Unlimited Premium",
+     "planMonthly": 60,
+     "prepayMonths": 2,
+     "prepayTotal": 120,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -509,6 +513,10 @@
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
      "evidenceText": "iPhone 17e $199.99 $699.99 When you prepay for 2 months of our Unlimited Premium Plan and keep your number Find a Store Limit 1 per order for new accounts, 2 per order for existing customers.",
+     "planName": "Unlimited Premium",
+     "planMonthly": 60,
+     "prepayMonths": 2,
+     "prepayTotal": 120,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -529,6 +537,8 @@
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
      "evidenceText": "Motorola moto g play - 2026 $99.99 $249.99 With our $40 Global Connection Plan when you keep your number.",
+     "planName": "Global Connection",
+     "planMonthly": 40,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -549,6 +559,10 @@
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
      "evidenceText": "Samsung Galaxy A27 5G Free $379.99 When you prepay for 2 months of our $60 Unlimited Premium Plan and keep your number.",
+     "planName": "Unlimited Premium",
+     "planMonthly": 60,
+     "prepayMonths": 2,
+     "prepayTotal": 120,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -569,6 +583,10 @@
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
      "evidenceText": "Google Pixel 10a $49.99 $499.99 When you prepay for 2 months of our $60 Unlimited Premium Plan and keep your number.",
+     "planName": "Unlimited Premium",
+     "planMonthly": 60,
+     "prepayMonths": 2,
+     "prepayTotal": 120,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -589,6 +607,8 @@
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
      "evidenceText": "Apple iPhone 15 $399.99 $629.99 With our $60 Unlimited Premium Plan when you keep your number.",
+     "planName": "Unlimited Premium",
+     "planMonthly": 60,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -609,6 +629,8 @@
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
      "evidenceText": "Samsung Galaxy A17 Free $269.99 With our $60 Unlimited Premium Plan when you keep your number.",
+     "planName": "Unlimited Premium",
+     "planMonthly": 60,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -629,6 +651,8 @@
      "sourceType": "public-page",
      "sourceUrl": "https://www.boostmobile.com/locations/i/in-store-deals",
      "evidenceText": "Motorola moto g - 2026 $149.99 $299.99 With our $40 Global Connection Plan.",
+     "planName": "Global Connection",
+     "planMonthly": 40,
      "firstSeenDate": "2026-12-30"
     }
    ],
@@ -647,7 +671,7 @@
     {
      "name": "Supreme Unlimited",
      "tier": "High",
-     "monthly": 60
+     "monthly": 55
     }
    ],
    "stale": false,
@@ -673,6 +697,10 @@
      "statedEndDate": "1/7/27",
      "sourceUrl": "https://www.cricketwireless.com/l/black-friday",
      "evidenceText": "Samsung Galaxy A37 $0 See Samsung Galaxy A37 details BLACK FRIDAY DEAL Samsung Galaxy A37 when you switch to Cricket on a Supreme Unlimited plan Ends 1/7/27 First month’s service charge and tax due at sale. Additional fees, terms and restrictions may apply. See details Shop Samsung Galaxy A37 Shop Black Friday phone de",
+     "planName": "Supreme Unlimited",
+     "planMonthly": 55,
+     "prepayMonths": 1,
+     "prepayTotal": 60,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -688,12 +716,16 @@
      "retailPrice": null,
      "monthly": null,
      "termMonths": null,
-     "planCondition": "switcher offer, plan 미확인",
+     "planCondition": "switch/port-in on Supreme Unlimited",
      "headline": "iPhone 16e on us and iPhone 17e for $99.99. Know what your wireless service costs Choose from Cricket prepaid wireless plans without annual service contracts. Plan taxes are included in the monthly price, so it's easier ",
      "sourceType": "public-page",
      "statedEndDate": "1/7/27",
      "sourceUrl": "https://www.cricketwireless.com/l/black-friday",
      "evidenceText": "iPhone 16e on us and iPhone 17e for $99.99. Know what your wireless service costs Choose from Cricket prepaid wireless plans without annual service contracts. Plan taxes are included in the monthly price, so it's easier to know what you’ll pay for service. Stay connected with nationwide 5G on the AT&T network Cricket 5",
+     "planName": "Supreme Unlimited",
+     "planMonthly": 55,
+     "prepayMonths": 3,
+     "prepayTotal": 180,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -709,12 +741,16 @@
      "retailPrice": null,
      "monthly": null,
      "termMonths": null,
-     "planCondition": "switcher offer, plan 미확인",
+     "planCondition": "switch/port-in on Supreme Unlimited",
      "headline": "iPhone 17e for $99.99. Know what your wireless service costs Choose from Cricket prepaid wireless plans without annual service contracts. Plan taxes are included in the monthly price, so it's easier to know what you’ll p",
      "sourceType": "public-page",
      "statedEndDate": "1/7/27",
      "sourceUrl": "https://www.cricketwireless.com/l/black-friday",
      "evidenceText": "iPhone 17e for $99.99. Know what your wireless service costs Choose from Cricket prepaid wireless plans without annual service contracts. Plan taxes are included in the monthly price, so it's easier to know what you’ll pay for service. Stay connected with nationwide 5G on the AT&T network Cricket 5G runs on the AT&T ne",
+     "planName": "Supreme Unlimited",
+     "planMonthly": 55,
+     "prepayMonths": 3,
+     "prepayTotal": 180,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -730,12 +766,16 @@
      "retailPrice": null,
      "monthly": null,
      "termMonths": null,
-     "planCondition": "switcher offer, plan 미확인",
+     "planCondition": "switch/port-in on Supreme Unlimited",
      "headline": "iPhone 12 for $49.99 Pay first two months of $60/mo. plan service ($120 total) at point of sale, plus device taxes. $60 will be applied to first month service charge. Remaining $60 will be credited to your account and ap",
      "sourceType": "public-page",
      "statedEndDate": "1/7/27",
      "sourceUrl": "https://www.cricketwireless.com/l/black-friday",
      "evidenceText": "iPhone 12 for $49.99 Pay first two months of $60/mo. plan service ($120 total) at point of sale, plus device taxes. $60 will be applied to first month service charge. Remaining $60 will be credited to your account and applied to second month service unless used on other eligible service or features. Account will remain",
+     "planName": "Supreme Unlimited",
+     "planMonthly": 55,
+     "prepayMonths": 2,
+     "prepayTotal": 120,
      "firstSeenDate": "2026-12-30"
     }
    ],
@@ -861,6 +901,102 @@
      "sourceUrl": "https://www.xfinity.com/learn/deals/mobile/samsung",
      "evidenceText": "Get Samsung Galaxy A37 5G on us, no trade-in needed. New Mobile Plus line and device payment plan required.",
      "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Comcast",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Apple",
+     "model": "iPhone 18 Pro",
+     "category": "T/I",
+     "credit": null,
+     "upfrontPrice": null,
+     "retailPrice": null,
+     "monthly": 0.0,
+     "termMonths": 36,
+     "planCondition": "Qualifying trade-in (any condition), new Mobile Plus line, and device payment plan required.",
+     "headline": "Get iPhone 18 Pro on us",
+     "sourceType": "public-page",
+     "monthlyUnder": false,
+     "planName": "Mobile Plus",
+     "planMonthly": 45,
+     "statedEndDate": "2027-01-07",
+     "sourceUrl": "https://www.xfinity.com/learn/deals/mobile/apple",
+     "evidenceText": "Get iPhone 18 Pro on us. Qualifying trade-in (any condition), new Mobile Plus line, and device payment plan required.",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Comcast",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Apple",
+     "model": "iPhone 18 Pro Max",
+     "category": "T/I",
+     "credit": null,
+     "upfrontPrice": null,
+     "retailPrice": null,
+     "monthly": 3.0,
+     "termMonths": 36,
+     "planCondition": "New Mobile Plus, qualifying trade-in, and device payment plan required.",
+     "headline": "Get iPhone 18 Pro Max for less than $3/mo",
+     "sourceType": "public-page",
+     "monthlyUnder": true,
+     "planName": "Mobile Plus",
+     "planMonthly": 45,
+     "statedEndDate": "2027-01-07",
+     "sourceUrl": "https://www.xfinity.com/learn/deals/mobile/apple",
+     "evidenceText": "Get iPhone 18 Pro Max for less than $3/mo. New Mobile Plus, qualifying trade-in, and device payment plan required.",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Comcast",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Apple",
+     "model": "iPhone 전 기종",
+     "category": "EIP",
+     "credit": 400.0,
+     "upfrontPrice": null,
+     "retailPrice": null,
+     "monthly": null,
+     "termMonths": 36,
+     "planCondition": "New Mobile Plus line and device payment plan required.",
+     "headline": "$400 off a new iPhone, no trade-in needed",
+     "sourceType": "public-page",
+     "monthlyUnder": false,
+     "planName": "Mobile Plus",
+     "planMonthly": 45,
+     "statedEndDate": "2027-01-07",
+     "sourceUrl": "https://www.xfinity.com/learn/deals/mobile/apple",
+     "evidenceText": "$400 off a new iPhone, no trade-in needed. New Mobile Plus line and device payment plan required.",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Comcast",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Apple",
+     "model": "iPhone Duo",
+     "category": "T/I",
+     "credit": 1200.0,
+     "upfrontPrice": null,
+     "retailPrice": null,
+     "monthly": null,
+     "termMonths": 36,
+     "planCondition": "New Mobile Plus line, qualifying trade-in (any condition), and device payment plan.",
+     "headline": "Save up to $1,200 on iPhone Duo",
+     "sourceType": "public-page",
+     "monthlyUnder": false,
+     "planName": "Mobile Plus",
+     "planMonthly": 45,
+     "statedEndDate": "2027-01-07",
+     "sourceUrl": "https://www.xfinity.com/learn/deals/mobile/apple",
+     "evidenceText": "Save up to $1,200 on iPhone Duo. New Mobile Plus line, qualifying trade-in (any condition), and device payment plan.",
+     "firstSeenDate": "2026-12-30"
     }
    ],
    "source": {
@@ -876,9 +1012,9 @@
    "requiresBroadband": false,
    "plans": [
     {
-     "name": "Tracfone Freedom",
+     "name": "3개월 $50 플랜",
      "tier": "High",
-     "monthly": 50
+     "monthly": 16.67
     }
    ],
    "stale": false,
@@ -898,11 +1034,15 @@
      "retailPrice": null,
      "monthly": null,
      "termMonths": null,
-     "planCondition": "3-month Tracfone Freedom ($50) plan or higher",
+     "planCondition": "3개월 $50 플랜 이상 구매",
      "headline": "e Samsung Galaxy A17 5G In one click, bundle to save. Get a free Samsung Galaxy A17 5G with a 3-month $50 Plan. Details about Samsung Galaxy A16 deal In one click, bundle to save. Get a free Samsung Galaxy A17 5G with a ",
      "sourceType": "public-page",
      "sourceUrl": "https://www.tracfone.com/deals.html",
      "evidenceText": "e Samsung Galaxy A17 5G In one click, bundle to save. Get a free Samsung Galaxy A17 5G with a 3-month $50 Plan. Details about Samsung Galaxy A16 deal In one click, bundle to save. Get a free Samsung Galaxy A17 5G with a 3-month $50 Plan. Get offer One Month Free on Tracfone One Month Free on Tracfone Buy a router ($69.",
+     "planName": "3개월 $50 플랜",
+     "planMonthly": 16.67,
+     "prepayMonths": 3,
+     "prepayTotal": 50,
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -918,11 +1058,15 @@
      "retailPrice": null,
      "monthly": null,
      "termMonths": null,
-     "planCondition": null,
+     "planCondition": "3개월 $50 플랜 이상 구매",
      "headline": "tails about Home Internet router Learn more Get $130.99 off iPhone 16e Just $249 with the purchase of a 3-month $50 Plan. Details about iPhone 16e Just $249 with the purchase of a 3-month $50 Plan. Get offer Exclusive Ho",
      "sourceType": "public-page",
      "sourceUrl": "https://www.tracfone.com/deals.html",
      "evidenceText": "tails about Home Internet router Learn more Get $130.99 off iPhone 16e Just $249 with the purchase of a 3-month $50 Plan. Details about iPhone 16e Just $249 with the purchase of a 3-month $50 Plan. Get offer Exclusive Home Internet provider for AARP members Exclusive Home Internet provider for AARP members AARP members",
+     "planName": "3개월 $50 플랜",
+     "planMonthly": 16.67,
+     "prepayMonths": 3,
+     "prepayTotal": 50,
      "firstSeenDate": "2026-12-30"
     }
    ],
@@ -948,38 +1092,18 @@
      "parentCarrier": null,
      "requiresBroadband": false,
      "brand": "Samsung",
-     "model": "Galaxy S26 Ultra 256GB",
+     "model": "Galaxy Z Fold8 Ultra 256GB",
      "category": "ETC",
-     "credit": 350.0,
-     "upfrontPrice": 1049.99,
-     "retailPrice": 1399.99,
+     "credit": null,
+     "upfrontPrice": 2099.99,
+     "retailPrice": null,
      "monthly": null,
      "termMonths": null,
      "planCondition": null,
-     "headline": "Best Buy unlocked, search 'galaxy s26 ultra unlocked'",
+     "headline": "Best Buy unlocked, search 'galaxy z fold8 ultra unlocked'",
      "sourceType": "public-page",
-     "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+ultra+unlocked",
-     "evidenceText": "Samsung - Galaxy S26 Ultra 256GB (Unlocked) - Black Loading... Compare Sponsored Sponsored Sponsored Related searches galaxy s25 rtx 5070 ti iphone 17 pro max unlocked iphone 17 pro unlocked Rating 4.9 out of 5 stars with 561 reviews 4.9 (561 reviews) Year-End Deal Year-End Deal $1,049.99 $ 1,049 99 Save $350 The comparable value is Comp. Value: $1,399.99",
-     "firstSeenDate": "2026-12-30"
-    },
-    {
-     "account": "BBY",
-     "channelGroup": "NR",
-     "parentCarrier": null,
-     "requiresBroadband": false,
-     "brand": "Samsung",
-     "model": "Galaxy S26 256GB",
-     "category": "ETC",
-     "credit": 150.0,
-     "upfrontPrice": 849.99,
-     "retailPrice": 999.99,
-     "monthly": null,
-     "termMonths": null,
-     "planCondition": null,
-     "headline": "Best Buy unlocked, search 'galaxy s26 unlocked'",
-     "sourceType": "public-page",
-     "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+unlocked",
-     "evidenceText": "Samsung - Galaxy S26 256GB (Unlocked) - Black Rating 4.8 out of 5 stars with 220 reviews 4.8 (220 reviews) Loading... Compare Sponsored Sponsored Related searches dell se2426hs samsung galaxy watch galaxy s25 unlocked lenovo idea tab galaxy s24 Year-End Deal Year-End Deal $849.99 $ 849 99 Save $150 The comparable value is Comp. Value: $999.99",
+     "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+fold8+ultra+unlocked",
+     "evidenceText": "Samsung - Galaxy Z Fold8 Ultra 256GB (Unlocked) - Graphite Sponsored Sponsored Sponsored Rating 4.8 out of 5 stars with 74 reviews 4.8 (74 reviews) $2,099.99",
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -999,7 +1123,7 @@
      "headline": "Best Buy unlocked, search 'galaxy z fold8 unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+fold8+unlocked",
-     "evidenceText": "Samsung - Galaxy Z Fold8 256GB (Unlocked) - Graphite Loading... Compare Sponsored Sponsored Sponsored Rating 4.8 out of 5 stars with 136 reviews 4.8 (136 reviews) $1,599.99 $ 1,599 99 Save $300 The comparable value is Comp. Value: $1,899.99",
+     "evidenceText": "Samsung - Galaxy Z Fold8 256GB (Unlocked) - Graphite Sponsored Sponsored Sponsored Rating 4.8 out of 5 stars with 136 reviews 4.8 (136 reviews) $1,599.99 $ 1,599 99 Save $300 The comparable value is Comp. Value: $1,899.99",
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -1019,7 +1143,107 @@
      "headline": "Best Buy unlocked, search 'galaxy z flip8 unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+flip8+unlocked",
-     "evidenceText": "Samsung - Galaxy Z Flip8 256GB (Unlocked) - Pink Rating 4.8 out of 5 stars with 145 reviews 4.8 (145 reviews) Loading... Compare Sponsored Sponsored Sponsored $1,199.99",
+     "evidenceText": "Samsung - Galaxy Z Flip8 256GB (Unlocked) - Pink Sponsored Sponsored Sponsored Rating 4.8 out of 5 stars with 145 reviews 4.8 (145 reviews) $1,199.99",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "BBY",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Samsung",
+     "model": "Galaxy S26 Ultra 256GB",
+     "category": "ETC",
+     "credit": 350.0,
+     "upfrontPrice": 1049.99,
+     "retailPrice": 1399.99,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Best Buy unlocked, search 'galaxy s26 ultra unlocked'",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+ultra+unlocked",
+     "evidenceText": "Samsung - Galaxy S26 Ultra 256GB (Unlocked) - Black Sponsored Sponsored Sponsored Related searches galaxy s25 rtx 5070 ti iphone 17 pro max unlocked iphone 17 pro unlocked Rating 4.9 out of 5 stars with 561 reviews 4.9 (561 reviews) Loading... Pick up in 1 hour Get it tomorrow • FREE See Details Compare Year-End Deal Year-End Deal $1,049.99 $ 1,049 99 Save $350 The comparable value is Comp. Value:",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "BBY",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Samsung",
+     "model": "Galaxy S26+ 256GB",
+     "category": "ETC",
+     "credit": null,
+     "upfrontPrice": 1199.99,
+     "retailPrice": null,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Best Buy unlocked, search 'galaxy s26 plus unlocked'",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+plus+unlocked",
+     "evidenceText": "Samsung - Galaxy S26+ 256GB (Unlocked) - Cobalt Violet Loading... Compare Sponsored Sponsored Sponsored Rating 4.8 out of 5 stars with 309 reviews 4.8 (309 reviews) $1,199.99",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "BBY",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Samsung",
+     "model": "Galaxy S26 256GB",
+     "category": "ETC",
+     "credit": 150.0,
+     "upfrontPrice": 849.99,
+     "retailPrice": 999.99,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Best Buy unlocked, search 'galaxy s26 unlocked'",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+unlocked",
+     "evidenceText": "Samsung - Galaxy S26 256GB (Unlocked) - Black Related searches dell se2426hs samsung galaxy watch galaxy s25 unlocked lenovo idea tab galaxy s24 Rating 4.8 out of 5 stars with 220 reviews 4.8 (220 reviews) Loading... Pick up in 1 hour Get it tomorrow • FREE See Details Compare Year-End Deal Year-End Deal $849.99 $ 849 99 Save $150 The comparable value is Comp. Value: $999.99",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "BBY",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Samsung",
+     "model": "Galaxy S26 FE 256GB",
+     "category": "ETC",
+     "credit": 100.0,
+     "upfrontPrice": 699.99,
+     "retailPrice": 799.99,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Best Buy unlocked, search 'galaxy s26 fe unlocked'",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+fe+unlocked",
+     "evidenceText": "Samsung - Galaxy S26 FE 256GB (Unlocked) - Graphite Rating 4.8 out of 5 stars with 75 reviews 4.8 (75 reviews) Loading... Compare Year-End Deal Year-End Deal $699.99 $ 699 99 Save $100 The comparable value is Comp. Value: $799.99",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "BBY",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Samsung",
+     "model": "Galaxy A57 5G 128GB",
+     "category": "ETC",
+     "credit": 75.0,
+     "upfrontPrice": 524.99,
+     "retailPrice": 599.99,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Best Buy unlocked, search 'galaxy a57 unlocked'",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a57+unlocked",
+     "evidenceText": "Samsung - Galaxy A57 5G 128GB (Unlocked) - Awesome Icy Blue Rating 4.8 out of 5 stars with 42 reviews 4.8 (42 reviews) Loading... Compare $524.99 $ 524 99 Save $75 The comparable value is Comp. Value: $599.99",
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -1039,7 +1263,67 @@
      "headline": "Best Buy unlocked, search 'galaxy a37 unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a37+unlocked",
-     "evidenceText": "Samsung - Galaxy A37 5G 128GB (Unlocked) - Awesome Graygreen Rating 4.7 out of 5 stars with 351 reviews 4.7 (351 reviews) Loading... Compare Year-End Deal Year-End Deal $439.99 $ 439 99 Save $50 The comparable value is Comp. Value: $489.99",
+     "evidenceText": "Samsung - Galaxy A37 5G 128GB (Unlocked) - Awesome Graygreen Rating 4.7 out of 5 stars with 351 reviews 4.7 (351 reviews) Loading... Pick up in 1 hour Get it tomorrow • FREE See Details Compare Year-End Deal Year-End Deal $439.99 $ 439 99 Save $50 The comparable value is Comp. Value: $489.99",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "BBY",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Samsung",
+     "model": "Galaxy A17 5G 128GB",
+     "category": "ETC",
+     "credit": 50.0,
+     "upfrontPrice": 219.99,
+     "retailPrice": 269.99,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Best Buy unlocked, search 'galaxy a27 unlocked'",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a27+unlocked",
+     "evidenceText": "Samsung - Galaxy A17 5G 128GB (Unlocked) - Blue Sponsored Sponsored Sponsored Rating 4.4 out of 5 stars with 1149 reviews 4.4 (1,149 reviews) Loading... Pick up Fri, Jan 8 Get it tomorrow • FREE See Details Compare Year-End Deal Year-End Deal $219.99 $ 219 99 Save $50 The comparable value is Comp. Value: $269.99",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "BBY",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Samsung",
+     "model": "Galaxy S25 128GB",
+     "category": "ETC",
+     "credit": null,
+     "upfrontPrice": 799.99,
+     "retailPrice": null,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Best Buy unlocked, search 'galaxy s25 unlocked'",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s25+unlocked",
+     "evidenceText": "Samsung - Galaxy S25 128GB (Unlocked) - Navy Sponsored Sponsored Sponsored 38 items 1 2 3 Next Related searches galaxy s24 unlocked galaxy s26 unlocked samsung galaxy galaxy s24 galaxy s26 Rating 4.8 out of 5 stars with 246 reviews 4.8 (246 reviews) $799.99",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "BBY",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Apple",
+     "model": "iPhone Duo 256GB",
+     "category": "EIP",
+     "credit": null,
+     "upfrontPrice": null,
+     "retailPrice": null,
+     "monthly": 55.55,
+     "termMonths": 36,
+     "planCondition": "BBY Verizon 개통",
+     "headline": "Best Buy Verizon activation, search 'iphone duo unlocked'",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+duo+unlocked",
+     "evidenceText": "Apple - iPhone Duo 256GB - Night Sky (Verizon) Sponsored Sponsored Sponsored 25 items 1 2 Next Related searches iphone pro unlocked iphone 18 pro max iphone 18 pro max unlocked iphone unlocked iphone 18 Rating 4.8 out of 5 stars with 20 reviews 4.8 (20 reviews) $55.55 per month $ 55 55 /mo. for 36 months",
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -1088,6 +1372,26 @@
      "parentCarrier": null,
      "requiresBroadband": false,
      "brand": "Apple",
+     "model": "iPhone 17 Pro Max 256GB",
+     "category": "ETC",
+     "credit": null,
+     "upfrontPrice": 1199.99,
+     "retailPrice": null,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Best Buy unlocked, search 'iphone 17 pro max unlocked'",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17+pro+max+unlocked",
+     "evidenceText": "Apple - iPhone 17 Pro Max 256GB (Unlocked) - Cosmic Orange Rating 4.8 out of 5 stars with 157 reviews 4.8 (157 reviews) Loading... Compare Sponsored Sponsored Sponsored Related searches iphone 18 pro max iphone 18 pro max unlocked iphone 16 pro max unlocked iphone 17 pro unlocked iphone 16 pro max $1,199.99",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "BBY",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Apple",
      "model": "iPhone 17 Pro 256GB",
      "category": "ETC",
      "credit": null,
@@ -1121,6 +1425,26 @@
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17e+unlocked",
      "evidenceText": "Apple - iPhone 17e 256GB - Black (AT&T) Sponsored Sponsored Sponsored Related searches iphone 17e iphone unlocked iphone 17 unlocked iphone 17 unlocked iphone Rating 4.8 out of 5 stars with 35 reviews 4.8 (35 reviews) $19.45 per month $ 19 45 /mo. for 36 months",
      "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "BBY",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Apple",
+     "model": "iPhone Air 256GB",
+     "category": "ETC",
+     "credit": 100.0,
+     "upfrontPrice": 999.99,
+     "retailPrice": 1099.99,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Best Buy unlocked, search 'iphone air unlocked'",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+air+unlocked",
+     "evidenceText": "Apple - iPhone Air 256GB (Unlocked) - Sky Blue Sponsored Sponsored Related searches iphone unlocked iphone 17 unlocked iphone 17 iphone 16 unlocked iphone 17 pro Rating 4.7 out of 5 stars with 535 reviews 4.7 (535 reviews) Loading... + 6 offers for you Pick up Tue, Jan 5 Get it by Sat, Jan 2 • FREE See Details Compare Year-End Deal Year-End Deal $999.99 $ 999 99 Save $100 The comparable value is C",
+     "firstSeenDate": "2026-12-30"
     }
    ],
    "source": {
@@ -1135,7 +1459,7 @@
    "parentCarrier": null,
    "requiresBroadband": false,
    "plans": [],
-   "stale": true,
+   "stale": false,
    "probeOnly": false,
    "observedDate": "2026-12-30",
    "offers": [
@@ -1145,23 +1469,84 @@
      "parentCarrier": null,
      "requiresBroadband": false,
      "brand": "Samsung",
-     "model": "Galaxy S25 Ultra",
+     "model": "Galaxy S26",
      "category": "ETC",
-     "credit": null,
-     "upfrontPrice": 1044.99,
-     "retailPrice": null,
+     "credit": 150.0,
+     "upfrontPrice": 849.99,
+     "retailPrice": 999.99,
      "monthly": null,
      "termMonths": null,
      "planCondition": null,
-     "headline": "Amazon unlocked search result",
+     "headline": "Samsung Galaxy S26, Unlocked Android Smartphone, 256GB, Black",
      "sourceType": "public-page",
-     "sourceUrl": "https://www.amazon.com/s?k=galaxy+s26+ultra+unlocked",
-     "evidenceText": "Galaxy S25 Ultra SM-S938B/DS 1TB 12GB RAM AI Smartphone, Factory Unlocked, Global Model - Titanium Black 4.5 4.5 out of 5 stars (751) Price, product page $1,044.99"
+     "sourceUrl": "https://www.amazon.com/s?k=samsung+galaxy+s26+unlocked",
+     "evidenceText": "Samsung Galaxy S26, Unlocked Android Smartphone, 256GB, Black $849.99",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Amazon",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Samsung",
+     "model": "Galaxy S26 Ultra",
+     "category": "ETC",
+     "credit": 350.0,
+     "upfrontPrice": 1049.99,
+     "retailPrice": 1399.99,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Samsung Galaxy S26 Ultra, Unlocked Android Smartphone, 256GB, Black",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.amazon.com/s?k=samsung+galaxy+s26+unlocked",
+     "evidenceText": "Samsung Galaxy S26 Ultra, Unlocked Android Smartphone, 256GB, Black $1,049.99",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Amazon",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Samsung",
+     "model": "Galaxy S26 FE",
+     "category": "ETC",
+     "credit": 100.0,
+     "upfrontPrice": 599.99,
+     "retailPrice": 699.99,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Samsung Galaxy S26 FE, Unlocked Phone, Blueberry, 128GB",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.amazon.com/s?k=samsung+galaxy+s26+unlocked",
+     "evidenceText": "Samsung Galaxy S26 FE, Unlocked Phone, Blueberry, 128GB $599.99",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "Amazon",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Samsung",
+     "model": "Galaxy S25+",
+     "category": "ETC",
+     "credit": 270.0,
+     "upfrontPrice": 729.99,
+     "retailPrice": 999.99,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Samsung Galaxy S25+ Cell Phone, 256GB Smartphone, Unlocked Android, AI Night Mode Camera, Snapdragon 8 Elite Fast Processor, ProScaler Display, 4900mAh Battery, 2025, US 1 Yr Warranty, Navy ECOLOGO EPEAT ECOLOGO ECOLOGO",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.amazon.com/s?k=samsung+galaxy+s26+unlocked",
+     "evidenceText": "Samsung Galaxy S25+ Cell Phone, 256GB Smartphone, Unlocked Android, AI Night Mode Camera, Snapdragon 8 Elite Fast Processor, ProScaler Display, 4900mAh Battery, 2025, US 1 Yr Warranty, Navy ECOLOGO EPEAT ECOLOGO ECOLOGO $729.99",
+     "firstSeenDate": "2026-12-30"
     }
    ],
    "source": {
     "type": "public_page",
-    "url": "https://www.amazon.com/s?k=galaxy+s26+ultra+unlocked"
+    "url": "https://www.amazon.com"
    }
   }
  },
@@ -1317,15 +1702,15 @@
    "site": "Comcast",
    "url": "https://www.xfinity.com/learn/deals/mobile/samsung",
    "status": 200,
-   "bytes": 338901,
+   "bytes": 338829,
    "offers": 4
   },
   {
    "site": "Comcast",
    "url": "https://www.xfinity.com/learn/deals/mobile/apple",
-   "status": 403,
-   "bytes": 0,
-   "offers": 0
+   "status": 200,
+   "bytes": 370726,
+   "offers": 4
   },
   {
    "site": "Tracfone",
@@ -1336,70 +1721,203 @@
   },
   {
    "site": "BBY",
-   "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+ultra+unlocked",
+   "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+fold8+ultra+unlocked",
    "status": 200,
-   "bytes": 876055,
-   "offers": 1
-  },
-  {
-   "site": "BBY",
-   "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+unlocked",
-   "status": 200,
-   "bytes": 1013831,
+   "bytes": 761580,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+fold8+unlocked",
    "status": 200,
-   "bytes": 899314,
+   "bytes": 767111,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+flip8+unlocked",
    "status": 200,
-   "bytes": 772455,
+   "bytes": 759515,
+   "offers": 1
+  },
+  {
+   "site": "BBY",
+   "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+ultra+unlocked",
+   "status": 200,
+   "bytes": 789367,
+   "offers": 1
+  },
+  {
+   "site": "BBY",
+   "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+plus+unlocked",
+   "status": 200,
+   "bytes": 764597,
+   "offers": 1
+  },
+  {
+   "site": "BBY",
+   "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+unlocked",
+   "status": 200,
+   "bytes": 763471,
+   "offers": 1
+  },
+  {
+   "site": "BBY",
+   "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+fe+unlocked",
+   "status": 200,
+   "bytes": 737789,
+   "offers": 1
+  },
+  {
+   "site": "BBY",
+   "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a57+unlocked",
+   "status": 200,
+   "bytes": 731654,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a37+unlocked",
    "status": 200,
-   "bytes": 751406,
+   "bytes": 741578,
+   "offers": 1
+  },
+  {
+   "site": "BBY",
+   "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a27+unlocked",
+   "status": 200,
+   "bytes": 763662,
+   "offers": 1
+  },
+  {
+   "site": "BBY",
+   "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a17+unlocked",
+   "status": 200,
+   "bytes": 765003,
+   "offers": 1
+  },
+  {
+   "site": "BBY",
+   "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s25+ultra+unlocked",
+   "status": 200,
+   "bytes": 745333,
+   "offers": 0
+  },
+  {
+   "site": "BBY",
+   "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s25+unlocked",
+   "status": 200,
+   "bytes": 763052,
+   "offers": 1
+  },
+  {
+   "site": "BBY",
+   "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+duo+unlocked",
+   "status": 200,
+   "bytes": 759182,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+18+pro+max+unlocked",
    "status": 200,
-   "bytes": 763285,
+   "bytes": 763303,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+18+pro+unlocked",
    "status": 200,
-   "bytes": 764296,
+   "bytes": 764300,
+   "offers": 1
+  },
+  {
+   "site": "BBY",
+   "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17+pro+max+unlocked",
+   "status": 200,
+   "bytes": 754622,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17+unlocked",
    "status": 200,
-   "bytes": 760663,
+   "bytes": 760666,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17e+unlocked",
    "status": 200,
-   "bytes": 754498,
+   "bytes": 754596,
    "offers": 1
   },
   {
+   "site": "BBY",
+   "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+air+unlocked",
+   "status": 200,
+   "bytes": 760920,
+   "offers": 1
+  },
+  {
+   "site": "BBY",
+   "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+16+unlocked",
+   "status": 200,
+   "bytes": 765419,
+   "offers": 0
+  },
+  {
    "site": "Amazon",
-   "url": "https://www.amazon.com/s?k=galaxy+s26+ultra+unlocked",
+   "url": "https://www.amazon.com/s?k=samsung+galaxy+s26+unlocked",
+   "status": 200,
+   "bytes": 1072722,
+   "offers": 4
+  },
+  {
+   "site": "Amazon",
+   "url": "https://www.amazon.com/s?k=samsung+galaxy+s26+ultra+unlocked",
+   "status": 503,
+   "bytes": 0,
+   "offers": 0
+  },
+  {
+   "site": "Amazon",
+   "url": "https://www.amazon.com/s?k=samsung+galaxy+z+fold8+unlocked",
+   "status": 503,
+   "bytes": 0,
+   "offers": 0
+  },
+  {
+   "site": "Amazon",
+   "url": "https://www.amazon.com/s?k=samsung+galaxy+z+flip8+unlocked",
+   "status": 503,
+   "bytes": 0,
+   "offers": 0
+  },
+  {
+   "site": "Amazon",
+   "url": "https://www.amazon.com/s?k=samsung+galaxy+a57+a37+a17+unlocked",
+   "status": 503,
+   "bytes": 0,
+   "offers": 0
+  },
+  {
+   "site": "Amazon",
+   "url": "https://www.amazon.com/s?k=samsung+galaxy+s25+unlocked",
+   "status": 503,
+   "bytes": 0,
+   "offers": 0
+  },
+  {
+   "site": "Amazon",
+   "url": "https://www.amazon.com/s?k=apple+iphone+18+pro+unlocked",
+   "status": 503,
+   "bytes": 0,
+   "offers": 0
+  },
+  {
+   "site": "Amazon",
+   "url": "https://www.amazon.com/s?k=apple+iphone+17+unlocked",
    "status": 503,
    "bytes": 0,
    "offers": 0
@@ -1589,6 +2107,86 @@
    "brand": "Samsung",
    "price": 219.99,
    "retailPrice": 269.99
+  },
+  {
+   "date": "2026-12-30",
+   "account": "BBY",
+   "model": "Galaxy Z Fold8 Ultra 256GB",
+   "brand": "Samsung",
+   "price": 2099.99,
+   "retailPrice": null
+  },
+  {
+   "date": "2026-12-30",
+   "account": "BBY",
+   "model": "Galaxy S26+ 256GB",
+   "brand": "Samsung",
+   "price": 1199.99,
+   "retailPrice": null
+  },
+  {
+   "date": "2026-12-30",
+   "account": "BBY",
+   "model": "Galaxy S26 FE 256GB",
+   "brand": "Samsung",
+   "price": 699.99,
+   "retailPrice": 799.99
+  },
+  {
+   "date": "2026-12-30",
+   "account": "BBY",
+   "model": "Galaxy A57 5G 128GB",
+   "brand": "Samsung",
+   "price": 524.99,
+   "retailPrice": 599.99
+  },
+  {
+   "date": "2026-12-30",
+   "account": "BBY",
+   "model": "Galaxy S25 128GB",
+   "brand": "Samsung",
+   "price": 799.99,
+   "retailPrice": null
+  },
+  {
+   "date": "2026-12-30",
+   "account": "BBY",
+   "model": "iPhone 17 Pro Max 256GB",
+   "brand": "Apple",
+   "price": 1199.99,
+   "retailPrice": null
+  },
+  {
+   "date": "2026-12-30",
+   "account": "BBY",
+   "model": "iPhone Air 256GB",
+   "brand": "Apple",
+   "price": 999.99,
+   "retailPrice": 1099.99
+  },
+  {
+   "date": "2026-12-30",
+   "account": "Amazon",
+   "model": "Galaxy S26",
+   "brand": "Samsung",
+   "price": 849.99,
+   "retailPrice": 999.99
+  },
+  {
+   "date": "2026-12-30",
+   "account": "Amazon",
+   "model": "Galaxy S26 FE",
+   "brand": "Samsung",
+   "price": 599.99,
+   "retailPrice": 699.99
+  },
+  {
+   "date": "2026-12-30",
+   "account": "Amazon",
+   "model": "Galaxy S25+",
+   "brand": "Samsung",
+   "price": 729.99,
+   "retailPrice": 999.99
   }
  ],
  "lastCheckedDate": "2026-12-30"
