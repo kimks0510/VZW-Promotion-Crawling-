@@ -7,7 +7,7 @@ from urllib.error import HTTPError
 
 from vzw_promo_tracker import att_collector
 from vzw_promo_tracker.att_collector import (
-    apply_detail_terms, collect_att, fetch_html, parse_brand_page,
+    apply_detail_terms, clean_model_name, collect_att, fetch_html, parse_brand_page,
     parse_card_text, parse_json_ld_products, parse_pdp_offer,
 )
 
@@ -233,6 +233,26 @@ class AttCollectorTests(unittest.TestCase):
             offer = parse_card_text(
                 text, brand, "https://www.att.com/buy/phones/browse/x/")
             self.assertEqual(offer["model"], model)
+
+    def test_sentence_tails_not_swallowed_into_model_name(self):
+        # 2026-12-30 deep records carried "Galaxy A57 5G for",
+        # "iPhone 17e 256GB for", "Galaxy Z Flip8 is built for easy
+        # content capture" and "iPhone with AT" as model names.
+        for text, brand, model in [
+            ("Samsung Galaxy A57 5G for $0.00 per month Retail price "
+             "starting at: $549.99 See offer details", "Samsung",
+             "Galaxy A57 5G"),
+            ("Apple iPhone 17e 256GB for $0.00 per month Retail price "
+             "starting at: $699.99 See offer details", "Apple",
+             "iPhone 17e"),
+            ("Samsung Galaxy Z Flip8 is built for easy content capture "
+             "$0.00 per month Retail price starting at: $1,199.99 "
+             "See offer details", "Samsung", "Galaxy Z Flip8"),
+        ]:
+            offer = parse_card_text(
+                text, brand, "https://www.att.com/buy/phones/browse/x/")
+            self.assertEqual(offer["model"], model)
+        self.assertEqual(clean_model_name("iPhone with AT&T"), "iPhone")
 
     def test_json_ld_catalogue_discovers_grid_missing_models(self):
         html = """<html><head><script type="application/ld+json">
