@@ -71,9 +71,10 @@ function isoWeek(t) {
   const firstDayNr = (firstThursday.getUTCDay() + 6) % 7;
   return 1 + Math.round(((target - firstThursday) / DAY - 3 + firstDayNr) / 7);
 }
+// Amounts show at most one decimal, rounded.
 function money(v, digits = 0, currency = "USD") {
   if (v === null || v === undefined) return "미확인";
-  return new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: digits, minimumFractionDigits: digits }).format(v);
+  return new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: Math.min(digits, 1), minimumFractionDigits: 0 }).format(v);
 }
 // A bundle entity spans brands (one promo attached to iPhone + Galaxy
 // models); the row brand must come from the model itself, never the
@@ -862,7 +863,7 @@ export function explainOffer(o, country) {
       if (o.prepayTotal != null) add("개통일 결제", `기기 ${money(o.upfront, 2, cur)} + 요금제 ${o.prepayMonths}개월 ${money(o.prepayTotal, 0, cur)} = ${money(o.upfront + o.prepayTotal, 2, cur)} (세금 별도)`);
     }
     const cond = [];
-    if (o.planName && o.upfront == null) cond.push(`${o.planName}${o.planMonthly != null ? ` $${o.planMonthly}` : ""} 요금제 신규 회선`);
+    if (o.planName && o.upfront == null) cond.push(`${o.planName}${o.planMonthly != null ? ` ${money(o.planMonthly, 1)}` : ""} 요금제 신규 회선`);
     if (o.parentCarrier) cond.push(`${o.parentCarrier} 하위`);
     const pc = o.planCondition || "";
     if (/switch|port/i.test(pc)) cond.push("번호이동 필수");
@@ -1419,7 +1420,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
               : selected.netPrice != null ? money(selected.netPrice, 2, selected.currency)
               : selected.upfront != null ? money(selected.upfront, 2, selected.currency)
               : selected.monthly != null ? `기기 ${money(selected.monthly, 2, selected.currency)}/mo` : "미확인"}</strong>
-            <span>{selected.isBundle ? "폰 개통 시 번들 기기 동시구매 · 반납 불필요" : selected.isByod ? "내 기기 그대로 · 번호이동 + Simplicity · 반납/구매 없음" : ""}{!selected.isBundle && !selected.isByod && selected.upfront != null ? `${selected.planMonthly != null ? `${selected.planName} $${selected.planMonthly} + ` : ""}기기값 ${money(selected.upfront, 2, selected.currency)} (1회)` : ""}{selected.upfront != null && selected.credit != null && !selected.isBundle ? " · " : ""}{!selected.isBundle && !selected.isByod && selected.credit != null ? `크레딧 ${money(selected.credit, 0, selected.currency)}` : !selected.isBundle && !selected.isByod && selected.saveOverTerm != null ? `24개월 절감 ${money(selected.saveOverTerm, 2, selected.currency)}` : selected.upfront != null || selected.isBundle || selected.isByod ? "" : selected.planMonthly != null ? `${selected.planName} $${selected.planMonthly} + 기기값 (크레딧 총액은 비공개)` : "크레딧 해당 없음"}
+            <span>{selected.isBundle ? "폰 개통 시 번들 기기 동시구매 · 반납 불필요" : selected.isByod ? "내 기기 그대로 · 번호이동 + Simplicity · 반납/구매 없음" : ""}{!selected.isBundle && !selected.isByod && selected.upfront != null ? `${selected.planMonthly != null ? `${selected.planName} ${money(selected.planMonthly, 1)} + ` : ""}기기값 ${money(selected.upfront, 2, selected.currency)} (1회)` : ""}{selected.upfront != null && selected.credit != null && !selected.isBundle ? " · " : ""}{!selected.isBundle && !selected.isByod && selected.credit != null ? `크레딧 ${money(selected.credit, 0, selected.currency)}` : !selected.isBundle && !selected.isByod && selected.saveOverTerm != null ? `24개월 절감 ${money(selected.saveOverTerm, 2, selected.currency)}` : selected.upfront != null || selected.isBundle || selected.isByod ? "" : selected.planMonthly != null ? `${selected.planName} ${money(selected.planMonthly, 1)} + 기기값 (크레딧 총액은 비공개)` : "크레딧 해당 없음"}
               {!selected.isByod && selected.monthly != null ? ` · 기기 ${money(selected.monthly, 2, selected.currency)}/mo` : ""}
               {selected.buyout != null ? ` · buyout ${money(selected.buyout, 2, selected.currency)}` : ""}
               {selected.planFrom != null ? ` · 요금제 ${money(selected.planFrom, 0, selected.currency)}+/mo` : ""}

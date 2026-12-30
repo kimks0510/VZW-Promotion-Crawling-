@@ -18,7 +18,7 @@ const LINE_LABELS = {
 
 function money(v, digits = 0) {
   if (v === null || v === undefined) return "미확인";
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: digits, minimumFractionDigits: digits }).format(v);
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: Math.min(digits, 1), minimumFractionDigits: 0 }).format(v);
 }
 function norm(s = "") { return s.toLowerCase().replace(/apple|samsung|google|motorola/g, "").replace(/[^a-z0-9]/g, ""); }
 
