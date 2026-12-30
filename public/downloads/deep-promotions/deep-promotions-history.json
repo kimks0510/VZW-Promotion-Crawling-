@@ -3,7 +3,7 @@
   "description": "Observed promotion periods from daily collection runs. firstSeenDate is the first day we observed the promotion (seeded entries may have started earlier); ended_observed means absent from a later successful collection.",
   "seeding": "Aggregate history files carry no per-promotion keys, so tracking starts at the first deep run; entries present then are seeded=true.",
   "updatedDate": "2026-12-30",
-  "entities": 226
+  "entities": 228
  },
  "entities": {
   "Verizon:promo4407073": {
@@ -5412,8 +5412,7 @@
      "Galaxy S26 Ultra"
     ],
     "lineActions": [
-     "NEW_NON_PORT",
-     "UPG"
+     "UNKNOWN"
     ],
     "headlineCredits": [
      1199.88
@@ -5499,8 +5498,7 @@
      "Galaxy S26"
     ],
     "lineActions": [
-     "NEW_NON_PORT",
-     "UPG"
+     "UNKNOWN"
     ],
     "headlineCredits": [
      1000.08
@@ -5535,8 +5533,7 @@
      "Pixel 11 Pro"
     ],
     "lineActions": [
-     "NEW_NON_PORT",
-     "UPG"
+     "UNKNOWN"
     ],
     "headlineCredits": [
      1150.2
@@ -5571,8 +5568,7 @@
      "Pixel 11 Pro XL"
     ],
     "lineActions": [
-     "NEW_NON_PORT",
-     "UPG"
+     "UNKNOWN"
     ],
     "headlineCredits": [
      1350.0
@@ -8528,6 +8524,76 @@
     ],
     "headlineCredits": [
      1099.99
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:a2da799f5bdc2c49": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy S26+",
+   "headlineModel": "Galaxy S26+",
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy S26+",
+    "models": [
+     "Galaxy S26+"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     1199.99
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-30",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-30",
+     "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:554f9c1212486df8": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "iPhone 17",
+   "headlineModel": "iPhone 17",
+   "signature": {
+    "brand": "Apple",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "iPhone 17",
+    "models": [
+     "iPhone 17"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     929.99
     ],
     "termMonths": [
      36

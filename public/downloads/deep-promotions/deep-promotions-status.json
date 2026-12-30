@@ -224,7 +224,8 @@
      "not_applicable": 4
     },
     "mid": {
-     "filled": 35,
+     "filled": 30,
+     "unknown": 5,
      "not_applicable": 4
     },
     "low": {
@@ -234,12 +235,12 @@
    },
    "planTierCreditFilled": {
     "high": 35,
-    "mid": 35,
+    "mid": 30,
     "low": 35
    },
    "generationTiersFilled": 0,
-   "lineActionKnown": 36,
-   "portSplitKnown": 35,
+   "lineActionKnown": 32,
+   "portSplitKnown": 31,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 0,
@@ -248,5 +249,5 @@
   },
   "reports": []
  },
- "historyEntities": 226
+ "historyEntities": 228
 }

@@ -2946,7 +2946,7 @@
    "site": "Telus",
    "url": "https://www.telus.com/en/mobility/devices/category/phones",
    "status": 200,
-   "bytes": 586242,
+   "bytes": 586241,
    "hasNextData": true
   },
   {
@@ -2961,7 +2961,7 @@
    "site": "AppleCA",
    "url": "https://www.apple.com/ca/shop/trade-in",
    "status": 200,
-   "bytes": 350706
+   "bytes": 350689
   }
  ],
  "manufacturers": {
@@ -3364,6 +3364,87 @@
        "mpare Reviews Offers Previous Next Save up to $1,204 on Galaxy Z Fold8 with eligible device trade-in Pay over time with 0% APR for up to 36 months Terms and Conditions Click to Expand \" style=\"background-color:; color:; fill:\"> Save 40% on eligible Accessories Offer ends Jan 7, 2027 Learm more Click to Expand Save 10% on eligible Galaxy W"
       ]
      }
+    },
+    {
+     "model": "Galaxy Z Flip8",
+     "products": [
+      {
+       "model": "Galaxy Z Flip8 256 GB｜12 GB Mint",
+       "listPriceFrom": 1549.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Flip8 512 GB｜12 GB Mint",
+       "listPriceFrom": 1829.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Flip8 256 GB｜12 GB Pink",
+       "listPriceFrom": 1549.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Flip8 512 GB｜12 GB Pink",
+       "listPriceFrom": 1829.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Flip8 512 GB｜12 GB Graphite",
+       "listPriceFrom": 1829.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Flip8 256 GB｜12 GB Graphite",
+       "listPriceFrom": 1549.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Flip8 512 GB｜12 GB Cream",
+       "listPriceFrom": 1829.99,
+       "listPriceTo": null
+      },
+      {
+       "model": "Galaxy Z Flip8 256 GB｜12 GB Cream",
+       "listPriceFrom": 1549.99,
+       "listPriceTo": null
+      }
+     ],
+     "tradeInCreditUpTo": 1430,
+     "noTradeInDiscountUpTo": null,
+     "financing": {
+      "aprNote": "Samsung Financing 0% APR",
+      "termMonths": 36
+     },
+     "carrierLinkedExcerpts": [],
+     "diagnostics": {
+      "jsonLdProductNames": [
+       "Galaxy Z Flip8 256 GB｜12 GB Mint",
+       "Galaxy Z Flip8 512 GB｜12 GB Mint",
+       "Galaxy Z Flip8 256 GB｜12 GB Pink",
+       "Galaxy Z Flip8 512 GB｜12 GB Pink",
+       "Galaxy Z Flip8 512 GB｜12 GB Graphite",
+       "Galaxy Z Flip8 256 GB｜12 GB Graphite",
+       "Galaxy Z Flip8 512 GB｜12 GB Cream",
+       "Galaxy Z Flip8 256 GB｜12 GB Cream"
+      ],
+      "matchedProducts": 8,
+      "embeddedJsonBlocks": 0,
+      "embeddedPrices": [],
+      "scriptOfferBlocks": 5,
+      "scriptTradeInCredits": [
+       738,
+       920,
+       1430
+      ],
+      "tradeInExcerpts": [
+       "? Click to Expand Yes, you can trade in your current phone when you buy Galaxy Z Flip8, and in return you can receive a Trade-In credit for instant savings on your purchase. ● Samsung offers a robust Trade-In program where you can send in your old device for savings on your new Galaxy. Just answer a few questions about the old device you",
+       "wer a few questions about the old device you want to trade in, like the model and condition, and Samsung will provide a Trade-In credit estimate if it qualifies. ● You can trade in various types of devices, including smartphones, tablets and wearables. There are even options to send in multiple devices at once to get a bigger Trade-In cre",
+       "ncluding smartphones, tablets and wearables. There are even options to send in multiple devices at once to get a bigger Trade-In credit. ● You can also trade in devices from different brands — they don’t necessarily have to be Samsung Galaxy. ● You can even trade in devices with cracked screens, though your device generally has to be in g"
+      ],
+      "financingExcerpts": [
+       "Compare Reviews Offers Previous Next Save up to $738 on Galaxy Z Flip8 with eligible device trade-in Pay over time with 0% APR for up to 36 months Terms and Conditions Click to Expand Save 40% on eligible Accessories Offer ends Jan 7, 2027 Learm more Click to Expand Save 10% on eligible Galaxy Watch or Buds With purchase of an eligible Ga"
+      ]
+     }
     }
    ],
    "tradeIn": {
@@ -3383,6 +3464,12 @@
      {
       "device": "toward Galaxy Z Fold8",
       "maxCredit": 1450,
+      "currency": "CAD",
+      "category": "instant trade-in credit"
+     },
+     {
+      "device": "toward Galaxy Z Flip8",
+      "maxCredit": 1430,
       "currency": "CAD",
       "category": "instant trade-in credit"
      }

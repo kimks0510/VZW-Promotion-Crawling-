@@ -4506,7 +4506,7 @@
       "quality": "Direct automated AT&T collection",
       "trackedOffers": 35,
       "maxCredit": 1900.08,
-      "freeOffers": 14,
+      "freeOffers": 16,
       "mechanics": {
         "EIP": 23,
         "Trade-in": 12,
@@ -4521,7 +4521,7 @@
       "brandMetrics": {
         "Apple": {
           "offers": 10,
-          "free": 4
+          "free": 5
         },
         "Google": {
           "offers": 7,
@@ -4533,7 +4533,7 @@
         },
         "Samsung": {
           "offers": 14,
-          "free": 4
+          "free": 5
         }
       }
     }
