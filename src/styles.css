@@ -1316,3 +1316,14 @@ body{
   .primary-nav button{border-radius:12px}
   .cal-chip-row button{padding:8px 13px}
 }
+
+/* plain-Korean offer explanation (left) + evidence summary (right) */
+.cal-explain{display:grid;gap:9px;margin:10px 0 2px}
+.cal-explain>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px}
+.cal-explain dt{font-weight:800;color:var(--ink);font-size:11.5px;padding-top:1px}
+.cal-explain dd{margin:0;line-height:1.55;white-space:pre-line;color:var(--ink-2)}
+.cal-evidence-summary{margin:10px 0 8px;line-height:1.55;color:var(--ink);
+  background:#eef4ff;border-radius:10px;padding:9px 11px;font-weight:650}
+[data-theme="dark"] .cal-evidence-summary{background:rgba(49,130,246,.16)}
+.cal-offer-evidence-wrap{display:grid;gap:10px;align-content:start}
+.cal-offer-evidence-wrap .cal-evidence-summary{margin:0}

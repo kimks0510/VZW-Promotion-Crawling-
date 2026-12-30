@@ -84,7 +84,7 @@ function groupOf(brand, model = "") {
 }
 
 // ---- normalize US deep records into calendar offers (by-model expansion) ----
-function usOffers(deep, catalog, manufacturer, history) {
+export function usOffers(deep, catalog, manufacturer, history) {
   const offers = [];
   const prevByPromo = {};
   for (const e of Object.values(history?.entities || {}))
@@ -93,20 +93,9 @@ function usOffers(deep, catalog, manufacturer, history) {
     const payload = deep?.[carrier];
     for (const r of payload?.promotions || []) {
       const models = r.queryModels?.length ? r.queryModels : [r.headlineModel || r.benefitModel || "미확인"];
-      const econ = tierEconomics(r, catalog, carrier);
-      const high = econ.find((e) => e.label === "High");
-      const tierCredits = ["High", "Mid", "Low"].map((label) => {
-        const t = (r.planTiers || []).find((x) => x.label === label);
-        return t?.credit != null ? Math.round(t.credit) : null;
-      });
       // Empty tier cells keep their recorded state: 미적용 (offer does not
       // reach that plan) vs 해당 없음 vs 미확인 (amount not in public
       // sources — not the same as ineligible, and not a crawl failure).
-      const tierLabels = ["High", "Mid", "Low"].map((label, i) => {
-        if (tierCredits[i] != null) return String(tierCredits[i]);
-        const t = (r.planTiers || []).find((x) => x.label === label);
-        return tierCell(r, t).text;
-      });
       const tierReasons = ["High", "Mid", "Low"].map((label) => {
         const t = (r.planTiers || []).find((x) => x.label === label);
         return `${label}: ${tierCell(r, t).reason}`;
@@ -114,6 +103,20 @@ function usOffers(deep, catalog, manufacturer, history) {
       for (const model of models) {
         const variant = (r.legacy?.modelVariants || []).find((v) =>
           v.model?.toLowerCase().replace(/[^a-z0-9]/g, "").endsWith(model.toLowerCase().replace(/[^a-z0-9]/g, "")));
+        // Bundle entities: retail/credit live per model in the variant,
+        // so economics and tier labels are per model, not per record.
+        const econ = tierEconomics(r, catalog, carrier, variant);
+        const high = econ.find((e) => e.label === "High");
+        const tierCredits = ["High", "Mid", "Low"].map((label) => {
+          const t = (r.planTiers || []).find((x) => x.label === label);
+          const credit = t?.credit ?? variant?.credit ?? null;
+          return credit != null ? Math.round(credit) : null;
+        });
+        const tierLabels = ["High", "Mid", "Low"].map((label, i) => {
+          if (tierCredits[i] != null) return String(tierCredits[i]);
+          const t = (r.planTiers || []).find((x) => x.label === label);
+          return tierCell(r, t).text;
+        });
         offers.push({
           id: `${r.id}::${model}`, carrier, brand: r.brand || brandOfModel(model),
           model: cleanModel(model, r.brand), category: r.category,
@@ -191,7 +194,7 @@ function usOffers(deep, catalog, manufacturer, history) {
 
 // ---- normalize Canada cards. No observed-period history yet: every offer
 // is a single-observation marker on the collection date, never a fake span.
-function caOffers(canada) {
+export function caOffers(canada) {
   const offers = [];
   const observed = parseDate(canada?.observedDate);
   const push = (o) => offers.push({
@@ -248,7 +251,7 @@ function caOffers(canada) {
 // carry credit + plan; prepaid/NR upfront prices stay separate from
 // MRC (mrcHigh null, upfront shown on the bar). Single-observation
 // marker until daily history accumulates, never a fake span.
-function channelOffers(channels) {
+export function channelOffers(channels) {
   const offers = [];
   for (const [account, section] of Object.entries(channels?.channels || {})) {
     const observed = parseDate(section.observedDate || channels?.observedDate);
@@ -273,6 +276,10 @@ function channelOffers(channels) {
         termMonths: c.termMonths ?? null, currency: "USD", record: null,
         sourceUrl: c.sourceUrl || section.source?.url || null,
         evidenceText: c.evidenceText || null, channelGroup: c.channelGroup,
+        planCondition: c.planCondition || null, headline: c.headline || null,
+        statedEndDate: c.statedEndDate || null,
+        requiresBroadband: !!c.requiresBroadband,
+        parentCarrier: c.parentCarrier || null,
       });
     }
   }
@@ -305,32 +312,191 @@ function evidenceImage(o) {
   if (offerId && o.carrier === "T-Mobile") return `${RAW_BASE}tmobile-evidence/details/${offerId}.jpg`;
   return null;
 }
-function OfferDetail({ offer: o, country }) {
+// ---- plain-Korean explanation of an offer, generated from data fields ----
+// The raw English terms stay on the right as crawl evidence; this side
+// explains what they mean. Only recorded fields are used: anything the
+// public page did not state is said to be 미확인, never invented, and
+// internal collector notes (grid/API provenance) never reach the screen.
+const LINE_KO = {
+  NEW_PORT: "신규가입 + 번호이동", NEW_NON_PORT: "신규가입 (새 번호)",
+  NEW: "신규가입", AAL_PORT: "회선추가 + 번호이동",
+  AAL_NON_PORT: "회선추가 (새 번호)", AAL: "회선추가",
+  UPG: "기기변경", UPG_NON_HPU: "기기변경",
+  BYOD_PLUS: "BYOD", PORT_IN: "번호이동",
+};
+const CATEGORY_KO = {
+  "T/I": "반납 크레딧",
+  EIP: "할부 할인",
+  CRM: "대상 전용",
+  ETC: "기타",
+  TIV: "반납 인정액",
+};
+const cleanPlanName = (n = "") => n.replace(/\s*\(planId[^)]*\)/g, "").trim();
+
+export function explainOffer(o, country) {
+  const r = o.record;
+  const cur = o.currency || "USD";
+  const rows = [];
+  const add = (label, text) => { if (text) rows.push([label, text]); };
+  const creditTxt = o.credit != null ? `최대 ${money(o.credit, 0, cur)}` : null;
+  const termTxt = o.termMonths ? `${o.termMonths}개월` : null;
+  const pt = (o.periodText || "").replace(/ · 관측 시작 전부터 진행 중| \(기간 이력 축적 전\)/g, "");
+
+  if (r) {
+    // Benefit headline from category + recorded credit/monthly/retail.
+    const bits = [];
+    if (creditTxt) bits.push(`${CATEGORY_KO[o.category] || o.category} ${creditTxt}`);
+    if (termTxt && o.credit != null) bits.push(`${termTxt} 분할 차감`);
+    if (o.monthly != null) bits.push(`기기 월 ${money(o.monthly, 2, cur)}`);
+    if (o.retail != null) bits.push(`출고가 ${money(o.retail, 2, cur)}`);
+    add("혜택", bits.length ? bits.join(" · ") : o.title);
+
+    // Per-plan-tier amounts: the same fact the English terms repeat three
+    // times, said once per tier with the plan name and the MRC total.
+    const tierLines = (r.planTiers || []).map((t, i) => {
+      const e = (o.econ || []).find((x) => x.label === t.label);
+      const name = cleanPlanName((t.planNames || [])[0] || t.label);
+      const planBit = e?.planMonthly != null ? ` ${money(e.planMonthly, 0, cur)}` : "";
+      if (t.credit != null) {
+        const dev = e?.deviceMonthly ?? t.monthly;
+        return `${name} ${t.label}${planBit}: 크레딧 ${money(t.credit, 0, cur)}`
+          + `${dev != null ? ` · 기기 ${money(dev, 2, cur)}` : ""}`
+          + `${e?.totalMonthly != null ? ` · MRC ${money(e.totalMonthly, 2, cur)}` : ""}`;
+      }
+      const state = o.tierLabels?.[i];
+      return `${name} ${t.label}${planBit}: ${state || "미확인"}`;
+    });
+    if (tierLines.length) add("요금제별", tierLines.join("\n"));
+    else {
+      // Off-ladder / named-plan offers (Simplicity, segment plans, ETC):
+      // name the required plan once, without planId variants.
+      const names = [...new Set((r.matchedPlans || []).map((m) => cleanPlanName(m.name)))];
+      if (names.length) add("요금제", names.join(", ")
+        + `${(r.matchedPlans || []).some((m) => !m.tier) ? " (사다리 밖)" : ""}`);
+      else if ((r.eligibilityNotes || []).some((n) => /^any plan/i.test(n)))
+        add("요금제", "제한 없음");
+    }
+    // Plan-price threshold wording (T-Mobile "$95+/mo w/AutoPay", AT&T
+    // "starting at $60/mo") translated once, not repeated per tier.
+    const notes = r.eligibilityNotes || [];
+    const th = notes.join(" ").match(/\$(\d+)\+?\/mo/);
+    if (th && tierLines.length)
+      add("요금제 조건", `AutoPay 월 $${th[1]}+`);
+
+    const lines = [...new Set((r.lineActions || []).map((a) => LINE_KO[a]).filter(Boolean))];
+    add("대상", lines.length ? lines.join(" · ") : "미확인");
+
+    const ti = r.tradeIn || {};
+    if (ti.required) {
+      const gens = (ti.generationTiers || [])
+        .map((g) => {
+          const amt = (g.amountsByPlanTier || []).find((v) => v != null);
+          const devs = (g.eligibleDevices || []).slice(0, 3).join(", ");
+          return amt != null ? `${money(amt, 0, cur)}${devs ? ` (${devs} 등)` : ""}` : null;
+        }).filter(Boolean);
+      const anchors = notes.find((n) => /trade-in device amounts/i.test(n));
+      const anchorAmts = anchors && !gens.length
+        ? [...anchors.matchAll(/\$[\d,]+/g)].map((m) => m[0]) : [];
+      add("반납", ["필수", ti.anyCondition ? "상태 무관" : null,
+        gens.length ? gens.join(" / ") : null,
+        anchorAmts.length ? `가치 기준 ${anchorAmts.join(" / ")}` : null,
+      ].filter(Boolean).join(" · "));
+    } else if (ti.required === false && o.category !== "ETC") {
+      add("반납", "불필요");
+    }
+
+    const cautions = [];
+    if (r.legacy?.picksRequired)
+      cautions.push(`Picks ${r.legacy.picksRequired}개 사용`);
+    const fees = r.legacy?.fees || {};
+    if (fees.deviceConnectionCharge != null)
+      cautions.push(`연결 수수료 ${money(fees.deviceConnectionCharge, 0, cur)} 별도`);
+    if (fees.activationUpgradeFee != null)
+      cautions.push(`개통 수수료 ${money(fees.activationUpgradeFee, 0, cur)} 별도`);
+    if (notes.some((n) => /only one switch-type discount per line/i.test(n)))
+      cautions.push("전환 할인 회선당 1개");
+    if (notes.some((n) => /headline credit unresolved/i.test(n)))
+      cautions.push("크레딧 총액 미확인");
+    add("주의", cautions.join(" · "));
+
+    add("기간", [
+      termTxt && o.credit != null ? `${termTxt} 분할` : null,
+      r.endDate ? `종료 ${r.endDate}` : pt ? `종료일 없음 · ${pt}` : null,
+    ].filter(Boolean).join(" · "));
+  } else if (country === "CA" && o.card) {
+    const c = o.card, rp = c.returnProgram || {}, keep = c.keepProgram || {};
+    const keepMonthly = keep.monthly ?? c.keepMonthly;
+    add("혜택", rp.monthly != null
+      ? `${rp.name || "반납형"} ${rp.termMonths || 24}개월 · 기기 월 ${money(rp.monthly, 2, cur)}`
+        + `${c.planMonthlyFrom != null ? ` · 요금제 ${money(c.planMonthlyFrom, 0, cur)}+ · 합계 월 ${money(rp.monthly + c.planMonthlyFrom, 2, cur)}+` : ""}`
+      : keepMonthly != null ? `소유형 · 기기 월 ${money(keepMonthly, 2, cur)}` : null);
+    if (rp.monthly != null)
+      add("반납", `종료 시 반납 또는 buyout ${rp.buyout != null ? money(rp.buyout, 2, cur) : "미확인"}`);
+    if (keepMonthly != null && rp.monthly != null)
+      add("소유형", `기기 월 ${money(keepMonthly, 2, cur)}`);
+    if (c.upfrontSavings > 0)
+      add("할인", `upfront savings ${money(c.upfrontSavings, 0, cur)}`);
+    if (o.retail != null) add("출고가", money(o.retail, 2, cur));
+    add("기간", `종료일 없음 · ${pt}`);
+  } else if (o.channelGroup) {
+    const bits = [];
+    if (o.upfront != null) bits.push(`일시불 ${money(o.upfront, 2, cur)}`);
+    if (o.credit != null) bits.push(`할인 ${money(o.credit, 0, cur)}`);
+    if (o.monthly != null) bits.push(`기기 월 ${money(o.monthly, 2, cur)}${termTxt ? ` × ${termTxt}` : ""}`);
+    if (o.retail != null) bits.push(`정가 ${money(o.retail, 2, cur)}`);
+    add("혜택", bits.length ? bits.join(" · ") : null);
+    const cond = [];
+    if (o.parentCarrier) cond.push(`${o.parentCarrier} 하위`);
+    if (o.requiresBroadband) cond.push("인터넷 필수");
+    const pc = o.planCondition || "";
+    if (/switch|port/i.test(pc)) cond.push("번호이동 필수");
+    if (/trade-in/i.test(pc)) cond.push("반납 필수");
+    const prepay = pc.match(/prepay for (\d+) months/i);
+    if (prepay) cond.push(`요금제 ${prepay[1]}개월 선납`);
+    const planName = pc.match(/on (?:a |our )?([A-Z][A-Za-z ]*?(?:Unlimited|Plan)[A-Za-z ]*?)(?: plan)?(?:\.| when| Find|$)/)
+      || pc.match(/of our ([A-Z][A-Za-z ]*?Plan)\b/);
+    if (planName) cond.push(`${planName[1].trim()} 요금제`);
+    const months = pc.match(/(\d+)-month .*?\(\$(\d+)\)/i) || pc.match(/(\d+)-month \$(\d+)/i);
+    if (months) cond.push(`${months[1]}개월 $${months[2]} 요금제`);
+    if (!cond.length && pc) cond.push(pc);
+    add("조건", cond.join(" · "));
+    add("기간", o.statedEndDate ? `종료 ${o.statedEndDate}` : `종료일 없음 · ${pt}`);
+  } else if (o.category === "TIV") {
+    add("혜택", `${(o.title || "제조사 직판 반납 크레딧").replace(/\s*최대$/, "")}${creditTxt ? ` ${creditTxt}` : ""} · 모델/상태별 상이`);
+    add("기간", pt);
+  } else {
+    // Ended history entities and anything else without a live record.
+    add("혜택", `${CATEGORY_KO[o.category] || o.category}${creditTxt ? ` ${creditTxt}` : ""}`);
+    add("기간", `${pt} · 종료 관측`);
+  }
+
+  const summary = `${o.carrier} ${o.model} · ${o.category}`
+    + `${creditTxt ? ` ${creditTxt}` : o.monthly != null ? ` 월 ${money(o.monthly, 2, cur)}` : o.upfront != null ? ` 일시불 ${money(o.upfront, 2, cur)}` : ""}`
+    + `${termTxt && o.credit != null ? ` · ${termTxt}` : ""}`;
+  return { rows, summary };
+}
+
+export function OfferDetail({ offer: o, country }) {
   const [imgOk, setImgOk] = useState(true);
   const r = o.record;
   const img = evidenceImage(o);
   const sourceUrl = r?.source?.url || o.sourceUrl;
   const observed = r?.observedDate || (country === "CA" ? o.periodText : null);
-  const conditions = [
-    ...(r?.eligibilityNotes || []),
-    ...(r?.matchedPlans || []).map((m) => `${m.name} (${m.tier}): ${m.requirement || ""}`),
-    r?.legacy?.plan && !(r?.eligibilityNotes || []).includes(r.legacy.plan) ? r.legacy.plan : null,
-    r?.tradeIn?.required ? `Trade-in 필요${r.tradeIn.anyCondition ? " (any condition)" : ""}` : null,
-    r?.legacy?.picksRequired ? `T-Mix Picks ${r.legacy.picksRequired}개 필요` : null,
-    o.title && country === "CA" ? o.title : null,
-  ].filter(Boolean);
   const raw = r?.rawText || o.evidenceText;
-  // Core stays visible in the detail strip (MRC + tier cards); everything
-  // long (conditions, tier reasons, crawl evidence, raw text) folds into
-  // dropdowns that open on demand.
+  // Left: the offer explained in plain Korean from recorded fields.
+  // Right: the crawl evidence itself (screenshot + raw terms text),
+  // headed by a one-line Korean summary of what it proves.
+  const { rows, summary } = explainOffer(o, country);
   return <div className="cal-offer-detail">
-    <details className="cal-dropdown cal-offer-conditions">
-      <summary>프로모션 조건 상세</summary>
-      {conditions.length
-        ? <ul>{[...new Set(conditions)].map((c, i) => <li key={i}>{c}</li>)}</ul>
-        : <p>조건 텍스트 미수집</p>}
-      {o.tierReasons && <pre className="cal-tier-reasons">{o.tierReasons}</pre>}
+    <details className="cal-dropdown cal-offer-conditions" open>
+      <summary>프로모션 설명</summary>
+      {rows.length
+        ? <dl className="cal-explain">{rows.map(([label, text], i) =>
+            <div key={i}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
+         : <p>미확인</p>}
     </details>
+    <div className="cal-offer-evidence-wrap">
+      <p className="cal-evidence-summary">{summary}</p>
     <details className="cal-dropdown cal-offer-evidence">
       <summary>크롤링 증거 {observed && <small>· 수집 {observed}</small>}</summary>
       {sourceUrl && <p><a href={sourceUrl} target="_blank" rel="noreferrer">출처 원본 페이지 ↗</a>
@@ -342,6 +508,7 @@ function OfferDetail({ offer: o, country }) {
         : <p className="cal-evidence-none">캡처 이미지 없음 — 아래 원본 텍스트가 증거</p>}
       {raw && <pre className="cal-raw-text">{raw.slice(0, 1200)}</pre>}
     </details>
+    </div>
   </div>;
 }
 
