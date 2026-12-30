@@ -160,7 +160,7 @@ def run_forward_programs() -> None:
 
 
 def run_manufacturer_direct() -> None:
-    """Daily Apple manufacturer-direct collection + Samsung egress probe
+    """Daily Apple + Samsung manufacturer-direct collection
     (failure-isolated; collector self-stages data + mirror copies)."""
     script = ROOT / "scripts" / "collect_manufacturer.py"
     try:
