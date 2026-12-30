@@ -11,13 +11,13 @@ import { T_MIX_PICKS, tierCell } from "./deep.jsx";
 // stays the biggest number in the detail strip. Unknown stays 미확인.
 
 const DAY = 86400000;
-const DAY_W = 20, DAY_W_MAX = 44; // px per day: wide screens keep days compact
+const DAY_W = 20, DAY_W_MAX = 48; // px per day: wide screens keep days compact
 const RANGES = [["14", "2주"], ["28", "4주"], ["all", "전체"]];
 const loadRange = () => { try { return localStorage.getItem("cal-range") || "14"; } catch { return "14"; } };
 const DEFAULT_COL_W = { act: 72, vendor: 54, seg: 76, model: 180, cat: 66, cond: 104 };
 // Amounts printed at the start of the bar: MRC High/Mid/Low, then credit
 // High/Mid/Low. Bars too short for that show less; hover has everything.
-const BAR_FULL_W = 458, BAR_MRC_W = 236;
+const BAR_FULL_W = 560, BAR_DEVICE_W = 388, BAR_MRC_W = 224;
 const LANE_H = 27;
 const T_MIX_NAMES = { High: "Loaded", Mid: "More", Low: "Standard" };
 // Device sold at list price with no credit: listed for MRC comparison but
@@ -470,10 +470,13 @@ function tierCells(o) {
     const e = (o.econ || []).find((x) => x.label === label);
     const v = o.tierLabels[i];
     const gated = v === "미적용" || v === "해당 없음";
-    return { label, gated, mrc: gated && !e?.noCredit ? null : e?.totalMonthly ?? null,
+    return { label, gated, device: gated && !e?.noCredit ? null : e?.deviceMonthly ?? null, mrc: gated && !e?.noCredit ? null : e?.totalMonthly ?? null,
       credit: /^\d+$/.test(v) ? +v : null };
   });
 }
+
+// Monthly device payment left after the credit: (price - credit) / months.
+const deviceText = (v, cur) => v === 0 ? "Free" : money(v, 2, cur);
 
 // One-line amount text for offers without a plan ladder.
 function amountText(o) {
@@ -498,10 +501,10 @@ function amountText(o) {
   // Canada return-type / channel cards state monthly + buyout, not tiers.
   const bits = [];
   if (o.mrcHigh != null) bits.push(`MRC ${money(o.mrcHigh, 2, o.currency)}${o.under ? " 미만" : ""}`);
-  if (o.upfront != null) bits.push(`기기값 ${money(o.upfront, 2, o.currency)}`);
+  if (o.upfront != null) bits.push(`기기값 ${deviceText(o.upfront, o.currency)}`);
   if (o.channelGroup === "STR" && o.mrcHigh == null && o.upfront != null) bits.push("요금제 미확인");
   if (o.channelGroup === "NR") bits.push("요금제 별도");
-  if (o.monthly != null) bits.push(`기기 월 ${money(o.monthly, 2, o.currency)}`);
+  if (o.monthly != null) bits.push(`기기 ${o.monthly === 0 ? "" : "월 "}${deviceText(o.monthly, o.currency)}`);
   if (o.credit != null) bits.push(`크레딧 ${money(o.credit, 0, o.currency)}`);
   if (o.buyout != null) bits.push(`buyout ${money(o.buyout, 0, o.currency)}`);
   return bits.join(" · ") || "금액 미확인";
@@ -538,9 +541,11 @@ function BarText({ offer: o, width }) {
   return <span className="cal-bt">
     <em>MRC</em>
     {cells.map((c) => cell(c, "mrc", 2))}
+    {width >= BAR_DEVICE_W && <><em>기기</em>{cells.map((c) => <span key={`d${c.label}`} className="sub">
+      {c.device == null && c.gated ? "" : deviceText(c.device, o.currency)}</span>)}</>}
     {full && <em>크레딧</em>}
     {full && (o.isPlain ? <span className="gate" style={{ gridColumn: "span 3" }}>할인 없음</span>
-      : (trailing ? on : cells).map((c) => cell(c, "credit", 0)))}
+      : (trailing ? on : cells).map((c) => <span key={`c${c.label}`} className="sub">{money(c.credit, 0, o.currency)}</span>))}
     {full && !o.isPlain && trailing && <span className="gate" style={{ gridColumn: `span ${rest}` }}>{planGate(o)}</span>}
   </span>;
 }
@@ -580,6 +585,7 @@ function HoverCard({ root, offers, country }) {
     {cells ? <table><tbody>
       <tr><th />{cells.map((c) => <th key={c.label}>{c.label}</th>)}</tr>
       <tr><th>MRC</th>{cells.map((c) => <td key={c.label}>{c.mrc == null && c.gated ? "—" : money(c.mrc, 2, o.currency)}</td>)}</tr>
+      <tr><th>기기 월</th>{cells.map((c) => <td key={c.label}>{c.device == null && c.gated ? "—" : deviceText(c.device, o.currency)}</td>)}</tr>
       <tr><th>크레딧</th>{cells.map((c) => <td key={c.label}>{c.gated || o.isPlain ? "없음" : money(c.credit, 0, o.currency)}</td>)}</tr>
     </tbody></table> : <p><b>{amountText(o)}</b></p>}
     {cells?.some((c) => c.gated) && <p>크레딧은 {planGate(o)}</p>}

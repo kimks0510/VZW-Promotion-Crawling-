@@ -1652,3 +1652,7 @@ body{
 .cal-rowlabel>span:not(.cal-model),.cal-colheads>span{justify-content:center;text-align:center}
 .cal-rowlabel>.cal-cond{white-space:normal;line-height:1.2;font-size:11px}
 .cal-bar .cal-bt-short{display:block;position:static;text-align:center;font-size:11.5px;font-weight:750}
+/* --- 2027-01: MRC, device payment, credit on the bar --- */
+.cal-bar .cal-bt:not(.cal-bt-line,.cal-bt-short){grid-template-columns:30px repeat(3,64px) 30px repeat(3,46px) 40px repeat(3,44px);font-size:12px}
+.cal-bar .cal-bt em{padding-left:4px}
+.cal-bar .cal-bt .sub{font-weight:650}

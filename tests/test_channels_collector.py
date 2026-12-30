@@ -149,6 +149,22 @@ class ChannelsCollectorTest(unittest.TestCase):
         self.assertEqual((offer["credit"], offer["monthly"], offer["category"]), (1200, 2.75, "T/I"))
         self.assertEqual(ch.parse_charter_alt(page, "x", "u", "2026-12-30"), [])
 
+    def test_amazon_round_keeps_other_days_models(self):
+        def data(date, model):
+            offers = [ch._offer("Amazon", model, upfrontPrice=500.0)] if model else []
+            for o in offers:
+                o["sourceCheckedDate"] = date
+            return {"observedDate": date, "channels": {"Amazon": ch._section("Amazon", offers, date, "u")}}
+        d = ch._preserve(None, data("2026-12-30", "Galaxy S26"))
+        d = ch._preserve(d, data("2026-12-31", "Galaxy A57"))
+        self.assertEqual([(o["model"], o["sourceCheckedDate"]) for o in d["channels"]["Amazon"]["offers"]],
+                         [("Galaxy A57", "2026-12-31"), ("Galaxy S26", "2026-12-30")])
+        self.assertEqual(len(d["priceHistory"]), 2)
+        d = ch._preserve(d, data("2027-01-01", None))  # refused that day
+        self.assertEqual(len(d["channels"]["Amazon"]["offers"]), 2)
+        d = ch._preserve(d, data("2027-01-10", "iPhone 17"))
+        self.assertEqual([o["model"] for o in d["channels"]["Amazon"]["offers"]], ["iPhone 17", "Galaxy A57"])
+
     def test_first_seen_carries_while_terms_match(self):
         def data(date, credit):
             return {"observedDate": date, "channels": {"Comcast": ch._section(
