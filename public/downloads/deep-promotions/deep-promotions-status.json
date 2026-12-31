@@ -1,33 +1,33 @@
 {
  "generatedDate": "2026-12-31",
  "verizonEnrichment": {
-  "modelsEnriched": 112,
+  "modelsEnriched": 111,
   "ladders": 102,
   "laddersFailed": 0,
   "generationTierRecords": 71,
-  "upgMidFilled": 23,
+  "upgMidFilled": 24,
   "upgRotationFilled": {
-   "mid": 23,
+   "mid": 24,
    "low": 3
   },
   "failures": 0,
-  "upgPlanFilled": 86
+  "upgPlanFilled": 85
  },
  "verizon": {
   "ok": true,
   "httpStatus": 200,
   "date": "2026-12-31",
   "byModel": {
-   "records": 688,
+   "records": 683,
    "byCategory": {
     "EIP": 117,
-    "ETC": 495,
+    "ETC": 490,
     "T/I": 76
    },
    "byBrand": {
     "Apple": 172,
     "Samsung": 293,
-    "Google": 111,
+    "Google": 106,
     "Motorola": 79,
     "Orbic": 8,
     "Kyocera": 16,
@@ -52,36 +52,36 @@
    }
   },
   "coverageByModel": {
-   "records": 688,
+   "records": 683,
    "planTierDenominator": {
-    "high": 665,
-    "mid": 665,
-    "low": 665
+    "high": 660,
+    "mid": 660,
+    "low": 660
    },
    "planTierStatus": {
     "high": {
-     "filled": 665,
+     "filled": 660,
      "not_applicable": 23
     },
     "mid": {
-     "filled": 656,
+     "filled": 651,
      "ineligible": 9,
      "not_applicable": 23
     },
     "low": {
-     "filled": 656,
+     "filled": 651,
      "ineligible": 9,
      "not_applicable": 23
     }
    },
    "planTierCreditFilled": {
-    "high": 665,
-    "mid": 656,
-    "low": 656
+    "high": 660,
+    "mid": 651,
+    "low": 651
    },
    "generationTiersFilled": 76,
-   "lineActionKnown": 683,
-   "portSplitKnown": 607,
+   "lineActionKnown": 678,
+   "portSplitKnown": 602,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 1,
@@ -125,7 +125,7 @@
    "unmappedPlanIds": 0,
    "matchedPlansEmpty": 6
   },
-  "productsSkipped": 17,
+  "productsSkipped": 18,
   "reports": [
    "public/reports/deep/verizon-galaxy-s26-ultra.md",
    "public/reports/deep/verizon-galaxy-s26-plus.md",
