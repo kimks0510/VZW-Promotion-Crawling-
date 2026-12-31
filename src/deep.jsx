@@ -77,8 +77,8 @@ export function tierCell(record, tier) {
   }
   if (code === "entity-ineligible-sibling-unknown") {
     const req = (record.eligibilityNotes || []).find((n) => /plan required/i.test(n));
-    return { text: "미적용", cls: "ineligible",
-      reason: `이 오퍼는 ${plans} 미적용${req ? ` (${req.replace(/\.$/, "")})` : ""}. 별도 오퍼의 존재·금액은 미확인` };
+    return { text: "미확인", cls: "unknown",
+      reason: `공개된 이 오퍼는 ${plans} 대상이 아님${req ? ` (${req.replace(/\.$/, "")})` : ""}. 버라이즌은 요금제별로 오퍼를 나눠 두며, 이 요금제의 금액은 공개되지 않음` };
   }
   if (code && code.includes("ineligible")) {
     return { text: "미적용", cls: "ineligible", reason: `해당 요금제(${plans})에는 이 오퍼가 적용되지 않음` };
@@ -367,7 +367,7 @@ function DeepDetail({ record: r, carrier, catalog }) {
     </dl>
 
     {r.tradeIn?.required !== undefined && <section className="deep-section"><h3>Trade-in</h3>
-      <p className="deep-note">필수 여부: {r.tradeIn.required ? "필수" : "불필요"} · Any Condition: {r.tradeIn.anyCondition === null || r.tradeIn.anyCondition === undefined ? "미확인" : r.tradeIn.anyCondition ? "예 (AC)" : "아니오"}</p>
+      <p className="deep-note">필수 여부: {r.tradeIn.required ? "필수" : "불필요"} · Any Condition: {r.tradeIn.anyCondition === null || r.tradeIn.anyCondition === undefined ? "미확인" : r.tradeIn.anyCondition ? "예 (AC)" : r.tradeIn.required ? "약관 문구 없음" : "해당 없음"}</p>
       {(r.tradeIn.generationTiers || []).length ? <div className="deep-gen-table">
         {r.tradeIn.generationTiers.map((g, i) => <article key={i}>
           <strong>{g.label} <small>{g.generationRule || ""}</small></strong>

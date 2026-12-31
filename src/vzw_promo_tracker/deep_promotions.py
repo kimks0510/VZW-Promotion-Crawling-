@@ -42,8 +42,8 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from .att_terms import (
-    SIBLING_RETAIL_REFERENCE, model_key, parse_att_tier_offers,
-    tier_credits_for_model)
+    SIBLING_RETAIL_REFERENCE, is_page_text, model_key, parse_att_tier_offers,
+    parse_att_trade_steps, tier_credits_for_model, trade_step_rows)
 from .plan_catalog import (
     VERIZON_PLAN_ID_TIER as _CATALOG_TIER, tmobile_plans_in_text,
     verizon_plan_entry)
@@ -729,6 +729,49 @@ def _att_repair_and_expand(promos: list[dict]) -> list[dict]:
     return promos + list(siblings.values())
 
 
+def _att_terms_source(promo: dict, promos: list[dict]) -> tuple[list[dict], dict]:
+    """(trade-in steps, the promo whose terms state them): own terms first, then
+    a sibling card's terms naming this model (S26+ and iPhone 17 are captured
+    from product pages, which carry no legal text)."""
+    model = promo.get("model") or ""
+    for other in [promo] + [p for p in promos if p is not promo
+                            and p.get("brand") == promo.get("brand")]:
+        text = other.get("detailText") or ""
+        steps = parse_att_trade_steps(text, model)
+        if steps and (other is promo or re.search(
+                re.escape(re.sub(r"^Galaxy ", "", model)) + r"(?![+\w]| (?:Pro|Ultra|FE|Plus|Max))",
+                text.split("Purchase Requirements")[0])):
+            return steps, other
+    return [], promo
+
+
+def normalize_trade_tiers(records: list[dict]) -> None:
+    """Make trade-in rows agree with the offer they belong to.
+
+    Carrier device maps are campaign-wide, so a $270 phone listed a $1,020
+    trade-in credit. Cap at the offer's credit, and give the best row the
+    stated plan-tier credits it was missing."""
+    for rec in records:
+        trade = rec.get("tradeIn") or {}
+        if not trade.get("required"):
+            if trade:
+                rec["tradeIn"] = {**trade, "anyCondition": None, "generationTiers": []}
+            continue
+        plan = [t.get("credit") for t in rec.get("planTiers") or []]
+        cap = rec.get("headlineCredit")
+        rows = []
+        for idx, row in enumerate(trade.get("generationTiers") or []):
+            amounts = list(row.get("amountsByPlanTier") or [])
+            for i, amount in enumerate(amounts):
+                stated = plan[i] if i < len(plan) else None
+                if amount is None and stated is not None and idx == 0:
+                    amount = stated
+                limits = [v for v in (cap, stated) if v is not None]
+                amounts[i] = min([amount] + limits) if amount is not None else None
+            rows.append({**row, "amountsByPlanTier": amounts})
+        rec["tradeIn"] = {**trade, "generationTiers": rows}
+
+
 def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
     """Convert an existing public snapshot (T-Mobile/AT&T) to schema records."""
     meta = snapshot.get("meta") or {}
@@ -736,8 +779,15 @@ def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
     records = []
     promos = snapshot.get("promotions") or []
     if carrier == "AT&T":
-        promos = _att_repair_and_expand(promos)
+        promos = _att_repair_and_expand(
+            [p for p in promos if not is_page_text(p.get("rawText"))])
     for promo in promos:
+        if re.search(r"New Line Offer\s*:.*Trade Offer\s*:",
+                     promo.get("detailText") or "", re.I | re.S):
+            # One dialog, two offers: rawText holds this offer's half only.
+            promo = {**promo, "detailText": promo.get("rawText"), "headline": None}
+        elif re.search(r"new line or trade", str(promo.get("headline") or ""), re.I):
+            promo = {**promo, "headline": None}  # shared headline of the same pair
         # Anchors parse unconditionally: gating on category dropped
         # trade records whose mechanic was misclassified EIP (the
         # "Save: $X:" / any-condition wording variants).
@@ -746,6 +796,10 @@ def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
         if anchors or promo.get("tradeIn"):
             category = "T/I"
         actions, unknown = _legacy_line_actions(promo, carrier)
+        steps, terms = (_att_terms_source(promo, promos)
+                        if carrier == "AT&T" and category == "T/I" else ([], promo))
+        if terms is not promo:
+            actions, unknown = _legacy_line_actions(terms, carrier)
         model_text = str(promo.get("model") or "")
         full_text = " ".join(str(promo.get(k) or "") for k in
                              ("headline", "rawText", "detailText")).lower()
@@ -830,6 +884,21 @@ def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
                     "eligibleDevices": sorted(by_amount[amount]),
                     "amountsByPlanTier": [amount, None, None],
                     "amountUnit": "credit_total"})
+            # One plan threshold gates the whole offer, so a reduced amount is
+            # the same on every plan that qualifies.
+            for row in generation_tiers:
+                row["amountsByPlanTier"] = [
+                    row["amountsByPlanTier"][0] if t["credit"] is not None else None
+                    for t in tiers]
+        elif steps:
+            generation_tiers = trade_step_rows(steps, promo.get("retail"))
+            for row in generation_tiers:
+                # Terms name Extra only while the card gives Premium the same
+                # credit (Galaxy S26): the reduced credit is shared too.
+                high, mid, _low = row["amountsByPlanTier"]
+                if high is None and tiers[0]["credit"] and tiers[1]["credit"] \
+                        and round(tiers[0]["credit"]) == round(tiers[1]["credit"]):
+                    row["amountsByPlanTier"][0] = mid
         elif category == "T/I":
             unknown.append("tradeIn.generationTiers")
         notes = [x for x in [
@@ -857,7 +926,8 @@ def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
             "retail": promo.get("retail"),
             "termMonths": promo.get("term"),
             "tradeIn": {"required": bool(promo.get("tradeIn")),
-                        "anyCondition": promo.get("anyCondition"),
+                        "anyCondition": (any(s["anyCondition"] for s in steps)
+                                         if steps else promo.get("anyCondition")),
                         "generationTiers": generation_tiers},
             "startDate": None, "endDate": end_date, "endDateUndetermined": False,
             "followUp": None, "crm": None,

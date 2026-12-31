@@ -10,7 +10,9 @@ from urllib.request import Request, urlopen
 
 from bs4 import BeautifulSoup
 
-from .att_terms import model_key, parse_att_tier_offers, tier_credits_for_model
+from .att_terms import (
+    is_page_text, model_key, parse_att_tier_offers, parse_att_trade_steps,
+    tier_credits_for_model)
 
 
 BRAND_URLS = {
@@ -241,7 +243,8 @@ def parse_brand_page(raw_html: str, brand: str, source: str) -> list[dict]:
             if "See offer details" in text:
                 break
             parent = parent.parent
-        offer = parse_card_text(text, brand, source) if parent else None
+        offer = (parse_card_text(text, brand, source)
+                 if parent and not is_page_text(text) else None)
         if offer and offer["id"] not in seen:
             offers.append(offer)
             seen.add(offer["id"])
@@ -408,6 +411,9 @@ def apply_detail_terms(offer: dict, detail_text: str) -> None:
         r"any year,? (?:in )?any condition does not apply", detail_text, re.I
     ))
     offer["anyCondition"] = any_condition and not condition_excluded
+    steps = parse_att_trade_steps(detail_text, offer["model"])
+    if steps:  # does the top credit accept a phone in any condition?
+        offer["anyCondition"] = max(steps, key=lambda s: s["credit"])["anyCondition"]
 
     matched_plans: list[str] = []
 

@@ -430,5 +430,60 @@ class ObservedPeriodTests(unittest.TestCase):
         jsonschema.validate(env, schema)
 
 
+class TradeStepsTest(unittest.TestCase):
+    TERMS = (
+        "Eligibility: New and existing customers activating a new line or upgrading an existing line. "
+        "Discounts: Up to $1,900 off Galaxy Z Fold8 only with activation on AT&T Premium 2.0 plan or higher "
+        "and trade-in of an eligible smartphone with min. trade-in value of $290 or more. "
+        "Up to $1,200 off Galaxy S26+ and Z Fold8 with activation on AT&T Premium 2.0 plan or higher "
+        "(starting at $100/mo.) and trade-in of a Galaxy S22+ or higher smartphone, in any condition; or an "
+        "eligible smartphone with min. trade-in value of $95 or more; (up to $1,000 off with trade-in of a "
+        "Galaxy S10 or higher smartphone, in any condition; or an eligible smartphone with trade-in value of "
+        "$35-$94.) Up to $1,000 off Galaxy S26+ and Z Fold8 with activation on AT&T Extra 2.0 plan and "
+        "trade-in of a Galaxy S22+ or higher smartphone, in any condition; or an eligible smartphone with min. "
+        "trade-in value of $95 or more; (up to $800 off with trade-in of a Galaxy S10 or higher smartphone, in "
+        "any condition; or an eligible smartphone with trade-in value of $35-$94). Customers on legacy Starter "
+        "plans qualify for a max of $700 off eligible devices with min. trade-in value of $35 or more. Up to "
+        "$500 off eligible devices with activation on AT&T Value 2.0 plan and trade-in of a Galaxy S10 or "
+        "higher smartphone, in any condition; or an eligible smartphone with min. trade-in value of $35 or "
+        "more. Purchase Requirements: monthly payments of up to $55.56.")
+
+    def rows(self, model, retail=2000.0):
+        from vzw_promo_tracker.att_terms import parse_att_trade_steps, trade_step_rows
+        return [(r["tivMin"], r["tivMax"], r["anyCondition"], r["amountsByPlanTier"])
+                for r in trade_step_rows(parse_att_trade_steps(self.TERMS, model), retail)]
+
+    def test_rows_keep_reduced_step_and_model_scope(self):
+        self.assertEqual(self.rows("Galaxy S26+"), [
+            (95, None, True, [1200.0, 1000.0, 500.0]), (35, 94, True, [1000.0, 800.0, 500.0])])
+        self.assertEqual(self.rows("Galaxy Z Fold8")[0], (290, None, False, [1900.0, 1000.0, 500.0]))
+        self.assertEqual(self.rows("Galaxy Z Fold8")[1], (95, 289, True, [1200.0, 1000.0, 500.0]))
+
+    def test_product_page_record_takes_sibling_terms(self):
+        base = {"brand": "Samsung", "mechanic": "Trade-in", "tradeIn": True, "term": 36,
+                "tierLadder": {"high": 0.0, "mid": None, "low": None}, "confidence": "High"}
+        recs = legacy_records({"meta": {"snapshotDate": "2026-01-01"}, "promotions": [
+            {**base, "id": "a", "offerId": "a", "model": "Galaxy S26+", "credit": 1200.0, "monthly": 0.0,
+             "retail": 1200.0, "detailText": "New line required. Any condition."},
+            {**base, "id": "b", "offerId": "b", "model": "Galaxy Z Fold8", "credit": 1900.0, "monthly": 0.0,
+             "retail": 1900.0, "detailText": self.TERMS},
+            {**base, "id": "c", "offerId": "c", "model": "Galaxy Z Flip8", "credit": 1.0, "monthly": 0.0,
+             "retail": 1.0, "rawText": "Filter & sort Quick view A Quick view B"}]}, "AT&T")
+        self.assertNotIn("c", [r["id"] for r in recs])
+        plus = next(r for r in recs if r["id"] == "a")
+        self.assertEqual(plus["lineActions"], ["NEW_NON_PORT", "UPG"])
+        self.assertTrue(plus["tradeIn"]["anyCondition"])
+        self.assertEqual(plus["tradeIn"]["generationTiers"][1]["amountsByPlanTier"], [1000.0, 800.0, 500.0])
+
+    def test_campaign_amounts_capped_at_offer_credit(self):
+        from vzw_promo_tracker.deep_promotions import normalize_trade_tiers
+        rec = {"headlineCredit": 270, "planTiers": [{"credit": 270}, {"credit": 270}, {"credit": None}],
+               "tradeIn": {"required": True, "anyCondition": None, "generationTiers": [
+                   {"amountsByPlanTier": [1020.0, None, None]}, {"amountsByPlanTier": [150.0, None, None]}]}}
+        normalize_trade_tiers([rec])
+        self.assertEqual([g["amountsByPlanTier"] for g in rec["tradeIn"]["generationTiers"]],
+                         [[270, 270, None], [150.0, None, None]])
+
+
 if __name__ == "__main__":
     unittest.main()

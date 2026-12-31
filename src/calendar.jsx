@@ -676,7 +676,8 @@ function TierTable({ offer: o, planPanel, onPlan }) {
     <table className="cal-tiers">
       <thead><tr><th>요금제</th><th>요금</th><th>기기</th><th>MRC</th><th>크레딧</th><th>데이터</th><th>핫스팟</th></tr></thead>
       <tbody>{rows.map((e) => {
-        const off = !e.noCredit && (e.tierState === "ineligible" || e.tierState === "not_applicable");
+        const off = !e.noCredit && (e.tierState === "ineligible" || e.tierState === "not_applicable")
+          && o.tierLabels?.[["High", "Mid", "Low"].indexOf(e.label)] !== "미확인";
         const d = planDiff(e.plan);
         const val = (v, digits) => off ? "—" : money(v, digits, cur);
         return <tr key={e.label} className={off ? "off" : ""}>
@@ -696,6 +697,60 @@ function TierTable({ offer: o, planPanel, onPlan }) {
       {!o.isPlain && hi.creditTotal != null && lo.creditTotal != null
         && <> · 크레딧 <b>{signed(hi.creditTotal - lo.creditTotal, 0)}</b></>}</p>}
     {rows.some((e) => e.noCredit) && <p>크레딧은 {planGate(o)} · 나머지는 할인 없이 출고가를 {o.termMonths}개월로 나눈 금액</p>}
+  </div>;
+}
+
+// Which phone to hand in, and the credit it earns on each plan.
+function tradeDevices(g) {
+  if (g.devicesText) {
+    const text = g.devicesText.replace(/ smartphone/i, "").replace(/ from any year/i, "");
+    if (!/ or higher/i.test(text)) return `모든 ${text}`;
+    return displayModel(text.replace(/ or higher/i, " 이상").replace(/\(excl\. ([^)]+)\)/i, "($1 제외)"));
+  }
+  const devs = g.eligibleDevices || [];
+  if (devs.length <= 3) return devs.map((d) => `${displayModel(d.replace(/^(Samsung|Apple|Google) /, ""))} 등`).join(", ");
+  const fam = (re, label) => {
+    const ns = devs.map((d) => d.match(re)?.[1]).filter(Boolean).map(Number);
+    if (!ns.length) return null;
+    const lo = Math.min(...ns), hi = Math.max(...ns);
+    return `${label}${lo === hi ? lo : `${lo}~${hi}`}`;
+  };
+  const bits = [fam(/iphone (\d+)/i, "iPhone "), fam(/galaxy s ?(\d+)/i, "S"),
+    fam(/galaxy z (?:fold|flip) ?(\d+)/i, "Z"), fam(/pixel (\d+)/i, "Pixel ")].filter(Boolean);
+  return `${bits.length ? `${bits.join(", ")} 등 ` : ""}${devs.length}종`;
+}
+function TradeTable({ offer: o }) {
+  const ti = o.record?.tradeIn;
+  const rows = ti?.required ? ti.generationTiers || [] : [];
+  if (!rows.length) return null;
+  const cur = o.currency || "USD";
+  const plans = o.record.planTiers || [];
+  const status = o.record.legacy?.tierStatus || {};
+  const cell = (g, i) => {
+    const v = g.amountsByPlanTier?.[i];
+    if (v == null) {
+      const st = status[(plans[i]?.label || "").toLowerCase()];
+      // Verizon splits an upgrade offer into one entity per plan: "ineligible"
+      // there only means this entity, the lower plan's amount is just not public.
+      const upgradeOnly = (o.record.lineActions || []).join() === "UPG" && o.record.carrier === "Verizon";
+      return st === "not_applicable" || (st === "ineligible" && !upgradeOnly) ? "—" : "미확인";
+    }
+    // Shared promotions list the largest model's credit; this model's is the cap.
+    const caps = [o.tierCredits?.[i], o.credit].filter((n) => n != null);
+    return money(Math.min(v, ...caps), 0, cur);
+  };
+  return <div className="cal-tier-box cal-trade-box">
+    <table className="cal-tiers cal-trade">
+      <thead><tr><th>반납폰별 크레딧</th>{plans.map((p) => <th key={p.label}>{p.label}</th>)}</tr></thead>
+      <tbody>{rows.map((g, n) => {
+        const devices = tradeDevices(g);
+        const value = g.tivMin != null ? `감정가 $${g.tivMin}${g.tivMax ? `~${g.tivMax}` : " 이상"}` : null;
+        return <tr key={n}>
+          <td>{g.devicesText ? <>{devices} <i>상태 무관</i><small>또는 {value}</small></> : value || devices}</td>
+          {plans.map((p, i) => <td key={p.label}>{cell(g, i)}</td>)}
+        </tr>;
+      })}</tbody>
+    </table>
   </div>;
 }
 
@@ -778,39 +833,10 @@ export function explainOffer(o, country) {
 
     const ti = r.tradeIn || {};
     if (ti.required) {
-      // Which models to trade in, not value bands: summarize the
-      // eligible-device list by family/generation; anchor devices
-      // (T-Mobile terms) name the model per credit directly.
-      const summarize = (devs) => {
-        if (!devs?.length) return null;
-        if (devs.length <= 3) return devs.join(", ");
-        const fam = (re, label) => {
-          const ns = devs.map((d) => d.match(re)?.[1]).filter(Boolean).map(Number);
-          return ns.length ? `${label} ${Math.min(...ns)}~${Math.max(...ns)}` : null;
-        };
-        const bits = [fam(/iphone (\d+)/i, "iPhone"), fam(/galaxy s(\d+)/i, "Galaxy S"),
-          fam(/galaxy z (?:fold|flip)(\d+)/i, "Galaxy Z"), fam(/galaxy a(\d+)/i, "Galaxy A"),
-          fam(/pixel (\d+)/i, "Pixel")].filter(Boolean);
-        return `${bits.length ? bits.join(" · ") + " 등 " : ""}총 ${devs.length}종`;
-      };
-      const gens = (ti.generationTiers || [])
-        .map((g) => {
-          const amt = (g.amountsByPlanTier || []).find((v) => v != null);
-          const devs = summarize(g.eligibleDevices);
-          if (!devs) return null;
-          return `${amt != null ? `${money(amt, 0, cur)}: ` : `${g.label}: `}${devs}`;
-        }).filter(Boolean);
-      const anchors = notes.find((n) => /trade-in device amounts/i.test(n));
-      const anchorAmts = anchors && !gens.length
-        ? [...anchors.matchAll(/\$[\d,]+/g)].map((m) => m[0]) : [];
-      add("반납", ["필수", ti.anyCondition ? "상태 무관" : null,
-        gens.length ? gens.join(" / ") : null,
-        // AT&T terms publish no eligible-model list, only appraised
-        // -value bands; say so plainly instead of listing bands.
-        anchorAmts.length
-          ? `대상 모델 목록 약관 비공개 · 감정가 ${anchorAmts[anchorAmts.length - 1]} 이상이면 최대 크레딧 구간`
-          : null,
-      ].filter(Boolean).join(" · "));
+      // Amounts by phone are in the TradeTable above this list.
+      add("반납", ["필수", ti.anyCondition ? "기기 상태 무관 (아래 등급표에 표시된 기종)"
+        : ti.anyCondition === false ? "상태 무관이라는 약관 문구 없음" : "상태 조건 미확인",
+        (ti.generationTiers || []).length ? null : "대상 기종 미확인"].filter(Boolean).join(" · "));
     } else if (ti.required === false) {
       add("반납", "불필요");
     }
@@ -863,6 +889,7 @@ export function explainOffer(o, country) {
     const pc = o.planCondition || "";
     if (/switch|port/i.test(pc)) cond.push("번호이동 필수");
     if (/trade-in/i.test(pc) && !o.requiresBroadband) cond.push("반납 필수");
+    if (/any condition/i.test(pc)) cond.push("반납폰 상태 무관");
     const prepay = pc.match(/prepay for (\d+) months/i);
     if (prepay) cond.push(`요금제 ${prepay[1]}개월 선납`);
     const planName = pc.match(/on (?:a |our )?([A-Z][A-Za-z ]*?(?:Unlimited|Plan)[A-Za-z ]*?)(?: plan)?(?:\.| when| Find|$)/)
@@ -1404,7 +1431,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
         </div>
         <div className="cal-detail-layout">
         <div className="cal-detail-body">
-          {tierCells(selected) ? <TierTable offer={selected} planPanel={planPanel} onPlan={setPlanPanel} />
+          {tierCells(selected) ? <><TierTable offer={selected} planPanel={planPanel} onPlan={setPlanPanel} /><TradeTable offer={selected} /></>
           : <div className="cal-detail-mrc">
             <small>{selected.isBundle ? `번들 기기 할인 (폰 MRC 아님)` : selected.isByod ? "BYOD 요금 (기기값 없음)" : country === "CA" ? "MRC (요금제 하한 + 기기 월액, CAD)" : selected.isSimple ? `MRC (Simplicity ${money(selected.simplePrice)} + 기기)` : selected.isCommon ? "혜택 금액" : selected.category === "참고" ? "실구매가 (출고가 − 반납)" : selected.upfront != null && selected.mrcHigh == null ? "기기값 (요금제 별도)" : "MRC"}</small>
             <strong>{selected.isBundle ? `${selected.benefitModel || "번들 기기"} 최대 ${selected.credit != null ? money(selected.credit, 0, selected.currency) : "미확인"}`
