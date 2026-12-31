@@ -490,6 +490,10 @@ def parse_bby(page_html, query):
         if re.search(r"(Samsung|Apple) - (Galaxy|iPhone)",
                      text[m.start() + 10:m.end()]):
             continue
+        # A card that never loaded has no price of its own: the next amount in
+        # the text is another product's ($1,599.99 on a $2,099.99 Fold Ultra).
+        if text[m.start():m.end()].count("Loading...") > 2:
+            continue
         price = _money(m.group(3))
         comp = _money(m.group(4))
         if price is None or price < 50:

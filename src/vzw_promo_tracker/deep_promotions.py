@@ -857,8 +857,8 @@ def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
             unknown = [u for u in unknown
                        if not u.startswith("planTiers.")]
             unknown.append("planTiers(not_applicable-wearable-accessory)")
-        end_date = None
-        match = _DATE_RE.search(str(promo.get("rawText") or "")
+        end_date = promo.get("statedEndDate")
+        match = None if end_date else _DATE_RE.search(str(promo.get("rawText") or "")
                                 + " " + str(promo.get("detailText") or ""))
         if match:
             end_date = f"{match.group(3)}-{int(match.group(1)):02d}-{int(match.group(2)):02d}"
@@ -1474,6 +1474,13 @@ def enrich_verizon(records: list[dict], session=None) -> dict:
     return stats
 
 
+def _device_map_key(rec: dict, marketing: str, flow: str) -> str:
+    """The campaign's amounts are capped per phone, so the credit is part of
+    the key: sharing one map per campaign gave the Fold the FE's $700 or not,
+    depending on which model was read first."""
+    return f"{marketing}:{flow}:{rec.get('headlineCredit')}"
+
+
 def _older_upg_sibling(group, rec, device_map, session, vp, cache):
     """(older_device_map, amount) from a complementary UPG T/I entity."""
     for other in group:
@@ -1482,7 +1489,7 @@ def _older_upg_sibling(group, rec, device_map, session, vp, cache):
             continue
         legacy = other.get("legacy") or {}
         marketing = str((legacy.get("campaignIds") or [""])[0])
-        key = f"{marketing}:EUP"
+        key = _device_map_key(other, marketing, "EUP")
         if key not in cache:
             cache[key] = vp.tradein_device_map(
                 session, marketing_id=marketing,
@@ -1542,7 +1549,7 @@ def _enrich_model(group, session, vp, stats, device_map_cache) -> None:
         if rec["category"] == "T/I":
             marketing = str((legacy.get("campaignIds") or [""])[0])
             flow = "EUP" if rec["lineActions"] == ["UPG"] else "NSE"
-            cache_key = f"{marketing}:{flow}"
+            cache_key = _device_map_key(rec, marketing, flow)
             if cache_key not in device_map_cache:
                 device_map_cache[cache_key] = vp.tradein_device_map(
                     session, marketing_id=marketing,

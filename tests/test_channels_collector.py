@@ -185,6 +185,11 @@ class ChannelsCollectorTest(unittest.TestCase):
         self.assertEqual(ultra["channelGroup"], "NR")
         self.assertIn("iPhone 18 Pro Max 256GB", by_model)
 
+    def test_bby_unloaded_card_does_not_take_the_next_price(self):
+        page = ("<p>Samsung - Galaxy Z Fold8 Ultra 256GB (Unlocked) - Violet Shadow "
+                + "Loading... " * 13 + "$1,599.99</p>")
+        self.assertEqual(ch.parse_bby(page, "q"), [])
+
     def test_preserve_previous_on_empty_fresh(self):
         previous = {
             "observedDate": "2026-12-29",

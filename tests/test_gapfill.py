@@ -51,6 +51,16 @@ class VerizonProspectTest(unittest.TestCase):
         self.assertEqual(tiers[1]["amountsByPlanTier"], [600.0, 600.0, 420.0])
         self.assertEqual(tiers[1]["eligibleDevices"], ["Phone Old"])
 
+    def test_older_high_amount_comes_from_the_device_map(self):
+        tiers = vp.generation_tiers({"New": 1200.0, "Old": 600.0}, None,
+                                    {1: 510.0, 2: 510.0, 3: 420.0})
+        self.assertEqual(tiers[1]["amountsByPlanTier"], [600.0, 510.0, 420.0])
+
+    def test_device_map_is_not_shared_between_differently_capped_phones(self):
+        from vzw_promo_tracker.deep_promotions import _device_map_key
+        self.assertNotEqual(_device_map_key({"headlineCredit": 700}, "1", "EUP"),
+                            _device_map_key({"headlineCredit": 1020}, "1", "EUP"))
+
     def test_byod_offer_parsed_from_fine_print(self):
         session = FakeSession({"byod_html":
                                "Bring your own phone $30/month per line after "

@@ -738,6 +738,26 @@ def capture_brand_evidence(offers: list[dict], output_dir: Path) -> None:
         browser.close()
 
 
+DEALS_URL = "https://www.att.com/deals/cell-phone-deals/"
+_DEAL_RE = re.compile(
+    r"Get (?:the )?new ((?:Samsung |Google )?(?:iPhone|Galaxy|Pixel) [\w+ ]{1,24}?)"
+    r" for (?:(?!Shop now).){0,260}?Ends (\d{1,2})/(\d{1,2})/(\d{2,4})", re.S)
+
+
+def parse_deal_end_dates(text: str) -> dict[tuple[str, bool], str]:
+    """{(model, is_trade_in): ISO end date} stated on the AT&T deals page.
+
+    The brand grid shows no dates. Only the model named in the deal gets the
+    date; other phones are never assumed to share it."""
+    ends = {}
+    for m in _DEAL_RE.finditer(re.sub(r"\s+", " ", text)):
+        model = re.sub(r"^(Samsung|Google) ", "", m.group(1)).strip().lower()
+        year = int(m.group(4)) % 100 + 2000
+        trade = "trade-in" in m.group(0).lower() and "no trade-in" not in m.group(0).lower()
+        ends[(model, trade)] = f"{year}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    return ends
+
+
 def collect_att(output_path: Path, evidence_dir: Path,
                 fetcher: AttFetcher | None = None) -> dict:
     fetcher = fetcher or AttFetcher()
@@ -847,7 +867,14 @@ def collect_att(output_path: Path, evidence_dir: Path,
             fetcher.get_text, datetime.now(timezone.utc).date().isoformat())
     except Exception as exc:  # ETC leg isolated from grid collection
         print(f"AT&T ETC collection failed: {exc}")
+    ends = parse_deal_end_dates(clean(re.sub(
+        r"(?is)<(script|style)\b.*?</\1>|<[^>]+>", " ", fetcher.get_text(DEALS_URL) or "")))
+    print(f"AT&T stated end dates: {ends}")
     today = datetime.now(timezone.utc).date().isoformat()
+    for offer in offers:
+        end = ends.get((clean(str(offer.get("model") or "")).lower(), bool(offer.get("tradeIn"))))
+        if end and end >= today:
+            offer["statedEndDate"] = end
     fresh = [o for o in offers if o.get("observed") == today]
     # A preserved snapshot keeps its own date: stamping today on
     # 403-preserved records would present stale offers as current and

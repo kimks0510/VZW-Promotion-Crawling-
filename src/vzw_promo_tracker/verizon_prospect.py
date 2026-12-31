@@ -160,8 +160,9 @@ def generation_tiers(device_map: dict[str, float],
         devices = sorted(n for n, a in device_map.items() if a == amount)
         if idx == 0 and ladder:
             by_plan = [ladder.get(t, {}).get("credit") for t in (1, 2, 3)]
-        elif older_by_tier:
-            by_plan = [older_by_tier.get(t) for t in (1, 2, 3)]
+        elif older_by_tier and idx == 1:
+            # The map states the High amount; SEO entities only add Mid/Low.
+            by_plan = [amount, older_by_tier.get(2), older_by_tier.get(3)]
         else:
             by_plan = [amount, None, None]
         tiers.append({
