@@ -354,8 +354,9 @@ export function caOffers(canada) {
   for (const carrier of CA_CARRIERS) {
     const section = canada?.[carrier.toLowerCase()];
     for (const c of section?.cards || []) {
+      if (c.condition === "Preowned") continue; // never priced as the new phone
       const rp = c.returnProgram || {};
-      const keepMonthly = (c.keepProgram || c.ownProgram)?.monthly ?? c.keepMonthly ?? c.monthly ?? null;
+      const keepMonthly = c.keepProgram?.monthly ?? c.keepMonthly ?? null;
       const brand = brandOfModel(c.model);
       const row = (category, monthly, line, extra) => push({
         id: `ca-${carrier}-${c.model}-${c.memory || ""}-${category}`, carrier, brand,
@@ -368,13 +369,14 @@ export function caOffers(canada) {
         evidenceText: c.evidenceText || null, card: c, ...extra,
       });
       // The two ways to buy are separate rows: RV returns the phone at the
-      // end of the term, EIP pays it off. A price the carrier does not
-      // publish gets no row.
+      // end of the term, EIP pays it off. A phone sold as RV always shows
+      // both, so a price that could not be read stays visible as 미확인.
       if (rp.monthly != null) row("RV", rp.monthly, rp.name || "반납형", {
         credit: c.saveAndReturnCredit ?? rp.credit ?? c.credit ?? null, buyout: rp.buyout ?? null,
         termMonths: rp.termMonths || 24, saveOverTerm: c.saveOverTerm ?? null });
-      if (keepMonthly != null || rp.monthly == null) row("EIP", keepMonthly, "일반 할부",
-        { saveOverTerm: rp.monthly == null ? c.saveOverTerm ?? null : null });
+      row("EIP", keepMonthly, "일반 할부",
+        { saveOverTerm: rp.monthly == null ? c.saveOverTerm ?? null : null,
+          derived: !!c.keepProgram?.derived });
     }
   }
   for (const [key, entry] of Object.entries(canada?.manufacturers || {})) {
@@ -500,6 +502,9 @@ function amountText(o) {
   }
   if (o.isPlain) return `기기 월 ${money(o.monthly, 2, o.currency)} · 할인 없음`;
   // Canada return-type / channel cards state monthly + buyout, not tiers.
+  if (o.card) return [`월 ${o.monthly == null ? "미확인" : money(o.monthly, 1, o.currency)}`,
+    o.buyout != null ? `반납 안 하면 ${money(o.buyout, 0, o.currency)}` : null,
+    o.mrcHigh != null ? `요금제 포함 ${money(o.mrcHigh, 1, o.currency)}+` : null].filter(Boolean).join(" · ");
   const bits = [];
   if (o.mrcHigh != null) bits.push(`MRC ${money(o.mrcHigh, 2, o.currency)}${o.under ? " 미만" : ""}`);
   if (o.upfront != null) bits.push(`기기값 ${deviceText(o.upfront, o.currency)}`);
@@ -526,7 +531,7 @@ function BarText({ offer: o, width }) {
   if (!cells) {
     const text = amountText(o);
     if (width >= text.length * 7.5 + 16) return line(text);
-    return short(o.netPrice ?? o.mrcSimple ?? o.mrcHigh ?? o.upfront ?? o.monthly ?? o.credit);
+    return short(o.card ? o.monthly : o.netPrice ?? o.mrcSimple ?? o.mrcHigh ?? o.upfront ?? o.monthly ?? o.credit);
   }
   if (width < BAR_MRC_W) {
     return short(cells.find((c) => c.mrc != null)?.mrc);
@@ -868,6 +873,8 @@ export function explainOffer(o, country) {
       : "기기 월액 미확인");
     if (isRv) add("반납", `종료 시 반납, 계속 쓰려면 ${o.buyout != null ? money(o.buyout, 2, cur) : "미확인 금액"} 추가 납부`);
     else add("반납", "없음 (할부 완납 후 본인 소유)");
+    if (!isRv && o.derived) add("계산", `RV 월 ${money(c.returnProgram.monthly, 2, cur)} + 반납 면제금 ${money(c.returnProgram.buyout, 2, cur)} ÷ ${o.termMonths}개월`);
+    if (!isRv && o.monthly == null) add("주의", "통신사 목록에 반납형 월액만 있어 일반 할부 월액은 미확인");
     if (c.upfrontSavings > 0)
       add("할인", `upfront savings ${money(c.upfrontSavings, 0, cur)}`);
     if (o.retail != null) add("출고가", money(o.retail, 2, cur));
@@ -1360,7 +1367,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
           <div className="cal-gantt-head cal-rowline">
             <div className="cal-left cal-colheads">
               {!compact && colHead("act", "Acct")}{colHead("vendor", "Vendor")}{colHead("seg", "Seg")}{colHead("model", "Model")}
-              {!compact && colHead("cat", "Category")}{colHead("cond", "Condition")}
+              {!compact && colHead("cat", "Category")}{colHead("cond", country === "CA" ? "월 납부금" : "Condition")}
             </div>
             {weeks.map(({ t, days }) => <div key={t} className={`cal-week ${t <= today && today < t + days * DAY ? "current" : ""}`}
               style={{ width: days * dayW }}>W{isoWeek(t)}<small>{fmtDate(t).slice(5)}</small></div>)}
@@ -1390,7 +1397,9 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
                 <span className={`cal-seg seg-${row.brand}`} style={{ width: colW.seg }}>{row.seg.label}</span>
                 <span className="cal-model" style={{ width: colW.model }}><b>{displayModel(row.model)}</b>{row.retail != null && <small>{money(row.retail, 0, row.offers[0]?.currency || "USD")}</small>}</span>
                 {!compact && <span style={{ width: colW.cat }}>{row.categoryLabel || categoryLabel(row.category)}</span>}
-                <span className="cal-cond" style={{ width: colW.cond }}>{row.condition}</span>
+                <span className="cal-cond" style={{ width: colW.cond }} title={row.condition}>{country === "CA" && row.offers[0].card
+                  ? <b className="cal-pay">{[...new Set(row.offers.map((o) => o.monthly == null ? "미확인" : money(o.monthly, 1, o.currency)))].join(" / ")}</b>
+                  : row.condition}</span>
               </div>
               <div className="cal-timeline" style={{ width: totalDays * dayW, "--week-w": `${7 * dayW}px`, "--mon": `${(weeks[0].days % 7) * dayW}px` }}>
                 {row.offers.flatMap((o) => {
@@ -1436,17 +1445,19 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
         <div className="cal-detail-body">
           {tierCells(selected) ? <><TierTable offer={selected} planPanel={planPanel} onPlan={setPlanPanel} /><TradeTable offer={selected} /></>
           : <div className="cal-detail-mrc">
-            <small>{selected.isBundle ? `번들 기기 할인 (폰 MRC 아님)` : selected.isByod ? "BYOD 요금 (기기값 없음)" : country === "CA" ? "MRC (요금제 하한 + 기기 월액, CAD)" : selected.isSimple ? `MRC (Simplicity ${money(selected.simplePrice)} + 기기)` : selected.isCommon ? "혜택 금액" : selected.category === "참고" ? "실구매가 (출고가 − 반납)" : selected.upfront != null && selected.mrcHigh == null ? "기기값 (요금제 별도)" : "MRC"}</small>
+            <small>{selected.isBundle ? `번들 기기 할인 (폰 MRC 아님)` : selected.isByod ? "BYOD 요금 (기기값 없음)" : selected.card ? "월 납부금 (기기, CAD)" : selected.isSimple ? `MRC (Simplicity ${money(selected.simplePrice)} + 기기)` : selected.isCommon ? "혜택 금액" : selected.category === "참고" ? "실구매가 (출고가 − 반납)" : selected.upfront != null && selected.mrcHigh == null ? "기기값 (요금제 별도)" : "MRC"}</small>
             <strong>{selected.isBundle ? `${selected.benefitModel || "번들 기기"} 최대 ${selected.credit != null ? money(selected.credit, 0, selected.currency) : "미확인"}`
               : selected.isByod ? `${selected.monthly != null ? `${money(selected.monthly, 0, selected.currency)}/mo` : "미확인"}`
               : selected.isSimple ? `${money(selected.mrcSimple, 2)}/mo`
               : selected.isCommon ? amountText(selected)
+              : selected.card ? (selected.monthly != null ? `${money(selected.monthly, 2, selected.currency)}/mo` : "미확인")
               : selected.mrcHigh != null ? `${money(selected.mrcHigh, 2, selected.currency)}/mo${selected.under ? " 미만" : ""}`
               : selected.netPrice != null ? money(selected.netPrice, 2, selected.currency)
               : selected.upfront != null ? money(selected.upfront, 2, selected.currency)
               : selected.monthly != null ? `기기 ${money(selected.monthly, 2, selected.currency)}/mo` : "미확인"}</strong>
             <span>{selected.isBundle ? "폰 개통 시 번들 기기 동시구매 · 반납 불필요" : selected.isByod ? "내 기기 그대로 · 번호이동 + Simplicity · 반납/구매 없음" : ""}{!selected.isBundle && !selected.isByod && selected.upfront != null ? `${selected.planMonthly != null ? `${selected.planName} ${money(selected.planMonthly, 1)} + ` : ""}기기값 ${money(selected.upfront, 2, selected.currency)} (1회)` : ""}{selected.upfront != null && selected.credit != null && !selected.isBundle ? " · " : ""}{!selected.isBundle && !selected.isByod && selected.credit != null ? `크레딧 ${money(selected.credit, 0, selected.currency)}` : !selected.isBundle && !selected.isByod && selected.saveOverTerm != null ? `24개월 절감 ${money(selected.saveOverTerm, 2, selected.currency)}` : selected.upfront != null || selected.isBundle || selected.isByod ? "" : selected.planMonthly != null ? `${selected.planName} ${money(selected.planMonthly, 1)} + 기기값 (크레딧 총액은 비공개)` : "크레딧 해당 없음"}
-              {!selected.isByod && selected.monthly != null ? ` · 기기 ${money(selected.monthly, 2, selected.currency)}/mo` : ""}
+              {selected.card && selected.mrcHigh != null ? ` · 요금제 포함 ${money(selected.mrcHigh, 2, selected.currency)}+/mo` : ""}
+              {!selected.isByod && !selected.card && selected.monthly != null ? ` · 기기 ${money(selected.monthly, 2, selected.currency)}/mo` : ""}
               {selected.buyout != null ? ` · buyout ${money(selected.buyout, 2, selected.currency)}` : ""}
               {selected.planFrom != null ? ` · 요금제 ${money(selected.planFrom, 0, selected.currency)}+/mo` : ""}
               {selected.retail != null ? ` · 출고가 ${money(selected.retail, 2, selected.currency)}` : ""}
