@@ -10,6 +10,7 @@
     "currency": "CAD",
     "carrier": "Bell",
     "model": "iPhone 17",
+    "condition": "New",
     "retail": 1335.96,
     "saveOverTerm": 1216.2,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -22,13 +23,20 @@
      "buyout": 816.0
     },
     "keepMonthly": null,
-    "planMonthlyFrom": 90.0
+    "planMonthlyFrom": 90.0,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 38.99,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
     "currency": "CAD",
     "carrier": "Bell",
     "model": "iPhone 17 Pro Max",
+    "condition": "New",
     "retail": 2107.08,
     "saveOverTerm": 1295.28,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -41,13 +49,20 @@
      "buyout": 960.0
     },
     "keepMonthly": null,
-    "planMonthlyFrom": 90.0
+    "planMonthlyFrom": 90.0,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 73.83,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
     "currency": "CAD",
     "carrier": "Bell",
     "model": "iPhone 18 Pro Max",
+    "condition": "New",
     "retail": 1953.72,
     "saveOverTerm": 1054.92,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -60,13 +75,20 @@
      "buyout": 1054.92
     },
     "keepMonthly": null,
-    "planMonthlyFrom": 90.0
+    "planMonthlyFrom": 90.0,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 81.42,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
     "currency": "CAD",
     "carrier": "Bell",
     "model": "iPhone 18 Pro",
+    "condition": "New",
     "retail": 1799.28,
     "saveOverTerm": 990.0,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -79,13 +101,20 @@
      "buyout": 990.0
     },
     "keepMonthly": null,
-    "planMonthlyFrom": 90.0
+    "planMonthlyFrom": 90.0,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 74.97,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
     "currency": "CAD",
     "carrier": "Bell",
     "model": "iPhone 16",
+    "condition": "New",
     "retail": 1181.52,
     "saveOverTerm": 1061.52,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -98,13 +127,20 @@
      "buyout": 720.0
     },
     "keepMonthly": null,
-    "planMonthlyFrom": 90.0
+    "planMonthlyFrom": 90.0,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 35.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
     "currency": "CAD",
     "carrier": "Bell",
     "model": "iPhone Duo",
+    "condition": "New",
     "retail": 3084.48,
     "saveOverTerm": 1233.79,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -117,13 +153,20 @@
      "buyout": 1233.79
     },
     "keepMonthly": null,
-    "planMonthlyFrom": 90.0
+    "planMonthlyFrom": 90.0,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 128.53,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
     "currency": "CAD",
     "carrier": "Bell",
     "model": "Samsung Galaxy S26",
+    "condition": "New",
     "retail": 1695.0,
     "saveOverTerm": 1671.0,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -136,13 +179,20 @@
      "buyout": 456.0
     },
     "keepMonthly": null,
-    "planMonthlyFrom": 90.0
+    "planMonthlyFrom": 90.0,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 20.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
     "currency": "CAD",
     "carrier": "Bell",
     "model": "Samsung Galaxy S26 FE",
+    "condition": "New",
     "retail": 1270.0,
     "saveOverTerm": 1246.0,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -155,13 +205,20 @@
      "buyout": 336.0
     },
     "keepMonthly": null,
-    "planMonthlyFrom": 90.0
+    "planMonthlyFrom": 90.0,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 15.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
     "currency": "CAD",
     "carrier": "Bell",
     "model": "Samsung Galaxy S26 Ultra",
+    "condition": "New",
     "retail": 2480.0,
     "saveOverTerm": 1880.2,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -174,13 +231,20 @@
      "buyout": 960.0
     },
     "keepMonthly": null,
-    "planMonthlyFrom": 90.0
+    "planMonthlyFrom": 90.0,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 65.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
     "currency": "CAD",
     "carrier": "Bell",
     "model": "Samsung Galaxy Z Flip8",
+    "condition": "New",
     "retail": 1875.0,
     "saveOverTerm": 1522.92,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -193,13 +257,20 @@
      "buyout": 847.92
     },
     "keepMonthly": null,
-    "planMonthlyFrom": 90.0
+    "planMonthlyFrom": 90.0,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 50.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
     "currency": "CAD",
     "carrier": "Bell",
     "model": "Samsung Galaxy Z Fold8",
+    "condition": "New",
     "retail": 2905.0,
     "saveOverTerm": 1837.0,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -212,13 +283,20 @@
      "buyout": 1332.0
     },
     "keepMonthly": null,
-    "planMonthlyFrom": 90.0
+    "planMonthlyFrom": 90.0,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 100.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
     "currency": "CAD",
     "carrier": "Bell",
     "model": "Samsung Galaxy Z Fold8 Ultra",
+    "condition": "New",
     "retail": 3265.0,
     "saveOverTerm": 1718.92,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -231,13 +309,20 @@
      "buyout": 1153.92
     },
     "keepMonthly": null,
-    "planMonthlyFrom": 90.0
+    "planMonthlyFrom": 90.0,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 112.5,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
     "currency": "CAD",
     "carrier": "Bell",
     "model": "Samsung Galaxy S26+",
+    "condition": "New",
     "retail": 2370.0,
     "saveOverTerm": 1682.64,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -250,13 +335,20 @@
      "buyout": 792.72
     },
     "keepMonthly": null,
-    "planMonthlyFrom": 90.0
+    "planMonthlyFrom": 90.0,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 61.67,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
     "currency": "CAD",
     "carrier": "Bell",
     "model": "Samsung XCover7 Pro",
+    "condition": "New",
     "retail": 940.0,
     "saveOverTerm": 140.8,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -271,6 +363,7 @@
     "currency": "CAD",
     "carrier": "Bell",
     "model": "Samsung Galaxy A57 5G",
+    "condition": "New",
     "retail": 915.0,
     "saveOverTerm": 675.0,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -285,6 +378,7 @@
     "currency": "CAD",
     "carrier": "Bell",
     "model": "Samsung Galaxy A17 5G",
+    "condition": "New",
     "retail": 445.0,
     "saveOverTerm": 157.24,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -299,6 +393,7 @@
     "currency": "CAD",
     "carrier": "Bell",
     "model": "Samsung Galaxy S24",
+    "condition": "Preowned",
     "retail": 581.35,
     "saveOverTerm": 461.35,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -313,6 +408,7 @@
     "currency": "CAD",
     "carrier": "Bell",
     "model": "Samsung Galaxy S24 Ultra",
+    "condition": "Preowned",
     "retail": 1055.6,
     "saveOverTerm": 695.6,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -327,6 +423,7 @@
     "currency": "CAD",
     "carrier": "Bell",
     "model": "Google Pixel 11 Pro",
+    "condition": "New",
     "retail": 1755.0,
     "saveOverTerm": 1731.0,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -339,13 +436,20 @@
      "buyout": 336.0
     },
     "keepMonthly": null,
-    "planMonthlyFrom": 90.0
+    "planMonthlyFrom": 90.0,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 15.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
     "currency": "CAD",
     "carrier": "Bell",
     "model": "Google Pixel 11",
+    "condition": "New",
     "retail": 1465.0,
     "saveOverTerm": 1441.0,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -358,13 +462,20 @@
      "buyout": 0.0
     },
     "keepMonthly": null,
-    "planMonthlyFrom": 90.0
+    "planMonthlyFrom": 90.0,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 1.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
     "currency": "CAD",
     "carrier": "Bell",
     "model": "Google Pixel 11 Pro XL",
+    "condition": "New",
     "retail": 2105.0,
     "saveOverTerm": 2081.0,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -377,13 +488,20 @@
      "buyout": 576.0
     },
     "keepMonthly": null,
-    "planMonthlyFrom": 90.0
+    "planMonthlyFrom": 90.0,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 25.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
     "currency": "CAD",
     "carrier": "Bell",
     "model": "Google Pixel 10a",
+    "condition": "New",
     "retail": 945.0,
     "saveOverTerm": 849.96,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -398,6 +516,7 @@
     "currency": "CAD",
     "carrier": "Bell",
     "model": "iPhone 17e",
+    "condition": "New",
     "retail": 1027.08,
     "saveOverTerm": null,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -412,6 +531,7 @@
     "currency": "CAD",
     "carrier": "Bell",
     "model": "iPhone 15",
+    "condition": "New",
     "retail": 1027.08,
     "saveOverTerm": null,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -425,7 +545,23 @@
     "country": "CA",
     "currency": "CAD",
     "carrier": "Bell",
+    "model": "iPhone 16",
+    "condition": "Preowned",
+    "retail": 868.37,
+    "saveOverTerm": 628.37,
+    "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
+    "evidenceText": "iPhone 16 $ 0 down $ 10 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$36.19 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information iPhone 16 Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$36.19 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-original-title=\"\" title=\"\"> Our",
+    "downPayment": 0.0,
+    "returnProgram": null,
+    "keepMonthly": 10.0,
+    "planMonthlyFrom": 90.0
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
     "model": "iPhone 16 Pro",
+    "condition": "Preowned",
     "retail": 989.6,
     "saveOverTerm": 629.6,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -440,6 +576,7 @@
     "currency": "CAD",
     "carrier": "Bell",
     "model": "iPhone 16 Pro Max",
+    "condition": "Preowned",
     "retail": 1074.55,
     "saveOverTerm": 594.55,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -454,6 +591,7 @@
     "currency": "CAD",
     "carrier": "Bell",
     "model": "iPhone 16 Plus",
+    "condition": "Preowned",
     "retail": 868.37,
     "saveOverTerm": 580.37,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -467,7 +605,34 @@
     "country": "CA",
     "currency": "CAD",
     "carrier": "Bell",
+    "model": "iPhone 17",
+    "condition": "Preowned",
+    "retail": 1135.57,
+    "saveOverTerm": 434.5,
+    "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
+    "evidenceText": "iPhone 17 $ 0 down $ 29 .22 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan with Flex Option Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month Taxes extra and are based on our device full price after discount, before Flex Option amount is applied, financed over 24 months. At the end of the 2-year term, pay $285.81 (0% APR) or return your phone in good working condition. \"> Tooltip - Additional information iPhone 17 Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month Taxes extra and are based on our device full price a",
+    "downPayment": 0.0,
+    "returnProgram": {
+     "name": "Flex Option",
+     "monthly": 29.22,
+     "termMonths": 24,
+     "buyout": 285.81
+    },
+    "keepMonthly": null,
+    "planMonthlyFrom": 90.0,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 41.13,
+     "termMonths": 24,
+     "derived": true
+    }
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
     "model": "iPhone 17 Pro",
+    "condition": "Preowned",
     "retail": 1349.46,
     "saveOverTerm": 545.15,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -480,13 +645,20 @@
      "buyout": 545.15
     },
     "keepMonthly": null,
-    "planMonthlyFrom": 90.0
+    "planMonthlyFrom": 90.0,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 56.23,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
     "currency": "CAD",
     "carrier": "Bell",
     "model": "iPhone Air",
+    "condition": "Preowned",
     "retail": 1398.11,
     "saveOverTerm": 431.15,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -499,6 +671,27 @@
      "buyout": 300.0
     },
     "keepMonthly": null,
+    "planMonthlyFrom": 90.0,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 52.79,
+     "termMonths": 24,
+     "derived": true
+    }
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Bell",
+    "model": "iPhone 15",
+    "condition": "Preowned",
+    "retail": 734.78,
+    "saveOverTerm": 542.78,
+    "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
+    "evidenceText": "iPhone 15 $ 0 down $ 8 24 monthly payments Taxes extra. Requires an eligible 2-year rate plan Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$30.62 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \"> Tooltip - Additional information iPhone 15 Requires an eligible 2-year rate plan starting at $90.00/mo. $90.00 per month *$30.62 monthly price before discount Taxes on the financed amount are payable with your monthly device payments. \" aria-label=\"Full details on pricing\" data-original-title=\"\" title=\"\"> Our ",
+    "downPayment": 0.0,
+    "returnProgram": null,
+    "keepMonthly": 8.0,
     "planMonthlyFrom": 90.0
    },
    {
@@ -506,6 +699,7 @@
     "currency": "CAD",
     "carrier": "Bell",
     "model": "iPhone 15 Pro Max",
+    "condition": "Preowned",
     "retail": 791.53,
     "saveOverTerm": 431.53,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -520,6 +714,7 @@
     "currency": "CAD",
     "carrier": "Bell",
     "model": "iPhone 15 Pro",
+    "condition": "Preowned",
     "retail": 809.68,
     "saveOverTerm": 449.68,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -534,6 +729,7 @@
     "currency": "CAD",
     "carrier": "Bell",
     "model": "Google Pixel 9",
+    "condition": "Preowned",
     "retail": 564.03,
     "saveOverTerm": 396.03,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -548,6 +744,7 @@
     "currency": "CAD",
     "carrier": "Bell",
     "model": "Google Pixel 9 Pro",
+    "condition": "Preowned",
     "retail": 675.68,
     "saveOverTerm": 387.68,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -562,6 +759,7 @@
     "currency": "CAD",
     "carrier": "Bell",
     "model": "Google Pixel 9 Pro XL",
+    "condition": "Preowned",
     "retail": 810.43,
     "saveOverTerm": 402.43,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -576,6 +774,7 @@
     "currency": "CAD",
     "carrier": "Bell",
     "model": "ahlo 2",
+    "condition": "New",
     "retail": 335.0,
     "saveOverTerm": 311.0,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -590,6 +789,7 @@
     "currency": "CAD",
     "carrier": "Bell",
     "model": "ahlo 1",
+    "condition": "New",
     "retail": 270.0,
     "saveOverTerm": 246.0,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -604,6 +804,7 @@
     "currency": "CAD",
     "carrier": "Bell",
     "model": "Nubia Cymbal 2",
+    "condition": "New",
     "retail": 110.0,
     "saveOverTerm": 14.0,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -618,6 +819,7 @@
     "currency": "CAD",
     "carrier": "Bell",
     "model": "motorola edge - 2026",
+    "condition": "New",
     "retail": 1055.0,
     "saveOverTerm": 695.0,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -632,6 +834,7 @@
     "currency": "CAD",
     "carrier": "Bell",
     "model": "moto g 2026",
+    "condition": "New",
     "retail": 375.0,
     "saveOverTerm": 135.0,
     "sourceUrl": "https://www.bell.ca/Accessibility_services/Mobile_handsets",
@@ -656,6 +859,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "iPhone 17 Pro Max",
+    "condition": "New",
+    "detailUrl": "/mobility/phones/iphone-17-pro-max?INTCMP=tcom_mob_phones_card_iPhone-17-Pro-Max&sku=NAIP17PM256OR",
     "retail": 1799.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -679,6 +884,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "iPhone 17",
+    "condition": "New",
+    "detailUrl": "/mobility/phones/iphone-17?INTCMP=tcom_mob_phones_card_iPhone-17&sku=NAIP17256BK",
     "retail": 1335.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -702,6 +909,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "Galaxy S26 FE",
+    "condition": "New",
+    "detailUrl": "/mobility/phones/samsung-galaxy-s26-fe?INTCMP=tcom_mob_phones_card_Galaxy-S26-FE&sku=NSSGS26FE128BK",
     "retail": 1230.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -725,6 +934,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "Pixel 11",
+    "condition": "New",
+    "detailUrl": "/mobility/phones/google-pixel-11?INTCMP=tcom_mob_phones_card_Pixel-11&sku=NGGPXL11256BK",
     "retail": 1465.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -748,6 +959,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "iPhone 18 Pro",
+    "condition": "New",
+    "detailUrl": "/mobility/phones/iphone-18-pro?INTCMP=tcom_mob_phones_card_iPhone-18-Pro&sku=NAIP18P256BE",
     "retail": 1799.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -771,6 +984,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "Galaxy S26",
+    "condition": "New",
+    "detailUrl": "/mobility/phones/samsung-galaxy-s26?INTCMP=tcom_mob_phones_card_Galaxy-S26&sku=NSSGS26256BK",
     "retail": 1695.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -794,6 +1009,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "Galaxy S26 Ultra",
+    "condition": "New",
+    "detailUrl": "/mobility/phones/samsung-galaxy-s26-ultra?INTCMP=tcom_mob_phones_card_Galaxy-S26-Ultra&sku=NSSGS26U256BK",
     "retail": 2480.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -817,6 +1034,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "Pixel 11 Pro",
+    "condition": "New",
+    "detailUrl": "/mobility/phones/google-pixel-11-pro?INTCMP=tcom_mob_phones_card_Pixel-11-Pro&sku=NGGPXL11P256BK",
     "retail": 1755.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -840,6 +1059,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "Pixel 11 Pro Fold",
+    "condition": "New",
+    "detailUrl": "/mobility/phones/google-pixel-11-pro-fold?INTCMP=tcom_mob_phones_card_Pixel-11-Pro-Fold&sku=NGGP11PF256BK",
     "retail": 2925.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -863,6 +1084,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "Pixel 11 Pro XL",
+    "condition": "New",
+    "detailUrl": "/mobility/phones/google-pixel-11-pro-xl?INTCMP=tcom_mob_phones_card_Pixel-11-Pro-XL&sku=NGGP11PXL256BK",
     "retail": 2105.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -886,6 +1109,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "iPhone 18 Pro Max",
+    "condition": "New",
+    "detailUrl": "/mobility/phones/iphone-18-pro-max?INTCMP=tcom_mob_phones_card_iPhone-18-Pro-Max&sku=NAIP18PM256PU",
     "retail": 1953.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -909,6 +1134,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "Galaxy Z Fold8",
+    "condition": "New",
+    "detailUrl": "/mobility/phones/samsung-galaxy-z-fold8?INTCMP=tcom_mob_phones_card_Galaxy-Z-Fold8&sku=NSSFOLD8256BK",
     "retail": 2900.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -932,6 +1159,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "Galaxy Z Fold8 Ultra",
+    "condition": "New",
+    "detailUrl": "/mobility/phones/samsung-galaxy-z-fold8-ultra?INTCMP=tcom_mob_phones_card_Galaxy-Z-Fold8-Ultra&sku=NSSFOLD8U256PU",
     "retail": 3265.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -955,6 +1184,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "Galaxy Z Flip8",
+    "condition": "New",
+    "detailUrl": "/mobility/phones/samsung-galaxy-z-flip8?INTCMP=tcom_mob_phones_card_Galaxy-Z-Flip8&sku=NSSFLIP8256BK",
     "retail": 1875.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -978,6 +1209,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "iPhone 17 Pro",
+    "condition": "New",
+    "detailUrl": "/mobility/phones/iphone-17-pro?INTCMP=tcom_mob_phones_card_iPhone-17-Pro&sku=NAIP17P256OR",
     "retail": 1644.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -1001,6 +1234,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "iPhone 17e",
+    "condition": "New",
+    "detailUrl": "/mobility/phones/iphone-17e?INTCMP=tcom_mob_phones_card_iPhone-17e&sku=NAIP17E256BK",
     "retail": 1027.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -1024,20 +1259,22 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "iPhone 16",
-    "retail": 899.0,
+    "condition": "New",
+    "detailUrl": "/mobility/phones/iphone-16?INTCMP=tcom_mob_phones_card_iPhone-16&sku=NLAIP16128BK",
+    "retail": 1181.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": null,
+     "monthly": 38.79,
      "termMonths": 24,
      "buyout": null
     },
-    "keepMonthly": 37.46,
+    "keepMonthly": null,
     "keepProgram": {
      "name": "Easy Payment",
-     "monthly": 37.46,
+     "monthly": null,
      "termMonths": 24
     },
-    "upfrontSavings": -0.04,
+    "upfrontSavings": 250.0,
     "promoDiscount": null,
     "planCondition": null,
     "flags": []
@@ -1047,6 +1284,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "Pixel 10 Pro Fold",
+    "condition": "New",
+    "detailUrl": "/mobility/phones/google-pixel-10-pro-fold?INTCMP=tcom_mob_phones_card_Pixel-10-Pro-Fold&sku=NGGP10PF512GY",
     "retail": 3005.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -1070,6 +1309,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "Galaxy Z Flip7",
+    "condition": "New",
+    "detailUrl": "/mobility/phones/samsung-galaxy-z-flip7?INTCMP=tcom_mob_phones_card_Galaxy-Z-Flip7&sku=NLSSFLIP7256BK",
     "retail": 1770.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -1093,6 +1334,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "Galaxy S25+",
+    "condition": "New",
+    "detailUrl": "/mobility/phones/samsung-galaxy-s25-plus?INTCMP=tcom_mob_phones_card_Galaxy-S25%2B&sku=NSSGS25P256SL",
     "retail": 1740.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -1116,6 +1359,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "Pixel 9",
+    "condition": "New",
+    "detailUrl": "/mobility/phones/google-pixel-9?INTCMP=tcom_mob_phones_card_Pixel-9&sku=NLGGPXL9128BK",
     "retail": 1285.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -1139,6 +1384,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "Galaxy S24",
+    "condition": "Preowned",
+    "detailUrl": "/mobility/certified-pre-owned/galaxy-s24?INTCMP=tcom_mob_phones_card_Galaxy-S24&sku=PRECLSSGS24128BK",
     "retail": 459.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -1162,6 +1409,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "Galaxy S24 Ultra",
+    "condition": "Preowned",
+    "detailUrl": "/mobility/certified-pre-owned/galaxy-24-ultra?INTCMP=tcom_mob_phones_card_Galaxy-S24-Ultra&sku=PRECLSSGS24U256BK",
     "retail": 649.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -1185,6 +1434,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "iPhone 15",
+    "condition": "Preowned",
+    "detailUrl": "/mobility/certified-pre-owned/iphone-15?INTCMP=tcom_mob_phones_card_iPhone-15&sku=PRECLAIP15128GR",
     "retail": 609.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -1207,7 +1458,34 @@
     "country": "CA",
     "currency": "CAD",
     "carrier": "Telus",
+    "model": "iPhone 16",
+    "condition": "Preowned",
+    "detailUrl": "/mobility/certified-pre-owned/iphone-16?INTCMP=tcom_mob_phones_card_iPhone-16&sku=PRECLAIP16128BK",
+    "retail": 899.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": null,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": 37.46,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": 37.46,
+     "termMonths": 24
+    },
+    "upfrontSavings": -0.04,
+    "promoDiscount": null,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
     "model": "iPhone 16 Pro",
+    "condition": "Preowned",
+    "detailUrl": "/mobility/certified-pre-owned/iphone-16-pro?INTCMP=tcom_mob_phones_card_iPhone-16-Pro&sku=PRECLAIP16P128BK",
     "retail": 1029.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -1231,6 +1509,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "iPhone 15 Plus",
+    "condition": "Preowned",
+    "detailUrl": "/mobility/certified-pre-owned/iphone-15-plus?INTCMP=tcom_mob_phones_card_iPhone-15-Plus&sku=PRECLAIP15PL128BK",
     "retail": 609.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -1254,6 +1534,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "iPhone 15 Pro Max",
+    "condition": "Preowned",
+    "detailUrl": "/mobility/configure?INTCMP=tcom_mob_phones_card_iPhone-15-Pro-Max&sku=PRECLAIP15PM256BL&product=iphone-15-pro-max-cpo&linktype=ge-meganav",
     "retail": 1009.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -1277,6 +1559,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "iPhone 15 Pro",
+    "condition": "Preowned",
+    "detailUrl": "/mobility/certified-pre-owned/iphone-15-pro?INTCMP=tcom_mob_phones_card_iPhone-15-Pro&sku=PREBLAIP15P128BK",
     "retail": 849.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -1300,6 +1584,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "Galaxy S23",
+    "condition": "Preowned",
+    "detailUrl": "/mobility/certified-pre-owned/galaxy-s23?INTCMP=tcom_mob_phones_card_Galaxy-S23&sku=PREBLSSGS23128BK",
     "retail": 339.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -1323,6 +1609,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "iPhone 16 Pro Max",
+    "condition": "Preowned",
+    "detailUrl": "/mobility/certified-pre-owned/iphone-16-pro-max?INTCMP=tcom_mob_phones_card_iPhone-16-Pro-Max&sku=PRECLAIP16PM256BK",
     "retail": 1229.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -1346,6 +1634,8 @@
     "currency": "CAD",
     "carrier": "Telus",
     "model": "iPhone 16 Plus",
+    "condition": "Preowned",
+    "detailUrl": "/mobility/certified-pre-owned/iphone-16-plus?INTCMP=tcom_mob_phones_card_iPhone-16-Plus&sku=PRECLAIP16PL128BK",
     "retail": 899.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -1360,6 +1650,31 @@
      "termMonths": 24
     },
     "upfrontSavings": 443.0,
+    "promoDiscount": null,
+    "planCondition": null,
+    "flags": []
+   },
+   {
+    "country": "CA",
+    "currency": "CAD",
+    "carrier": "Telus",
+    "model": "iPhone 16 Plus",
+    "condition": "New",
+    "detailUrl": "/mobility/configure?INTCMP=tcom_mob_phones_card_iPhone-16-Plus&sku=NLAIP16PL256PU&product=iphone-16-plus&linktype=ge-meganav",
+    "retail": 1335.0,
+    "returnProgram": {
+     "name": "Bring-It-Back",
+     "monthly": 37.29,
+     "termMonths": 24,
+     "buyout": null
+    },
+    "keepMonthly": null,
+    "keepProgram": {
+     "name": "Easy Payment",
+     "monthly": null,
+     "termMonths": 24
+    },
+    "upfrontSavings": 440.0,
     "promoDiscount": null,
     "planCondition": null,
     "flags": []
@@ -1381,6 +1696,10 @@
     "variants",
     "wrappedRibbon"
    ],
+   "conditions": [
+    "NEW",
+    "PREOWNED"
+   ],
    "variantKeys": [
     "colour",
     "image",
@@ -1397,7 +1716,100 @@
     "financing.upfrontAfterDiscounts": 0.0,
     "promotionalDiscount.amount": 1439.0
    },
-   "schema": "initialState.products.all"
+   "schema": "initialState.products.all",
+   "robotsStatus": 200,
+   "detail": {
+    "iPhone 17 Pro Max": {
+     "url": "https://www.telus.com/mobility/phones/iphone-17-pro-max?INTCMP=tcom_mob_phones_card_iPhone-17-Pro-Max&sku=NAIP17PM256OR",
+     "status": 200,
+     "buyout": null,
+     "bytes": 612388,
+     "leaves": {},
+     "snippets": [
+      "repair of the products offered for sale. When combining TELUS Easy Payment® and Bring-It-Backᵀᴹ terms. Device purchased on the Bring-it-Back program must be returned in good working condition or you will be responsible for the difference between the Bri"
+     ]
+    },
+    "iPhone 17": {
+     "url": "https://www.telus.com/mobility/phones/iphone-17?INTCMP=tcom_mob_phones_card_iPhone-17&sku=NAIP17256BK",
+     "status": 200,
+     "buyout": null,
+     "bytes": 649717,
+     "leaves": {},
+     "snippets": [
+      "repair of the products offered for sale. When combining TELUS Easy Payment® and Bring-It-Backᵀᴹ terms. Device purchased on the Bring-it-Back program must be returned in good working condition or you will be responsible for the difference between the Bri"
+     ]
+    },
+    "Galaxy S26 FE": {
+     "url": "https://www.telus.com/mobility/phones/samsung-galaxy-s26-fe?INTCMP=tcom_mob_phones_card_Galaxy-S26-FE&sku=NSSGS26FE128BK",
+     "status": 200,
+     "buyout": null
+    },
+    "Pixel 11": {
+     "url": "https://www.telus.com/mobility/phones/google-pixel-11?INTCMP=tcom_mob_phones_card_Pixel-11&sku=NGGPXL11256BK",
+     "status": 200,
+     "buyout": null
+    },
+    "iPhone 18 Pro": {
+     "url": "https://www.telus.com/mobility/phones/iphone-18-pro?INTCMP=tcom_mob_phones_card_iPhone-18-Pro&sku=NAIP18P256BE",
+     "status": 200,
+     "buyout": null
+    },
+    "Galaxy S26": {
+     "url": "https://www.telus.com/mobility/phones/samsung-galaxy-s26?INTCMP=tcom_mob_phones_card_Galaxy-S26&sku=NSSGS26256BK",
+     "status": 200,
+     "buyout": null
+    },
+    "Galaxy S26 Ultra": {
+     "url": "https://www.telus.com/mobility/phones/samsung-galaxy-s26-ultra?INTCMP=tcom_mob_phones_card_Galaxy-S26-Ultra&sku=NSSGS26U256BK",
+     "status": 200,
+     "buyout": null
+    },
+    "Pixel 11 Pro": {
+     "url": "https://www.telus.com/mobility/phones/google-pixel-11-pro?INTCMP=tcom_mob_phones_card_Pixel-11-Pro&sku=NGGPXL11P256BK",
+     "status": 200,
+     "buyout": null
+    },
+    "Pixel 11 Pro Fold": {
+     "url": "https://www.telus.com/mobility/phones/google-pixel-11-pro-fold?INTCMP=tcom_mob_phones_card_Pixel-11-Pro-Fold&sku=NGGP11PF256BK",
+     "status": 200,
+     "buyout": null
+    },
+    "Pixel 11 Pro XL": {
+     "url": "https://www.telus.com/mobility/phones/google-pixel-11-pro-xl?INTCMP=tcom_mob_phones_card_Pixel-11-Pro-XL&sku=NGGP11PXL256BK",
+     "status": 200,
+     "buyout": null
+    },
+    "iPhone 18 Pro Max": {
+     "url": "https://www.telus.com/mobility/phones/iphone-18-pro-max?INTCMP=tcom_mob_phones_card_iPhone-18-Pro-Max&sku=NAIP18PM256PU",
+     "status": 200,
+     "buyout": null
+    },
+    "Galaxy Z Fold8": {
+     "url": "https://www.telus.com/mobility/phones/samsung-galaxy-z-fold8?INTCMP=tcom_mob_phones_card_Galaxy-Z-Fold8&sku=NSSFOLD8256BK",
+     "status": 200,
+     "buyout": null
+    },
+    "Galaxy Z Fold8 Ultra": {
+     "url": "https://www.telus.com/mobility/phones/samsung-galaxy-z-fold8-ultra?INTCMP=tcom_mob_phones_card_Galaxy-Z-Fold8-Ultra&sku=NSSFOLD8U256PU",
+     "status": 200,
+     "buyout": null
+    },
+    "Galaxy Z Flip8": {
+     "url": "https://www.telus.com/mobility/phones/samsung-galaxy-z-flip8?INTCMP=tcom_mob_phones_card_Galaxy-Z-Flip8&sku=NSSFLIP8256BK",
+     "status": 200,
+     "buyout": null
+    },
+    "iPhone 17 Pro": {
+     "url": "https://www.telus.com/mobility/phones/iphone-17-pro?INTCMP=tcom_mob_phones_card_iPhone-17-Pro&sku=NAIP17P256OR",
+     "status": 200,
+     "buyout": null
+    },
+    "iPhone 16": {
+     "url": "https://www.telus.com/mobility/phones/iphone-16?INTCMP=tcom_mob_phones_card_iPhone-16&sku=NLAIP16128BK",
+     "status": 200,
+     "buyout": null
+    }
+   }
   },
   "source": {
    "type": "public_page",
@@ -1417,6 +1829,7 @@
     "province": "ON",
     "model": "iPhone 17",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Apple",
     "retail": 1335.84,
     "returnProgram": {
@@ -1433,7 +1846,13 @@
     "financingAmount": 519.84,
     "tierCode": "RFIN3HIGH",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 38.99,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -1442,6 +1861,7 @@
     "province": "ON",
     "model": "iPhone 18 Pro",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Apple",
     "retail": 1799.28,
     "returnProgram": {
@@ -1458,7 +1878,13 @@
     "financingAmount": 806.28,
     "tierCode": "RFIN3HIGH",
     "priceTier": "UPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 74.97,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -1467,6 +1893,7 @@
     "province": "ON",
     "model": "Google Pixel 11",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Google",
     "retail": 1462.32,
     "returnProgram": {
@@ -1483,7 +1910,13 @@
     "financingAmount": 982.32,
     "tierCode": "EDGEFIN2TAB",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 20.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -1492,6 +1925,7 @@
     "province": "ON",
     "model": "Google Pixel 11 Pro",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Google",
     "retail": 1754.88,
     "returnProgram": {
@@ -1508,7 +1942,13 @@
     "financingAmount": 1394.88,
     "tierCode": "RFIN3HIGH",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 15.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -1517,6 +1957,7 @@
     "province": "ON",
     "model": "Samsung Galaxy S26 FE",
     "memory": "128GB",
+    "condition": "New",
     "manufacturer": "Samsung",
     "retail": 1228.32,
     "returnProgram": {
@@ -1533,7 +1974,13 @@
     "financingAmount": 868.32,
     "tierCode": "EDGEFIN2TAB",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 15.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -1542,6 +1989,7 @@
     "province": "ON",
     "model": "Samsung Galaxy S26",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Samsung",
     "retail": 1511.28,
     "returnProgram": {
@@ -1558,7 +2006,13 @@
     "financingAmount": 1031.28,
     "tierCode": "RFIN3HIGH",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 20.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -1567,6 +2021,7 @@
     "province": "ON",
     "model": "Samsung Galaxy S26 Ultra",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Samsung",
     "retail": 2297.04,
     "returnProgram": {
@@ -1583,7 +2038,13 @@
     "financingAmount": 1457.04,
     "tierCode": "RFIN3HIGH",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 40.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -1592,6 +2053,7 @@
     "province": "ON",
     "model": "Google Pixel 11 Pro XL",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Google",
     "retail": 2106.0,
     "returnProgram": {
@@ -1608,7 +2070,13 @@
     "financingAmount": 1506.0,
     "tierCode": "RFIN3_ULTI",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 25.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -1617,6 +2085,7 @@
     "province": "ON",
     "model": "iPhone Air",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Apple",
     "retail": 1644.72,
     "returnProgram": {
@@ -1633,7 +2102,13 @@
     "financingAmount": 1188.72,
     "tierCode": "RFIN3_ULTI",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 24.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -1642,6 +2117,7 @@
     "province": "ON",
     "model": "iPhone 18 Pro Max",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Apple",
     "retail": 1953.6,
     "returnProgram": {
@@ -1658,7 +2134,13 @@
     "financingAmount": 898.6,
     "tierCode": "RFIN3_ULTI",
     "priceTier": "UPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 81.41,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -1667,6 +2149,7 @@
     "province": "ON",
     "model": "Apple iPhone 18 Pro & Accessories",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Apple",
     "retail": 2279.28,
     "returnProgram": {
@@ -1683,7 +2166,13 @@
     "financingAmount": 1286.28,
     "tierCode": "RFIN3_ULTI",
     "priceTier": "UPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 94.97,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -1692,6 +2181,7 @@
     "province": "ON",
     "model": "Apple iPhone 18 Pro Max & Accessories",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Apple",
     "retail": 2433.6,
     "returnProgram": {
@@ -1708,7 +2198,13 @@
     "financingAmount": 1378.6,
     "tierCode": "RFIN3HIGH",
     "priceTier": "UPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 101.41,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -1717,6 +2213,7 @@
     "province": "ON",
     "model": "iPhone 17 Pro Max & AirPods Pro (3rd Gen)",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Apple",
     "retail": 2199.0,
     "returnProgram": {
@@ -1733,7 +2230,13 @@
     "financingAmount": 1384.0,
     "tierCode": "RFIN3HIGH",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 65.63,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -1742,6 +2245,7 @@
     "province": "ON",
     "model": "Samsung Galaxy Z Flip8",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Samsung",
     "retail": 1873.92,
     "returnProgram": {
@@ -1758,7 +2262,13 @@
     "financingAmount": 1033.92,
     "tierCode": "RFIN3HIGH",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 50.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -1767,6 +2277,7 @@
     "province": "ON",
     "model": "Samsung Galaxy Z Fold8",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Samsung",
     "retail": 2901.36,
     "returnProgram": {
@@ -1783,7 +2294,13 @@
     "financingAmount": 1581.36,
     "tierCode": "RFIN3HIGH",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 100.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -1792,6 +2309,7 @@
     "province": "ON",
     "model": "Apple Watch SE 3",
     "memory": "40mm",
+    "condition": "New",
     "manufacturer": "Apple",
     "retail": 422.94,
     "returnProgram": null,
@@ -1811,6 +2329,7 @@
     "province": "ON",
     "model": "Samsung Galaxy S26 Ultra & Accessories",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Samsung",
     "retail": 2687.04,
     "returnProgram": {
@@ -1827,7 +2346,13 @@
     "financingAmount": 1847.04,
     "tierCode": "RFIN3HIGH",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 56.25,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -1836,6 +2361,7 @@
     "province": "ON",
     "model": "Samsung Galaxy S26 & Accessories",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Samsung",
     "retail": 1841.28,
     "returnProgram": {
@@ -1852,7 +2378,13 @@
     "financingAmount": 1361.28,
     "tierCode": "RFIN3HIGH",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 33.75,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -1861,6 +2393,7 @@
     "province": "ON",
     "model": "Samsung Galaxy Watch9",
     "memory": "40mm",
+    "condition": "New",
     "manufacturer": "Samsung",
     "retail": 599.99,
     "returnProgram": null,
@@ -1880,6 +2413,7 @@
     "province": "ON",
     "model": "Google Pixel 11 Pro Fold",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Google",
     "retail": 2924.88,
     "returnProgram": {
@@ -1896,7 +2430,13 @@
     "financingAmount": 2564.88,
     "tierCode": "RFIN3HIGH",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 55.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -1905,6 +2445,7 @@
     "province": "ON",
     "model": "iPhone Duo",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Apple",
     "retail": 3084.48,
     "returnProgram": {
@@ -1921,7 +2462,13 @@
     "financingAmount": 1848.48,
     "tierCode": "RFIN3_ULTI",
     "priceTier": "UPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 128.52,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -1930,6 +2477,7 @@
     "province": "ON",
     "model": "Apple Watch Series 12",
     "memory": "42mm",
+    "condition": "New",
     "manufacturer": "Apple",
     "retail": 719.52,
     "returnProgram": null,
@@ -1949,6 +2497,7 @@
     "province": "ON",
     "model": "Apple Watch Ultra 4",
     "memory": "49mm",
+    "condition": "New",
     "manufacturer": "Apple",
     "retail": 1106.64,
     "returnProgram": null,
@@ -1968,6 +2517,7 @@
     "province": "ON",
     "model": "Samsung Galaxy Z Fold8 & Accessories",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Samsung",
     "retail": 3215.28,
     "returnProgram": {
@@ -1984,7 +2534,13 @@
     "financingAmount": 1895.28,
     "tierCode": "RFIN3HIGH",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 113.08,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -1993,6 +2549,7 @@
     "province": "ON",
     "model": "Apple iPhone 17 & Beats Solo 4",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Apple",
     "retail": 1614.84,
     "returnProgram": {
@@ -2009,7 +2566,13 @@
     "financingAmount": 798.84,
     "tierCode": "RFIN3_ULTI",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 50.62,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -2018,6 +2581,7 @@
     "province": "ON",
     "model": "iPhone 16",
     "memory": "128GB",
+    "condition": "New",
     "manufacturer": "Apple",
     "retail": 1181.52,
     "returnProgram": {
@@ -2034,7 +2598,13 @@
     "financingAmount": 461.52,
     "tierCode": "RFIN3HIGH",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 35.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -2043,6 +2613,7 @@
     "province": "ON",
     "model": "Samsung Galaxy Z Fold8 Ultra",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Samsung",
     "retail": 3264.24,
     "returnProgram": {
@@ -2059,7 +2630,13 @@
     "financingAmount": 2124.24,
     "tierCode": "RFIN3HIGH",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 112.5,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -2068,6 +2645,7 @@
     "province": "ON",
     "model": "motorola razr fold",
     "memory": "512GB",
+    "condition": "New",
     "manufacturer": "Motorola",
     "retail": 2895.12,
     "returnProgram": {
@@ -2084,7 +2662,13 @@
     "financingAmount": 2415.12,
     "tierCode": "EDGEFIN2TAB",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 89.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -2093,6 +2677,7 @@
     "province": "ON",
     "model": "Samsung Galaxy S26",
     "memory": "256GB",
+    "condition": "Preowned",
     "manufacturer": "Samsung",
     "retail": 1435.68,
     "returnProgram": null,
@@ -2112,6 +2697,7 @@
     "province": "ON",
     "model": "Samsung Galaxy S26 Ultra",
     "memory": "256GB",
+    "condition": "Preowned",
     "manufacturer": "Samsung",
     "retail": 2182.08,
     "returnProgram": null,
@@ -2131,6 +2717,7 @@
     "province": "ON",
     "model": "Samsung Galaxy S24",
     "memory": "128GB",
+    "condition": "Preowned",
     "manufacturer": "Samsung",
     "retail": 1044.99,
     "returnProgram": null,
@@ -2150,6 +2737,7 @@
     "province": "ON",
     "model": "iPhone 15 Pro",
     "memory": "128GB",
+    "condition": "Preowned",
     "manufacturer": "Apple",
     "retail": 1237.0,
     "returnProgram": null,
@@ -2169,6 +2757,7 @@
     "province": "ON",
     "model": "iPhone 17",
     "memory": "256GB",
+    "condition": "Preowned",
     "manufacturer": "Apple",
     "retail": 1102.95,
     "returnProgram": {
@@ -2185,7 +2774,13 @@
     "financingAmount": 742.95,
     "tierCode": "RFIN3_ULTI",
     "priceTier": "TIEREDHARDWAREUPFRONTEDGE",
-    "planCondition": null
+    "planCondition": null,
+    "keepProgram": {
+     "name": "EIP",
+     "monthly": 30.0,
+     "termMonths": 24,
+     "derived": true
+    }
    },
    {
     "country": "CA",
@@ -2194,6 +2789,7 @@
     "province": "ON",
     "model": "Samsung Galaxy S24 Ultra",
     "memory": "256GB",
+    "condition": "Preowned",
     "manufacturer": "Samsung",
     "retail": 1709.99,
     "returnProgram": null,
@@ -2213,6 +2809,7 @@
     "province": "ON",
     "model": "Samsung Galaxy S25",
     "memory": "128GB",
+    "condition": "Preowned",
     "manufacturer": "Samsung",
     "retail": 1115.06,
     "returnProgram": null,
@@ -2232,6 +2829,7 @@
     "province": "ON",
     "model": "iPhone 17e",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Apple",
     "retail": 1026.96,
     "returnProgram": null,
@@ -2251,6 +2849,7 @@
     "province": "ON",
     "model": "Google Pixel Watch 5",
     "memory": "41mm",
+    "condition": "New",
     "manufacturer": "Google",
     "retail": 679.99,
     "returnProgram": null,
@@ -2270,6 +2869,7 @@
     "province": "ON",
     "model": "Google Pixel Watch 4 45mm",
     "memory": "45mm",
+    "condition": "New",
     "manufacturer": "Google",
     "retail": 679.99,
     "returnProgram": null,
@@ -2289,6 +2889,7 @@
     "province": "ON",
     "model": "moto g - 2026",
     "memory": "128GB",
+    "condition": "New",
     "manufacturer": "Motorola",
     "retail": 469.7,
     "returnProgram": null,
@@ -2308,6 +2909,7 @@
     "province": "ON",
     "model": "motorola edge - 2026",
     "memory": "128GB",
+    "condition": "New",
     "manufacturer": "motorola",
     "retail": 1054.3,
     "returnProgram": null,
@@ -2327,6 +2929,7 @@
     "province": "ON",
     "model": "Motorola moto g play - 2024",
     "memory": "64GB",
+    "condition": "New",
     "manufacturer": "Motorola",
     "retail": 205.0,
     "returnProgram": null,
@@ -2346,6 +2949,7 @@
     "province": "ON",
     "model": "motorola razr 2025",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Motorola",
     "retail": 1131.0,
     "returnProgram": null,
@@ -2365,6 +2969,7 @@
     "province": "ON",
     "model": "motorola razr+ 2024",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Motorola",
     "retail": 1560.0,
     "returnProgram": null,
@@ -2384,6 +2989,7 @@
     "province": "ON",
     "model": "Samsung Galaxy Watch Ultra2",
     "memory": "47mm",
+    "condition": "New",
     "manufacturer": "Samsung",
     "retail": 949.99,
     "returnProgram": null,
@@ -2403,6 +3009,7 @@
     "province": "ON",
     "model": "Sonim XP Pro",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Sonim",
     "retail": 850.0,
     "returnProgram": null,
@@ -2422,6 +3029,7 @@
     "province": "ON",
     "model": "TCL K70 NXTPAPER",
     "memory": "128GB",
+    "condition": "New",
     "manufacturer": "TCL",
     "retail": 351.0,
     "returnProgram": null,
@@ -2441,6 +3049,7 @@
     "province": "ON",
     "model": "Nubia Cymbal 2",
     "memory": "8GB",
+    "condition": "New",
     "manufacturer": "Nubia",
     "retail": 80.0,
     "returnProgram": null,
@@ -2460,6 +3069,7 @@
     "province": "ON",
     "model": "TCL K12",
     "memory": "64GB",
+    "condition": "New",
     "manufacturer": "TCL",
     "retail": 145.6,
     "returnProgram": null,
@@ -2479,6 +3089,7 @@
     "province": "ON",
     "model": "TCL Flip",
     "memory": "8GB",
+    "condition": "New",
     "manufacturer": "TCL",
     "retail": 111.0,
     "returnProgram": null,
@@ -2498,6 +3109,7 @@
     "province": "ON",
     "model": "iPhone 15 Pro Max",
     "memory": "256GB",
+    "condition": "Preowned",
     "manufacturer": "Apple",
     "retail": 1523.0,
     "returnProgram": null,
@@ -2517,6 +3129,7 @@
     "province": "ON",
     "model": "iPhone 17 Pro Max",
     "memory": "256GB",
+    "condition": "Preowned",
     "manufacturer": "Apple",
     "retail": 1666.0,
     "returnProgram": null,
@@ -2536,6 +3149,7 @@
     "province": "ON",
     "model": "iPhone 17 Pro",
     "memory": "256GB",
+    "condition": "Preowned",
     "manufacturer": "Apple",
     "retail": 1523.0,
     "returnProgram": null,
@@ -2555,6 +3169,7 @@
     "province": "ON",
     "model": "iPhone 15",
     "memory": "128GB",
+    "condition": "Preowned",
     "manufacturer": "Apple",
     "retail": 809.0,
     "returnProgram": null,
@@ -2574,6 +3189,7 @@
     "province": "ON",
     "model": "Google Pixel 10",
     "memory": "128GB",
+    "condition": "Preowned",
     "manufacturer": "Google",
     "retail": 990.0,
     "returnProgram": null,
@@ -2593,6 +3209,7 @@
     "province": "ON",
     "model": "iPhone 15 Plus",
     "memory": "128GB",
+    "condition": "Preowned",
     "manufacturer": "Apple",
     "retail": 1094.0,
     "returnProgram": null,
@@ -2612,6 +3229,7 @@
     "province": "ON",
     "model": "iPhone Air",
     "memory": "256GB",
+    "condition": "Preowned",
     "manufacturer": "Apple",
     "retail": 1380.0,
     "returnProgram": null,
@@ -2631,6 +3249,7 @@
     "province": "ON",
     "model": "Google Pixel 9",
     "memory": "128GB",
+    "condition": "Preowned",
     "manufacturer": "Google",
     "retail": 990.0,
     "returnProgram": null,
@@ -2650,6 +3269,7 @@
     "province": "ON",
     "model": "iPhone 16",
     "memory": "128GB",
+    "condition": "Preowned",
     "manufacturer": "Apple",
     "retail": 951.0,
     "returnProgram": null,
@@ -2669,6 +3289,7 @@
     "province": "ON",
     "model": "iPhone 16 Plus",
     "memory": "128GB",
+    "condition": "Preowned",
     "manufacturer": "Apple",
     "retail": 1094.0,
     "returnProgram": null,
@@ -2688,6 +3309,7 @@
     "province": "ON",
     "model": "iPhone 16 Pro Max",
     "memory": "256GB",
+    "condition": "Preowned",
     "manufacturer": "Apple",
     "retail": 1523.0,
     "returnProgram": null,
@@ -2707,6 +3329,7 @@
     "province": "ON",
     "model": "Samsung Galaxy S24 FE",
     "memory": "128GB",
+    "condition": "Preowned",
     "manufacturer": "Samsung",
     "retail": 854.99,
     "returnProgram": null,
@@ -2726,6 +3349,7 @@
     "province": "ON",
     "model": "Samsung Galaxy S24+",
     "memory": "256GB",
+    "condition": "Preowned",
     "manufacturer": "Samsung",
     "retail": 1329.99,
     "returnProgram": null,
@@ -2745,6 +3369,7 @@
     "province": "ON",
     "model": "iPad A16",
     "memory": "128GB",
+    "condition": "New",
     "manufacturer": "Apple",
     "retail": 848.88,
     "returnProgram": null,
@@ -2764,6 +3389,7 @@
     "province": "ON",
     "model": "iPad Air 11-in. (M4)",
     "memory": "128GB",
+    "condition": "New",
     "manufacturer": "Apple",
     "retail": 1198.8,
     "returnProgram": null,
@@ -2783,6 +3409,7 @@
     "province": "ON",
     "model": "iPad Air 13-in. (M4)",
     "memory": "128GB",
+    "condition": "New",
     "manufacturer": "Apple",
     "retail": 1499.04,
     "returnProgram": null,
@@ -2802,6 +3429,7 @@
     "province": "ON",
     "model": "iPad Pro 11-in. (M5)",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Apple",
     "retail": 1979.52,
     "returnProgram": null,
@@ -2821,6 +3449,7 @@
     "province": "ON",
     "model": "iPad Pro 13-in. (M5)",
     "memory": "256GB",
+    "condition": "New",
     "manufacturer": "Apple",
     "retail": 2379.12,
     "returnProgram": null,
@@ -2840,6 +3469,7 @@
     "province": "ON",
     "model": "Samsung Galaxy S25 Ultra",
     "memory": "256GB",
+    "condition": "Preowned",
     "manufacturer": "Samsung",
     "retail": 1784.66,
     "returnProgram": null,
@@ -2859,6 +3489,7 @@
     "province": "ON",
     "model": "Samsung Galaxy S25 Edge",
     "memory": "256GB",
+    "condition": "Preowned",
     "manufacturer": "Samsung",
     "retail": 1928.0,
     "returnProgram": null,
@@ -2878,6 +3509,7 @@
     "province": "ON",
     "model": "Samsung Galaxy S25 FE",
     "memory": "128GB",
+    "condition": "Preowned",
     "manufacturer": "Samsung",
     "retail": 855.59,
     "returnProgram": null,
@@ -2897,6 +3529,7 @@
     "province": "ON",
     "model": "iPhone 16e",
     "memory": "128GB",
+    "condition": "Preowned",
     "manufacturer": "Apple",
     "retail": 856.0,
     "returnProgram": null,
@@ -2916,6 +3549,7 @@
     "province": "ON",
     "model": "iPhone 16 Pro",
     "memory": "128GB",
+    "condition": "Preowned",
     "manufacturer": "Apple",
     "retail": 1237.0,
     "returnProgram": null,
@@ -2946,7 +3580,7 @@
    "site": "Telus",
    "url": "https://www.telus.com/en/mobility/devices/category/phones",
    "status": 200,
-   "bytes": 586243,
+   "bytes": 586242,
    "hasNextData": true
   },
   {
@@ -2961,7 +3595,7 @@
    "site": "AppleCA",
    "url": "https://www.apple.com/ca/shop/trade-in",
    "status": 200,
-   "bytes": 350723
+   "bytes": 350725
   }
  ],
  "manufacturers": {
