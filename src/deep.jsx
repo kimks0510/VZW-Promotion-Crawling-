@@ -62,8 +62,10 @@ export function applyPicks(data) {
 }
 export function tierCell(record, tier) {
   const plans = (tier?.planNames || []).join(", ");
-  if (tier?.picksShort) return { text: "미적용", cls: "ineligible",
-    reason: `Pick ${tier.picksShort}개 필요 · ${plans}는 1회선 기준 ${T_MIX_PICKS[tier.label]}개` };
+  // T-Mobile's card states one amount for one Pick count / plan price. Lower
+  // plans can get a smaller credit it does not list, so this is unknown, not none.
+  if (tier?.picksShort) return { text: "미확인", cls: "unknown",
+    reason: `공개 금액은 Pick ${tier.picksShort}개 기준 · ${plans}(1회선 ${T_MIX_PICKS[tier.label]}개) 금액은 공개되지 않음` };
   if (tier && tier.monthly === 0) return { text: "ON US", cls: "free", reason: `${plans} 적용 시 월 기기값 $0 (bill credits 후)` };
   if (tier && tier.credit !== null && tier.credit !== undefined) {
     return { text: money(tier.credit), cls: "paid", reason: `${plans} 적용 지원금 ${money(tier.credit)}${tier.monthly != null ? ` · ${money(tier.monthly, 2)}/mo` : ""}` };
@@ -72,8 +74,8 @@ export function tierCell(record, tier) {
   const notes = (record.eligibilityNotes || []).join(" ");
   if (code === "ineligible-below-threshold") {
     const th = notes.match(/\$(\d+)\+\/mo/)?.[1];
-    return { text: "미적용", cls: "ineligible",
-      reason: `요금제 조건 미충족${th ? `: $${th}+/mo 요금제 필요` : ""} — ${plans}는 기준 미만이며, 감액된 금액은 공개되지 않음` };
+    return { text: "미확인", cls: "unknown",
+      reason: `공개 금액은 ${th ? `$${th}+/mo` : "상위"} 요금제 기준 · ${plans} 금액은 공개되지 않음` };
   }
   if (code === "entity-ineligible-sibling-unknown") {
     const req = (record.eligibilityNotes || []).find((n) => /plan required/i.test(n));

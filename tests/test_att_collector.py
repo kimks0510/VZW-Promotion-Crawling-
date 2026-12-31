@@ -385,6 +385,16 @@ class AttCollectorTests(unittest.TestCase):
 
 
 
+class DealEndDateTest(unittest.TestCase):
+    def test_only_the_deal_that_states_a_date_gets_it(self):
+        ends = att_collector.parse_deal_end_dates(
+            "Get the new Samsung Galaxy Z Fold8 for $0 Learn how to get this offer "
+            "with eligible trade-in. Req. trade-in. Shop now "
+            "Get the new iPhone 18 Pro for $0 Learn how to get this offer with "
+            "iPhone trade-in. Any condition. Ends 1/7/27. Shop now")
+        self.assertEqual(ends, {("iphone 18 pro", True): "2027-01-07"})
+
+
 class CarryDetailTermsTest(unittest.TestCase):
     def test_error_dialog_keeps_last_good_terms(self):
         from vzw_promo_tracker.att_collector import carry_detail_terms

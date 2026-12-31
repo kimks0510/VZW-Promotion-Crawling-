@@ -744,6 +744,7 @@ function TradeTable({ offer: o }) {
     const v = g.amountsByPlanTier?.[i];
     // The plan does not get this offer at all (price floor or too few Picks).
     if (o.tierLabels?.[i] === "미적용") return "—";
+    if (plans[i]?.picksShort) return "미확인";
     if (v == null) {
       // "Not eligible" can mean this entity only; tierLabels already tells a
       // plan without the offer from an amount that is just not public.
