@@ -71,6 +71,18 @@ class OtherStoresTest(unittest.TestCase):
         self.assertIsNone(cm.motorola_price(page % "Temporarily Unavailable"))
 
 
+class SamsungPartnerTest(unittest.TestCase):
+    def test_values_per_old_phone(self):
+        body = ('{"popularDevices":[{"deviceModelName":"Galaxy S25 Ultra",'
+                '"initialTradeInOffer":111},{"deviceModelName":"Galaxy S1",'
+                '"initialTradeInOffer":0}]}')
+        self.assertEqual(cm.parse_partner_values(body), [
+            {"device": "Galaxy S25 Ultra", "condition": "good", "value": 111.0}])
+
+    def test_error_page_gives_nothing(self):
+        self.assertEqual(cm.parse_partner_values("<html>blocked</html>"), [])
+
+
 class TrackingTest(unittest.TestCase):
     def test_samsung_list_and_sale_price_per_storage(self):
         sku = ('"productTitle":"Galaxy X %s (%s)","a":1,"msrpPrice":%s,'
@@ -163,7 +175,7 @@ class CollectTest(unittest.TestCase):
 
         record = cm.collect_samsung("2026-12-30", fetcher=fake_fetch,
                                     sleep=lambda _: None)
-        self.assertEqual(len(calls), len(cm.SAMSUNG_BUY_ROUTES) + 2)  # + list + trade-in
+        self.assertEqual(len(calls), len(cm.SAMSUNG_BUY_ROUTES) + 3)  # + list, trade-in, partner
         self.assertEqual(record["brand"], "Samsung")
         self.assertFalse(record["stale"])
         self.assertEqual(record["tradeIn"]["maxCredit"], 720)

@@ -1,7 +1,7 @@
 {
  "observed": "2026-12-31",
  "source": "https://www.t-mobile.com/cell-phone/<phone>, See promotions",
- "note": "Read by hand from T-Mobile's phone pages (they refuse automated browsers). Keys are Picks: 3 Loaded, 2 More, 1 Standard. null = On Us (full price). iPhone EIP amounts are for a new line with a ported number; T/I amounts are the ones an existing line can use.",
+ "note": "Read by hand from T-Mobile's phone pages (they refuse automated browsers). Keys are Picks: 3 Loaded, 2 More, 1 Standard. null = On Us (full price). iPhone EIP amounts are for a new line with a ported number; T/I amounts are the ones an existing line can use. Where no 2-Pick upgrade offer exists, 2 holds the 1-Pick offer (it covers these phones and existing lines).",
  "offers": {
   "Galaxy S26+": {
    "EIP": {
@@ -105,6 +105,7 @@
    },
    "T/I": {
     "3": 1200,
+    "2": 300,
     "1": 300
    }
   },
@@ -116,6 +117,7 @@
    },
    "T/I": {
     "3": 1200,
+    "2": 300,
     "1": 300
    }
   },
@@ -127,6 +129,7 @@
    },
    "T/I": {
     "3": 1200,
+    "2": 300,
     "1": 300
    }
   },
@@ -138,6 +141,7 @@
    },
    "T/I": {
     "3": 1200,
+    "2": 300,
     "1": 300
    }
   },
@@ -160,6 +164,7 @@
    },
    "T/I": {
     "3": 1200,
+    "2": 300,
     "1": 300
    }
   },

@@ -139,6 +139,11 @@ rendering, and — when `jsonschema` is available — full validation against
   `/us/config/<기종>`의 용량 버튼 가격(`/prices`는 robots.txt 금지라 미사용),
   반납은 공개된 예시 1건뿐이며 나머지는 로그인 필요. 모토로라는 상품 페이지
   meta의 `productprice`(정가)와 `productpromotionprice`(판매가), 품절은 제외.
+- **삼성 옛 기종 반납가 (2026-12-31)**: samsung.com `/us/api/`는 robots 금지라
+  미사용. 삼성 반납 페이지가 연결하는 공식 대행 Likewize의 공개 목록
+  (`popular-devices.json`, robots 전면 허용)에서 12개 기종 현금 반납가를 기록.
+  `/us/consumer/shop/tradeInJson.json`은 허용 경로지만 2026-06-01 이후 갱신이
+  없어 쓰지 않는다.
 - `deep-promotions-status.json`의 `tmobilePlanAmounts.needsReading`에 이름이
   있으면 그 기종은 오퍼가 바뀐 것이니 T-Mobile 기기 페이지를 다시 읽을 것.
 

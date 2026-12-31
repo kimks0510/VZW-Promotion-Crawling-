@@ -67,6 +67,9 @@ SAMSUNG_BUY_ROUTES = {
 SAMSUNG_TRADE_IN_URL = "https://www.samsung.com/us/trade-in/"
 SPACING_SECONDS = 2.0
 APPLE_LIST_URL = "https://www.apple.com/shop/buy-iphone"
+# Samsung's own trade-in page links here for a sale without a new phone. The
+# partner's robots.txt allows everything; samsung.com's /us/api/ does not.
+SAMSUNG_PARTNER_URL = "https://us-samsung-tradein.likewize.com/popular-devices.json"
 SAMSUNG_LIST_URL = "https://www.samsung.com/us/smartphones/all-smartphones/"
 
 
@@ -557,6 +560,18 @@ def parse_samsung_trade_in(trade_html):
     return rows
 
 
+def parse_partner_values(body):
+    """[{device, condition, value}]: the most a phone fetches in good shape."""
+    try:
+        devices = json.loads(body).get("popularDevices") or []
+    except (ValueError, AttributeError):
+        return []
+    return [{"device": d["deviceModelName"], "condition": "good",
+             "value": float(d["initialTradeInOffer"])}
+            for d in devices
+            if d.get("deviceModelName") and d.get("initialTradeInOffer")]
+
+
 def collect_samsung(date, fetcher=fetch, sleep=time.sleep):
     """Returns the Samsung manufacturer record, or None if unusable.
 
@@ -584,6 +599,11 @@ def collect_samsung(date, fetcher=fetch, sleep=time.sleep):
                    "status": status})
     sleep(SPACING_SECONDS)
     standalone = parse_samsung_trade_in(body) if status == 200 and body else []
+    status, body = fetcher(SAMSUNG_PARTNER_URL)
+    values = parse_partner_values(body) if status == 200 else []
+    print(f"Samsung partner values: HTTP {status} devices {len(values)}")
+    routes.append({"route": "partnerValues", "url": SAMSUNG_PARTNER_URL,
+                   "status": status})
     # TIV time series rows: headline credit toward each new model,
     # plus standalone per-old-device values when the page yields them.
     table = [{"device": f"toward {m['model']}",
@@ -601,6 +621,7 @@ def collect_samsung(date, fetcher=fetch, sleep=time.sleep):
         "stale": False,
         "models": models,
         "prices": [{"brand": "Samsung", **p} for m in models for p in m["skuPrices"]],
+        "tradeInValues": [{"brand": "Samsung", **v} for v in values],
         "tradeIn": {"perModelTable": table,
                     "maxCredit": max((r["maxCredit"] for r in table),
                                      default=None)},

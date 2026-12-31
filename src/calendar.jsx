@@ -339,7 +339,7 @@ export function usOffers(deep, catalog, manufacturer, history) {
           id: `mfr-${brand}-${row.model}-${p.first}`, carrier: `${brand}닷컴`, brand,
           model: cleanModel(row.model, brand), category: "참고", store: p,
           sizes: lines.filter((x) => x.first <= p.last && x.last >= p.first),
-          tradeMax: row.credit, tradeDevice: brand === "Google" ? row.tradeDevice : null, tradeValues: brand === "Apple" ? values : [],
+          tradeMax: row.credit, tradeDevice: brand === "Google" ? row.tradeDevice : null, tradeValues: values,
           credit: p.msrp > p.price ? Math.round((p.msrp - p.price) * 100) / 100 : null,
           retail: p.msrp, netPrice: p.price, monthly: null, line: "직판",
           tierCredits: [null, null, null], mrcHigh: null, econ: [],
@@ -782,16 +782,19 @@ function StoreTables({ offer: o }) {
     const diff = line[1] ? line[0].value - line[1].value : 0;
     return <>{money(line[0].value, 0)}{diff ? <small> {diff < 0 ? "▼" : "▲"}{money(Math.abs(diff), 0)} ({line[0].first.slice(5)})</small> : null}</>;
   };
+  const conditions = TRADE_CONDITIONS.filter(([k]) => o.tradeValues.some((v) => v.condition === k));
   const best = (d) => Math.max(...o.tradeValues.filter((v) => v.device === d).map((v) => v.value));
   return <div className="cal-tier-box">
     <table className="cal-tiers"><thead><tr><th>용량</th><th>정가</th><th>판매가</th><th>인하</th></tr></thead>
       <tbody>{[...new Map(o.sizes.map((s) => [s.storage, s])).values()].sort((a, b) => a.msrp - b.msrp).map((s) => <tr key={s.storage}>
         <td>{s.storage || "기본"}</td><td>{s.msrp > s.price ? <s>{money(s.msrp, 2)}</s> : money(s.msrp, 2)}</td>
         <td><b>{money(s.price, 2)}</b>{s.lowest < s.price ? <small> 일부 색상 {money(s.lowest, 2)}</small> : null}</td><td>{s.msrp > s.price ? `−${money(s.msrp - s.price, 0)}` : "없음"}</td></tr>)}</tbody></table>
-    {devices.length > 0 && <><table className="cal-tiers"><thead><tr><th>반납 기기</th>{TRADE_CONDITIONS.map(([k, label]) => <th key={k}>{label}</th>)}</tr></thead>
-      <tbody>{devices.sort((a, b) => best(b) - best(a)).map((d) => <tr key={d}><td>{d.replace("iPhone ", "")}</td>
-        {TRADE_CONDITIONS.map(([k]) => <td key={k}>{at(d, k)}</td>)}</tr>)}</tbody></table>
-      <p>가벼운 손상: 작동·화면·외관은 정상이나 흠집 있음. 작동 불가·외관 파손은 $0(재활용). 13 이전 기종은 정상 값만 수집.</p></>}
+    {devices.length > 0 && <><table className="cal-tiers"><thead><tr><th>반납 기기</th>{conditions.map(([k, label]) => <th key={k}>{o.brand === "Samsung" ? "현금 반납가(최대)" : label}</th>)}</tr></thead>
+      <tbody>{devices.sort((a, b) => best(b) - best(a)).map((d) => <tr key={d}><td>{d.replace(/iPhone |Galaxy /, "")}</td>
+        {conditions.map(([k]) => <td key={k}>{at(d, k)}</td>)}</tr>)}</tbody></table>
+      <p>{o.brand === "Samsung"
+        ? "새 폰 구매 없이 반납만 할 때 금액 (삼성 공식 대행 Likewize). 새 폰을 살 때 받는 크레딧은 이와 별도이며, 기종별 금액은 확인하지 못함."
+        : "가벼운 손상: 작동·화면·외관은 정상이나 흠집 있음. 작동 불가·외관 파손은 $0(재활용). 13 이전 기종은 정상 값만 수집."}</p></>}
   </div>;
 }
 
