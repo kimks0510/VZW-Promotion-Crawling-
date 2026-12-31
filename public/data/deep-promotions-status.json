@@ -198,48 +198,48 @@
   "ok": true,
   "date": "2026-12-31",
   "stale": false,
-  "records": 38,
+  "records": 37,
   "byCategory": {
    "T/I": 13,
-   "EIP": 21,
+   "EIP": 20,
    "ETC": 4
   },
   "byBrand": {
    "Apple": 9,
-   "Samsung": 15,
+   "Samsung": 14,
    "Google": 7,
    "Motorola": 3,
    "AT&T": 4
   },
   "coverage": {
-   "records": 38,
+   "records": 37,
    "planTierDenominator": {
-    "high": 34,
-    "mid": 34,
-    "low": 34
+    "high": 33,
+    "mid": 33,
+    "low": 33
    },
    "planTierStatus": {
     "high": {
-     "filled": 34,
+     "filled": 33,
      "not_applicable": 4
     },
     "mid": {
-     "filled": 34,
+     "filled": 33,
      "not_applicable": 4
     },
     "low": {
-     "filled": 34,
+     "filled": 33,
      "not_applicable": 4
     }
    },
    "planTierCreditFilled": {
-    "high": 34,
-    "mid": 34,
-    "low": 34
+    "high": 33,
+    "mid": 33,
+    "low": 33
    },
    "generationTiersFilled": 13,
-   "lineActionKnown": 35,
-   "portSplitKnown": 35,
+   "lineActionKnown": 34,
+   "portSplitKnown": 34,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 0,
