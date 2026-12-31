@@ -94,6 +94,19 @@ class KeepMonthlyTest(unittest.TestCase):
         page = r'<script>self.f.push("{\"bringItBackAmount\":600,\"bibMonthly\":75}")</script>'
         self.assertEqual(cc.parse_telus_buyout(page)[0], 600)
 
+    def test_price_period_holds_until_the_price_changes(self):
+        def day(date, rv):
+            return {"rogers": {"stale": False, "observedDate": date, "cards": [
+                {"model": "Galaxy S26", "memory": "256GB", "condition": "New",
+                 "keepMonthly": None, "returnProgram": {"monthly": rv}}]}}
+        one = cc.track_prices(None, day("2026-01-01", 5))
+        two = cc.track_prices(one, day("2026-01-02", 5))["rogers"]["cards"][0]
+        self.assertEqual((two["priceSince"], two["lastSeen"]), ("2026-01-01", "2026-01-02"))
+        three = cc.track_prices({"rogers": {"observedDate": "2026-01-02", "cards": [two]}},
+                                day("2026-01-03", 9))["rogers"]["cards"][0]
+        self.assertEqual(three["priceSince"], "2026-01-03")
+        self.assertEqual(three["pastPrices"][0]["to"], "2026-01-02")
+
     def test_telus_detail_stops_when_robots_unreadable(self):
         card = {"model": "Galaxy S26", "condition": "New", "detailUrl": "/x",
                 "upfrontSavings": 900,

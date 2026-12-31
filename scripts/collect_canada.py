@@ -919,6 +919,46 @@ def _preserve(previous, fresh, key, has_data):
     return old
 
 
+def track_prices(previous, dataset):
+    """Carry how long each card's monthly price has held.
+
+    priceSince..lastSeen are days we saw this price, never a stated promo
+    period. A change closes the old price into pastPrices."""
+    def key(card):
+        return (card.get("model"), card.get("memory"), card.get("condition") or "New")
+
+    def price(card):
+        return ((card.get("returnProgram") or {}).get("monthly"), card.get("keepMonthly"))
+
+    for name in ("bell", "telus", "rogers"):
+        section, old = dataset.get(name) or {}, (previous or {}).get(name) or {}
+        if section.get("stale"):
+            continue  # preserved cards keep the dates they had
+        before = {}
+        for card in old.get("cards") or []:
+            before.setdefault(key(card), card)
+        for card in section.get("cards") or []:
+            day = section.get("observedDate")
+            card.update(priceSince=day, lastSeen=day)
+            prev = before.get(key(card))
+            # Rows from before pre-owned phones were told apart may be another
+            # item under the same name: only an unchanged price links them.
+            if not prev or ("condition" not in prev and price(prev) != price(card)):
+                continue
+            since = prev.get("priceSince") or old.get("observedDate") or day
+            past = prev.get("pastPrices") or []
+            if price(prev) == price(card):
+                card["priceSince"] = since
+            else:
+                past = past + [{
+                    "from": since, "to": prev.get("lastSeen") or old.get("observedDate"),
+                    "rv": price(prev)[0],
+                    "eip": (prev.get("keepProgram") or {}).get("monthly") or price(prev)[1]}]
+            if past:
+                card["pastPrices"] = past
+    return dataset
+
+
 def update_dataset(previous, fresh, date):
     if not previous:
         dataset = fresh
@@ -1010,7 +1050,7 @@ def main():
                      "AppleCA": {"stale": True,
                                  "tradeIn": {"perModelTable": []}},
                      "SamsungCA": None}}
-    dataset = update_dataset(previous, fresh, date)
+    dataset = track_prices(previous, update_dataset(previous, fresh, date))
     DATA.mkdir(parents=True, exist_ok=True)
     DATASET.write_text(json.dumps(dataset, ensure_ascii=False, indent=1),
                        encoding="utf-8")
