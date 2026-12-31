@@ -136,6 +136,10 @@
    "public/reports/deep/verizon-apple-iphone-18-pro.md"
   ]
  },
+ "tmobilePlanAmounts": {
+  "filled": 37,
+  "needsReading": []
+ },
  "tmobile": {
   "ok": true,
   "date": "2026-12-31",

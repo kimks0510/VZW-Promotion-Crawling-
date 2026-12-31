@@ -37,22 +37,22 @@
      "requiresBroadband": true,
      "brand": "Samsung",
      "model": "Galaxy S26 Ultra",
-     "category": "T/I",
-     "credit": 740.0,
+     "category": "EIP",
+     "credit": 300.0,
      "upfrontPrice": null,
      "retailPrice": 1400.0,
-     "monthly": 18.33,
+     "monthly": 30.56,
      "termMonths": 36,
-     "planCondition": "Trade-in required",
-     "headline": "$740 off with your phone trade-in",
+     "planCondition": null,
+     "headline": "$300 off no trade-in needed",
      "sourceType": "third-party",
      "planTiers": [
       {
        "label": "High",
        "planName": "Unlimited Plus Premium",
        "planMonthly": 50,
-       "credit": 740.0,
-       "monthly": 18.33,
+       "credit": 300.0,
+       "monthly": 30.56,
        "data": "Unlimited",
        "hotspot": "50GB"
       },
@@ -60,8 +60,8 @@
        "label": "Mid",
        "planName": "Unlimited Plus",
        "planMonthly": 40,
-       "credit": 740.0,
-       "monthly": 18.33,
+       "credit": 300.0,
+       "monthly": 30.56,
        "data": "50GB",
        "hotspot": "10GB"
       },
@@ -69,17 +69,17 @@
        "label": "Low",
        "planName": "Unlimited",
        "planMonthly": 30,
-       "credit": 740.0,
-       "monthly": 18.33,
+       "credit": 300.0,
+       "monthly": 30.56,
        "data": "30GB",
        "hotspot": "5GB"
       }
      ],
      "sourceUrl": "https://www.bestphoneplans.net/phone-deals/galaxy-s26-ultra",
-     "sourceCheckedDate": "2026-12-14",
-     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-14 확인) · 공식 사이트는 자동 수집 거부",
-     "evidenceText": "Spectrum Mobile Unlimited $1,760 $48/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 14 $740 off with your phone trade-in",
-     "firstSeenDate": "2026-12-30"
+     "sourceCheckedDate": "2026-12-28",
+     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-28 확인) · 공식 사이트는 자동 수집 거부",
+     "evidenceText": "Spectrum Mobile Unlimited $2,200 $61/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 28 $300 off no trade-in needed",
+     "firstSeenDate": "2026-12-31"
     },
     {
      "account": "Charter",
@@ -88,22 +88,22 @@
      "requiresBroadband": true,
      "brand": "Samsung",
      "model": "Galaxy S26+",
-     "category": "T/I",
-     "credit": 600.0,
+     "category": "EIP",
+     "credit": 300.0,
      "upfrontPrice": null,
      "retailPrice": 1200.0,
-     "monthly": 16.67,
+     "monthly": 25.0,
      "termMonths": 36,
-     "planCondition": "Trade-in required",
-     "headline": "$600 off with your phone trade-in",
+     "planCondition": null,
+     "headline": "$300 off no trade-in needed",
      "sourceType": "third-party",
      "planTiers": [
       {
        "label": "High",
        "planName": "Unlimited Plus Premium",
        "planMonthly": 50,
-       "credit": 600.0,
-       "monthly": 16.67,
+       "credit": 300.0,
+       "monthly": 25.0,
        "data": "Unlimited",
        "hotspot": "50GB"
       },
@@ -111,8 +111,8 @@
        "label": "Mid",
        "planName": "Unlimited Plus",
        "planMonthly": 40,
-       "credit": 600.0,
-       "monthly": 16.67,
+       "credit": 300.0,
+       "monthly": 25.0,
        "data": "50GB",
        "hotspot": "10GB"
       },
@@ -120,17 +120,17 @@
        "label": "Low",
        "planName": "Unlimited",
        "planMonthly": 30,
-       "credit": 600.0,
-       "monthly": 16.67,
+       "credit": 300.0,
+       "monthly": 25.0,
        "data": "30GB",
        "hotspot": "5GB"
       }
      ],
      "sourceUrl": "https://www.bestphoneplans.net/phone-deals/galaxy-s26-plus",
-     "sourceCheckedDate": "2026-12-14",
-     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-14 확인) · 공식 사이트는 자동 수집 거부",
-     "evidenceText": "Spectrum Mobile Unlimited $1,700 $47/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 14 $600 off with your phone trade-in",
-     "firstSeenDate": "2026-12-30"
+     "sourceCheckedDate": "2026-12-28",
+     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-28 확인) · 공식 사이트는 자동 수집 거부",
+     "evidenceText": "Spectrum Mobile Unlimited $2,000 $55/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 28 $300 off no trade-in needed",
+     "firstSeenDate": "2026-12-31"
     },
     {
      "account": "Charter",
@@ -139,22 +139,22 @@
      "requiresBroadband": true,
      "brand": "Samsung",
      "model": "Galaxy S26",
-     "category": "T/I",
-     "credit": 600.0,
+     "category": "EIP",
+     "credit": 300.0,
      "upfrontPrice": null,
      "retailPrice": 1000.0,
-     "monthly": 11.11,
+     "monthly": 19.44,
      "termMonths": 36,
-     "planCondition": "Trade-in required",
-     "headline": "$600 off with your phone trade-in",
+     "planCondition": null,
+     "headline": "$300 off no trade-in needed",
      "sourceType": "third-party",
      "planTiers": [
       {
        "label": "High",
        "planName": "Unlimited Plus Premium",
        "planMonthly": 50,
-       "credit": 600.0,
-       "monthly": 11.11,
+       "credit": 300.0,
+       "monthly": 19.44,
        "data": "Unlimited",
        "hotspot": "50GB"
       },
@@ -162,8 +162,8 @@
        "label": "Mid",
        "planName": "Unlimited Plus",
        "planMonthly": 40,
-       "credit": 600.0,
-       "monthly": 11.11,
+       "credit": 300.0,
+       "monthly": 19.44,
        "data": "50GB",
        "hotspot": "10GB"
       },
@@ -171,272 +171,17 @@
        "label": "Low",
        "planName": "Unlimited",
        "planMonthly": 30,
-       "credit": 600.0,
-       "monthly": 11.11,
+       "credit": 300.0,
+       "monthly": 19.44,
        "data": "30GB",
        "hotspot": "5GB"
       }
      ],
      "sourceUrl": "https://www.bestphoneplans.net/phone-deals/galaxy-s26",
-     "sourceCheckedDate": "2026-12-14",
-     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-14 확인) · 공식 사이트는 자동 수집 거부",
-     "evidenceText": "Spectrum Mobile Unlimited $1,500 $41/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 14 $600 off with your phone trade-in",
-     "firstSeenDate": "2026-12-30"
-    },
-    {
-     "account": "Charter",
-     "channelGroup": "STR",
-     "parentCarrier": null,
-     "requiresBroadband": true,
-     "brand": "Samsung",
-     "model": "Galaxy S26 FE",
-     "category": "T/I",
-     "credit": 600.0,
-     "upfrontPrice": null,
-     "retailPrice": 700.0,
-     "monthly": 2.78,
-     "termMonths": 36,
-     "planCondition": "Trade-in required",
-     "headline": "$600 off with your phone trade-in",
-     "sourceType": "third-party",
-     "planTiers": [
-      {
-       "label": "High",
-       "planName": "Unlimited Plus Premium",
-       "planMonthly": 50,
-       "credit": 600.0,
-       "monthly": 2.78,
-       "data": "Unlimited",
-       "hotspot": "50GB"
-      },
-      {
-       "label": "Mid",
-       "planName": "Unlimited Plus",
-       "planMonthly": 40,
-       "credit": 600.0,
-       "monthly": 2.78,
-       "data": "50GB",
-       "hotspot": "10GB"
-      },
-      {
-       "label": "Low",
-       "planName": "Unlimited",
-       "planMonthly": 30,
-       "credit": 600.0,
-       "monthly": 2.78,
-       "data": "30GB",
-       "hotspot": "5GB"
-      }
-     ],
-     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/galaxy-s26-fe",
-     "sourceCheckedDate": "2026-12-14",
-     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-14 확인) · 공식 사이트는 자동 수집 거부",
-     "evidenceText": "Spectrum Mobile Unlimited $1,200 $33/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 14 $600 off with your phone trade-in",
-     "firstSeenDate": "2026-12-30"
-    },
-    {
-     "account": "Charter",
-     "channelGroup": "STR",
-     "parentCarrier": null,
-     "requiresBroadband": true,
-     "brand": "Apple",
-     "model": "iPhone Duo",
-     "category": "T/I",
-     "credit": 640.0,
-     "upfrontPrice": null,
-     "retailPrice": 1999.0,
-     "monthly": 37.75,
-     "termMonths": 36,
-     "planCondition": "Trade-in required",
-     "headline": "$640 off with your phone trade-in",
-     "sourceType": "third-party",
-     "planTiers": [
-      {
-       "label": "High",
-       "planName": "Unlimited Plus Premium",
-       "planMonthly": 50,
-       "credit": 640.0,
-       "monthly": 37.75,
-       "data": "Unlimited",
-       "hotspot": "50GB"
-      },
-      {
-       "label": "Mid",
-       "planName": "Unlimited Plus",
-       "planMonthly": 40,
-       "credit": 640.0,
-       "monthly": 37.75,
-       "data": "50GB",
-       "hotspot": "10GB"
-      },
-      {
-       "label": "Low",
-       "planName": "Unlimited",
-       "planMonthly": 30,
-       "credit": 640.0,
-       "monthly": 37.75,
-       "data": "30GB",
-       "hotspot": "5GB"
-      }
-     ],
-     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/iphone-duo",
-     "sourceCheckedDate": "2026-12-07",
-     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-07 확인) · 공식 사이트는 자동 수집 거부",
-     "evidenceText": "Spectrum Mobile Unlimited $2,460 $68/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 7 $640 off with your phone trade-in",
-     "firstSeenDate": "2026-12-30"
-    },
-    {
-     "account": "Charter",
-     "channelGroup": "STR",
-     "parentCarrier": null,
-     "requiresBroadband": true,
-     "brand": "Apple",
-     "model": "iPhone 18 Pro Max",
-     "category": "T/I",
-     "credit": 640.0,
-     "upfrontPrice": null,
-     "retailPrice": 1299.0,
-     "monthly": 18.31,
-     "termMonths": 36,
-     "planCondition": "Trade-in required",
-     "headline": "$640 off with your phone trade-in",
-     "sourceType": "third-party",
-     "planTiers": [
-      {
-       "label": "High",
-       "planName": "Unlimited Plus Premium",
-       "planMonthly": 50,
-       "credit": 640.0,
-       "monthly": 18.31,
-       "data": "Unlimited",
-       "hotspot": "50GB"
-      },
-      {
-       "label": "Mid",
-       "planName": "Unlimited Plus",
-       "planMonthly": 40,
-       "credit": 640.0,
-       "monthly": 18.31,
-       "data": "50GB",
-       "hotspot": "10GB"
-      },
-      {
-       "label": "Low",
-       "planName": "Unlimited",
-       "planMonthly": 30,
-       "credit": 640.0,
-       "monthly": 18.31,
-       "data": "30GB",
-       "hotspot": "5GB"
-      }
-     ],
-     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/iphone-18-pro-max",
-     "sourceCheckedDate": "2026-12-07",
-     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-07 확인) · 공식 사이트는 자동 수집 거부",
-     "evidenceText": "Spectrum Mobile Unlimited $1,760 $48/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 7 $640 off with your phone trade-in",
-     "firstSeenDate": "2026-12-30"
-    },
-    {
-     "account": "Charter",
-     "channelGroup": "STR",
-     "parentCarrier": null,
-     "requiresBroadband": true,
-     "brand": "Apple",
-     "model": "iPhone 18 Pro",
-     "category": "T/I",
-     "credit": 640.0,
-     "upfrontPrice": null,
-     "retailPrice": 1199.0,
-     "monthly": 15.53,
-     "termMonths": 36,
-     "planCondition": "Trade-in required",
-     "headline": "$640 off with your phone trade-in",
-     "sourceType": "third-party",
-     "planTiers": [
-      {
-       "label": "High",
-       "planName": "Unlimited Plus Premium",
-       "planMonthly": 50,
-       "credit": 640.0,
-       "monthly": 15.53,
-       "data": "Unlimited",
-       "hotspot": "50GB"
-      },
-      {
-       "label": "Mid",
-       "planName": "Unlimited Plus",
-       "planMonthly": 40,
-       "credit": 640.0,
-       "monthly": 15.53,
-       "data": "50GB",
-       "hotspot": "10GB"
-      },
-      {
-       "label": "Low",
-       "planName": "Unlimited",
-       "planMonthly": 30,
-       "credit": 640.0,
-       "monthly": 15.53,
-       "data": "30GB",
-       "hotspot": "5GB"
-      }
-     ],
-     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/iphone-18-pro",
-     "sourceCheckedDate": "2026-12-07",
-     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-07 확인) · 공식 사이트는 자동 수집 거부",
-     "evidenceText": "Spectrum Mobile Unlimited $1,660 $46/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 7 $640 off with your phone trade-in",
-     "firstSeenDate": "2026-12-30"
-    },
-    {
-     "account": "Charter",
-     "channelGroup": "STR",
-     "parentCarrier": null,
-     "requiresBroadband": true,
-     "brand": "Apple",
-     "model": "iPhone 17",
-     "category": "T/I",
-     "credit": 640.0,
-     "upfrontPrice": null,
-     "retailPrice": 929.0,
-     "monthly": 8.03,
-     "termMonths": 36,
-     "planCondition": "Trade-in required",
-     "headline": "$640 off with your phone trade-in",
-     "sourceType": "third-party",
-     "planTiers": [
-      {
-       "label": "High",
-       "planName": "Unlimited Plus Premium",
-       "planMonthly": 50,
-       "credit": 640.0,
-       "monthly": 8.03,
-       "data": "Unlimited",
-       "hotspot": "50GB"
-      },
-      {
-       "label": "Mid",
-       "planName": "Unlimited Plus",
-       "planMonthly": 40,
-       "credit": 640.0,
-       "monthly": 8.03,
-       "data": "50GB",
-       "hotspot": "10GB"
-      },
-      {
-       "label": "Low",
-       "planName": "Unlimited",
-       "planMonthly": 30,
-       "credit": 640.0,
-       "monthly": 8.03,
-       "data": "30GB",
-       "hotspot": "5GB"
-      }
-     ],
-     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/iphone-17",
-     "sourceCheckedDate": "2026-12-07",
-     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-07 확인) · 공식 사이트는 자동 수집 거부",
-     "evidenceText": "Spectrum Mobile Unlimited $1,390 $38/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 7 $640 off with your phone trade-in",
-     "firstSeenDate": "2026-12-30"
+     "sourceCheckedDate": "2026-12-28",
+     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-28 확인) · 공식 사이트는 자동 수집 거부",
+     "evidenceText": "Spectrum Mobile Unlimited $1,800 $49/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 28 $300 off no trade-in needed",
+     "firstSeenDate": "2026-12-31"
     }
    ],
    "source": {
@@ -1172,6 +917,26 @@
      "parentCarrier": null,
      "requiresBroadband": false,
      "brand": "Samsung",
+     "model": "Galaxy S26+ 256GB",
+     "category": "EIP",
+     "credit": null,
+     "upfrontPrice": null,
+     "retailPrice": null,
+     "monthly": 33.33,
+     "termMonths": 36,
+     "planCondition": "BBY Verizon 개통",
+     "headline": "Best Buy Verizon activation, search 'galaxy s26 plus unlocked'",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+plus+unlocked",
+     "evidenceText": "Samsung - Galaxy S26+ 256GB - Cobalt Violet (Verizon) Syndicated rating, 4.786111111111111 out of 5 stars with 1800 reviews. (1800) Loading... Loading... Loading... Loading... Loading... Loading... Loading... Loading... Loading... Loading... Loading... Loading... Loading... $33.33 per month $ 33 33 /mo. for 36 months",
+     "firstSeenDate": "2026-12-31"
+    },
+    {
+     "account": "BBY",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Samsung",
      "model": "Galaxy S26+ 512GB",
      "category": "ETC",
      "credit": null,
@@ -1323,28 +1088,8 @@
      "headline": "Best Buy Verizon activation, search 'iphone duo unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+duo+unlocked",
-     "evidenceText": "Apple - iPhone Duo 256GB - Night Sky (Verizon) Loading... Compare Sponsored Sponsored Sponsored Related searches iphone pro unlocked iphone 18 pro max iphone 18 pro max unlocked iphone unlocked iphone 18 Rating 4.8 out of 5 stars with 20 reviews 4.8 (20 reviews) $55.55 per month $ 55 55 /mo. for 36 months",
+     "evidenceText": "Apple - iPhone Duo 256GB - Star White (Verizon) Sponsored Sponsored Sponsored Related searches iphone pro unlocked iphone 18 pro max iphone 18 pro max unlocked iphone unlocked iphone 18 Rating 4.8 out of 5 stars with 20 reviews 4.8 (20 reviews) $55.55 per month $ 55 55 /mo. for 36 months",
      "firstSeenDate": "2026-12-30"
-    },
-    {
-     "account": "BBY",
-     "channelGroup": "NR",
-     "parentCarrier": null,
-     "requiresBroadband": false,
-     "brand": "Apple",
-     "model": "iPhone 18 Pro Max 256GB",
-     "category": "EIP",
-     "credit": null,
-     "upfrontPrice": null,
-     "retailPrice": null,
-     "monthly": 36.11,
-     "termMonths": 36,
-     "planCondition": "BBY Verizon 개통",
-     "headline": "Best Buy Verizon activation, search 'iphone 18 pro max unlocked'",
-     "sourceType": "public-page",
-     "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+18+pro+max+unlocked",
-     "evidenceText": "Apple - iPhone 18 Pro Max 256GB - Burgundy (Verizon) Sponsored Sponsored Sponsored Related searches iphone 17 pro max unlocked iphone 17 pro max iphone 18 pro unlocked iphone 18 unlocked iphone 17 Rating 4.8 out of 5 stars with 86 reviews 4.8 (86 reviews) $36.11 per month $ 36 11 /mo. for 36 months",
-     "firstSeenDate": "2026-12-31"
     },
     {
      "account": "BBY",
@@ -1479,7 +1224,7 @@
    "parentCarrier": null,
    "requiresBroadband": false,
    "plans": [],
-   "stale": true,
+   "stale": false,
    "probeOnly": false,
    "observedDate": "2026-12-31",
    "offers": [
@@ -1497,10 +1242,10 @@
      "monthly": null,
      "termMonths": null,
      "planCondition": null,
-     "headline": "Samsung Galaxy S25+ Cell Phone, 256GB Smartphone, Unlocked Android, AI Night Mode Camera, Snapdragon 8 Elite Fast Processor, ProScaler Display, 4900mAh Battery, 2025, US 1 Yr Warranty, Navy ECOLOGO EPEAT ECOLOGO ECOLOGO",
+     "headline": "Samsung Galaxy S25+ Cell Phone, 256GB Smartphone, Unlocked Android, AI Night Mode Camera, Snapdragon 8 Elite Fast Processor, ProScaler Display, 4900mAh Battery, 2025, US 1 Yr Warranty, Navy More results",
      "sourceType": "public-page",
      "sourceUrl": "https://www.amazon.com/s?k=samsung+galaxy+s25+unlocked",
-     "evidenceText": "Samsung Galaxy S25+ Cell Phone, 256GB Smartphone, Unlocked Android, AI Night Mode Camera, Snapdragon 8 Elite Fast Processor, ProScaler Display, 4900mAh Battery, 2025, US 1 Yr Warranty, Navy ECOLOGO EPEAT ECOLOGO ECOLOGO $729.99",
+     "evidenceText": "Samsung Galaxy S25+ Cell Phone, 256GB Smartphone, Unlocked Android, AI Night Mode Camera, Snapdragon 8 Elite Fast Processor, ProScaler Display, 4900mAh Battery, 2025, US 1 Yr Warranty, Navy More results $729.99",
      "sourceCheckedDate": "2026-12-31",
      "sourceNote": "Amazon 2026-12-31 확인",
      "firstSeenDate": "2026-12-30"
@@ -1765,29 +1510,29 @@
    "site": "Charter",
    "url": "https://www.bestphoneplans.net/phone-deals/galaxy-s26-ultra",
    "status": 200,
-   "bytes": 623574,
+   "bytes": 628492,
    "offers": 1
   },
   {
    "site": "Charter",
    "url": "https://www.bestphoneplans.net/phone-deals/galaxy-s26-plus",
    "status": 200,
-   "bytes": 441605,
+   "bytes": 443879,
    "offers": 1
   },
   {
    "site": "Charter",
    "url": "https://www.bestphoneplans.net/phone-deals/galaxy-s26",
    "status": 200,
-   "bytes": 679710,
+   "bytes": 684381,
    "offers": 1
   },
   {
    "site": "Charter",
    "url": "https://www.bestphoneplans.net/phone-deals/galaxy-s26-fe",
    "status": 200,
-   "bytes": 496754,
-   "offers": 1
+   "bytes": 470134,
+   "offers": 0
   },
   {
    "site": "Charter",
@@ -1807,22 +1552,22 @@
    "site": "Charter",
    "url": "https://www.bestphoneplans.net/phone-deals/iphone-duo",
    "status": 200,
-   "bytes": 538462,
-   "offers": 1
+   "bytes": 511213,
+   "offers": 0
   },
   {
    "site": "Charter",
    "url": "https://www.bestphoneplans.net/phone-deals/iphone-18-pro-max",
    "status": 200,
-   "bytes": 506867,
-   "offers": 1
+   "bytes": 479531,
+   "offers": 0
   },
   {
    "site": "Charter",
    "url": "https://www.bestphoneplans.net/phone-deals/iphone-18-pro",
    "status": 200,
-   "bytes": 532002,
-   "offers": 1
+   "bytes": 504748,
+   "offers": 0
   },
   {
    "site": "Charter",
@@ -1849,8 +1594,8 @@
    "site": "Charter",
    "url": "https://www.bestphoneplans.net/phone-deals/iphone-17",
    "status": 200,
-   "bytes": 503330,
-   "offers": 1
+   "bytes": 476182,
+   "offers": 0
   },
   {
    "site": "Charter",
@@ -1905,155 +1650,155 @@
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+fold8+ultra+unlocked",
    "status": 200,
-   "bytes": 996049,
+   "bytes": 1008889,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+fold8+unlocked",
    "status": 200,
-   "bytes": 1016429,
+   "bytes": 1016384,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+flip8+unlocked",
    "status": 200,
-   "bytes": 985448,
+   "bytes": 985826,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+ultra+unlocked",
    "status": 200,
-   "bytes": 1021943,
+   "bytes": 1027275,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+plus+unlocked",
    "status": 200,
-   "bytes": 1010830,
-   "offers": 1
+   "bytes": 1011117,
+   "offers": 2
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+unlocked",
    "status": 200,
-   "bytes": 1005738,
+   "bytes": 1013917,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+fe+unlocked",
    "status": 200,
-   "bytes": 971027,
+   "bytes": 971273,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a57+unlocked",
    "status": 200,
-   "bytes": 841386,
+   "bytes": 837893,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a37+unlocked",
    "status": 200,
-   "bytes": 837084,
+   "bytes": 837042,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a27+unlocked",
    "status": 200,
-   "bytes": 888808,
+   "bytes": 888887,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a17+unlocked",
    "status": 200,
-   "bytes": 910824,
+   "bytes": 908219,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s25+ultra+unlocked",
    "status": 200,
-   "bytes": 940592,
+   "bytes": 940281,
    "offers": 0
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s25+unlocked",
    "status": 200,
-   "bytes": 991463,
+   "bytes": 993589,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+duo+unlocked",
    "status": 200,
-   "bytes": 1001448,
+   "bytes": 1018938,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+18+pro+max+unlocked",
    "status": 200,
-   "bytes": 1013266,
+   "bytes": 1014212,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+18+pro+unlocked",
    "status": 200,
-   "bytes": 992601,
+   "bytes": 992772,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17+pro+max+unlocked",
    "status": 200,
-   "bytes": 928196,
+   "bytes": 928434,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17+unlocked",
    "status": 200,
-   "bytes": 988190,
+   "bytes": 989803,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17e+unlocked",
    "status": 200,
-   "bytes": 891919,
+   "bytes": 892326,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+air+unlocked",
    "status": 200,
-   "bytes": 760824,
+   "bytes": 760826,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+16+unlocked",
    "status": 200,
-   "bytes": 910991,
+   "bytes": 910941,
    "offers": 1
   },
   {
    "site": "Amazon",
    "url": "https://www.amazon.com/s?k=samsung+galaxy+s25+unlocked",
-   "status": 503,
-   "bytes": 0,
-   "offers": 0
+   "status": 200,
+   "bytes": 972780,
+   "offers": 2
   }
  ],
  "priceHistory": [

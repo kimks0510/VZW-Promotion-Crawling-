@@ -820,6 +820,143 @@
      "tradeIn": "https://www.samsung.com/us/trade-in/"
     }
    }
+  },
+  "Google": {
+   "channel": "manufacturer",
+   "brand": "Google",
+   "observedDate": "2026-12-31",
+   "stale": false,
+   "products": [
+    {
+     "model": "Pixel 10a",
+     "listPriceFrom": 599.0
+    },
+    {
+     "model": "Pixel 10",
+     "listPriceFrom": 799.0
+    },
+    {
+     "model": "Pixel 11",
+     "listPriceFrom": 899.0
+    },
+    {
+     "model": "Pixel 10 Pro",
+     "listPriceFrom": 999.0
+    },
+    {
+     "model": "Pixel 11 Pro",
+     "listPriceFrom": 1099.0
+    },
+    {
+     "model": "Pixel 10 Pro XL",
+     "listPriceFrom": 1199.0
+    },
+    {
+     "model": "Pixel 11 Pro XL",
+     "listPriceFrom": 1299.0
+    },
+    {
+     "model": "Pixel 10 Pro Fold",
+     "listPriceFrom": 1799.0
+    },
+    {
+     "model": "Pixel 11 Pro Fold",
+     "listPriceFrom": 1899.0
+    }
+   ],
+   "tradeIn": {
+    "perModelTable": [
+     {
+      "device": "toward Pixel 11 Pro",
+      "oldDevice": "Pixel 10 Pro",
+      "maxCredit": 540.0,
+      "category": "typical trade-in, good condition"
+     },
+     {
+      "device": "toward Pixel 11 Pro Fold",
+      "oldDevice": "Pixel 10 Pro Fold",
+      "maxCredit": 890.0,
+      "category": "typical trade-in, good condition"
+     }
+    ],
+    "maxCredit": 890.0
+   },
+   "source": {
+    "type": "public_page",
+    "urls": {
+     "list": "https://store.google.com/us/category/phones?hl=en-US"
+    }
+   }
+  },
+  "Motorola": {
+   "channel": "manufacturer",
+   "brand": "Motorola",
+   "observedDate": "2026-12-31",
+   "stale": false,
+   "products": [
+    {
+     "model": "moto g 2025",
+     "listPriceFrom": 199.99
+    },
+    {
+     "model": "moto g play 2026",
+     "listPriceFrom": 249.99
+    },
+    {
+     "model": "moto g 2026",
+     "listPriceFrom": 299.99
+    },
+    {
+     "model": "moto g power 2026",
+     "listPriceFrom": 399.99
+    },
+    {
+     "model": "moto g stylus 2026",
+     "listPriceFrom": 499.99
+    },
+    {
+     "model": "edge 2025",
+     "listPriceFrom": 549.99
+    },
+    {
+     "model": "edge 2026",
+     "listPriceFrom": 599.99
+    },
+    {
+     "model": "razr 2026",
+     "listPriceFrom": 799.99
+    },
+    {
+     "model": "razr+ 2026",
+     "listPriceFrom": 1099.99
+    },
+    {
+     "model": "razr ultra 2026",
+     "listPriceFrom": 1499.99
+    },
+    {
+     "model": "razr ultra 2025",
+     "listPriceFrom": 1499.99
+    },
+    {
+     "model": "signature 27",
+     "listPriceFrom": 1599.99
+    },
+    {
+     "model": "razr fold",
+     "listPriceFrom": 1899.99
+    }
+   ],
+   "tradeIn": {
+    "perModelTable": [],
+    "maxCredit": null
+   },
+   "source": {
+    "type": "public_page",
+    "urls": {
+     "list": "https://www.motorola.com/us/en/sitemap.xml"
+    }
+   }
   }
  },
  "tradeInHistory": [
@@ -1100,6 +1237,29 @@
      "category": null
     }
    ]
+  },
+  {
+   "date": "2026-12-31",
+   "brand": "Google",
+   "perModelTable": [
+    {
+     "device": "toward Pixel 11 Pro",
+     "oldDevice": "Pixel 10 Pro",
+     "maxCredit": 540.0,
+     "category": "typical trade-in, good condition"
+    },
+    {
+     "device": "toward Pixel 11 Pro Fold",
+     "oldDevice": "Pixel 10 Pro Fold",
+     "maxCredit": 890.0,
+     "category": "typical trade-in, good condition"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "brand": "Motorola",
+   "perModelTable": []
   },
   {
    "date": "2026-12-31",
@@ -1461,6 +1621,303 @@
    "first": "2026-12-31",
    "last": "2026-12-31",
    "lowest": 2699.99
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 10",
+   "storage": "128GB",
+   "msrp": 799.0,
+   "price": 799.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 10",
+   "storage": "256GB",
+   "msrp": 899.0,
+   "price": 899.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 10 Pro",
+   "storage": "128GB",
+   "msrp": 999.0,
+   "price": 999.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 10 Pro XL",
+   "storage": "256GB",
+   "msrp": 1199.0,
+   "price": 1199.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 10 Pro",
+   "storage": "512GB",
+   "msrp": 1219.0,
+   "price": 1219.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 10 Pro",
+   "storage": "1TB",
+   "msrp": 1449.0,
+   "price": 1449.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 10 Pro Fold",
+   "storage": "256GB",
+   "msrp": 1799.0,
+   "price": 1799.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 10 Pro Fold",
+   "storage": "512GB",
+   "msrp": 1919.0,
+   "price": 1919.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 10 Pro Fold",
+   "storage": "1TB",
+   "msrp": 2149.0,
+   "price": 2149.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 10a",
+   "storage": "128GB",
+   "msrp": 599.0,
+   "price": 599.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 10a",
+   "storage": "256GB",
+   "msrp": 699.0,
+   "price": 699.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 11",
+   "storage": "256GB",
+   "msrp": 899.0,
+   "price": 899.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 11",
+   "storage": "512GB",
+   "msrp": 1019.0,
+   "price": 1019.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 11 Pro",
+   "storage": "256GB",
+   "msrp": 1099.0,
+   "price": 1099.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 11 Pro XL",
+   "storage": "256GB",
+   "msrp": 1299.0,
+   "price": 1299.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 11 Pro",
+   "storage": "512GB",
+   "msrp": 1219.0,
+   "price": 1219.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 11 Pro",
+   "storage": "1TB",
+   "msrp": 1449.0,
+   "price": 1449.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 11 Pro Fold",
+   "storage": "256GB",
+   "msrp": 1899.0,
+   "price": 1899.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 11 Pro Fold",
+   "storage": "512GB",
+   "msrp": 2019.0,
+   "price": 2019.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 11 Pro Fold",
+   "storage": "1TB",
+   "msrp": 2249.0,
+   "price": 2249.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "moto g stylus 2026",
+   "msrp": 499.99,
+   "storage": "",
+   "price": 499.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "moto g 2025",
+   "msrp": 199.99,
+   "storage": "128GB",
+   "price": 199.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "moto g 2026",
+   "msrp": 299.99,
+   "storage": "128GB",
+   "price": 249.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "moto g play 2026",
+   "msrp": 249.99,
+   "storage": "",
+   "price": 249.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "moto g power 2026",
+   "msrp": 399.99,
+   "storage": "",
+   "price": 399.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "edge 2026",
+   "msrp": 599.99,
+   "storage": "128GB",
+   "price": 499.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "edge 2025",
+   "msrp": 549.99,
+   "storage": "",
+   "price": 549.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "razr fold",
+   "msrp": 1899.99,
+   "storage": "512GB",
+   "price": 1699.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "razr 2026",
+   "msrp": 799.99,
+   "storage": "256GB",
+   "price": 799.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "razr+ 2026",
+   "msrp": 1099.99,
+   "storage": "",
+   "price": 1099.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "razr ultra 2026",
+   "msrp": 1499.99,
+   "storage": "512GB",
+   "price": 1499.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "razr ultra 2025",
+   "msrp": 1499.99,
+   "storage": "",
+   "price": 699.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "signature 27",
+   "msrp": 1599.99,
+   "storage": "512GB",
+   "price": 1599.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
   }
  ],
  "tradeInValueHistory": [
