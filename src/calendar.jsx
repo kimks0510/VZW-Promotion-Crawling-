@@ -655,7 +655,7 @@ function HoverCard({ root, offers, country }) {
         {t.cells.map((v, i) => <td key={i}>{typeof v === "number" ? money(v, 0, o.currency) : v}</td>)}</tr>)}
     </tbody></table>}
     {todo && <p><b>조건:</b> {todo}</p>}
-    <p>{o.periodText}</p>
+    <p>{o.periodText}{o.record?.carriedFrom ? ` · 금액은 ${o.record.carriedFrom} 확인분` : ""}</p>
   </div>;
 }
 
