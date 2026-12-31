@@ -44,6 +44,33 @@ SAMSUNG_TRADE = """
 """
 
 
+class OtherStoresTest(unittest.TestCase):
+    def test_google_storage_prices_keep_each_phone_apart(self):
+        button = ('<section data-variant-selection="_pixel_11_%s_gray_%s_unlocked">'
+                  '<button data-test="storage_selection_panel">x<div>%s</div></button>')
+        page = (button % ("pro", "256gb", "<s>$1,099</s> $899")
+                + button % ("pro_xl", "512gb", "From $1,419"))
+        self.assertEqual(cm.google_sku_prices(page), [
+            {"model": "Pixel 11 Pro", "storage": "256GB", "msrp": 1099.0, "price": 899.0},
+            {"model": "Pixel 11 Pro XL", "storage": "512GB", "msrp": 1419.0,
+             "price": 1419.0}])
+        self.assertEqual(cm.google_trade_example(
+            "$540 estimated trade in value for Google Pixel 11 Pro based on "
+            "trade in value of Pixel 10 Pro device.")[0]["oldDevice"], "Pixel 10 Pro")
+
+    def test_motorola_reads_sale_price_and_skips_sold_out(self):
+        page = ('<meta name="productstatus" content="%s">'
+                '<meta name="productprice" content="1899.99">'
+                '<meta name="productpromotionprice" content="1699.99">'
+                '<meta name="hard_drive" content="512 GB ">'
+                '<script type="application/ld+json">{"@type":"Product","name":'
+                '"motorola razr - 2026","offers":{"price":1699.99}}</script>')
+        self.assertEqual(cm.motorola_price(page % "Available"), {
+            "model": "razr 2026", "msrp": 1899.99, "storage": "512GB",
+            "price": 1699.99})
+        self.assertIsNone(cm.motorola_price(page % "Temporarily Unavailable"))
+
+
 class TrackingTest(unittest.TestCase):
     def test_samsung_list_and_sale_price_per_storage(self):
         sku = ('"productTitle":"Galaxy X %s (%s)","a":1,"msrpPrice":%s,'

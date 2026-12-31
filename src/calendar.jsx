@@ -39,7 +39,7 @@ const ACCOUNT_GROUPS = [
   { label: "빅3", accounts: US_CARRIERS },
   { label: "STR", accounts: STR_ACCOUNTS },
   { label: "NR", accounts: NR_ACCOUNTS },
-  { label: "제조사", accounts: ["Apple닷컴", "Samsung닷컴"] },
+  { label: "제조사", accounts: ["Apple닷컴", "Samsung닷컴", "Google닷컴", "Motorola닷컴"] },
 ];
 const RAW_BASE = "https://raw.githubusercontent.com/kimks0510/VZW-Promotion-Crawling-/main/public/";
 const LINE_SHORT = {
@@ -318,7 +318,13 @@ export function usOffers(deep, catalog, manufacturer, history) {
           ...manufacturerRetail(m.products?.[0], carrierRetail[cleanModel(m.model, brand)]),
           note: "삼성닷컴 instant trade-in credit 최대" }))
       : (entry.products || []).map((pr) => ({ model: pr.model, credit: maxTiv,
-          retail: pr.listPriceFrom ?? null, note: "애플닷컴 Trade In 감정가 최대", tradeDevice: bestTrade?.device }));
+          retail: pr.listPriceFrom ?? null, note: "애플닷컴 Trade In 감정가 최대", tradeDevice: bestTrade?.device }))
+        .map((row) => {
+          if (brand === "Apple") return row;
+          // Google states one example per phone; Motorola states none.
+          const ex = (entry.tradeIn?.perModelTable || []).find((t) => t.device === `toward ${row.model}`);
+          return { ...row, credit: ex?.maxCredit ?? null, tradeDevice: ex?.oldDevice };
+        });
     const priceLines = (manufacturer?.priceHistory || []).filter((p) => p.brand === brand);
     const values = (manufacturer?.tradeInValueHistory || []).filter((v) => v.brand === brand);
     for (const row of rows) {
@@ -333,7 +339,7 @@ export function usOffers(deep, catalog, manufacturer, history) {
           id: `mfr-${brand}-${row.model}-${p.first}`, carrier: `${brand}닷컴`, brand,
           model: cleanModel(row.model, brand), category: "참고", store: p,
           sizes: lines.filter((x) => x.first <= p.last && x.last >= p.first),
-          tradeMax: row.credit, tradeValues: brand === "Apple" ? values : [],
+          tradeMax: row.credit, tradeDevice: brand === "Google" ? row.tradeDevice : null, tradeValues: brand === "Apple" ? values : [],
           credit: p.msrp > p.price ? Math.round((p.msrp - p.price) * 100) / 100 : null,
           retail: p.msrp, netPrice: p.price, monthly: null, line: "직판",
           tierCredits: [null, null, null], mrcHigh: null, econ: [],
@@ -525,7 +531,7 @@ function amountText(o) {
     return `${o.monthly != null ? `${money(o.monthly, 0, o.currency)}/mo` : "미확인"} · 번호이동 할인`;
   if (o.store) {
     const { msrp, price } = o.store;
-    return `${msrp > price ? `정가 ${money(msrp, 0)} → ${money(price, 0)} (−${money(msrp - price, 0)})` : `정가 ${money(price, 0)}`}${o.tradeMax ? ` · 반납 최대 ${money(o.tradeMax, 0)}` : ""}`;
+    return `${msrp > price ? `정가 ${money(msrp, 0)} → ${money(price, 0)} (−${money(msrp - price, 0)})` : `정가 ${money(price, 0)}`}${o.tradeMax ? ` · 반납 ${o.tradeDevice ? "예상" : "최대"} ${money(o.tradeMax, 0)}` : ""}`;
   }
   if (o.category === "참고") {
     return o.netPrice != null
@@ -991,7 +997,8 @@ export function explainOffer(o, country) {
   } else if (o.store) {
     const { msrp, price } = o.store;
     add("할인", msrp > price ? `정가 ${money(msrp, 2)}에서 ${money(msrp - price, 0)} 인하해 ${money(price, 2)} · 반납 없이 적용` : "정가 그대로 판매");
-    if (o.tradeMax) add("반납", `최대 ${money(o.tradeMax, 0)}${o.brand === "Samsung" ? " · 정가 인하와 함께 적용되는지는 페이지에 없음" : ""}`);
+    if (o.tradeMax && o.tradeDevice) add("반납", `${o.tradeDevice} 정상 기기 반납 시 예상 ${money(o.tradeMax, 0)} · 다른 기종은 로그인해야 보임`);
+    else if (o.tradeMax) add("반납", `최대 ${money(o.tradeMax, 0)}${o.brand === "Samsung" ? " · 정가 인하와 함께 적용되는지는 페이지에 없음" : ""}`);
     add("기간", pt);
   } else if (o.category === "참고") {
     add("실구매가", o.netPrice != null
@@ -1071,6 +1078,14 @@ export function buildInsights(offers, today) {
   const usd = (v, d = 2) => money(v, d, cur);
   const name = (o) => displayModel(o.model);
   const cards = [];
+
+  // A maker's own store: what is marked down today.
+  const store = live.filter((o) => o.store);
+  if (store.length && store.length === live.length && new Set(live.map((o) => o.carrier)).size === 1) {
+    const cut = store.filter((o) => o.credit).sort((a, b) => b.credit - a.credit);
+    return [{ tag: "정가 인하", title: cut.length ? `${store.length}개 모델 중 ${cut.length}개 인하` : "인하 없음",
+      lines: cut.slice(0, 3).map((o) => `${name(o)} ${usd(o.store.msrp, 0)} → ${usd(o.store.price, 0)}`) }];
+  }
 
   // Several accounts on screen: who is cheapest for each flagship.
   const accounts = [...new Set(live.map((o) => o.carrier))];
@@ -1232,7 +1247,9 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
       && (!carriers || carriers.includes(o.carrier))
       // Carrier-wide offers have no device brand; they must not vanish
       // under the default SS+Co.A filter.
-      && (brand === "All" || (brand === "삼성+애플" ? (o.brand === "Samsung" || o.brand === "Apple" || o.brand === COMMON) : o.brand === brand))
+      && (brand === "All" || (brand === "삼성+애플" ? (o.brand === "Samsung" || o.brand === "Apple" || o.brand === COMMON
+        // A maker's own store picked by name shows that maker's phones.
+        || (carriers && o.store)) : o.brand === brand))
       && (category === "All" || o.category === category)
       && (statusFilter === "all" || o.status === "ongoing")
       && (!q || `${o.carrier} ${o.brand} ${o.model} ${o.category} ${o.title || ""}`.toLowerCase().includes(q));
@@ -1477,7 +1494,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
               style={{ height: row.lanes * LANE_H + 7 }}>
               <div className="cal-left cal-rowlabel" data-offer={row.offers[0].id} onClick={() => openDetail(row.offers[0])}>
                 {!compact && <span className={`cal-act act-${row.carrier.replace(/[^a-z]/gi, "")}`} style={{ width: colW.act }}>{row.carrier}</span>}
-                <span className={`cal-vendor vendor-${row.brand}`} style={{ width: colW.vendor }}><b>{vendorLabel(row.brand)}</b></span>
+                <span className={`cal-vendor vendor-${row.brand}`} style={{ width: colW.vendor }}><b>{{ Google: "GG", Motorola: "Moto" }[row.brand] || vendorLabel(row.brand)}</b></span>
                 <span className={`cal-seg seg-${row.brand}`} style={{ width: colW.seg }}>{row.seg.label}</span>
                 <span className="cal-model" style={{ width: colW.model }}><b>{displayModel(row.model)}</b>{row.retail != null && <small>{((s) => s && s.price < s.msrp ? <><s>{money(s.msrp, 0)}</s> <b className="cal-cut">{money(s.price, 0)}</b></> : money(row.retail, 0, row.offers[0]?.currency || "USD"))(row.offers.find((o) => o.store && o.status === "ongoing")?.store)}</small>}</span>
                 {!compact && <span style={{ width: colW.cat }}>{row.categoryLabel || categoryLabel(row.category)}</span>}

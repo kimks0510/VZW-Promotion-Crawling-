@@ -135,6 +135,13 @@ rendering, and — when `jsonschema` is available — full validation against
   값이 바뀔 때마다 새 줄이 생김. 애플 `/shop/browse/overlay/`는 robots.txt
   금지 경로라 쓰지 않고 견적 화면(`/shop/tradein-module`)만 사용.
 
+- **구글·모토로라 직판 (2026-12-31)**: 같은 `priceHistory`에 기록. 구글은
+  `/us/config/<기종>`의 용량 버튼 가격(`/prices`는 robots.txt 금지라 미사용),
+  반납은 공개된 예시 1건뿐이며 나머지는 로그인 필요. 모토로라는 상품 페이지
+  meta의 `productprice`(정가)와 `productpromotionprice`(판매가), 품절은 제외.
+- `deep-promotions-status.json`의 `tmobilePlanAmounts.needsReading`에 이름이
+  있으면 그 기종은 오퍼가 바뀐 것이니 T-Mobile 기기 페이지를 다시 읽을 것.
+
 ## Exhaust integration (2026-12-19 investigations)
 
 - **Tier status** is explicit per record (`legacy.tierStatus` +

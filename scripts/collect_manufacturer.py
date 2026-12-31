@@ -1,4 +1,5 @@
-"""Daily manufacturer direct-channel collection: Apple + Samsung.
+"""Daily manufacturer direct-channel collection: Apple, Samsung, Google
+Store and Motorola.
 
 Apple (apple.com) public pages are collected: buy page JSON-LD product
 prices, Trade In per-model value table (kept as a dated history so TIV
@@ -36,6 +37,7 @@ import time
 import urllib.error
 import urllib.request
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -96,7 +98,7 @@ def fetch(url, timeout=30):
                                                 "Accept-Language": "en-US"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return resp.status, resp.read(3_000_000).decode("utf-8", "replace")
+            return resp.status, resp.read(8_000_000).decode("utf-8", "replace")
     except urllib.error.HTTPError as exc:
         return exc.code, ""
     except Exception:
@@ -609,6 +611,117 @@ def collect_samsung(date, fetcher=fetch, sleep=time.sleep):
     }
 
 
+GOOGLE_LIST_URL = "https://store.google.com/us/category/phones?hl=en-US"
+MOTOROLA_SITEMAP_URL = "https://www.motorola.com/us/en/sitemap.xml"
+
+
+def google_sku_prices(config_html):
+    """[{model, storage, msrp, price}] from a Pixel configuration page. Each
+    storage button names its own phone, so Pro and Pro XL stay apart."""
+    rows = {}
+    for match in re.finditer(
+            r'data-variant-selection="_(pixel_[a-z0-9_]+?)_(\d+[gt]b)_[a-z_]+"'
+            r'(?:(?!data-variant-selection=).)*?data-test="(storage_)?selection_panel"'
+            r'[^>]*>(.*?)</button>', config_html, re.S):
+        prices = [float(p.replace(",", ""))
+                  for p in re.findall(r"\$([\d,]+(?:\.\d\d)?)", match.group(4))]
+        name = re.match(r"pixel_\d+[a-z]?(?:_pro)?(?:_fold|_xl)?", match.group(1))
+        if not prices or not name:
+            continue
+        model = " ".join("XL" if w == "xl" else w if w[0].isdigit() else w.title()
+                         for w in name.group(0).split("_"))
+        storage = match.group(2).upper()
+        row = {"model": model, "storage": storage,
+               "msrp": max(prices), "price": min(prices)}
+        if match.group(3):
+            rows[model, storage] = row
+        else:  # the phone button: starting price of the size it opens with
+            rows.setdefault((model, storage), row)
+    return list(rows.values())
+
+
+def google_trade_example(product_html):
+    """The store's own example, e.g. $540 toward Pixel 11 Pro for a Pixel 10
+    Pro. Values for other phones need a Google sign-in, so they stay out."""
+    rows = {}
+    for amount, new, old in re.findall(
+            r"\$([\d,]+) estimated trade in value for (?:Google )?"
+            r"(Pixel [\w ]+?) based on trade in value of ([\w+ ]+?) device",
+            product_html):
+        rows[new] = {"device": f"toward {new}", "oldDevice": old,
+                     "maxCredit": float(amount.replace(",", "")),
+                     "category": "typical trade-in, good condition"}
+    return list(rows.values())
+
+
+def collect_google(date, fetcher=fetch, sleep=time.sleep):
+    status, body = fetcher(GOOGLE_LIST_URL)
+    slugs = sorted(set(re.findall(r"/(?:product|config)/(pixel_\d+[a-z_]*)", body)))
+    print(f"Google list: HTTP {status} phones {len(slugs)}")
+    prices, table = [], []
+    for slug in slugs:
+        for kind, parse, out in (("config", google_sku_prices, prices),
+                                 ("product", google_trade_example, table)):
+            sleep(SPACING_SECONDS)
+            status, page = fetcher(
+                f"https://store.google.com/us/{kind}/{slug}?hl=en-US")
+            found = parse(page) if status == 200 else []
+            print(f"Google {kind} {slug}: HTTP {status} rows {len(found)}")
+            out += found
+    return _store_record("Google", date, prices, table, GOOGLE_LIST_URL)
+
+
+def motorola_price(page_html):
+    """List and sale price of a phone that is in stock, or None."""
+    def meta(name):
+        found = re.search(rf'<meta name="{name}" content="([^"]*)"', page_html)
+        return found.group(1).strip() if found else ""
+
+    name = next((p["model"] for p in parse_products(page_html)), "")
+    if (meta("productstatus") != "Available" or not name
+            or not meta("productprice")):
+        return None
+    msrp = float(meta("productprice"))
+    model = re.sub(r"^motorola ", "", name, flags=re.I).replace(" - ", " ")
+    return {"model": model.strip(), "msrp": msrp,
+            "storage": meta("hard_drive").replace(" ", ""),
+            "price": float(meta("productpromotionprice") or msrp)}
+
+
+def collect_motorola(date, fetcher=fetch, sleep=time.sleep):
+    status, body = fetcher(MOTOROLA_SITEMAP_URL)
+    urls = sorted(set(re.findall(
+        r"<loc>\s*(https://www\.motorola\.com/us/en/p/phones/[^<\s]+)", body)))
+    print(f"Motorola sitemap: HTTP {status} phones {len(urls)}")
+    prices = []
+    for url in urls:
+        sleep(SPACING_SECONDS)
+        status, page = fetcher(url)
+        row = motorola_price(page) if status == 200 else None
+        print(f"Motorola {url.rsplit('/', 2)[1]}: HTTP {status} {row and row['price']}")
+        if row:
+            prices.append(row)
+    return _store_record("Motorola", date, prices, [], MOTOROLA_SITEMAP_URL)
+
+
+def _store_record(brand, date, prices, table, url):
+    if not prices:
+        return None
+    base = {}
+    for row in sorted(prices, key=lambda x: x["msrp"]):
+        base.setdefault(row["model"], row)
+    return {
+        "channel": "manufacturer", "brand": brand, "observedDate": date,
+        "stale": False,
+        "products": [{"model": m, "listPriceFrom": r["msrp"]}
+                     for m, r in base.items()],
+        "prices": [{"brand": brand, **r} for r in prices],
+        "tradeIn": {"perModelTable": table,
+                    "maxCredit": max((r["maxCredit"] for r in table), default=None)},
+        "source": {"type": "public_page", "urls": {"list": url}},
+    }
+
+
 def _apply_record(dataset, brand, record, date):
     manufacturers = dataset.setdefault("manufacturers", {})
     if record is not None:
@@ -639,10 +752,12 @@ def _apply_record(dataset, brand, record, date):
                                 "tradeIn": {"perModelTable": []}}
 
 
-def update_dataset(previous, apple_record, samsung_record, date):
+def update_dataset(previous, apple_record, samsung_record, date, others=None):
     dataset = previous or {"meta": {}, "manufacturers": {}, "tradeInHistory": []}
     _apply_record(dataset, "Apple", apple_record, date)
     _apply_record(dataset, "Samsung", samsung_record, date)
+    for brand, record in (others or {}).items():
+        _apply_record(dataset, brand, record, date)
     dataset.setdefault("meta", {})["lastCheckedDate"] = date
     return dataset
 
@@ -671,17 +786,19 @@ def main():
             previous = json.loads(source.read_text(encoding="utf-8"))
         except Exception:
             previous = None
-    try:
-        apple_record = collect_apple(date)
-    except Exception as exc:
-        print(f"Apple collection FAILED ({exc}); preserving previous")
-        apple_record = None
-    try:
-        samsung_record = collect_samsung(date)
-    except Exception as exc:
-        print(f"Samsung collection FAILED ({exc}); preserving previous")
-        samsung_record = None
-    dataset = update_dataset(previous, apple_record, samsung_record, date)
+    def run(collect):
+        try:
+            return collect(date)
+        except Exception as exc:
+            print(f"{collect.__name__} FAILED ({exc}); preserving previous")
+            return None
+
+    # Four different sites: side by side, each still one request at a time.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        apple_record, samsung_record, google_record, motorola_record = pool.map(
+            run, (collect_apple, collect_samsung, collect_google, collect_motorola))
+    dataset = update_dataset(previous, apple_record, samsung_record, date,
+                             {"Google": google_record, "Motorola": motorola_record})
     DATA.mkdir(parents=True, exist_ok=True)
     DATASET.write_text(json.dumps(dataset, ensure_ascii=False, indent=1),
                        encoding="utf-8")
@@ -695,7 +812,10 @@ def main():
           f"tradeInRows={len(apple['tradeIn']['perModelTable'])}; "
           f"Samsung stale={samsung.get('stale')} "
           f"models={len(samsung.get('models', []))} "
-          f"tradeInRows={len(samsung['tradeIn']['perModelTable'])}")
+          f"tradeInRows={len(samsung['tradeIn']['perModelTable'])}; "
+          + "; ".join(f"{b} stale={dataset['manufacturers'][b].get('stale')} "
+                      f"models={len(dataset['manufacturers'][b]['products'])}"
+                      for b in ("Google", "Motorola")))
     return 0
 
 

@@ -698,7 +698,8 @@ def _preserve(previous, fresh):
         old = prev_channels.get(account)
         if not section.get("offers") and old and old.get("offers"):
             kept = dict(old)
-            kept["stale"] = True
+            # A refused rerun does not undo the same day's earlier success.
+            kept["stale"] = old.get("observedDate") != fresh.get("observedDate")
             kept["probeOnly"] = False
             channels[account] = kept
     # Amazon rotates one query a day: models another day found stay, with their

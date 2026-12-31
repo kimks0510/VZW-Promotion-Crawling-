@@ -204,6 +204,12 @@ def collect_legacy(carrier: str, snapshot_name: str, out_name: str,
         filled = fill_tmobile_picks(
             records, json.loads(amounts_path.read_text(encoding="utf-8")))
         print(f"T-Mobile deep: {filled} lower-plan amounts from phone pages")
+        # Phones whose offer moved since the page was read: read them again.
+        status["tmobilePlanAmounts"] = {"filled": filled, "needsReading": sorted({
+            f"{r['headlineModel']} {r['category']}" for r in records
+            if r["legacy"].get("picksRequired") and r.get("headlineCredit")
+            and r["brand"] in ("Samsung", "Apple", "Google")
+            and not r["legacy"].get("pickAmountsObserved")})}
     if not stale:
         apply_apple_terms(records, carrier, snap_date)
     # A stale snapshot (AT&T 403-preserved) is not a fresh observation and
