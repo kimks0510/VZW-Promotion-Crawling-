@@ -1,12 +1,12 @@
 {
  "meta": {
-  "lastCheckedDate": "2026-12-30"
+  "lastCheckedDate": "2026-12-31"
  },
  "manufacturers": {
   "Apple": {
    "channel": "manufacturer",
    "brand": "Apple",
-   "observedDate": "2026-12-30",
+   "observedDate": "2026-12-31",
    "stale": false,
    "products": [
     {
@@ -184,7 +184,7 @@
   "Samsung": {
    "channel": "manufacturer",
    "brand": "Samsung",
-   "observedDate": "2026-12-30",
+   "observedDate": "2026-12-31",
    "stale": false,
    "models": [
     {
@@ -748,6 +748,178 @@
   },
   {
    "date": "2026-12-30",
+   "brand": "Samsung",
+   "perModelTable": [
+    {
+     "device": "toward Galaxy S26 Ultra",
+     "maxCredit": 1020,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy S26+",
+     "maxCredit": 440,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy S26",
+     "maxCredit": 440,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy S26 FE",
+     "maxCredit": 440,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy Z Fold8",
+     "maxCredit": 800,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy Z Flip8",
+     "maxCredit": 400,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy A17 5G",
+     "maxCredit": 120,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy A27 5G",
+     "maxCredit": 120,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy A37 5G",
+     "maxCredit": 205,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy A57 5G",
+     "maxCredit": 205,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy Z Fold8 Ultra",
+     "maxCredit": 800,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "Galaxy Z Fold8",
+     "maxCredit": 800,
+     "category": "standalone trade-in"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "brand": "Apple",
+   "perModelTable": [
+    {
+     "device": "iPhone 17 Pro Max",
+     "maxCredit": 855,
+     "category": "iPhone Trade-In Values"
+    },
+    {
+     "device": "iPhone 17 Pro",
+     "maxCredit": 740,
+     "category": "iPhone Trade-In Values"
+    },
+    {
+     "device": "iPhone Air",
+     "maxCredit": 615,
+     "category": "iPhone Trade-In Values"
+    },
+    {
+     "device": "iPhone 17",
+     "maxCredit": 615,
+     "category": "iPhone Trade-In Values"
+    },
+    {
+     "device": "Apple Watch Ultra 3",
+     "maxCredit": 430,
+     "category": "Apple Watch Trade In Values"
+    },
+    {
+     "device": "Apple Watch Series 11",
+     "maxCredit": 200,
+     "category": "Apple Watch Trade In Values"
+    },
+    {
+     "device": "Apple Watch SE (3rd generation)",
+     "maxCredit": 115,
+     "category": "Apple Watch Trade In Values"
+    },
+    {
+     "device": "Apple Watch Series 10",
+     "maxCredit": 155,
+     "category": "Apple Watch Trade In Values"
+    },
+    {
+     "device": "iPad Pro",
+     "maxCredit": 915,
+     "category": "iPad Trade In Values"
+    },
+    {
+     "device": "iPad",
+     "maxCredit": 300,
+     "category": "iPad Trade In Values"
+    },
+    {
+     "device": "iPad Air",
+     "maxCredit": 525,
+     "category": "iPad Trade In Values"
+    },
+    {
+     "device": "iPad mini",
+     "maxCredit": 340,
+     "category": "iPad Trade In Values"
+    },
+    {
+     "device": "MacBook Pro",
+     "maxCredit": 1435,
+     "category": "Mac Trade In Values"
+    },
+    {
+     "device": "MacBook Air",
+     "maxCredit": 795,
+     "category": "Mac Trade In Values"
+    },
+    {
+     "device": "iMac",
+     "maxCredit": 440,
+     "category": "Mac Trade In Values"
+    },
+    {
+     "device": "Mac mini",
+     "maxCredit": 645,
+     "category": "Mac Trade In Values"
+    },
+    {
+     "device": "Samsung Galaxy S22 Ultra 5G",
+     "maxCredit": 125,
+     "category": null
+    },
+    {
+     "device": "Samsung Galaxy S22 5G",
+     "maxCredit": 80,
+     "category": null
+    },
+    {
+     "device": "Google Pixel 9 Pro",
+     "maxCredit": 265,
+     "category": null
+    },
+    {
+     "device": "OnePlus 13",
+     "maxCredit": 250,
+     "category": null
+    }
+   ]
+  },
+  {
+   "date": "2026-12-31",
    "brand": "Samsung",
    "perModelTable": [
     {

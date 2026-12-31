@@ -2,8 +2,8 @@
  "meta": {
   "description": "Observed promotion periods from daily collection runs. firstSeenDate is the first day we observed the promotion (seeded entries may have started earlier); ended_observed means absent from a later successful collection.",
   "seeding": "Aggregate history files carry no per-promotion keys, so tracking starts at the first deep run; entries present then are seeded=true.",
-  "updatedDate": "2026-12-30",
-  "entities": 229
+  "updatedDate": "2026-12-31",
+  "entities": 226
  },
  "entities": {
   "Verizon:promo4407073": {
@@ -13,13 +13,13 @@
    "benefitModel": "Apple iPhone Duo",
    "headlineModel": "Apple iPhone Duo",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -53,13 +53,13 @@
    "benefitModel": "Apple iPhone Duo",
    "headlineModel": "Apple iPhone Duo",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -93,13 +93,13 @@
    "benefitModel": "Tablet",
    "headlineModel": "Apple iPhone Duo",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -168,13 +168,13 @@
    "benefitModel": "Smartwatch",
    "headlineModel": "Apple iPhone Duo",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -243,13 +243,13 @@
    "benefitModel": "Watch SE (2nd Gen)",
    "headlineModel": "Apple iPhone Duo",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -335,13 +335,13 @@
    "benefitModel": "Apple iPhone Duo",
    "headlineModel": "Apple iPhone Duo",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -374,13 +374,13 @@
    "benefitModel": "Apple iPhone Duo",
    "headlineModel": "Apple iPhone Duo",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -412,13 +412,13 @@
    "benefitModel": "Motorola razr 2026 - with Crystals by Swarovski®",
    "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -449,13 +449,13 @@
    "benefitModel": "Tablet",
    "headlineModel": "Google Pixel 11",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -519,13 +519,13 @@
    "benefitModel": "Motorola razr 2026 - with Crystals by Swarovski®",
    "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -558,13 +558,13 @@
    "benefitModel": "Pixel Watch 5",
    "headlineModel": "Galaxy S26 FE",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -671,13 +671,13 @@
    "benefitModel": "Smartwatch",
    "headlineModel": "Galaxy S26 FE",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -784,13 +784,13 @@
    "benefitModel": "moto watch ultra",
    "headlineModel": "Galaxy S26 FE",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -897,13 +897,13 @@
    "benefitModel": "Galaxy Tab A11+ 5G",
    "headlineModel": "Google Pixel 11",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -967,13 +967,13 @@
    "benefitModel": "Motorola razr 2026 - with Crystals by Swarovski®",
    "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1005,13 +1005,13 @@
    "benefitModel": "Motorola razr 2026 - with Crystals by Swarovski®",
    "headlineModel": "Motorola razr 2026 - with Crystals by Swarovski®",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1042,13 +1042,13 @@
    "benefitModel": "Motorola razr fold 2026",
    "headlineModel": "Motorola razr fold 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1081,13 +1081,13 @@
    "benefitModel": "Motorola razr+ 2026",
    "headlineModel": "Motorola razr+ 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1137,13 +1137,13 @@
    "benefitModel": "Galaxy Z Fold8",
    "headlineModel": "Galaxy Z Fold8",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1177,13 +1177,13 @@
    "benefitModel": "Galaxy Z Fold8",
    "headlineModel": "Galaxy Z Fold8",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1217,13 +1217,13 @@
    "benefitModel": "Tablet",
    "headlineModel": "Galaxy S26 FE",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1298,13 +1298,13 @@
    "benefitModel": "Galaxy Z Fold8",
    "headlineModel": "Galaxy Z Fold8",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1337,13 +1337,13 @@
    "benefitModel": "Galaxy Tab A11+ 5G",
    "headlineModel": "Galaxy S26 FE",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1418,13 +1418,13 @@
    "benefitModel": "Galaxy Z Fold8",
    "headlineModel": "Galaxy Z Fold8",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1460,13 +1460,13 @@
    "benefitModel": "Galaxy Z Fold8",
    "headlineModel": "Galaxy Z Fold8",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1500,13 +1500,13 @@
    "benefitModel": "Galaxy Z Fold8",
    "headlineModel": "Galaxy Z Fold8",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1540,13 +1540,13 @@
    "benefitModel": "Galaxy S26 FE",
    "headlineModel": "Galaxy S26 FE",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1578,13 +1578,13 @@
    "benefitModel": "Galaxy S26 FE",
    "headlineModel": "Galaxy S26 FE",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1613,13 +1613,13 @@
    "benefitModel": "Galaxy S26 FE",
    "headlineModel": "Galaxy S26 FE",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1652,13 +1652,13 @@
    "benefitModel": "Galaxy S26 FE",
    "headlineModel": "Galaxy S26 FE",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1691,7 +1691,7 @@
    "headlineModel": "Galaxy S26 FE",
    "firstSeenDate": "2026-12-19",
    "lastSeenDate": "2026-12-30",
-   "status": "ongoing",
+   "status": "ended_observed",
    "seeded": true,
    "periods": [
     {
@@ -1725,13 +1725,13 @@
    "benefitModel": "Galaxy S26 FE",
    "headlineModel": "Galaxy S26 FE",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1760,13 +1760,13 @@
    "benefitModel": "Google Pixel 11 Pro",
    "headlineModel": "Google Pixel 11 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1797,13 +1797,13 @@
    "benefitModel": "Google Pixel 11 Pro",
    "headlineModel": "Google Pixel 11 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1836,13 +1836,13 @@
    "benefitModel": "Google Pixel 11 Pro",
    "headlineModel": "Google Pixel 11 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1876,13 +1876,13 @@
    "benefitModel": "Google Pixel 11 Pro",
    "headlineModel": "Google Pixel 11 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1913,13 +1913,13 @@
    "benefitModel": "Galaxy Z Fold8 Ultra",
    "headlineModel": "Galaxy Z Fold8 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1952,13 +1952,13 @@
    "benefitModel": "Motorola razr+ 2026",
    "headlineModel": "Motorola razr+ 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -1991,13 +1991,13 @@
    "benefitModel": "Google Pixel 11",
    "headlineModel": "Google Pixel 11",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2026,13 +2026,13 @@
    "benefitModel": "Google Pixel 11",
    "headlineModel": "Google Pixel 11",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2064,13 +2064,13 @@
    "benefitModel": "Google Pixel 11",
    "headlineModel": "Google Pixel 11",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2099,13 +2099,13 @@
    "benefitModel": "Google Pixel 11",
    "headlineModel": "Google Pixel 11",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2134,13 +2134,13 @@
    "benefitModel": "Google Pixel 11 Pro XL",
    "headlineModel": "Google Pixel 11 Pro XL",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2173,13 +2173,13 @@
    "benefitModel": "Google Pixel 11 Pro Fold",
    "headlineModel": "Google Pixel 11 Pro Fold",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2211,13 +2211,13 @@
    "benefitModel": "Galaxy S26",
    "headlineModel": "Galaxy S26",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2249,13 +2249,13 @@
    "benefitModel": "Galaxy S26",
    "headlineModel": "Galaxy S26",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2285,13 +2285,13 @@
    "benefitModel": "Galaxy S26",
    "headlineModel": "Galaxy S26",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2324,13 +2324,13 @@
    "benefitModel": "Galaxy S26",
    "headlineModel": "Galaxy S26",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2363,13 +2363,13 @@
    "benefitModel": "Galaxy S26",
    "headlineModel": "Galaxy S26",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2399,13 +2399,13 @@
    "benefitModel": "Galaxy S26",
    "headlineModel": "Galaxy S26",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2435,13 +2435,13 @@
    "benefitModel": "Galaxy A17 5G",
    "headlineModel": "Galaxy A17 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2473,13 +2473,13 @@
    "benefitModel": "Galaxy A17 5G",
    "headlineModel": "Galaxy A17 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2508,13 +2508,13 @@
    "benefitModel": "Galaxy A17 5G",
    "headlineModel": "Galaxy A17 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2546,13 +2546,13 @@
    "benefitModel": "Galaxy A17 5G",
    "headlineModel": "Galaxy A17 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2581,13 +2581,13 @@
    "benefitModel": "Galaxy A17 5G",
    "headlineModel": "Galaxy A17 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2616,13 +2616,13 @@
    "benefitModel": "Galaxy S26+",
    "headlineModel": "Galaxy S26+",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2654,13 +2654,13 @@
    "benefitModel": "Galaxy S26+",
    "headlineModel": "Galaxy S26+",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2693,13 +2693,13 @@
    "benefitModel": "Galaxy S26 Ultra",
    "headlineModel": "Galaxy S26 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2732,13 +2732,13 @@
    "benefitModel": "Motorola moto g - 2026",
    "headlineModel": "Motorola moto g - 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2770,13 +2770,13 @@
    "benefitModel": "Motorola razr - 2026",
    "headlineModel": "Motorola razr - 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2808,13 +2808,13 @@
    "benefitModel": "Motorola razr - 2026",
    "headlineModel": "Motorola razr - 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2843,13 +2843,13 @@
    "benefitModel": "Motorola razr - 2026",
    "headlineModel": "Motorola razr - 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2881,13 +2881,13 @@
    "benefitModel": "Motorola razr - 2026",
    "headlineModel": "Motorola razr - 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2916,13 +2916,13 @@
    "benefitModel": "Galaxy A37 5G",
    "headlineModel": "Galaxy A37 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2954,13 +2954,13 @@
    "benefitModel": "Galaxy A37 5G",
    "headlineModel": "Galaxy A37 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -2989,13 +2989,13 @@
    "benefitModel": "Galaxy A37 5G",
    "headlineModel": "Galaxy A37 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3027,13 +3027,13 @@
    "benefitModel": "Galaxy A37 5G",
    "headlineModel": "Galaxy A37 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3062,13 +3062,13 @@
    "benefitModel": "Galaxy A37 5G",
    "headlineModel": "Galaxy A37 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3097,13 +3097,13 @@
    "benefitModel": "Motorola edge - 2026",
    "headlineModel": "Motorola edge - 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3135,13 +3135,13 @@
    "benefitModel": "Motorola edge - 2026",
    "headlineModel": "Motorola edge - 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3170,13 +3170,13 @@
    "benefitModel": "Motorola edge - 2026",
    "headlineModel": "Motorola edge - 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3209,13 +3209,13 @@
    "benefitModel": "Motorola edge - 2026",
    "headlineModel": "Motorola edge - 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3247,13 +3247,13 @@
    "benefitModel": "Motorola edge - 2026",
    "headlineModel": "Motorola edge - 2026",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3282,13 +3282,13 @@
    "benefitModel": "Apple iPhone 17e",
    "headlineModel": "Apple iPhone 17e",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3320,13 +3320,13 @@
    "benefitModel": "Apple iPhone 17e",
    "headlineModel": "Apple iPhone 17e",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3355,13 +3355,13 @@
    "benefitModel": "Apple iPhone 17e",
    "headlineModel": "Apple iPhone 17e",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3393,13 +3393,13 @@
    "benefitModel": "Apple iPhone 17e",
    "headlineModel": "Apple iPhone 17e",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3428,13 +3428,13 @@
    "benefitModel": "Apple iPhone 17e",
    "headlineModel": "Apple iPhone 17e",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3463,13 +3463,13 @@
    "benefitModel": "Motorola razr FIFA World Cup 26™ Edition",
    "headlineModel": "Motorola razr FIFA World Cup 26™ Edition",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3503,13 +3503,13 @@
    "benefitModel": "Apple iPhone 14 (Certified Pre-Owned)",
    "headlineModel": "Apple iPhone 14 (Certified Pre-Owned)",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3620,13 +3620,13 @@
    "benefitModel": "Apple iPhone 16",
    "headlineModel": "Apple iPhone 16",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3659,13 +3659,13 @@
    "benefitModel": "Apple iPhone 17 Pro",
    "headlineModel": "Apple iPhone 17 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3695,13 +3695,13 @@
    "benefitModel": "Orbic Trophy 5G",
    "headlineModel": "Orbic Trophy 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3733,13 +3733,13 @@
    "benefitModel": "Orbic Trophy 5G",
    "headlineModel": "Orbic Trophy 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3785,13 +3785,13 @@
    "benefitModel": "Orbic Trophy 5G",
    "headlineModel": "Orbic Trophy 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3823,13 +3823,13 @@
    "benefitModel": "Apple iPhone 17",
    "headlineModel": "Apple iPhone 17",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3861,13 +3861,13 @@
    "benefitModel": "Apple iPhone 17",
    "headlineModel": "Apple iPhone 17",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3896,13 +3896,13 @@
    "benefitModel": "Apple iPhone 17",
    "headlineModel": "Apple iPhone 17",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3934,13 +3934,13 @@
    "benefitModel": "Apple iPhone 17",
    "headlineModel": "Apple iPhone 17",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -3969,13 +3969,13 @@
    "benefitModel": "Apple iPhone 17",
    "headlineModel": "Apple iPhone 17",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4004,13 +4004,13 @@
    "benefitModel": "Apple iPhone Air",
    "headlineModel": "Apple iPhone Air",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4042,13 +4042,13 @@
    "benefitModel": "Apple iPhone Air",
    "headlineModel": "Apple iPhone Air",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4080,13 +4080,13 @@
    "benefitModel": "Kyocera DuraForce PRO 3",
    "headlineModel": "Kyocera DuraForce PRO 3",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4118,13 +4118,13 @@
    "benefitModel": "Galaxy S25",
    "headlineModel": "Galaxy S25",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4156,13 +4156,13 @@
    "benefitModel": "Galaxy S25 Edge",
    "headlineModel": "Galaxy S25 Edge",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4194,13 +4194,13 @@
    "benefitModel": "Galaxy S25 Edge",
    "headlineModel": "Galaxy S25 Edge",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4232,13 +4232,13 @@
    "benefitModel": "Galaxy S25 Ultra",
    "headlineModel": "Galaxy S25 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4271,13 +4271,13 @@
    "benefitModel": "Apple iPhone 16e",
    "headlineModel": "Apple iPhone 16e",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4309,13 +4309,13 @@
    "benefitModel": "iPhone 18 Pro",
    "headlineModel": "iPhone 18 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4344,13 +4344,13 @@
    "benefitModel": "iPhone Duo",
    "headlineModel": "iPhone Duo",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4379,13 +4379,13 @@
    "benefitModel": "iPhone 18 Pro Max",
    "headlineModel": "iPhone 18 Pro Max",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4414,13 +4414,13 @@
    "benefitModel": "iPhone 17",
    "headlineModel": "iPhone 17",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4466,13 +4466,13 @@
    "benefitModel": "iPhone 17 Pro",
    "headlineModel": "iPhone 17 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4501,13 +4501,13 @@
    "benefitModel": "iPhone 17e",
    "headlineModel": "iPhone 17e",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4553,13 +4553,13 @@
    "benefitModel": "Galaxy Z Fold8",
    "headlineModel": "Galaxy Z Fold8",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4588,13 +4588,13 @@
    "benefitModel": "Galaxy S26 Ultra",
    "headlineModel": "Galaxy S26 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4640,13 +4640,13 @@
    "benefitModel": "Galaxy S26 FE",
    "headlineModel": "Galaxy S26 FE",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4675,13 +4675,13 @@
    "benefitModel": "Galaxy Z Fold8 Ultra",
    "headlineModel": "Galaxy Z Fold8 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4706,22 +4706,22 @@
   "T-Mobile:5033833c19008c52": {
    "carrier": "T-Mobile",
    "promotionId": null,
-   "category": "T/I",
+   "category": "EIP",
    "benefitModel": "Galaxy S26",
    "headlineModel": "Galaxy S26",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
     "brand": "Samsung",
-    "category": "T/I",
+    "category": "EIP",
     "benefitType": "bill_credits",
     "benefitModel": "Galaxy S26",
     "models": [
@@ -4762,13 +4762,13 @@
    "benefitModel": "Galaxy Watch Ultra2 47mm",
    "headlineModel": "Galaxy Watch Ultra2 47mm",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4798,7 +4798,7 @@
    "headlineModel": "Galaxy Watch9 40mm",
    "firstSeenDate": "2026-12-19",
    "lastSeenDate": "2026-12-30",
-   "status": "ongoing",
+   "status": "ended_observed",
    "seeded": true,
    "periods": [
     {
@@ -4832,13 +4832,13 @@
    "benefitModel": "Galaxy Ring",
    "headlineModel": "Galaxy Ring",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4867,13 +4867,13 @@
    "benefitModel": "Pixel 11 Pro",
    "headlineModel": "Pixel 11 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4902,13 +4902,13 @@
    "benefitModel": "Pixel 11",
    "headlineModel": "Pixel 11",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4937,13 +4937,13 @@
    "benefitModel": "Pixel 11 Pro XL",
    "headlineModel": "Pixel 11 Pro XL",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -4972,13 +4972,13 @@
    "benefitModel": "Pixel 11 Pro Fold",
    "headlineModel": "Pixel 11 Pro Fold",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5007,13 +5007,13 @@
    "benefitModel": "Pixel 11 Pro",
    "headlineModel": "Pixel 11 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5043,7 +5043,7 @@
    "headlineModel": "Pixel 11 Pro XL",
    "firstSeenDate": "2026-12-19",
    "lastSeenDate": "2026-12-30",
-   "status": "ongoing",
+   "status": "ended_observed",
    "seeded": true,
    "periods": [
     {
@@ -5077,13 +5077,13 @@
    "benefitModel": "Pixel 11",
    "headlineModel": "Pixel 11",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5112,13 +5112,13 @@
    "benefitModel": "Pixel 10",
    "headlineModel": "Pixel 10",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5147,13 +5147,13 @@
    "benefitModel": "Pixel 11 Pro Fold",
    "headlineModel": "Pixel 11 Pro Fold",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5182,13 +5182,13 @@
    "benefitModel": "Pixel Watch 5 41mm",
    "headlineModel": "Pixel Watch 5 41mm",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5217,13 +5217,13 @@
    "benefitModel": "iPhone Duo",
    "headlineModel": "iPhone Duo",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5253,13 +5253,13 @@
    "benefitModel": "iPhone 18 Pro",
    "headlineModel": "iPhone 18 Pro",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5289,13 +5289,13 @@
    "benefitModel": "iPhone 18 Pro Max",
    "headlineModel": "iPhone 18 Pro Max",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5325,13 +5325,13 @@
    "benefitModel": "iPhone 17 Pro",
    "headlineModel": "iPhone 17 Pro",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5360,13 +5360,13 @@
    "benefitModel": "iPhone 17 Pro Max",
    "headlineModel": "iPhone 17 Pro Max",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5395,13 +5395,13 @@
    "benefitModel": "Galaxy S26 Ultra",
    "headlineModel": "Galaxy S26 Ultra",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5482,13 +5482,13 @@
    "benefitModel": "Galaxy S26",
    "headlineModel": "Galaxy S26",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5518,13 +5518,13 @@
    "benefitModel": "Pixel 11 Pro",
    "headlineModel": "Pixel 11 Pro",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5554,13 +5554,13 @@
    "benefitModel": "Pixel 11 Pro XL",
    "headlineModel": "Pixel 11 Pro XL",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5607,13 +5607,13 @@
    "benefitModel": "Pixel 10a",
    "headlineModel": "Pixel 10a",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5643,13 +5643,13 @@
    "benefitModel": "edge 2026",
    "headlineModel": "edge 2026",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5678,13 +5678,13 @@
    "benefitModel": "moto g - 2026",
    "headlineModel": "moto g - 2026",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5713,13 +5713,13 @@
    "benefitModel": "razr ultra - 2025",
    "headlineModel": "razr ultra - 2025",
    "firstSeenDate": "2026-11-01",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5749,13 +5749,13 @@
    "benefitModel": "Simplicity Plan (BYOD)",
    "headlineModel": "BYOD (bring your own device)",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5785,13 +5785,13 @@
    "benefitModel": "Galaxy Z Fold8",
    "headlineModel": "Galaxy Z Fold8",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5820,13 +5820,13 @@
    "benefitModel": "Galaxy Z Flip8",
    "headlineModel": "Galaxy Z Flip8",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5855,13 +5855,13 @@
    "benefitModel": "Galaxy Z Fold8 Ultra",
    "headlineModel": "Galaxy Z Fold8 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5890,13 +5890,13 @@
    "benefitModel": "Galaxy S26 Ultra",
    "headlineModel": "Galaxy S26 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5925,13 +5925,13 @@
    "benefitModel": "Activation/Upgrade fee (one-time, per line)",
    "headlineModel": "Activation/Upgrade fee (one-time, per line)",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5962,13 +5962,13 @@
    "benefitModel": "Switch & Save discount",
    "headlineModel": "Switch & Save discount",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -5997,13 +5997,13 @@
    "benefitModel": "Bring a Number discount",
    "headlineModel": "Bring a Number discount",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6032,13 +6032,13 @@
    "benefitModel": "AutoPay discount (per line)",
    "headlineModel": "AutoPay discount (per line)",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6067,13 +6067,13 @@
    "benefitModel": "Mobile + Home discount",
    "headlineModel": "Mobile + Home discount",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6102,13 +6102,13 @@
    "benefitModel": "Accessory bundle discount",
    "headlineModel": "Accessory bundle discount",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6137,13 +6137,13 @@
    "benefitModel": "Verizon Loyalty (Verizon Dollars)",
    "headlineModel": "Verizon Loyalty (Verizon Dollars)",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6172,13 +6172,13 @@
    "benefitModel": "Group discount (student)",
    "headlineModel": "Group discount (student)",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6207,13 +6207,13 @@
    "benefitModel": "iPhone Duo",
    "headlineModel": "iPhone Duo",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6242,13 +6242,13 @@
    "benefitModel": "iPhone 18 Pro",
    "headlineModel": "iPhone 18 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6277,13 +6277,13 @@
    "benefitModel": "iPhone Air",
    "headlineModel": "iPhone Air",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6312,13 +6312,13 @@
    "benefitModel": "iPhone 17 Pro Max",
    "headlineModel": "iPhone 17 Pro Max",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6347,13 +6347,13 @@
    "benefitModel": "Galaxy S26+",
    "headlineModel": "Galaxy S26+",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6382,13 +6382,13 @@
    "benefitModel": "Galaxy S26",
    "headlineModel": "Galaxy S26",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6400,7 +6400,7 @@
      "Galaxy S26"
     ],
     "lineActions": [
-     "NEW_NON_PORT"
+     "UPG"
     ],
     "headlineCredits": [
      999.99
@@ -6417,13 +6417,13 @@
    "benefitModel": "Galaxy S26+",
    "headlineModel": "Galaxy S26+",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6452,13 +6452,13 @@
    "benefitModel": "Galaxy Tab A11+ 5G",
    "headlineModel": "Galaxy Tab A11+ 5G",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6487,13 +6487,13 @@
    "benefitModel": "Switch payoff (per line)",
    "headlineModel": "Switch payoff (per line)",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6522,13 +6522,13 @@
    "benefitModel": "BYOD Saver plan credit",
    "headlineModel": "BYOD Saver plan credit",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6557,13 +6557,13 @@
    "benefitModel": "Home Internet bundle discount",
    "headlineModel": "Home Internet bundle discount",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6592,13 +6592,13 @@
    "benefitModel": "Multi-line BOGO (4 lines)",
    "headlineModel": "Multi-line BOGO (4 lines)",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6627,13 +6627,13 @@
    "benefitModel": "Accessory bundle discount",
    "headlineModel": "Accessory bundle discount",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6713,13 +6713,13 @@
    "benefitModel": "Galaxy S26 FE",
    "headlineModel": "Galaxy S26 FE",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6748,13 +6748,13 @@
    "benefitModel": "Galaxy Z Fold8",
    "headlineModel": "Galaxy Z Fold8",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6784,13 +6784,13 @@
    "benefitModel": "Galaxy Z Fold8 Ultra",
    "headlineModel": "Galaxy Z Fold8 Ultra",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6820,13 +6820,13 @@
    "benefitModel": "Pixel 11",
    "headlineModel": "Pixel 11",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6855,13 +6855,13 @@
    "benefitModel": "Switch/port-in reward card",
    "headlineModel": "Switch/port-in reward card",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6890,13 +6890,13 @@
    "benefitModel": "Appreciation discount (military/teachers/responders)",
    "headlineModel": "Appreciation discount (military/teachers/responders)",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6925,13 +6925,13 @@
    "benefitModel": "Wireless + fiber bundle",
    "headlineModel": "Wireless + fiber bundle",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6960,13 +6960,13 @@
    "benefitModel": "AutoPay/paperless discount",
    "headlineModel": "AutoPay/paperless discount",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -6996,7 +6996,7 @@
    "headlineModel": "iPhone 17",
    "firstSeenDate": "2026-12-21",
    "lastSeenDate": "2026-12-30",
-   "status": "ongoing",
+   "status": "ended_observed",
    "seeded": false,
    "periods": [
     {
@@ -7032,7 +7032,7 @@
    "headlineModel": "Galaxy S26+",
    "firstSeenDate": "2026-12-21",
    "lastSeenDate": "2026-12-30",
-   "status": "ongoing",
+   "status": "ended_observed",
    "seeded": false,
    "periods": [
     {
@@ -7060,42 +7060,6 @@
     ]
    }
   },
-  "AT&T:78c076cf40620200": {
-   "carrier": "AT&T",
-   "promotionId": null,
-   "category": "T/I",
-   "benefitModel": "Galaxy Z Flip8",
-   "headlineModel": "Galaxy Z Flip8",
-   "firstSeenDate": "2026-12-21",
-   "lastSeenDate": "2026-12-30",
-   "status": "ongoing",
-   "seeded": false,
-   "periods": [
-    {
-     "firstSeenDate": "2026-12-21",
-     "lastSeenDate": "2026-12-30"
-    }
-   ],
-   "signature": {
-    "brand": "Samsung",
-    "category": "T/I",
-    "benefitType": "bill_credits",
-    "benefitModel": "Galaxy Z Flip8",
-    "models": [
-     "Galaxy Z Flip8"
-    ],
-    "lineActions": [
-     "NEW_NON_PORT",
-     "UPG"
-    ],
-    "headlineCredits": [
-     1199.99
-    ],
-    "termMonths": [
-     36
-    ]
-   }
-  },
   "Verizon:promo4407696": {
    "carrier": "Verizon",
    "promotionId": "promo4407696",
@@ -7103,13 +7067,13 @@
    "benefitModel": "Apple iPhone 18 Pro",
    "headlineModel": "Apple iPhone 18 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -7145,13 +7109,13 @@
    "benefitModel": "Google Pixel 11 Pro",
    "headlineModel": "Google Pixel 11 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -7187,7 +7151,7 @@
    "headlineModel": "Google Pixel 11",
    "firstSeenDate": "2026-12-19",
    "lastSeenDate": "2026-12-30",
-   "status": "ongoing",
+   "status": "ended_observed",
    "seeded": true,
    "periods": [
     {
@@ -7228,7 +7192,7 @@
    "headlineModel": "Google Pixel 11 Pro XL",
    "firstSeenDate": "2026-12-19",
    "lastSeenDate": "2026-12-30",
-   "status": "ongoing",
+   "status": "ended_observed",
    "seeded": true,
    "periods": [
     {
@@ -7268,13 +7232,13 @@
    "benefitModel": "Apple iPhone 17 Pro",
    "headlineModel": "Apple iPhone 17 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -7309,13 +7273,13 @@
    "benefitModel": "Apple iPhone 17 Pro",
    "headlineModel": "Apple iPhone 17 Pro",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -7350,13 +7314,13 @@
    "benefitModel": "Apple iPhone 17 Pro Max",
    "headlineModel": "Apple iPhone 17 Pro Max",
    "firstSeenDate": "2026-12-19",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-12-19",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ],
    "signature": {
@@ -7412,13 +7376,13 @@
     ]
    },
    "firstSeenDate": "2026-12-30",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-30",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ]
   },
@@ -7450,13 +7414,13 @@
     ]
    },
    "firstSeenDate": "2026-12-30",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-30",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ]
   },
@@ -7485,13 +7449,13 @@
     ]
    },
    "firstSeenDate": "2026-12-30",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-30",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ]
   },
@@ -7520,13 +7484,13 @@
     ]
    },
    "firstSeenDate": "2026-12-30",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-30",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ]
   },
@@ -7555,13 +7519,13 @@
     ]
    },
    "firstSeenDate": "2026-12-30",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-30",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ]
   },
@@ -7591,7 +7555,7 @@
    },
    "firstSeenDate": "2026-12-30",
    "lastSeenDate": "2026-12-30",
-   "status": "ongoing",
+   "status": "ended_observed",
    "seeded": false,
    "periods": [
     {
@@ -7626,7 +7590,7 @@
    },
    "firstSeenDate": "2026-12-30",
    "lastSeenDate": "2026-12-30",
-   "status": "ongoing",
+   "status": "ended_observed",
    "seeded": false,
    "periods": [
     {
@@ -7661,7 +7625,7 @@
    },
    "firstSeenDate": "2026-12-30",
    "lastSeenDate": "2026-12-30",
-   "status": "ongoing",
+   "status": "ended_observed",
    "seeded": false,
    "periods": [
     {
@@ -7696,7 +7660,7 @@
    },
    "firstSeenDate": "2026-12-30",
    "lastSeenDate": "2026-12-30",
-   "status": "ongoing",
+   "status": "ended_observed",
    "seeded": false,
    "periods": [
     {
@@ -7730,13 +7694,13 @@
     ]
    },
    "firstSeenDate": "2026-12-30",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-30",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ]
   },
@@ -7765,13 +7729,13 @@
     ]
    },
    "firstSeenDate": "2026-12-30",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-30",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ]
   },
@@ -7801,7 +7765,7 @@
    },
    "firstSeenDate": "2026-12-30",
    "lastSeenDate": "2026-12-30",
-   "status": "ongoing",
+   "status": "ended_observed",
    "seeded": false,
    "periods": [
     {
@@ -7836,7 +7800,7 @@
    },
    "firstSeenDate": "2026-12-30",
    "lastSeenDate": "2026-12-30",
-   "status": "ongoing",
+   "status": "ended_observed",
    "seeded": false,
    "periods": [
     {
@@ -7871,7 +7835,7 @@
    },
    "firstSeenDate": "2026-12-30",
    "lastSeenDate": "2026-12-30",
-   "status": "ongoing",
+   "status": "ended_observed",
    "seeded": false,
    "periods": [
     {
@@ -7905,13 +7869,13 @@
     ]
    },
    "firstSeenDate": "2026-12-30",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-30",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ]
   },
@@ -7940,13 +7904,13 @@
     ]
    },
    "firstSeenDate": "2026-12-30",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-30",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ]
   },
@@ -7975,13 +7939,13 @@
     ]
    },
    "firstSeenDate": "2026-12-30",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-30",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ]
   },
@@ -8010,13 +7974,13 @@
     ]
    },
    "firstSeenDate": "2026-12-30",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-30",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ]
   },
@@ -8046,7 +8010,7 @@
    },
    "firstSeenDate": "2026-12-30",
    "lastSeenDate": "2026-12-30",
-   "status": "ongoing",
+   "status": "ended_observed",
    "seeded": false,
    "periods": [
     {
@@ -8081,7 +8045,7 @@
    },
    "firstSeenDate": "2026-12-30",
    "lastSeenDate": "2026-12-30",
-   "status": "ongoing",
+   "status": "ended_observed",
    "seeded": false,
    "periods": [
     {
@@ -8116,7 +8080,7 @@
    },
    "firstSeenDate": "2026-12-30",
    "lastSeenDate": "2026-12-30",
-   "status": "ongoing",
+   "status": "ended_observed",
    "seeded": false,
    "periods": [
     {
@@ -8150,13 +8114,13 @@
     ]
    },
    "firstSeenDate": "2026-12-30",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-30",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ]
   },
@@ -8185,13 +8149,13 @@
     ]
    },
    "firstSeenDate": "2026-12-30",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-30",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ]
   },
@@ -8220,13 +8184,13 @@
     ]
    },
    "firstSeenDate": "2026-12-30",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-30",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ]
   },
@@ -8255,13 +8219,13 @@
     ]
    },
    "firstSeenDate": "2026-12-30",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-30",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ]
   },
@@ -8290,13 +8254,13 @@
     ]
    },
    "firstSeenDate": "2026-12-30",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-30",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ]
   },
@@ -8325,13 +8289,13 @@
     ]
    },
    "firstSeenDate": "2026-12-30",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-30",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ]
   },
@@ -8361,7 +8325,7 @@
    },
    "firstSeenDate": "2026-12-30",
    "lastSeenDate": "2026-12-30",
-   "status": "ongoing",
+   "status": "ended_observed",
    "seeded": false,
    "periods": [
     {
@@ -8396,7 +8360,7 @@
    },
    "firstSeenDate": "2026-12-30",
    "lastSeenDate": "2026-12-30",
-   "status": "ongoing",
+   "status": "ended_observed",
    "seeded": false,
    "periods": [
     {
@@ -8420,7 +8384,8 @@
      "Galaxy S26+"
     ],
     "lineActions": [
-     "NEW_NON_PORT"
+     "NEW_NON_PORT",
+     "UPG"
     ],
     "headlineCredits": [
      1199.99
@@ -8430,13 +8395,13 @@
     ]
    },
    "firstSeenDate": "2026-12-30",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-30",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ]
   },
@@ -8455,7 +8420,8 @@
      "iPhone 17"
     ],
     "lineActions": [
-     "NEW_NON_PORT"
+     "NEW_NON_PORT",
+     "UPG"
     ],
     "headlineCredits": [
      929.99
@@ -8465,13 +8431,13 @@
     ]
    },
    "firstSeenDate": "2026-12-30",
-   "lastSeenDate": "2026-12-30",
+   "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-30",
-     "lastSeenDate": "2026-12-30"
+     "lastSeenDate": "2026-12-31"
     }
    ]
   },
@@ -8501,12 +8467,86 @@
    },
    "firstSeenDate": "2026-12-30",
    "lastSeenDate": "2026-12-30",
-   "status": "ongoing",
+   "status": "ended_observed",
    "seeded": false,
    "periods": [
     {
      "firstSeenDate": "2026-12-30",
      "lastSeenDate": "2026-12-30"
+    }
+   ]
+  },
+  "AT&T:d2e5dcfbc0bd0788": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "T/I",
+   "benefitModel": "Galaxy Z Flip8",
+   "headlineModel": "Galaxy Z Flip8",
+   "firstSeenDate": "2026-12-21",
+   "lastSeenDate": "2026-12-31",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-21",
+     "lastSeenDate": "2026-12-31"
+    }
+   ],
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Flip8",
+    "models": [
+     "Galaxy Z Flip8"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT",
+     "UPG"
+    ],
+    "headlineCredits": [
+     1199.99
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "previousIds": [
+    "78c076cf40620200"
+   ]
+  },
+  "AT&T:a3f48761f2363148": {
+   "carrier": "AT&T",
+   "promotionId": null,
+   "category": "EIP",
+   "benefitModel": "Pixel 10",
+   "headlineModel": "Pixel 10",
+   "signature": {
+    "brand": "Google",
+    "category": "EIP",
+    "benefitType": "bill_credits",
+    "benefitModel": "Pixel 10",
+    "models": [
+     "Pixel 10"
+    ],
+    "lineActions": [
+     "NEW_NON_PORT"
+    ],
+    "headlineCredits": [
+     0.0
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2026-12-31",
+   "lastSeenDate": "2026-12-31",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2026-12-31",
+     "lastSeenDate": "2026-12-31"
     }
    ]
   }

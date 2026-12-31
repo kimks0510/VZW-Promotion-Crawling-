@@ -1,7 +1,7 @@
 {
  "country": "CA",
  "currency": "CAD",
- "observedDate": "2026-12-30",
+ "observedDate": "2026-12-31",
  "bell": {
   "stale": false,
   "cards": [
@@ -642,7 +642,7 @@
     "planMonthlyFrom": 90.0
    }
   ],
-  "observedDate": "2026-12-30",
+  "observedDate": "2026-12-31",
   "source": {
    "type": "public_page",
    "url": "https://www.bell.ca/Accessibility_services/Mobile_handsets"
@@ -1365,7 +1365,7 @@
     "flags": []
    }
   ],
-  "observedDate": "2026-12-30",
+  "observedDate": "2026-12-31",
   "diagnostics": {
    "hasNextData": true,
    "keyPaths": [],
@@ -2929,7 +2929,7 @@
     "planCondition": null
    }
   ],
-  "observedDate": "2026-12-30",
+  "observedDate": "2026-12-31",
   "probeOnly": false,
   "diagnostics": {
    "apiDevices": 76,
@@ -2946,7 +2946,7 @@
    "site": "Telus",
    "url": "https://www.telus.com/en/mobility/devices/category/phones",
    "status": 200,
-   "bytes": 586242,
+   "bytes": 586243,
    "hasNextData": true
   },
   {
@@ -2961,7 +2961,7 @@
    "site": "AppleCA",
    "url": "https://www.apple.com/ca/shop/trade-in",
    "status": 200,
-   "bytes": 350679
+   "bytes": 350723
   }
  ],
  "manufacturers": {
@@ -2970,7 +2970,7 @@
    "country": "CA",
    "currency": "CAD",
    "stale": false,
-   "observedDate": "2026-12-30",
+   "observedDate": "2026-12-31",
    "tradeIn": {
     "perModelTable": [
      {
@@ -3061,7 +3061,7 @@
    "brand": "Samsung",
    "country": "CA",
    "currency": "CAD",
-   "observedDate": "2026-12-30",
+   "observedDate": "2026-12-31",
    "stale": false,
    "models": [
     {
@@ -3517,5 +3517,5 @@
    }
   }
  },
- "lastCheckedDate": "2026-12-30"
+ "lastCheckedDate": "2026-12-31"
 }
