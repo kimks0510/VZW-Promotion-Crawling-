@@ -1,10 +1,10 @@
 미국 T-Mobile Galaxy Z Fold8 프로모션은 12/31 기준 2건, T/I 1건, EIP 1건, CRM 0건, ETC 0건 (진행중 2건)
 
 □ T/I (Trade-in)
-- UPG, $1,200/미확인/미확인, 36개월, (Line Charge $35), 12/19~진행중
+- UPG, $1,200/1,000/300, 36개월, (Line Charge $35), 12/19~진행중
 
 □ EIP (월 할부)
-- NEW Non-Port, $1,200/미확인/미확인, 36개월, (Line Charge $35), 12/19~진행중
+- NEW Non-Port, $1,200/1,000/600, 36개월, (Line Charge $35), 12/19~진행중
 
 □ CRM
 - 없음 (미수집/미확인)

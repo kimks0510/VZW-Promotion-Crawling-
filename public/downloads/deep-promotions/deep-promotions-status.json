@@ -10,7 +10,8 @@
    "mid": 24,
    "low": 3
   },
-  "failures": 0
+  "failures": 0,
+  "upgPlanFilled": 85
  },
  "verizon": {
   "ok": true,
@@ -63,20 +64,20 @@
      "not_applicable": 23
     },
     "mid": {
-     "filled": 630,
-     "ineligible": 35,
+     "filled": 656,
+     "ineligible": 9,
      "not_applicable": 23
     },
     "low": {
-     "filled": 605,
-     "ineligible": 60,
+     "filled": 656,
+     "ineligible": 9,
      "not_applicable": 23
     }
    },
    "planTierCreditFilled": {
     "high": 665,
-    "mid": 630,
-    "low": 605
+    "mid": 656,
+    "low": 656
    },
    "generationTiersFilled": 76,
    "lineActionKnown": 683,
@@ -100,20 +101,20 @@
      "not_applicable": 22
     },
     "mid": {
-     "filled": 83,
+     "filled": 95,
      "not_applicable": 22,
-     "ineligible": 15
+     "ineligible": 3
     },
     "low": {
-     "filled": 73,
-     "ineligible": 25,
-     "not_applicable": 22
+     "filled": 95,
+     "not_applicable": 22,
+     "ineligible": 3
     }
    },
    "planTierCreditFilled": {
     "high": 97,
-    "mid": 82,
-    "low": 72
+    "mid": 94,
+    "low": 94
    },
    "generationTiersFilled": 46,
    "lineActionKnown": 115,
@@ -164,20 +165,19 @@
      "not_applicable": 11
     },
     "mid": {
-     "ineligible": 14,
-     "filled": 16,
+     "filled": 26,
+     "ineligible": 4,
      "not_applicable": 11
     },
     "low": {
-     "ineligible": 25,
-     "filled": 5,
+     "filled": 30,
      "not_applicable": 11
     }
    },
    "planTierCreditFilled": {
     "high": 30,
-    "mid": 16,
-    "low": 5
+    "mid": 26,
+    "low": 30
    },
    "generationTiersFilled": 16,
    "lineActionKnown": 39,

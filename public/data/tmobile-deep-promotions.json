@@ -42,8 +42,9 @@
      "planNames": [
       "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 930,
+     "monthly": 7.5,
+     "picks": 2
     },
     {
      "tier": 3,
@@ -51,8 +52,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 700,
+     "monthly": 13.89,
+     "picks": 1
     }
    ],
    "headlineCredit": 1199.99,
@@ -85,9 +87,7 @@
    "evidence": null,
    "unknownFields": [
     "crm",
-    "followUp",
-    "planTiers.low(ineligible-below-threshold)",
-    "planTiers.mid(ineligible-below-threshold)"
+    "followUp"
    ],
    "legacy": {
     "offerId": "b7820af927513044",
@@ -107,8 +107,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -118,7 +118,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 3
+    "picksRequired": 3,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -140,6 +141,20 @@
      "status": "current",
      "requirement": "$95+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix More",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -153,30 +168,40 @@
      "termMonths": 36,
      "totalMonthly": 95.0,
      "totalCostTerm": 3420.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 499.99,
+      "netDeltaTerm": 940.01
+     }
     },
     {
      "label": "Mid",
      "planName": "T-Mix More",
      "planMonthly": 75,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 7.5,
+     "creditTotal": 930,
+     "monthlyCredit": 25.83,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 82.5,
+     "totalCostTerm": 2970.0,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 230,
+      "netDeltaTerm": 490
+     }
     },
     {
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 13.89,
+     "creditTotal": 700,
+     "monthlyCredit": 19.44,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 68.89,
+     "totalCostTerm": 2480.04,
      "vsLow": null
     }
    ]
@@ -213,8 +238,9 @@
      "planNames": [
       "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 930,
+     "monthly": 29.72,
+     "picks": 2
     },
     {
      "tier": 3,
@@ -222,8 +248,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 700,
+     "monthly": 36.11,
+     "picks": 1
     }
    ],
    "headlineCredit": 1200.0,
@@ -256,9 +283,7 @@
    "evidence": null,
    "unknownFields": [
     "crm",
-    "followUp",
-    "planTiers.low(ineligible-below-threshold)",
-    "planTiers.mid(ineligible-below-threshold)"
+    "followUp"
    ],
    "legacy": {
     "offerId": "fbca6b51956a5721",
@@ -278,8 +303,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -289,7 +314,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 3
+    "picksRequired": 3,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -311,6 +337,20 @@
      "status": "current",
      "requirement": "$95+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix More",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -324,30 +364,40 @@
      "termMonths": 36,
      "totalMonthly": 117.22,
      "totalCostTerm": 4219.92,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 500.0,
+      "netDeltaTerm": 940.0
+     }
     },
     {
      "label": "Mid",
      "planName": "T-Mix More",
      "planMonthly": 75,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 29.72,
+     "creditTotal": 930,
+     "monthlyCredit": 25.83,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 104.72,
+     "totalCostTerm": 3769.92,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 230,
+      "netDeltaTerm": 490
+     }
     },
     {
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 36.11,
+     "creditTotal": 700,
+     "monthlyCredit": 19.44,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 91.11,
+     "totalCostTerm": 3279.96,
      "vsLow": null
     }
    ]
@@ -384,8 +434,9 @@
      "planNames": [
       "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 930,
+     "monthly": 10.28,
+     "picks": 2
     },
     {
      "tier": 3,
@@ -393,8 +444,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 700,
+     "monthly": 16.67,
+     "picks": 1
     }
    ],
    "headlineCredit": 1200.0,
@@ -427,9 +479,7 @@
    "evidence": null,
    "unknownFields": [
     "crm",
-    "followUp",
-    "planTiers.low(ineligible-below-threshold)",
-    "planTiers.mid(ineligible-below-threshold)"
+    "followUp"
    ],
    "legacy": {
     "offerId": "92dae5ecfe29d22e",
@@ -449,8 +499,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -460,7 +510,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 3
+    "picksRequired": 3,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -482,6 +533,20 @@
      "status": "current",
      "requirement": "$95+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix More",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -495,30 +560,40 @@
      "termMonths": 36,
      "totalMonthly": 97.78,
      "totalCostTerm": 3520.08,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 500.0,
+      "netDeltaTerm": 940.0
+     }
     },
     {
      "label": "Mid",
      "planName": "T-Mix More",
      "planMonthly": 75,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 10.28,
+     "creditTotal": 930,
+     "monthlyCredit": 25.83,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 85.28,
+     "totalCostTerm": 3070.08,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 230,
+      "netDeltaTerm": 490
+     }
     },
     {
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 16.67,
+     "creditTotal": 700,
+     "monthlyCredit": 19.44,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 71.67,
+     "totalCostTerm": 2580.12,
      "vsLow": null
     }
    ]
@@ -564,8 +639,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 300,
+     "monthly": 47.22,
+     "picks": 1
     }
    ],
    "headlineCredit": 1200.0,
@@ -585,7 +661,7 @@
       "amountsByPlanTier": [
        1200.0,
        null,
-       null
+       300
       ],
       "amountUnit": "credit_total"
      },
@@ -640,7 +716,6 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "planTiers.low(ineligible-below-threshold)",
     "planTiers.mid(ineligible-below-threshold)"
    ],
    "legacy": {
@@ -678,7 +753,7 @@
     "tierStatus": {
      "high": "filled",
      "mid": "ineligible",
-     "low": "ineligible"
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -688,7 +763,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 3
+    "picksRequired": 3,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -710,6 +786,13 @@
      "status": "current",
      "requirement": "$95+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -723,7 +806,12 @@
      "termMonths": 36,
      "totalMonthly": 117.22,
      "totalCostTerm": 4219.92,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 900.0,
+      "netDeltaTerm": 540.0
+     }
     },
     {
      "label": "Mid",
@@ -741,12 +829,12 @@
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 47.22,
+     "creditTotal": 300,
+     "monthlyCredit": 8.33,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 102.22,
+     "totalCostTerm": 3679.92,
      "vsLow": null
     }
    ]
@@ -792,8 +880,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 700,
+     "monthly": 6.39,
+     "picks": 1
     }
    ],
    "headlineCredit": 929.99,
@@ -826,8 +915,7 @@
    "evidence": null,
    "unknownFields": [
     "crm",
-    "followUp",
-    "planTiers.low(ineligible-below-threshold)"
+    "followUp"
    ],
    "legacy": {
     "offerId": "b8bffa7b59af5623",
@@ -848,7 +936,7 @@
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -858,7 +946,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 2
+    "picksRequired": 2,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -887,6 +976,13 @@
      "status": "current",
      "requirement": "$75+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$75+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -900,7 +996,12 @@
      "termMonths": 36,
      "totalMonthly": 95.0,
      "totalCostTerm": 3420.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 229.99,
+      "netDeltaTerm": 1210.01
+     }
     },
     {
      "label": "Mid",
@@ -912,18 +1013,23 @@
      "termMonths": 36,
      "totalMonthly": 75.0,
      "totalCostTerm": 2700.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 229.99,
+      "netDeltaTerm": 490.01
+     }
     },
     {
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 6.39,
+     "creditTotal": 700,
+     "monthlyCredit": 19.44,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 61.39,
+     "totalCostTerm": 2210.04,
      "vsLow": null
     }
    ]
@@ -969,8 +1075,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 300,
+     "monthly": 25.0,
+     "picks": 1
     }
    ],
    "headlineCredit": 1199.99,
@@ -990,7 +1097,7 @@
       "amountsByPlanTier": [
        1199.99,
        null,
-       null
+       300
       ],
       "amountUnit": "credit_total"
      },
@@ -1045,7 +1152,6 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "planTiers.low(ineligible-below-threshold)",
     "planTiers.mid(ineligible-below-threshold)"
    ],
    "legacy": {
@@ -1083,7 +1189,7 @@
     "tierStatus": {
      "high": "filled",
      "mid": "ineligible",
-     "low": "ineligible"
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -1093,7 +1199,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 3
+    "picksRequired": 3,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -1115,6 +1222,13 @@
      "status": "current",
      "requirement": "$95+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -1128,7 +1242,12 @@
      "termMonths": 36,
      "totalMonthly": 95.0,
      "totalCostTerm": 3420.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 899.99,
+      "netDeltaTerm": 540.01
+     }
     },
     {
      "label": "Mid",
@@ -1146,12 +1265,12 @@
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 25.0,
+     "creditTotal": 300,
+     "monthlyCredit": 8.33,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 80.0,
+     "totalCostTerm": 2880.0,
      "vsLow": null
     }
    ]
@@ -1197,8 +1316,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 300,
+     "monthly": 22.22,
+     "picks": 1
     }
    ],
    "headlineCredit": 1099.99,
@@ -1218,7 +1338,7 @@
       "amountsByPlanTier": [
        1099.99,
        null,
-       null
+       300
       ],
       "amountUnit": "credit_total"
      },
@@ -1273,7 +1393,6 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "planTiers.low(ineligible-below-threshold)",
     "planTiers.mid(ineligible-below-threshold)"
    ],
    "legacy": {
@@ -1311,7 +1430,7 @@
     "tierStatus": {
      "high": "filled",
      "mid": "ineligible",
-     "low": "ineligible"
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -1321,7 +1440,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 3
+    "picksRequired": 3,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -1343,6 +1463,13 @@
      "status": "current",
      "requirement": "$95+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -1356,7 +1483,12 @@
      "termMonths": 36,
      "totalMonthly": 95.0,
      "totalCostTerm": 3420.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 799.99,
+      "netDeltaTerm": 640.01
+     }
     },
     {
      "label": "Mid",
@@ -1374,12 +1506,12 @@
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 22.22,
+     "creditTotal": 300,
+     "monthlyCredit": 8.33,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 77.22,
+     "totalCostTerm": 2779.92,
      "vsLow": null
     }
    ]
@@ -1425,8 +1557,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 300,
+     "monthly": 22.22,
+     "picks": 1
     }
    ],
    "headlineCredit": 930.0,
@@ -1446,7 +1579,7 @@
       "amountsByPlanTier": [
        930.0,
        930.0,
-       null
+       300
       ],
       "amountUnit": "credit_total"
      },
@@ -1500,8 +1633,7 @@
    "evidence": null,
    "unknownFields": [
     "crm",
-    "followUp",
-    "planTiers.low(ineligible-below-threshold)"
+    "followUp"
    ],
    "legacy": {
     "offerId": "15641ff64e97ed2b",
@@ -1538,7 +1670,7 @@
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -1548,7 +1680,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 2
+    "picksRequired": 2,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -1577,6 +1710,13 @@
      "status": "current",
      "requirement": "$75+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$75+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -1590,7 +1730,12 @@
      "termMonths": 36,
      "totalMonthly": 99.72,
      "totalCostTerm": 3589.92,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 630.0,
+      "netDeltaTerm": 810.0
+     }
     },
     {
      "label": "Mid",
@@ -1602,18 +1747,23 @@
      "termMonths": 36,
      "totalMonthly": 79.72,
      "totalCostTerm": 2869.92,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 630.0,
+      "netDeltaTerm": 90.0
+     }
     },
     {
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 22.22,
+     "creditTotal": 300,
+     "monthlyCredit": 8.33,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 77.22,
+     "totalCostTerm": 2779.92,
      "vsLow": null
     }
    ]
@@ -1853,8 +2003,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 300,
+     "monthly": 25.0,
+     "picks": 1
     }
    ],
    "headlineCredit": 1199.99,
@@ -1874,7 +2025,7 @@
       "amountsByPlanTier": [
        1199.99,
        null,
-       null
+       300
       ],
       "amountUnit": "credit_total"
      },
@@ -1929,7 +2080,6 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "planTiers.low(ineligible-below-threshold)",
     "planTiers.mid(ineligible-below-threshold)"
    ],
    "legacy": {
@@ -1967,7 +2117,7 @@
     "tierStatus": {
      "high": "filled",
      "mid": "ineligible",
-     "low": "ineligible"
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -1977,7 +2127,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 3
+    "picksRequired": 3,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -1999,6 +2150,13 @@
      "status": "current",
      "requirement": "$95+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -2012,7 +2170,12 @@
      "termMonths": 36,
      "totalMonthly": 95.0,
      "totalCostTerm": 3420.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 899.99,
+      "netDeltaTerm": 540.01
+     }
     },
     {
      "label": "Mid",
@@ -2030,12 +2193,12 @@
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 25.0,
+     "creditTotal": 300,
+     "monthlyCredit": 8.33,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 80.0,
+     "totalCostTerm": 2880.0,
      "vsLow": null
     }
    ]
@@ -2072,8 +2235,9 @@
      "planNames": [
       "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1000,
+     "monthly": 5.56,
+     "picks": 2
     },
     {
      "tier": 3,
@@ -2081,8 +2245,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 600,
+     "monthly": 16.67,
+     "picks": 1
     }
    ],
    "headlineCredit": 1199.99,
@@ -2116,9 +2281,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.new_vs_aal",
-    "planTiers.low(ineligible-below-threshold)",
-    "planTiers.mid(ineligible-below-threshold)"
+    "lineActions.new_vs_aal"
    ],
    "legacy": {
     "offerId": "093e629be9bd2b1e",
@@ -2138,8 +2301,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -2149,7 +2312,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 3
+    "picksRequired": 3,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -2171,6 +2335,20 @@
      "status": "current",
      "requirement": "$95+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix More",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -2184,30 +2362,40 @@
      "termMonths": 36,
      "totalMonthly": 95.0,
      "totalCostTerm": 3420.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 599.99,
+      "netDeltaTerm": 840.01
+     }
     },
     {
      "label": "Mid",
      "planName": "T-Mix More",
      "planMonthly": 75,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 5.56,
+     "creditTotal": 1000,
+     "monthlyCredit": 27.78,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 80.56,
+     "totalCostTerm": 2900.16,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 400,
+      "netDeltaTerm": 320
+     }
     },
     {
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 16.67,
+     "creditTotal": 600,
+     "monthlyCredit": 16.67,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 71.67,
+     "totalCostTerm": 2580.12,
      "vsLow": null
     }
    ]
@@ -2244,8 +2432,9 @@
      "planNames": [
       "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1000,
+     "monthly": 25.0,
+     "picks": 2
     },
     {
      "tier": 3,
@@ -2253,8 +2442,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 300,
+     "monthly": 44.44,
+     "picks": 1
     }
    ],
    "headlineCredit": 1200.0,
@@ -2273,8 +2463,8 @@
       ],
       "amountsByPlanTier": [
        1200.0,
-       null,
-       null
+       1000,
+       300
       ],
       "amountUnit": "credit_total"
      },
@@ -2316,9 +2506,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.upg_inferred_from_trade_only",
-    "planTiers.low(ineligible-below-threshold)",
-    "planTiers.mid(ineligible-below-threshold)"
+    "lineActions.upg_inferred_from_trade_only"
    ],
    "legacy": {
     "offerId": "2a1bf6edb68bc8d0",
@@ -2349,8 +2537,8 @@
     ],
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -2360,7 +2548,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 3
+    "picksRequired": 3,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -2382,6 +2571,20 @@
      "status": "current",
      "requirement": "$95+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix More",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -2395,30 +2598,40 @@
      "termMonths": 36,
      "totalMonthly": 114.44,
      "totalCostTerm": 4119.84,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 900.0,
+      "netDeltaTerm": 540.0
+     }
     },
     {
      "label": "Mid",
      "planName": "T-Mix More",
      "planMonthly": 75,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 25.0,
+     "creditTotal": 1000,
+     "monthlyCredit": 27.78,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 100.0,
+     "totalCostTerm": 3600.0,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 700,
+      "netDeltaTerm": 20
+     }
     },
     {
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 44.44,
+     "creditTotal": 300,
+     "monthlyCredit": 8.33,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 99.44,
+     "totalCostTerm": 3579.84,
      "vsLow": null
     }
    ]
@@ -2455,8 +2668,9 @@
      "planNames": [
       "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1000,
+     "monthly": 11.11,
+     "picks": 2
     },
     {
      "tier": 3,
@@ -2464,8 +2678,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 600,
+     "monthly": 22.22,
+     "picks": 1
     }
    ],
    "headlineCredit": 1200.0,
@@ -2499,9 +2714,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.new_vs_aal",
-    "planTiers.low(ineligible-below-threshold)",
-    "planTiers.mid(ineligible-below-threshold)"
+    "lineActions.new_vs_aal"
    ],
    "legacy": {
     "offerId": "f4f28a1a62105225",
@@ -2521,8 +2734,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -2532,7 +2745,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 3
+    "picksRequired": 3,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -2554,6 +2768,20 @@
      "status": "current",
      "requirement": "$95+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix More",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -2567,30 +2795,40 @@
      "termMonths": 36,
      "totalMonthly": 100.56,
      "totalCostTerm": 3620.16,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 600.0,
+      "netDeltaTerm": 840.0
+     }
     },
     {
      "label": "Mid",
      "planName": "T-Mix More",
      "planMonthly": 75,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 11.11,
+     "creditTotal": 1000,
+     "monthlyCredit": 27.78,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 86.11,
+     "totalCostTerm": 3099.96,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 400,
+      "netDeltaTerm": 320
+     }
     },
     {
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 22.22,
+     "creditTotal": 600,
+     "monthlyCredit": 16.67,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 77.22,
+     "totalCostTerm": 2779.92,
      "vsLow": null
     }
    ]
@@ -2627,8 +2865,9 @@
      "planNames": [
       "T-Mix More"
      ],
-     "credit": 1199.99,
-     "monthly": 0.0
+     "credit": 1000,
+     "monthly": 5.56,
+     "picks": 2
     },
     {
      "tier": 3,
@@ -2636,8 +2875,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 300,
+     "monthly": 25.0,
+     "picks": 1
     }
    ],
    "headlineCredit": 1199.99,
@@ -2656,8 +2896,8 @@
       ],
       "amountsByPlanTier": [
        1199.99,
-       1199.99,
-       null
+       1000,
+       300
       ],
       "amountUnit": "credit_total"
      },
@@ -2699,8 +2939,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.upg_inferred_from_trade_only",
-    "planTiers.low(ineligible-below-threshold)"
+    "lineActions.upg_inferred_from_trade_only"
    ],
    "legacy": {
     "offerId": "10509f3de98bdc9a",
@@ -2732,7 +2971,7 @@
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -2742,7 +2981,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 3
+    "picksRequired": 3,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -2771,6 +3011,13 @@
      "status": "current",
      "requirement": "$75+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$75+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -2784,30 +3031,40 @@
      "termMonths": 36,
      "totalMonthly": 95.0,
      "totalCostTerm": 3420.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 899.99,
+      "netDeltaTerm": 540.01
+     }
     },
     {
      "label": "Mid",
      "planName": "T-Mix More",
      "planMonthly": 75,
-     "deviceMonthly": 0.0,
-     "creditTotal": 1199.99,
-     "monthlyCredit": 33.33,
+     "deviceMonthly": 5.56,
+     "creditTotal": 1000,
+     "monthlyCredit": 27.78,
      "termMonths": 36,
-     "totalMonthly": 75.0,
-     "totalCostTerm": 2700.0,
-     "vsLow": null
+     "totalMonthly": 80.56,
+     "totalCostTerm": 2900.16,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 700,
+      "netDeltaTerm": 20
+     }
     },
     {
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 25.0,
+     "creditTotal": 300,
+     "monthlyCredit": 8.33,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 80.0,
+     "totalCostTerm": 2880.0,
      "vsLow": null
     }
    ]
@@ -3038,8 +3295,9 @@
      "planNames": [
       "T-Mix More"
      ],
-     "credit": 1200.0,
-     "monthly": 25.0
+     "credit": 1000,
+     "monthly": 30.56,
+     "picks": 2
     },
     {
      "tier": 3,
@@ -3047,8 +3305,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 300,
+     "monthly": 50.0,
+     "picks": 1
     }
    ],
    "headlineCredit": 1200.0,
@@ -3067,8 +3326,8 @@
       ],
       "amountsByPlanTier": [
        1200.0,
-       1200.0,
-       null
+       1000,
+       300
       ],
       "amountUnit": "credit_total"
      },
@@ -3110,8 +3369,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.upg_inferred_from_trade_only",
-    "planTiers.low(ineligible-below-threshold)"
+    "lineActions.upg_inferred_from_trade_only"
    ],
    "legacy": {
     "offerId": "87fe3157b14f0ec9",
@@ -3143,7 +3401,7 @@
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -3153,7 +3411,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 3
+    "picksRequired": 3,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -3182,6 +3441,13 @@
      "status": "current",
      "requirement": "$75+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$75+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -3195,30 +3461,40 @@
      "termMonths": 36,
      "totalMonthly": 120.0,
      "totalCostTerm": 4320.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 900.0,
+      "netDeltaTerm": 540.0
+     }
     },
     {
      "label": "Mid",
      "planName": "T-Mix More",
      "planMonthly": 75,
-     "deviceMonthly": 25.0,
-     "creditTotal": 1200.0,
-     "monthlyCredit": 33.33,
+     "deviceMonthly": 30.56,
+     "creditTotal": 1000,
+     "monthlyCredit": 27.78,
      "termMonths": 36,
-     "totalMonthly": 100.0,
-     "totalCostTerm": 3600.0,
-     "vsLow": null
+     "totalMonthly": 105.56,
+     "totalCostTerm": 3800.16,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 700,
+      "netDeltaTerm": 20
+     }
     },
     {
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 50.0,
+     "creditTotal": 300,
+     "monthlyCredit": 8.33,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 105.0,
+     "totalCostTerm": 3780.0,
      "vsLow": null
     }
    ]
@@ -3264,8 +3540,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 300,
+     "monthly": 19.44,
+     "picks": 1
     }
    ],
    "headlineCredit": 999.99,
@@ -3285,7 +3562,7 @@
       "amountsByPlanTier": [
        999.99,
        999.99,
-       null
+       300
       ],
       "amountUnit": "credit_total"
      },
@@ -3327,8 +3604,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.upg_inferred_from_trade_only",
-    "planTiers.low(ineligible-below-threshold)"
+    "lineActions.upg_inferred_from_trade_only"
    ],
    "legacy": {
     "offerId": "05ef5b7e8a45514a",
@@ -3360,7 +3636,7 @@
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -3370,7 +3646,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 2
+    "picksRequired": 2,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -3399,6 +3676,13 @@
      "status": "current",
      "requirement": "$75+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$75+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -3412,7 +3696,12 @@
      "termMonths": 36,
      "totalMonthly": 95.0,
      "totalCostTerm": 3420.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 699.99,
+      "netDeltaTerm": 740.01
+     }
     },
     {
      "label": "Mid",
@@ -3424,18 +3713,23 @@
      "termMonths": 36,
      "totalMonthly": 75.0,
      "totalCostTerm": 2700.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 699.99,
+      "netDeltaTerm": 20.01
+     }
     },
     {
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 19.44,
+     "creditTotal": 300,
+     "monthlyCredit": 8.33,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 74.44,
+     "totalCostTerm": 2679.84,
      "vsLow": null
     }
    ]
@@ -3481,8 +3775,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 600,
+     "monthly": 11.11,
+     "picks": 1
     }
    ],
    "headlineCredit": 999.99,
@@ -3516,8 +3811,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.new_vs_aal",
-    "planTiers.low(ineligible-below-threshold)"
+    "lineActions.new_vs_aal"
    ],
    "legacy": {
     "offerId": "5033833c19008c52",
@@ -3538,7 +3832,7 @@
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -3548,7 +3842,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 2
+    "picksRequired": 2,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -3577,6 +3872,13 @@
      "status": "current",
      "requirement": "$75+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$75+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -3590,7 +3892,12 @@
      "termMonths": 36,
      "totalMonthly": 95.0,
      "totalCostTerm": 3420.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 399.99,
+      "netDeltaTerm": 1040.01
+     }
     },
     {
      "label": "Mid",
@@ -3602,18 +3909,23 @@
      "termMonths": 36,
      "totalMonthly": 75.0,
      "totalCostTerm": 2700.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 399.99,
+      "netDeltaTerm": 320.01
+     }
     },
     {
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 11.11,
+     "creditTotal": 600,
+     "monthlyCredit": 16.67,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 66.11,
+     "totalCostTerm": 2379.96,
      "vsLow": null
     }
    ]
@@ -3650,8 +3962,9 @@
      "planNames": [
       "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1000,
+     "monthly": 25.0,
+     "picks": 2
     },
     {
      "tier": 3,
@@ -3659,8 +3972,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 600,
+     "monthly": 36.11,
+     "picks": 1
     }
    ],
    "headlineCredit": 1200.0,
@@ -3694,9 +4008,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.new_vs_aal",
-    "planTiers.low(ineligible-below-threshold)",
-    "planTiers.mid(ineligible-below-threshold)"
+    "lineActions.new_vs_aal"
    ],
    "legacy": {
     "offerId": "26618766b334dbfb",
@@ -3716,8 +4028,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -3727,7 +4039,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 3
+    "picksRequired": 3,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -3749,6 +4062,20 @@
      "status": "current",
      "requirement": "$95+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix More",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -3762,30 +4089,40 @@
      "termMonths": 36,
      "totalMonthly": 114.44,
      "totalCostTerm": 4119.84,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 600.0,
+      "netDeltaTerm": 840.0
+     }
     },
     {
      "label": "Mid",
      "planName": "T-Mix More",
      "planMonthly": 75,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 25.0,
+     "creditTotal": 1000,
+     "monthlyCredit": 27.78,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 100.0,
+     "totalCostTerm": 3600.0,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 400,
+      "netDeltaTerm": 320
+     }
     },
     {
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 36.11,
+     "creditTotal": 600,
+     "monthlyCredit": 16.67,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 91.11,
+     "totalCostTerm": 3279.96,
      "vsLow": null
     }
    ]
@@ -3822,8 +4159,9 @@
      "planNames": [
       "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1000,
+     "monthly": 5.56,
+     "picks": 2
     },
     {
      "tier": 3,
@@ -3831,8 +4169,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 300,
+     "monthly": 25.0,
+     "picks": 1
     }
    ],
    "headlineCredit": 1199.99,
@@ -3851,8 +4190,8 @@
       ],
       "amountsByPlanTier": [
        1199.99,
-       null,
-       null
+       1000,
+       300
       ],
       "amountUnit": "credit_total"
      },
@@ -3894,9 +4233,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.upg_inferred_from_trade_only",
-    "planTiers.low(ineligible-below-threshold)",
-    "planTiers.mid(ineligible-below-threshold)"
+    "lineActions.upg_inferred_from_trade_only"
    ],
    "legacy": {
     "offerId": "4fc96cbe176c3321",
@@ -3927,8 +4264,8 @@
     ],
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -3938,7 +4275,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 3
+    "picksRequired": 3,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -3960,6 +4298,20 @@
      "status": "current",
      "requirement": "$95+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix More",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -3973,30 +4325,40 @@
      "termMonths": 36,
      "totalMonthly": 95.0,
      "totalCostTerm": 3420.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 899.99,
+      "netDeltaTerm": 540.01
+     }
     },
     {
      "label": "Mid",
      "planName": "T-Mix More",
      "planMonthly": 75,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 5.56,
+     "creditTotal": 1000,
+     "monthlyCredit": 27.78,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 80.56,
+     "totalCostTerm": 2900.16,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 700,
+      "netDeltaTerm": 20
+     }
     },
     {
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 25.0,
+     "creditTotal": 300,
+     "monthlyCredit": 8.33,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 80.0,
+     "totalCostTerm": 2880.0,
      "vsLow": null
     }
    ]
@@ -4033,8 +4395,9 @@
      "planNames": [
       "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1000,
+     "monthly": 11.11,
+     "picks": 2
     },
     {
      "tier": 3,
@@ -4042,8 +4405,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 300,
+     "monthly": 30.56,
+     "picks": 1
     }
    ],
    "headlineCredit": 1200.0,
@@ -4062,8 +4426,8 @@
       ],
       "amountsByPlanTier": [
        1200.0,
-       null,
-       null
+       1000,
+       300
       ],
       "amountUnit": "credit_total"
      },
@@ -4105,9 +4469,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.upg_inferred_from_trade_only",
-    "planTiers.low(ineligible-below-threshold)",
-    "planTiers.mid(ineligible-below-threshold)"
+    "lineActions.upg_inferred_from_trade_only"
    ],
    "legacy": {
     "offerId": "60790e87878bf349",
@@ -4138,8 +4500,8 @@
     ],
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -4149,7 +4511,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 3
+    "picksRequired": 3,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -4171,6 +4534,20 @@
      "status": "current",
      "requirement": "$95+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix More",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -4184,30 +4561,40 @@
      "termMonths": 36,
      "totalMonthly": 100.56,
      "totalCostTerm": 3620.16,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 900.0,
+      "netDeltaTerm": 540.0
+     }
     },
     {
      "label": "Mid",
      "planName": "T-Mix More",
      "planMonthly": 75,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 11.11,
+     "creditTotal": 1000,
+     "monthlyCredit": 27.78,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 86.11,
+     "totalCostTerm": 3099.96,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 700,
+      "netDeltaTerm": 20
+     }
     },
     {
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 30.56,
+     "creditTotal": 300,
+     "monthlyCredit": 8.33,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 85.56,
+     "totalCostTerm": 3080.16,
      "vsLow": null
     }
    ]
@@ -4244,8 +4631,9 @@
      "planNames": [
       "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 1000,
+     "monthly": 30.56,
+     "picks": 2
     },
     {
      "tier": 3,
@@ -4253,8 +4641,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 600,
+     "monthly": 41.67,
+     "picks": 1
     }
    ],
    "headlineCredit": 1200.0,
@@ -4288,9 +4677,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.new_vs_aal",
-    "planTiers.low(ineligible-below-threshold)",
-    "planTiers.mid(ineligible-below-threshold)"
+    "lineActions.new_vs_aal"
    ],
    "legacy": {
     "offerId": "31f2989dcfd80d84",
@@ -4310,8 +4697,8 @@
     "tradeInAnchors": [],
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -4321,7 +4708,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 3
+    "picksRequired": 3,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -4343,6 +4731,20 @@
      "status": "current",
      "requirement": "$95+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix More",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -4356,30 +4758,40 @@
      "termMonths": 36,
      "totalMonthly": 120.0,
      "totalCostTerm": 4320.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 600.0,
+      "netDeltaTerm": 840.0
+     }
     },
     {
      "label": "Mid",
      "planName": "T-Mix More",
      "planMonthly": 75,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 30.56,
+     "creditTotal": 1000,
+     "monthlyCredit": 27.78,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 105.56,
+     "totalCostTerm": 3800.16,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 400,
+      "netDeltaTerm": 320
+     }
     },
     {
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 41.67,
+     "creditTotal": 600,
+     "monthlyCredit": 16.67,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 96.67,
+     "totalCostTerm": 3480.12,
      "vsLow": null
     }
    ]
@@ -5277,8 +5689,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 900,
+     "monthly": 5.56,
+     "picks": 1
     }
    ],
    "headlineCredit": 1099.99,
@@ -5312,8 +5725,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.new_vs_aal",
-    "planTiers.low(ineligible-below-threshold)"
+    "lineActions.new_vs_aal"
    ],
    "legacy": {
     "offerId": "caad11e5196b7353",
@@ -5334,7 +5746,7 @@
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -5344,7 +5756,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 2
+    "picksRequired": 2,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -5373,6 +5786,13 @@
      "status": "current",
      "requirement": "$75+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$75+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -5386,7 +5806,12 @@
      "termMonths": 36,
      "totalMonthly": 95.0,
      "totalCostTerm": 3420.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 199.99,
+      "netDeltaTerm": 1240.01
+     }
     },
     {
      "label": "Mid",
@@ -5398,18 +5823,23 @@
      "termMonths": 36,
      "totalMonthly": 75.0,
      "totalCostTerm": 2700.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 199.99,
+      "netDeltaTerm": 520.01
+     }
     },
     {
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 5.56,
+     "creditTotal": 900,
+     "monthlyCredit": 25.0,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 60.56,
+     "totalCostTerm": 2180.16,
      "vsLow": null
     }
    ]
@@ -5649,8 +6079,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 500,
+     "monthly": 22.22,
+     "picks": 1
     }
    ],
    "headlineCredit": 1100.0,
@@ -5670,7 +6101,7 @@
       "amountsByPlanTier": [
        1100.0,
        1100.0,
-       null
+       500
       ],
       "amountUnit": "credit_total"
      },
@@ -5712,8 +6143,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.upg_inferred_from_trade_only",
-    "planTiers.low(ineligible-below-threshold)"
+    "lineActions.upg_inferred_from_trade_only"
    ],
    "legacy": {
     "offerId": "aba457c52db85286",
@@ -5745,7 +6175,7 @@
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -5755,7 +6185,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 2
+    "picksRequired": 2,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -5784,6 +6215,13 @@
      "status": "current",
      "requirement": "$75+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$75+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -5797,7 +6235,12 @@
      "termMonths": 36,
      "totalMonthly": 100.56,
      "totalCostTerm": 3620.16,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 600.0,
+      "netDeltaTerm": 840.0
+     }
     },
     {
      "label": "Mid",
@@ -5809,18 +6252,23 @@
      "termMonths": 36,
      "totalMonthly": 80.56,
      "totalCostTerm": 2900.16,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 600.0,
+      "netDeltaTerm": 120.0
+     }
     },
     {
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 22.22,
+     "creditTotal": 500,
+     "monthlyCredit": 13.89,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 77.22,
+     "totalCostTerm": 2779.92,
      "vsLow": null
     }
    ]
@@ -6060,8 +6508,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 500,
+     "monthly": 16.67,
+     "picks": 1
     }
    ],
    "headlineCredit": 1099.99,
@@ -6081,7 +6530,7 @@
       "amountsByPlanTier": [
        1099.99,
        1099.99,
-       null
+       500
       ],
       "amountUnit": "credit_total"
      },
@@ -6123,8 +6572,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.upg_inferred_from_trade_only",
-    "planTiers.low(ineligible-below-threshold)"
+    "lineActions.upg_inferred_from_trade_only"
    ],
    "legacy": {
     "offerId": "577f7b7f2c942b87",
@@ -6156,7 +6604,7 @@
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -6166,7 +6614,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 2
+    "picksRequired": 2,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -6195,6 +6644,13 @@
      "status": "current",
      "requirement": "$75+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$75+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -6208,7 +6664,12 @@
      "termMonths": 36,
      "totalMonthly": 95.0,
      "totalCostTerm": 3420.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 599.99,
+      "netDeltaTerm": 840.01
+     }
     },
     {
      "label": "Mid",
@@ -6220,18 +6681,23 @@
      "termMonths": 36,
      "totalMonthly": 75.0,
      "totalCostTerm": 2700.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 599.99,
+      "netDeltaTerm": 120.01
+     }
     },
     {
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 16.67,
+     "creditTotal": 500,
+     "monthlyCredit": 13.89,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 71.67,
+     "totalCostTerm": 2580.12,
      "vsLow": null
     }
    ]
@@ -6277,8 +6743,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 500,
+     "monthly": 11.11,
+     "picks": 1
     }
    ],
    "headlineCredit": 899.99,
@@ -6298,7 +6765,7 @@
       "amountsByPlanTier": [
        899.99,
        899.99,
-       null
+       500
       ],
       "amountUnit": "credit_total"
      },
@@ -6340,8 +6807,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.upg_inferred_from_trade_only",
-    "planTiers.low(ineligible-below-threshold)"
+    "lineActions.upg_inferred_from_trade_only"
    ],
    "legacy": {
     "offerId": "655e5bb5a7c7ab26",
@@ -6373,7 +6839,7 @@
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -6383,7 +6849,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 2
+    "picksRequired": 2,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -6412,6 +6879,13 @@
      "status": "current",
      "requirement": "$75+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$75+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -6425,7 +6899,12 @@
      "termMonths": 36,
      "totalMonthly": 95.0,
      "totalCostTerm": 3420.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 399.99,
+      "netDeltaTerm": 1040.01
+     }
     },
     {
      "label": "Mid",
@@ -6437,18 +6916,23 @@
      "termMonths": 36,
      "totalMonthly": 75.0,
      "totalCostTerm": 2700.0,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 399.99,
+      "netDeltaTerm": 320.01
+     }
     },
     {
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 11.11,
+     "creditTotal": 500,
+     "monthlyCredit": 13.89,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 66.11,
+     "totalCostTerm": 2379.96,
      "vsLow": null
     }
    ]
@@ -6727,8 +7211,9 @@
      "planNames": [
       "T-Mix Standard"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 500,
+     "monthly": 38.89,
+     "picks": 1
     }
    ],
    "headlineCredit": 1100.0,
@@ -6748,7 +7233,7 @@
       "amountsByPlanTier": [
        1100.0,
        1100.0,
-       null
+       500
       ],
       "amountUnit": "credit_total"
      },
@@ -6790,8 +7275,7 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineActions.upg_inferred_from_trade_only",
-    "planTiers.low(ineligible-below-threshold)"
+    "lineActions.upg_inferred_from_trade_only"
    ],
    "legacy": {
     "offerId": "ceba38e8e5a9ec7d",
@@ -6823,7 +7307,7 @@
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "lineChargeUpTo": true,
     "fees": {
@@ -6833,7 +7317,8 @@
      "regulatoryTelcoFeePerLine": 3.99,
      "source": "T-Mobile plan/PDP pages (public)"
     },
-    "picksRequired": 2
+    "picksRequired": 2,
+    "pickAmountsObserved": "2026-12-31"
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
@@ -6862,6 +7347,13 @@
      "status": "current",
      "requirement": "$75+/mo. plan w/AutoPay",
      "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$75+/mo. plan w/AutoPay",
+     "planIds": []
     }
    ],
    "planEconomics": [
@@ -6875,7 +7367,12 @@
      "termMonths": 36,
      "totalMonthly": 117.22,
      "totalCostTerm": 4219.92,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 600.0,
+      "netDeltaTerm": 840.0
+     }
     },
     {
      "label": "Mid",
@@ -6887,18 +7384,23 @@
      "termMonths": 36,
      "totalMonthly": 97.22,
      "totalCostTerm": 3499.92,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 600.0,
+      "netDeltaTerm": 120.0
+     }
     },
     {
      "label": "Low",
      "planName": "T-Mix Standard",
      "planMonthly": 55,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 38.89,
+     "creditTotal": 500,
+     "monthlyCredit": 13.89,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 93.89,
+     "totalCostTerm": 3380.04,
      "vsLow": null
     }
    ]

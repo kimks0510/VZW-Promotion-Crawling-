@@ -2,12 +2,12 @@
 
 □ T/I (Trade-in)
 - AAL Port·AAL Non-Port·NEW Port·NEW Non-Port, $1,200/1,200/840, 36개월, 12/19~진행중
-- UPG, $1,020/미확인/미확인, 36개월, 12/19~진행중
-- UPG, $1,020/미확인/미확인, 36개월, 12/19~진행중
+- UPG, $1,020/840/660, 36개월, 12/19~진행중
+- UPG, $1,020/720/420, 36개월, 12/19~진행중
 
 □ EIP (월 할부)
 - AAL Port·AAL Non-Port·NEW Port·NEW Non-Port, $1,200/1,020/840, 36개월, 12/19~진행중
-- UPG, $1,020/720/미확인, 36개월, 12/19~진행중
+- UPG, $1,020/720/420, 36개월, 12/19~진행중
 - Simplicity: AAL Port·AAL Non-Port·UPG·NEW Port·NEW Non-Port, $26.66/mo ($240 Off) (요금제 티어 미확인), 36개월, 12/19~진행중
 
 □ CRM

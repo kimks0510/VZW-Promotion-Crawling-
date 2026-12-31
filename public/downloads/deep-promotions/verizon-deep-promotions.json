@@ -6559,8 +6559,8 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 420.0,
+     "monthly": 5.83
     }
    ],
    "headlineCredit": 630,
@@ -6598,14 +6598,13 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)"
+    "lineCharge"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "promotionId": "promo4406310",
     "promoType": "BIC",
@@ -6675,7 +6674,12 @@
      "termMonths": 36,
      "totalMonthly": 95,
      "totalCostTerm": 3420,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 210.0,
+      "netDeltaTerm": 870.0
+     }
     },
     {
      "label": "Mid",
@@ -6687,18 +6691,23 @@
      "termMonths": 36,
      "totalMonthly": 80.27,
      "totalCostTerm": 2889.72,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 200.0,
+      "netDeltaTerm": 340.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 5.83,
+     "creditTotal": 420.0,
+     "monthlyCredit": 11.67,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 70.83,
+     "totalCostTerm": 2549.88,
      "vsLow": null
     }
    ]
@@ -6744,8 +6753,8 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 300.0,
+     "monthly": 17.49
     }
    ],
    "headlineCredit": 930,
@@ -6783,14 +6792,13 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)"
+    "lineCharge"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "promotionId": "promo4406311",
     "promoType": "BIC",
@@ -6860,7 +6868,12 @@
      "termMonths": 36,
      "totalMonthly": 95,
      "totalCostTerm": 3420,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 630.0,
+      "netDeltaTerm": 450.0
+     }
     },
     {
      "label": "Mid",
@@ -6872,18 +6885,23 @@
      "termMonths": 36,
      "totalMonthly": 82.49,
      "totalCostTerm": 2969.64,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 540.0,
+      "netDeltaTerm": 0.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 17.49,
+     "creditTotal": 300.0,
+     "monthlyCredit": 8.33,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 82.49,
+     "totalCostTerm": 2969.64,
      "vsLow": null
     }
    ]
@@ -6929,8 +6947,8 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 420.0,
+     "monthly": 13.33
     }
    ],
    "headlineCredit": 900,
@@ -6968,14 +6986,13 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)"
+    "lineCharge"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "promotionId": "promo4406314",
     "promoType": "BIC",
@@ -7045,7 +7062,12 @@
      "termMonths": 36,
      "totalMonthly": 95,
      "totalCostTerm": 3420,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 480.0,
+      "netDeltaTerm": 600.0
+     }
     },
     {
      "label": "Mid",
@@ -7057,18 +7079,23 @@
      "termMonths": 36,
      "totalMonthly": 87.77,
      "totalCostTerm": 3159.72,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 200.0,
+      "netDeltaTerm": 340.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 13.33,
+     "creditTotal": 420.0,
+     "monthlyCredit": 11.67,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 78.33,
+     "totalCostTerm": 2819.88,
      "vsLow": null
     }
    ]
@@ -7116,7 +7143,7 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
+     "credit": 420.0,
      "monthly": null
     }
    ],
@@ -7158,14 +7185,13 @@
     "followUp",
     "headlineMonthly(varies-by-model; see legacy.modelVariants)",
     "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "promotionId": "promo4406318",
     "promoType": "BIC",
@@ -7257,7 +7283,12 @@
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 500.0,
+      "netDeltaTerm": 580.0
+     }
     },
     {
      "label": "Mid",
@@ -7269,15 +7300,20 @@
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 200.0,
+      "netDeltaTerm": 340.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
      "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "creditTotal": 420.0,
+     "monthlyCredit": 11.67,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -7296,7 +7332,12 @@
       "termMonths": 36,
       "totalMonthly": 97.22,
       "totalCostTerm": 3499.92,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 500.0,
+       "netDeltaTerm": 580.0
+      }
      },
      {
       "label": "Mid",
@@ -7308,18 +7349,23 @@
       "termMonths": 36,
       "totalMonthly": 90.56,
       "totalCostTerm": 3260.16,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 200.0,
+       "netDeltaTerm": 340.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 16.11,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 81.11,
+      "totalCostTerm": 2919.96,
       "vsLow": null
      }
     ],
@@ -7334,7 +7380,12 @@
       "termMonths": 36,
       "totalMonthly": 100.0,
       "totalCostTerm": 3600.0,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 500.0,
+       "netDeltaTerm": 580.0
+      }
      },
      {
       "label": "Mid",
@@ -7346,18 +7397,23 @@
       "termMonths": 36,
       "totalMonthly": 93.33,
       "totalCostTerm": 3359.88,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 200.0,
+       "netDeltaTerm": 340.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 18.89,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 83.89,
+      "totalCostTerm": 3020.04,
       "vsLow": null
      }
     ],
@@ -7372,7 +7428,12 @@
       "termMonths": 36,
       "totalMonthly": 123.61,
       "totalCostTerm": 4449.96,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 500.0,
+       "netDeltaTerm": 580.0
+      }
      },
      {
       "label": "Mid",
@@ -7384,18 +7445,23 @@
       "termMonths": 36,
       "totalMonthly": 116.94,
       "totalCostTerm": 4209.84,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 200.0,
+       "netDeltaTerm": 340.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 42.5,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 107.5,
+      "totalCostTerm": 3870.0,
       "vsLow": null
      }
     ]
@@ -7444,7 +7510,7 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
+     "credit": 420.0,
      "monthly": null
     }
    ],
@@ -7486,14 +7552,13 @@
     "followUp",
     "headlineMonthly(varies-by-model; see legacy.modelVariants)",
     "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "promotionId": "promo4406324",
     "promoType": "BIC",
@@ -7585,7 +7650,12 @@
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 500.0,
+      "netDeltaTerm": 580.0
+     }
     },
     {
      "label": "Mid",
@@ -7597,15 +7667,20 @@
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 300.0,
+      "netDeltaTerm": 240.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
      "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "creditTotal": 420.0,
+     "monthlyCredit": 11.67,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -7624,7 +7699,12 @@
       "termMonths": 36,
       "totalMonthly": 100.0,
       "totalCostTerm": 3600.0,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 500.0,
+       "netDeltaTerm": 580.0
+      }
      },
      {
       "label": "Mid",
@@ -7636,18 +7716,23 @@
       "termMonths": 36,
       "totalMonthly": 90.56,
       "totalCostTerm": 3260.16,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 300.0,
+       "netDeltaTerm": 240.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 18.89,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 83.89,
+      "totalCostTerm": 3020.04,
       "vsLow": null
      }
     ],
@@ -7662,7 +7747,12 @@
       "termMonths": 36,
       "totalMonthly": 122.22,
       "totalCostTerm": 4399.92,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 500.0,
+       "netDeltaTerm": 580.0
+      }
      },
      {
       "label": "Mid",
@@ -7674,18 +7764,23 @@
       "termMonths": 36,
       "totalMonthly": 112.78,
       "totalCostTerm": 4060.08,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 300.0,
+       "netDeltaTerm": 240.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 41.11,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 106.11,
+      "totalCostTerm": 3819.96,
       "vsLow": null
      }
     ],
@@ -7700,7 +7795,12 @@
       "termMonths": 36,
       "totalMonthly": 105.56,
       "totalCostTerm": 3800.16,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 500.0,
+       "netDeltaTerm": 580.0
+      }
      },
      {
       "label": "Mid",
@@ -7712,18 +7812,23 @@
       "termMonths": 36,
       "totalMonthly": 96.11,
       "totalCostTerm": 3459.96,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 300.0,
+       "netDeltaTerm": 240.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 24.44,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 89.44,
+      "totalCostTerm": 3219.84,
       "vsLow": null
      }
     ]
@@ -8187,8 +8292,8 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 420.0,
+     "monthly": 13.33
     }
    ],
    "headlineCredit": 900,
@@ -8226,14 +8331,13 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)"
+    "lineCharge"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "promotionId": "promo4406331",
     "promoType": "BIC",
@@ -8303,7 +8407,12 @@
      "termMonths": 36,
      "totalMonthly": 95,
      "totalCostTerm": 3420,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 480.0,
+      "netDeltaTerm": 600.0
+     }
     },
     {
      "label": "Mid",
@@ -8315,18 +8424,23 @@
      "termMonths": 36,
      "totalMonthly": 84.99,
      "totalCostTerm": 3059.64,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 300.0,
+      "netDeltaTerm": 240.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 13.33,
+     "creditTotal": 420.0,
+     "monthlyCredit": 11.67,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 78.33,
+     "totalCostTerm": 2819.88,
      "vsLow": null
     }
    ]
@@ -8577,8 +8691,8 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 420.0,
+     "monthly": 16.11
     }
    ],
    "headlineCredit": 1000,
@@ -8617,14 +8731,13 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)"
+    "lineCharge"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "promotionId": "promo4406342",
     "promoType": "BIC",
@@ -8709,7 +8822,12 @@
      "termMonths": 36,
      "totalMonthly": 95,
      "totalCostTerm": 3420,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 580.0,
+      "netDeltaTerm": 500.0
+     }
     },
     {
      "label": "Mid",
@@ -8721,18 +8839,23 @@
      "termMonths": 36,
      "totalMonthly": 87.77,
      "totalCostTerm": 3159.72,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 300.0,
+      "netDeltaTerm": 240.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 16.11,
+     "creditTotal": 420.0,
+     "monthlyCredit": 11.67,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 81.11,
+     "totalCostTerm": 2919.96,
      "vsLow": null
     }
    ],
@@ -8748,7 +8871,12 @@
       "termMonths": 36,
       "totalMonthly": 95,
       "totalCostTerm": 3420,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 580.0,
+       "netDeltaTerm": 500.0
+      }
      },
      {
       "label": "Mid",
@@ -8760,18 +8888,23 @@
       "termMonths": 36,
       "totalMonthly": 87.77,
       "totalCostTerm": 3159.72,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 300.0,
+       "netDeltaTerm": 240.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 16.11,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 81.11,
+      "totalCostTerm": 2919.96,
       "vsLow": null
      }
     ],
@@ -8786,7 +8919,12 @@
       "termMonths": 36,
       "totalMonthly": 95,
       "totalCostTerm": 3420,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 580.0,
+       "netDeltaTerm": 500.0
+      }
      },
      {
       "label": "Mid",
@@ -8798,18 +8936,23 @@
       "termMonths": 36,
       "totalMonthly": 87.77,
       "totalCostTerm": 3159.72,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 300.0,
+       "netDeltaTerm": 240.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 16.11,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 81.11,
+      "totalCostTerm": 2919.96,
       "vsLow": null
      }
     ]
@@ -8861,7 +9004,7 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
+     "credit": 300.0,
      "monthly": null
     }
    ],
@@ -8903,14 +9046,13 @@
     "followUp",
     "headlineMonthly(varies-by-model; see legacy.modelVariants)",
     "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "promotionId": "promo4406344",
     "promoType": "BIC",
@@ -9023,7 +9165,12 @@
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 720.0,
+      "netDeltaTerm": 360.0
+     }
     },
     {
      "label": "Mid",
@@ -9035,15 +9182,20 @@
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 540.0,
+      "netDeltaTerm": 0.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
      "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "creditTotal": 300.0,
+     "monthlyCredit": 8.33,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -9062,7 +9214,12 @@
       "termMonths": 36,
       "totalMonthly": 122.22,
       "totalCostTerm": 4399.92,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 720.0,
+       "netDeltaTerm": 360.0
+      }
      },
      {
       "label": "Mid",
@@ -9074,18 +9231,23 @@
       "termMonths": 36,
       "totalMonthly": 112.22,
       "totalCostTerm": 4039.92,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 540.0,
+       "netDeltaTerm": 0.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 47.22,
+      "creditTotal": 300.0,
+      "monthlyCredit": 8.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 112.22,
+      "totalCostTerm": 4039.92,
       "vsLow": null
      }
     ],
@@ -9100,7 +9262,12 @@
       "termMonths": 36,
       "totalMonthly": 100.0,
       "totalCostTerm": 3600.0,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 720.0,
+       "netDeltaTerm": 360.0
+      }
      },
      {
       "label": "Mid",
@@ -9112,18 +9279,23 @@
       "termMonths": 36,
       "totalMonthly": 90.0,
       "totalCostTerm": 3240.0,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 540.0,
+       "netDeltaTerm": 0.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 25.0,
+      "creditTotal": 300.0,
+      "monthlyCredit": 8.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 90.0,
+      "totalCostTerm": 3240.0,
       "vsLow": null
      }
     ],
@@ -9138,7 +9310,12 @@
       "termMonths": 36,
       "totalMonthly": 102.78,
       "totalCostTerm": 3700.08,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 720.0,
+       "netDeltaTerm": 360.0
+      }
      },
      {
       "label": "Mid",
@@ -9150,18 +9327,23 @@
       "termMonths": 36,
       "totalMonthly": 92.78,
       "totalCostTerm": 3340.08,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 540.0,
+       "netDeltaTerm": 0.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 27.78,
+      "creditTotal": 300.0,
+      "monthlyCredit": 8.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 92.78,
+      "totalCostTerm": 3340.08,
       "vsLow": null
      }
     ],
@@ -9176,7 +9358,12 @@
       "termMonths": 36,
       "totalMonthly": 97.22,
       "totalCostTerm": 3499.92,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 720.0,
+       "netDeltaTerm": 360.0
+      }
      },
      {
       "label": "Mid",
@@ -9188,18 +9375,23 @@
       "termMonths": 36,
       "totalMonthly": 87.22,
       "totalCostTerm": 3139.92,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 540.0,
+       "netDeltaTerm": 0.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 22.22,
+      "creditTotal": 300.0,
+      "monthlyCredit": 8.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 87.22,
+      "totalCostTerm": 3139.92,
       "vsLow": null
      }
     ],
@@ -9214,7 +9406,12 @@
       "termMonths": 36,
       "totalMonthly": 97.22,
       "totalCostTerm": 3499.92,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 720.0,
+       "netDeltaTerm": 360.0
+      }
      },
      {
       "label": "Mid",
@@ -9226,18 +9423,23 @@
       "termMonths": 36,
       "totalMonthly": 87.22,
       "totalCostTerm": 3139.92,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 540.0,
+       "netDeltaTerm": 0.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 22.22,
+      "creditTotal": 300.0,
+      "monthlyCredit": 8.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 87.22,
+      "totalCostTerm": 3139.92,
       "vsLow": null
      }
     ],
@@ -9252,7 +9454,12 @@
       "termMonths": 36,
       "totalMonthly": 100.0,
       "totalCostTerm": 3600.0,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 720.0,
+       "netDeltaTerm": 360.0
+      }
      },
      {
       "label": "Mid",
@@ -9264,18 +9471,23 @@
       "termMonths": 36,
       "totalMonthly": 90.0,
       "totalCostTerm": 3240.0,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 540.0,
+       "netDeltaTerm": 0.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 25.0,
+      "creditTotal": 300.0,
+      "monthlyCredit": 8.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 90.0,
+      "totalCostTerm": 3240.0,
       "vsLow": null
      }
     ]
@@ -9327,7 +9539,7 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
+     "credit": 420.0,
      "monthly": null
     }
    ],
@@ -9369,14 +9581,13 @@
     "followUp",
     "headlineMonthly(varies-by-model; see legacy.modelVariants)",
     "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
     "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "promotionId": "promo4406352",
     "promoType": "BIC",
@@ -9489,7 +9700,12 @@
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 600.0,
+      "netDeltaTerm": 480.0
+     }
     },
     {
      "label": "Mid",
@@ -9501,15 +9717,20 @@
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 300.0,
+      "netDeltaTerm": 240.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
      "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "creditTotal": 420.0,
+     "monthlyCredit": 11.67,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -9528,7 +9749,12 @@
       "termMonths": 36,
       "totalMonthly": 119.44,
       "totalCostTerm": 4299.84,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 600.0,
+       "netDeltaTerm": 480.0
+      }
      },
      {
       "label": "Mid",
@@ -9540,18 +9766,23 @@
       "termMonths": 36,
       "totalMonthly": 112.78,
       "totalCostTerm": 4060.08,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 300.0,
+       "netDeltaTerm": 240.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 41.11,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 106.11,
+      "totalCostTerm": 3819.96,
       "vsLow": null
      }
     ],
@@ -9566,7 +9797,12 @@
       "termMonths": 36,
       "totalMonthly": 125.0,
       "totalCostTerm": 4500.0,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 600.0,
+       "netDeltaTerm": 480.0
+      }
      },
      {
       "label": "Mid",
@@ -9578,18 +9814,23 @@
       "termMonths": 36,
       "totalMonthly": 118.33,
       "totalCostTerm": 4259.88,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 300.0,
+       "netDeltaTerm": 240.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 46.67,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 111.67,
+      "totalCostTerm": 4020.12,
       "vsLow": null
      }
     ],
@@ -9604,7 +9845,12 @@
       "termMonths": 36,
       "totalMonthly": 100.0,
       "totalCostTerm": 3600.0,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 600.0,
+       "netDeltaTerm": 480.0
+      }
      },
      {
       "label": "Mid",
@@ -9616,18 +9862,23 @@
       "termMonths": 36,
       "totalMonthly": 93.33,
       "totalCostTerm": 3359.88,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 300.0,
+       "netDeltaTerm": 240.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 21.67,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 86.67,
+      "totalCostTerm": 3120.12,
       "vsLow": null
      }
     ],
@@ -9642,7 +9893,12 @@
       "termMonths": 36,
       "totalMonthly": 105.56,
       "totalCostTerm": 3800.16,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 600.0,
+       "netDeltaTerm": 480.0
+      }
      },
      {
       "label": "Mid",
@@ -9654,18 +9910,23 @@
       "termMonths": 36,
       "totalMonthly": 98.89,
       "totalCostTerm": 3560.04,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 300.0,
+       "netDeltaTerm": 240.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 27.22,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 92.22,
+      "totalCostTerm": 3319.92,
       "vsLow": null
      }
     ],
@@ -9680,7 +9941,12 @@
       "termMonths": 36,
       "totalMonthly": 102.78,
       "totalCostTerm": 3700.08,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 600.0,
+       "netDeltaTerm": 480.0
+      }
      },
      {
       "label": "Mid",
@@ -9692,18 +9958,23 @@
       "termMonths": 36,
       "totalMonthly": 96.11,
       "totalCostTerm": 3459.96,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 300.0,
+       "netDeltaTerm": 240.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 24.44,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 89.44,
+      "totalCostTerm": 3219.84,
       "vsLow": null
      }
     ],
@@ -9718,7 +9989,12 @@
       "termMonths": 36,
       "totalMonthly": 97.22,
       "totalCostTerm": 3499.92,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 600.0,
+       "netDeltaTerm": 480.0
+      }
      },
      {
       "label": "Mid",
@@ -9730,18 +10006,23 @@
       "termMonths": 36,
       "totalMonthly": 90.56,
       "totalCostTerm": 3260.16,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 300.0,
+       "netDeltaTerm": 240.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 18.89,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 83.89,
+      "totalCostTerm": 3020.04,
       "vsLow": null
      }
     ]
@@ -45252,8 +45533,8 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 270.0,
+     "monthly": 0.0
     },
     {
      "tier": 3,
@@ -45261,8 +45542,8 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 270.0,
+     "monthly": 0.0
     }
    ],
    "headlineCredit": 270,
@@ -45353,8 +45634,8 @@
       ],
       "amountsByPlanTier": [
        270.0,
-       null,
-       null
+       270.0,
+       270.0
       ],
       "amountUnit": "credit_total"
      },
@@ -45772,15 +46053,13 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
-    "planTiers.mid(entity-ineligible-sibling-unknown)"
+    "lineCharge"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "promotionId": "promo4402974",
     "promoType": "TRADEIN_PROMO",
@@ -45850,30 +46129,40 @@
      "termMonths": 36,
      "totalMonthly": 95,
      "totalCostTerm": 3420,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 0.0,
+      "netDeltaTerm": 1080.0
+     }
     },
     {
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 0.0,
+     "creditTotal": 270.0,
+     "monthlyCredit": 7.5,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 80.0,
+     "totalCostTerm": 2880.0,
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 0.0,
+      "netDeltaTerm": 540.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 0.0,
+     "creditTotal": 270.0,
+     "monthlyCredit": 7.5,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 65.0,
+     "totalCostTerm": 2340.0,
      "vsLow": null
     }
    ]
@@ -45919,8 +46208,8 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 420.0,
+     "monthly": 7.77
     }
    ],
    "headlineCredit": 700,
@@ -46012,7 +46301,18 @@
       "amountsByPlanTier": [
        700.0,
        700,
-       null
+       420.0
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "older generation (reduced credit)",
+      "eligibleDevices": [],
+      "amountsByPlanTier": [
+       510.0,
+       360.0,
+       210.0
       ],
       "amountUnit": "credit_total"
      }
@@ -46030,8 +46330,7 @@
     "campaignIds=['122758']",
     "sedOfferId=484172",
     "isPortInRestricted=False",
-    "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: public device map lists only newer-generation devices; older-generation amount not published"
+    "up-to credit: actual amount depends on trade-in device"
    ],
    "source": {
     "type": "public_grid",
@@ -46045,15 +46344,13 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
-    "tradeIn.generationTiers.olderUpg(not-published)"
+    "lineCharge"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
-     "low": "ineligible"
+     "low": "filled"
     },
     "promotionId": "promo4402989",
     "promoType": "TRADEIN_PROMO",
@@ -46133,7 +46430,12 @@
      "termMonths": 36,
      "totalMonthly": 95,
      "totalCostTerm": 3420,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 280.0,
+      "netDeltaTerm": 800.0
+     }
     },
     {
      "label": "Mid",
@@ -46145,18 +46447,23 @@
      "termMonths": 36,
      "totalMonthly": 80,
      "totalCostTerm": 2880,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 280.0,
+      "netDeltaTerm": 260.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 7.77,
+     "creditTotal": 420.0,
+     "monthlyCredit": 11.67,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 72.77,
+     "totalCostTerm": 2619.72,
      "vsLow": null
     }
    ]
@@ -46193,8 +46500,8 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 490.0,
+     "monthly": 0.0
     },
     {
      "tier": 3,
@@ -46202,8 +46509,8 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 210.0,
+     "monthly": 7.77
     }
    ],
    "headlineCredit": 490,
@@ -46594,8 +46901,8 @@
       ],
       "amountsByPlanTier": [
        490.0,
-       null,
-       null
+       490.0,
+       210.0
       ],
       "amountUnit": "credit_total"
      }
@@ -46629,15 +46936,13 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
-    "planTiers.mid(entity-ineligible-sibling-unknown)",
     "tradeIn.generationTiers.olderUpg(not-published)"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "promotionId": "promo4402991",
     "promoType": "TRADEIN_PROMO",
@@ -46707,30 +47012,40 @@
      "termMonths": 36,
      "totalMonthly": 95,
      "totalCostTerm": 3420,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 280.0,
+      "netDeltaTerm": 800.0
+     }
     },
     {
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 0.0,
+     "creditTotal": 490.0,
+     "monthlyCredit": 13.61,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 80.0,
+     "totalCostTerm": 2880.0,
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 280.0,
+      "netDeltaTerm": 260.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 7.77,
+     "creditTotal": 210.0,
+     "monthlyCredit": 5.83,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 72.77,
+     "totalCostTerm": 2619.72,
      "vsLow": null
     }
    ]
@@ -46767,8 +47082,8 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 720.0,
+     "monthly": 4.99
     },
     {
      "tier": 3,
@@ -46776,8 +47091,8 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 420.0,
+     "monthly": 13.33
     }
    ],
    "headlineCredit": 900,
@@ -46868,8 +47183,8 @@
       ],
       "amountsByPlanTier": [
        900.0,
-       null,
-       null
+       720.0,
+       420.0
       ],
       "amountUnit": "credit_total"
      }
@@ -46903,15 +47218,13 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
-    "planTiers.mid(entity-ineligible-sibling-unknown)",
     "tradeIn.generationTiers.olderUpg(not-published)"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "promotionId": "promo4403019",
     "promoType": "TRADEIN_PROMO",
@@ -46981,30 +47294,40 @@
      "termMonths": 36,
      "totalMonthly": 95,
      "totalCostTerm": 3420,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 480.0,
+      "netDeltaTerm": 600.0
+     }
     },
     {
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 4.99,
+     "creditTotal": 720.0,
+     "monthlyCredit": 20.0,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 84.99,
+     "totalCostTerm": 3059.64,
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 300.0,
+      "netDeltaTerm": 240.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 13.33,
+     "creditTotal": 420.0,
+     "monthlyCredit": 11.67,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 78.33,
+     "totalCostTerm": 2819.88,
      "vsLow": null
     }
    ]
@@ -47041,8 +47364,8 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 620.0,
+     "monthly": 0.27
     },
     {
      "tier": 3,
@@ -47050,8 +47373,8 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 420.0,
+     "monthly": 5.83
     }
    ],
    "headlineCredit": 630,
@@ -47142,8 +47465,19 @@
       ],
       "amountsByPlanTier": [
        630.0,
-       null,
-       null
+       620.0,
+       420.0
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "older generation (reduced credit)",
+      "eligibleDevices": [],
+      "amountsByPlanTier": [
+       460.0,
+       310.0,
+       210.0
       ],
       "amountUnit": "credit_total"
      }
@@ -47161,8 +47495,7 @@
     "campaignIds=['122800']",
     "sedOfferId=484282",
     "isPortInRestricted=False",
-    "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: public device map lists only newer-generation devices; older-generation amount not published"
+    "up-to credit: actual amount depends on trade-in device"
    ],
    "source": {
     "type": "public_grid",
@@ -47176,16 +47509,13 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
-    "planTiers.mid(entity-ineligible-sibling-unknown)",
-    "tradeIn.generationTiers.olderUpg(not-published)"
+    "lineCharge"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "promotionId": "promo4403020",
     "promoType": "TRADEIN_PROMO",
@@ -47255,30 +47585,40 @@
      "termMonths": 36,
      "totalMonthly": 95,
      "totalCostTerm": 3420,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 210.0,
+      "netDeltaTerm": 870.0
+     }
     },
     {
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 0.27,
+     "creditTotal": 620.0,
+     "monthlyCredit": 17.22,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 80.27,
+     "totalCostTerm": 2889.72,
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 200.0,
+      "netDeltaTerm": 340.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 5.83,
+     "creditTotal": 420.0,
+     "monthlyCredit": 11.67,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 70.83,
+     "totalCostTerm": 2549.88,
      "vsLow": null
     }
    ]
@@ -47315,8 +47655,8 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 620.0,
+     "monthly": 7.77
     },
     {
      "tier": 3,
@@ -47324,8 +47664,8 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 420.0,
+     "monthly": 13.33
     }
    ],
    "headlineCredit": 900,
@@ -47416,8 +47756,19 @@
       ],
       "amountsByPlanTier": [
        900.0,
-       null,
-       null
+       620.0,
+       420.0
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "older generation (reduced credit)",
+      "eligibleDevices": [],
+      "amountsByPlanTier": [
+       460.0,
+       310.0,
+       210.0
       ],
       "amountUnit": "credit_total"
      }
@@ -47435,8 +47786,7 @@
     "campaignIds=['122800']",
     "sedOfferId=484586",
     "isPortInRestricted=False",
-    "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: public device map lists only newer-generation devices; older-generation amount not published"
+    "up-to credit: actual amount depends on trade-in device"
    ],
    "source": {
     "type": "public_grid",
@@ -47450,16 +47800,13 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
-    "planTiers.mid(entity-ineligible-sibling-unknown)",
-    "tradeIn.generationTiers.olderUpg(not-published)"
+    "lineCharge"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "promotionId": "promo4403035",
     "promoType": "TRADEIN_PROMO",
@@ -47529,30 +47876,40 @@
      "termMonths": 36,
      "totalMonthly": 95,
      "totalCostTerm": 3420,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 480.0,
+      "netDeltaTerm": 600.0
+     }
     },
     {
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 7.77,
+     "creditTotal": 620.0,
+     "monthlyCredit": 17.22,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 87.77,
+     "totalCostTerm": 3159.72,
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 200.0,
+      "netDeltaTerm": 340.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 13.33,
+     "creditTotal": 420.0,
+     "monthlyCredit": 11.67,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 78.33,
+     "totalCostTerm": 2819.88,
      "vsLow": null
     }
    ]
@@ -47591,7 +47948,7 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": null,
+     "credit": 620.0,
      "monthly": null
     },
     {
@@ -47600,7 +47957,7 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
+     "credit": 420.0,
      "monthly": null
     }
    ],
@@ -47692,8 +48049,19 @@
       ],
       "amountsByPlanTier": [
        920.0,
-       null,
-       null
+       620.0,
+       420.0
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "older generation (reduced credit)",
+      "eligibleDevices": [],
+      "amountsByPlanTier": [
+       460.0,
+       310.0,
+       210.0
       ],
       "amountUnit": "credit_total"
      }
@@ -47712,7 +48080,6 @@
     "sedOfferId=484590",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: public device map lists only newer-generation devices; older-generation amount not published",
     "entity view: 1 promotion attached to 3 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
@@ -47729,16 +48096,13 @@
     "followUp",
     "headlineMonthly(varies-by-model; see legacy.modelVariants)",
     "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
-    "planTiers.mid(entity-ineligible-sibling-unknown)",
-    "retail(varies-by-model; see legacy.modelVariants)",
-    "tradeIn.generationTiers.olderUpg(not-published)"
+    "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "promotionId": "promo4403046",
     "promoType": "TRADEIN_PROMO",
@@ -47830,27 +48194,37 @@
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 500.0,
+      "netDeltaTerm": 580.0
+     }
     },
     {
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
      "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "creditTotal": 620.0,
+     "monthlyCredit": 17.22,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 200.0,
+      "netDeltaTerm": 340.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
      "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "creditTotal": 420.0,
+     "monthlyCredit": 11.67,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -47869,30 +48243,40 @@
       "termMonths": 36,
       "totalMonthly": 97.22,
       "totalCostTerm": 3499.92,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 500.0,
+       "netDeltaTerm": 580.0
+      }
      },
      {
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 10.56,
+      "creditTotal": 620.0,
+      "monthlyCredit": 17.22,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
+      "totalMonthly": 90.56,
+      "totalCostTerm": 3260.16,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 200.0,
+       "netDeltaTerm": 340.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 16.11,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 81.11,
+      "totalCostTerm": 2919.96,
       "vsLow": null
      }
     ],
@@ -47907,30 +48291,40 @@
       "termMonths": 36,
       "totalMonthly": 100.0,
       "totalCostTerm": 3600.0,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 500.0,
+       "netDeltaTerm": 580.0
+      }
      },
      {
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 13.33,
+      "creditTotal": 620.0,
+      "monthlyCredit": 17.22,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
+      "totalMonthly": 93.33,
+      "totalCostTerm": 3359.88,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 200.0,
+       "netDeltaTerm": 340.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 18.89,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 83.89,
+      "totalCostTerm": 3020.04,
       "vsLow": null
      }
     ],
@@ -47945,30 +48339,40 @@
       "termMonths": 36,
       "totalMonthly": 123.61,
       "totalCostTerm": 4449.96,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 500.0,
+       "netDeltaTerm": 580.0
+      }
      },
      {
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 36.94,
+      "creditTotal": 620.0,
+      "monthlyCredit": 17.22,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
+      "totalMonthly": 116.94,
+      "totalCostTerm": 4209.84,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 200.0,
+       "netDeltaTerm": 340.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 42.5,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 107.5,
+      "totalCostTerm": 3870.0,
       "vsLow": null
      }
     ]
@@ -48007,8 +48411,8 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 720.0,
+     "monthly": 7.77
     },
     {
      "tier": 3,
@@ -48016,8 +48420,8 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 420.0,
+     "monthly": 16.11
     }
    ],
    "headlineCredit": 1000,
@@ -48108,8 +48512,19 @@
       ],
       "amountsByPlanTier": [
        1000.0,
-       null,
-       null
+       720.0,
+       420.0
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "older generation (reduced credit)",
+      "eligibleDevices": [],
+      "amountsByPlanTier": [
+       510.0,
+       360.0,
+       210.0
       ],
       "amountUnit": "credit_total"
      }
@@ -48128,7 +48543,6 @@
     "sedOfferId=486584",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: public device map lists only newer-generation devices; older-generation amount not published",
     "entity view: 1 promotion attached to 2 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
@@ -48143,16 +48557,13 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
-    "planTiers.mid(entity-ineligible-sibling-unknown)",
-    "tradeIn.generationTiers.olderUpg(not-published)"
+    "lineCharge"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "promotionId": "promo4404170",
     "promoType": "TRADEIN_PROMO",
@@ -48237,30 +48648,40 @@
      "termMonths": 36,
      "totalMonthly": 95,
      "totalCostTerm": 3420,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 580.0,
+      "netDeltaTerm": 500.0
+     }
     },
     {
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 7.77,
+     "creditTotal": 720.0,
+     "monthlyCredit": 20.0,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 87.77,
+     "totalCostTerm": 3159.72,
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 300.0,
+      "netDeltaTerm": 240.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 16.11,
+     "creditTotal": 420.0,
+     "monthlyCredit": 11.67,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 81.11,
+     "totalCostTerm": 2919.96,
      "vsLow": null
     }
    ],
@@ -48276,30 +48697,40 @@
       "termMonths": 36,
       "totalMonthly": 95,
       "totalCostTerm": 3420,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 580.0,
+       "netDeltaTerm": 500.0
+      }
      },
      {
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 7.77,
+      "creditTotal": 720.0,
+      "monthlyCredit": 20.0,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
+      "totalMonthly": 87.77,
+      "totalCostTerm": 3159.72,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 300.0,
+       "netDeltaTerm": 240.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 16.11,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 81.11,
+      "totalCostTerm": 2919.96,
       "vsLow": null
      }
     ],
@@ -48314,30 +48745,40 @@
       "termMonths": 36,
       "totalMonthly": 95,
       "totalCostTerm": 3420,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 580.0,
+       "netDeltaTerm": 500.0
+      }
      },
      {
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 7.77,
+      "creditTotal": 720.0,
+      "monthlyCredit": 20.0,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
+      "totalMonthly": 87.77,
+      "totalCostTerm": 3159.72,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 300.0,
+       "netDeltaTerm": 240.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 16.11,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 81.11,
+      "totalCostTerm": 2919.96,
       "vsLow": null
      }
     ]
@@ -48380,7 +48821,7 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": null,
+     "credit": 720.0,
      "monthly": null
     },
     {
@@ -48389,7 +48830,7 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
+     "credit": 420.0,
      "monthly": null
     }
    ],
@@ -48481,8 +48922,19 @@
       ],
       "amountsByPlanTier": [
        1020.0,
-       null,
-       null
+       720.0,
+       420.0
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "older generation (reduced credit)",
+      "eligibleDevices": [],
+      "amountsByPlanTier": [
+       510.0,
+       360.0,
+       210.0
       ],
       "amountUnit": "credit_total"
      }
@@ -48501,7 +48953,6 @@
     "sedOfferId=486574",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: public device map lists only newer-generation devices; older-generation amount not published",
     "entity view: 1 promotion attached to 6 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
@@ -48518,16 +48969,13 @@
     "followUp",
     "headlineMonthly(varies-by-model; see legacy.modelVariants)",
     "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
-    "planTiers.mid(entity-ineligible-sibling-unknown)",
-    "retail(varies-by-model; see legacy.modelVariants)",
-    "tradeIn.generationTiers.olderUpg(not-published)"
+    "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "promotionId": "promo4404173",
     "promoType": "TRADEIN_PROMO",
@@ -48640,27 +49088,37 @@
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 600.0,
+      "netDeltaTerm": 480.0
+     }
     },
     {
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
      "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "creditTotal": 720.0,
+     "monthlyCredit": 20.0,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 300.0,
+      "netDeltaTerm": 240.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
      "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "creditTotal": 420.0,
+     "monthlyCredit": 11.67,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -48679,30 +49137,40 @@
       "termMonths": 36,
       "totalMonthly": 119.44,
       "totalCostTerm": 4299.84,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 600.0,
+       "netDeltaTerm": 480.0
+      }
      },
      {
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 32.78,
+      "creditTotal": 720.0,
+      "monthlyCredit": 20.0,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
+      "totalMonthly": 112.78,
+      "totalCostTerm": 4060.08,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 300.0,
+       "netDeltaTerm": 240.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 41.11,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 106.11,
+      "totalCostTerm": 3819.96,
       "vsLow": null
      }
     ],
@@ -48717,30 +49185,40 @@
       "termMonths": 36,
       "totalMonthly": 125.0,
       "totalCostTerm": 4500.0,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 600.0,
+       "netDeltaTerm": 480.0
+      }
      },
      {
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 38.33,
+      "creditTotal": 720.0,
+      "monthlyCredit": 20.0,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
+      "totalMonthly": 118.33,
+      "totalCostTerm": 4259.88,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 300.0,
+       "netDeltaTerm": 240.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 46.67,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 111.67,
+      "totalCostTerm": 4020.12,
       "vsLow": null
      }
     ],
@@ -48755,30 +49233,40 @@
       "termMonths": 36,
       "totalMonthly": 100.0,
       "totalCostTerm": 3600.0,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 600.0,
+       "netDeltaTerm": 480.0
+      }
      },
      {
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 13.33,
+      "creditTotal": 720.0,
+      "monthlyCredit": 20.0,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
+      "totalMonthly": 93.33,
+      "totalCostTerm": 3359.88,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 300.0,
+       "netDeltaTerm": 240.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 21.67,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 86.67,
+      "totalCostTerm": 3120.12,
       "vsLow": null
      }
     ],
@@ -48793,30 +49281,40 @@
       "termMonths": 36,
       "totalMonthly": 105.56,
       "totalCostTerm": 3800.16,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 600.0,
+       "netDeltaTerm": 480.0
+      }
      },
      {
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 18.89,
+      "creditTotal": 720.0,
+      "monthlyCredit": 20.0,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
+      "totalMonthly": 98.89,
+      "totalCostTerm": 3560.04,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 300.0,
+       "netDeltaTerm": 240.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 27.22,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 92.22,
+      "totalCostTerm": 3319.92,
       "vsLow": null
      }
     ],
@@ -48831,30 +49329,40 @@
       "termMonths": 36,
       "totalMonthly": 102.78,
       "totalCostTerm": 3700.08,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 600.0,
+       "netDeltaTerm": 480.0
+      }
      },
      {
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 16.11,
+      "creditTotal": 720.0,
+      "monthlyCredit": 20.0,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
+      "totalMonthly": 96.11,
+      "totalCostTerm": 3459.96,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 300.0,
+       "netDeltaTerm": 240.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 24.44,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 89.44,
+      "totalCostTerm": 3219.84,
       "vsLow": null
      }
     ],
@@ -48869,30 +49377,40 @@
       "termMonths": 36,
       "totalMonthly": 97.22,
       "totalCostTerm": 3499.92,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 600.0,
+       "netDeltaTerm": 480.0
+      }
      },
      {
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 10.56,
+      "creditTotal": 720.0,
+      "monthlyCredit": 20.0,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
+      "totalMonthly": 90.56,
+      "totalCostTerm": 3260.16,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 300.0,
+       "netDeltaTerm": 240.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 18.89,
+      "creditTotal": 420.0,
+      "monthlyCredit": 11.67,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 83.89,
+      "totalCostTerm": 3020.04,
       "vsLow": null
      }
     ]
@@ -48931,7 +49449,7 @@
       "Unlimited Plus"
      ],
      "credit": 840.0,
-     "monthly": 2.5
+     "monthly": 2.49
     },
     {
      "tier": 3,
@@ -48940,7 +49458,7 @@
       "Unlimited Welcome"
      ],
      "credit": 300.0,
-     "monthly": 17.5
+     "monthly": 17.49
     }
    ],
    "headlineCredit": 930,
@@ -49164,12 +49682,12 @@
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": 2.5,
+     "deviceMonthly": 2.49,
      "creditTotal": 840.0,
      "monthlyCredit": 23.33,
      "termMonths": 36,
-     "totalMonthly": 82.5,
-     "totalCostTerm": 2970.0,
+     "totalMonthly": 82.49,
+     "totalCostTerm": 2969.64,
      "vsLow": {
       "planDeltaMonthly": 15,
       "planDeltaTerm": 540,
@@ -49181,12 +49699,12 @@
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
-     "deviceMonthly": 17.5,
+     "deviceMonthly": 17.49,
      "creditTotal": 300.0,
      "monthlyCredit": 8.33,
      "termMonths": 36,
-     "totalMonthly": 82.5,
-     "totalCostTerm": 2970.0,
+     "totalMonthly": 82.49,
+     "totalCostTerm": 2969.64,
      "vsLow": null
     }
    ]
@@ -49729,8 +50247,7 @@
     "sedOfferId=493604",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "older-gen UPG amount from complementary 373-device-class UPG T/I entity",
-    "일부 요금제·반납 금액 출처: Apple 스토어 통신사 할인 약관"
+    "older-gen UPG amount from complementary 373-device-class UPG T/I entity"
    ],
    "source": {
     "type": "public_grid",
@@ -50307,8 +50824,8 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 720.0,
+     "monthly": 4.99
     },
     {
      "tier": 3,
@@ -50316,8 +50833,8 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 420.0,
+     "monthly": 13.33
     }
    ],
    "headlineCredit": 900,
@@ -50408,8 +50925,8 @@
       ],
       "amountsByPlanTier": [
        900.0,
-       null,
-       null
+       720.0,
+       420.0
       ],
       "amountUnit": "credit_total"
      }
@@ -50443,15 +50960,13 @@
     "crm",
     "followUp",
     "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
-    "planTiers.mid(entity-ineligible-sibling-unknown)",
     "tradeIn.generationTiers.olderUpg(not-published)"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "promotionId": "promo4405896",
     "promoType": "TRADEIN_PROMO",
@@ -50521,30 +51036,40 @@
      "termMonths": 36,
      "totalMonthly": 95,
      "totalCostTerm": 3420,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 480.0,
+      "netDeltaTerm": 600.0
+     }
     },
     {
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 4.99,
+     "creditTotal": 720.0,
+     "monthlyCredit": 20.0,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 84.99,
+     "totalCostTerm": 3059.64,
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 300.0,
+      "netDeltaTerm": 240.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 13.33,
+     "creditTotal": 420.0,
+     "monthlyCredit": 11.67,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 78.33,
+     "totalCostTerm": 2819.88,
      "vsLow": null
     }
    ]
@@ -50586,7 +51111,7 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": null,
+     "credit": 840.0,
      "monthly": null
     },
     {
@@ -50595,7 +51120,7 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
+     "credit": 660.0,
      "monthly": null
     }
    ],
@@ -50687,8 +51212,19 @@
       ],
       "amountsByPlanTier": [
        1020.0,
-       null,
-       null
+       840.0,
+       660.0
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "older generation (reduced credit)",
+      "eligibleDevices": [],
+      "amountsByPlanTier": [
+       510.0,
+       420.0,
+       330.0
       ],
       "amountUnit": "credit_total"
      }
@@ -50707,7 +51243,6 @@
     "sedOfferId=493740",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: public device map lists only newer-generation devices; older-generation amount not published",
     "entity view: 1 promotion attached to 6 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
@@ -50724,16 +51259,13 @@
     "followUp",
     "headlineMonthly(varies-by-model; see legacy.modelVariants)",
     "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
-    "planTiers.mid(entity-ineligible-sibling-unknown)",
-    "retail(varies-by-model; see legacy.modelVariants)",
-    "tradeIn.generationTiers.olderUpg(not-published)"
+    "retail(varies-by-model; see legacy.modelVariants)"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "promotionId": "promo4405989",
     "promoType": "TRADEIN_PROMO",
@@ -50846,27 +51378,37 @@
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 360.0,
+      "netDeltaTerm": 720.0
+     }
     },
     {
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
      "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "creditTotal": 840.0,
+     "monthlyCredit": 23.33,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 180.0,
+      "netDeltaTerm": 360.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
      "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "creditTotal": 660.0,
+     "monthlyCredit": 18.33,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
@@ -50885,30 +51427,40 @@
       "termMonths": 36,
       "totalMonthly": 119.44,
       "totalCostTerm": 4299.84,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 360.0,
+       "netDeltaTerm": 720.0
+      }
      },
      {
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 29.44,
+      "creditTotal": 840.0,
+      "monthlyCredit": 23.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
+      "totalMonthly": 109.44,
+      "totalCostTerm": 3939.84,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 180.0,
+       "netDeltaTerm": 360.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 34.44,
+      "creditTotal": 660.0,
+      "monthlyCredit": 18.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 99.44,
+      "totalCostTerm": 3579.84,
       "vsLow": null
      }
     ],
@@ -50923,30 +51475,40 @@
       "termMonths": 36,
       "totalMonthly": 125.0,
       "totalCostTerm": 4500.0,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 360.0,
+       "netDeltaTerm": 720.0
+      }
      },
      {
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 35.0,
+      "creditTotal": 840.0,
+      "monthlyCredit": 23.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
+      "totalMonthly": 115.0,
+      "totalCostTerm": 4140.0,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 180.0,
+       "netDeltaTerm": 360.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 40.0,
+      "creditTotal": 660.0,
+      "monthlyCredit": 18.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 105.0,
+      "totalCostTerm": 3780.0,
       "vsLow": null
      }
     ],
@@ -50961,30 +51523,40 @@
       "termMonths": 36,
       "totalMonthly": 100.0,
       "totalCostTerm": 3600.0,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 360.0,
+       "netDeltaTerm": 720.0
+      }
      },
      {
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 10.0,
+      "creditTotal": 840.0,
+      "monthlyCredit": 23.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
+      "totalMonthly": 90.0,
+      "totalCostTerm": 3240.0,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 180.0,
+       "netDeltaTerm": 360.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 15.0,
+      "creditTotal": 660.0,
+      "monthlyCredit": 18.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 80.0,
+      "totalCostTerm": 2880.0,
       "vsLow": null
      }
     ],
@@ -50999,30 +51571,40 @@
       "termMonths": 36,
       "totalMonthly": 105.56,
       "totalCostTerm": 3800.16,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 360.0,
+       "netDeltaTerm": 720.0
+      }
      },
      {
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 15.56,
+      "creditTotal": 840.0,
+      "monthlyCredit": 23.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
+      "totalMonthly": 95.56,
+      "totalCostTerm": 3440.16,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 180.0,
+       "netDeltaTerm": 360.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 20.56,
+      "creditTotal": 660.0,
+      "monthlyCredit": 18.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 85.56,
+      "totalCostTerm": 3080.16,
       "vsLow": null
      }
     ],
@@ -51037,30 +51619,40 @@
       "termMonths": 36,
       "totalMonthly": 102.78,
       "totalCostTerm": 3700.08,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 360.0,
+       "netDeltaTerm": 720.0
+      }
      },
      {
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 12.78,
+      "creditTotal": 840.0,
+      "monthlyCredit": 23.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
+      "totalMonthly": 92.78,
+      "totalCostTerm": 3340.08,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 180.0,
+       "netDeltaTerm": 360.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 17.78,
+      "creditTotal": 660.0,
+      "monthlyCredit": 18.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 82.78,
+      "totalCostTerm": 2980.08,
       "vsLow": null
      }
     ],
@@ -51075,30 +51667,40 @@
       "termMonths": 36,
       "totalMonthly": 97.22,
       "totalCostTerm": 3499.92,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 360.0,
+       "netDeltaTerm": 720.0
+      }
      },
      {
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 7.22,
+      "creditTotal": 840.0,
+      "monthlyCredit": 23.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
+      "totalMonthly": 87.22,
+      "totalCostTerm": 3139.92,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 180.0,
+       "netDeltaTerm": 360.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 12.22,
+      "creditTotal": 660.0,
+      "monthlyCredit": 18.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 77.22,
+      "totalCostTerm": 2779.92,
       "vsLow": null
      }
     ]
@@ -51137,8 +51739,8 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 840.0,
+     "monthly": 4.44
     },
     {
      "tier": 3,
@@ -51146,8 +51748,8 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 660.0,
+     "monthly": 9.44
     }
    ],
    "headlineCredit": 1000,
@@ -51238,8 +51840,19 @@
       ],
       "amountsByPlanTier": [
        1000.0,
-       null,
-       null
+       840.0,
+       660.0
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "older generation (reduced credit)",
+      "eligibleDevices": [],
+      "amountsByPlanTier": [
+       510.0,
+       420.0,
+       330.0
       ],
       "amountUnit": "credit_total"
      }
@@ -51258,7 +51871,6 @@
     "sedOfferId=493738",
     "isPortInRestricted=False",
     "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: public device map lists only newer-generation devices; older-generation amount not published",
     "entity view: 1 promotion attached to 2 models; per-model amounts in legacy.modelVariants / by-model file"
    ],
    "source": {
@@ -51273,16 +51885,13 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
-    "planTiers.mid(entity-ineligible-sibling-unknown)",
-    "tradeIn.generationTiers.olderUpg(not-published)"
+    "lineCharge"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "promotionId": "promo4405990",
     "promoType": "TRADEIN_PROMO",
@@ -51367,30 +51976,40 @@
      "termMonths": 36,
      "totalMonthly": 95,
      "totalCostTerm": 3420,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 340.0,
+      "netDeltaTerm": 740.0
+     }
     },
     {
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 4.44,
+     "creditTotal": 840.0,
+     "monthlyCredit": 23.33,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 84.44,
+     "totalCostTerm": 3039.84,
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 180.0,
+      "netDeltaTerm": 360.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 9.44,
+     "creditTotal": 660.0,
+     "monthlyCredit": 18.33,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 74.44,
+     "totalCostTerm": 2679.84,
      "vsLow": null
     }
    ],
@@ -51406,30 +52025,40 @@
       "termMonths": 36,
       "totalMonthly": 95,
       "totalCostTerm": 3420,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 340.0,
+       "netDeltaTerm": 740.0
+      }
      },
      {
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 4.44,
+      "creditTotal": 840.0,
+      "monthlyCredit": 23.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
+      "totalMonthly": 84.44,
+      "totalCostTerm": 3039.84,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 180.0,
+       "netDeltaTerm": 360.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 9.44,
+      "creditTotal": 660.0,
+      "monthlyCredit": 18.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 74.44,
+      "totalCostTerm": 2679.84,
       "vsLow": null
      }
     ],
@@ -51444,30 +52073,40 @@
       "termMonths": 36,
       "totalMonthly": 95,
       "totalCostTerm": 3420,
-      "vsLow": null
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 340.0,
+       "netDeltaTerm": 740.0
+      }
      },
      {
       "label": "Mid",
       "planName": "Unlimited Plus",
       "planMonthly": 80,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 4.44,
+      "creditTotal": 840.0,
+      "monthlyCredit": 23.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
-      "vsLow": null
+      "totalMonthly": 84.44,
+      "totalCostTerm": 3039.84,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 180.0,
+       "netDeltaTerm": 360.0
+      }
      },
      {
       "label": "Low",
       "planName": "Unlimited Welcome",
       "planMonthly": 65,
-      "deviceMonthly": null,
-      "creditTotal": null,
-      "monthlyCredit": null,
+      "deviceMonthly": 9.44,
+      "creditTotal": 660.0,
+      "monthlyCredit": 18.33,
       "termMonths": 36,
-      "totalMonthly": null,
-      "totalCostTerm": null,
+      "totalMonthly": 74.44,
+      "totalCostTerm": 2679.84,
       "vsLow": null
      }
     ]
@@ -51505,8 +52144,8 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 700.0,
+     "monthly": 0.0
     },
     {
      "tier": 3,
@@ -51514,8 +52153,8 @@
      "planNames": [
       "Unlimited Welcome"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 660.0,
+     "monthly": 1.11
     }
    ],
    "headlineCredit": 700,
@@ -51606,8 +52245,19 @@
       ],
       "amountsByPlanTier": [
        700.0,
-       null,
-       null
+       700.0,
+       660.0
+      ],
+      "amountUnit": "credit_total"
+     },
+     {
+      "label": "Tier2",
+      "generationRule": "older generation (reduced credit)",
+      "eligibleDevices": [],
+      "amountsByPlanTier": [
+       510.0,
+       420.0,
+       330.0
       ],
       "amountUnit": "credit_total"
      }
@@ -51625,8 +52275,7 @@
     "campaignIds=['123734']",
     "sedOfferId=493736",
     "isPortInRestricted=False",
-    "up-to credit: actual amount depends on trade-in device",
-    "UPG trade-in: public device map lists only newer-generation devices; older-generation amount not published"
+    "up-to credit: actual amount depends on trade-in device"
    ],
    "source": {
     "type": "public_grid",
@@ -51640,16 +52289,13 @@
    "unknownFields": [
     "crm",
     "followUp",
-    "lineCharge",
-    "planTiers.low(entity-ineligible-sibling-unknown)",
-    "planTiers.mid(entity-ineligible-sibling-unknown)",
-    "tradeIn.generationTiers.olderUpg(not-published)"
+    "lineCharge"
    ],
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
-     "low": "ineligible"
+     "mid": "filled",
+     "low": "filled"
     },
     "promotionId": "promo4406011",
     "promoType": "TRADEIN_PROMO",
@@ -51719,30 +52365,40 @@
      "termMonths": 36,
      "totalMonthly": 95,
      "totalCostTerm": 3420,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 40.0,
+      "netDeltaTerm": 1040.0
+     }
     },
     {
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 0.0,
+     "creditTotal": 700.0,
+     "monthlyCredit": 19.44,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 80.0,
+     "totalCostTerm": 2880.0,
+     "vsLow": {
+      "planDeltaMonthly": 15,
+      "planDeltaTerm": 540,
+      "creditGain": 40.0,
+      "netDeltaTerm": 500.0
+     }
     },
     {
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 1.11,
+     "creditTotal": 660.0,
+     "monthlyCredit": 18.33,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
+     "totalMonthly": 66.11,
+     "totalCostTerm": 2379.96,
      "vsLow": null
     }
    ]
@@ -62021,7 +62677,7 @@
       "Unlimited Plus"
      ],
      "credit": 840.0,
-     "monthly": 2.5
+     "monthly": 2.49
     },
     {
      "tier": 3,
@@ -62030,7 +62686,7 @@
       "Unlimited Welcome"
      ],
      "credit": 300.0,
-     "monthly": 17.5
+     "monthly": 17.49
     }
    ],
    "headlineCredit": 930,
@@ -62254,12 +62910,12 @@
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": 2.5,
+     "deviceMonthly": 2.49,
      "creditTotal": 840.0,
      "monthlyCredit": 23.33,
      "termMonths": 36,
-     "totalMonthly": 82.5,
-     "totalCostTerm": 2970.0,
+     "totalMonthly": 82.49,
+     "totalCostTerm": 2969.64,
      "vsLow": {
       "planDeltaMonthly": 15,
       "planDeltaTerm": 540,
@@ -62271,12 +62927,12 @@
      "label": "Low",
      "planName": "Unlimited Welcome",
      "planMonthly": 65,
-     "deviceMonthly": 17.5,
+     "deviceMonthly": 17.49,
      "creditTotal": 300.0,
      "monthlyCredit": 8.33,
      "termMonths": 36,
-     "totalMonthly": 82.5,
-     "totalCostTerm": 2970.0,
+     "totalMonthly": 82.49,
+     "totalCostTerm": 2969.64,
      "vsLow": null
     }
    ]
