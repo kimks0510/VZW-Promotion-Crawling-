@@ -168,6 +168,8 @@ export function usOffers(deep, catalog, manufacturer, history) {
       for (const v of r.legacy?.modelVariants || [])
         if (v.retail != null && v.model) retailByModel[v.model] = v.retail;
     }
+    // Simplicity after Auto Pay and the port-in discount, from the BYOD page.
+    const switchPlan = (payload?.promotions || []).find((r) => (r.lineActions || []).includes("BYOD_PLUS"))?.headlineMonthly;
     for (const r of payload?.promotions || []) {
       // Verizon ETC bundle (promoType BICBMSM, "Save up to $600 on a
       // Tablet"): the credit discounts a bundled device (tablet/watch), not
@@ -228,6 +230,10 @@ export function usOffers(deep, catalog, manufacturer, history) {
         offers.push({
           id: `${r.id}::${model}`, carrier, brand, isPlain, isCommon, isSimple, simplePrice,
           mrcSimple: simplePrice != null && device != null ? Math.round((simplePrice + device) * 100) / 100 : null,
+          // Verizon advertises Simplicity to switchers over 48 months: "S26+ for
+          // $50/mo, phone $20 + plan $30" = (1199.99 - 240) / 48 + 30.
+          mrcSwitch: isSimple && switchPlan != null && retail != null && r.headlineCredit != null
+            ? Math.round((switchPlan + (retail - (variant?.credit ?? r.headlineCredit)) / 48) * 100) / 100 : null,
           phones: isBundle ? r.queryModels || [] : null,
           model: isCommon ? model : cleanModel(model, brand), category: isPlain ? PLAIN : r.category,
           categoryLabel: isBundle ? "번들" : isByod ? "BYOD" : null,
@@ -358,6 +364,7 @@ export function caOffers(canada) {
       const rp = c.returnProgram || {};
       const keepMonthly = c.keepProgram?.monthly ?? c.keepMonthly ?? null;
       const brand = brandOfModel(c.model);
+      const since = parseDate(c.priceSince) ?? observed;
       const row = (category, monthly, line, extra) => push({
         id: `ca-${carrier}-${c.model}-${c.memory || ""}-${category}`, carrier, brand,
         model: cleanModel(c.model, brand), category, credit: null, monthly,
@@ -366,7 +373,9 @@ export function caOffers(canada) {
         mrcHigh: monthly != null && c.planMonthlyFrom != null
           ? Math.round((monthly + c.planMonthlyFrom) * 100) / 100 : null,
         planFrom: c.planMonthlyFrom ?? null, sourceUrl: c.sourceUrl || null,
-        evidenceText: c.evidenceText || null, card: c, ...extra,
+        evidenceText: c.evidenceText || null, card: c,
+        first: since, last: parseDate(c.lastSeen) ?? observed, seeded: !c.pastPrices?.length,
+        periodText: c.priceSince ? `${c.priceSince} ~ 진행중` : `${canada?.observedDate || "미확인"} 확인`, ...extra,
       });
       // The two ways to buy are separate rows: RV returns the phone at the
       // end of the term, EIP pays it off. A phone sold as RV always shows
@@ -487,7 +496,7 @@ function amountText(o) {
   if (o.isBundle)
     return `최대 ${o.credit != null ? money(o.credit, 0, o.currency) : "미확인"} 할인 · 폰 ${o.phones?.length || 0}종과 함께 구매`;
   if (o.isSimple)
-    return `Simplicity 전용 · MRC ${money(o.mrcSimple, 2)} · 크레딧 ${money(o.credit, 0)}`;
+    return `Simplicity 전용 · MRC ${money(o.mrcSimple, 2)}${o.mrcSwitch != null ? ` (번호이동·48개월 ${money(o.mrcSwitch, 0)})` : ""} · 크레딧 ${money(o.credit, 0)}`;
   if (o.isByod)
     return `${o.monthly != null ? `${money(o.monthly, 0, o.currency)}/mo` : "미확인"} · 번호이동 할인`;
   if (o.category === "참고") {
@@ -733,12 +742,13 @@ function TradeTable({ offer: o }) {
   const status = o.record.legacy?.tierStatus || {};
   const cell = (g, i) => {
     const v = g.amountsByPlanTier?.[i];
+    // The plan does not get this offer at all (price floor or too few Picks).
+    if (o.tierLabels?.[i] === "미적용") return "—";
     if (v == null) {
-      const st = status[(plans[i]?.label || "").toLowerCase()];
-      // Verizon splits an upgrade offer into one entity per plan: "ineligible"
-      // there only means this entity, the lower plan's amount is just not public.
-      const upgradeOnly = (o.record.lineActions || []).join() === "UPG" && o.record.carrier === "Verizon";
-      return st === "not_applicable" || (st === "ineligible" && !upgradeOnly) ? "—" : "미확인";
+      // "Not eligible" can mean this entity only; tierLabels already tells a
+      // plan without the offer from an amount that is just not public.
+      if (o.tierLabels?.[i] === "미확인") return "미확인";
+      return ["ineligible", "not_applicable"].includes(status[(plans[i]?.label || "").toLowerCase()]) ? "—" : "미확인";
     }
     // Shared promotions list the largest model's credit; this model's is the cap.
     const caps = [o.tierCredits?.[i], o.credit].filter((n) => n != null);
@@ -809,6 +819,7 @@ export function explainOffer(o, country) {
       if (termTxt && o.credit != null) bits.push(`${termTxt} 분할 차감`);
       if (o.monthly != null) bits.push(`기기 월 ${money(o.monthly, 2, cur)}`);
       if (o.retail != null) bits.push(`출고가 ${money(o.retail, 2, cur)}`);
+      if (o.mrcSwitch != null) add("번호이동", `월 ${money(o.mrcSwitch, 2, cur)} (요금제 번호이동 할인 후 + 기기 48개월 분할)`);
     }
     add("혜택", bits.length ? bits.join(" · ") : o.title);
     if (o.phones?.length) {
@@ -878,6 +889,8 @@ export function explainOffer(o, country) {
     if (c.upfrontSavings > 0)
       add("할인", `upfront savings ${money(c.upfrontSavings, 0, cur)}`);
     if (o.retail != null) add("출고가", money(o.retail, 2, cur));
+    const past = (c.pastPrices || []).map((p) => [p, isRv ? p.rv : p.eip]).filter(([, v]) => v != null);
+    if (past.length) add("이전 월액", past.slice(-3).map(([p, v]) => `${money(v, 2, cur)} (${p.from}~${p.to})`).join(", "));
     add("기간", `종료일 없음 · ${pt}`);
   } else if (o.channelGroup) {
     const bits = [];
