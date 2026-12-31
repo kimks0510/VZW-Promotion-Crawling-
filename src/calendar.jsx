@@ -243,7 +243,7 @@ export function usOffers(deep, catalog, manufacturer, history) {
           // companion discount; showing it as 기기 월 misleads.
           monthly: isBundle ? null : variant?.monthly ?? r.headlineMonthly,
           retail,
-          line: conditionText(r.lineActions || []),
+          line: conditionText(r.lineActions || []) + (/apple\.com\/shop/.test(r.source?.url || "") ? " · Apple 스토어" : ""),
           tierCredits, tierLabels, tierReasons, mrcHigh: high?.totalMonthly ?? null, econ,
           first: parseDate(r.observedPeriod?.firstSeenDate),
           last: parseDate(r.observedPeriod?.lastSeenDate),
@@ -762,7 +762,8 @@ function TradeTable({ offer: o }) {
         const devices = tradeDevices(g);
         const value = g.tivMin != null ? `감정가 $${g.tivMin}${g.tivMax ? `~${g.tivMax}` : " 이상"}` : null;
         return <tr key={n}>
-          <td>{g.devicesText ? <>{devices} <i>상태 무관</i><small>또는 {value}</small></> : value || devices}</td>
+          <td>{g.devicesText ? <>{devices} <i>상태 무관</i><small>또는 {value}</small></>
+            : value || devices || (n ? "그 아래 등급 반납폰" : "최고 등급 반납폰")}</td>
           {plans.map((p, i) => <td key={p.label}>{cell(g, i)}</td>)}
         </tr>;
       })}

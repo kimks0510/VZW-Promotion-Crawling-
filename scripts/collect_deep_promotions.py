@@ -33,7 +33,9 @@ from vzw_promo_tracker.deep_promotions import (  # noqa: E402
     render_report, summarize, update_observed_history, utc_today,
     validate_envelope, verizon_records,
 )
-from vzw_promo_tracker import internal_calendar, verizon_prospect  # noqa: E402
+from vzw_promo_tracker import (  # noqa: E402
+    apple_carrier_terms, internal_calendar, verizon_prospect,
+)
 from vzw_promo_tracker.plan_economics import attach_plan_economics  # noqa: E402
 
 DATA = ROOT / "public" / "data"
@@ -91,6 +93,24 @@ def write_reports(carrier: str, records: list[dict], date: str, label: str) -> l
     return written
 
 
+def apply_apple_terms(records: list[dict], carrier: str, date: str) -> None:
+    """Failure-isolated: without Apple's page the carrier records stand alone."""
+    global _apple_offers
+    try:
+        if _apple_offers is None:
+            from collect_manufacturer import _text, fetch
+            code, body = fetch(apple_carrier_terms.URL)
+            _apple_offers = apple_carrier_terms.parse(_text(body))
+            print(f"Apple carrier terms: HTTP {code}, {len(_apple_offers)} offers")
+        print(f"Apple carrier terms {carrier}: "
+              f"{apple_carrier_terms.apply(records, carrier, _apple_offers, date)}")
+    except Exception as exc:
+        print(f"Apple carrier terms {carrier} FAILED ({exc}); continuing.")
+
+
+_apple_offers: list[dict] | None = None
+
+
 def collect_verizon(date: str, status: dict, history: dict) -> None:
     code, payload, error = fetch_json(VERIZON_GRID_URL)
     if payload is None:
@@ -121,6 +141,7 @@ def collect_verizon(date: str, status: dict, history: dict) -> None:
         status["verizon"] = {"ok": False, "httpStatus": code,
                              "error": "0 records", "preservedPrevious": True}
         return
+    apply_apple_terms(records, "Verizon", date)
     # Observed period: fold today's successful run into history first,
     # then attach first/last-seen to both views and the reports.
     update_observed_history(history, "Verizon", records, date, collection_ok=True)
@@ -177,6 +198,8 @@ def collect_legacy(carrier: str, snapshot_name: str, out_name: str,
                        "snapshotDate": snap_date}
         return
     stale = snap_date != utc_today()
+    if not stale:
+        apply_apple_terms(records, carrier, snap_date)
     # A stale snapshot (AT&T 403-preserved) is not a fresh observation and
     # must not end or extend anything; fresh snapshots update normally.
     update_observed_history(history, carrier, records, snap_date,

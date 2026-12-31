@@ -1120,7 +1120,9 @@ _ID_SWAP_MAX_GAP_DAYS = 4
 def _inherit_id_swaps(entities: dict, carrier: str, seen: dict,
                       signatures: dict, run_date: str) -> None:
     """Move history entries onto new promo ids for identical offers."""
-    new_keys = [k for k in seen if k not in entities]
+    # Apple Store ids are fixed per model and line; a new one is a new source,
+    # not a carrier promotion that changed its id.
+    new_keys = [k for k in seen if k not in entities and ":apple-store-" not in k]
     if not new_keys:
         return
     by_signature: dict[str, list[str]] = defaultdict(list)
@@ -1187,7 +1189,7 @@ def _repair_reset_periods(entities: dict, carrier: str) -> None:
         for key, entry in entities.items():
             if (entry.get("carrier") != carrier
                     or entry.get("status") != "ongoing"
-                    or entry.get("seeded")):
+                    or entry.get("seeded") or ":apple-store-" in key):
                 continue
             mk = match_key(entry, use_signature)
             if mk:
