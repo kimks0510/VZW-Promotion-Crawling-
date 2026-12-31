@@ -1644,6 +1644,63 @@ def fill_upg_plans(records: list[dict], vp) -> int:
     return filled
 
 
+CARRY_DAYS = 14
+
+
+def carry_verizon(records: list[dict], previous: dict) -> int:
+    """Keep the last confirmed amounts of an offer whose lookup failed today.
+
+    Only for the same offer on the same phone at the same headline credit,
+    marked with the day the amounts were read, for at most CARRY_DAYS.
+    """
+    def key(rec):
+        return (rec["headlineModel"], (rec.get("legacy") or {}).get("promotionId"),
+                rec["category"], tuple(rec["lineActions"]), rec.get("headlineCredit"))
+
+    def ladder_read(rec):
+        return any(n.startswith("plan-tier ladder via prospect")
+                   for n in rec["eligibilityNotes"])
+
+    before = {key(r): r for r in previous.get("promotions") or []
+              if (r.get("legacy") or {}).get("promotionId")}
+    carried = 0
+    for rec in records:
+        old = before.get(key(rec))
+        if not old:
+            continue
+        read = old.get("carriedFrom") or old["observedDate"]
+        if (date.fromisoformat(rec["observedDate"])
+                - date.fromisoformat(read)).days > CARRY_DAYS:
+            continue
+        # Without the ladder the Grid default puts the top credit on every plan.
+        redo = ladder_read(old) and not ladder_read(rec)
+        changed = False
+        for tier, was in zip(rec["planTiers"], old["planTiers"]):
+            if was.get("credit") is None or tier.get("credit") == was["credit"] \
+                    or not (redo or tier.get("credit") is None):
+                continue
+            tier.update(credit=was["credit"], monthly=was["monthly"])
+            label = tier["label"].lower()
+            rec["unknownFields"] = [u for u in rec["unknownFields"]
+                                    if not u.startswith(f"planTiers.{label}")]
+            rec["legacy"].setdefault("tierStatus", {})[label] = "filled"
+            changed = True
+        gens = (old.get("tradeIn") or {}).get("generationTiers")
+        if gens and rec["tradeIn"].get("required") \
+                and not rec["tradeIn"].get("generationTiers"):
+            rec["tradeIn"]["generationTiers"] = deepcopy(gens)
+            rec["unknownFields"] = [u for u in rec["unknownFields"]
+                                    if not u.startswith("tradeIn.generationTiers")]
+            changed = True
+        if redo:
+            rec["eligibilityNotes"] += [n for n in old["eligibilityNotes"]
+                                        if n.startswith("plan-tier ladder via")]
+        if changed:
+            rec["carriedFrom"] = read
+            carried += 1
+    return carried
+
+
 def _device_map_key(rec: dict, marketing: str, flow: str) -> str:
     """The campaign's amounts are capped per phone, so the credit is part of
     the key: sharing one map per campaign gave the Fold the FE's $700 or not,

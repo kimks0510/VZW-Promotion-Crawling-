@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from vzw_promo_tracker.deep_promotions import (  # noqa: E402
     VERIZON_GRID_URL, attach_observed_period, coverage, empty_history,
-    attach_matched_plans, enrich_verizon, envelope, fetch_json,
+    attach_matched_plans, carry_verizon, enrich_verizon, envelope, fetch_json,
     fill_tmobile_picks,
     group_entities, legacy_records, normalize_trade_tiers,
     render_report, summarize, update_observed_history, utc_today,
@@ -125,6 +125,11 @@ def collect_verizon(date: str, status: dict, history: dict) -> None:
     # BYOD+/port plan offer. Failure-isolated; Grid records stand alone.
     session = verizon_prospect.ProspectSession()
     enrich_stats = enrich_verizon(records, session)
+    previous_path = DATA / "verizon-deep-promotions-by-model.json"
+    if previous_path.exists():
+        enrich_stats["carried"] = carry_verizon(
+            records, json.loads(previous_path.read_text(encoding="utf-8")))
+    enrich_stats["refused"] = sorted(verizon_prospect.ProspectSession.refused)
     byod = verizon_prospect.byod_plan_offer(session, date)
     if byod:
         records.append(byod)

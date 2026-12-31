@@ -51,6 +51,10 @@ TIER_PLAN_ID = {1: 74500, 2: 63217, 3: 63215}
 class ProspectSession:
     """Cookie-jar session seeded from one public page GET."""
 
+    # Lookups Verizon refused in this run, shared by all workers: a refusal is
+    # answered by stopping, never by asking again.
+    refused: set[str] = set()
+
     def __init__(self, seed_url: str = f"{BASE}/smartphones/"):
         self.jar = http.cookiejar.CookieJar()
         self.opener = urllib.request.build_opener(
@@ -66,7 +70,7 @@ class ProspectSession:
 
     def post(self, path: str, payload: dict, referer: str = BASE + "/"):
         """Return parsed JSON or None (failure-isolated, never bypass)."""
-        if not self.seeded:
+        if not self.seeded or path in self.refused:
             return None
         req = urllib.request.Request(
             PROSPECT + path, data=json.dumps(payload).encode(),
@@ -76,7 +80,12 @@ class ProspectSession:
         try:
             with self.opener.open(req, timeout=60) as resp:
                 return json.loads(resp.read().decode("utf-8"))
-        except (HTTPError, Exception):
+        except HTTPError as exc:
+            if exc.code in (403, 418, 429):
+                self.refused.add(path)
+                print(f"Verizon refused {path}: HTTP {exc.code}; not asking again")
+            return None
+        except Exception:
             return None
 
     def get_text(self, url: str) -> str | None:

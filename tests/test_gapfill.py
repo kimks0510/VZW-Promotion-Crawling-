@@ -88,6 +88,49 @@ class VerizonProspectTest(unittest.TestCase):
         self.assertEqual(older({"n": 1100, "o": 600}, {2: 1020, 3: 420},
                                (2, 1020), (3, 420)), {})
 
+    def test_failed_lookup_keeps_the_last_confirmed_amounts(self):
+        from vzw_promo_tracker.deep_promotions import carry_verizon
+
+        def rec(day, credits, tiers, notes, headline=1200):
+            return {"headlineModel": "Phone", "category": "T/I", "observedDate": day,
+                    "lineActions": ["NEW_PORT"], "headlineCredit": headline,
+                    "legacy": {"promotionId": "p1"}, "eligibilityNotes": notes,
+                    "unknownFields": ["tradeIn.generationTiers"],
+                    "planTiers": [{"label": n, "credit": c, "monthly": 0}
+                                  for n, c in zip(("High", "Mid", "Low"), credits)],
+                    "tradeIn": {"required": True, "generationTiers": tiers}}
+
+        gens = [{"label": "Tier1", "amountsByPlanTier": [1200, 1020, 840]}]
+        old = {"promotions": [rec("2026-12-01", [1200, 1020, 840], gens,
+                                  ["plan-tier ladder via prospect x"])]}
+        today = rec("2026-12-02", [1200, 1200, 1200], [], [])
+        self.assertEqual(carry_verizon([today], old), 1)
+        self.assertEqual([t["credit"] for t in today["planTiers"]], [1200, 1020, 840])
+        self.assertEqual(today["tradeIn"]["generationTiers"], gens)
+        self.assertEqual(today["carriedFrom"], "2026-12-01")
+        # The day the amounts were read survives a second failed run.
+        again = rec("2026-12-03", [1200, 1200, 1200], [], [])
+        carry_verizon([again], {"promotions": [today]})
+        self.assertEqual(again["carriedFrom"], "2026-12-01")
+        for other in (rec("2026-12-02", [900] * 3, [], [], headline=900),
+                      rec("2026-12-31", [1200] * 3, [], [])):
+            self.assertEqual(carry_verizon([other], old), 0)
+
+    def test_refused_lookup_is_not_repeated(self):
+        from urllib.error import HTTPError
+        calls = []
+
+        def refuse(req, timeout=0):
+            calls.append(req.full_url)
+            raise HTTPError(req.full_url, 418, "", {}, None)
+
+        session = vp.ProspectSession.__new__(vp.ProspectSession)
+        session.seeded, session.refused = True, set()
+        session.opener = type("Opener", (), {"open": staticmethod(refuse)})
+        self.assertIsNone(session.post("/x", {}))
+        self.assertIsNone(session.post("/x", {}))
+        self.assertEqual(len(calls), 1)
+
     def test_byod_offer_parsed_from_fine_print(self):
         session = FakeSession({"byod_html":
                                "Bring your own phone $30/month per line after "
