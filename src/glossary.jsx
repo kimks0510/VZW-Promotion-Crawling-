@@ -80,6 +80,27 @@ export function GlossaryView() {
       </header>
 
       <article className="glossary-panel">
+        <h3>약어</h3>
+        <div className="glossary-matrix-scroll">
+          <table className="glossary-table glossary-terms">
+            <thead><tr><th>용어</th><th>뜻</th></tr></thead>
+            <tbody>
+              <tr><td><b>T/I</b></td><td>Trade-in. 쓰던 폰을 반납하면 받는 크레딧</td></tr>
+              <tr><td><b>Tier1 / Tier2</b></td><td>T/I 반납 기기 구분. Tier1이 크레딧이 가장 큰 기종, 아래로 갈수록 오래된 기종</td></tr>
+              <tr><td><b>AC</b></td><td>Any Condition. 반납 기기 상태와 상관없이 인정</td></tr>
+              <tr><td><b>TIV</b></td><td>Trade-in Value. 반납 기기 자체의 가치. 프로모션 크레딧과 별개이고 기준선으로도 쓰임 (예: TIV $95 이상)</td></tr>
+              <tr><td><b>EIP</b></td><td>Equipment Installment Plan. T/I 없이 월 할부에 붙는 할인</td></tr>
+              <tr><td><b>RV</b></td><td>Residual Value. 만기에 기기를 반납하는 조건으로 월 납부금을 낮춘 할부 (캐나다)</td></tr>
+              <tr><td><b>RRP</b></td><td>권장 소비자가. 할인 전 기기값</td></tr>
+              <tr><td><b>MRC</b></td><td>Monthly Recurring Charge. 요금제 + 크레딧 적용 후 월 기기값</td></tr>
+              <tr><td><b>Port / Non-Port</b></td><td>타사 번호를 옮겨 오는 개통 / 새 번호 개통</td></tr>
+              <tr><td><b>SS / Co.A</b></td><td>삼성 / 애플</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article className="glossary-panel">
         <h3>라인액션 매트릭스 — 통신사 우대 순위</h3>
         <div className="glossary-matrix-scroll">
           <div className="glossary-matrix">

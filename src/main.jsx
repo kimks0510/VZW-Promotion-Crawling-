@@ -51,7 +51,7 @@ const localeCopy = {
     matrixTitle:"프로모션 매트릭스", sorted:"정렬", brandDevice:"벤더 / 모델", mechanic:"프로모션 유형",
     monthlyTier:"요금제별 월 기기값", internalRead:"내부 표현", acTiv:"AC / TIV", action:"가입 조건",
     evidenceCol:"근거", noTrade:"Trade-in 불필요", selectedOffer:"선택 프로모션", terms:"화면 용어 설명",
-    retail:"출고가", monthly:"확인된 월 기기값", saving:"프로모션 지원금", planGate:"필수 요금제",
+    retail:"RRP", monthly:"확인된 월 기기값", saving:"프로모션 지원금", planGate:"필수 요금제",
     lineAction:"회선 조건", tradeIn:"Trade-in", anyCondition:"Any Condition", notCaptured:"미확인",
   }
 };
@@ -596,8 +596,8 @@ function PromotionView({ carrier="Verizon", data, offers, scenarios, gridOffers,
   const [matrixWidth, setMatrixWidth] = useState(68);
   const [screenshotOffer, setScreenshotOffer] = useState(null);
   const sortLabels = {
-    retail_desc: localize(lang,"출고가 높은 순","Retail: high to low"),
-    retail_asc: localize(lang,"출고가 낮은 순","Retail: low to high"),
+    retail_desc: localize(lang,"RRP 높은 순","Retail: high to low"),
+    retail_asc: localize(lang,"RRP 낮은 순","Retail: low to high"),
     manufacturer: localize(lang,"벤더·상위 모델 순","Vendor & flagship"),
     on_us: localize(lang,"On Us 강도 순","On Us strength"),
     credit: localize(lang,"지원금 높은 순","Credit: high to low"),

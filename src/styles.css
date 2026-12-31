@@ -1696,3 +1696,6 @@ body{
 [data-theme="dark"] .cal-bar.cat-TIV{background:#33363d;color:#f2f4f6}
 [data-theme="dark"] .cal-bar.cat-TIV.down{background:#1f3f73}
 [data-theme="dark"] .cal-bar.cat-TIV.up{background:#6e2a26}
+.glossary-panel .glossary-terms td{width:auto;display:table-cell}
+.glossary-panel .glossary-terms th:first-child,.glossary-panel .glossary-terms td:first-child{width:140px}
+.glossary-panel .glossary-terms th:last-child{width:auto}

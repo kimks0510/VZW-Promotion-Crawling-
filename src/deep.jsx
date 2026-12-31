@@ -256,10 +256,10 @@ export function DeepView({ deep, status, catalog, lang, carrier, onCarrierChange
             <header>
               <strong>{model}</strong>
               <span>{list.length}건 · {CATEGORIES.map((c) => `${c} ${list.filter((r) => r.category === c).length}`).join(" · ")}</span>
-              <small>출고가 {money(list.find((r) => r._retail != null)?._retail, 2)}</small>
+              <small>RRP {money(list.find((r) => r._retail != null)?._retail, 2)}</small>
             </header>
             {CATEGORIES.filter((c) => list.some((r) => r.category === c)).map((c) => <div key={c} className="deep-cat-block">
-              <h4>□ {c}{c === "T/I" ? " (Trade-in)" : c === "EIP" ? " (월 할부)" : ""}</h4>
+              <h4>□ {c}{c === "T/I" ? " (Trade-in)" : ""}</h4>
               {list.filter((r) => r.category === c).map((r) => {
                 const econ = tierEconomics({ ...r, retail: r._retail ?? r.retail }, catalog, carrier);
                 const openTier = (r.planTiers || []).find((t) => expandedTier === `${r._rowId}|${t.label}`);
@@ -355,7 +355,7 @@ function DeepDetail({ record: r, carrier, catalog }) {
 
     <dl className="evidence-facts">
       <div><dt>라인액션</dt><dd>{r.lineActions.map((a) => LINE_LABELS[a] || a).join(" · ")}{r.lineActionRaw ? ` (${r.lineActionRaw})` : ""}</dd></div>
-      <div><dt>출고가 / 월액</dt><dd>{money(r._retail, 2)} / {r._monthly != null ? `${money(r._monthly, 2)}/mo` : "미확인"}</dd></div>
+      <div><dt>RRP / 월액</dt><dd>{money(r._retail, 2)} / {r._monthly != null ? `${money(r._monthly, 2)}/mo` : "미확인"}</dd></div>
       <div><dt>지원금</dt><dd className="red">{money(r._credit, 2)}</dd></div>
       <div><dt>기간 (term)</dt><dd>{r.termMonths ? `${r.termMonths}개월` : "미확인"}</dd></div>
       <div><dt>기간</dt><dd>{periodText(r)}</dd></div>

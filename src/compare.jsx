@@ -150,7 +150,7 @@ function OfferCard({ entry, primary, planTier, forward, carrier }) {
         {offer.planMonthly != null ? ` ${money(offer.planMonthly)}/mo` : ""}</dd></div>
       <div><dt>크레딧</dt><dd>{offer.credit != null ? money(offer.credit) : cell.text}
         {offer.term ? ` · ${offer.term}개월` : ""}</dd></div>
-      <div><dt>출고가</dt><dd>{money(offer.retail, 2)}</dd></div>
+      <div><dt>RRP</dt><dd>{money(offer.retail, 2)}</dd></div>
       <div><dt>조건</dt><dd>{offer.record.category} · {offer.actions.map((a) => LINE_LABELS[a] || a).join("·")}</dd></div>
     </dl>
     <p className="forward-note">{forwardNote(forward, carrier, brand)}</p>
@@ -186,7 +186,7 @@ export function MrcCompareView({ deep, catalog, forward, carrier, onCarrierChang
       <span>{payload.meta?.snapshotDate || "미확인"} 수집{payload.meta?.stale ? " · STALE 보존본" : ""}
         {" "}· 1회선 AutoPay · 세금·수수료 제외</span></div>
     <p className="holistic-note">같은 티어 모델끼리 MRC(요금제+기기 월 청구액)를 바로 대조한다.
-      크레딧이 커도 출고가·요금제가 다르면 MRC는 달라진다. 조건이 다르면 카드에 그대로 표시하고,
+      크레딧이 커도 RRP·요금제가 다르면 MRC는 달라진다. 조건이 다르면 카드에 그대로 표시하고,
       비교 가능한 오퍼가 없으면 미확인으로 둔다.</p>
 
     <div className="mrc-controls">
@@ -257,7 +257,7 @@ export function MrcCompareView({ deep, catalog, forward, carrier, onCarrierChang
       </div>
     </section>
     <p className="holistic-note"><ShieldCheck size={13} /> 모델 티어는 현행 라인업 역할 기준
-      (Ultra/Pro Max · Pro/Plus · 기본형 · 폴더블 · 플립 · FE/중급). 세대·출고가가 다른 모델은
-      출고가를 함께 표시한다. 미확인은 추정하지 않음.</p>
+      (Ultra/Pro Max · Pro/Plus · 기본형 · 폴더블 · 플립 · FE/중급). 세대·RRP가 다른 모델은
+      RRP를 함께 표시한다. 미확인은 추정하지 않음.</p>
   </section>;
 }
