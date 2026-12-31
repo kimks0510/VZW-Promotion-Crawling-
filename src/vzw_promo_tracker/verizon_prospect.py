@@ -259,31 +259,33 @@ def seo_promos(session: ProspectSession, canonical_url: str,
     return list(best.values())
 
 
-def older_tier_amounts(seo: list[dict], newer_credit: float) -> dict[int, float]:
-    """Older-generation T/I amount per plan tier from SEO promo entities.
+def older_tier_amounts(seo: list[dict], device_map: dict[str, float],
+                       newer: dict[int, float | None]) -> dict[int, float]:
+    """Older-phone trade-in credit for Mid and Low from the page's offers.
 
-    Entities are grouped by their lowest eligible tier (max tier number:
-    Welcome+ = 3, Plus+ = 2, Ultimate-only = 1). Within a group newer
-    and older entities coexist (e.g. Welcome+ $840 newer / $420 older);
-    the older amount is the group minimum, only when a distinct newer
-    amount also exists in that group.
+    Offers for newer and older phones sit side by side, each open to its
+    lowest plan and every plan above it. An older phone never earns more on
+    Mid/Low than on High (the device map's second amount), and a newer phone's
+    own amount for that plan is not the older one: the best offer left is what
+    an older phone gets.
     """
-    groups: dict[int, set[float]] = {2: set(), 3: set()}
-    for promo in seo:
-        if promo.get("promoType") != "TRADEIN_PROMO":
-            continue
-        amount = promo.get("discAmount")
-        if amount is None:
-            continue
-        tiers = {PLAN_ID_TIER[int(p)] for p in promo.get("planIds") or []
-                 if int(p) in PLAN_ID_TIER}
-        if tiers and max(tiers) in groups:
-            groups[max(tiers)].add(float(amount))
+    amounts = sorted(set(device_map.values()), reverse=True)
+    if len(amounts) < 2:
+        return {}
     older: dict[int, float] = {}
-    if len(groups[3]) > 1:
-        older[3] = min(groups[3])
-    if len(groups[2]) > 1:
-        older[2] = older[1] = min(groups[2])
+    for plan in (3, 2):
+        found = {float(p["discAmount"]) for p in seo
+                 if p.get("promoType") == "TRADEIN_PROMO"
+                 and p.get("discAmount") is not None
+                 and max((PLAN_ID_TIER[int(x)] for x in p.get("planIds") or []
+                          if int(x) in PLAN_ID_TIER), default=0) == plan
+                 and float(p["discAmount"]) <= amounts[1]
+                 and float(p["discAmount"]) != newer.get(plan)}
+        # A Welcome offer is open to Plus as well.
+        best = max(found | ({older[3]} if plan == 2 and 3 in older else set()),
+                   default=None)
+        if best is not None and (plan == 3 or found):
+            older[plan] = best
     return older
 
 

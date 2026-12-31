@@ -1627,14 +1627,29 @@ def fill_upg_plans(records: list[dict], vp) -> int:
                                 if not u.startswith("tradeIn.generationTiers")]
         rec["eligibilityNotes"] = [n for n in rec["eligibilityNotes"]
                                    if not n.startswith("UPG trade-in: public")]
+    # The older phones' amount came from a sibling offer: so do its lower plans.
+    for rec in trades:
+        gens = rec["tradeIn"].get("generationTiers") or []
+        if rec["brand"] == "Apple" or len(gens) != 2 or not gens[1]["eligibleDevices"]:
+            continue
+        siblings = {tuple(t.get("credit") for t in o["planTiers"]) for o in trades
+                    if o is not rec and o["headlineModel"] == rec["headlineModel"]
+                    and [g["eligibleDevices"] for g in
+                         (o["tradeIn"].get("generationTiers") or [])[:1]]
+                    == [gens[1]["eligibleDevices"]]}
+        if len(siblings) == 1:
+            gens[1]["amountsByPlanTier"] = [
+                b if a is None else a for a, b in
+                zip(gens[1]["amountsByPlanTier"], siblings.pop())]
     return filled
 
 
 def _device_map_key(rec: dict, marketing: str, flow: str) -> str:
     """The campaign's amounts are capped per phone, so the credit is part of
     the key: sharing one map per campaign gave the Fold the FE's $700 or not,
-    depending on which model was read first."""
-    return f"{marketing}:{flow}:{rec.get('headlineCredit')}"
+    depending on which model was read first. Older phones earn a different
+    amount per brand too ($600 on a Galaxy, $550 on a razr at the same $1,100)."""
+    return f"{marketing}:{flow}:{rec.get('brand')}:{rec.get('headlineCredit')}"
 
 
 def _older_upg_sibling(group, rec, device_map, session, vp, cache):
@@ -1717,8 +1732,11 @@ def _enrich_model(group, session, vp, stats, device_map_cache) -> None:
                 if flow == "NSE" and canonical:
                     if seo_cache is None:
                         seo_cache = vp.seo_promos(session, canonical)
+                    newer = ladders.get("TRADEIN_PROMO") or {}
                     older = vp.older_tier_amounts(
-                        seo_cache, max(device_map.values())) or None
+                        seo_cache, device_map,
+                        {n: (newer.get(n) or {}).get("credit")
+                         for n in (2, 3)}) or None
                 tiers = vp.generation_tiers(
                     device_map, ladders.get("TRADEIN_PROMO")
                     if flow == "NSE" else None, older)

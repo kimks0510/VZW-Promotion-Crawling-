@@ -61,6 +61,33 @@ class VerizonProspectTest(unittest.TestCase):
         self.assertNotEqual(_device_map_key({"headlineCredit": 700}, "1", "EUP"),
                             _device_map_key({"headlineCredit": 1020}, "1", "EUP"))
 
+        self.assertNotEqual(
+            _device_map_key({"headlineCredit": 1100, "brand": "Samsung"}, "1", "NSE"),
+            _device_map_key({"headlineCredit": 1100, "brand": "Motorola"}, "1", "NSE"))
+
+    def test_older_phone_amount_on_mid_and_low(self):
+        plans = {1: ["74500"], 2: ["63217", "74500"], 3: ["63215", "63217", "74500"]}
+
+        def older(high, newer, *offers):
+            seo = [{"promoType": "TRADEIN_PROMO", "discAmount": amount,
+                    "planIds": plans[plan]} for plan, amount in offers]
+            return vp.older_tier_amounts(seo, high, newer)
+
+        # Newer and older offers listed as a pair per plan.
+        self.assertEqual(older({"n": 1100, "o": 600}, {2: 1020, 3: 840},
+                               (1, 1100), (1, 600), (2, 1020), (2, 510), (3, 840), (3, 420)),
+                         {2: 510, 3: 420})
+        # Newer phones get one amount on every plan: the lone Plus offer is the older one.
+        self.assertEqual(older({"n": 700, "o": 600}, {2: 700, 3: 700},
+                               (2, 600), (3, 700), (3, 420)), {2: 600, 3: 420})
+        # Two older offers on Welcome: the better one applies.
+        self.assertEqual(older({"n": 900, "o": 550}, {2: 900, 3: 900},
+                               (2, 550), (3, 900), (3, 740), (3, 550), (3, 370)),
+                         {2: 550, 3: 550})
+        # Only the newer offer is listed: nothing is made up.
+        self.assertEqual(older({"n": 1100, "o": 600}, {2: 1020, 3: 420},
+                               (2, 1020), (3, 420)), {})
+
     def test_byod_offer_parsed_from_fine_print(self):
         session = FakeSession({"byod_html":
                                "Bring your own phone $30/month per line after "

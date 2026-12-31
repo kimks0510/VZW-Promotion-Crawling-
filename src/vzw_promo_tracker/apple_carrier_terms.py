@@ -114,6 +114,10 @@ def _fill(record: dict, offer: dict) -> None:
         record["unknownFields"] = [f for f in record.get("unknownFields") or []
                                    if "olderUpg" not in f]
         changed = True
+    elif len(groups) == 2 and older:
+        old = groups[1].get("amountsByPlanTier") or [None] * 3
+        groups[1]["amountsByPlanTier"] = [b if a is None else a for a, b in zip(old, older)]
+        changed = changed or None in old
     if changed:
         record["eligibilityNotes"] = [n for n in record.get("eligibilityNotes") or []
                                       if "older-generation amount not published" not in n] + [
