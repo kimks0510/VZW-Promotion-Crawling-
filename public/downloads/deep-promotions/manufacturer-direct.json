@@ -218,16 +218,22 @@
     },
     {
      "model": "Galaxy S26+",
-     "products": [],
+     "products": [
+      {
+       "model": "Galaxy S26+ 256GB (Unlocked)",
+       "listPriceFrom": 1199.99,
+       "listPriceTo": null
+      }
+     ],
      "tradeInCreditUpTo": 440,
      "noTradeInDiscountUpTo": null,
      "financing": null,
      "carrierLinkedExcerpts": [],
      "diagnostics": {
       "jsonLdProductNames": [
-       "Galaxy S26 256GB (Unlocked)"
+       "Galaxy S26+ 256GB (Unlocked)"
       ],
-      "matchedProducts": 0,
+      "matchedProducts": 1,
       "embeddedJsonBlocks": 1,
       "embeddedPrices": [],
       "scriptOfferBlocks": 3,
