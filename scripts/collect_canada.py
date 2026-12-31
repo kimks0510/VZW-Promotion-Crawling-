@@ -36,7 +36,6 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-import urllib.robotparser
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -505,85 +504,6 @@ def _telus_product_cards(payload, diagnostics):
     return list(by_model.values())
 
 
-def parse_telus_buyout(page_html):
-    """Bring-It-Back amount stated on a Telus product page, plus a sample.
-
-    Only an explicit "return it or pay $X" amount or a leaf named after the
-    Bring-It-Back amount counts; the listing's savings figure mixes it with
-    the promo credit and is never used. The sample shows what the page says
-    when nothing matched."""
-    m = re.search(r'<script[^>]+id="__NEXT_DATA__"[^>]*>(.*?)</script>',
-                  page_html, re.S | re.I)
-    leaves = {}
-    if m:
-        try:
-            leaves = _flatten_numbers(json.loads(m.group(1)))
-        except Exception:
-            leaves = {}
-    # Product pages (2026-12-31) carry no __NEXT_DATA__ prices: the numbers sit
-    # in escaped JSON inside other scripts.
-    raw = page_html.replace('\\"', '"')
-    for key, value in re.findall(
-            r'"(\w*(?:bring|bib|buyout|deferred|balloon|residual)\w*)"\s*:\s*'
-            r'"?\$?([0-9][0-9,]*(?:\.[0-9]+)?)\b', raw, re.I):
-        leaves[f"{key}"] = float(value.replace(",", ""))
-    named = {k[-120:]: v for k, v in leaves.items()
-             if re.search(r"bring|bib|buyout|deferred|balloon|residual", k, re.I)}
-    text = _text(page_html)
-    snippets = [text[max(0, x.start() - 80):x.end() + 160]
-                for x in list(re.finditer(r"Bring-It-Back", text))[:6]]
-    amounts = {v for k, v in named.items()
-               if re.search(r"(amount|value|buyout|balloon)$", k, re.I)
-               and not re.search(r"month|discount|sav", k, re.I) and 100 < v <= 2500}
-    stated = re.search(
-        r"(?:return[^.$]{0,120}\bor pay|Bring-It-Back amount(?: of)?:?)\s*\$"
-        r"([0-9,]+(?:\.[0-9]{2})?)", text, re.I)
-    if stated:
-        amounts = {float(stated.group(1).replace(",", ""))}
-    return (amounts.pop() if len(amounts) == 1 else None), {
-        "bytes": len(page_html), "leaves": dict(list(named.items())[:25]),
-        "priceText": [text[max(0, x.start() - 60):x.end() + 40]
-                      for x in list(re.finditer(r"\$\s?[0-9]", text))[:15]],
-        "rawKeys": [raw[max(0, x.start() - 100):x.end() + 200] for x in list(
-            re.finditer(r"bringItBack|bring-it-back|\bbib|easyPayment|installment",
-                        raw, re.I))[:12]],
-        "snippets": snippets}
-
-
-def add_telus_buyouts(cards, diagnostics, fetcher, sleep, limit=16):
-    """Read the product page of each new phone sold with Bring-It-Back."""
-    todo = [c for c in cards if c["condition"] == "New" and c.get("detailUrl")
-            and c["returnProgram"]["monthly"] is not None
-            and c["returnProgram"]["buyout"] is None][:limit]
-    if not todo:
-        return
-    status, rules = fetcher("https://www.telus.com/robots.txt")
-    robots = urllib.robotparser.RobotFileParser()
-    robots.parse(rules.splitlines())
-    diagnostics["robotsStatus"] = status
-    if status != 200:
-        return
-    diagnostics["detail"] = {}
-    for card in todo:
-        url = urllib.parse.urljoin("https://www.telus.com/", card["detailUrl"])
-        if (urllib.parse.urlparse(url).hostname != "www.telus.com"
-                or not robots.can_fetch(UA, url)):
-            diagnostics["detail"][card["model"]] = {"url": url, "skipped": True}
-            continue
-        sleep(SPACING_SECONDS)
-        status, body = fetcher(url)
-        if status in (401, 403, 429):  # refused: stop, do not retry
-            diagnostics["detail"][card["model"]] = {"url": url, "status": status}
-            break
-        buyout, sample = parse_telus_buyout(body)
-        # The savings figure contains the residual, so it is the ceiling.
-        if buyout is not None and buyout <= (card.get("upfrontSavings") or 0) + 1:
-            card["returnProgram"]["buyout"] = buyout
-        diagnostics["detail"][card["model"]] = {
-            "url": url, "status": status, "buyout": buyout,
-            **(sample if len(diagnostics["detail"]) < 2 else {})}
-
-
 def parse_telus_next_data(page_html):
     """Telus cards from __NEXT_DATA__ JSON.
 
@@ -840,10 +760,8 @@ def collect_canada(date, fetcher=fetch, sleep=time.sleep):
         if status == 200 and body:
             telus_cards, telus_diag = parse_telus_next_data(body)
             if telus_cards:
-                try:
-                    add_telus_buyouts(telus_cards, telus_diag, fetcher, sleep)
-                except Exception as exc:
-                    telus_diag["detailError"] = str(exc)[:200]
+                # Product pages say the Bring-It-Back amount is "displayed at
+                # checkout" (checked 2026-12-31), so EIP stays unknown here.
                 add_keep_program(telus_cards)
                 break
     try:

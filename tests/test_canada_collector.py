@@ -84,16 +84,6 @@ class KeepMonthlyTest(unittest.TestCase):
         cards, _ = cc.parse_rogers_api(body)
         self.assertEqual([c["condition"] for c in cards], ["New", "Preowned"])
 
-    def test_telus_detail_amount_must_be_explicit(self):
-        self.assertEqual(cc.parse_telus_buyout(
-            "<p>Return your device or pay $600.00 at the end</p>")[0], 600)
-        self.assertIsNone(cc.parse_telus_buyout(
-            "<p>Save up to $1,465 upfront with Bring-It-Back</p>")[0])
-
-    def test_telus_detail_reads_escaped_script_json(self):
-        page = r'<script>self.f.push("{\"bringItBackAmount\":600,\"bibMonthly\":75}")</script>'
-        self.assertEqual(cc.parse_telus_buyout(page)[0], 600)
-
     def test_price_period_holds_until_the_price_changes(self):
         def day(date, rv):
             return {"rogers": {"stale": False, "observedDate": date, "cards": [
@@ -106,15 +96,6 @@ class KeepMonthlyTest(unittest.TestCase):
                                 day("2026-01-03", 9))["rogers"]["cards"][0]
         self.assertEqual(three["priceSince"], "2026-01-03")
         self.assertEqual(three["pastPrices"][0]["to"], "2026-01-02")
-
-    def test_telus_detail_stops_when_robots_unreadable(self):
-        card = {"model": "Galaxy S26", "condition": "New", "detailUrl": "/x",
-                "upfrontSavings": 900,
-                "returnProgram": {"monthly": 1, "buyout": None}}
-        calls = []
-        cc.add_telus_buyouts([card], {}, lambda u: calls.append(u) or (403, ""),
-                             lambda _s: None)
-        self.assertEqual(len(calls), 1)
 
 
 if __name__ == "__main__":
