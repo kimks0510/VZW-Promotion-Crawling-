@@ -49,7 +49,7 @@ export const T_MIX_PICKS = { High: 3, Mid: 2, Low: 1 };
 export function applyPicks(data) {
   return data && { ...data, promotions: (data.promotions || []).map((r) => {
     const need = r.legacy?.picksRequired;
-    const short = (t) => need > T_MIX_PICKS[t.label];
+    const short = (t) => !t.picks && need > T_MIX_PICKS[t.label]; // t.picks: that plan's own amount is known
     if (!need || !(r.planTiers || []).some(short)) return r;
     const tierStatus = { ...r.legacy.tierStatus };
     const planTiers = r.planTiers.map((t) => {
@@ -65,7 +65,7 @@ export function tierCell(record, tier) {
   // T-Mobile's card states one amount for one Pick count / plan price. Lower
   // plans can get a smaller credit it does not list, so this is unknown, not none.
   if (tier?.picksShort) return { text: "미확인", cls: "unknown",
-    reason: `공개 금액은 Pick ${tier.picksShort}개 기준 · ${plans}(1회선 ${T_MIX_PICKS[tier.label]}개) 금액은 공개되지 않음` };
+    reason: `공개 금액은 Pick ${tier.picksShort}개 기준 · ${plans}(1회선 ${T_MIX_PICKS[tier.label]}개) 금액은 티모바일 기기 페이지에만 있어 자동 수집이 안 됨` };
   if (tier && tier.monthly === 0) return { text: "ON US", cls: "free", reason: `${plans} 적용 시 월 기기값 $0 (bill credits 후)` };
   if (tier && tier.credit !== null && tier.credit !== undefined) {
     return { text: money(tier.credit), cls: "paid", reason: `${plans} 적용 지원금 ${money(tier.credit)}${tier.monthly != null ? ` · ${money(tier.monthly, 2)}/mo` : ""}` };
@@ -75,11 +75,11 @@ export function tierCell(record, tier) {
   if (code === "ineligible-below-threshold") {
     const th = notes.match(/\$(\d+)\+\/mo/)?.[1];
     return { text: "미확인", cls: "unknown",
-      reason: `공개 금액은 ${th ? `$${th}+/mo` : "상위"} 요금제 기준 · ${plans} 금액은 공개되지 않음` };
+      reason: `공개 금액은 ${th ? `$${th}+/mo` : "상위"} 요금제 기준 · ${plans} 금액은 티모바일 기기 페이지에만 있어 자동 수집이 안 됨` };
   }
   if (code === "entity-ineligible-sibling-unknown") {
     const req = (record.eligibilityNotes || []).find((n) => /plan required/i.test(n));
-    return { text: "미확인", cls: "unknown",
+    return { text: "비공개", cls: "unknown",
       reason: `공개된 이 오퍼는 ${plans} 대상이 아님${req ? ` (${req.replace(/\.$/, "")})` : ""}. 버라이즌은 요금제별로 오퍼를 나눠 두며, 이 요금제의 금액은 공개되지 않음` };
   }
   if (code && code.includes("ineligible")) {
@@ -249,7 +249,7 @@ export function DeepView({ deep, status, catalog, lang, carrier, onCarrierChange
           <div className="segmented">{brands.map((b) => <button key={b} className={brand === b ? "active" : ""} onClick={() => setBrand(b)}>{b}</button>)}</div>
           <label className="global-search deep-search"><Search size={15} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="모델 검색 (예: S26 Ultra)" /></label>
           <span className="deep-count">{filtered.length}건 · {byModel.length}개 모델</span>
-          <span className="deep-legend">H/M/L 표기: <b className="ineligible">미적용</b> 해당 요금제에서 이 오퍼 적용 안 됨 · <b className="na">해당 없음</b> 티어 무관/티어 외 · <b className="unknown">미확인</b> 금액이 공개 소스에서 확인 안 됨 티어 칩을 누르면 요금제 가격·핵심 혜택·차이·순경제성 브리핑이 펼쳐짐 (MRC = 요금제+기기 월 청구액, Monthly Recurring Charge · 1회선 AutoPay · 세금·수수료 제외)</span>
+          <span className="deep-legend">H/M/L 표기: <b className="ineligible">미적용</b> 해당 요금제에서 이 오퍼 적용 안 됨 · <b className="na">해당 없음</b> 티어 무관/티어 외 · <b className="unknown">비공개</b> 통신사가 이 요금제 금액을 공개하지 않음 (할인 없음이 아님) · <b className="unknown">미확인</b> 금액이 공개 소스에서 확인 안 됨 티어 칩을 누르면 요금제 가격·핵심 혜택·차이·순경제성 브리핑이 펼쳐짐 (MRC = 요금제+기기 월 청구액, Monthly Recurring Charge · 1회선 AutoPay · 세금·수수료 제외)</span>
         </div>
         <div className="deep-model-scroll">
           {byModel.slice(0, 80).map(([model, list]) => <section key={model} className="deep-model-group">

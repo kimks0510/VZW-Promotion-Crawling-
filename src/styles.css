@@ -1665,3 +1665,5 @@ body{
 .cal-trade td:first-child small{font-weight:400;font-size:11.5px}
 /* Canada: device monthly payment sits where US rows show the line action */
 .cal-cond .cal-pay{font-size:13px;font-weight:800;color:#191f28;font-variant-numeric:tabular-nums}
+
+.cal-cut{color:#d92d20;font-weight:800}

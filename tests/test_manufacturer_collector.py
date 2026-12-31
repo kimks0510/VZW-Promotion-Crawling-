@@ -44,6 +44,29 @@ SAMSUNG_TRADE = """
 """
 
 
+class TrackingTest(unittest.TestCase):
+    def test_samsung_list_and_sale_price_per_storage(self):
+        sku = ('"productTitle":"Galaxy X %s (%s)","a":1,"msrpPrice":%s,'
+               '"currentPrice":%s,')
+        page = (sku % ("256GB", "Unlocked", 999.99, 799.99) * 2
+                + sku % ("256GB", "Unlocked", 999.99, 599.99)
+                + sku % ("256GB", "Verizon", 999.99, 699.99)
+                + sku % ("512GB", "Unlocked", 1199.99, 1199.99))
+        self.assertEqual(
+            [(r["storage"], r["msrp"], r["price"], r["lowest"])
+             for r in cm.samsung_sku_prices(page, "Galaxy X")],
+            [("256GB", 999.99, 799.99, 599.99),
+             ("512GB", 1199.99, 1199.99, 1199.99)])
+
+    def test_history_starts_a_new_line_when_a_value_moves(self):
+        history = []
+        for day, value in (("01", 500), ("02", 500), ("03", 450)):
+            cm.track(history, [{"device": "P", "value": value}], ("device",), day)
+        self.assertEqual(history, [
+            {"device": "P", "value": 500, "first": "01", "last": "02"},
+            {"device": "P", "value": 450, "first": "03", "last": "03"}])
+
+
 class ParseTest(unittest.TestCase):
     def test_products(self):
         self.assertEqual(cm.parse_products(BUY),
@@ -77,7 +100,7 @@ class CollectTest(unittest.TestCase):
 
         record = cm.collect_apple("2026-12-30", fetcher=fake_fetch,
                                   sleep=lambda _: None)
-        self.assertEqual(len(calls), 4)
+        self.assertEqual(len(calls), 5)
         self.assertEqual(record["channel"], "manufacturer")
         self.assertFalse(record["stale"])
         self.assertEqual(record["tradeIn"]["maxCredit"], 1050)

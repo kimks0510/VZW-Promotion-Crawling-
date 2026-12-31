@@ -19,8 +19,8 @@ What this fills (evidence: workspace research 2026-12-19):
     373 @ $600). Older-generation per-plan amounts come from the
     getSeoDetails promo entities (Welcome older = $420 etc.).
   * UPG BIC Mid via getSeoDetails flow=EUP preselect rotation
-    (S26 Ultra Mid $720). UPG Low and older-gen UPG T/I amounts are
-    not on any public route found; they stay 미확인.
+    (S26 Ultra Mid $720). Every UPG plan tier, trade-in included, comes
+    from the plan endpoint asked with flow=EUP (see upg_entities).
   * Port vs Non-Port: every Grid promo carries
     ``isPortInRestricted=false`` -- there is no device-credit port
     split to collect; NEW = NEW Port = NEW Non-Port at the same
@@ -123,6 +123,54 @@ def plan_ladder(session: ProspectSession, *, model_name: str, brand: str,
             ladder[tier] = {"credit": float(promo["discountAmount"]),
                             "promotionId": promo.get("promotionId")}
     return ladder or None
+
+
+def upg_entities(session: ProspectSession, *, model_name: str, brand: str,
+                 legacy: dict) -> list[dict]:
+    """Upgrade offers of one phone on every myPlan tier.
+
+    The plan endpoint answers flow=EUP only under these promotionType names
+    ("BIC" itself errors there), and lists the offers under
+    planPromotionResponse instead of eligiblePlanPromotions.
+    Returns [{promotionId, tier, credit, marketingId}], tier being the lowest
+    plan the offer accepts; offers for older plan families are left out.
+    """
+    kind = {"BIC": "BIC_EXACT", "TRADEIN_PROMO": "TRADEIN"}.get(
+        legacy.get("promoType"))
+    if not kind:
+        return []
+    promotion_id = legacy.get("promotionId") or ""
+    data = session.post("/plansservice/nse/getEligiblePlanPricePromotions", {
+        "planPromotionRequest": {
+            "pageId": "Plan", "isNgdFlow": True, "modelName": model_name,
+            "brandName": brand,
+            "devicePromotion": [{
+                "preselectOfferId": None, "sorId": legacy.get("sorId") or "",
+                "deviceName": f"{brand} {model_name}", "promotionType": kind,
+                "promoIntent": [{"promotionId": promotion_id,
+                                 "offerId": str(legacy.get("sedOfferId") or ""),
+                                 "choiceOffer": False,
+                                 "strategicOffer": False}],
+                "flowType": "EUP", "promotionId": promotion_id}]},
+        "planPriceRequestData": {"selectedMtnPlanId": "", "lines": [{
+            "mtn": "newLine1",
+            "plansInfo": [{"planId": pid, "spoList": []}
+                          for pid in (74500, 63217, 63215)]}]},
+        "isCheckPlanRecommendation": True, "flowName": "EUP"})
+    offers = (((data or {}).get("planPromotionResponse") or {}).get("data")
+              or {}).get("eligiblePromotionPlan") or []
+    out = []
+    for offer in offers:
+        plans = [int(x) for x in offer.get("eligiblePlanIDs") or []]
+        if (offer.get("promoType") != legacy["promoType"] or not plans
+                or not offer.get("discountAmount")
+                or any(x not in PLAN_ID_TIER for x in plans)):
+            continue
+        out.append({"promotionId": offer.get("promotionId"),
+                    "tier": max(PLAN_ID_TIER[x] for x in plans),
+                    "credit": float(offer["discountAmount"]),
+                    "marketingId": offer.get("tradeinMarketingId")})
+    return out
 
 
 def tradein_device_map(session: ProspectSession, *, marketing_id: str,

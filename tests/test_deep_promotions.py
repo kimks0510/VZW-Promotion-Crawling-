@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from vzw_promo_tracker.deep_promotions import (
+    fill_tmobile_picks, fill_upg_plans,
     attach_observed_period, empty_history, envelope, group_entities,
     legacy_records, render_report, update_observed_history,
     validate_envelope, verizon_records,
@@ -280,6 +281,80 @@ class LegacyDeepTests(unittest.TestCase):
         self.assertIn("$800/800/미확인", text)
         self.assertIn("기간 미확인", text)  # no history attached yet
         self.assertIn("CRM", text)
+
+
+class UpgradePlanFillTests(unittest.TestCase):
+    @staticmethod
+    def rec(promo_type, promotion_id, campaign):
+        trade = promo_type == "TRADEIN_PROMO"
+        return {
+            "headlineModel": "Galaxy Example", "brand": "Samsung",
+            "category": "T/I" if trade else "EIP", "lineActions": ["UPG"],
+            "headlineCredit": 1000, "retail": 1000.0, "termMonths": 36,
+            "planTiers": [{"tier": n, "label": label, "credit": credit}
+                          for n, label, credit in ((1, "High", 1000),
+                                                   (2, "Mid", None),
+                                                   (3, "Low", None))],
+            "tradeIn": {"generationTiers": [
+                {"amountsByPlanTier": [1000, None, None]}] if trade else []},
+            "unknownFields": ["planTiers.low(x)"], "eligibilityNotes": [],
+            "legacy": {"promoType": promo_type, "promotionId": promotion_id,
+                       "campaignIds": [campaign]}}
+
+    def test_trade_in_takes_only_its_own_campaign(self):
+        def offer(pid, tier, credit, campaign=None):
+            return {"promotionId": pid, "tier": tier, "credit": credit,
+                    "marketingId": campaign}
+
+        class Fake:
+            ProspectSession = staticmethod(lambda: None)
+
+            @staticmethod
+            def upg_entities(_session, legacy, **_kw):
+                if legacy["promoType"] == "BIC":
+                    return [offer("b2", 2, 700.0), offer("b3", 3, 400.0)]
+                return [offer("a2", 2, 700.0, "A"), offer("a3", 3, 400.0, "A"),
+                        offer("c2", 2, 800.0, "C"), offer("c3", 3, 600.0, "C"),
+                        offer("h1", 1, 500.0), offer("h2", 2, 350.0),
+                        offer("h3", 3, 200.0)]
+
+        eip = self.rec("BIC", "b1", "Z")
+        own = self.rec("TRADEIN_PROMO", "a1", "A")
+        twin = self.rec("TRADEIN_PROMO", "c1", "C")
+        untagged = self.rec("TRADEIN_PROMO", "e1", "E")
+        fill_upg_plans([twin, own, eip, untagged], Fake)
+        credits = lambda r: [t["credit"] for t in r["planTiers"]]
+        self.assertEqual(credits(eip), [1000, 700.0, 400.0])
+        self.assertEqual(credits(own), [1000, 700.0, 400.0])
+        self.assertEqual([g["amountsByPlanTier"] for g in
+                          own["tradeIn"]["generationTiers"]],
+                         [[1000, 700.0, 400.0], [500.0, 350.0, 200.0]])
+        self.assertEqual(credits(twin), [1000, 800.0, 600.0])
+        # Only other campaigns' amounts are listed: blank, never borrowed.
+        self.assertEqual(credits(untagged), [1000, None, None])
+
+
+class TmobilePickFillTests(unittest.TestCase):
+    def test_amounts_apply_only_while_the_offer_is_unchanged(self):
+        page = {"offers": {"Phone": {"EIP": {"3": 900, "2": 700, "1": 100}}}}
+
+        def rec(credit):
+            return {"headlineModel": "Phone", "category": "EIP",
+                    "headlineCredit": credit, "retail": 1000.0,
+                    "termMonths": 36, "unknownFields": ["planTiers.low(x)"],
+                    "legacy": {"picksRequired": 3},
+                    "planTiers": [{"tier": n, "label": label,
+                                   "credit": credit if n == 1 else None}
+                                  for n, label in ((1, "High"), (2, "Mid"),
+                                                   (3, "Low"))]}
+
+        same, changed = rec(900.0), rec(800.0)
+        fill_tmobile_picks([same, changed], page)
+        self.assertEqual([t["credit"] for t in same["planTiers"]],
+                         [900.0, 700, 100])
+        self.assertEqual(same["planTiers"][1]["monthly"], 8.33)
+        self.assertEqual([t["credit"] for t in changed["planTiers"]],
+                         [800.0, None, None])
 
 
 class ObservedPeriodTests(unittest.TestCase):

@@ -1,0 +1,185 @@
+{
+ "observed": "2026-12-31",
+ "source": "https://www.t-mobile.com/cell-phone/<phone>, See promotions",
+ "note": "Read by hand from T-Mobile's phone pages (they refuse automated browsers). Keys are Picks: 3 Loaded, 2 More, 1 Standard. null = On Us (full price). iPhone EIP amounts are for a new line with a ported number; T/I amounts are the ones an existing line can use.",
+ "offers": {
+  "Galaxy S26+": {
+   "EIP": {
+    "3": 1200,
+    "2": 1000,
+    "1": 600
+   },
+   "T/I": {
+    "3": 1200,
+    "2": 1000,
+    "1": 300
+   }
+  },
+  "Galaxy S26 Ultra": {
+   "EIP": {
+    "3": 1200,
+    "2": 1000,
+    "1": 600
+   },
+   "T/I": {
+    "3": 1200,
+    "2": 1000,
+    "1": 300
+   }
+  },
+  "Galaxy Z Fold8": {
+   "EIP": {
+    "3": 1200,
+    "2": 1000,
+    "1": 600
+   },
+   "T/I": {
+    "3": 1200,
+    "2": 1000,
+    "1": 300
+   }
+  },
+  "Galaxy Z Fold8 Ultra": {
+   "EIP": {
+    "3": 1200,
+    "2": 1000,
+    "1": 600
+   },
+   "T/I": {
+    "3": 1200,
+    "2": 1000,
+    "1": 300
+   }
+  },
+  "Galaxy Z Flip8": {
+   "EIP": {
+    "3": 1200,
+    "2": 1000,
+    "1": 600
+   },
+   "T/I": {
+    "3": 1200,
+    "2": 1000,
+    "1": 300
+   }
+  },
+  "Galaxy S26": {
+   "EIP": {
+    "3": null,
+    "2": null,
+    "1": 600
+   },
+   "T/I": {
+    "3": null,
+    "2": null,
+    "1": 300
+   }
+  },
+  "Pixel 11 Pro": {
+   "EIP": {
+    "2": null,
+    "1": 900
+   },
+   "T/I": {
+    "2": null,
+    "1": 500
+   }
+  },
+  "Pixel 11 Pro XL": {
+   "T/I": {
+    "2": 1100,
+    "1": 500
+   }
+  },
+  "Pixel 11 Pro Fold": {
+   "T/I": {
+    "2": 1100,
+    "1": 500
+   }
+  },
+  "iPhone 18 Pro": {
+   "EIP": {
+    "3": 1200,
+    "2": 930,
+    "1": 700
+   },
+   "T/I": {
+    "3": 1200,
+    "1": 300
+   }
+  },
+  "iPhone 18 Pro Max": {
+   "EIP": {
+    "3": 1200,
+    "2": 930,
+    "1": 700
+   },
+   "T/I": {
+    "3": 1200,
+    "1": 300
+   }
+  },
+  "iPhone Duo": {
+   "EIP": {
+    "3": 1200,
+    "2": 930,
+    "1": 700
+   },
+   "T/I": {
+    "3": 1200,
+    "1": 300
+   }
+  },
+  "iPhone Air": {
+   "EIP": {
+    "3": 1200,
+    "2": 930,
+    "1": 700
+   },
+   "T/I": {
+    "3": 1200,
+    "1": 300
+   }
+  },
+  "iPhone 17 Pro": {
+   "EIP": {
+    "3": 1200,
+    "2": 930,
+    "1": 700
+   },
+   "T/I": {
+    "2": 930,
+    "1": 300
+   }
+  },
+  "iPhone 17 Pro Max": {
+   "EIP": {
+    "3": 1200,
+    "2": 930,
+    "1": 700
+   },
+   "T/I": {
+    "3": 1200,
+    "1": 300
+   }
+  },
+  "iPhone 17": {
+   "EIP": {
+    "2": null,
+    "1": 700
+   },
+   "T/I": {
+    "1": 300
+   }
+  },
+  "Pixel 11": {
+   "EIP": {
+    "1": null
+   },
+   "T/I": {
+    "2": null,
+    "1": 500
+   }
+  }
+ }
+}

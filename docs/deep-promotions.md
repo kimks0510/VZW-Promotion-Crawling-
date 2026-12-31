@@ -109,8 +109,9 @@ rendering, and — when `jsonschema` is available — full validation against
 
 - **Verizon Mid/Low**: prospect `getEligiblePlanPricePromotions`로 모델×promoType
   NEW/AAL 사다리 수집 (예: S26 Ultra BIC 1200/1020/840, T/I 1200/1200/840).
-  UPG BIC Mid는 `getSeoDetails` EUP preselect 회전으로 수집 (S26 Ultra $720);
-  UPG Low·구세대 UPG T/I 금액은 공개 경로에 없어 미확인 유지.
+  UPG Mid/Low와 구세대 UPG T/I는 같은 주소를 flow `EUP`,
+  promotionType `BIC_EXACT`/`TRADEIN`으로 물어 수집 (2026-12-31,
+  `upg_entities`). 캠페인이 섞여 확정 못 하는 칸은 비워 둠.
 - **Trade-in 세대 티어**: `getTradeinDiscountDetails` 기기별 정확한 금액
   (S26 Ultra NEW 446종: 73종 $1,200 / 373종 $600), 구세대 요금제별 금액은
   getSeoDetails 엔티티에서 (Welcome 구세대 $420).
@@ -125,6 +126,15 @@ rendering, and — when `jsonschema` is available — full validation against
   (템플릿 `docs/internal-calendar-template.csv`, 합성 예시만 포함).
   실제 내부 수치는 공유 브랜치에 커밋하지 말 것.
 
+- **T-Mobile 하위 요금제 (2026-12-31)**: 3/2/1 Pick별 금액은 기기 페이지의
+  "See promotions"에 있으나 자동 브라우저는 막힘. 직접 읽어
+  `public/data/tmobile-plan-amounts.json`에 기록하고, 그날 수집된 대표 금액이
+  그때와 같을 때만 사용 (`fill_tmobile_picks`). 오퍼가 바뀌면 다시 읽을 것.
+- **제조사 직판 (2026-12-31)**: `manufacturer-direct.json`의 `priceHistory`
+  (용량별 정가·판매가)와 `tradeInValueHistory` (아이폰 기종 x 상태별 반납가)는
+  값이 바뀔 때마다 새 줄이 생김. 애플 `/shop/browse/overlay/`는 robots.txt
+  금지 경로라 쓰지 않고 견적 화면(`/shop/tradein-module`)만 사용.
+
 ## Exhaust integration (2026-12-19 investigations)
 
 - **Tier status** is explicit per record (`legacy.tierStatus` +
@@ -135,9 +145,8 @@ rendering, and — when `jsonschema` is available — full validation against
   `deep-promotions-status.json`.
 - **Verizon UPG BIC rotation** generalizes: EUP preselect returns the
   sibling one tier below the entity's minimum (Ultimate-only -> Mid,
-  Plus+Ultimate -> Low). Ultimate-only Low and targeted CRM are
-  proven not public; they stay ineligible-sibling-unknown / unknown,
-  never estimated. Older-gen UPG T/I resolves via complementary
+  Plus+Ultimate -> Low); `fill_upg_plans` then fills the rest.
+  Targeted CRM is not public and stays unknown, never estimated. Older-gen UPG T/I resolves via complementary
   device-map entities, else classified ineligible (Medium).
 - **Public ETC/fee records** (`public_offers.py`) are parsed live each
   run per carrier (switch, group/appreciation, autopay, bundles,

@@ -29,6 +29,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from vzw_promo_tracker.deep_promotions import (  # noqa: E402
     VERIZON_GRID_URL, attach_observed_period, coverage, empty_history,
     attach_matched_plans, enrich_verizon, envelope, fetch_json,
+    fill_tmobile_picks,
     group_entities, legacy_records, normalize_trade_tiers,
     render_report, summarize, update_observed_history, utc_today,
     validate_envelope, verizon_records,
@@ -198,6 +199,11 @@ def collect_legacy(carrier: str, snapshot_name: str, out_name: str,
                        "snapshotDate": snap_date}
         return
     stale = snap_date != utc_today()
+    amounts_path = DATA / "tmobile-plan-amounts.json"
+    if carrier == "T-Mobile" and amounts_path.exists():
+        filled = fill_tmobile_picks(
+            records, json.loads(amounts_path.read_text(encoding="utf-8")))
+        print(f"T-Mobile deep: {filled} lower-plan amounts from phone pages")
     if not stale:
         apply_apple_terms(records, carrier, snap_date)
     # A stale snapshot (AT&T 403-preserved) is not a fresh observation and

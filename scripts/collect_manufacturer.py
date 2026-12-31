@@ -35,6 +35,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -172,6 +173,109 @@ def parse_trade_in_table(trade_html):
     return rows
 
 
+APPLE_ESTIMATE_URL = ("https://www.apple.com/shop/tradein-module"
+                      "?fae=true&cat=smartphone&ad=1")
+# Every older phone still gets its good-condition value; damaged values cost
+# three requests each, so they stop at this generation.
+APPLE_DAMAGED_FROM = 13
+
+
+def _estimate(body):
+    """Dollar amount of one estimator answer; recycling only is $0."""
+    module = body.get("module")
+    if module == "recycle":
+        return 0
+    match = re.search(r"[Gg]et \$([\d,]+) trade-in credit",
+                      re.sub(r"<[^>]+>", "", json.dumps(body)))
+    return int(match.group(1).replace(",", "")) if match else None
+
+
+def apple_trade_values(fetcher=fetch, sleep=time.sleep):
+    """[{device, condition, value}] from Apple's own trade-in estimator.
+
+    condition: good; damaged (works, body and display fine, visible wear);
+    display (display damaged). A phone that does not work or has a broken
+    body is recycled for $0, for every model, so it is not asked.
+    """
+    def ask(query):
+        sleep(1.0)
+        status, body = fetcher(APPLE_ESTIMATE_URL + query)
+        try:
+            return json.loads(body)["body"] if status == 200 else {}
+        except (ValueError, KeyError):
+            return {}
+
+    data = ask("&module=category").get("moduleData") or {}
+    names = ((data.get("dictionaries") or {}).get("dimensions") or {}).get("model") or {}
+    rows = []
+    for product in data.get("products") or []:
+        info = names.get(product["dimensions"]["model"]) or {}
+        device = info.get("text") or ""
+        best = re.search(r"\$([\d,]+)", info.get("maxValue") or "")
+        if not device.startswith("iPhone") or not best:
+            continue
+        rows.append({"device": device, "condition": "good",
+                     "value": int(best.group(1).replace(",", ""))})
+        generation = re.match(r"iPhone (\d+)", device)
+        if generation and int(generation.group(1)) < APPLE_DAMAGED_FROM \
+                or device.startswith(("iPhone SE", "iPhone X")):
+            continue
+        part = f"&pid={product['part']}"
+        questions = (ask(part + "&module=product").get("moduleData") or {}).get("questions") or {}
+        key = {q.get("logicalId"): k for k, q in questions.items()}
+        steps = [key.get(x) for x in ("iphone_condition", "iphone_is_functional",
+                                      "iphone_body_shape", "iphone_display_condition",
+                                      "iphone_final_condition")]
+        if None in steps:
+            continue
+        for condition, answers in (("damaged", "21111"), ("display", "2112")):
+            value = _estimate(ask(part + "".join(
+                f"&tqa.{k}={a}" for k, a in zip(steps, answers))
+                + "&module=questions"))
+            if value is not None:
+                rows.append({"device": device, "condition": condition, "value": value})
+    return rows
+
+
+def samsung_sku_prices(buy_html, model):
+    """[{model, storage, msrp, price, lowest}]: struck-through list price and
+    today's price per storage, unlocked phones only. Colors can differ, so
+    price is what most colors cost and lowest is the cheapest color."""
+    colors = {}
+    for match in re.finditer(
+            r'"productTitle":"([^"]+)"(?:(?!"productTitle").){0,20000}?'
+            r'"msrpPrice":([\d.]+),"currentPrice":([\d.]+)', buy_html, re.S):
+        title, msrp, price = match.group(1), float(match.group(2)), float(match.group(3))
+        size = re.search(r"\b(\d+(?:GB|TB))\b", title)
+        if (not size or "Unlocked" not in title or price <= 0
+                or re.sub(r"\s*\d+(?:GB|TB).*", "", title).strip() != model):
+            continue
+        colors.setdefault(size.group(1), []).append((msrp, price))
+    rows = []
+    for storage, pairs in colors.items():
+        msrp, price = Counter(pairs).most_common(1)[0][0]
+        rows.append({"model": model, "storage": storage, "msrp": max(msrp, price),
+                     "price": price, "lowest": min(p for _, p in pairs)})
+    return sorted(rows, key=lambda x: x["msrp"])
+
+
+def track(history, rows, keys, date):
+    """One line per unchanged stretch: {**row, first, last}. A new value
+    starts a new line, so every price move keeps its date."""
+    latest = {}
+    for line in history:
+        latest[tuple(line[k] for k in keys)] = line
+    for row in rows:
+        line = latest.get(tuple(row[k] for k in keys))
+        if line and all(line.get(k) == v for k, v in row.items()):
+            line["last"] = date
+        elif line and line["first"] == date:
+            line.update(row)  # same-day rerun: the later reading stands
+        else:
+            history.append({**row, "first": date, "last": date})
+    return history
+
+
 def parse_financing(buy_html):
     text = _text(buy_html)
     note = None
@@ -225,6 +329,12 @@ def collect_apple(date, fetcher=fetch, sleep=time.sleep):
     table = parse_trade_in_table(pages["tradeIn"])
     if not products and not table:
         return None
+    try:
+        values = apple_trade_values(fetcher, sleep)
+    except Exception as exc:
+        print(f"Apple estimator FAILED ({exc})")
+        values = []
+    print(f"Apple estimator: {len(values)} values")
     return {
         "channel": "manufacturer",
         "brand": "Apple",
@@ -233,6 +343,10 @@ def collect_apple(date, fetcher=fetch, sleep=time.sleep):
         "products": products,
         "tradeIn": {"perModelTable": table,
                     "maxCredit": max((r["maxCredit"] for r in table), default=None)},
+        "tradeInValues": [{"brand": "Apple", **v} for v in values],
+        "prices": [{"brand": "Apple", "model": p["model"], "storage": "",
+                    "msrp": p["listPriceFrom"], "price": p["listPriceFrom"]}
+                   for p in products],
         "financing": parse_financing(pages["buy"]),
         "carrierLinkedOffers": parse_carrier_offers(pages["carrierOffers"]),
         "source": {"type": "public_page", "urls": APPLE_ROUTES},
@@ -391,6 +505,7 @@ def parse_samsung_buy(buy_html, model):
     return {
         "model": model,
         "products": products,
+        "skuPrices": samsung_sku_prices(buy_html, model),
         "tradeInCreditUpTo": max(trade_credits) if trade_credits else None,
         "noTradeInDiscountUpTo": max(no_trade) if no_trade else None,
         "financing": financing,
@@ -483,6 +598,7 @@ def collect_samsung(date, fetcher=fetch, sleep=time.sleep):
         "observedDate": date,
         "stale": False,
         "models": models,
+        "prices": [{"brand": "Samsung", **p} for m in models for p in m["skuPrices"]],
         "tradeIn": {"perModelTable": table,
                     "maxCredit": max((r["maxCredit"] for r in table),
                                      default=None)},
@@ -505,6 +621,11 @@ def _apply_record(dataset, brand, record, date):
                         "perModelTable": record["tradeIn"]["perModelTable"]})
         history.sort(key=lambda h: (h["date"], h["brand"]))
         dataset["tradeInHistory"] = history
+        for name, keys in (("prices", ("brand", "model", "storage")),
+                           ("tradeInValues", ("brand", "device", "condition"))):
+            field = "priceHistory" if name == "prices" else "tradeInValueHistory"
+            dataset[field] = track(dataset.get(field, []), record.pop(name, []),
+                                   keys, date)
     elif brand in manufacturers and not manufacturers[brand].get("probeOnly"):
         # Preserve the previous section with its own observedDate.
         manufacturers[brand]["stale"] = True

@@ -521,6 +521,43 @@ def _tmobile_tiers(promo: dict, unknown: list[str]) -> list[dict]:
     return tiers
 
 
+def fill_tmobile_picks(records: list[dict], page: dict) -> int:
+    """Lower-plan amounts from T-Mobile's phone pages (3/2/1 Picks).
+
+    The offer pages this collector reads state the top amount only. The phone
+    pages list every Pick count but refuse automated browsers, so they are
+    read by hand into tmobile-plan-amounts.json. An entry is used only while
+    the amount collected today still equals the one read with it: when
+    T-Mobile changes the offer, the lower plans go back to blank.
+    """
+    filled = 0
+    for rec in records:
+        amounts = ((page.get("offers") or {}).get(rec["headlineModel"])
+                   or {}).get(rec["category"])
+        need, retail = rec["legacy"].get("picksRequired"), rec.get("retail")
+        if not amounts or not need or not retail:
+            continue
+        # null = "On Us": the whole price.
+        credit = {int(n): round(min(retail if v is None else v, retail), 2)
+                  for n, v in amounts.items()}
+        if abs(credit.get(need, -1) - (rec.get("headlineCredit") or 0)) > 1:
+            continue
+        for tier in rec["planTiers"]:
+            picks = 4 - tier["tier"]  # Loaded 3, More 2, Standard 1
+            if picks >= need or picks not in credit:
+                continue
+            tier.update(credit=credit[picks], picks=picks,
+                        monthly=round((retail - credit[picks])
+                                      / (rec.get("termMonths") or 36), 2))
+            label = tier["label"].lower()
+            rec["unknownFields"] = [u for u in rec["unknownFields"]
+                                    if not u.startswith(f"planTiers.{label}")]
+            rec["legacy"].setdefault("tierStatus", {})[label] = "filled"
+            filled += 1
+        rec["legacy"]["pickAmountsObserved"] = page.get("observed")
+    return filled
+
+
 def _trade_anchors(promo: dict) -> list[dict]:
     """Structured anchor amounts from terms ("Save $X: <device>").
 
@@ -1473,7 +1510,117 @@ def enrich_verizon(records: list[dict], session=None) -> dict:
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         list(pool.map(work, by_model.values()))
+    try:
+        stats["upgPlanFilled"] = fill_upg_plans(records, vp)
+    except Exception:
+        stats["failures"] += 1
     return stats
+
+
+def fill_upg_plans(records: list[dict], vp) -> int:
+    """Lower-plan credits of upgrade offers, no-trade first, then trade-in.
+
+    No-trade: Verizon lists one offer per plan, so the amount is direct.
+    Trade-in: several campaigns are listed side by side, so an amount is used
+    when Verizon tags it with this record's campaign and the campaign has one
+    amount for that plan. Untagged ones are used only when they equal the
+    no-trade upgrade ladder whose top credit the offer shares, which is how
+    Apple's published Verizon terms read. Anything else stays blank.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+
+    targets = [r for r in records if r["lineActions"] == ["UPG"]
+               and (r.get("legacy") or {}).get("promoType")
+               in ("BIC", "TRADEIN_PROMO") and r.get("planTiers")]
+    jobs = {(r["headlineModel"], r["legacy"]["promoType"]): r for r in targets}
+
+    def fetch(rec):
+        return vp.upg_entities(vp.ProspectSession(), brand=rec["brand"],
+                               model_name=rec["headlineModel"],
+                               legacy=rec["legacy"])
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        found = dict(zip(jobs, pool.map(fetch, jobs.values())))
+    # Some phones list a campaign's offers without the campaign id.
+    campaign_of = {o["promotionId"]: str(o["marketingId"])
+                   for offers in found.values() for o in offers
+                   if o.get("marketingId")}
+
+    def campaign(rec):
+        return str((rec["legacy"].get("campaignIds") or [""])[0])
+
+    def fill(rec, tier, credit):
+        tier["credit"] = credit
+        tier["monthly"] = _monthly_from_credit(
+            rec.get("retail"), credit, rec.get("termMonths"))
+        label = tier["label"].lower()
+        rec["unknownFields"] = [u for u in rec["unknownFields"]
+                                if not u.startswith(f"planTiers.{label}")]
+        rec["legacy"].setdefault("tierStatus", {})[label] = "filled"
+
+    filled = 0
+    no_trade: dict[str, dict] = {}
+    uncapped: dict[str, dict] = defaultdict(dict)  # campaign -> plan -> credit
+    for rec in targets:
+        if rec["legacy"]["promoType"] != "BIC":
+            continue
+        for tier in rec["planTiers"]:
+            hits = {o["credit"] for o in found[rec["headlineModel"], "BIC"]
+                    if o["tier"] == tier["tier"]}
+            if tier.get("credit") is None and len(hits) == 1:
+                fill(rec, tier, hits.pop())
+                filled += 1
+            if tier.get("credit") is not None:
+                credit = float(tier["credit"])
+                no_trade.setdefault(rec["headlineModel"], {})[tier["tier"]] = credit
+    trades = [r for r in targets if r["legacy"]["promoType"] == "TRADEIN_PROMO"]
+    for rec in trades:
+        ladder = no_trade.get(rec["headlineModel"]) or {}
+        if rec["headlineCredit"] != ladder.get(1):
+            ladder = {}
+        listed = {(o["tier"], o["credit"]) for o
+                  in found[rec["headlineModel"], "TRADEIN_PROMO"]
+                  if campaign_of.get(o["promotionId"], campaign(rec))
+                  == campaign(rec)}
+        gens = rec["tradeIn"].get("generationTiers") or []
+        for tier in rec["planTiers"]:
+            credit = ladder.get(tier["tier"])
+            tagged = {o["credit"] for o
+                      in found[rec["headlineModel"], "TRADEIN_PROMO"]
+                      if o["tier"] == tier["tier"] and campaign(rec)
+                      and campaign_of.get(o["promotionId"]) == campaign(rec)}
+            if len(tagged) == 1:
+                credit = tagged.pop()
+            if tier.get("credit") is None and (tier["tier"], credit) in listed:
+                fill(rec, tier, credit)
+                for gen in gens[:1]:
+                    gen["amountsByPlanTier"][tier["tier"] - 1] = credit
+                filled += 1
+            if tier.get("credit") is not None:
+                best = uncapped[campaign(rec)]
+                best[tier["tier"]] = max(best.get(tier["tier"], 0),
+                                         float(tier["credit"]))
+    for rec in trades:
+        gens = rec["tradeIn"].get("generationTiers") or []
+        # Older phones earn half, listed as offers of their own. Apple's older
+        # group follows its own table (apple_carrier_terms), not the half.
+        if (rec["brand"] == "Apple" or len(gens) != 1
+                or any(t.get("credit") is None for t in rec["planTiers"])):
+            continue
+        offered = {(o["tier"], o["credit"]) for o
+                   in found[rec["headlineModel"], "TRADEIN_PROMO"]}
+        older = [uncapped[campaign(rec)].get(n, 0) / 2 for n in (1, 2, 3)]
+        if not all((n, older[n - 1]) in offered for n in (1, 2, 3)):
+            continue
+        gens.append({"label": "Tier2",
+                     "generationRule": "older generation (reduced credit)",
+                     "eligibleDevices": [], "amountsByPlanTier": older,
+                     "amountUnit": "credit_total"})
+        rec["unknownFields"] = [u for u in rec["unknownFields"]
+                                if not u.startswith("tradeIn.generationTiers")]
+        rec["eligibilityNotes"] = [n for n in rec["eligibilityNotes"]
+                                   if not n.startswith("UPG trade-in: public")]
+    return filled
 
 
 def _device_map_key(rec: dict, marketing: str, flow: str) -> str:

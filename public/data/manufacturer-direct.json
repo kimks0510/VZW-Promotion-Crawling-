@@ -196,6 +196,29 @@
        "listPriceTo": null
       }
      ],
+     "skuPrices": [
+      {
+       "model": "Galaxy S26 Ultra",
+       "storage": "256GB",
+       "msrp": 1399.99,
+       "price": 1049.99,
+       "lowest": 1049.99
+      },
+      {
+       "model": "Galaxy S26 Ultra",
+       "storage": "512GB",
+       "msrp": 1599.99,
+       "price": 1249.99,
+       "lowest": 1249.99
+      },
+      {
+       "model": "Galaxy S26 Ultra",
+       "storage": "1TB",
+       "msrp": 1999.99,
+       "price": 1649.99,
+       "lowest": 1649.99
+      }
+     ],
      "tradeInCreditUpTo": 1020,
      "noTradeInDiscountUpTo": null,
      "financing": null,
@@ -219,6 +242,22 @@
     {
      "model": "Galaxy S26+",
      "products": [],
+     "skuPrices": [
+      {
+       "model": "Galaxy S26+",
+       "storage": "256GB",
+       "msrp": 1199.99,
+       "price": 1199.99,
+       "lowest": 1199.99
+      },
+      {
+       "model": "Galaxy S26+",
+       "storage": "512GB",
+       "msrp": 1399.99,
+       "price": 1399.99,
+       "lowest": 1149.99
+      }
+     ],
      "tradeInCreditUpTo": 440,
      "noTradeInDiscountUpTo": null,
      "financing": null,
@@ -249,6 +288,22 @@
        "listPriceTo": null
       }
      ],
+     "skuPrices": [
+      {
+       "model": "Galaxy S26",
+       "storage": "256GB",
+       "msrp": 999.99,
+       "price": 849.99,
+       "lowest": 849.99
+      },
+      {
+       "model": "Galaxy S26",
+       "storage": "512GB",
+       "msrp": 1199.99,
+       "price": 999.99,
+       "lowest": 999.99
+      }
+     ],
      "tradeInCreditUpTo": 440,
      "noTradeInDiscountUpTo": null,
      "financing": null,
@@ -273,6 +328,22 @@
     {
      "model": "Galaxy S26 FE",
      "products": [],
+     "skuPrices": [
+      {
+       "model": "Galaxy S26 FE",
+       "storage": "128GB",
+       "msrp": 699.99,
+       "price": 699.99,
+       "lowest": 699.99
+      },
+      {
+       "model": "Galaxy S26 FE",
+       "storage": "256GB",
+       "msrp": 799.99,
+       "price": 799.99,
+       "lowest": 799.99
+      }
+     ],
      "tradeInCreditUpTo": 440,
      "noTradeInDiscountUpTo": null,
      "financing": null,
@@ -303,6 +374,29 @@
        "listPriceTo": null
       }
      ],
+     "skuPrices": [
+      {
+       "model": "Galaxy Z Fold8",
+       "storage": "256GB",
+       "msrp": 1899.99,
+       "price": 1599.99,
+       "lowest": 1599.99
+      },
+      {
+       "model": "Galaxy Z Fold8",
+       "storage": "512GB",
+       "msrp": 2099.99,
+       "price": 1799.99,
+       "lowest": 1799.99
+      },
+      {
+       "model": "Galaxy Z Fold8",
+       "storage": "1TB",
+       "msrp": 2499.99,
+       "price": 2199.99,
+       "lowest": 2199.99
+      }
+     ],
      "tradeInCreditUpTo": 800,
      "noTradeInDiscountUpTo": null,
      "financing": null,
@@ -329,6 +423,22 @@
        "model": "Galaxy Z Flip8 256GB (Unlocked)",
        "listPriceFrom": 1199.99,
        "listPriceTo": null
+      }
+     ],
+     "skuPrices": [
+      {
+       "model": "Galaxy Z Flip8",
+       "storage": "256GB",
+       "msrp": 1199.99,
+       "price": 1199.99,
+       "lowest": 1199.99
+      },
+      {
+       "model": "Galaxy Z Flip8",
+       "storage": "512GB",
+       "msrp": 1399.99,
+       "price": 1399.99,
+       "lowest": 1399.99
       }
      ],
      "tradeInCreditUpTo": 400,
@@ -359,6 +469,15 @@
        "listPriceTo": null
       }
      ],
+     "skuPrices": [
+      {
+       "model": "Galaxy A17 5G",
+       "storage": "128GB",
+       "msrp": 269.99,
+       "price": 269.99,
+       "lowest": 269.99
+      }
+     ],
      "tradeInCreditUpTo": 120,
      "noTradeInDiscountUpTo": null,
      "financing": null,
@@ -385,6 +504,15 @@
        "model": "Galaxy A27 5G 128GB (Unlocked)",
        "listPriceFrom": 379.99,
        "listPriceTo": null
+      }
+     ],
+     "skuPrices": [
+      {
+       "model": "Galaxy A27 5G",
+       "storage": "128GB",
+       "msrp": 379.99,
+       "price": 379.99,
+       "lowest": 379.99
       }
      ],
      "tradeInCreditUpTo": 120,
@@ -415,6 +543,22 @@
        "listPriceTo": null
       }
      ],
+     "skuPrices": [
+      {
+       "model": "Galaxy A37 5G",
+       "storage": "128GB",
+       "msrp": 489.99,
+       "price": 489.99,
+       "lowest": 489.99
+      },
+      {
+       "model": "Galaxy A37 5G",
+       "storage": "256GB",
+       "msrp": 609.99,
+       "price": 609.99,
+       "lowest": 609.99
+      }
+     ],
      "tradeInCreditUpTo": 205,
      "noTradeInDiscountUpTo": null,
      "financing": null,
@@ -443,6 +587,22 @@
        "listPriceTo": null
       }
      ],
+     "skuPrices": [
+      {
+       "model": "Galaxy A57 5G",
+       "storage": "128GB",
+       "msrp": 599.99,
+       "price": 599.99,
+       "lowest": 599.99
+      },
+      {
+       "model": "Galaxy A57 5G",
+       "storage": "256GB",
+       "msrp": 679.99,
+       "price": 679.99,
+       "lowest": 679.99
+      }
+     ],
      "tradeInCreditUpTo": 205,
      "noTradeInDiscountUpTo": null,
      "financing": null,
@@ -469,6 +629,29 @@
        "model": "Galaxy Z Fold8 Ultra 256GB (Unlocked)",
        "listPriceFrom": 2099.99,
        "listPriceTo": null
+      }
+     ],
+     "skuPrices": [
+      {
+       "model": "Galaxy Z Fold8 Ultra",
+       "storage": "256GB",
+       "msrp": 2099.99,
+       "price": 2099.99,
+       "lowest": 2099.99
+      },
+      {
+       "model": "Galaxy Z Fold8 Ultra",
+       "storage": "512GB",
+       "msrp": 2299.99,
+       "price": 2299.99,
+       "lowest": 2299.99
+      },
+      {
+       "model": "Galaxy Z Fold8 Ultra",
+       "storage": "1TB",
+       "msrp": 2699.99,
+       "price": 2699.99,
+       "lowest": 2699.99
       }
      ],
      "tradeInCreditUpTo": 800,
@@ -983,6 +1166,919 @@
      "category": "standalone trade-in"
     }
    ]
+  }
+ ],
+ "priceHistory": [
+  {
+   "brand": "Apple",
+   "model": "iPhone 18 Pro",
+   "storage": "",
+   "msrp": 1199.0,
+   "price": 1199.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "model": "iPhone 18 Pro Max",
+   "storage": "",
+   "msrp": 1299.0,
+   "price": 1299.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "model": "iPhone 16",
+   "storage": "",
+   "msrp": 799.0,
+   "price": 799.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "model": "iPhone 17",
+   "storage": "",
+   "msrp": 899.0,
+   "price": 899.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "model": "iPhone 17e",
+   "storage": "",
+   "msrp": 699.0,
+   "price": 699.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "model": "iPhone Air",
+   "storage": "",
+   "msrp": 1099.0,
+   "price": 1099.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "model": "iPhone Duo",
+   "storage": "",
+   "msrp": 1999.0,
+   "price": 1999.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S26 Ultra",
+   "storage": "256GB",
+   "msrp": 1399.99,
+   "price": 1049.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 1049.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S26 Ultra",
+   "storage": "512GB",
+   "msrp": 1599.99,
+   "price": 1249.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 1249.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S26 Ultra",
+   "storage": "1TB",
+   "msrp": 1999.99,
+   "price": 1649.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 1649.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S26+",
+   "storage": "256GB",
+   "msrp": 1199.99,
+   "price": 1199.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 1199.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S26+",
+   "storage": "512GB",
+   "msrp": 1399.99,
+   "price": 1399.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 1149.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S26",
+   "storage": "256GB",
+   "msrp": 999.99,
+   "price": 849.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 849.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S26",
+   "storage": "512GB",
+   "msrp": 1199.99,
+   "price": 999.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 999.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S26 FE",
+   "storage": "128GB",
+   "msrp": 699.99,
+   "price": 699.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 699.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S26 FE",
+   "storage": "256GB",
+   "msrp": 799.99,
+   "price": 799.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 799.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy Z Fold8",
+   "storage": "256GB",
+   "msrp": 1899.99,
+   "price": 1599.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 1599.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy Z Fold8",
+   "storage": "512GB",
+   "msrp": 2099.99,
+   "price": 1799.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 1799.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy Z Fold8",
+   "storage": "1TB",
+   "msrp": 2499.99,
+   "price": 2199.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 2199.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy Z Flip8",
+   "storage": "256GB",
+   "msrp": 1199.99,
+   "price": 1199.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 1199.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy Z Flip8",
+   "storage": "512GB",
+   "msrp": 1399.99,
+   "price": 1399.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 1399.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy A17 5G",
+   "storage": "128GB",
+   "msrp": 269.99,
+   "price": 269.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 269.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy A27 5G",
+   "storage": "128GB",
+   "msrp": 379.99,
+   "price": 379.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 379.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy A37 5G",
+   "storage": "128GB",
+   "msrp": 489.99,
+   "price": 489.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 489.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy A37 5G",
+   "storage": "256GB",
+   "msrp": 609.99,
+   "price": 609.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 609.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy A57 5G",
+   "storage": "128GB",
+   "msrp": 599.99,
+   "price": 599.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 599.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy A57 5G",
+   "storage": "256GB",
+   "msrp": 679.99,
+   "price": 679.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 679.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy Z Fold8 Ultra",
+   "storage": "256GB",
+   "msrp": 2099.99,
+   "price": 2099.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 2099.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy Z Fold8 Ultra",
+   "storage": "512GB",
+   "msrp": 2299.99,
+   "price": 2299.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 2299.99
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy Z Fold8 Ultra",
+   "storage": "1TB",
+   "msrp": 2699.99,
+   "price": 2699.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "lowest": 2699.99
+  }
+ ],
+ "tradeInValueHistory": [
+  {
+   "brand": "Apple",
+   "device": "iPhone 17 Pro Max",
+   "condition": "good",
+   "value": 855,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 17 Pro Max",
+   "condition": "damaged",
+   "value": 385,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 17 Pro Max",
+   "condition": "display",
+   "value": 215,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 12 Pro Max",
+   "condition": "good",
+   "value": 220,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 17",
+   "condition": "good",
+   "value": 615,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 17",
+   "condition": "damaged",
+   "value": 275,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 17",
+   "condition": "display",
+   "value": 155,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 14 Pro Max",
+   "condition": "good",
+   "value": 360,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 14 Pro Max",
+   "condition": "damaged",
+   "value": 145,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 14 Pro Max",
+   "condition": "display",
+   "value": 80,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 16 Pro Max",
+   "condition": "good",
+   "value": 590,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 16 Pro Max",
+   "condition": "damaged",
+   "value": 265,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 16 Pro Max",
+   "condition": "display",
+   "value": 150,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 12",
+   "condition": "good",
+   "value": 120,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 16e",
+   "condition": "good",
+   "value": 285,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 16e",
+   "condition": "damaged",
+   "value": 115,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 16e",
+   "condition": "display",
+   "value": 65,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 13 mini",
+   "condition": "good",
+   "value": 145,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 13 mini",
+   "condition": "damaged",
+   "value": 65,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 13 mini",
+   "condition": "display",
+   "value": 35,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 13",
+   "condition": "good",
+   "value": 180,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 13",
+   "condition": "damaged",
+   "value": 80,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 13",
+   "condition": "display",
+   "value": 45,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 17 Pro",
+   "condition": "good",
+   "value": 740,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 17 Pro",
+   "condition": "damaged",
+   "value": 335,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 17 Pro",
+   "condition": "display",
+   "value": 185,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 13 Pro",
+   "condition": "good",
+   "value": 265,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 13 Pro",
+   "condition": "damaged",
+   "value": 105,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 13 Pro",
+   "condition": "display",
+   "value": 60,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone XS",
+   "condition": "good",
+   "value": 65,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 16",
+   "condition": "good",
+   "value": 440,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 16",
+   "condition": "damaged",
+   "value": 200,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 16",
+   "condition": "display",
+   "value": 110,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone XR",
+   "condition": "good",
+   "value": 80,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 16 Pro",
+   "condition": "good",
+   "value": 510,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 16 Pro",
+   "condition": "damaged",
+   "value": 205,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 16 Pro",
+   "condition": "display",
+   "value": 115,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone Air",
+   "condition": "good",
+   "value": 570,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone Air",
+   "condition": "damaged",
+   "value": 255,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone Air",
+   "condition": "display",
+   "value": 145,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 13 Pro Max",
+   "condition": "good",
+   "value": 330,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 13 Pro Max",
+   "condition": "damaged",
+   "value": 130,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 13 Pro Max",
+   "condition": "display",
+   "value": 70,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone XS Max",
+   "condition": "good",
+   "value": 90,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 12 mini",
+   "condition": "good",
+   "value": 85,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 15 Pro Max",
+   "condition": "good",
+   "value": 445,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 15 Pro Max",
+   "condition": "damaged",
+   "value": 200,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 15 Pro Max",
+   "condition": "display",
+   "value": 110,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 15 Pro",
+   "condition": "good",
+   "value": 365,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 15 Pro",
+   "condition": "damaged",
+   "value": 160,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 15 Pro",
+   "condition": "display",
+   "value": 90,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 14 Plus",
+   "condition": "good",
+   "value": 215,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 14 Plus",
+   "condition": "damaged",
+   "value": 90,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 14 Plus",
+   "condition": "display",
+   "value": 50,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone SE (2nd generation)",
+   "condition": "good",
+   "value": 45,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone SE (3rd generation)",
+   "condition": "good",
+   "value": 75,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 16 Plus",
+   "condition": "good",
+   "value": 450,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 16 Plus",
+   "condition": "damaged",
+   "value": 185,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 16 Plus",
+   "condition": "display",
+   "value": 100,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 11 Pro Max",
+   "condition": "good",
+   "value": 145,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 11",
+   "condition": "good",
+   "value": 105,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 14 Pro",
+   "condition": "good",
+   "value": 285,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 14 Pro",
+   "condition": "damaged",
+   "value": 125,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 14 Pro",
+   "condition": "display",
+   "value": 70,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 11 Pro",
+   "condition": "good",
+   "value": 125,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 14",
+   "condition": "good",
+   "value": 195,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 14",
+   "condition": "damaged",
+   "value": 90,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 14",
+   "condition": "display",
+   "value": 50,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 15",
+   "condition": "good",
+   "value": 305,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 15",
+   "condition": "damaged",
+   "value": 125,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 15",
+   "condition": "display",
+   "value": 70,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 15 Plus",
+   "condition": "good",
+   "value": 325,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 15 Plus",
+   "condition": "damaged",
+   "value": 145,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 15 Plus",
+   "condition": "display",
+   "value": 80,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone X",
+   "condition": "good",
+   "value": 55,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 12 Pro",
+   "condition": "good",
+   "value": 180,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 8 Plus",
+   "condition": "good",
+   "value": 35,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
   }
  ]
 }
