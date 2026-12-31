@@ -171,12 +171,16 @@
     "picksRequired": null
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-11-01",
+    "firstSeenDate": "2026-12-29",
     "lastSeenDate": "2026-12-31",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
+      "lastSeenDate": "2026-11-01"
+     },
+     {
+      "firstSeenDate": "2026-12-29",
       "lastSeenDate": "2026-12-31"
      }
     ],
@@ -856,12 +860,16 @@
     "picksRequired": null
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-11-01",
+    "firstSeenDate": "2026-12-29",
     "lastSeenDate": "2026-12-31",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
+      "lastSeenDate": "2026-11-01"
+     },
+     {
+      "firstSeenDate": "2026-12-29",
       "lastSeenDate": "2026-12-31"
      }
     ],
@@ -1051,12 +1059,16 @@
     "picksRequired": null
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-11-01",
+    "firstSeenDate": "2026-12-29",
     "lastSeenDate": "2026-12-31",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
+      "lastSeenDate": "2026-11-01"
+     },
+     {
+      "firstSeenDate": "2026-12-29",
       "lastSeenDate": "2026-12-31"
      }
     ],

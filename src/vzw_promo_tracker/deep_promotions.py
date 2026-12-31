@@ -1288,7 +1288,7 @@ def update_observed_history(history: dict, carrier: str, records: list[dict],
     if collection_ok and not stale_source:
         for key, entry in entities.items():
             if (entry.get("carrier") == carrier and key not in seen
-                    and entry.get("status") == "ongoing"
+                    and entry.get("status") != "ended_observed"
                     and entry.get("lastSeenDate", "") < run_date):
                 entry["status"] = "ended_observed"
         _repair_reset_periods(entities, carrier)

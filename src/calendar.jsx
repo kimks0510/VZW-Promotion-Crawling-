@@ -799,6 +799,10 @@ export function explainOffer(o, country) {
             : o.category === "ETC"
               ? `요금제/혜택 할인 (${o.title || "ETC"}) · 기기 반납 불필요`
               : null);
+    // verizon.com shows one public upgrade price; its authorized retailers state
+    // the add-a-line condition and that upgrade deals are personalized.
+    if (r.carrier === "Verizon" && !o.isBundle && ["EIP", "T/I"].includes(o.category) && (r.lineActions || []).join() === "UPG")
+      add("기기변경", "계정마다 금액이 다를 수 있음 · 대리점 안내로는 최대 $1,020은 쓰던 폰으로 회선을 추가할 때 적용");
     // T-Mix plans give Picks; a device discount uses some up. One-line counts
     // from the plan catalog (the calendar's MRC is one line too).
     const picks = r.legacy?.picksRequired;
@@ -1418,7 +1422,8 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
               </div>
               <div className="cal-timeline" style={{ width: totalDays * dayW, "--week-w": `${7 * dayW}px`, "--mon": `${(weeks[0].days % 7) * dayW}px` }}>
                 {row.offers.flatMap((o) => {
-                  const segs = o.segments?.length ? o.segments : [{ first: o.first, last: o.last }];
+                  const segs = (o.segments?.length ? o.segments : [{ first: o.first, last: o.last }])
+                    .filter((s, i, all) => i === all.length - 1 || !s.last || s.last >= start); // earlier runs before the visible dates
                   return segs.map((seg, si) => {
                     const single = seg.first === seg.last;
                     const left = x(seg.first ?? start);

@@ -5247,13 +5247,17 @@
    "category": "T/I",
    "benefitModel": "iPhone 18 Pro",
    "headlineModel": "iPhone 18 Pro",
-   "firstSeenDate": "2026-11-01",
+   "firstSeenDate": "2026-12-29",
    "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
+     "lastSeenDate": "2026-11-01"
+    },
+    {
+     "firstSeenDate": "2026-12-29",
      "lastSeenDate": "2026-12-31"
     }
    ],
@@ -5319,13 +5323,17 @@
    "category": "EIP",
    "benefitModel": "iPhone 17 Pro",
    "headlineModel": "iPhone 17 Pro",
-   "firstSeenDate": "2026-11-01",
+   "firstSeenDate": "2026-12-29",
    "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
+     "lastSeenDate": "2026-11-01"
+    },
+    {
+     "firstSeenDate": "2026-12-29",
      "lastSeenDate": "2026-12-31"
     }
    ],
@@ -5354,13 +5362,17 @@
    "category": "EIP",
    "benefitModel": "iPhone 17 Pro Max",
    "headlineModel": "iPhone 17 Pro Max",
-   "firstSeenDate": "2026-11-01",
+   "firstSeenDate": "2026-12-29",
    "lastSeenDate": "2026-12-31",
    "status": "ongoing",
    "seeded": true,
    "periods": [
     {
      "firstSeenDate": "2026-11-01",
+     "lastSeenDate": "2026-11-01"
+    },
+    {
+     "firstSeenDate": "2026-12-29",
      "lastSeenDate": "2026-12-31"
     }
    ],

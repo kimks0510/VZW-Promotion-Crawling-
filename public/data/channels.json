@@ -2556,14 +2556,6 @@
   {
    "date": "2026-12-31",
    "account": "BBY",
-   "model": "Galaxy Z Fold8 Ultra 512GB",
-   "brand": "Samsung",
-   "price": 1799.99,
-   "retailPrice": null
-  },
-  {
-   "date": "2026-12-31",
-   "account": "BBY",
    "model": "Galaxy Z Flip8 256GB",
    "brand": "Samsung",
    "price": 1199.99,
@@ -2696,14 +2688,6 @@
    "brand": "Samsung",
    "price": 699.99,
    "retailPrice": 799.99
-  },
-  {
-   "date": "2026-12-31",
-   "account": "BBY",
-   "model": "Galaxy S26 Ultra 512GB",
-   "brand": "Samsung",
-   "price": 1183.99,
-   "retailPrice": null
   }
  ],
  "lastCheckedDate": "2026-12-31"

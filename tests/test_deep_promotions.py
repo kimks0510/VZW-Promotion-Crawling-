@@ -328,6 +328,20 @@ class ObservedPeriodTests(unittest.TestCase):
                                 collection_ok=False, stale_source=True)
         self.assertEqual(history["entities"]["Verizon:promo1"]["status"], "ongoing")
 
+    def test_stale_seed_absent_from_first_real_run_ends(self):
+        # Seeded from a preserved snapshot, gone when collection resumes,
+        # back later: two periods, not one unbroken bar.
+        history = empty_history()
+        update_observed_history(history, "Verizon", self.records("a", "b"),
+                                "2026-01-01", stale_source=True)
+        update_observed_history(history, "Verizon", self.records("a"), "2026-01-20")
+        self.assertEqual(history["entities"]["Verizon:b"]["status"],
+                         "ended_observed")
+        update_observed_history(history, "Verizon", self.records("a", "b"),
+                                "2026-01-25")
+        self.assertEqual(history["entities"]["Verizon:b"]["firstSeenDate"],
+                         "2026-01-25")
+
     def test_id_swap_inherits_observed_period(self):
         # Same offer reissued under a new promo id (model/category/
         # credit/line actions unchanged): period must not reset.
