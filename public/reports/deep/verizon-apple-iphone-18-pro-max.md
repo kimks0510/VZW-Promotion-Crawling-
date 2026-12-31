@@ -1,8 +1,9 @@
-미국 Verizon Apple iPhone 18 Pro Max 프로모션은 12/31 기준 7건, T/I 2건, EIP 2건, CRM 0건, ETC 3건 (진행중 7건)
+미국 Verizon Apple iPhone 18 Pro Max 프로모션은 12/31 기준 8건, T/I 3건, EIP 2건, CRM 0건, ETC 3건 (진행중 8건)
 
 □ T/I (Trade-in)
 - AAL Port·AAL Non-Port·NEW Port·NEW Non-Port, $1,200/1,020/840, 36개월, 12/19~진행중
 - UPG, $1,200/미확인/미확인, 36개월, 12/19~진행중
+- Apple 스토어 구매: UPG, $1,020/840/300, 36개월, 12/31~진행중
 
 □ EIP (월 할부)
 - AAL Port·AAL Non-Port·NEW Port·NEW Non-Port, $1,200/840/660, 36개월, 12/19~진행중
