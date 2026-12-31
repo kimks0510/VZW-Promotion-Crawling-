@@ -885,7 +885,7 @@ export function explainOffer(o, country) {
     if (isRv) add("반납", `종료 시 반납, 계속 쓰려면 ${o.buyout != null ? money(o.buyout, 2, cur) : "미확인 금액"} 추가 납부`);
     else add("반납", "없음 (할부 완납 후 본인 소유)");
     if (!isRv && o.derived) add("계산", `RV 월 ${money(c.returnProgram.monthly, 2, cur)} + 반납 면제금 ${money(c.returnProgram.buyout, 2, cur)} ÷ ${o.termMonths}개월`);
-    if (!isRv && o.monthly == null) add("주의", "통신사 목록에 반납형 월액만 있어 일반 할부 월액은 미확인");
+    if (!isRv && o.monthly == null) add("주의", o.carrier === "Telus" ? "일반 할부 월액 미확인 · 반납 면제금이 결제 화면에만 표시됨" : "통신사 목록에 반납형 월액만 있어 일반 할부 월액은 미확인");
     if (c.upfrontSavings > 0)
       add("할인", `upfront savings ${money(c.upfrontSavings, 0, cur)}`);
     if (o.retail != null) add("출고가", money(o.retail, 2, cur));
