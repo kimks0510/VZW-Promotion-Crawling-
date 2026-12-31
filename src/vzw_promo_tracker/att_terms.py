@@ -215,3 +215,95 @@ def tier_credits_for_model(offers: list[dict], model: str) -> dict:
             if higher not in effective or credit > effective[higher][0]:
                 effective[higher] = (credit, offer)
     return effective
+
+
+# ---- trade-in steps: what phone gets which credit, per plan tier ----
+_AMOUNT_RE = re.compile(
+    r"(?:up to|max (?:credit|value) of|max of)(?: up to)? \$([0-9,]+(?:\.\d{2})?)", re.I)
+_PLAN_RE = re.compile(r"([A-Za-z]+) 2\.0(?: plan)?( or higher)?", re.I)
+_TIV_RE = re.compile(r"trade-in value of \$([\d,]+)(?:\s*-\s*\$?([\d,]+))?", re.I)
+_AC_DEVICES_RE = re.compile(
+    r"trade-in of (?:an? |any )?((?:(?!trade-in of|eligible smartphone)[^;])+?),? in any condition",
+    re.I)
+
+
+def is_page_text(text: str | None) -> bool:
+    """True when a "card" is really the whole listing page.
+
+    A promo tile without its own price made the card search climb to the page
+    container (2026-12-30: "Galaxy Z Flip8" carried the S26 Ultra's price)."""
+    text = text or ""
+    return "Filter & sort" in text or text.count("Quick view") > 1
+
+
+def parse_att_trade_steps(detail_text: str | None, model: str) -> list[dict]:
+    """Every stated credit for ``model`` with the trade-in it requires.
+
+    [{credit, tier, orHigher, tivMin, devices|None, anyCondition}]. AT&T states
+    a top credit and, in brackets, a reduced one for older phones or a lower
+    trade-in value; only the top one used to be kept. Legacy-plan sentences
+    ("Customers on legacy Starter ...") are not part of the current ladder."""
+    start = (detail_text or "").find("Discounts:")
+    if start < 0:
+        return []
+    section = re.split(r"Purchase Requirements", detail_text[start:])[0]
+    matches = list(_AMOUNT_RE.finditer(section))
+    steps, plan, models = [], None, []
+    for i, match in enumerate(matches):
+        clause = section[match.start():
+                         matches[i + 1].start() if i + 1 < len(matches) else None]
+        lead = re.split(r"\. ", section[:match.start()])[-1]
+        if re.search(r"customers on", lead, re.I):
+            continue
+        named = _PLAN_RE.search(clause)
+        if named and PLAN_TIER_MAP.get(named.group(1).lower()):
+            plan = (PLAN_TIER_MAP[named.group(1).lower()], bool(named.group(2)))
+        elif re.search(r"any eligible unlimited plan", clause, re.I):
+            plan = ("low", True)
+        off = re.match(r"[^$]*\$[\d,.]+ off (?:the )?([^.]{1,140}?) with (?!trade-in value)",
+                       clause, re.I)
+        # A bracketed reduced credit names no model: it keeps the sentence's.
+        if off and not re.search(r"trade", off.group(1), re.I):
+            models = _split_models(off.group(1))
+        value = _TIV_RE.search(clause)
+        if not plan or not value or (
+                models is not None and model_key(model) not in
+                {model_key(m) for m in models}):
+            continue
+        devices = _AC_DEVICES_RE.search(clause)
+        steps.append({
+            "credit": float(match.group(1).replace(",", "")),
+            "tier": plan[0], "orHigher": plan[1],
+            "tivMin": int(value.group(1).replace(",", "")),
+            "devices": devices.group(1).strip() if devices else None,
+            "anyCondition": bool(devices)})
+    return steps
+
+
+def trade_step_rows(steps: list[dict], retail: float | None) -> list[dict]:
+    """Steps -> rows by trade-in value band, High/Mid/Low credit per row."""
+    bands = sorted({s["tivMin"] for s in steps}, reverse=True)
+    rows, listed = [], set()
+    for idx, band in enumerate(bands):
+        amounts = []
+        for tier in ("high", "mid", "low"):
+            credits = [s["credit"] for s in steps if s["tivMin"] <= band and (
+                s["tier"] == tier or s["orHigher"]
+                and TIER_ORDER.index(s["tier"]) < TIER_ORDER.index(tier))]
+            best = max(credits) if credits else None
+            amounts.append(best if best is None or retail is None
+                           else round(min(best, retail), 2))
+        # A device list belongs to the best band it opens.
+        devices = next((s["devices"] for s in steps if s["tivMin"] == band
+                        and s["devices"] and s["devices"] not in listed), None)
+        listed.add(devices)
+        rows.append({
+            "label": f"Tier{idx + 1}",
+            "generationRule": (f"{devices}, any condition; or " if devices else "")
+            + f"trade-in value ${band}"
+            + (f"-{bands[idx - 1] - 1}" if idx else " or more"),
+            "eligibleDevices": [], "devicesText": devices,
+            "anyCondition": bool(devices), "tivMin": band,
+            "tivMax": bands[idx - 1] - 1 if idx else None,
+            "amountsByPlanTier": amounts, "amountUnit": "credit_total"})
+    return rows

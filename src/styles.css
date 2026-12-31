@@ -1,4 +1,4 @@
-:root { font-family: "Nanum Gothic", "나눔고딕", "Malgun Gothic", "Apple SD Gothic Neo", ui-sans-serif, system-ui, sans-serif; color: #191f28; background: #f2f4f6; font-synthesis: none; }
+:root { font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", ui-sans-serif, system-ui, sans-serif; color: #191f28; background: #f2f4f6; font-synthesis: none; }
 * { box-sizing: border-box; }
 * { scrollbar-width: thin; scrollbar-color: #d9dde3 transparent; }
 *::-webkit-scrollbar { width: 7px; height: 7px; }
@@ -1002,8 +1002,8 @@ th{background:rgba(248,250,255,.7)}
   .topbar{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--glass-strong)}
 }
 
-/* --- Nanum Gothic everywhere + model group section headers --- */
-body,button,input,select,textarea{font-family:"Nanum Gothic","나눔고딕","Malgun Gothic","Apple SD Gothic Neo",ui-sans-serif,system-ui,sans-serif}
+/* --- Malgun Gothic everywhere + model group section headers --- */
+body,button,input,select,textarea{font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",ui-sans-serif,system-ui,sans-serif}
 .cal-group-head{min-height:34px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(91,108,255,.14),rgba(190,70,150,.08) 55%,transparent)}
 .cal-group-label{display:flex;align-items:center;gap:10px;padding:5px 12px;background:rgba(248,250,255,.85)}
 .cal-group-pill{
@@ -1657,3 +1657,9 @@ body{
 .cal-bt-tiers em{padding:0 5px 0 0}
 .cal-bar .cal-bt-tiers .gate{display:inline;margin-left:3px}
 .cal-bar .cal-bt-tiers .sub{font-weight:650}
+
+/* trade-in credit by phone: the device column wraps, amounts do not */
+.cal-trade-box{margin-top:8px}
+.cal-trade td:first-child,.cal-trade th:first-child{white-space:normal;padding-right:10px}
+.cal-trade td:first-child i{font-style:normal;font-size:11px;font-weight:700;color:#1b64da;white-space:nowrap}
+.cal-trade td:first-child small{font-weight:400;font-size:11.5px}
