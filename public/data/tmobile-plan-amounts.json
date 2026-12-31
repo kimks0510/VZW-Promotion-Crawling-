@@ -1,7 +1,7 @@
 {
  "observed": "2026-12-31",
  "source": "https://www.t-mobile.com/cell-phone/<phone>, See promotions",
- "note": "Read by hand from T-Mobile's phone pages (they refuse automated browsers). Keys are Picks: 3 Loaded, 2 More, 1 Standard. null = On Us (full price). iPhone EIP amounts are for a new line with a ported number; T/I amounts are the ones an existing line can use. Where no 2-Pick upgrade offer exists, 2 holds the 1-Pick offer (it covers these phones and existing lines).",
+ "note": "Read by hand from T-Mobile's phone pages (they refuse automated browsers). Keys are Picks: 3 Loaded, 2 More, 1 Standard. null = On Us (full price). iPhone EIP amounts are for a new line with a ported number; T/I amounts are the ones an existing line can use. Where no 2-Pick upgrade offer exists, 2 holds the 1-Pick offer (it covers these phones and existing lines). lowerTradeIn lists T/I amounts for the lesser trade-in tiers, second tier first; a missing Pick keeps the collected amount.",
  "offers": {
   "Galaxy S26+": {
    "EIP": {
@@ -13,7 +13,14 @@
     "3": 1200,
     "2": 1000,
     "1": 300
-   }
+   },
+   "lowerTradeIn": [
+    {
+     "3": 600,
+     "2": 500,
+     "1": 150
+    }
+   ]
   },
   "Galaxy S26 Ultra": {
    "EIP": {
@@ -25,7 +32,14 @@
     "3": 1200,
     "2": 1000,
     "1": 300
-   }
+   },
+   "lowerTradeIn": [
+    {
+     "3": 600,
+     "2": 500,
+     "1": 150
+    }
+   ]
   },
   "Galaxy Z Fold8": {
    "EIP": {
@@ -37,7 +51,14 @@
     "3": 1200,
     "2": 1000,
     "1": 300
-   }
+   },
+   "lowerTradeIn": [
+    {
+     "3": 600,
+     "2": 500,
+     "1": 150
+    }
+   ]
   },
   "Galaxy Z Fold8 Ultra": {
    "EIP": {
@@ -49,7 +70,14 @@
     "3": 1200,
     "2": 1000,
     "1": 300
-   }
+   },
+   "lowerTradeIn": [
+    {
+     "3": 600,
+     "2": 500,
+     "1": 150
+    }
+   ]
   },
   "Galaxy Z Flip8": {
    "EIP": {
@@ -61,7 +89,14 @@
     "3": 1200,
     "2": 1000,
     "1": 300
-   }
+   },
+   "lowerTradeIn": [
+    {
+     "3": 600,
+     "2": 500,
+     "1": 150
+    }
+   ]
   },
   "Galaxy S26": {
    "EIP": {
@@ -73,7 +108,14 @@
     "3": null,
     "2": null,
     "1": 300
-   }
+   },
+   "lowerTradeIn": [
+    {
+     "3": 600,
+     "2": 500,
+     "1": 150
+    }
+   ]
   },
   "Pixel 11 Pro": {
    "EIP": {
@@ -83,19 +125,34 @@
    "T/I": {
     "2": null,
     "1": 500
-   }
+   },
+   "lowerTradeIn": [
+    {
+     "1": 250
+    }
+   ]
   },
   "Pixel 11 Pro XL": {
    "T/I": {
     "2": 1100,
     "1": 500
-   }
+   },
+   "lowerTradeIn": [
+    {
+     "1": 250
+    }
+   ]
   },
   "Pixel 11 Pro Fold": {
    "T/I": {
     "2": 1100,
     "1": 500
-   }
+   },
+   "lowerTradeIn": [
+    {
+     "1": 250
+    }
+   ]
   },
   "iPhone 18 Pro": {
    "EIP": {
@@ -107,7 +164,17 @@
     "3": 1200,
     "2": 300,
     "1": 300
-   }
+   },
+   "lowerTradeIn": [
+    {
+     "2": 300,
+     "1": 300
+    },
+    {
+     "2": 150,
+     "1": 150
+    }
+   ]
   },
   "iPhone 18 Pro Max": {
    "EIP": {
@@ -119,7 +186,17 @@
     "3": 1200,
     "2": 300,
     "1": 300
-   }
+   },
+   "lowerTradeIn": [
+    {
+     "2": 300,
+     "1": 300
+    },
+    {
+     "2": 150,
+     "1": 150
+    }
+   ]
   },
   "iPhone Duo": {
    "EIP": {
@@ -131,7 +208,17 @@
     "3": 1200,
     "2": 300,
     "1": 300
-   }
+   },
+   "lowerTradeIn": [
+    {
+     "2": 300,
+     "1": 300
+    },
+    {
+     "2": 150,
+     "1": 150
+    }
+   ]
   },
   "iPhone Air": {
    "EIP": {
@@ -143,7 +230,17 @@
     "3": 1200,
     "2": 300,
     "1": 300
-   }
+   },
+   "lowerTradeIn": [
+    {
+     "2": 300,
+     "1": 300
+    },
+    {
+     "2": 150,
+     "1": 150
+    }
+   ]
   },
   "iPhone 17 Pro": {
    "EIP": {
@@ -154,7 +251,15 @@
    "T/I": {
     "2": 930,
     "1": 300
-   }
+   },
+   "lowerTradeIn": [
+    {
+     "1": 300
+    },
+    {
+     "1": 150
+    }
+   ]
   },
   "iPhone 17 Pro Max": {
    "EIP": {
@@ -166,7 +271,17 @@
     "3": 1200,
     "2": 300,
     "1": 300
-   }
+   },
+   "lowerTradeIn": [
+    {
+     "2": 300,
+     "1": 300
+    },
+    {
+     "2": 150,
+     "1": 150
+    }
+   ]
   },
   "iPhone 17": {
    "EIP": {
@@ -184,7 +299,12 @@
    "T/I": {
     "2": null,
     "1": 500
-   }
+   },
+   "lowerTradeIn": [
+    {
+     "1": 250
+    }
+   ]
   }
  }
 }

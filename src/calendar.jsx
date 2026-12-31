@@ -18,7 +18,7 @@ const DEFAULT_COL_W = { act: 72, vendor: 54, seg: 76, model: 180, cat: 66, cond:
 // Amounts printed at the start of the bar: MRC High/Mid/Low, then credit
 // High/Mid/Low. Bars too short for that show less; hover has everything.
 const BAR_FULL_W = 520, BAR_DEVICE_W = 342, BAR_MRC_W = 190;
-const LANE_H = 27;
+const LANE_H = 27, LANE_H_TIERS = 45; // taller when a bar has a second line
 const T_MIX_NAMES = { High: "Loaded", Mid: "More", Low: "Standard" };
 // Device sold at list price with no credit: listed for MRC comparison but
 // never counted or labelled as a promotion.
@@ -587,12 +587,26 @@ function BarText({ offer: o, width }) {
   const amount = (c, key, f) => c[key] == null && (c.gated || (c.hidden && key !== "credit")) ? "–"
     : c.hidden && key === "credit" ? "비공개" : f(c[key]);
   const usd = (digits) => (v) => money(v, digits, o.currency);
-  return <span className="cal-bt cal-bt-tiers">
+  return <><span className="cal-bt cal-bt-tiers">
     <span><em>MRC</em>{join(cells, (c) => amount(c, "mrc", usd(1)))}</span>
     {width >= BAR_DEVICE_W && <span className="sub"><em>기기</em>{join(cells, (c) => amount(c, "device", (v) => deviceText(v, o.currency)))}</span>}
     {width >= BAR_FULL_W && <span className="sub"><em>크레딧</em>{o.isPlain ? "할인 없음"
       : <>{join(trailing ? on : cells, (c) => amount(c, "credit", usd(0)))}{trailing && <span className="gate"> {planGate(o)}</span>}</>}</span>}
-  </span>;
+  </span><TierLine offer={o} width={width} skip={trailing ? on.length : 3} /></>;
+}
+// Second bar line: credit for lower returned-phone tiers, same plan order as
+// the credits above. Shortened by whole parts, never by cutting digits.
+function TierLine({ offer: o, width, skip }) {
+  const rows = lowerTiers(o);
+  if (!rows.length) return null;
+  const parts = rows.map(({ g, n, cells }) => [`${n + 1}등급${g.anyCondition ? " AC" : ""}`,
+    cells.slice(0, skip).map((v) => typeof v === "number" ? money(v, 0, o.currency) : v === "—" ? "–" : "?").join("/")]);
+  const tiv = tradeRows(o).map(({ g }) => g.tivMin).filter((v) => v != null);
+  const all = tiv.length > 1 ? [...parts, ["감정가", `$${tiv.join("/")}`]] : parts;
+  const fits = (list) => width >= list.reduce((w, [k, v]) => w + k.length * 9 + v.length * 7 + 14, 10);
+  const shown = [all, parts].find(fits);
+  return <span className="cal-bt cal-bt-lower">{shown
+    ? shown.map(([k, v]) => <span key={k}><em>{k}</em>{v}</span>) : `반납폰 ${rows.length + 1}등급으로 구분`}</span>;
 }
 
 // Brief hover card. Keeps its own state so pointer moves never re-render the
@@ -620,20 +634,26 @@ function HoverCard({ root, offers, country }) {
   const o = tip && offers.find((v) => v.id === tip.id);
   if (!o) return null;
   const cells = tierCells(o);
+  const lower = cells && lowerTiers(o).length > 0;
   const todo = explainOffer(o, country).rows.find(([k]) => k === "조건")?.[1];
-  const style = { left: Math.min(tip.x + 14, window.innerWidth - 356) };
-  if (tip.y > window.innerHeight - 260) style.bottom = window.innerHeight - tip.y + 14;
+  const style = { left: Math.min(tip.x + 14, window.innerWidth - 436) };
+  if (tip.y > window.innerHeight - 380) style.bottom = window.innerHeight - tip.y + 14;
   else style.top = tip.y + 16;
-  return <div className="cal-tip" style={style}>
+  return <div className={`cal-tip ${lower ? "wide" : ""}`} style={style}>
     <strong>{o.carrier} · {vendorLabel(o.brand)} {displayModel(o.model)}</strong>
     <p>{o.categoryLabel || categoryLabel(o.category)} · {o.line}{o.retail != null ? ` · 출고가 ${money(o.retail, 0, o.currency)}` : ""}</p>
     {cells ? <table><tbody>
       <tr><th />{cells.map((c) => <th key={c.label}>{c.label}</th>)}</tr>
       <tr><th>MRC</th>{cells.map((c) => <td key={c.label}>{c.mrc == null && c.gated ? "—" : money(c.mrc, 2, o.currency)}</td>)}</tr>
       <tr><th>기기 월</th>{cells.map((c) => <td key={c.label}>{c.device == null && c.gated ? "—" : deviceText(c.device, o.currency)}</td>)}</tr>
-      <tr><th>크레딧</th>{cells.map((c) => <td key={c.label}>{c.gated || o.isPlain ? "없음" : money(c.credit, 0, o.currency)}</td>)}</tr>
+      {!lower && <tr><th>크레딧</th>{cells.map((c) => <td key={c.label}>{c.gated || o.isPlain ? "없음" : money(c.credit, 0, o.currency)}</td>)}</tr>}
     </tbody></table> : <p><b>{amountText(o)}</b></p>}
     {cells?.some((c) => c.gated) && <p>크레딧은 {planGate(o)}</p>}
+    {lower && <table className="cal-tip-trade"><tbody>
+      <tr><th>반납폰별 크레딧</th>{cells.map((c) => <th key={c.label}>{c.label}</th>)}</tr>
+      {tradeRows(o).map((t) => <tr key={t.n}><td>{t.n + 1}등급 · {t.name}</td>
+        {t.cells.map((v, i) => <td key={i}>{typeof v === "number" ? money(v, 0, o.currency) : v}</td>)}</tr>)}
+    </tbody></table>}
     {todo && <p><b>조건:</b> {todo}</p>}
     <p>{o.periodText}</p>
   </div>;
@@ -798,18 +818,16 @@ function StoreTables({ offer: o }) {
   </div>;
 }
 
-function TradeTable({ offer: o }) {
+// Credit by returned-phone tier (best first) for each plan: a number, or the
+// text that says why there is none. One source for bar, hover card and table.
+function tradeRows(o) {
   const ti = o.record?.tradeIn;
-  const rows = ti?.required ? ti.generationTiers || [] : [];
-  if (!rows.length) return null;
-  const cur = o.currency || "USD";
-  const plans = o.record.planTiers || [];
-  const status = o.record.legacy?.tierStatus || {};
+  const plans = o.record?.planTiers || [];
+  const status = o.record?.legacy?.tierStatus || {};
   const cell = (g, i) => {
     const v = g.amountsByPlanTier?.[i];
     // The plan does not get this offer at all (price floor or too few Picks).
     if (o.tierLabels?.[i] === "미적용") return "—";
-    if (plans[i]?.picksShort) return "미확인";
     if (v == null) {
       // "Not eligible" can mean this entity only; tierLabels already tells a
       // plan without the offer from an amount that is just not public.
@@ -817,21 +835,33 @@ function TradeTable({ offer: o }) {
       return ["ineligible", "not_applicable"].includes(status[(plans[i]?.label || "").toLowerCase()]) ? "—" : "미확인";
     }
     // Shared promotions list the largest model's credit; this model's is the cap.
-    const caps = [o.tierCredits?.[i], o.credit].filter((n) => n != null);
-    return money(Math.min(v, ...caps), 0, cur);
+    return Math.round(Math.min(v, ...[o.tierCredits?.[i], o.credit].filter((n) => n != null)));
   };
+  return (ti?.required ? ti.generationTiers || [] : []).map((g, n) => {
+    const devices = tradeDevices(g);
+    const value = g.tivMin != null ? `감정가 $${g.tivMin}${g.tivMax ? `~${g.tivMax}` : " 이상"}` : null;
+    return { g, n, devices, value, cells: plans.map((_, i) => cell(g, i)),
+      name: g.devicesText ? `${devices} 상태 무관 또는 ${value}` : value || devices || (n ? "그 아래 등급 반납폰" : "최고 등급 반납폰") };
+  });
+}
+// Lower tiers whose amounts differ from the best one.
+const lowerTiers = (o) => {
+  const [top, ...rest] = tradeRows(o);
+  return rest.filter((t) => t.cells.some((v, i) => typeof v === "number" && v !== top.cells[i]));
+};
+
+function TradeTable({ offer: o }) {
+  const rows = tradeRows(o);
+  if (!rows.length) return null;
+  const cur = o.currency || "USD";
+  const plans = o.record.planTiers || [];
   return <div className="cal-tier-box cal-trade-box">
     <table className="cal-tiers cal-trade">
       <thead><tr><th>반납폰별 크레딧</th>{plans.map((p) => <th key={p.label}>{p.label}</th>)}</tr></thead>
-      <tbody>{rows.map((g, n) => {
-        const devices = tradeDevices(g);
-        const value = g.tivMin != null ? `감정가 $${g.tivMin}${g.tivMax ? `~${g.tivMax}` : " 이상"}` : null;
-        return <tr key={n}>
-          <td>{g.devicesText ? <>{devices} <i>상태 무관</i><small>또는 {value}</small></>
-            : value || devices || (n ? "그 아래 등급 반납폰" : "최고 등급 반납폰")}</td>
-          {plans.map((p, i) => <td key={p.label}>{cell(g, i)}</td>)}
-        </tr>;
-      })}
+      <tbody>{rows.map(({ g, n, devices, value, name, cells }) => <tr key={n}>
+        <td><b>{n + 1}등급</b> {g.devicesText ? <>{devices} <i>상태 무관</i><small>또는 {value}</small></> : name}</td>
+        {cells.map((v, i) => <td key={plans[i].label}>{typeof v === "number" ? money(v, 0, cur) : v}</td>)}
+      </tr>)}
       {rows.length === 1 && o.record.carrier === "Verizon" && (o.record.lineActions || []).join() === "UPG"
         && <tr><td>그보다 오래된 폰</td>{plans.map((p) => <td key={p.label}>미확인</td>)}</tr>}
       </tbody>
@@ -1358,6 +1388,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
       // One line per offer, so its amounts sit on the same line as its bar.
       row.offers.forEach((o, i) => { o._lane = i; });
       row.lanes = Math.max(1, row.offers.length);
+      row.laneH = row.offers.some((o) => tierCells(o) && lowerTiers(o).length) ? LANE_H_TIERS : LANE_H;
     }
     list.forEach((row, i) => { row.groupStart = i > 0 && list[i - 1].seg.rank !== row.seg.rank; });
     return list;
@@ -1494,7 +1525,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
             {rows.map((row) => (
               <div key={row.key}
               className={`cal-row cal-rowline brand-${row.brand} ${row.groupStart ? "group-start" : ""}`}
-              style={{ height: row.lanes * LANE_H + 7 }}>
+              style={{ height: row.lanes * row.laneH + 7 }}>
               <div className="cal-left cal-rowlabel" data-offer={row.offers[0].id} onClick={() => openDetail(row.offers[0])}>
                 {!compact && <span className={`cal-act act-${row.carrier.replace(/[^a-z]/gi, "")}`} style={{ width: colW.act }}>{row.carrier}</span>}
                 <span className={`cal-vendor vendor-${row.brand}`} style={{ width: colW.vendor }}><b>{{ Google: "GG", Motorola: "MT" }[row.brand] || vendorLabel(row.brand)}</b></span>
@@ -1519,7 +1550,8 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
                     const from = seg.first != null && seg.first < start ? `${mmdd(seg.first)}~` : "";
                     return <button key={`${o.id}-${si}`}
                       className={`cal-bar cat-${o.category.replace("/", "")} ${single ? "single" : ""} ${o.status !== "ongoing" ? "ended" : ""} ${selected?.id === o.id ? "selected" : ""}`}
-                      style={{ left, width, top: 6 + o._lane * LANE_H }}
+                      style={{ left, width, top: 6 + o._lane * row.laneH,
+                        height: width >= BAR_MRC_W && tierCells(o) && lowerTiers(o).length ? LANE_H_TIERS - 5 : undefined }}
                       data-offer={o.id}
                       aria-label={`${row.carrier} ${displayModel(row.model)} ${row.categoryLabel || categoryLabel(o.category)} 상세`}
                       onClick={() => openDetail(o)}>

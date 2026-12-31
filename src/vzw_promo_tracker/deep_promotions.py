@@ -554,6 +554,13 @@ def fill_tmobile_picks(records: list[dict], page: dict) -> int:
                                     if not u.startswith(f"planTiers.{label}")]
             rec["legacy"].setdefault("tierStatus", {})[label] = "filled"
             filled += 1
+        # Lesser trade-ins: each Pick count is an offer with its own amounts.
+        groups = (rec.get("tradeIn") or {}).get("generationTiers") or []
+        for group, lower in zip(groups[1:], page["offers"][rec["headlineModel"]]
+                                .get("lowerTradeIn") or []):
+            group["amountsByPlanTier"] = [
+                lower.get(str(4 - tier["tier"]), old) for tier, old in
+                zip(rec["planTiers"], group["amountsByPlanTier"])]
         rec["legacy"]["pickAmountsObserved"] = page.get("observed")
     return filled
 

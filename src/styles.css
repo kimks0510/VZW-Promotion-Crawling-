@@ -1667,3 +1667,12 @@ body{
 .cal-cond .cal-pay{font-size:13px;font-weight:800;color:#191f28;font-variant-numeric:tabular-nums}
 
 .cal-cut{color:#d92d20;font-weight:800}
+
+.cal-bar .cal-bt-lower{display:flex;gap:9px;padding-left:7px;height:17px;line-height:16px;font-size:12px;font-weight:650;width:max-content}
+.cal-bt-lower>span{font-weight:650}
+.cal-bt-lower em{padding:0 4px 0 0}
+.cal-tip-trade td:first-child{text-align:left;font-weight:500;font-size:11.5px;line-height:1.35;padding-right:10px}
+.cal-tip-trade td:nth-child(n+2),.cal-tip-trade th:nth-child(n+2){white-space:nowrap;padding-left:9px}
+.cal-tip.wide{width:420px}
+.cal-tip .cal-tip-trade td:first-child{width:56%;font-weight:500}
+.cal-tip-trade{table-layout:auto}

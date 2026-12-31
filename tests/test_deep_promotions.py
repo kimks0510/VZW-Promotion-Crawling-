@@ -336,13 +336,17 @@ class UpgradePlanFillTests(unittest.TestCase):
 
 class TmobilePickFillTests(unittest.TestCase):
     def test_amounts_apply_only_while_the_offer_is_unchanged(self):
-        page = {"offers": {"Phone": {"EIP": {"3": 900, "2": 700, "1": 100}}}}
+        page = {"offers": {"Phone": {"EIP": {"3": 900, "2": 700, "1": 100},
+                                     "lowerTradeIn": [{"3": 600, "2": 500}]}}}
 
         def rec(credit):
             return {"headlineModel": "Phone", "category": "EIP",
                     "headlineCredit": credit, "retail": 1000.0,
                     "termMonths": 36, "unknownFields": ["planTiers.low(x)"],
                     "legacy": {"picksRequired": 3},
+                    "tradeIn": {"generationTiers": [
+                        {"amountsByPlanTier": [credit, None, None]},
+                        {"amountsByPlanTier": [500.0, None, None]}]},
                     "planTiers": [{"tier": n, "label": label,
                                    "credit": credit if n == 1 else None}
                                   for n, label in ((1, "High"), (2, "Mid"),
@@ -353,6 +357,9 @@ class TmobilePickFillTests(unittest.TestCase):
         self.assertEqual([t["credit"] for t in same["planTiers"]],
                          [900.0, 700, 100])
         self.assertEqual(same["planTiers"][1]["monthly"], 8.33)
+        lower = lambda r: r["tradeIn"]["generationTiers"][1]["amountsByPlanTier"]
+        self.assertEqual(lower(same), [600, 500, None])
+        self.assertEqual(lower(changed), [500.0, None, None])
         self.assertEqual([t["credit"] for t in changed["planTiers"]],
                          [800.0, None, None])
 
