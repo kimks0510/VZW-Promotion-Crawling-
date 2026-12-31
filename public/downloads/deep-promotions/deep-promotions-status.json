@@ -1,31 +1,31 @@
 {
  "generatedDate": "2026-12-31",
  "verizonEnrichment": {
-  "modelsEnriched": 111,
-  "ladders": 102,
-  "laddersFailed": 0,
-  "generationTierRecords": 71,
-  "upgMidFilled": 24,
+  "modelsEnriched": 112,
+  "ladders": 76,
+  "laddersFailed": 26,
+  "generationTierRecords": 0,
+  "upgMidFilled": 0,
   "upgRotationFilled": {
-   "mid": 24,
-   "low": 3
+   "mid": 0,
+   "low": 0
   },
   "failures": 0,
-  "upgPlanFilled": 85
+  "upgPlanFilled": 112
  },
  "verizon": {
   "ok": true,
   "httpStatus": 200,
   "date": "2026-12-31",
   "byModel": {
-   "records": 683,
+   "records": 687,
    "byCategory": {
     "EIP": 117,
-    "ETC": 490,
-    "T/I": 76
+    "ETC": 495,
+    "T/I": 75
    },
    "byBrand": {
-    "Apple": 172,
+    "Apple": 171,
     "Samsung": 293,
     "Google": 106,
     "Motorola": 79,
@@ -35,14 +35,14 @@
    }
   },
   "entities": {
-   "records": 120,
+   "records": 119,
    "byCategory": {
     "EIP": 55,
     "ETC": 19,
-    "T/I": 46
+    "T/I": 45
    },
    "byBrand": {
-    "Apple": 33,
+    "Apple": 32,
     "Samsung": 41,
     "Orbic": 3,
     "Motorola": 18,
@@ -52,36 +52,38 @@
    }
   },
   "coverageByModel": {
-   "records": 683,
+   "records": 687,
    "planTierDenominator": {
-    "high": 660,
-    "mid": 660,
-    "low": 660
+    "high": 664,
+    "mid": 664,
+    "low": 664
    },
    "planTierStatus": {
     "high": {
-     "filled": 660,
+     "filled": 664,
      "not_applicable": 23
     },
     "mid": {
-     "filled": 651,
+     "filled": 653,
      "ineligible": 9,
-     "not_applicable": 23
+     "not_applicable": 23,
+     "unknown": 2
     },
     "low": {
-     "filled": 651,
+     "filled": 643,
      "ineligible": 9,
-     "not_applicable": 23
+     "not_applicable": 23,
+     "unknown": 12
     }
    },
    "planTierCreditFilled": {
-    "high": 660,
-    "mid": 651,
-    "low": 651
+    "high": 664,
+    "mid": 653,
+    "low": 643
    },
-   "generationTiersFilled": 76,
-   "lineActionKnown": 678,
-   "portSplitKnown": 602,
+   "generationTiersFilled": 4,
+   "lineActionKnown": 682,
+   "portSplitKnown": 606,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 1,
@@ -89,36 +91,38 @@
    "matchedPlansEmpty": 6
   },
   "coverageEntities": {
-   "records": 120,
+   "records": 119,
    "planTierDenominator": {
-    "high": 98,
-    "mid": 98,
-    "low": 98
+    "high": 97,
+    "mid": 97,
+    "low": 97
    },
    "planTierStatus": {
     "high": {
-     "filled": 98,
+     "filled": 97,
      "not_applicable": 22
     },
     "mid": {
-     "filled": 95,
+     "filled": 93,
      "not_applicable": 22,
-     "ineligible": 3
+     "ineligible": 3,
+     "unknown": 1
     },
     "low": {
-     "filled": 95,
+     "filled": 88,
      "not_applicable": 22,
-     "ineligible": 3
+     "ineligible": 3,
+     "unknown": 6
     }
    },
    "planTierCreditFilled": {
-    "high": 97,
-    "mid": 94,
-    "low": 94
+    "high": 96,
+    "mid": 91,
+    "low": 86
    },
-   "generationTiersFilled": 46,
-   "lineActionKnown": 115,
-   "portSplitKnown": 74,
+   "generationTiersFilled": 4,
+   "lineActionKnown": 114,
+   "portSplitKnown": 73,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 1,
@@ -201,48 +205,48 @@
   "ok": true,
   "date": "2026-12-31",
   "stale": false,
-  "records": 41,
+  "records": 42,
   "byCategory": {
    "T/I": 13,
-   "EIP": 24,
+   "EIP": 25,
    "ETC": 4
   },
   "byBrand": {
    "Apple": 13,
-   "Samsung": 14,
+   "Samsung": 15,
    "Google": 7,
    "Motorola": 3,
    "AT&T": 4
   },
   "coverage": {
-   "records": 41,
+   "records": 42,
    "planTierDenominator": {
-    "high": 37,
-    "mid": 37,
-    "low": 37
+    "high": 38,
+    "mid": 38,
+    "low": 38
    },
    "planTierStatus": {
     "high": {
-     "filled": 37,
+     "filled": 38,
      "not_applicable": 4
     },
     "mid": {
-     "filled": 37,
+     "filled": 38,
      "not_applicable": 4
     },
     "low": {
-     "filled": 37,
+     "filled": 38,
      "not_applicable": 4
     }
    },
    "planTierCreditFilled": {
-    "high": 37,
-    "mid": 37,
-    "low": 37
+    "high": 38,
+    "mid": 38,
+    "low": 38
    },
    "generationTiersFilled": 13,
-   "lineActionKnown": 38,
-   "portSplitKnown": 35,
+   "lineActionKnown": 39,
+   "portSplitKnown": 36,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 0,

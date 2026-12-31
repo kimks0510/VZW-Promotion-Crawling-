@@ -1,7 +1,7 @@
 미국 Verizon Galaxy S26+ 프로모션은 12/31 기준 11건, T/I 3건, EIP 3건, CRM 0건, ETC 5건 (진행중 11건)
 
 □ T/I (Trade-in)
-- AAL Port·AAL Non-Port·NEW Port·NEW Non-Port, $1,200/1,200/840, 36개월, 12/19~진행중
+- AAL Port·AAL Non-Port·NEW Port·NEW Non-Port, $1,200/1,200/미확인, 36개월, 12/19~진행중
 - UPG, $1,020/840/660, 36개월, 12/19~진행중
 - UPG, $1,020/720/420, 36개월, 12/19~진행중
 

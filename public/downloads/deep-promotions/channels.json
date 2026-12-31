@@ -1108,7 +1108,7 @@
      "headline": "Best Buy Verizon activation, search 'iphone 18 pro unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+18+pro+unlocked",
-     "evidenceText": "Apple - iPhone 18 Pro 256GB - Burgundy (Verizon) Sponsored Sponsored Sponsored Related searches iphone 17 pro iphone 18 pro max iphone 17 pro unlocked iphone 18 pro max unlocked iphone 17 Rating 4.7 out of 5 stars with 35 reviews 4.7 (35 reviews) $33.33 per month $ 33 33 /mo. for 36 months",
+     "evidenceText": "Apple - iPhone 18 Pro 256GB - Glacier (Verizon) Sponsored Sponsored Sponsored Related searches iphone 17 pro iphone 18 pro max iphone 17 pro unlocked iphone 18 pro max unlocked iphone 17 Rating 4.7 out of 5 stars with 35 reviews 4.7 (35 reviews) $33.33 per month $ 33 33 /mo. for 36 months",
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -1149,6 +1149,26 @@
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17+unlocked",
      "evidenceText": "Apple - iPhone 17 Pro 256GB (Unlocked) - Deep Blue Sponsored Sponsored Sponsored Related searches iphone 16 unlocked iphone 18 unlocked iphone 18 iphone unlocked iphone 16 Rating 4.8 out of 5 stars with 231 reviews 4.8 (231 reviews) $1,099.99",
+     "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "BBY",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Apple",
+     "model": "iPhone 17e 256GB",
+     "category": "EIP",
+     "credit": null,
+     "upfrontPrice": null,
+     "retailPrice": null,
+     "monthly": 19.45,
+     "termMonths": 36,
+     "planCondition": "BBY AT&T 개통",
+     "headline": "Best Buy AT&T activation, search 'iphone 17e unlocked'",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17e+unlocked",
+     "evidenceText": "Apple - iPhone 17e 256GB - Black (AT&T) Sponsored Sponsored Sponsored Related searches iphone 17e iphone unlocked iphone 17 unlocked iphone 17 unlocked iphone Rating 4.8 out of 5 stars with 35 reviews 4.8 (35 reviews) $19.45 per month $ 19 45 /mo. for 36 months",
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -1476,7 +1496,7 @@
    "site": "Charter",
    "url": "https://www.bestphoneplans.net/phone-deals/galaxy-z-fold8",
    "status": 200,
-   "bytes": 166844,
+   "bytes": 166840,
    "offers": 0
   },
   {
@@ -1497,14 +1517,14 @@
    "site": "Charter",
    "url": "https://www.bestphoneplans.net/phone-deals/galaxy-s26-plus",
    "status": 200,
-   "bytes": 443879,
+   "bytes": 443930,
    "offers": 1
   },
   {
    "site": "Charter",
    "url": "https://www.bestphoneplans.net/phone-deals/galaxy-s26",
    "status": 200,
-   "bytes": 684381,
+   "bytes": 684436,
    "offers": 1
   },
   {
@@ -1546,14 +1566,14 @@
    "site": "Charter",
    "url": "https://www.bestphoneplans.net/phone-deals/iphone-18-pro",
    "status": 200,
-   "bytes": 504748,
+   "bytes": 513882,
    "offers": 0
   },
   {
    "site": "Charter",
    "url": "https://www.bestphoneplans.net/phone-deals/iphone-17e",
    "status": 200,
-   "bytes": 502230,
+   "bytes": 502283,
    "offers": 0
   },
   {
@@ -1630,155 +1650,155 @@
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+fold8+ultra+unlocked",
    "status": 200,
-   "bytes": 995356,
+   "bytes": 992568,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+fold8+unlocked",
    "status": 200,
-   "bytes": 1005488,
+   "bytes": 1017025,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+flip8+unlocked",
    "status": 200,
-   "bytes": 980350,
+   "bytes": 981341,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+ultra+unlocked",
    "status": 200,
-   "bytes": 1038126,
+   "bytes": 1037205,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+plus+unlocked",
    "status": 200,
-   "bytes": 1011837,
+   "bytes": 1011790,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+unlocked",
    "status": 200,
-   "bytes": 1007472,
+   "bytes": 1015754,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+fe+unlocked",
    "status": 200,
-   "bytes": 969949,
+   "bytes": 973054,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a57+unlocked",
    "status": 200,
-   "bytes": 837856,
+   "bytes": 836083,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a37+unlocked",
    "status": 200,
-   "bytes": 836854,
+   "bytes": 837407,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a27+unlocked",
    "status": 200,
-   "bytes": 879634,
+   "bytes": 880325,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a17+unlocked",
    "status": 200,
-   "bytes": 883870,
+   "bytes": 908554,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s25+ultra+unlocked",
    "status": 200,
-   "bytes": 940050,
-   "offers": 0
+   "bytes": 984697,
+   "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s25+unlocked",
    "status": 200,
-   "bytes": 991342,
+   "bytes": 989777,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+duo+unlocked",
    "status": 200,
-   "bytes": 1005575,
+   "bytes": 1006093,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+18+pro+max+unlocked",
    "status": 200,
-   "bytes": 991752,
+   "bytes": 990223,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+18+pro+unlocked",
    "status": 200,
-   "bytes": 994105,
+   "bytes": 990273,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17+pro+max+unlocked",
    "status": 200,
-   "bytes": 928282,
+   "bytes": 930937,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17+unlocked",
    "status": 200,
-   "bytes": 988099,
+   "bytes": 989009,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17e+unlocked",
    "status": 200,
-   "bytes": 898345,
+   "bytes": 891270,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+air+unlocked",
    "status": 200,
-   "bytes": 763403,
+   "bytes": 761012,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+16+unlocked",
    "status": 200,
-   "bytes": 909956,
+   "bytes": 909475,
    "offers": 1
   },
   {
    "site": "Amazon",
    "url": "https://www.amazon.com/s?k=samsung+galaxy+s25+unlocked",
-   "status": 200,
-   "bytes": 973260,
-   "offers": 2
+   "status": 503,
+   "bytes": 0,
+   "offers": 0
   }
  ],
  "priceHistory": [
