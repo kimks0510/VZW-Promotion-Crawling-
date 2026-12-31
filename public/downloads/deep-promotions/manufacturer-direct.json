@@ -241,7 +241,13 @@
     },
     {
      "model": "Galaxy S26+",
-     "products": [],
+     "products": [
+      {
+       "model": "Galaxy S26+ 256GB (Unlocked)",
+       "listPriceFrom": 1199.99,
+       "listPriceTo": null
+      }
+     ],
      "skuPrices": [
       {
        "model": "Galaxy S26+",
@@ -264,9 +270,9 @@
      "carrierLinkedExcerpts": [],
      "diagnostics": {
       "jsonLdProductNames": [
-       "Galaxy S26 256GB (Unlocked)"
+       "Galaxy S26+ 256GB (Unlocked)"
       ],
-      "matchedProducts": 0,
+      "matchedProducts": 1,
       "embeddedJsonBlocks": 1,
       "embeddedPrices": [],
       "scriptOfferBlocks": 3,
@@ -908,7 +914,7 @@
      "listPriceFrom": 249.99
     },
     {
-     "model": "moto g power 2025",
+     "model": "moto g 2026",
      "listPriceFrom": 299.99
     },
     {
@@ -916,12 +922,12 @@
      "listPriceFrom": 399.99
     },
     {
-     "model": "moto g stylus 2026",
-     "listPriceFrom": 499.99
-    },
-    {
      "model": "edge 2025",
      "listPriceFrom": 549.99
+    },
+    {
+     "model": "moto g stylus 2026",
+     "listPriceFrom": 599.99
     },
     {
      "model": "edge 2026",
@@ -932,16 +938,8 @@
      "listPriceFrom": 799.99
     },
     {
-     "model": "RAZRPLUS2025",
-     "listPriceFrom": 999.99
-    },
-    {
      "model": "razr+ 2026",
      "listPriceFrom": 1099.99
-    },
-    {
-     "model": "razr ultra 2026",
-     "listPriceFrom": 1499.99
     },
     {
      "model": "razr ultra 2025",
@@ -1975,6 +1973,15 @@
    "msrp": 999.99,
    "storage": "256GB",
    "price": 499.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "moto g stylus 2026",
+   "msrp": 599.99,
+   "storage": "256GB",
+   "price": 599.99,
    "first": "2026-12-31",
    "last": "2026-12-31"
   }

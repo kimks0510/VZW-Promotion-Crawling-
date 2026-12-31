@@ -1268,7 +1268,7 @@
     "carrier": "Telus",
     "model": "Galaxy Z Fold8 Ultra",
     "condition": "New",
-    "detailUrl": "/mobility/phones/samsung-galaxy-z-fold8-ultra?INTCMP=tcom_mob_phones_card_Galaxy-Z-Fold8-Ultra&sku=NSSFOLD8U256PU",
+    "detailUrl": "/mobility/phones/samsung-galaxy-z-fold8-ultra?INTCMP=tcom_mob_phones_card_Galaxy-Z-Fold8-Ultra&sku=NSSFOLD8U256BK",
     "retail": 3265.0,
     "returnProgram": {
      "name": "Bring-It-Back",
@@ -3781,14 +3781,14 @@
    "site": "Telus",
    "url": "https://www.telus.com/en/mobility/devices/category/phones",
    "status": 200,
-   "bytes": 586242,
+   "bytes": 584000,
    "hasNextData": true
   },
   {
    "site": "Rogers",
    "url": "https://www.rogers.com/api/catalogds/v1/local/devices/search?activityType=NAC",
    "status": 200,
-   "bytes": 122154,
+   "bytes": 122078,
    "apiDevices": 76,
    "headlineOnly": true
   },
@@ -3796,7 +3796,7 @@
    "site": "AppleCA",
    "url": "https://www.apple.com/ca/shop/trade-in",
    "status": 200,
-   "bytes": 350685
+   "bytes": 350872
   }
  ],
  "manufacturers": {
