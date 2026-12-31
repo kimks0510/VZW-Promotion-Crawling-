@@ -1494,7 +1494,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
               style={{ height: row.lanes * LANE_H + 7 }}>
               <div className="cal-left cal-rowlabel" data-offer={row.offers[0].id} onClick={() => openDetail(row.offers[0])}>
                 {!compact && <span className={`cal-act act-${row.carrier.replace(/[^a-z]/gi, "")}`} style={{ width: colW.act }}>{row.carrier}</span>}
-                <span className={`cal-vendor vendor-${row.brand}`} style={{ width: colW.vendor }}><b>{{ Google: "GG", Motorola: "Moto" }[row.brand] || vendorLabel(row.brand)}</b></span>
+                <span className={`cal-vendor vendor-${row.brand}`} style={{ width: colW.vendor }}><b>{{ Google: "GG", Motorola: "MT" }[row.brand] || vendorLabel(row.brand)}</b></span>
                 <span className={`cal-seg seg-${row.brand}`} style={{ width: colW.seg }}>{row.seg.label}</span>
                 <span className="cal-model" style={{ width: colW.model }}><b>{displayModel(row.model)}</b>{row.retail != null && <small>{((s) => s && s.price < s.msrp ? <><s>{money(s.msrp, 0)}</s> <b className="cal-cut">{money(s.price, 0)}</b></> : money(row.retail, 0, row.offers[0]?.currency || "USD"))(row.offers.find((o) => o.store && o.status === "ongoing")?.store)}</small>}</span>
                 {!compact && <span style={{ width: colW.cat }}>{row.categoryLabel || categoryLabel(row.category)}</span>}
