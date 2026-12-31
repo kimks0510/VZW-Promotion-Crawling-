@@ -90,6 +90,10 @@ class KeepMonthlyTest(unittest.TestCase):
         self.assertIsNone(cc.parse_telus_buyout(
             "<p>Save up to $1,465 upfront with Bring-It-Back</p>")[0])
 
+    def test_telus_detail_reads_escaped_script_json(self):
+        page = r'<script>self.f.push("{\"bringItBackAmount\":600,\"bibMonthly\":75}")</script>'
+        self.assertEqual(cc.parse_telus_buyout(page)[0], 600)
+
     def test_telus_detail_stops_when_robots_unreadable(self):
         card = {"model": "Galaxy S26", "condition": "New", "detailUrl": "/x",
                 "upfrontSavings": 900,

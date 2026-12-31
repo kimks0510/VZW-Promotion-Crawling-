@@ -520,8 +520,15 @@ def parse_telus_buyout(page_html):
             leaves = _flatten_numbers(json.loads(m.group(1)))
         except Exception:
             leaves = {}
+    # Product pages (2026-12-31) carry no __NEXT_DATA__ prices: the numbers sit
+    # in escaped JSON inside other scripts.
+    raw = page_html.replace('\\"', '"')
+    for key, value in re.findall(
+            r'"(\w*(?:bring|bib|buyout|deferred|balloon|residual)\w*)"\s*:\s*'
+            r'"?\$?([0-9][0-9,]*(?:\.[0-9]+)?)\b', raw, re.I):
+        leaves[f"{key}"] = float(value.replace(",", ""))
     named = {k[-120:]: v for k, v in leaves.items()
-             if re.search(r"bring|bib|buyout|deferred|balloon", k, re.I)}
+             if re.search(r"bring|bib|buyout|deferred|balloon|residual", k, re.I)}
     text = _text(page_html)
     snippets = [text[max(0, x.start() - 80):x.end() + 160]
                 for x in list(re.finditer(r"Bring-It-Back", text))[:6]]
@@ -535,6 +542,11 @@ def parse_telus_buyout(page_html):
         amounts = {float(stated.group(1).replace(",", ""))}
     return (amounts.pop() if len(amounts) == 1 else None), {
         "bytes": len(page_html), "leaves": dict(list(named.items())[:25]),
+        "priceText": [text[max(0, x.start() - 60):x.end() + 40]
+                      for x in list(re.finditer(r"\$\s?[0-9]", text))[:15]],
+        "rawKeys": [raw[max(0, x.start() - 100):x.end() + 200] for x in list(
+            re.finditer(r"bringItBack|bring-it-back|\bbib|easyPayment|installment",
+                        raw, re.I))[:12]],
         "snippets": snippets}
 
 
