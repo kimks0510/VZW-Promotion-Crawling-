@@ -749,7 +749,10 @@ function TradeTable({ offer: o }) {
           <td>{g.devicesText ? <>{devices} <i>상태 무관</i><small>또는 {value}</small></> : value || devices}</td>
           {plans.map((p, i) => <td key={p.label}>{cell(g, i)}</td>)}
         </tr>;
-      })}</tbody>
+      })}
+      {rows.length === 1 && o.record.carrier === "Verizon" && (o.record.lineActions || []).join() === "UPG"
+        && <tr><td>그보다 오래된 폰</td>{plans.map((p) => <td key={p.label}>미확인</td>)}</tr>}
+      </tbody>
     </table>
   </div>;
 }

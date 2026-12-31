@@ -1586,17 +1586,15 @@ def _enrich_model(group, session, vp, stats, device_map_cache) -> None:
                                 "older-gen UPG amount from complementary "
                                 "373-device-class UPG T/I entity")
                         else:
-                            # No older entity/device publicly: classify
-                            # ineligible (미적용), Medium confidence --
-                            # absence of evidence, stated as such.
+                            # Only newer phones are in the public map. That
+                            # is not proof older ones earn nothing: leave the
+                            # amount unknown instead of calling it ineligible.
                             rec["eligibilityNotes"].append(
-                                "UPG trade-in: only newer-generation "
-                                "devices eligible in public device map and "
-                                "no complementary older entity; older-gen "
-                                "classified ineligible (Medium confidence)")
+                                "UPG trade-in: public device map lists only "
+                                "newer-generation devices; older-generation "
+                                "amount not published")
                             rec["unknownFields"].append(
-                                "tradeIn.generationTiers.olderUpg"
-                                "(ineligible-no-older-entity)")
+                                "tradeIn.generationTiers.olderUpg(not-published)")
         if (promo_type == "BIC" and rec["lineActions"] == ["UPG"]
                 and canonical):
             # One rotation call yields the sibling one tier below this
