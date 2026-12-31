@@ -34,7 +34,9 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
+import urllib.robotparser
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -93,6 +95,31 @@ def _text(fragment):
     return re.sub(r"\s+", " ", html_lib.unescape(stripped)).strip()
 
 
+_USED_RE = re.compile(r"pre-?owned|occasion|certified|refurb|used|cpo", re.I)
+
+
+def add_keep_program(cards):
+    """Monthly to keep the phone (EIP) for every return-program (RV) card.
+
+    RV finances the price less the residual; keeping the phone finances the
+    residual too: EIP = RV monthly + residual / term. Rogers' own breakdown is
+    (full price - Save & Return - credit) / 24. Checked 2026-12-30: Bell and
+    Rogers both give 112.50 for Z Fold8 Ultra. Marked derived, never presented
+    as a quoted price; no residual means no figure."""
+    for card in cards:
+        rp = card.get("returnProgram") or {}
+        if (card.get("keepMonthly") is not None or rp.get("monthly") is None
+                or rp.get("buyout") is None):
+            continue
+        term = rp.get("termMonths") or 24
+        monthly = round(rp["monthly"] + rp["buyout"] / term, 2)
+        if card.get("retail") and monthly > card["retail"] / term + 0.05:
+            continue  # would cost more than the full price: inputs disagree
+        card["keepProgram"] = {"name": "EIP", "monthly": monthly,
+                               "termMonths": term, "derived": True}
+    return cards
+
+
 def parse_bell_cards(page_html):
     """Bell SSR device cards: model, Flex monthly, term, buyout, plan floor.
 
@@ -108,6 +135,11 @@ def parse_bell_cards(page_html):
     for i, title in enumerate(titles):
         end = titles[i + 1].start() if i + 1 < len(titles) else len(page_html)
         text = _text(page_html[title.start():end])
+        # The product link precedes the title and is the only place Bell says
+        # a phone is pre-owned.
+        links = re.findall(r'href="(/Accessibility_services/Products/[^"?]+)',
+                           page_html[max(0, title.start() - 6000):title.start()])
+        used = bool(links and _USED_RE.search(links[-1]))
         monthly = re.search(
             r"\$\s*([0-9]+(?:\s*\.[0-9]{2})?)\s+(\d{2})\s+monthly payments",
             text)
@@ -127,6 +159,7 @@ def parse_bell_cards(page_html):
         cards.append({
             "country": "CA", "currency": "CAD", "carrier": "Bell",
             "model": re.sub(r"\s+", " ", title.group(1)).strip(),
+            "condition": "Preowned" if used else "New",
             "retail": (float(full.group(1).replace(",", "").replace(" ", ""))
                        if full else None),
             "saveOverTerm": (float(save.group(1).replace(",", "")
@@ -151,8 +184,8 @@ def parse_bell_cards(page_html):
     # Dedupe by model, keep first.
     seen, out = set(), []
     for card in cards:
-        if card["model"] not in seen:
-            seen.add(card["model"])
+        if (card["model"], card["condition"]) not in seen:
+            seen.add((card["model"], card["condition"]))
             out.append(card)
     return out
 
@@ -397,6 +430,10 @@ def _telus_product_cards(payload, diagnostics):
                 break
         if not model:
             continue
+        condition = str(product.get("condition") or "")
+        seen_conditions = diagnostics.setdefault("conditions", [])
+        if condition not in seen_conditions:
+            seen_conditions.append(condition)
         variants = product.get("variants") or [product]
         best = None
         for variant in variants:
@@ -416,6 +453,7 @@ def _telus_product_cards(payload, diagnostics):
             if not (fields.get("retail") or fields.get("returnMonthly")
                     or fields.get("keepMonthly")):
                 continue
+            fields["url"] = variant.get("redirectionUrl")
             headline = lambda f: (f.get("returnMonthly")
                                   or f.get("keepMonthly") or 999)
             if best is None or headline(fields) < headline(best):
@@ -438,6 +476,8 @@ def _telus_product_cards(payload, diagnostics):
         cards.append({
             "country": "CA", "currency": "CAD", "carrier": "Telus",
             "model": model,
+            "condition": "Preowned" if _USED_RE.search(condition) else "New",
+            "detailUrl": best.get("url"),
             "retail": retail,
             "returnProgram": {
                 "name": "Bring-It-Back",
@@ -456,12 +496,80 @@ def _telus_product_cards(payload, diagnostics):
     # Dedupe by model, keep lowest return monthly.
     by_model = {}
     for card in cards:
-        cur = by_model.get(card["model"])
+        key = (card["model"], card["condition"])
+        cur = by_model.get(key)
         headline = lambda c: (c["returnProgram"]["monthly"]
                               or c.get("keepMonthly") or 999)
         if cur is None or headline(card) < headline(cur):
-            by_model[card["model"]] = card
+            by_model[key] = card
     return list(by_model.values())
+
+
+def parse_telus_buyout(page_html):
+    """Bring-It-Back amount stated on a Telus product page, plus a sample.
+
+    Only an explicit "return it or pay $X" amount or a leaf named after the
+    Bring-It-Back amount counts; the listing's savings figure mixes it with
+    the promo credit and is never used. The sample shows what the page says
+    when nothing matched."""
+    m = re.search(r'<script[^>]+id="__NEXT_DATA__"[^>]*>(.*?)</script>',
+                  page_html, re.S | re.I)
+    leaves = {}
+    if m:
+        try:
+            leaves = _flatten_numbers(json.loads(m.group(1)))
+        except Exception:
+            leaves = {}
+    named = {k[-120:]: v for k, v in leaves.items()
+             if re.search(r"bring|bib|buyout|deferred|balloon", k, re.I)}
+    text = _text(page_html)
+    snippets = [text[max(0, x.start() - 80):x.end() + 160]
+                for x in list(re.finditer(r"Bring-It-Back", text))[:6]]
+    amounts = {v for k, v in named.items()
+               if re.search(r"(amount|value|buyout|balloon)$", k, re.I)
+               and not re.search(r"month|discount|sav", k, re.I) and 100 < v <= 2500}
+    stated = re.search(
+        r"(?:return[^.$]{0,120}\bor pay|Bring-It-Back amount(?: of)?:?)\s*\$"
+        r"([0-9,]+(?:\.[0-9]{2})?)", text, re.I)
+    if stated:
+        amounts = {float(stated.group(1).replace(",", ""))}
+    return (amounts.pop() if len(amounts) == 1 else None), {
+        "bytes": len(page_html), "leaves": dict(list(named.items())[:25]),
+        "snippets": snippets}
+
+
+def add_telus_buyouts(cards, diagnostics, fetcher, sleep, limit=16):
+    """Read the product page of each new phone sold with Bring-It-Back."""
+    todo = [c for c in cards if c["condition"] == "New" and c.get("detailUrl")
+            and c["returnProgram"]["monthly"] is not None
+            and c["returnProgram"]["buyout"] is None][:limit]
+    if not todo:
+        return
+    status, rules = fetcher("https://www.telus.com/robots.txt")
+    robots = urllib.robotparser.RobotFileParser()
+    robots.parse(rules.splitlines())
+    diagnostics["robotsStatus"] = status
+    if status != 200:
+        return
+    diagnostics["detail"] = {}
+    for card in todo:
+        url = urllib.parse.urljoin("https://www.telus.com/", card["detailUrl"])
+        if (urllib.parse.urlparse(url).hostname != "www.telus.com"
+                or not robots.can_fetch(UA, url)):
+            diagnostics["detail"][card["model"]] = {"url": url, "skipped": True}
+            continue
+        sleep(SPACING_SECONDS)
+        status, body = fetcher(url)
+        if status in (401, 403, 429):  # refused: stop, do not retry
+            diagnostics["detail"][card["model"]] = {"url": url, "status": status}
+            break
+        buyout, sample = parse_telus_buyout(body)
+        # The savings figure contains the residual, so it is the ceiling.
+        if buyout is not None and buyout <= (card.get("upfrontSavings") or 0) + 1:
+            card["returnProgram"]["buyout"] = buyout
+        diagnostics["detail"][card["model"]] = {
+            "url": url, "status": status, "buyout": buyout,
+            **(sample if len(diagnostics["detail"]) < 2 else {})}
 
 
 def parse_telus_next_data(page_html):
@@ -636,6 +744,8 @@ def parse_rogers_api(body):
             "province": "ON",
             "model": dev["deviceName"],
             "memory": dev.get("memory"),
+            "condition": ("Preowned" if _USED_RE.search(
+                str(dev.get("deviceCondition") or "")) else "New"),
             "manufacturer": dev.get("manufacturer"),
             "retail": pricing.get("regularAmount"),
             # rvAmount present = Save & Return headline. Without it
@@ -718,6 +828,11 @@ def collect_canada(date, fetcher=fetch, sleep=time.sleep):
         if status == 200 and body:
             telus_cards, telus_diag = parse_telus_next_data(body)
             if telus_cards:
+                try:
+                    add_telus_buyouts(telus_cards, telus_diag, fetcher, sleep)
+                except Exception as exc:
+                    telus_diag["detailError"] = str(exc)[:200]
+                add_keep_program(telus_cards)
                 break
     try:
         status, rogers_body = fetcher(ROGERS_API_URL,
@@ -728,6 +843,7 @@ def collect_canada(date, fetcher=fetch, sleep=time.sleep):
     sleep(SPACING_SECONDS)
     rogers_cards, rogers_diag = (parse_rogers_api(rogers_body)
                                  if status == 200 else ([], {}))
+    add_keep_program(rogers_cards)
     if not rogers_cards:
         # Shell fallback keeps diagnostics honest if the API moves.
         s2, shell = fetcher(ROGERS_URL)
@@ -746,7 +862,8 @@ def collect_canada(date, fetcher=fetch, sleep=time.sleep):
     status, bell_html = fetcher(BELL_URL)
     print(f"Canada Bell: HTTP {status} bytes {len(bell_html)}")
     sleep(SPACING_SECONDS)
-    bell_cards = parse_bell_cards(bell_html) if status == 200 else []
+    bell_cards = (add_keep_program(parse_bell_cards(bell_html))
+                  if status == 200 else [])
     try:
         samsung_ca = collect_samsung_ca(date, fetcher, sleep)
     except Exception as exc:

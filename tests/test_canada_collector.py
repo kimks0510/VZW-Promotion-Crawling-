@@ -1,4 +1,5 @@
 import sys
+import json
 import unittest
 from pathlib import Path
 
@@ -59,6 +60,44 @@ class CanadaCollectorTest(unittest.TestCase):
         dataset = cc.update_dataset(previous, fresh, "2026-12-30")
         self.assertTrue(dataset["bell"]["stale"])
         self.assertEqual(len(dataset["bell"]["cards"]), 1)
+
+
+class KeepMonthlyTest(unittest.TestCase):
+    def test_keep_monthly_adds_residual_over_term(self):
+        card = {"retail": 3264.24, "returnProgram": {
+            "monthly": 65.0, "termMonths": 24, "buyout": 1140.0}}
+        cc.add_keep_program([card])
+        self.assertEqual(card["keepProgram"]["monthly"], 112.5)
+        self.assertTrue(card["keepProgram"]["derived"])
+
+    def test_no_residual_or_impossible_total_gives_no_figure(self):
+        cards = [{"retail": 2480, "returnProgram": {"monthly": 24, "buyout": None}},
+                 {"retail": 500, "returnProgram": {"monthly": 24, "buyout": 900}}]
+        for card in cc.add_keep_program(cards):
+            self.assertNotIn("keepProgram", card)
+
+    def test_rogers_preowned_is_not_sold_as_new(self):
+        body = json.dumps({"devices": [
+            {"deviceName": "Samsung Galaxy S26", "deviceCondition": c,
+             "pricing": {"regularAmount": 1435.68, "monthlyInstallmentAmount": 53.33}}
+            for c in ("New", "Preowned")]})
+        cards, _ = cc.parse_rogers_api(body)
+        self.assertEqual([c["condition"] for c in cards], ["New", "Preowned"])
+
+    def test_telus_detail_amount_must_be_explicit(self):
+        self.assertEqual(cc.parse_telus_buyout(
+            "<p>Return your device or pay $600.00 at the end</p>")[0], 600)
+        self.assertIsNone(cc.parse_telus_buyout(
+            "<p>Save up to $1,465 upfront with Bring-It-Back</p>")[0])
+
+    def test_telus_detail_stops_when_robots_unreadable(self):
+        card = {"model": "Galaxy S26", "condition": "New", "detailUrl": "/x",
+                "upfrontSavings": 900,
+                "returnProgram": {"monthly": 1, "buyout": None}}
+        calls = []
+        cc.add_telus_buyouts([card], {}, lambda u: calls.append(u) or (403, ""),
+                             lambda _s: None)
+        self.assertEqual(len(calls), 1)
 
 
 if __name__ == "__main__":
