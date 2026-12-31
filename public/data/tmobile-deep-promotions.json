@@ -630,8 +630,9 @@
      "planNames": [
       "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 300,
+     "monthly": 47.22,
+     "picks": 2
     },
     {
      "tier": 3,
@@ -660,7 +661,7 @@
       ],
       "amountsByPlanTier": [
        1200.0,
-       null,
+       300,
        300
       ],
       "amountUnit": "credit_total"
@@ -715,8 +716,7 @@
    "evidence": null,
    "unknownFields": [
     "crm",
-    "followUp",
-    "planTiers.mid(ineligible-below-threshold)"
+    "followUp"
    ],
    "legacy": {
     "offerId": "03b8648cecdfbd6c",
@@ -752,7 +752,7 @@
     ],
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
+     "mid": "filled",
      "low": "filled"
     },
     "lineChargeUpTo": true,
@@ -788,6 +788,13 @@
      "planIds": []
     },
     {
+     "name": "T-Mix More",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
+    },
+    {
      "name": "T-Mix Standard",
      "tier": "Low",
      "status": "current",
@@ -817,13 +824,18 @@
      "label": "Mid",
      "planName": "T-Mix More",
      "planMonthly": 75,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 47.22,
+     "creditTotal": 300,
+     "monthlyCredit": 8.33,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 122.22,
+     "totalCostTerm": 4399.92,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 0,
+      "netDeltaTerm": 720
+     }
     },
     {
      "label": "Low",
@@ -1066,8 +1078,9 @@
      "planNames": [
       "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 300,
+     "monthly": 25.0,
+     "picks": 2
     },
     {
      "tier": 3,
@@ -1096,7 +1109,7 @@
       ],
       "amountsByPlanTier": [
        1199.99,
-       null,
+       300,
        300
       ],
       "amountUnit": "credit_total"
@@ -1151,8 +1164,7 @@
    "evidence": null,
    "unknownFields": [
     "crm",
-    "followUp",
-    "planTiers.mid(ineligible-below-threshold)"
+    "followUp"
    ],
    "legacy": {
     "offerId": "f72f3cf1f6c7202e",
@@ -1188,7 +1200,7 @@
     ],
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
+     "mid": "filled",
      "low": "filled"
     },
     "lineChargeUpTo": true,
@@ -1224,6 +1236,13 @@
      "planIds": []
     },
     {
+     "name": "T-Mix More",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
+    },
+    {
      "name": "T-Mix Standard",
      "tier": "Low",
      "status": "current",
@@ -1253,13 +1272,18 @@
      "label": "Mid",
      "planName": "T-Mix More",
      "planMonthly": 75,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 25.0,
+     "creditTotal": 300,
+     "monthlyCredit": 8.33,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 100.0,
+     "totalCostTerm": 3600.0,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 0,
+      "netDeltaTerm": 720
+     }
     },
     {
      "label": "Low",
@@ -1307,8 +1331,9 @@
      "planNames": [
       "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 300,
+     "monthly": 22.22,
+     "picks": 2
     },
     {
      "tier": 3,
@@ -1337,7 +1362,7 @@
       ],
       "amountsByPlanTier": [
        1099.99,
-       null,
+       300,
        300
       ],
       "amountUnit": "credit_total"
@@ -1392,8 +1417,7 @@
    "evidence": null,
    "unknownFields": [
     "crm",
-    "followUp",
-    "planTiers.mid(ineligible-below-threshold)"
+    "followUp"
    ],
    "legacy": {
     "offerId": "f78580f555b4ab11",
@@ -1429,7 +1453,7 @@
     ],
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
+     "mid": "filled",
      "low": "filled"
     },
     "lineChargeUpTo": true,
@@ -1465,6 +1489,13 @@
      "planIds": []
     },
     {
+     "name": "T-Mix More",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
+    },
+    {
      "name": "T-Mix Standard",
      "tier": "Low",
      "status": "current",
@@ -1494,13 +1525,18 @@
      "label": "Mid",
      "planName": "T-Mix More",
      "planMonthly": 75,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 22.22,
+     "creditTotal": 300,
+     "monthlyCredit": 8.33,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 97.22,
+     "totalCostTerm": 3499.92,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 0,
+      "netDeltaTerm": 720
+     }
     },
     {
      "label": "Low",
@@ -1994,8 +2030,9 @@
      "planNames": [
       "T-Mix More"
      ],
-     "credit": null,
-     "monthly": null
+     "credit": 300,
+     "monthly": 25.0,
+     "picks": 2
     },
     {
      "tier": 3,
@@ -2024,7 +2061,7 @@
       ],
       "amountsByPlanTier": [
        1199.99,
-       null,
+       300,
        300
       ],
       "amountUnit": "credit_total"
@@ -2079,8 +2116,7 @@
    "evidence": null,
    "unknownFields": [
     "crm",
-    "followUp",
-    "planTiers.mid(ineligible-below-threshold)"
+    "followUp"
    ],
    "legacy": {
     "offerId": "9f252a710c501c53",
@@ -2116,7 +2152,7 @@
     ],
     "tierStatus": {
      "high": "filled",
-     "mid": "ineligible",
+     "mid": "filled",
      "low": "filled"
     },
     "lineChargeUpTo": true,
@@ -2152,6 +2188,13 @@
      "planIds": []
     },
     {
+     "name": "T-Mix More",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
+    },
+    {
      "name": "T-Mix Standard",
      "tier": "Low",
      "status": "current",
@@ -2181,13 +2224,18 @@
      "label": "Mid",
      "planName": "T-Mix More",
      "planMonthly": 75,
-     "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "deviceMonthly": 25.0,
+     "creditTotal": 300,
+     "monthlyCredit": 8.33,
      "termMonths": 36,
-     "totalMonthly": null,
-     "totalCostTerm": null,
-     "vsLow": null
+     "totalMonthly": 100.0,
+     "totalCostTerm": 3600.0,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 0,
+      "netDeltaTerm": 720
+     }
     },
     {
      "label": "Low",

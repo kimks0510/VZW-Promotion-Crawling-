@@ -3781,7 +3781,7 @@
    "site": "Telus",
    "url": "https://www.telus.com/en/mobility/devices/category/phones",
    "status": 200,
-   "bytes": 586241,
+   "bytes": 586243,
    "hasNextData": true
   },
   {
@@ -3983,7 +3983,7 @@
       "matchedProducts": 11,
       "embeddedJsonBlocks": 0,
       "embeddedPrices": [],
-      "scriptOfferBlocks": 4,
+      "scriptOfferBlocks": 5,
       "scriptTradeInCredits": [
        250,
        1153

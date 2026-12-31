@@ -85001,8 +85001,7 @@
     "promoType=BIC",
     "campaignIds=['123790']",
     "sedOfferId=494156",
-    "isPortInRestricted=False",
-    "UPG Mid via getSeoDetails EUP preselect rotation sibling"
+    "isPortInRestricted=False"
    ],
    "source": {
     "type": "public_grid",

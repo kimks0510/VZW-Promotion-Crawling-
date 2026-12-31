@@ -5,13 +5,13 @@
   "ladders": 102,
   "laddersFailed": 0,
   "generationTierRecords": 71,
-  "upgMidFilled": 24,
+  "upgMidFilled": 23,
   "upgRotationFilled": {
-   "mid": 24,
+   "mid": 23,
    "low": 3
   },
   "failures": 0,
-  "upgPlanFilled": 85
+  "upgPlanFilled": 86
  },
  "verizon": {
   "ok": true,
@@ -137,7 +137,7 @@
   ]
  },
  "tmobilePlanAmounts": {
-  "filled": 37,
+  "filled": 41,
   "needsReading": []
  },
  "tmobile": {
@@ -169,8 +169,7 @@
      "not_applicable": 11
     },
     "mid": {
-     "filled": 26,
-     "ineligible": 4,
+     "filled": 30,
      "not_applicable": 11
     },
     "low": {
@@ -180,7 +179,7 @@
    },
    "planTierCreditFilled": {
     "high": 30,
-    "mid": 26,
+    "mid": 30,
     "low": 30
    },
    "generationTiersFilled": 16,

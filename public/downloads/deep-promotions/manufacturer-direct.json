@@ -327,7 +327,13 @@
     },
     {
      "model": "Galaxy S26 FE",
-     "products": [],
+     "products": [
+      {
+       "model": "Galaxy S26 FE 128GB (Unlocked)",
+       "listPriceFrom": 699.99,
+       "listPriceTo": null
+      }
+     ],
      "skuPrices": [
       {
        "model": "Galaxy S26 FE",
@@ -350,9 +356,9 @@
      "carrierLinkedExcerpts": [],
      "diagnostics": {
       "jsonLdProductNames": [
-       "Galaxy S26 256GB (Unlocked)"
+       "Galaxy S26 FE 128GB (Unlocked)"
       ],
-      "matchedProducts": 0,
+      "matchedProducts": 1,
       "embeddedJsonBlocks": 1,
       "embeddedPrices": [],
       "scriptOfferBlocks": 3,
@@ -799,6 +805,11 @@
      "route": "tradeIn",
      "url": "https://www.samsung.com/us/trade-in/",
      "status": 200
+    },
+    {
+     "route": "partnerValues",
+     "url": "https://us-samsung-tradein.likewize.com/popular-devices.json",
+     "status": 200
     }
    ],
    "source": {
@@ -903,7 +914,7 @@
      "listPriceFrom": 249.99
     },
     {
-     "model": "moto g 2026",
+     "model": "moto g power 2025",
      "listPriceFrom": 299.99
     },
     {
@@ -927,6 +938,10 @@
      "listPriceFrom": 799.99
     },
     {
+     "model": "RAZRPLUS2025",
+     "listPriceFrom": 999.99
+    },
+    {
      "model": "razr+ 2026",
      "listPriceFrom": 1099.99
     },
@@ -937,10 +952,6 @@
     {
      "model": "razr ultra 2025",
      "listPriceFrom": 1499.99
-    },
-    {
-     "model": "signature 27",
-     "listPriceFrom": 1599.99
     },
     {
      "model": "razr fold",
@@ -1918,6 +1929,60 @@
    "price": 1599.99,
    "first": "2026-12-31",
    "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "moto g 2025",
+   "msrp": 199.99,
+   "storage": "",
+   "price": 199.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "moto g play 2026",
+   "msrp": 249.99,
+   "storage": "64GB",
+   "price": 249.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "moto g power 2025",
+   "msrp": 299.99,
+   "storage": "",
+   "price": 199.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "edge 2026",
+   "msrp": 599.99,
+   "storage": "",
+   "price": 499.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "razr fold",
+   "msrp": 1899.99,
+   "storage": "",
+   "price": 1699.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "RAZRPLUS2025",
+   "msrp": 999.99,
+   "storage": "256GB",
+   "price": 499.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
   }
  ],
  "tradeInValueHistory": [
@@ -2534,6 +2599,102 @@
    "device": "iPhone 8 Plus",
    "condition": "good",
    "value": 35,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S25",
+   "condition": "good",
+   "value": 308.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S25 Ultra",
+   "condition": "good",
+   "value": 546.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S24",
+   "condition": "good",
+   "value": 213.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S24 Ultra",
+   "condition": "good",
+   "value": 406.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S23",
+   "condition": "good",
+   "value": 166.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S23 Ultra",
+   "condition": "good",
+   "value": 278.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S25+",
+   "condition": "good",
+   "value": 380.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S24+",
+   "condition": "good",
+   "value": 257.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S23+",
+   "condition": "good",
+   "value": 176.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S22 Ultra",
+   "condition": "good",
+   "value": 176.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy Z Fold6",
+   "condition": "good",
+   "value": 454.0,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy Z Flip6",
+   "condition": "good",
+   "value": 215.0,
    "first": "2026-12-31",
    "last": "2026-12-31"
   }
