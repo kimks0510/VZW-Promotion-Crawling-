@@ -2,7 +2,7 @@
 
 □ T/I (Trade-in)
 - AAL Port·AAL Non-Port·NEW Port·NEW Non-Port, $1,200/1,020/840, 36개월, 12/19~진행중
-- UPG, $1,200/미확인/미확인, 36개월, 12/19~진행중
+- UPG, $1,200/840/300, 36개월, 12/19~진행중
 - Apple 스토어 구매: UPG, $1,020/840/300, 36개월, 12/31~진행중
 - Apple 스토어 구매: AAL Port·AAL Non-Port·NEW Port·NEW Non-Port, $1,200/1,200/1,200, 36개월, 12/31~진행중
 

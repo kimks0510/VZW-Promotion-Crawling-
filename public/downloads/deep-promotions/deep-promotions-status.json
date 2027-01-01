@@ -1,7 +1,7 @@
 {
  "generatedDate": "2027-01-01",
  "verizonEnrichment": {
-  "modelsEnriched": 112,
+  "modelsEnriched": 111,
   "ladders": 1,
   "laddersFailed": 101,
   "generationTierRecords": 0,
@@ -14,8 +14,8 @@
   "upgPlanFilled": 0,
   "carried": 116,
   "productPages": {
-   "read": 17,
-   "filled": 16,
+   "read": 18,
+   "filled": 17,
    "refused": null
   },
   "refused": [
@@ -29,17 +29,17 @@
   "httpStatus": 200,
   "date": "2027-01-01",
   "byModel": {
-   "records": 684,
+   "records": 679,
    "byCategory": {
     "EIP": 113,
-    "ETC": 495,
+    "ETC": 490,
     "T/I": 76
    },
    "byBrand": {
     "Apple": 172,
     "Motorola": 79,
     "Samsung": 289,
-    "Google": 111,
+    "Google": 106,
     "Orbic": 8,
     "Kyocera": 16,
     "Verizon": 9
@@ -63,36 +63,34 @@
    }
   },
   "coverageByModel": {
-   "records": 684,
+   "records": 679,
    "planTierDenominator": {
-    "high": 665,
-    "mid": 665,
-    "low": 665
+    "high": 660,
+    "mid": 660,
+    "low": 660
    },
    "planTierStatus": {
     "high": {
-     "filled": 665,
+     "filled": 660,
      "not_applicable": 19
     },
     "mid": {
-     "filled": 656,
-     "ineligible": 9,
+     "filled": 660,
      "not_applicable": 19
     },
     "low": {
-     "filled": 656,
-     "ineligible": 9,
+     "filled": 660,
      "not_applicable": 19
     }
    },
    "planTierCreditFilled": {
-    "high": 665,
-    "mid": 656,
-    "low": 656
+    "high": 660,
+    "mid": 660,
+    "low": 660
    },
    "generationTiersFilled": 76,
-   "lineActionKnown": 679,
-   "portSplitKnown": 603,
+   "lineActionKnown": 674,
+   "portSplitKnown": 598,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 1,
@@ -112,20 +110,18 @@
      "not_applicable": 18
     },
     "mid": {
-     "filled": 95,
-     "not_applicable": 18,
-     "ineligible": 3
+     "filled": 98,
+     "not_applicable": 18
     },
     "low": {
-     "filled": 95,
-     "not_applicable": 18,
-     "ineligible": 3
+     "filled": 98,
+     "not_applicable": 18
     }
    },
    "planTierCreditFilled": {
     "high": 96,
-    "mid": 94,
-    "low": 94
+    "mid": 97,
+    "low": 97
    },
    "generationTiersFilled": 46,
    "lineActionKnown": 111,
@@ -136,7 +132,7 @@
    "unmappedPlanIds": 0,
    "matchedPlansEmpty": 6
   },
-  "productsSkipped": 17,
+  "productsSkipped": 18,
   "reports": [
    "public/reports/deep/verizon-galaxy-s26-ultra.md",
    "public/reports/deep/verizon-galaxy-s26-plus.md",
@@ -213,7 +209,9 @@
   "ok": true,
   "date": "2027-01-01",
   "stale": false,
-  "missingToday": [],
+  "missingToday": [
+   "Galaxy S25 Edge"
+  ],
   "records": 42,
   "byCategory": {
    "T/I": 13,

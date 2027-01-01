@@ -3796,7 +3796,7 @@
    "site": "AppleCA",
    "url": "https://www.apple.com/ca/shop/trade-in",
    "status": 200,
-   "bytes": 350687
+   "bytes": 350762
   }
  ],
  "manufacturers": {
@@ -3983,7 +3983,7 @@
       "matchedProducts": 11,
       "embeddedJsonBlocks": 0,
       "embeddedPrices": [],
-      "scriptOfferBlocks": 4,
+      "scriptOfferBlocks": 5,
       "scriptTradeInCredits": [
        250,
        1153
