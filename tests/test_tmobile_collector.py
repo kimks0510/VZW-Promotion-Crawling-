@@ -1,9 +1,25 @@
 import unittest
 
-from vzw_promo_tracker.tmobile_collector import parse_offer_detail, qualifying_tiers
+from vzw_promo_tracker.tmobile_collector import (
+    parse_offer_detail, parse_official_offer, qualifying_tiers)
 
 
 class TmobileCollectorTests(unittest.TestCase):
+    def test_official_offer_code_dates_and_examples(self):
+        offer = parse_official_offer(
+            "T-Mix Apple iPhone with Trade (ID261190) Promo Code: S118Start Date: November 13, 2026 "
+            "service ($95+/mo. plan w/AutoPay) trade-in (e.g., Save $1,200: iPhone 16; Save $930: iPhone 14; "
+            "$500: iPhone 1) required.")
+        self.assertEqual((offer["id"], offer["code"], offer["startDate"], offer["endDate"], offer["planFloor"]),
+                         ("261190", "S118", "2026-11-13", None, 95))
+        self.assertEqual([(e["credit"], e["device"]) for e in offer["tradeExamples"]],
+                         [(1200.0, "iPhone 16"), (930.0, "iPhone 14"), (500.0, "iPhone 1")])
+        from vzw_promo_tracker.deep_promotions import official_tmobile_offers
+        promo = {"brand": "Apple", "plan": "$95+/mo. plan w/AutoPay"}
+        anchors = [{"credit": c} for c in (1200.0, 930.0, 500.0)]
+        self.assertEqual([o["code"] for o in official_tmobile_offers(promo, anchors, [offer])], ["S118"])
+        self.assertEqual(official_tmobile_offers(promo, anchors[:2], [offer]), [])
+
     def test_qualifying_tiers_named_explicitly(self):
         text = (
             "Other qualifying plans: The following plans also qualify: "

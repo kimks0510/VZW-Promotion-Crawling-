@@ -44,7 +44,8 @@ from urllib.request import Request, urlopen
 
 from .att_terms import (
     SIBLING_RETAIL_REFERENCE, is_page_text, model_key, parse_att_tier_offers,
-    parse_att_trade_steps, tier_credits_for_model, trade_step_rows)
+    parse_att_device_lists, parse_att_trade_steps, tier_credits_for_model,
+    trade_step_rows)
 from .plan_catalog import (
     VERIZON_PLAN_ID_TIER as _CATALOG_TIER, tmobile_plans_in_text,
     verizon_plan_entry)
@@ -485,7 +486,7 @@ def _legacy_line_actions(promo: dict, carrier: str = "") -> tuple[list[str], lis
 _THRESHOLD_RE = re.compile(r"\$(\d+)\+/mo\.? plan", re.I)
 _PICKS_RE = re.compile(r"requires? (\d+) picks", re.I)
 _ANCHOR_RE = re.compile(
-    r"(?:Save:?\s*|/\s*)\$([\d,]+(?:\.\d{2})?):\s*"
+    r"(?:Save:?\s*|[/;]\s*)\$([\d,]+(?:\.\d{2})?):\s*"
     r"([A-Za-z0-9][A-Za-z0-9 +]*?)(?=\s*/|\)|;|$)", re.I)
 
 
@@ -774,6 +775,20 @@ def _att_repair_and_expand(promos: list[dict]) -> list[dict]:
     return promos + list(siblings.values())
 
 
+def official_tmobile_offers(promo: dict, anchors: list[dict],
+                            official: list[dict]) -> list[dict]:
+    """Official-list entries for this trade-in offer: same maker, same plan
+    floor and the same credit per tier."""
+    floor = re.search(r"\$(\d+)", str(promo.get("plan") or ""))
+    amounts = {a["credit"] for a in anchors}
+    return [{k: o[k] for k in ("id", "code", "startDate", "endDate")}
+            for o in official
+            if floor and amounts and o["planFloor"] == int(floor.group(1))
+            and {e["credit"] for e in o["tradeExamples"]} == amounts
+            and {"Apple": "iPhone", "Samsung": "Samsung", "Google": "Pixel"}.get(
+                promo.get("brand"), "?") in o["title"]]
+
+
 def _att_terms_source(promo: dict, promos: list[dict]) -> tuple[list[dict], dict]:
     """(trade-in steps, the promo whose terms state them): own terms first, then
     a sibling card's terms naming this model (S26+ and iPhone 17 are captured
@@ -936,7 +951,9 @@ def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
                     row["amountsByPlanTier"][0] if t["credit"] is not None else None
                     for t in tiers]
         elif steps:
-            generation_tiers = trade_step_rows(steps, promo.get("retail"))
+            generation_tiers = trade_step_rows(
+                steps, promo.get("retail"),
+                parse_att_device_lists(terms.get("detailText")))
             for row in generation_tiers:
                 # Terms name Extra only while the card gives Premium the same
                 # credit (Galaxy S26): the reduced credit is shared too.
@@ -1002,6 +1019,8 @@ def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
                            "tierCredits", "retailSource", "siblingOf",
                            "detailScreenshot", "detailInitialScreenshot")},
                        "tradeInAnchors": anchors,
+                       "officialOffers": official_tmobile_offers(
+                           promo, anchors, snapshot.get("officialOffers") or []),
                        "tierStatus": {
                            TIER_LABELS[t["tier"]]: (
                                "not_applicable" if is_wearable_accessory

@@ -9,6 +9,9 @@ BRAND_URLS = {
     "Samsung": "https://www.t-mobile.com/offers/samsung-phone-deals",
     "Google": "https://www.t-mobile.com/offers/google-phone-deals",
 }
+# T-Mobile's list of every current offer; each offer's terms sit in a hidden
+# modal on the one page, with the promo code and start date the cards leave out.
+OFFICIAL_URL = "https://www.t-mobile.com/offers/promotional-offer-details"
 MODEL_PATTERN = re.compile(
     r"(iPhone\s+[A-Za-z0-9 +.-]+|Galaxy\s+[A-Za-z0-9 +.-]+|Pixel\s+[A-Za-z0-9 +.-]+)",
     re.I,
@@ -252,6 +255,37 @@ def collect_brand(page, brand: str, url: str, evidence_dir: Path) -> list[dict]:
     return offers
 
 
+def parse_official_offer(text: str) -> dict | None:
+    """One modal of the official offer list -> code, dates and trade-in examples."""
+    text = clean(text)
+    head = re.match(r"(.*?)\s*\(ID\s*(\d+)\)", text)
+    code = re.search(r"Promo Code:\s*([A-Z]\d{3,4})", text)
+    if not head or not code:
+        return None
+
+    def day(label: str) -> str | None:
+        found = re.search(label + r" Date:\s*([A-Z][a-z]+ \d{1,2}, \d{4})", text)
+        return (datetime.strptime(found.group(1), "%B %d, %Y").date().isoformat()
+                if found else None)
+    plan = PLAN_PATTERN.search(text)
+    return {"id": head.group(2), "code": code.group(1), "title": head.group(1),
+            "startDate": day("Start"), "endDate": day("End"),
+            "planFloor": int(plan.group(1)) if plan else None,
+            "tradeExamples": [
+                {"credit": float(amount.replace(",", "")), "device": clean(device)}
+                for amount, device in re.findall(
+                    r"\$([\d,]+):\s*([A-Za-z][A-Za-z0-9+ ]*?)\s*(?=[/;)])", text)]}
+
+
+def collect_official_offers(page) -> list[dict]:
+    page.goto(OFFICIAL_URL, wait_until="domcontentloaded", timeout=90000)
+    page.wait_for_timeout(5000)
+    texts = page.locator(".phx-modal--disclosure").evaluate_all(
+        "els => els.map(e => e.textContent)")
+    offers = {o["id"]: o for o in map(parse_official_offer, texts) if o}
+    return list(offers.values())
+
+
 def collect_tmobile(output_path: Path, evidence_dir: Path) -> dict:
     from playwright.sync_api import sync_playwright
 
@@ -271,6 +305,12 @@ def collect_tmobile(output_path: Path, evidence_dir: Path) -> dict:
             offers.extend(brand_offers)
             capture = f"{len(brand_offers)} direct offer cards" if brand_offers else "fetch failed (blocked/error)"
             sources.append({"label": f"T-Mobile {brand}", "url": url, "priority": "P0", "capture": capture})
+        try:
+            official = collect_official_offers(page)
+        except Exception as exc:  # never kills device collection
+            print(f"T-Mobile official offer list failed: {exc}")
+            official = []
+        print(f"T-Mobile official offer list: {len(official)} offers")
         browser.close()
 
     etc_records = []
@@ -291,7 +331,7 @@ def collect_tmobile(output_path: Path, evidence_dir: Path) -> dict:
     payload = {
         "meta": {"carrier": "T-Mobile", "market": "US", "snapshotDate": datetime.now(timezone.utc).date().isoformat(),
                  "zipCode": "Public national listing", "verification": "Direct T-Mobile offer cards and full-terms modal"},
-        "promotions": offers, "etcRecords": etc_records,
+        "promotions": offers, "etcRecords": etc_records, "officialOffers": official,
         "plans": [], "targets": sources,
     }
     # Same preservation pattern as grid/AT&T: never overwrite the last

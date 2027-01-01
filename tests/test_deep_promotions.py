@@ -555,6 +555,25 @@ class TradeStepsTest(unittest.TestCase):
         self.assertEqual(self.rows("Galaxy Z Fold8")[0], (290, None, False, [1900.0, 1000.0, 500.0]))
         self.assertEqual(self.rows("Galaxy Z Fold8")[1], (95, 289, True, [1200.0, 1000.0, 500.0]))
 
+    def test_named_devices_follow_their_trade_in_value(self):
+        from vzw_promo_tracker.att_terms import (
+            parse_att_device_lists, parse_att_trade_steps, trade_step_rows)
+        lists = parse_att_device_lists(
+            "Eligible Trade-in Devices: To qualify for max credit, minimum Trade-In value must be $290 or higher. "
+            "Any condition does not apply to this credit: Eligible Trade-in devices with min. $290 TiV: "
+            "Apple iPhone: 15 Pro Max, 16, iPhone Air Google: 10, 11 To qualify for max credit (up to $1,200), "
+            "minimum Trade-In value must be $95 or above. Eligible \u201cAny condition\u201d Trade-in devices: "
+            "Samsung Galaxy: S22+ 5G, S23 Eligible Trade-in devices with min. $95 TiV: Apple iPhone: 12 "
+            "Other: OnePlus 12 5G, 13; OnePlus Open Next Up Anytime: Available")
+        self.assertEqual(lists[290], [
+            {"anyCondition": False, "maker": "iPhone", "devices": ["15 Pro Max", "16", "Air"]},
+            {"anyCondition": False, "maker": "Pixel", "devices": ["10", "11"]}])
+        self.assertEqual([(g["anyCondition"], g["maker"], g["devices"]) for g in lists[95]], [
+            (True, "Galaxy", ["S22+ 5G", "S23"]), (False, "iPhone", ["12"]),
+            (False, "기타", ["OnePlus 12 5G", "13", "OnePlus Open"])])
+        rows = trade_step_rows(parse_att_trade_steps(self.TERMS, "Galaxy Z Fold8"), 2000.0, lists)
+        self.assertEqual([bool(r["deviceLists"]) for r in rows], [True, True, False])
+
     def test_product_page_record_takes_sibling_terms(self):
         base = {"brand": "Samsung", "mechanic": "Trade-in", "tradeIn": True, "term": 36,
                 "tierLadder": {"high": 0.0, "mid": None, "low": None}, "confidence": "High"}

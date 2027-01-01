@@ -901,6 +901,29 @@ const tierLanes = (o) => {
   return lower.length ? [tradeRows(o)[0], ...lower] : [null];
 };
 
+// Every phone the carrier names for each tier; a phone already in a better tier
+// is not repeated below it.
+function TierDevices({ rows, carrier }) {
+  const seen = new Set();
+  const tiers = rows.map(({ g, n, value }) => {
+    const lists = g.deviceLists?.length ? g.deviceLists
+      : (g.eligibleDevices || []).length > 3 ? ["iPhone", "Galaxy", "Pixel", "기타"].map((maker) => ({ maker,
+          devices: g.eligibleDevices.filter((d) => (["iPhone", "Galaxy", "Pixel"].find((m) => d.includes(m)) || "기타") === maker)
+            .map((d) => d.replace(/^(Samsung|Apple|Google) /, "").replace(new RegExp(`^${maker} `), "").replace(/^S (?=\d)/, "S").replace(" +", "+")) })) : [];
+    const fresh = lists.map((l) => ({ ...l, devices: l.devices.filter((d) => !seen.has(`${l.maker} ${d}`)) })).filter((l) => l.devices.length);
+    fresh.forEach((l) => l.devices.forEach((d) => seen.add(`${l.maker} ${d}`)));
+    return { n, value, fresh, count: new Set(fresh.flatMap((l) => l.devices.map((d) => `${l.maker} ${d}`))).size };
+  }).filter((t) => t.count);
+  if (!tiers.length) return carrier === "T-Mobile" ? <p>T-Mobile은 Tier마다 예시 기종만 공개하고 전체 목록은 공개하지 않음</p> : null;
+  return <>
+    {tiers.map((t) => <details key={t.n} className="cal-tier-devices">
+      <summary>Tier{t.n + 1} 반납 기종 {t.n ? "추가 " : ""}{t.count}종{t.value ? ` · ${t.value}` : ""}</summary>
+      {t.fresh.map((l, i) => <div key={i}><b>{l.maker}{l.anyCondition ? " AC" : ""}</b> {l.devices.join(", ")}</div>)}
+    </details>)}
+    {rows.some((r) => r.value) && <p>TIV는 기기 상태 질문에 답한 뒤 나온 금액 · 위 Tier 기종도 TIV가 모자라면 아래 Tier 적용</p>}
+  </>;
+}
+
 function TradeTable({ offer: o }) {
   const rows = tradeRows(o);
   if (!rows.length) return null;
@@ -917,6 +940,7 @@ function TradeTable({ offer: o }) {
         && !rows[0].g.eligibleDevices?.includes("Apple iPhone 12") && <tr><td>그보다 오래된 폰</td>{plans.map((p) => <td key={p.label}>미확인</td>)}</tr>}
       </tbody>
     </table>
+    <TierDevices rows={rows} carrier={o.record.carrier} />
   </div>;
 }
 
@@ -1025,6 +1049,8 @@ export function explainOffer(o, country) {
       cautions.push("크레딧 총액 미확인");
     add("주의", cautions.join(" · "));
 
+    add("공식 프로모션", (r.legacy?.officialOffers || []).map((p) =>
+      `코드 ${p.code} · 시작 ${p.startDate || "미확인"}${p.endDate ? ` · 종료 ${p.endDate}` : ""}`).join(" / "));
     add("기간", [
       termTxt && o.credit != null ? `${termTxt} 분할` : null,
       r.endDate ? `종료 ${r.endDate}` : pt ? `종료일 없음 · ${pt}` : null,

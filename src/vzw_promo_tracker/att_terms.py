@@ -236,6 +236,50 @@ def is_page_text(text: str | None) -> bool:
     return "Filter & sort" in text or text.count("Quick view") > 1
 
 
+_BLOCK_RE = re.compile(r"minimum trade-in value must be \$([\d,]+)", re.I)
+_LIST_RE = re.compile(
+    r"Eligible (?:\W*(any condition|AYAC)\W*)?Trade-in devices(?: with min\. \$[\d,]+(?:-\$?[\d,]+)? TiV)?\s*:",
+    re.I)
+_MAKER_RE = re.compile(
+    r"\b(Non-Any Condition Samsung|Apple iPhone|Samsung Galaxy|Google(?: Pixel)?|Other)\s*:", re.I)
+_MAKERS = {"non-any condition samsung": "Galaxy", "apple iphone": "iPhone",
+           "samsung galaxy": "Galaxy", "google": "Pixel", "google pixel": "Pixel"}
+
+
+def parse_att_device_lists(detail_text: str | None) -> dict[int, list[dict]]:
+    """Phones AT&T names per minimum trade-in value.
+
+    {290: [{"anyCondition": False, "maker": "iPhone", "devices": [...]}]}.
+    Names stay as AT&T writes them, minus the maker already in the heading."""
+    text = detail_text or ""
+    start = text.find("Eligible Trade-in Devices:")
+    if start < 0:
+        return {}
+    section = re.split(r"Next Up Anytime:|Trade-in Offer Details|Discounts:", text[start:])[0]
+    blocks = list(_BLOCK_RE.finditer(section))
+    found: dict[int, list[dict]] = {}
+    for i, block in enumerate(blocks):
+        end = blocks[i + 1].start() if i + 1 < len(blocks) else len(section)
+        body = section[block.end():end].split("To qualify for")[0]
+        groups = []
+        heads = list(_LIST_RE.finditer(body))
+        for j, head in enumerate(heads):
+            chunk = body[head.end():heads[j + 1].start() if j + 1 < len(heads) else None]
+            makers = list(_MAKER_RE.finditer(chunk))
+            for k, name in enumerate(makers):
+                maker = _MAKERS.get(name.group(1).lower(), "기타")
+                names = chunk[name.end():makers[k + 1].start() if k + 1 < len(makers) else None]
+                devices = [re.sub(rf"^{maker} (?=\S)", "", d.strip(" ."))
+                           for d in re.split(r"[,;]", names)]
+                devices = list(dict.fromkeys(d for d in devices if d))
+                if devices:
+                    groups.append({"anyCondition": bool(head.group(1)),
+                                   "maker": maker, "devices": devices})
+        if groups:
+            found.setdefault(int(block.group(1).replace(",", "")), groups)
+    return found
+
+
 def parse_att_trade_steps(detail_text: str | None, model: str) -> list[dict]:
     """Every stated credit for ``model`` with the trade-in it requires.
 
@@ -280,7 +324,8 @@ def parse_att_trade_steps(detail_text: str | None, model: str) -> list[dict]:
     return steps
 
 
-def trade_step_rows(steps: list[dict], retail: float | None) -> list[dict]:
+def trade_step_rows(steps: list[dict], retail: float | None,
+                    device_lists: dict[int, list[dict]] | None = None) -> list[dict]:
     """Steps -> rows by trade-in value band, High/Mid/Low credit per row."""
     bands = sorted({s["tivMin"] for s in steps}, reverse=True)
     rows, listed = [], set()
@@ -305,5 +350,6 @@ def trade_step_rows(steps: list[dict], retail: float | None) -> list[dict]:
             "eligibleDevices": [], "devicesText": devices,
             "anyCondition": bool(devices), "tivMin": band,
             "tivMax": bands[idx - 1] - 1 if idx else None,
-            "amountsByPlanTier": amounts, "amountUnit": "credit_total"})
+            "amountsByPlanTier": amounts, "amountUnit": "credit_total",
+            "deviceLists": (device_lists or {}).get(band, [])})
     return rows
