@@ -327,13 +327,7 @@
     },
     {
      "model": "Galaxy S26 FE",
-     "products": [
-      {
-       "model": "Galaxy S26 FE 128GB (Unlocked)",
-       "listPriceFrom": 699.99,
-       "listPriceTo": null
-      }
-     ],
+     "products": [],
      "skuPrices": [
       {
        "model": "Galaxy S26 FE",
@@ -356,9 +350,9 @@
      "carrierLinkedExcerpts": [],
      "diagnostics": {
       "jsonLdProductNames": [
-       "Galaxy S26 FE 128GB (Unlocked)"
+       "Galaxy S26 256GB (Unlocked)"
       ],
-      "matchedProducts": 1,
+      "matchedProducts": 0,
       "embeddedJsonBlocks": 1,
       "embeddedPrices": [],
       "scriptOfferBlocks": 3,

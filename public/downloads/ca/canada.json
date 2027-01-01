@@ -1407,7 +1407,7 @@
     "retail": 3005.0,
     "returnProgram": {
      "name": "Bring-It-Back",
-     "monthly": 50.63,
+     "monthly": 105.83,
      "termMonths": 24,
      "buyout": null
     },
@@ -1417,12 +1417,20 @@
      "monthly": null,
      "termMonths": 24
     },
-    "upfrontSavings": 1790.0,
+    "upfrontSavings": 465.0,
     "promoDiscount": null,
     "planCondition": null,
     "flags": [],
-    "priceSince": "2026-12-31",
-    "lastSeen": "2027-01-01"
+    "priceSince": "2027-01-01",
+    "lastSeen": "2027-01-01",
+    "pastPrices": [
+     {
+      "from": "2026-12-31",
+      "to": "2027-01-01",
+      "rv": 50.63,
+      "eip": null
+     }
+    ]
    },
    {
     "country": "CA",
@@ -3781,7 +3789,7 @@
    "site": "Telus",
    "url": "https://www.telus.com/en/mobility/devices/category/phones",
    "status": 200,
-   "bytes": 584000,
+   "bytes": 583990,
    "hasNextData": true
   },
   {
@@ -3796,7 +3804,7 @@
    "site": "AppleCA",
    "url": "https://www.apple.com/ca/shop/trade-in",
    "status": 200,
-   "bytes": 350762
+   "bytes": 350641
   }
  ],
  "manufacturers": {

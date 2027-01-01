@@ -1143,7 +1143,7 @@
      "headline": "Best Buy unlocked, search 'galaxy z flip8 unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+flip8+unlocked",
-     "evidenceText": "Samsung - Galaxy Z Flip8 256GB (Unlocked) - Pink Sponsored Sponsored Sponsored Rating 4.8 out of 5 stars with 149 reviews 4.8 (149 reviews) $1,199.99",
+     "evidenceText": "Samsung - Galaxy Z Flip8 256GB (Unlocked) - Graphite Sponsored Sponsored Sponsored Rating 4.7 out of 5 stars with 52 reviews 4.7 (52 reviews) $1,199.99",
      "firstSeenDate": "2026-12-31"
     },
     {
@@ -1174,8 +1174,8 @@
      "brand": "Samsung",
      "model": "Galaxy S26+ 256GB",
      "category": "ETC",
-     "credit": 54.0,
-     "upfrontPrice": 1145.99,
+     "credit": 24.0,
+     "upfrontPrice": 1175.99,
      "retailPrice": 1199.99,
      "monthly": null,
      "termMonths": null,
@@ -1183,8 +1183,8 @@
      "headline": "Best Buy unlocked, search 'galaxy s26 plus unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+plus+unlocked",
-     "evidenceText": "Samsung - Galaxy S26+ 256GB (Unlocked) - Cobalt Violet Loading... Compare Sponsored Sponsored Sponsored Rating 4.8 out of 5 stars with 310 reviews 4.8 (310 reviews) $1,145.99 $ 1,145 99 Save $54 The comparable value is Comp. Value: $1,199.99",
-     "firstSeenDate": "2026-12-31"
+     "evidenceText": "Samsung - Galaxy S26+ 256GB (Unlocked) - Black Loading... Compare Sponsored Sponsored Sponsored Rating 4.8 out of 5 stars with 310 reviews 4.8 (310 reviews) $1,175.99 $ 1,175 99 Save $24 The comparable value is Comp. Value: $1,199.99",
+     "firstSeenDate": "2027-01-01"
     },
     {
      "account": "BBY",
@@ -1203,7 +1203,7 @@
      "headline": "Best Buy unlocked, search 'galaxy s26 unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+unlocked",
-     "evidenceText": "Samsung - Galaxy S26 256GB (Unlocked) - Black Related searches dell se2426hs samsung galaxy watch galaxy s25 unlocked lenovo idea tab galaxy s24 Rating 4.8 out of 5 stars with 221 reviews 4.8 (221 reviews) Loading... Pick up today Get it tomorrow • FREE See Details Compare Top Deal Top Deal $849.99 $ 849 99 Save $150 The comparable value is Comp. Value: $999.99",
+     "evidenceText": "Samsung - Galaxy S26 256GB (Unlocked) - Black Loading... Compare Related searches dell se2426hs samsung galaxy watch galaxy s25 unlocked lenovo idea tab galaxy s24 Rating 4.8 out of 5 stars with 221 reviews 4.8 (221 reviews) Top Deal Top Deal $849.99 $ 849 99 Save $150 The comparable value is Comp. Value: $999.99",
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -1223,7 +1223,7 @@
      "headline": "Best Buy unlocked, search 'galaxy s26 fe unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+fe+unlocked",
-     "evidenceText": "Samsung - Galaxy S26 FE 128GB (Unlocked) - Graphite Rating 4.8 out of 5 stars with 177 reviews 4.8 (177 reviews) Loading... Compare Top Deal Top Deal $599.99 $ 599 99 Save $100 The comparable value is Comp. Value: $699.99",
+     "evidenceText": "Samsung - Galaxy S26 FE 128GB (Unlocked) - Graphite Loading... Compare Rating 4.8 out of 5 stars with 178 reviews 4.8 (178 reviews) Top Deal Top Deal $599.99 $ 599 99 Save $100 The comparable value is Comp. Value: $699.99",
      "firstSeenDate": "2026-12-31"
     },
     {
@@ -1343,7 +1343,7 @@
      "headline": "Best Buy AT&T activation, search 'iphone 18 pro max unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+18+pro+max+unlocked",
-     "evidenceText": "Apple - iPhone 18 Pro Max 256GB - Burgundy (AT&T) Sponsored Sponsored Sponsored Rating 4.7 out of 5 stars with 135 reviews 4.7 (135 reviews) $36.12 per month $ 36 12 /mo. for 36 months",
+     "evidenceText": "Apple - iPhone 18 Pro Max 256GB - Silver (AT&T) Sponsored Sponsored Sponsored Related searches iphone 17 pro max unlocked iphone 17 pro max iphone 18 pro unlocked iphone 18 unlocked iphone 17 Rating 4.7 out of 5 stars with 135 reviews 4.7 (135 reviews) $36.12 per month $ 36 12 /mo. for 36 months",
      "firstSeenDate": "2027-01-01"
     },
     {
@@ -1423,7 +1423,7 @@
      "headline": "Best Buy AT&T activation, search 'iphone 17e unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17e+unlocked",
-     "evidenceText": "Apple - iPhone 17e 256GB - Black (AT&T) Sponsored Sponsored Sponsored Rating 4.8 out of 5 stars with 35 reviews 4.8 (35 reviews) $19.45 per month $ 19 45 /mo. for 36 months",
+     "evidenceText": "Apple - iPhone 17e 256GB - White (AT&T) Sponsored Sponsored Sponsored Related searches iphone 17e iphone unlocked iphone 17 unlocked iphone 17 unlocked iphone Rating 4.8 out of 5 stars with 35 reviews 4.8 (35 reviews) $19.45 per month $ 19 45 /mo. for 36 months",
      "firstSeenDate": "2026-12-30"
     },
     {
@@ -1452,10 +1452,10 @@
      "parentCarrier": null,
      "requiresBroadband": false,
      "brand": "Apple",
-     "model": "iPhone 16 Plus 128GB - Apple Intelligence",
+     "model": "iPhone 16e 128GB - Apple Intelligence",
      "category": "ETC",
      "credit": null,
-     "upfrontPrice": 759.99,
+     "upfrontPrice": 599.99,
      "retailPrice": null,
      "monthly": null,
      "termMonths": null,
@@ -1463,7 +1463,7 @@
      "headline": "Best Buy unlocked, search 'iphone 16 unlocked'",
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+16+unlocked",
-     "evidenceText": "Apple - iPhone 16 Plus 128GB - Apple Intelligence (Unlocked) - Black Open-box as low as $759.99",
+     "evidenceText": "Apple - iPhone 16e 128GB - Apple Intelligence (Unlocked) - White Loading... Compare Sponsored Sponsored Sponsored Related searches iphone 17 unlocked iphone 15 unlocked iphone 17 iphone unlocked iphone 15 Rating 4.7 out of 5 stars with 576 reviews 4.7 (576 reviews) $599.99",
      "firstSeenDate": "2027-01-01"
     }
    ],
@@ -1514,15 +1514,15 @@
      "model": "iPhone 18 Pro Max",
      "category": "ETC",
      "credit": null,
-     "upfrontPrice": 1789.0,
+     "upfrontPrice": 1549.0,
      "retailPrice": null,
      "monthly": null,
      "termMonths": null,
      "planCondition": null,
-     "headline": "Apple iPhone 18 Pro Max Black 512GB (Unlocked)",
+     "headline": "Apple iPhone 18 Pro Max 256GB Black (Unlocked)",
      "sourceType": "public-page",
      "sourceUrl": "https://www.amazon.com/s?k=apple+iphone+18+pro+unlocked",
-     "evidenceText": "Apple iPhone 18 Pro Max Black 512GB (Unlocked) $1,789.00",
+     "evidenceText": "Apple iPhone 18 Pro Max 256GB Black (Unlocked) $1,549.00",
      "sourceCheckedDate": "2027-01-01",
      "sourceNote": "Amazon 2027-01-01 확인",
      "firstSeenDate": "2027-01-01"
@@ -1861,7 +1861,7 @@
    "site": "Charter",
    "url": "https://www.bestphoneplans.net/phone-deals/galaxy-z-fold8",
    "status": 200,
-   "bytes": 166838,
+   "bytes": 162730,
    "offers": 0
   },
   {
@@ -2015,155 +2015,155 @@
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+fold8+ultra+unlocked",
    "status": 200,
-   "bytes": 754429,
+   "bytes": 756876,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+fold8+unlocked",
    "status": 200,
-   "bytes": 766328,
+   "bytes": 765542,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+flip8+unlocked",
    "status": 200,
-   "bytes": 751928,
+   "bytes": 758412,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+ultra+unlocked",
    "status": 200,
-   "bytes": 752975,
+   "bytes": 750836,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+plus+unlocked",
    "status": 200,
-   "bytes": 766896,
+   "bytes": 767568,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+unlocked",
    "status": 200,
-   "bytes": 761731,
+   "bytes": 760496,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+fe+unlocked",
    "status": 200,
-   "bytes": 738063,
+   "bytes": 740231,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a57+unlocked",
    "status": 200,
-   "bytes": 730372,
+   "bytes": 730184,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a37+unlocked",
    "status": 200,
-   "bytes": 740259,
+   "bytes": 740263,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a27+unlocked",
    "status": 200,
-   "bytes": 752232,
+   "bytes": 755108,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+a17+unlocked",
    "status": 200,
-   "bytes": 754766,
+   "bytes": 756357,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s25+ultra+unlocked",
    "status": 200,
-   "bytes": 743745,
+   "bytes": 745185,
    "offers": 0
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s25+unlocked",
    "status": 200,
-   "bytes": 763972,
+   "bytes": 764357,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+duo+unlocked",
    "status": 200,
-   "bytes": 758019,
+   "bytes": 757204,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+18+pro+max+unlocked",
    "status": 200,
-   "bytes": 760381,
+   "bytes": 764880,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+18+pro+unlocked",
    "status": 200,
-   "bytes": 760889,
+   "bytes": 761572,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17+pro+max+unlocked",
    "status": 200,
-   "bytes": 753699,
+   "bytes": 754520,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17+unlocked",
    "status": 200,
-   "bytes": 762191,
+   "bytes": 764047,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17e+unlocked",
    "status": 200,
-   "bytes": 752316,
+   "bytes": 755914,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+air+unlocked",
    "status": 200,
-   "bytes": 755965,
+   "bytes": 757866,
    "offers": 1
   },
   {
    "site": "BBY",
    "url": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+16+unlocked",
    "status": 200,
-   "bytes": 801221,
+   "bytes": 762843,
    "offers": 1
   },
   {
    "site": "Amazon",
    "url": "https://www.amazon.com/s?k=apple+iphone+18+pro+unlocked",
    "status": 200,
-   "bytes": 861588,
-   "offers": 5
+   "bytes": 919850,
+   "offers": 2
   }
  ],
  "priceHistory": [
@@ -3085,6 +3085,14 @@
    "model": "iPhone Air",
    "brand": "Apple",
    "price": 1199.0,
+   "retailPrice": null
+  },
+  {
+   "date": "2027-01-01",
+   "account": "BBY",
+   "model": "iPhone 16e 128GB - Apple Intelligence",
+   "brand": "Apple",
+   "price": 599.99,
    "retailPrice": null
   }
  ],
