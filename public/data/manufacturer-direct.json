@@ -905,6 +905,10 @@
      "listPriceFrom": 299.99
     },
     {
+     "model": "moto g stylus 2025",
+     "listPriceFrom": 399.99
+    },
+    {
      "model": "moto g power 2026",
      "listPriceFrom": 399.99
     },
@@ -927,10 +931,6 @@
     {
      "model": "razr 2026 Swarovski",
      "listPriceFrom": 899.99
-    },
-    {
-     "model": "razr+ 2025",
-     "listPriceFrom": 999.99
     },
     {
      "model": "razr+ 2026",
@@ -2220,6 +2220,15 @@
    "msrp": 1299.99,
    "storage": "512GB",
    "price": 1299.99,
+   "first": "2027-01-01",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Motorola",
+   "model": "moto g stylus 2025",
+   "msrp": 399.99,
+   "storage": "256GB",
+   "price": 299.99,
    "first": "2027-01-01",
    "last": "2027-01-01"
   }
