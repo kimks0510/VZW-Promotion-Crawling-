@@ -1,8 +1,8 @@
 {
  "meta": {
   "carrier": "AT&T",
-  "snapshotDate": "2026-12-31",
-  "sourceLabel": "AT&T 공개 스냅샷 (att-snapshot.json, 2026-12-31 기준)",
+  "snapshotDate": "2027-01-01",
+  "sourceLabel": "AT&T 공개 스냅샷 (att-snapshot.json, 2027-01-01 기준)",
   "market": "US",
   "verification": "public sources only; no login / no personal info; unknown fields are null + unknownFields (미확인)",
   "counting": "by-model: one record per model x promotion",
@@ -127,9 +127,9 @@
     "url": "https://www.att.com/buy/phones/browse/apple/",
     "label": "AT&T Apple phones"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
-   "rawText": "Quick view Apple Rated4out of 5 stars with3333reviews 4.0 3K iPhone 18 Pro Price was $33.34 per month, now As low as $0.00 per month As low as $0.00 /mo. $33.34 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
+   "rawText": "Quick view Apple Rated4out of 5 stars with3333reviews 4.0 3K iPhone 18 Pro Price was $33.34 per month, now As low as $0.00 per month As low as $0.00 /mo. $33.34 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -172,7 +172,7 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-29",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
@@ -181,7 +181,7 @@
      },
      {
       "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": true,
@@ -376,9 +376,9 @@
     "url": "https://www.att.com/buy/phones/browse/apple/",
     "label": "AT&T Apple phones"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
-   "rawText": "Quick view Apple Rated3.6out of 5 stars with6704reviews 3.6 6K iPhone 18 Pro Max Price was $36.12 per month, now As low as $2.78 per month As low as $2.78 /mo. $36.12 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
+   "rawText": "Quick view Apple Rated3.6out of 5 stars with6704reviews 3.6 6K iPhone 18 Pro Max Price was $36.12 per month, now As low as $2.78 per month As low as $2.78 /mo. $36.12 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -421,12 +421,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": true,
@@ -621,9 +621,9 @@
     "url": "https://www.att.com/buy/phones/browse/apple/",
     "label": "AT&T Apple phones"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
-   "rawText": "Quick view Apple Rated4out of 5 stars with2292reviews 4.0 2K iPhone Duo Price was $55.56 per month, now As low as $22.23 per month As low as $22.23 /mo. $55.56 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
+   "rawText": "Quick view Apple Rated4out of 5 stars with2292reviews 4.0 2K iPhone Duo Price was $55.56 per month, now As low as $22.23 per month As low as $22.23 /mo. $55.56 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -666,12 +666,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": true,
@@ -819,9 +819,9 @@
     "url": "https://www.att.com/buy/phones/browse/apple/",
     "label": "AT&T Apple phones"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
-   "rawText": "Quick view Apple Rated4.1out of 5 stars with12985reviews 4.1 12K iPhone 17 Pro Price was $30.56 per month, now $14.99 per month $14.99 /mo. $30.56 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Includes additional $5.56/mo. bill credit for 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
+   "rawText": "Quick view Apple Rated4.1out of 5 stars with12985reviews 4.1 12K iPhone 17 Pro Price was $30.56 per month, now $14.99 per month $14.99 /mo. $30.56 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Includes additional $5.56/mo. bill credit for 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -861,7 +861,7 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-29",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
@@ -870,7 +870,7 @@
      },
      {
       "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": true,
@@ -1018,9 +1018,9 @@
     "url": "https://www.att.com/buy/phones/browse/apple/",
     "label": "AT&T Apple phones"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
-   "rawText": "Quick view Apple Rated4.1out of 5 stars with27828reviews 4.1 27K iPhone 17 Pro Max Price was $33.34 per month, now $19.99 per month $19.99 /mo. $33.34 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Includes additional $5.56/mo. bill credit for 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
+   "rawText": "Quick view Apple Rated4.1out of 5 stars with27828reviews 4.1 27K iPhone 17 Pro Max Price was $33.34 per month, now $19.99 per month $19.99 /mo. $33.34 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Includes additional $5.56/mo. bill credit for 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -1060,7 +1060,7 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-29",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
@@ -1069,7 +1069,7 @@
      },
      {
       "firstSeenDate": "2026-12-29",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": true,
@@ -1249,9 +1249,9 @@
     "url": "https://www.att.com/buy/phones/browse/samsung/",
     "label": "AT&T Samsung phones"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
-   "rawText": "Quick view Samsung Rated4.7out of 5 stars with25692reviews 4.7 25K Galaxy S26 Ultra Price was $38.89 per month, now As low as $5.56 per month As low as $5.56 /mo. $38.89 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
+   "rawText": "Quick view Samsung Rated4.7out of 5 stars with25692reviews 4.7 25K Galaxy S26 Ultra Price was $38.89 per month, now As low as $5.56 per month As low as $5.56 /mo. $38.89 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -1294,12 +1294,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": true,
@@ -1447,9 +1447,9 @@
     "url": "https://www.att.com/buy/phones/browse/samsung/",
     "label": "AT&T Samsung phones"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
-   "rawText": "Quick view Samsung Rated4.6out of 5 stars with711reviews 4.6 711 Galaxy S26 FE Price was $19.45 per month, now $0.00 per month $0.00 /mo. $19.45 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
+   "rawText": "Quick view Samsung Rated4.6out of 5 stars with711reviews 4.6 711 Galaxy S26 FE Price was $19.45 per month, now $0.00 per month $0.00 /mo. $19.45 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -1488,12 +1488,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -1688,9 +1688,9 @@
     "url": "https://www.att.com/buy/phones/browse/samsung/",
     "label": "AT&T Samsung phones"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
-   "rawText": "Quick view Samsung Rated4.8out of 5 stars with3865reviews 4.8 3K Galaxy Z Fold8 Price was $52.78 per month, now As low as $0.00 per month As low as $0.00 /mo. $52.78 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
+   "rawText": "Quick view Samsung Rated4.8out of 5 stars with3865reviews 4.8 3K Galaxy Z Fold8 Price was $52.78 per month, now As low as $0.00 per month As low as $0.00 /mo. $52.78 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -1733,12 +1733,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -1933,9 +1933,9 @@
     "url": "https://www.att.com/buy/phones/browse/samsung/",
     "label": "AT&T Samsung phones"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
-   "rawText": "Quick view Samsung Rated4.8out of 5 stars with3818reviews 4.8 3K Galaxy Z Fold8 Ultra Price was $58.34 per month, now As low as $5.56 per month As low as $5.56 /mo. $58.34 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
+   "rawText": "Quick view Samsung Rated4.8out of 5 stars with3818reviews 4.8 3K Galaxy Z Fold8 Ultra Price was $58.34 per month, now As low as $5.56 per month As low as $5.56 /mo. $58.34 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -1978,12 +1978,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -2163,9 +2163,9 @@
     "url": "https://www.att.com/buy/phones/browse/samsung/",
     "label": "AT&T Samsung phones"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
-   "rawText": "Quick view Samsung Rated4.6out of 5 stars with2898reviews 4.6 2K Galaxy S26 Price was $27.78 per month, now As low as $0.00 per month As low as $0.00 /mo. $27.78 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare See device offers",
+   "rawText": "Quick view Samsung Rated4.6out of 5 stars with2898reviews 4.6 2K Galaxy S26 Price was $27.78 per month, now As low as $0.00 per month As low as $0.00 /mo. $27.78 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -2207,12 +2207,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": true,
@@ -2377,7 +2377,7 @@
     "url": "https://www.att.com/buy/phones/browse/google/",
     "label": "AT&T Google phones"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": "Quick view Google Rated3.8out of 5 stars with99reviews 3.8 99 Pixel 11 Pro Price was $31.95 per month, now As low as $0.00 per month As low as $0.00 /mo. $31.95 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
@@ -2422,12 +2422,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": true,
@@ -2607,7 +2607,7 @@
     "url": "https://www.att.com/buy/phones/browse/google/",
     "label": "AT&T Google phones"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": "Quick view Google Rated4.2out of 5 stars with79reviews 4.2 79 Pixel 11 Pro XL Price was $37.50 per month, now As low as $0.00 per month As low as $0.00 /mo. $37.50 /mo. with eligible trade-in Req's eligible plan & trade-in. Price after 36 mo. credits. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
@@ -2652,12 +2652,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": true,
@@ -2805,7 +2805,7 @@
     "url": "https://www.att.com/buy/phones/browse/google/",
     "label": "AT&T Google phones"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": "Quick view Google Rated3.9out of 5 stars with15reviews 3.9 15 Pixel 11 Price was $26.12 per month, now $0.00 per month $0.00 /mo. $26.12 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
@@ -2846,12 +2846,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -3000,7 +3000,7 @@
     "url": "https://www.att.com/buy/phones/browse/google/",
     "label": "AT&T Google phones"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": "Quick view Google Rated3.7out of 5 stars with70reviews 3.7 70 Pixel 10a Price was $17.37 per month, now $8.99 per month $8.99 /mo. $17.37 /mo. Requires eligible plan. Price after credits over 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
@@ -3041,12 +3041,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": true,
@@ -3194,7 +3194,7 @@
     "url": "https://www.att.com/buy/phones/browse/motorola/",
     "label": "AT&T Motorola phones"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": "Quick view Motorola Rated3.2out of 5 stars with27reviews 3.2 27 edge 2026 Price was $14.73 per month, now $5.99 per month $5.99 /mo. $14.73 /mo. Requires new line & eligible plan. Price after credits over 36 mos. Includes additional $5.56/mo. bill credit for 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
@@ -3236,12 +3236,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": true,
@@ -3389,7 +3389,7 @@
     "url": "https://www.att.com/buy/phones/browse/motorola/",
     "label": "AT&T Motorola phones"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": "Quick view Motorola Rated3.4out of 5 stars with33reviews 3.4 33 moto g - 2026 Price was $7.31 per month, now $0.00 per month $0.00 /mo. $7.31 /mo. Req’s new line & elig. unlimited svc (speed restr's apply). Price after credits over 36 mos. Other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
@@ -3430,12 +3430,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": true,
@@ -3615,7 +3615,7 @@
     "url": "https://www.att.com/buy/phones/browse/motorola/",
     "label": "AT&T Motorola phones"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": "Quick view Motorola Rated3.6out of 5 stars with153reviews 3.6 153 razr ultra - 2025 Price was $36.67 per month, now As low as $0.00 per month As low as $0.00 /mo. $36.67 /mo. with eligible trade-in Req's elig. unlimited & trade-in. Price after 36 mo. credits. Speed restr's & other terms apply. All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See offer details Compare Add to Favorites See device offers",
    "evidence": null,
@@ -3660,12 +3660,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-11-01",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-11-01",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": true,
@@ -3813,9 +3813,9 @@
     "url": "https://www.att.com/buy/phones/samsung-galaxy-a17-5g.html",
     "label": "AT&T Samsung product page"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
-   "rawText": "lide 2 of 6 Show slide 3 of 6 Show slide 4 of 6 Show slide 5 of 6 Show slide 6 of 6 Rated 4.1 out of 5 stars with 4431 reviews 4.1 4K Write a review Learn more about this device Samsung Galaxy A17 5G Was $7.50 per month.. Now $0.00. per month. Retail price: $269.99 $ 7.50 /mo. $ 0.00 /mo. Retail price: $269.99 Req’s new line & elig. unlimited svc (speed restr's apply). Price after credits over 36 mos. Other terms apply. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 5 ",
+   "rawText": "lide 2 of 6 Show slide 3 of 6 Show slide 4 of 6 Show slide 5 of 6 Show slide 6 of 6 Rated 4.1 out of 5 stars with 4431 reviews 4.1 4K Write a review Learn more about this device Samsung Galaxy A17 5G Was $7.50 per month.. Now $0.00. per month. Retail price: $269.99 $ 7.50 /mo. $ 0.00 /mo. Retail price: $269.99 Req’s new line & elig. unlimited svc (speed restr's apply). Price after credits over 36 mos. Other terms apply. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 6 ",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -3854,12 +3854,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-30",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -4007,9 +4007,9 @@
     "url": "https://www.att.com/buy/phones/samsung-galaxy-a37-5g.html",
     "label": "AT&T Samsung product page"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
-   "rawText": " slide 2 of 6 Show slide 3 of 6 Show slide 4 of 6 Show slide 5 of 6 Show slide 6 of 6 Rated 4.2 out of 5 stars with 66 reviews 4.2 66 Write a review Learn more about this device Samsung Galaxy A37 5G Was $13.62 per month.. Now $2.99. per month. Retail price: $489.99 $ 13.62 /mo. $ 2.99 /mo. Retail price: $489.99 Requires new line & eligible plan. Price after credits over 36 mos. Other terms apply. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 4 offers available Get the",
+   "rawText": " slide 2 of 6 Show slide 3 of 6 Show slide 4 of 6 Show slide 5 of 6 Show slide 6 of 6 Rated 4.2 out of 5 stars with 66 reviews 4.2 66 Write a review Learn more about this device Samsung Galaxy A37 5G Was $13.62 per month.. Now $2.99. per month. Retail price: $489.99 $ 13.62 /mo. $ 2.99 /mo. Retail price: $489.99 Requires new line & eligible plan. Price after credits over 36 mos. Other terms apply. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 5 offers available Get the",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -4048,12 +4048,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-30",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -4201,9 +4201,9 @@
     "url": "https://www.att.com/buy/phones/samsung-galaxy-a57-5g.html",
     "label": "AT&T Samsung product page"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
-   "rawText": " slide 2 of 6 Show slide 3 of 6 Show slide 4 of 6 Show slide 5 of 6 Show slide 6 of 6 Rated 4.4 out of 5 stars with 15 reviews 4.4 15 Write a review Learn more about this device Samsung Galaxy A57 5G Was $16.67 per month.. Now $5.99. per month. Retail price: $599.99 $ 16.67 /mo. $ 5.99 /mo. Retail price: $599.99 When you order online. New line required. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 4 offers available Get the new Samsung Galaxy A57 5G for $5.99/mo. Save",
+   "rawText": " slide 2 of 6 Show slide 3 of 6 Show slide 4 of 6 Show slide 5 of 6 Show slide 6 of 6 Rated 4.4 out of 5 stars with 15 reviews 4.4 15 Write a review Learn more about this device Samsung Galaxy A57 5G Was $16.67 per month.. Now $5.99. per month. Retail price: $599.99 $ 16.67 /mo. $ 5.99 /mo. Retail price: $599.99 Req’s new line & elig. unlimited svc (speed restr's apply). Price after credits over 36 mos. Other terms apply. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 5",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -4242,12 +4242,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-30",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -4427,7 +4427,7 @@
     "url": "https://www.att.com/buy/phones/samsung-galaxy-z-flip8.html",
     "label": "AT&T Samsung product page"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": "9 Show slide 7 of 9 Show slide 8 of 9 Show slide 9 of 9 | Experience this in 3D/AR Rated 4.7 out of 5 stars with 1487 reviews 4.7 1K Write a review Learn more about this device Samsung Galaxy Z Flip8 Was $33.34 per month. As low as. Now $0.00. per month. with eligible trade-inRetail price: $1199.99 $ 33.34 /mo. As low as $ 0.00 /mo. with eligible trade-in Retail price: $1199.99 Requires trade-in of eligible device and eligible plan. Price after up to $1200 in credits over 36 mos. Credits may vary by trade-in and wireless plan combination and may be less. Other terms apply. See offer details All monthly pricing req's 0% APR, 36-mo. installment ag",
    "evidence": null,
@@ -4472,12 +4472,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-21",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-21",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -4649,7 +4649,7 @@
    "lineCharge": null,
    "eligibilityNotes": [
     "Eligible unlimited plan",
-    "trade-in device amounts (public terms): $33",
+    "trade-in device amounts (public terms): $0 / $33",
     "Direct AT&T product page (model absent from SSR brand grid)."
    ],
    "source": {
@@ -4657,7 +4657,7 @@
     "url": "https://www.att.com/buy/phones/samsung-galaxy-s26plus.html",
     "label": "AT&T Samsung product page"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": "of 8 Show slide 6 of 8 Show slide 7 of 8 Show slide 8 of 8 | Experience this in 3D/AR Rated 4.6 out of 5 stars with 2541 reviews 4.6 2K Write a review Learn more about this device Samsung Galaxy S26+ Was $33.34 per month. As low as. Now $0.00. per month. with eligible trade-inRetail price: $1199.99 $ 33.34 /mo. As low as $ 0.00 /mo. with eligible trade-in Retail price: $1199.99 Requires trade-in of eligible device and eligible plan. Price after up to $1200 in credits over 36 mos. Credits may vary by trade-in and wireless plan combination and may be less. Other terms apply. See offer details All monthly pricing req's 0% APR, 36-mo. installment ag",
    "evidence": null,
@@ -4673,7 +4673,7 @@
     "plan": "Eligible unlimited plan",
     "lineAction": "Offer-dependent",
     "headline": "$1,200 off",
-    "tiv": "$33",
+    "tiv": "$0 / $33",
     "eligibleGenerations": null,
     "portIn": null,
     "status": "Live direct",
@@ -4702,12 +4702,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-30",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -4855,9 +4855,9 @@
     "url": "https://www.att.com/buy/phones/samsung-galaxy-xcover7-pro.html",
     "label": "AT&T Samsung product page"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
-   "rawText": "e 2 of 6 Show slide 3 of 6 Show slide 4 of 6 Show slide 5 of 6 Show slide 6 of 6 Learn more about this device Rated 3.5 out of 5 stars with 83 reviews 3.5 83 Write a review Samsung Galaxy XCover7 Pro $16.67 per month. Retail price: $599.99 $ 16.67 /mo. Retail price: $599.99 When you order online. New line required. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 4 offers available Unlimited wireless for $30/mo. per line and a great deal on a gr",
+   "rawText": "e 2 of 6 Show slide 3 of 6 Show slide 4 of 6 Show slide 5 of 6 Show slide 6 of 6 Learn more about this device Rated 3.5 out of 5 stars with 82 reviews 3.5 82 Write a review Samsung Galaxy XCover7 Pro $16.67 per month. Retail price: $599.99 $ 16.67 /mo. Retail price: $599.99 When you order online. New line required. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 4 offers available Unlimited wireless for $30/mo. per line and a great deal on a gr",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -4896,12 +4896,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-30",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -5049,9 +5049,9 @@
     "url": "https://www.att.com/buy/phones/samsung-galaxy-s25-fe.html",
     "label": "AT&T Samsung product page"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
-   "rawText": "lide 4 of 8 Show slide 5 of 8 Show slide 6 of 8 Show slide 7 of 8 Show slide 8 of 8 Rated 4.6 out of 5 stars with 3780 reviews 4.6 3K Write a review Learn more about this device Samsung Galaxy S25 FE $18.06 per month. Retail price: $649.99 $ 18.06 /mo. Retail price: $649.99 When you order online. New line required. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 5 offers available Save 50% on Samsung accessories When you buy an eligible Samsung",
+   "rawText": "lide 4 of 8 Show slide 5 of 8 Show slide 6 of 8 Show slide 7 of 8 Show slide 8 of 8 Rated 4.6 out of 5 stars with 3783 reviews 4.6 3K Write a review Learn more about this device Samsung Galaxy S25 FE $18.06 per month. Retail price: $649.99 $ 18.06 /mo. Retail price: $649.99 When you order online. New line required. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 5 offers available Save 50% on Samsung accessories When you buy an eligible Samsung",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -5090,12 +5090,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-30",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -5243,7 +5243,7 @@
     "url": "https://www.att.com/buy/phones/samsung-galaxy-s25-ultra.html",
     "label": "AT&T Samsung product page"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": "ow slide 6 of 8 Show slide 7 of 8 Show slide 8 of 8 | Experience this in 3D/AR Rated 4.7 out of 5 stars with 38809 reviews 4.7 38K Write a review Learn more about this device Samsung Galaxy S25 Ultra $36.12 per month. Retail price: $1299.99 $ 36.12 /mo. Retail price: $1299.99 When you order online. New line required. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 5 offers available Save 50% on Samsung accessories When you buy an eligible Samsu",
    "evidence": null,
@@ -5284,12 +5284,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-30",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -5437,7 +5437,7 @@
     "url": "https://www.att.com/buy/phones/samsung-galaxy-z-fold7.html",
     "label": "AT&T Samsung product page"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": "slide 9 of 11 Show slide 10 of 11 Show slide 11 of 11 | Experience this in 3D/AR Rated 4.6 out of 5 stars with 10416 reviews 4.6 10K Write a review Learn more about this device Samsung Galaxy Z Fold7 $55.56 per month. Retail price: $1999.99 $ 55.56 /mo. Retail price: $1999.99 When you order online. New line required. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 5 offers available Save 50% on Samsung accessories When you buy an eligible Samsu",
    "evidence": null,
@@ -5478,12 +5478,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-30",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -5631,9 +5631,9 @@
     "url": "https://www.att.com/buy/phones/apple-iphone-17e.html",
     "label": "AT&T Apple product page"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
-   "rawText": "how slide 3 of 7 Show slide 4 of 7 Show slide 5 of 7 Show slide 6 of 7 Show slide 7 of 7 Rated 3.8 out of 5 stars with 2434 reviews 3.8 2K Write a review Learn more about this device Apple iPhone 17e Was $19.45 per month.. Now $0.00. per month. Retail price: $699.99 $ 19.45 /mo. $ 0.00 /mo. Retail price: $699.99 All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all iPhones You have 4 offers available Get iPhone 17e 256GB for $0 Save when you order a new line on installment with eligible plan. No trade-in required. Pri",
+   "rawText": "how slide 3 of 7 Show slide 4 of 7 Show slide 5 of 7 Show slide 6 of 7 Show slide 7 of 7 Rated 3.8 out of 5 stars with 2434 reviews 3.8 2K Write a review Learn more about this device Apple iPhone 17e Was $19.45 per month.. Now $0.00. per month. Retail price: $699.99 $ 19.45 /mo. $ 0.00 /mo. Retail price: $699.99 Requires new line & eligible plan. Price after credits over 36 mos. Other terms apply. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all iPhones You have 5 offers available Get iPhone 17e",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -5672,12 +5672,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-30",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -5857,7 +5857,7 @@
     "url": "https://www.att.com/buy/phones/apple-iphone-17.html",
     "label": "AT&T Apple product page"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": "9 Show slide 5 of 9 Show slide 6 of 9 Show slide 7 of 9 Show slide 8 of 9 Show slide 9 of 9 Rated 4 out of 5 stars with 4296 reviews 4.0 4K Write a review Learn more about this device Apple iPhone 17 Was $25.84 per month. As low as. Now $0.00. per month. with eligible trade-inRetail price: $929.99 $ 25.84 /mo. As low as $ 0.00 /mo. with eligible trade-in Retail price: $929.99 Requires trade-in of eligible device and eligible plan. Price after up to $930 in credits over 36 mos. Credits may vary by trade-in and wireless plan combination and may be less. Other terms apply. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt.",
    "evidence": null,
@@ -5902,12 +5902,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-30",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -6055,9 +6055,9 @@
     "url": "https://www.att.com/buy/phones/apple-iphone-air.html",
     "label": "AT&T Apple product page"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
-   "rawText": "ide 6 of 10 Show slide 7 of 10 Show slide 8 of 10 Show slide 9 of 10 Show slide 10 of 10 Rated 3.7 out of 5 stars with 2268 reviews 3.7 2K Write a review Learn more about this device Apple iPhone Air Was $30.56 per month.. Now $0.00. per month. Retail price: $1099.99 $ 30.56 /mo. $ 0.00 /mo. Retail price: $1099.99 All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all iPhones You have 6 offers available Get iPhone Air 256GB for $0 Save when you order a new line on installment with eligible plan. No trade-in required. P",
+   "rawText": "ide 6 of 10 Show slide 7 of 10 Show slide 8 of 10 Show slide 9 of 10 Show slide 10 of 10 Rated 3.7 out of 5 stars with 2268 reviews 3.7 2K Write a review Learn more about this device Apple iPhone Air Was $30.56 per month.. Now $0.00. per month. Retail price: $1099.99 $ 30.56 /mo. $ 0.00 /mo. Retail price: $1099.99 Requires new line & eligible plan. Price after credits over 36 mos. Other terms apply. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all iPhones You have 6 offers available Get iPhone A",
    "evidence": null,
    "unknownFields": [
     "crm",
@@ -6096,12 +6096,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-30",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -6249,7 +6249,7 @@
     "url": "https://www.att.com/buy/phones/apple-iphone-16.html",
     "label": "AT&T Apple product page"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": "ide 7 of 11 Show slide 8 of 11 Show slide 9 of 11 Show slide 10 of 11 Show slide 11 of 11 Rated 4.1 out of 5 stars with 4584 reviews 4.1 4K Write a review Learn more about this device Apple iPhone 16 $23.06 per month. Retail price: $829.99 $ 23.06 /mo. Retail price: $829.99 When you order online. New line required. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details You have 4 offers available Unlimited wireless for $30/mo. per line and a great deal on a great phone Price for 12 mos.",
    "evidence": null,
@@ -6290,12 +6290,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-30",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -6443,7 +6443,7 @@
     "url": "https://www.att.com/buy/phones/google-pixel-10.html",
     "label": "AT&T Google product page"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": "Show slide 5 of 9 Show slide 6 of 9 Show slide 7 of 9 Show slide 8 of 9 Show slide 9 of 9 Rated 4.1 out of 5 stars with 105 reviews 4.1 105 Write a review Learn more about this device Google Pixel 10 $23.62 per month. Retail price: $849.99 $ 23.62 /mo. Retail price: $849.99 When you order online. New line required. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Google Pixel phones You have 4 offers available Unlimited wireless for $30/mo. per line and a great deal on",
    "evidence": null,
@@ -6484,12 +6484,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-31",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-31",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -6637,7 +6637,7 @@
     "url": "https://www.att.com/buy/phones/google-pixel-10-pro-xl.html",
     "label": "AT&T Google product page"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": "slide 4 of 8 Show slide 5 of 8 Show slide 6 of 8 Show slide 7 of 8 Show slide 8 of 8 Rated 4 out of 5 stars with 511 reviews 4.0 511 Write a review Learn more about this device Google Pixel 10 Pro XL $34.73 per month. Retail price: $1249.99 $ 34.73 /mo. Retail price: $1249.99 When you order online. New line required. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details You have 4 offers available Unlimited wireless for $30/mo. per line and a great deal on a great phone Price for 12 mo",
    "evidence": null,
@@ -6678,12 +6678,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-30",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -6831,7 +6831,7 @@
     "url": "https://www.att.com/buy/phones/google-pixel-10-pro.html",
     "label": "AT&T Google product page"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": " slide 4 of 8 Show slide 5 of 8 Show slide 6 of 8 Show slide 7 of 8 Show slide 8 of 8 Rated 4.1 out of 5 stars with 265 reviews 4.1 265 Write a review Learn more about this device Google Pixel 10 Pro $29.17 per month. Retail price: $1049.99 $ 29.17 /mo. Retail price: $1049.99 When you order online. New line required. See offer details All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details You have 4 offers available Unlimited wireless for $30/mo. per line and a great deal on a great phone Price for 12 mo",
    "evidence": null,
@@ -6872,12 +6872,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-30",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-30",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -6995,7 +6995,7 @@
     "url": "https://www.att.com/wireless/switch-and-save/",
     "label": "AT&T public terms/offers page"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": null,
    "evidence": null,
@@ -7016,12 +7016,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -7069,7 +7069,7 @@
     "url": "https://www.att.com/offers/discount-program/appreciation/",
     "label": "AT&T public terms/offers page"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": null,
    "evidence": null,
@@ -7093,12 +7093,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -7147,7 +7147,7 @@
     "url": "https://www.att.com/bundles/",
     "label": "AT&T public terms/offers page"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": null,
    "evidence": null,
@@ -7168,12 +7168,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -7221,7 +7221,7 @@
     "url": "https://www.att.com/plans/unlimited-data-plans/",
     "label": "AT&T public terms/offers page"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": null,
    "evidence": null,
@@ -7242,12 +7242,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-19",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -7323,7 +7323,7 @@
     "url": "https://www.apple.com/shop/buy-iphone/carrier-offers",
     "label": "Apple 스토어 통신사 할인 약관"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": null,
    "evidence": null,
@@ -7339,12 +7339,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-31",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-31",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -7490,7 +7490,7 @@
     "url": "https://www.apple.com/shop/buy-iphone/carrier-offers",
     "label": "Apple 스토어 통신사 할인 약관"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": null,
    "evidence": null,
@@ -7506,12 +7506,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-31",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-31",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -7657,7 +7657,7 @@
     "url": "https://www.apple.com/shop/buy-iphone/carrier-offers",
     "label": "Apple 스토어 통신사 할인 약관"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": null,
    "evidence": null,
@@ -7673,12 +7673,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-31",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-31",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,
@@ -7824,7 +7824,7 @@
     "url": "https://www.apple.com/shop/buy-iphone/carrier-offers",
     "label": "Apple 스토어 통신사 할인 약관"
    },
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "confidence": "High",
    "rawText": null,
    "evidence": null,
@@ -7840,12 +7840,12 @@
    },
    "observedPeriod": {
     "firstSeenDate": "2026-12-31",
-    "lastSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
       "firstSeenDate": "2026-12-31",
-      "lastSeenDate": "2026-12-31"
+      "lastSeenDate": "2027-01-01"
      }
     ],
     "seeded": false,

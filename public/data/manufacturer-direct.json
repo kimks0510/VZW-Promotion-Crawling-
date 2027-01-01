@@ -1,12 +1,12 @@
 {
  "meta": {
-  "lastCheckedDate": "2026-12-31"
+  "lastCheckedDate": "2027-01-01"
  },
  "manufacturers": {
   "Apple": {
    "channel": "manufacturer",
    "brand": "Apple",
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "stale": false,
    "products": [
     {
@@ -184,7 +184,7 @@
   "Samsung": {
    "channel": "manufacturer",
    "brand": "Samsung",
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "stale": false,
    "models": [
     {
@@ -241,13 +241,7 @@
     },
     {
      "model": "Galaxy S26+",
-     "products": [
-      {
-       "model": "Galaxy S26+ 256GB (Unlocked)",
-       "listPriceFrom": 1199.99,
-       "listPriceTo": null
-      }
-     ],
+     "products": [],
      "skuPrices": [
       {
        "model": "Galaxy S26+",
@@ -270,9 +264,9 @@
      "carrierLinkedExcerpts": [],
      "diagnostics": {
       "jsonLdProductNames": [
-       "Galaxy S26+ 256GB (Unlocked)"
+       "Galaxy S26 256GB (Unlocked)"
       ],
-      "matchedProducts": 1,
+      "matchedProducts": 0,
       "embeddedJsonBlocks": 1,
       "embeddedPrices": [],
       "scriptOfferBlocks": 3,
@@ -565,7 +559,7 @@
        "lowest": 609.99
       }
      ],
-     "tradeInCreditUpTo": 205,
+     "tradeInCreditUpTo": null,
      "noTradeInDiscountUpTo": null,
      "financing": null,
      "carrierLinkedExcerpts": [],
@@ -577,9 +571,7 @@
       "embeddedJsonBlocks": 1,
       "embeddedPrices": [],
       "scriptOfferBlocks": 2,
-      "scriptTradeInCredits": [
-       205
-      ],
+      "scriptTradeInCredits": [],
       "tradeInExcerpts": [],
       "financingExcerpts": []
      }
@@ -723,11 +715,6 @@
       "category": "instant trade-in credit"
      },
      {
-      "device": "toward Galaxy A37 5G",
-      "maxCredit": 205,
-      "category": "instant trade-in credit"
-     },
-     {
       "device": "toward Galaxy A57 5G",
       "maxCredit": 205,
       "category": "instant trade-in credit"
@@ -835,7 +822,7 @@
   "Google": {
    "channel": "manufacturer",
    "brand": "Google",
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "stale": false,
    "products": [
     {
@@ -855,11 +842,11 @@
      "listPriceFrom": 999.0
     },
     {
-     "model": "Pixel 11 Pro",
-     "listPriceFrom": 1099.0
+     "model": "Pixel 10 Pro XL",
+     "listPriceFrom": 1199.0
     },
     {
-     "model": "Pixel 10 Pro XL",
+     "model": "Pixel 11 Pro",
      "listPriceFrom": 1199.0
     },
     {
@@ -872,7 +859,7 @@
     },
     {
      "model": "Pixel 11 Pro Fold",
-     "listPriceFrom": 1899.0
+     "listPriceFrom": 1999.0
     }
    ],
    "tradeIn": {
@@ -902,7 +889,7 @@
   "Motorola": {
    "channel": "manufacturer",
    "brand": "Motorola",
-   "observedDate": "2026-12-31",
+   "observedDate": "2027-01-01",
    "stale": false,
    "products": [
     {
@@ -922,12 +909,12 @@
      "listPriceFrom": 399.99
     },
     {
-     "model": "edge 2025",
-     "listPriceFrom": 549.99
+     "model": "moto g stylus 2026",
+     "listPriceFrom": 499.99
     },
     {
-     "model": "moto g stylus 2026",
-     "listPriceFrom": 599.99
+     "model": "edge 2025",
+     "listPriceFrom": 549.99
     },
     {
      "model": "edge 2026",
@@ -938,16 +925,24 @@
      "listPriceFrom": 799.99
     },
     {
+     "model": "RAZRPLUS2025",
+     "listPriceFrom": 999.99
+    },
+    {
      "model": "razr+ 2026",
      "listPriceFrom": 1099.99
     },
     {
      "model": "razr ultra 2025",
+     "listPriceFrom": 1299.99
+    },
+    {
+     "model": "razr ultra 2026",
      "listPriceFrom": 1499.99
     },
     {
-     "model": "razr fold",
-     "listPriceFrom": 1899.99
+     "model": "signature 27",
+     "listPriceFrom": 1599.99
     }
    ],
    "tradeIn": {
@@ -1329,6 +1324,196 @@
      "category": "standalone trade-in"
     }
    ]
+  },
+  {
+   "date": "2027-01-01",
+   "brand": "Apple",
+   "perModelTable": [
+    {
+     "device": "iPhone 17 Pro Max",
+     "maxCredit": 855,
+     "category": "iPhone Trade-In Values"
+    },
+    {
+     "device": "iPhone 17 Pro",
+     "maxCredit": 740,
+     "category": "iPhone Trade-In Values"
+    },
+    {
+     "device": "iPhone Air",
+     "maxCredit": 615,
+     "category": "iPhone Trade-In Values"
+    },
+    {
+     "device": "iPhone 17",
+     "maxCredit": 615,
+     "category": "iPhone Trade-In Values"
+    },
+    {
+     "device": "Apple Watch Ultra 3",
+     "maxCredit": 430,
+     "category": "Apple Watch Trade In Values"
+    },
+    {
+     "device": "Apple Watch Series 11",
+     "maxCredit": 200,
+     "category": "Apple Watch Trade In Values"
+    },
+    {
+     "device": "Apple Watch SE (3rd generation)",
+     "maxCredit": 115,
+     "category": "Apple Watch Trade In Values"
+    },
+    {
+     "device": "Apple Watch Series 10",
+     "maxCredit": 155,
+     "category": "Apple Watch Trade In Values"
+    },
+    {
+     "device": "iPad Pro",
+     "maxCredit": 915,
+     "category": "iPad Trade In Values"
+    },
+    {
+     "device": "iPad",
+     "maxCredit": 300,
+     "category": "iPad Trade In Values"
+    },
+    {
+     "device": "iPad Air",
+     "maxCredit": 525,
+     "category": "iPad Trade In Values"
+    },
+    {
+     "device": "iPad mini",
+     "maxCredit": 340,
+     "category": "iPad Trade In Values"
+    },
+    {
+     "device": "MacBook Pro",
+     "maxCredit": 1435,
+     "category": "Mac Trade In Values"
+    },
+    {
+     "device": "MacBook Air",
+     "maxCredit": 795,
+     "category": "Mac Trade In Values"
+    },
+    {
+     "device": "iMac",
+     "maxCredit": 440,
+     "category": "Mac Trade In Values"
+    },
+    {
+     "device": "Mac mini",
+     "maxCredit": 645,
+     "category": "Mac Trade In Values"
+    },
+    {
+     "device": "Samsung Galaxy S22 Ultra 5G",
+     "maxCredit": 125,
+     "category": null
+    },
+    {
+     "device": "Samsung Galaxy S22 5G",
+     "maxCredit": 80,
+     "category": null
+    },
+    {
+     "device": "Google Pixel 9 Pro",
+     "maxCredit": 265,
+     "category": null
+    },
+    {
+     "device": "OnePlus 13",
+     "maxCredit": 250,
+     "category": null
+    }
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "brand": "Google",
+   "perModelTable": [
+    {
+     "device": "toward Pixel 11 Pro",
+     "oldDevice": "Pixel 10 Pro",
+     "maxCredit": 540.0,
+     "category": "typical trade-in, good condition"
+    },
+    {
+     "device": "toward Pixel 11 Pro Fold",
+     "oldDevice": "Pixel 10 Pro Fold",
+     "maxCredit": 890.0,
+     "category": "typical trade-in, good condition"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "brand": "Motorola",
+   "perModelTable": []
+  },
+  {
+   "date": "2027-01-01",
+   "brand": "Samsung",
+   "perModelTable": [
+    {
+     "device": "toward Galaxy S26 Ultra",
+     "maxCredit": 1020,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy S26+",
+     "maxCredit": 440,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy S26",
+     "maxCredit": 440,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy S26 FE",
+     "maxCredit": 440,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy Z Fold8",
+     "maxCredit": 800,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy Z Flip8",
+     "maxCredit": 400,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy A17 5G",
+     "maxCredit": 120,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy A27 5G",
+     "maxCredit": 120,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy A57 5G",
+     "maxCredit": 205,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "toward Galaxy Z Fold8 Ultra",
+     "maxCredit": 800,
+     "category": "instant trade-in credit"
+    },
+    {
+     "device": "Galaxy Z Fold8",
+     "maxCredit": 800,
+     "category": "standalone trade-in"
+    }
+   ]
   }
  ],
  "priceHistory": [
@@ -1339,7 +1524,7 @@
    "msrp": 1199.0,
    "price": 1199.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -1348,7 +1533,7 @@
    "msrp": 1299.0,
    "price": 1299.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -1357,7 +1542,7 @@
    "msrp": 799.0,
    "price": 799.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -1366,7 +1551,7 @@
    "msrp": 899.0,
    "price": 899.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -1375,7 +1560,7 @@
    "msrp": 699.0,
    "price": 699.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -1384,7 +1569,7 @@
    "msrp": 1099.0,
    "price": 1099.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -1393,7 +1578,7 @@
    "msrp": 1999.0,
    "price": 1999.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Samsung",
@@ -1402,7 +1587,7 @@
    "msrp": 1399.99,
    "price": 1049.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 1049.99
   },
   {
@@ -1412,7 +1597,7 @@
    "msrp": 1599.99,
    "price": 1249.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 1249.99
   },
   {
@@ -1422,7 +1607,7 @@
    "msrp": 1999.99,
    "price": 1649.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 1649.99
   },
   {
@@ -1432,7 +1617,7 @@
    "msrp": 1199.99,
    "price": 1199.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 1199.99
   },
   {
@@ -1442,7 +1627,7 @@
    "msrp": 1399.99,
    "price": 1399.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 1149.99
   },
   {
@@ -1452,7 +1637,7 @@
    "msrp": 999.99,
    "price": 849.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 849.99
   },
   {
@@ -1462,7 +1647,7 @@
    "msrp": 1199.99,
    "price": 999.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 999.99
   },
   {
@@ -1472,7 +1657,7 @@
    "msrp": 699.99,
    "price": 699.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 699.99
   },
   {
@@ -1482,7 +1667,7 @@
    "msrp": 799.99,
    "price": 799.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 799.99
   },
   {
@@ -1492,7 +1677,7 @@
    "msrp": 1899.99,
    "price": 1599.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 1599.99
   },
   {
@@ -1502,7 +1687,7 @@
    "msrp": 2099.99,
    "price": 1799.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 1799.99
   },
   {
@@ -1512,7 +1697,7 @@
    "msrp": 2499.99,
    "price": 2199.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 2199.99
   },
   {
@@ -1522,7 +1707,7 @@
    "msrp": 1199.99,
    "price": 1199.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 1199.99
   },
   {
@@ -1532,7 +1717,7 @@
    "msrp": 1399.99,
    "price": 1399.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 1399.99
   },
   {
@@ -1542,7 +1727,7 @@
    "msrp": 269.99,
    "price": 269.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 269.99
   },
   {
@@ -1552,7 +1737,7 @@
    "msrp": 379.99,
    "price": 379.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 379.99
   },
   {
@@ -1562,7 +1747,7 @@
    "msrp": 489.99,
    "price": 489.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 489.99
   },
   {
@@ -1572,7 +1757,7 @@
    "msrp": 609.99,
    "price": 609.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 609.99
   },
   {
@@ -1582,7 +1767,7 @@
    "msrp": 599.99,
    "price": 599.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 599.99
   },
   {
@@ -1592,7 +1777,7 @@
    "msrp": 679.99,
    "price": 679.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 679.99
   },
   {
@@ -1602,7 +1787,7 @@
    "msrp": 2099.99,
    "price": 2099.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 2099.99
   },
   {
@@ -1612,7 +1797,7 @@
    "msrp": 2299.99,
    "price": 2299.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 2299.99
   },
   {
@@ -1622,7 +1807,7 @@
    "msrp": 2699.99,
    "price": 2699.99,
    "first": "2026-12-31",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "lowest": 2699.99
   },
   {
@@ -1632,7 +1817,7 @@
    "msrp": 799.0,
    "price": 799.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Google",
@@ -1641,7 +1826,7 @@
    "msrp": 899.0,
    "price": 899.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Google",
@@ -1650,7 +1835,7 @@
    "msrp": 999.0,
    "price": 999.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Google",
@@ -1659,7 +1844,7 @@
    "msrp": 1199.0,
    "price": 1199.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Google",
@@ -1668,7 +1853,7 @@
    "msrp": 1219.0,
    "price": 1219.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Google",
@@ -1677,7 +1862,7 @@
    "msrp": 1449.0,
    "price": 1449.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Google",
@@ -1686,7 +1871,7 @@
    "msrp": 1799.0,
    "price": 1799.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Google",
@@ -1695,7 +1880,7 @@
    "msrp": 1919.0,
    "price": 1919.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Google",
@@ -1704,7 +1889,7 @@
    "msrp": 2149.0,
    "price": 2149.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Google",
@@ -1713,7 +1898,7 @@
    "msrp": 599.0,
    "price": 599.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Google",
@@ -1722,7 +1907,7 @@
    "msrp": 699.0,
    "price": 699.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Google",
@@ -1731,7 +1916,7 @@
    "msrp": 899.0,
    "price": 899.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Google",
@@ -1758,7 +1943,7 @@
    "msrp": 1299.0,
    "price": 1299.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Google",
@@ -1812,7 +1997,7 @@
    "storage": "",
    "price": 499.99,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Motorola",
@@ -1830,7 +2015,7 @@
    "storage": "128GB",
    "price": 249.99,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Motorola",
@@ -1839,7 +2024,7 @@
    "storage": "",
    "price": 249.99,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Motorola",
@@ -1866,7 +2051,7 @@
    "storage": "",
    "price": 549.99,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Motorola",
@@ -1893,7 +2078,7 @@
    "storage": "",
    "price": 1099.99,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Motorola",
@@ -1902,7 +2087,7 @@
    "storage": "512GB",
    "price": 1499.99,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Motorola",
@@ -1929,7 +2114,7 @@
    "storage": "",
    "price": 199.99,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Motorola",
@@ -1956,7 +2141,7 @@
    "storage": "",
    "price": 499.99,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Motorola",
@@ -1974,7 +2159,7 @@
    "storage": "256GB",
    "price": 499.99,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Motorola",
@@ -1984,6 +2169,114 @@
    "price": 599.99,
    "first": "2026-12-31",
    "last": "2026-12-31"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 11",
+   "storage": "512GB",
+   "msrp": 1099.0,
+   "price": 1099.0,
+   "first": "2027-01-01",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 11 Pro",
+   "storage": "256GB",
+   "msrp": 1199.0,
+   "price": 1199.0,
+   "first": "2027-01-01",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 11 Pro",
+   "storage": "512GB",
+   "msrp": 1399.0,
+   "price": 1399.0,
+   "first": "2027-01-01",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 11 Pro",
+   "storage": "1TB",
+   "msrp": 1799.0,
+   "price": 1799.0,
+   "first": "2027-01-01",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 11 Pro Fold",
+   "storage": "256GB",
+   "msrp": 1999.0,
+   "price": 1999.0,
+   "first": "2027-01-01",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 11 Pro Fold",
+   "storage": "512GB",
+   "msrp": 2199.0,
+   "price": 2199.0,
+   "first": "2027-01-01",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Google",
+   "model": "Pixel 11 Pro Fold",
+   "storage": "1TB",
+   "msrp": 2599.0,
+   "price": 2599.0,
+   "first": "2027-01-01",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Motorola",
+   "model": "moto g power 2026",
+   "msrp": 399.99,
+   "storage": "128GB",
+   "price": 399.99,
+   "first": "2027-01-01",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Motorola",
+   "model": "razr 2026",
+   "msrp": 799.99,
+   "storage": "",
+   "price": 799.99,
+   "first": "2027-01-01",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Motorola",
+   "model": "razr 2026",
+   "msrp": 899.99,
+   "storage": "",
+   "price": 899.99,
+   "first": "2027-01-01",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Motorola",
+   "model": "razr ultra 2025",
+   "msrp": 1299.99,
+   "storage": "512GB",
+   "price": 1299.99,
+   "first": "2027-01-01",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Motorola",
+   "model": "signature 27",
+   "msrp": 1599.99,
+   "storage": "",
+   "price": 1599.99,
+   "first": "2027-01-01",
+   "last": "2027-01-01"
   }
  ],
  "tradeInValueHistory": [
@@ -1993,7 +2286,7 @@
    "condition": "good",
    "value": 855,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2001,7 +2294,7 @@
    "condition": "damaged",
    "value": 385,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2009,7 +2302,7 @@
    "condition": "display",
    "value": 215,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2017,7 +2310,7 @@
    "condition": "good",
    "value": 220,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2025,7 +2318,7 @@
    "condition": "good",
    "value": 615,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2033,7 +2326,7 @@
    "condition": "damaged",
    "value": 275,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2041,7 +2334,7 @@
    "condition": "display",
    "value": 155,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2049,7 +2342,7 @@
    "condition": "good",
    "value": 360,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2057,7 +2350,7 @@
    "condition": "damaged",
    "value": 145,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2065,7 +2358,7 @@
    "condition": "display",
    "value": 80,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2073,7 +2366,7 @@
    "condition": "good",
    "value": 590,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2081,7 +2374,7 @@
    "condition": "damaged",
    "value": 265,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2089,7 +2382,7 @@
    "condition": "display",
    "value": 150,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2097,7 +2390,7 @@
    "condition": "good",
    "value": 120,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2105,7 +2398,7 @@
    "condition": "good",
    "value": 285,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2113,7 +2406,7 @@
    "condition": "damaged",
    "value": 115,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2121,7 +2414,7 @@
    "condition": "display",
    "value": 65,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2129,7 +2422,7 @@
    "condition": "good",
    "value": 145,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2137,7 +2430,7 @@
    "condition": "damaged",
    "value": 65,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2145,7 +2438,7 @@
    "condition": "display",
    "value": 35,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2153,7 +2446,7 @@
    "condition": "good",
    "value": 180,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2161,7 +2454,7 @@
    "condition": "damaged",
    "value": 80,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2169,7 +2462,7 @@
    "condition": "display",
    "value": 45,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2177,7 +2470,7 @@
    "condition": "good",
    "value": 740,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2185,7 +2478,7 @@
    "condition": "damaged",
    "value": 335,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2193,7 +2486,7 @@
    "condition": "display",
    "value": 185,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2201,7 +2494,7 @@
    "condition": "good",
    "value": 265,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2209,7 +2502,7 @@
    "condition": "damaged",
    "value": 105,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2217,7 +2510,7 @@
    "condition": "display",
    "value": 60,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2225,7 +2518,7 @@
    "condition": "good",
    "value": 65,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2233,7 +2526,7 @@
    "condition": "good",
    "value": 440,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2241,7 +2534,7 @@
    "condition": "damaged",
    "value": 200,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2249,7 +2542,7 @@
    "condition": "display",
    "value": 110,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2257,7 +2550,7 @@
    "condition": "good",
    "value": 80,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2265,7 +2558,7 @@
    "condition": "good",
    "value": 510,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2273,7 +2566,7 @@
    "condition": "damaged",
    "value": 205,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2281,7 +2574,7 @@
    "condition": "display",
    "value": 115,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2289,7 +2582,7 @@
    "condition": "good",
    "value": 570,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2297,7 +2590,7 @@
    "condition": "damaged",
    "value": 255,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2305,7 +2598,7 @@
    "condition": "display",
    "value": 145,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2313,7 +2606,7 @@
    "condition": "good",
    "value": 330,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2321,7 +2614,7 @@
    "condition": "damaged",
    "value": 130,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2329,7 +2622,7 @@
    "condition": "display",
    "value": 70,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2337,7 +2630,7 @@
    "condition": "good",
    "value": 90,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2345,7 +2638,7 @@
    "condition": "good",
    "value": 85,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2353,7 +2646,7 @@
    "condition": "good",
    "value": 445,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2361,7 +2654,7 @@
    "condition": "damaged",
    "value": 200,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2369,7 +2662,7 @@
    "condition": "display",
    "value": 110,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2377,7 +2670,7 @@
    "condition": "good",
    "value": 365,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2385,7 +2678,7 @@
    "condition": "damaged",
    "value": 160,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2393,7 +2686,7 @@
    "condition": "display",
    "value": 90,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2401,7 +2694,7 @@
    "condition": "good",
    "value": 215,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2409,7 +2702,7 @@
    "condition": "damaged",
    "value": 90,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2417,7 +2710,7 @@
    "condition": "display",
    "value": 50,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2425,7 +2718,7 @@
    "condition": "good",
    "value": 45,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2433,7 +2726,7 @@
    "condition": "good",
    "value": 75,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2441,7 +2734,7 @@
    "condition": "good",
    "value": 450,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2449,7 +2742,7 @@
    "condition": "damaged",
    "value": 185,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2457,7 +2750,7 @@
    "condition": "display",
    "value": 100,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2465,7 +2758,7 @@
    "condition": "good",
    "value": 145,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2473,7 +2766,7 @@
    "condition": "good",
    "value": 105,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2481,7 +2774,7 @@
    "condition": "good",
    "value": 285,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2489,7 +2782,7 @@
    "condition": "damaged",
    "value": 125,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2497,7 +2790,7 @@
    "condition": "display",
    "value": 70,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2505,7 +2798,7 @@
    "condition": "good",
    "value": 125,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2513,7 +2806,7 @@
    "condition": "good",
    "value": 195,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2521,7 +2814,7 @@
    "condition": "damaged",
    "value": 90,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2529,7 +2822,7 @@
    "condition": "display",
    "value": 50,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2537,7 +2830,7 @@
    "condition": "good",
    "value": 305,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2545,7 +2838,7 @@
    "condition": "damaged",
    "value": 125,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2553,7 +2846,7 @@
    "condition": "display",
    "value": 70,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2561,7 +2854,7 @@
    "condition": "good",
    "value": 325,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2569,7 +2862,7 @@
    "condition": "damaged",
    "value": 145,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2577,7 +2870,7 @@
    "condition": "display",
    "value": 80,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2585,7 +2878,7 @@
    "condition": "good",
    "value": 55,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2593,7 +2886,7 @@
    "condition": "good",
    "value": 180,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Apple",
@@ -2601,7 +2894,7 @@
    "condition": "good",
    "value": 35,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Samsung",
@@ -2609,7 +2902,7 @@
    "condition": "good",
    "value": 308.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Samsung",
@@ -2617,7 +2910,7 @@
    "condition": "good",
    "value": 546.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Samsung",
@@ -2625,7 +2918,7 @@
    "condition": "good",
    "value": 213.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Samsung",
@@ -2633,7 +2926,7 @@
    "condition": "good",
    "value": 406.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Samsung",
@@ -2641,7 +2934,7 @@
    "condition": "good",
    "value": 166.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Samsung",
@@ -2649,7 +2942,7 @@
    "condition": "good",
    "value": 278.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Samsung",
@@ -2657,7 +2950,7 @@
    "condition": "good",
    "value": 380.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Samsung",
@@ -2665,7 +2958,7 @@
    "condition": "good",
    "value": 257.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Samsung",
@@ -2673,7 +2966,7 @@
    "condition": "good",
    "value": 176.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Samsung",
@@ -2681,7 +2974,7 @@
    "condition": "good",
    "value": 176.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Samsung",
@@ -2689,7 +2982,7 @@
    "condition": "good",
    "value": 454.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Samsung",
@@ -2697,7 +2990,7 @@
    "condition": "good",
    "value": 215.0,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   }
  ]
 }
