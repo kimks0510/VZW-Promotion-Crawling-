@@ -92,7 +92,7 @@ const brandForModel = (model, fallback) => {
 // ("Galaxy Z Flip8 is built for easy content capture", "iPhone with AT",
 // "Galaxy A57 5G for"): cut sentence tails so rows read as model names.
 const cleanModel = (m = "", brand = "") => {
-  let out = m.replace(new RegExp(`^${brand}\\s+`, "i"), "").trim();
+  let out = m.replace(new RegExp(`^${brand}\\s+`, "i"), "").replace(/ - with Crystals by Swarovski®?/i, " Swarovski").trim();
   out = out.split(/\s+(?:is built|is|for|with|built|easy|content)\b/i)[0].trim();
   out = out.replace(/\s+\d+\s*GB$/i, "").replace(/\(Certified Pre-Owned\)/i, "(CPO)").replace(/&amp;/g, "&").trim();
   // Rows collected before the AT&T parser fix carry a name cut mid-word.
@@ -127,6 +127,13 @@ function generationCohort(model = "") {
 // Seg column. Rows run segment by segment, SS first and the Co.A counterpart
 // right under it: S(N) S26 then 18 Pro Max..., Z(N) Fold8/Flip8 then Duo,
 // FE then 17e, A High/Mid/Entry, then the same again for N-1. N = current-year line.
+// A current phone missing from launches.json says so, instead of silently showing nothing.
+const launchNote = (row, country) => {
+  const phone = /^(?:galaxy (?:[saz]\d|z |xcover)|iphone (?!전)|pixel \d|razr|edge|moto|signature)/i.test(row.model.replace(/^(?:samsung|apple|google|motorola) /i, ""));
+  if (country !== "US" || !phone || row.seg.rank === 1000 || /CPO/.test(row.model)) return null;
+  const l = launchOf(row.model);
+  return l ? `${l.date.slice(2).replace(/-0?/g, ".")} 출시` : "출시일 미확인";
+};
 const SEG_TIER = { S: 0, Z: 1, FE: 2, A: 3 };
 const A_CLASS = { 5: ["High", 0], 3: ["Mid", 1], 2: ["Mid", 1], 1: ["Entry", 2], 0: ["Entry", 2] };
 export function segOf(brand, model = "") {
@@ -343,6 +350,10 @@ export function usOffers(deep, catalog, manufacturer, history) {
       const stretches = lines.filter((p) => p.storage === base).sort((a, b) => b.first.localeCompare(a.first));
       if (stretches.length) {
         const lastDay = stretches[0].last;
+        const moves = lines.filter((p) => p.last === lastDay).map((p) => {
+          const was = lines.filter((w) => w.storage === p.storage && w.last < p.first).sort((a, b) => b.last.localeCompare(a.last))[0];
+          return was && was.msrp !== p.msrp ? { storage: p.storage || "기본", from: was.msrp, to: p.msrp, date: p.first } : null;
+        }).filter(Boolean).sort((a, b) => a.to - b.to);
         for (const p of stretches) offers.push({
           id: `mfr-${brand}-${row.model}-${p.first}`, carrier: `${brand}닷컴`, brand,
           model: cleanModel(row.model, brand), category: "참고", store: p,
@@ -353,6 +364,7 @@ export function usOffers(deep, catalog, manufacturer, history) {
           tierCredits: [null, null, null], mrcHigh: null, econ: [],
           first: parseDate(p.first), last: parseDate(p.last),
           status: p.last === lastDay ? "ongoing" : "ended", stale: !!entry.stale, seeded: p === stretches.at(-1),
+          moves: p.last === lastDay ? moves : [],
           periodText: `${fmtDate(parseDate(p.first))} ~ ${p.last === lastDay ? "진행중" : fmtDate(parseDate(p.last))}`,
           title: "제조사 직판가", termMonths: null, currency: "USD", record: null,
         });
@@ -550,7 +562,7 @@ function amountText(o) {
     return `${o.monthly != null ? `${money(o.monthly, 0, o.currency)}/mo` : "미확인"} · Port-in 할인`;
   if (o.store) {
     const { msrp, price } = o.store;
-    return `${msrp > price ? `RRP ${money(msrp, 0)} → ${money(price, 0)} (−${money(msrp - price, 0)})` : `RRP ${money(price, 0)}`}${o.tradeMax ? ` · TIV ${o.tradeDevice ? "예상" : "최대"} ${money(o.tradeMax, 0)}` : ""}`;
+    return `${o.moves?.length ? `${o.moves[0].storage} RRP ${moveText(o.moves[0])} · ` : ""}${msrp > price ? `RRP ${money(msrp, 0)} → ${money(price, 0)} (−${money(msrp - price, 0)})` : `RRP ${money(price, 0)}`}${o.tradeMax ? ` · TIV ${o.tradeDevice ? "예상" : "최대"} ${money(o.tradeMax, 0)}` : ""}`;
   }
   if (o.category === "참고") {
     return o.netPrice != null
@@ -673,7 +685,7 @@ function HoverCard({ root, offers, country }) {
     </tbody></table>}
     {todo && <p><b>조건:</b> {todo}</p>}
     <p>{o.periodText}</p>
-    {launchOf(displayModel(o.model)) && <p>출시일 {launchOf(displayModel(o.model))}</p>}
+    {launchOf(o.model) && <p>미국 출시일 {launchOf(o.model).date}</p>}
     {readNote(o) && <p>{readNote(o)}</p>}
     {termsNote(o) && <p>{termsNote(o)}</p>}
   </div>;
@@ -1053,6 +1065,7 @@ export function explainOffer(o, country) {
     add("기간", o.statedEndDate ? `종료 ${o.statedEndDate}` : `종료일 없음 · ${pt}`);
   } else if (o.store) {
     const { msrp, price } = o.store;
+    if (o.moves?.length) add("RRP 변동", o.moves.map((m) => `${m.storage} ${moveText(m)}`).join(" · "));
     add("할인", msrp > price ? `RRP ${money(msrp, 2)}에서 ${money(msrp - price, 0)} 인하해 ${money(price, 2)} · 반납 없이 적용` : "RRP 그대로 판매");
     if (o.tradeMax && o.tradeDevice) add("T/I", `${o.tradeDevice} 정상 상태 T/I 시 예상 ${money(o.tradeMax, 0)} · 다른 기종은 로그인해야 보임`);
     else if (o.tradeMax) add("T/I", `최대 ${money(o.tradeMax, 0)}${o.brand === "Samsung" ? " · RRP 인하와 함께 적용되는지는 페이지에 없음" : ""}`);
@@ -1126,6 +1139,7 @@ const PAIRS = [
   ["FE", /^galaxy s26 fe$/i, /^iphone 17e$/i],
   ["S 기본", /^galaxy s26$/i, /^iphone 18 pro$/i],
 ];
+const moveText = (m) => `${money(m.from, 0)} → ${money(m.to, 0)} (${mmdd(parseDate(m.date))})`;
 const PRICE_KEYS = [["mrcHigh", "월", "/mo"], ["netPrice", "실구매가", ""], ["upfront", "기기값", ""], ["monthly", "기기 월", "/mo"], ["credit", "크레딧", ""]];
 export function buildInsights(all, today) {
   const offers = all;
@@ -1141,7 +1155,11 @@ export function buildInsights(all, today) {
   const store = live.filter((o) => o.store);
   if (store.length && store.length === live.length && new Set(live.map((o) => o.carrier)).size === 1) {
     const cut = store.filter((o) => o.credit).sort((a, b) => b.credit - a.credit);
-    return [{ tag: "RRP 인하", title: cut.length ? `${store.length}개 모델 중 ${cut.length}개 인하` : "인하 없음",
+    // List prices that moved in the last two weeks come first: they are news, a markdown may be old.
+    const moved = [...new Map(store.filter((o) => o.moves?.some((m) => parseDate(m.date) > today - 14 * DAY)).map((o) => [o.model, o])).values()]
+      .sort((a, b) => b.moves[0].to - a.moves[0].to);
+    return [...(moved.length ? [{ tag: "RRP 변동", title: `${moved.length}개 모델 ${moved.every((o) => o.moves.every((m) => m.to > m.from)) ? "인상" : "변동"}`,
+      lines: moved.slice(0, 4).map((o) => `${name(o)} ${o.moves[0].storage} ${moveText(o.moves[0])}`) }] : []), { tag: "RRP 인하", title: cut.length ? `${store.length}개 모델 중 ${cut.length}개 인하` : "인하 없음",
       lines: cut.slice(0, 3).map((o) => `${name(o)} ${usd(o.store.msrp, 0)} → ${usd(o.store.price, 0)}`) }];
   }
 
@@ -1385,7 +1403,8 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
   const x = (t) => Math.max(0, Math.min(totalDays, (t - start) / DAY)) * dayW;
   // Launch dates inside the visible dates; labels that would touch go one line down.
   const ends = [];
-  const launches = country !== "US" ? [] : LAUNCHES.map((l) => ({ ...l, t: parseDate(l.date) }))
+  const shownBrands = new Set(filtered.map((o) => o.brand));
+  const launches = country !== "US" ? [] : LAUNCHES.filter((l) => shownBrands.has(l.brand)).map((l) => ({ ...l, t: parseDate(l.date) }))
     .filter((l) => l.t >= start && l.t <= today).sort((a, b) => a.t - b.t).map((l) => {
       const text = `${l.label} ${mmdd(l.t)}`, left = x(l.t), width = text.length * 7 + 18;
       const at = Math.max(0, Math.min(left, totalDays * dayW - width)); // near the right edge the label sits left of its line
@@ -1607,7 +1626,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
                 {!compact && <span className={`cal-act act-${row.carrier.replace(/[^a-z]/gi, "")}`} style={{ width: colW.act }}>{row.carrier}</span>}
                 <span className={`cal-vendor vendor-${row.brand}`} style={{ width: colW.vendor }}><b>{{ Google: "GG", Motorola: "MT" }[row.brand] || vendorLabel(row.brand)}</b></span>
                 <span className={`cal-seg seg-${row.brand}`} style={{ width: colW.seg }}>{row.seg.label}</span>
-                <span className="cal-model" style={{ width: colW.model }}><b>{displayModel(row.model)}</b>{row.retail != null && <small>{((s) => s && s.price < s.msrp ? <><s>{money(s.msrp, 0)}</s> <b className="cal-cut">{money(s.price, 0)}</b></> : `${row.offers[0]?.currency === "CAD" ? "CA" : ""}${money(row.retail, 0)}`)(row.offers.find((o) => o.store && o.status === "ongoing")?.store)}{launchOf(displayModel(row.model)) && <i className="cal-launched">{launchOf(displayModel(row.model)).slice(2).replace(/-0?/g, ".")} 출시</i>}</small>}</span>
+                <span className="cal-model" style={{ width: colW.model }}><b>{displayModel(row.model)}</b>{(row.retail != null || launchNote(row, country)) && <small>{row.retail != null && ((s) => s && s.price < s.msrp ? <><s>{money(s.msrp, 0)}</s> <b className="cal-cut">{money(s.price, 0)}</b></> : `${row.offers[0]?.currency === "CAD" ? "CA" : ""}${money(row.retail, 0)}`)(row.offers.find((o) => o.store && o.status === "ongoing")?.store)}{launchNote(row, country) && <i className="cal-launched">{launchNote(row, country)}</i>}</small>}</span>
                 {!compact && <span style={{ width: colW.cat }}>{row.categoryLabel || categoryLabel(row.category)}</span>}
                 {hasTiers && <span className={`cal-tiercol ${row.tiered ? "split" : ""}`} style={{ width: colW.tier }}>
                   {row.tiered && row.lines.map(({ o, tier }, i) => <b key={i} data-offer={o.id}
@@ -1692,7 +1711,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
         <div className="cal-detail-head">
           <strong>{selected.carrier} · {vendorLabel(selected.brand)} {displayModel(selected.model)} · {selected.categoryLabel || categoryLabel(selected.category)}</strong>
           <span>{selected.line} · {selected.periodText}</span>
-          {launchOf(displayModel(selected.model)) && <span>출시일 {launchOf(displayModel(selected.model))}</span>}
+          {launchOf(selected.model) && <span>미국 출시일 <a href={launchOf(selected.model).url} target="_blank" rel="noreferrer">{launchOf(selected.model).date}</a></span>}
           {readNote(selected) && <span>{readNote(selected)}</span>}
           {termsNote(selected) && <span>{termsNote(selected)}</span>}
           <button onClick={() => setSelected(null)}>닫기</button>
