@@ -1608,6 +1608,1963 @@
       }
     }
   ],
+  "officialOffers": [
+    {
+      "id": "261273",
+      "code": "S219",
+      "title": "Google Pixel Promo with Trade",
+      "startDate": "2026-12-30",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": [
+        {
+          "credit": 1100.0,
+          "device": "Pixel 8"
+        },
+        {
+          "credit": 550.0,
+          "device": "Pixel 7"
+        }
+      ]
+    },
+    {
+      "id": "261274",
+      "code": "S220",
+      "title": "T-Mix Pixel Promo with Trade",
+      "startDate": "2026-12-30",
+      "endDate": null,
+      "planFloor": 75,
+      "tradeExamples": [
+        {
+          "credit": 1100.0,
+          "device": "Pixel 10"
+        },
+        {
+          "credit": 550.0,
+          "device": "Pixel 4"
+        }
+      ]
+    },
+    {
+      "id": "261267",
+      "code": "S202",
+      "title": "Apple iPhone Promo with New Line",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "planFloor": 45,
+      "tradeExamples": []
+    },
+    {
+      "id": "261270",
+      "code": "S203",
+      "title": "Samsung Galaxy Promo with New Line",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": []
+    },
+    {
+      "id": "261268",
+      "code": "S204",
+      "title": "T-Mix Samsung Galaxy with New Line",
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "planFloor": 55,
+      "tradeExamples": []
+    },
+    {
+      "id": "261148",
+      "code": "S151",
+      "title": "Google Pixel Promo with Trade",
+      "startDate": "2026-12-03",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": [
+        {
+          "credit": 500.0,
+          "device": "Google Pixel 9"
+        },
+        {
+          "credit": 250.0,
+          "device": "Google Pixel 4"
+        }
+      ]
+    },
+    {
+      "id": "261244",
+      "code": "S152",
+      "title": "Apple iPad Promo with New Line",
+      "startDate": "2026-12-03",
+      "endDate": null,
+      "planFloor": 25,
+      "tradeExamples": []
+    },
+    {
+      "id": "261175",
+      "code": "S146",
+      "title": "Google Pixel Promo with Trade",
+      "startDate": "2026-12-03",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": [
+        {
+          "credit": 900.0,
+          "device": "any device"
+        }
+      ]
+    },
+    {
+      "id": "261149",
+      "code": "S157",
+      "title": "T-Mix Android Promo with Trade",
+      "startDate": "2026-12-03",
+      "endDate": null,
+      "planFloor": 55,
+      "tradeExamples": [
+        {
+          "credit": 500.0,
+          "device": "moto razr 2025"
+        },
+        {
+          "credit": 250.0,
+          "device": "moto razr 2023"
+        }
+      ]
+    },
+    {
+      "id": "261257",
+      "code": "S145",
+      "title": "Apple Watch Buy2 Promo with New Line",
+      "startDate": "2026-11-24",
+      "endDate": null,
+      "planFloor": 10,
+      "tradeExamples": []
+    },
+    {
+      "id": "261208",
+      "code": "S139",
+      "title": "T-Mix Apple iPhone with New Line",
+      "startDate": "2026-11-19",
+      "endDate": null,
+      "planFloor": 55,
+      "tradeExamples": [
+        {
+          "credit": 830.0,
+          "device": "iPhone 16"
+        },
+        {
+          "credit": 630.0,
+          "device": "iPhone 14"
+        }
+      ]
+    },
+    {
+      "id": "261225",
+      "code": "S141",
+      "title": "Apple iPhone Promo with New Line",
+      "startDate": "2026-11-19",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "261058",
+      "code": "S142",
+      "title": "Moto Razr Promo with Trade",
+      "startDate": "2026-11-19",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": [
+        {
+          "credit": 1100.0,
+          "device": "motorola razr 2025"
+        },
+        {
+          "credit": 550.0,
+          "device": "motorola edge 2021"
+        }
+      ]
+    },
+    {
+      "id": "261173",
+      "code": "S140",
+      "title": "T-Mix Apple iPhone with New Line",
+      "startDate": "2026-11-19",
+      "endDate": null,
+      "planFloor": 55,
+      "tradeExamples": []
+    },
+    {
+      "id": "260873",
+      "code": "S133",
+      "title": "Apple Watch Promo with New Line",
+      "startDate": "2026-11-19",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "260890",
+      "code": "S134",
+      "title": "Moto Watch Promo with New Line",
+      "startDate": "2026-11-19",
+      "endDate": null,
+      "planFloor": 10,
+      "tradeExamples": []
+    },
+    {
+      "id": "261088",
+      "code": "S100",
+      "title": "T-Mix Android Phone Promo with New Line",
+      "startDate": "2026-11-13",
+      "endDate": null,
+      "planFloor": 55,
+      "tradeExamples": []
+    },
+    {
+      "id": "261089",
+      "code": "S098",
+      "title": "T-Mix Moto Promo with New Service",
+      "startDate": "2026-11-13",
+      "endDate": null,
+      "planFloor": 55,
+      "tradeExamples": []
+    },
+    {
+      "id": "261090",
+      "code": "S107",
+      "title": "T-Mix Pixel Promo with New Service",
+      "startDate": "2026-11-13",
+      "endDate": null,
+      "planFloor": 55,
+      "tradeExamples": []
+    },
+    {
+      "id": "261121",
+      "code": "S113",
+      "title": "Android Phone with New Line",
+      "startDate": "2026-11-13",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": []
+    },
+    {
+      "id": "261201",
+      "code": "S123",
+      "title": "T-Mix Samsung Galaxy with New Service",
+      "startDate": "2026-11-13",
+      "endDate": null,
+      "planFloor": 55,
+      "tradeExamples": []
+    },
+    {
+      "id": "261191",
+      "code": "S119",
+      "title": "T-Mix Apple iPhone with Trade",
+      "startDate": "2026-11-13",
+      "endDate": null,
+      "planFloor": 95,
+      "tradeExamples": [
+        {
+          "credit": 1200.0,
+          "device": "iPhone 16"
+        },
+        {
+          "credit": 930.0,
+          "device": "iPhone 14"
+        }
+      ]
+    },
+    {
+      "id": "261188",
+      "code": "S121",
+      "title": "T-Mix Apple iPhone with Trade",
+      "startDate": "2026-11-13",
+      "endDate": null,
+      "planFloor": 75,
+      "tradeExamples": [
+        {
+          "credit": 930.0,
+          "device": "iPhone 16"
+        },
+        {
+          "credit": 730.0,
+          "device": "iPhone 14"
+        },
+        {
+          "credit": 400.0,
+          "device": "iPhone 1"
+        }
+      ]
+    },
+    {
+      "id": "261189",
+      "code": "S120",
+      "title": "T-Mix Apple iPhone with Trade",
+      "startDate": "2026-11-13",
+      "endDate": null,
+      "planFloor": 75,
+      "tradeExamples": [
+        {
+          "credit": 930.0,
+          "device": "iPhone 16"
+        },
+        {
+          "credit": 730.0,
+          "device": "iPhone 14"
+        }
+      ]
+    },
+    {
+      "id": "261190",
+      "code": "S118",
+      "title": "T-Mix Apple iPhone with Trade",
+      "startDate": "2026-11-13",
+      "endDate": null,
+      "planFloor": 95,
+      "tradeExamples": [
+        {
+          "credit": 1200.0,
+          "device": "iPhone 16"
+        },
+        {
+          "credit": 930.0,
+          "device": "iPhone 14"
+        },
+        {
+          "credit": 500.0,
+          "device": "iPhone 1"
+        }
+      ]
+    },
+    {
+      "id": "261200",
+      "code": "S116",
+      "title": "Samsung Galaxy Promo with New Line",
+      "startDate": "2026-11-13",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": []
+    },
+    {
+      "id": "261194",
+      "code": "S114",
+      "title": "Apple iPhone Promo with New Line",
+      "startDate": "2026-11-13",
+      "endDate": null,
+      "planFloor": 45,
+      "tradeExamples": [
+        {
+          "credit": 630.0,
+          "device": "iPhone 16"
+        },
+        {
+          "credit": 430.0,
+          "device": "iPhone 14"
+        },
+        {
+          "credit": 300.0,
+          "device": "iPhone 1"
+        }
+      ]
+    },
+    {
+      "id": "261037",
+      "code": "S048",
+      "title": "Google Pixel Promo with Trade",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": [
+        {
+          "credit": 1100.0,
+          "device": "Pixel 10"
+        },
+        {
+          "credit": 550.0,
+          "device": "Pixel 5"
+        }
+      ]
+    },
+    {
+      "id": "260990",
+      "code": "S053",
+      "title": "Google Pixel Promo with New Line",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "261141",
+      "code": "S089",
+      "title": "T-Mix Samsung Galaxy with New Line",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 55,
+      "tradeExamples": []
+    },
+    {
+      "id": "260872",
+      "code": "S072",
+      "title": "Pixel Watch with New Line",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "261066",
+      "code": "S106",
+      "title": "T-Mix Smartphone Promo",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 75,
+      "tradeExamples": []
+    },
+    {
+      "id": "261112",
+      "code": "S105",
+      "title": "T-Mix Smartphone Promo",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 95,
+      "tradeExamples": []
+    },
+    {
+      "id": "261113",
+      "code": "S104",
+      "title": "T-Mix Smartphone Promo",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "261114",
+      "code": "S103",
+      "title": "T-Mix Smartphone Promo",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "261062",
+      "code": "S102",
+      "title": "T-Mix Smartphone Promo",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "261061",
+      "code": "S101",
+      "title": "T-Mix Smartphone Promo",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "261085",
+      "code": "S092",
+      "title": "T-Mix Google Pixel with New Line",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 75,
+      "tradeExamples": []
+    },
+    {
+      "id": "261050",
+      "code": "S095",
+      "title": "T-Mix Apple iPhone with New Service",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 75,
+      "tradeExamples": []
+    },
+    {
+      "id": "261049",
+      "code": "S094",
+      "title": "T-Mix Apple iPhone with New Service",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 95,
+      "tradeExamples": []
+    },
+    {
+      "id": "261067",
+      "code": "S088",
+      "title": "T-Mix Moto Razr with New Line",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 75,
+      "tradeExamples": []
+    },
+    {
+      "id": "261060",
+      "code": "S080",
+      "title": "T-Mix Moto Razr with Trade",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 75,
+      "tradeExamples": [
+        {
+          "credit": 1100.0,
+          "device": "motorola razr+ 2023"
+        },
+        {
+          "credit": 550.0,
+          "device": "motorola Edge 2024"
+        }
+      ]
+    },
+    {
+      "id": "261051",
+      "code": "S087",
+      "title": "T-Mix Samsung Galaxy with New Line",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 75,
+      "tradeExamples": []
+    },
+    {
+      "id": "261057",
+      "code": "S079",
+      "title": "T-Mix Samsung Galaxy with Trade",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 75,
+      "tradeExamples": [
+        {
+          "credit": 1000.0,
+          "device": "Samsung Galaxy S20"
+        },
+        {
+          "credit": 500.0,
+          "device": "Samsung Galaxy A14"
+        }
+      ]
+    },
+    {
+      "id": "261165",
+      "code": "S112",
+      "title": "T-Mix Samsung Galaxy with New Line",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 95,
+      "tradeExamples": []
+    },
+    {
+      "id": "261166",
+      "code": "S111",
+      "title": "T-Mix Samsung Galaxy with Trade",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 95,
+      "tradeExamples": [
+        {
+          "credit": 1200.0,
+          "device": "Samsung Galaxy S20"
+        },
+        {
+          "credit": 600.0,
+          "device": "Samsung Galaxy A14"
+        }
+      ]
+    },
+    {
+      "id": "261052",
+      "code": "S090",
+      "title": "T-Mix Android Phone with New Line",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 55,
+      "tradeExamples": []
+    },
+    {
+      "id": "260853",
+      "code": "R863",
+      "title": "Apple iPhone Promo with Trade",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 100,
+      "tradeExamples": [
+        {
+          "credit": 1200.0,
+          "device": "iPhone 16"
+        },
+        {
+          "credit": 930.0,
+          "device": "iPhone 14"
+        },
+        {
+          "credit": 500.0,
+          "device": "iPhone 6"
+        }
+      ]
+    },
+    {
+      "id": "260852",
+      "code": "R865",
+      "title": "Apple iPhone Promo with Trade",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": [
+        {
+          "credit": 1000.0,
+          "device": "iPhone 16"
+        },
+        {
+          "credit": 730.0,
+          "device": "iPhone 14"
+        },
+        {
+          "credit": 500.0,
+          "device": "iPhone 1"
+        }
+      ]
+    },
+    {
+      "id": "260851",
+      "code": "R867",
+      "title": "Apple iPhone Promo with Trade",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": [
+        {
+          "credit": 930.0,
+          "device": "iPhone 16"
+        },
+        {
+          "credit": 730.0,
+          "device": "iPhone 14"
+        },
+        {
+          "credit": 400.0,
+          "device": "iPhone 1"
+        }
+      ]
+    },
+    {
+      "id": "260850",
+      "code": "R868",
+      "title": "Apple iPhone Promo with Trade",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 70,
+      "tradeExamples": [
+        {
+          "credit": 730.0,
+          "device": "iPhone 16"
+        },
+        {
+          "credit": 530.0,
+          "device": "iPhone 14"
+        },
+        {
+          "credit": 300.0,
+          "device": "iPhone 1"
+        }
+      ]
+    },
+    {
+      "id": "261068",
+      "code": "S054",
+      "title": "Moto Razr Promo with New Line",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": []
+    },
+    {
+      "id": "261134",
+      "code": "S045",
+      "title": "Samsung Galaxy Promo with New Line",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": []
+    },
+    {
+      "id": "261156",
+      "code": "S055",
+      "title": "Samsung Galaxy Promo with New Line",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": []
+    },
+    {
+      "id": "261163",
+      "code": "S110",
+      "title": "Samsung Galaxy Promo with New Line",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 100,
+      "tradeExamples": []
+    },
+    {
+      "id": "261159",
+      "code": "S050",
+      "title": "Samsung Galaxy Promo with Trade",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": [
+        {
+          "credit": 1000.0,
+          "device": "Samsung Galaxy S20"
+        },
+        {
+          "credit": 500.0,
+          "device": "Samsung Galaxy A14"
+        }
+      ]
+    },
+    {
+      "id": "261160",
+      "code": "S051",
+      "title": "Samsung Galaxy Promo with Trade",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": [
+        {
+          "credit": 300.0,
+          "device": "Samsung Galaxy S20"
+        },
+        {
+          "credit": 150.0,
+          "device": "Samsung Galaxy A14"
+        }
+      ]
+    },
+    {
+      "id": "261162",
+      "code": "S052",
+      "title": "Samsung Galaxy Promo with Trade",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 50,
+      "tradeExamples": [
+        {
+          "credit": 150.0,
+          "device": "Samsung Galaxy S20"
+        },
+        {
+          "credit": 75.0,
+          "device": "Samsung Galaxy A14"
+        }
+      ]
+    },
+    {
+      "id": "261164",
+      "code": "S109",
+      "title": "Samsung Galaxy Promo with Trade",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 100,
+      "tradeExamples": [
+        {
+          "credit": 1200.0,
+          "device": "Samsung Galaxy S20"
+        },
+        {
+          "credit": 600.0,
+          "device": "Samsung Galaxy A14"
+        }
+      ]
+    },
+    {
+      "id": "260995",
+      "code": "S057",
+      "title": "Apple iPhone Promo with New Service",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 100,
+      "tradeExamples": []
+    },
+    {
+      "id": "260994",
+      "code": "S058",
+      "title": "Apple iPhone Promo with New Service",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": []
+    },
+    {
+      "id": "260993",
+      "code": "S059",
+      "title": "Apple iPhone Promo with New Service",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": []
+    },
+    {
+      "id": "260992",
+      "code": "S060",
+      "title": "Apple iPhone Promo with New Service",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 70,
+      "tradeExamples": []
+    },
+    {
+      "id": "260991",
+      "code": "S047",
+      "title": "Apple iPhone Promo with Trade",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": [
+        {
+          "credit": 830.0,
+          "device": "iPhone 16"
+        },
+        {
+          "credit": 630.0,
+          "device": "iPhone 14"
+        },
+        {
+          "credit": 400.0,
+          "device": "iPhone 1"
+        }
+      ]
+    },
+    {
+      "id": "261108",
+      "code": "S064",
+      "title": "Apple iPhone Promo with New Line",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": []
+    },
+    {
+      "id": "261059",
+      "code": "S081",
+      "title": "T-Mix Moto Phone Promo with Trade",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 55,
+      "tradeExamples": [
+        {
+          "credit": 500.0,
+          "device": "moto razr 2025"
+        },
+        {
+          "credit": 250.0,
+          "device": "moto razr 2023"
+        }
+      ]
+    },
+    {
+      "id": "261081",
+      "code": "S091",
+      "title": "T-Mix Android Phone with New Line",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 55,
+      "tradeExamples": []
+    },
+    {
+      "id": "261079",
+      "code": "S096",
+      "title": "T-Mix Apple iPhone with New Service",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 55,
+      "tradeExamples": []
+    },
+    {
+      "id": "261074",
+      "code": "S076",
+      "title": "T-Mix Smartphone Promo with Trade",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 45,
+      "tradeExamples": []
+    },
+    {
+      "id": "261073",
+      "code": "S075",
+      "title": "T-Mix Moto Promo with Trade",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 45,
+      "tradeExamples": []
+    },
+    {
+      "id": "261087",
+      "code": "S086",
+      "title": "T-Mix Apple iPhone Promo with Trade",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 55,
+      "tradeExamples": [
+        {
+          "credit": 300.0,
+          "device": "iPhone 14"
+        },
+        {
+          "credit": 150.0,
+          "device": "iPhone 1"
+        }
+      ]
+    },
+    {
+      "id": "261143",
+      "code": "S093",
+      "title": "T-Mix Apple iPhone with New Line",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": 55,
+      "tradeExamples": []
+    },
+    {
+      "id": "261161",
+      "code": "S082",
+      "title": "T-Mix Samsung Galaxy Promo with Trade",
+      "startDate": "2026-11-05",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": [
+        {
+          "credit": 300.0,
+          "device": "Samsung Galaxy S20"
+        },
+        {
+          "credit": 150.0,
+          "device": "Samsung Galaxy A14"
+        }
+      ]
+    },
+    {
+      "id": "260842",
+      "code": "R884",
+      "title": "Apple iPhone Promo with Trade",
+      "startDate": "2026-10-29",
+      "endDate": null,
+      "planFloor": 100,
+      "tradeExamples": []
+    },
+    {
+      "id": "260843",
+      "code": "R886",
+      "title": "Apple iPhone Promo with Trade",
+      "startDate": "2026-10-29",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": []
+    },
+    {
+      "id": "260844",
+      "code": "R888",
+      "title": "Apple iPhone Promo with Trade",
+      "startDate": "2026-10-29",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": []
+    },
+    {
+      "id": "260845",
+      "code": "R890",
+      "title": "Apple iPhone Promo with Trade",
+      "startDate": "2026-10-29",
+      "endDate": null,
+      "planFloor": 70,
+      "tradeExamples": []
+    },
+    {
+      "id": "261042",
+      "code": "R995",
+      "title": "Apple iPhone Promo with New Service",
+      "startDate": "2026-10-29",
+      "endDate": null,
+      "planFloor": 100,
+      "tradeExamples": []
+    },
+    {
+      "id": "261041",
+      "code": "R996",
+      "title": "Apple iPhone Promo with New Service",
+      "startDate": "2026-10-29",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": []
+    },
+    {
+      "id": "261040",
+      "code": "R997",
+      "title": "Apple iPhone Promo with New Service",
+      "startDate": "2026-10-29",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": []
+    },
+    {
+      "id": "261039",
+      "code": "R998",
+      "title": "Apple iPhone Promo with New Service",
+      "startDate": "2026-10-29",
+      "endDate": null,
+      "planFloor": 70,
+      "tradeExamples": []
+    },
+    {
+      "id": "260877",
+      "code": "R989",
+      "title": "Walmart Android Phone Promo",
+      "startDate": "2026-10-07",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": []
+    },
+    {
+      "id": "260884",
+      "code": "R990",
+      "title": "Walmart iPhone Promo with New Service",
+      "startDate": "2026-10-07",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": []
+    },
+    {
+      "id": "260894",
+      "code": "R933",
+      "title": "Smartphone Promo with Trade",
+      "startDate": "2026-10-01",
+      "endDate": null,
+      "planFloor": 50,
+      "tradeExamples": []
+    },
+    {
+      "id": "260820",
+      "code": "R981",
+      "title": "Samsung Tab Promo with New Line",
+      "startDate": "2026-10-01",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "260914",
+      "code": "R937",
+      "title": "Smartphone Promo with Trade",
+      "startDate": "2026-10-01",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "260910",
+      "code": "R949",
+      "title": "Android Phone Promo with New Line",
+      "startDate": "2026-10-01",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "260900",
+      "code": "R936",
+      "title": "Moto Razr Promo with Trade",
+      "startDate": "2026-10-01",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": [
+        {
+          "credit": 900.0,
+          "device": "Motorola razr 2025"
+        },
+        {
+          "credit": 450.0,
+          "device": "Motorola edge 2021"
+        }
+      ]
+    },
+    {
+      "id": "260939",
+      "code": "R942",
+      "title": "Moto Promo with New Line",
+      "startDate": "2026-10-01",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "260952",
+      "code": "R947",
+      "title": "Moto Promo with New Line",
+      "startDate": "2026-10-01",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "260921",
+      "code": "R935",
+      "title": "Samsung Galaxy Promo with Trade",
+      "startDate": "2026-10-01",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": [
+        {
+          "credit": 1200.0,
+          "device": "Samsung Galaxy S24"
+        },
+        {
+          "credit": 600.0,
+          "device": "Samsung Galaxy A54"
+        }
+      ]
+    },
+    {
+      "id": "260912",
+      "code": "R948",
+      "title": "Google Pixel Promo with New Line",
+      "startDate": "2026-10-01",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "260893",
+      "code": "R916",
+      "title": "Moto Promo with Trade",
+      "startDate": "2026-09-24",
+      "endDate": null,
+      "planFloor": 50,
+      "tradeExamples": []
+    },
+    {
+      "id": "260830",
+      "code": "R880",
+      "title": "Apple iPhone Promo with New Service",
+      "startDate": "2026-09-12",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": []
+    },
+    {
+      "id": "260803",
+      "code": "R876",
+      "title": "Apple iPhone Promo with Trade",
+      "startDate": "2026-09-12",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": [
+        {
+          "credit": 300.0,
+          "device": "iPhone 14"
+        },
+        {
+          "credit": 150.0,
+          "device": "iPhone 1"
+        }
+      ]
+    },
+    {
+      "id": "260804",
+      "code": "R878",
+      "title": "Apple iPhone Promo with Trade",
+      "startDate": "2026-09-12",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": [
+        {
+          "credit": 150.0,
+          "device": "iPhone 14"
+        },
+        {
+          "credit": 75.0,
+          "device": "iPhone 1"
+        }
+      ]
+    },
+    {
+      "id": "260781",
+      "code": "R849",
+      "title": "Smartphone Promo with Trade",
+      "startDate": "2026-09-12",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": [
+        {
+          "credit": 600.0,
+          "device": "iPhone 13"
+        },
+        {
+          "credit": 300.0,
+          "device": "iPhone 1"
+        }
+      ]
+    },
+    {
+      "id": "260871",
+      "code": "R881",
+      "title": "Apple iPhone Promo with New Line",
+      "startDate": "2026-09-12",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": []
+    },
+    {
+      "id": "260809",
+      "code": "R893",
+      "title": "Apple iPhone Promo with Trade",
+      "startDate": "2026-09-09",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": []
+    },
+    {
+      "id": "260798",
+      "code": "R901",
+      "title": "Apple iPhone Promo with New Line",
+      "startDate": "2026-09-09",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": []
+    },
+    {
+      "id": "260831",
+      "code": "R899",
+      "title": "Apple iPhone Promo with New Service",
+      "startDate": "2026-09-09",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": []
+    },
+    {
+      "id": "260740",
+      "code": "R860",
+      "title": "Apple iPad Promo with New Line",
+      "startDate": "2026-09-03",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "260747",
+      "code": "R836",
+      "title": "Android Phone Promo with New Line",
+      "startDate": "2026-08-13",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "260675",
+      "code": "R833",
+      "title": "Google Pixel Promo with New Line",
+      "startDate": "2026-08-12",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "260673",
+      "code": "R835",
+      "title": "Google Pixel Promo with New Line",
+      "startDate": "2026-08-12",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "260672",
+      "code": "R830",
+      "title": "Google Pixel Promo with Trade",
+      "startDate": "2026-08-12",
+      "endDate": null,
+      "planFloor": 100,
+      "tradeExamples": [
+        {
+          "credit": 1300.0,
+          "device": "Pixel 10"
+        },
+        {
+          "credit": 650.0,
+          "device": "Pixel 5"
+        }
+      ]
+    },
+    {
+      "id": "260670",
+      "code": "R831",
+      "title": "Google Pixel Promo with Trade",
+      "startDate": "2026-08-12",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": [
+        {
+          "credit": 900.0,
+          "device": "Pixel 7"
+        }
+      ]
+    },
+    {
+      "id": "260632",
+      "code": "R799",
+      "title": "Google Pixel Promo with Trade",
+      "startDate": "2026-08-07",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": [
+        {
+          "credit": 500.0,
+          "device": "Google Pixel 6"
+        },
+        {
+          "credit": 250.0,
+          "device": "Google Pixel 4"
+        }
+      ]
+    },
+    {
+      "id": "260681",
+      "code": "R798",
+      "title": "Samsung Galaxy Promo with Trade",
+      "startDate": "2026-08-07",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": [
+        {
+          "credit": 250.0,
+          "device": "Galaxy Note 20"
+        },
+        {
+          "credit": 125.0,
+          "device": "Galaxy A32"
+        }
+      ]
+    },
+    {
+      "id": "260682",
+      "code": "R797",
+      "title": "Moto Razr Promo with Trade",
+      "startDate": "2026-08-07",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": [
+        {
+          "credit": 250.0,
+          "device": "Razr 2025"
+        },
+        {
+          "credit": 125.0,
+          "device": "Razr 2024"
+        }
+      ]
+    },
+    {
+      "id": "260667",
+      "code": "R800",
+      "title": "Google Pixel Promo with Trade",
+      "startDate": "2026-08-07",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": [
+        {
+          "credit": 250.0,
+          "device": "Pixel 6"
+        },
+        {
+          "credit": 125.0,
+          "device": "Pixel 4"
+        }
+      ]
+    },
+    {
+      "id": "260647",
+      "code": "R796",
+      "title": "Moto Razr Promo with Trade",
+      "startDate": "2026-08-07",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": [
+        {
+          "credit": 500.0,
+          "device": "Motorola Razr 2025"
+        },
+        {
+          "credit": 250.0,
+          "device": "Motorola Razr 2023"
+        }
+      ]
+    },
+    {
+      "id": "260559",
+      "code": "R809",
+      "title": "Revvl Tab 2 Promo with New Line",
+      "startDate": "2026-07-30",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "260668",
+      "code": "R791",
+      "title": "Smartphone Promo with Trade",
+      "startDate": "2026-07-16",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": []
+    },
+    {
+      "id": "260669",
+      "code": "R792",
+      "title": "Smartphone Promo",
+      "startDate": "2026-07-16",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": []
+    },
+    {
+      "id": "260683",
+      "code": "R803",
+      "title": "Android Phone Promo with New Line",
+      "startDate": "2026-07-16",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "260614",
+      "code": "R793",
+      "title": "Moto Razr Promo with Trade",
+      "startDate": "2026-07-16",
+      "endDate": null,
+      "planFloor": 100,
+      "tradeExamples": [
+        {
+          "credit": 1100.0,
+          "device": "Motorola Razr+ 2023"
+        },
+        {
+          "credit": 550.0,
+          "device": "Motorola Edge 2024"
+        }
+      ]
+    },
+    {
+      "id": "260595",
+      "code": "R763",
+      "title": "Samsung Galaxy Promo with Trade",
+      "startDate": "2026-07-02",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": [
+        {
+          "credit": 500.0,
+          "device": "Samsung Galaxy S20"
+        },
+        {
+          "credit": 250.0,
+          "device": "Samsung Galaxy S10 Series"
+        }
+      ]
+    },
+    {
+      "id": "260644",
+      "code": "R761",
+      "title": "Google Pixel Promo with Trade",
+      "startDate": "2026-07-02",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": [
+        {
+          "credit": 1000.0,
+          "device": "Pixel 6"
+        },
+        {
+          "credit": 500.0,
+          "device": "Pixel 4"
+        }
+      ]
+    },
+    {
+      "id": "260633",
+      "code": "R758",
+      "title": "Google Pixel Promo with Trade",
+      "startDate": "2026-07-02",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": [
+        {
+          "credit": 800.0,
+          "device": "Pixel 7"
+        },
+        {
+          "credit": 400.0,
+          "device": "Pixel 4"
+        }
+      ]
+    },
+    {
+      "id": "260611",
+      "code": "G052",
+      "title": "New Phone Your Choice iPhone",
+      "startDate": "2026-06-12",
+      "endDate": null,
+      "planFloor": 70,
+      "tradeExamples": []
+    },
+    {
+      "id": "260610",
+      "code": "G055",
+      "title": "New Phone Your Choice iPhone",
+      "startDate": "2026-06-12",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": []
+    },
+    {
+      "id": "260568",
+      "code": "R733",
+      "title": "Android Tablet Promo with New Line",
+      "startDate": "2026-06-11",
+      "endDate": null,
+      "planFloor": 15,
+      "tradeExamples": []
+    },
+    {
+      "id": "260471",
+      "code": "R732",
+      "title": "Moto Razr Promo with New Line",
+      "startDate": "2026-06-11",
+      "endDate": null,
+      "planFloor": 100,
+      "tradeExamples": []
+    },
+    {
+      "id": "260354",
+      "code": "G049",
+      "title": "New Phone Your Choice iPhone",
+      "startDate": "2026-05-28",
+      "endDate": null,
+      "planFloor": 70,
+      "tradeExamples": []
+    },
+    {
+      "id": "260348",
+      "code": "G045",
+      "title": "New Phone Your Choice iPhone",
+      "startDate": "2026-05-28",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": []
+    },
+    {
+      "id": "260344",
+      "code": "R705",
+      "title": "Apple iPhone Promo with New Service",
+      "startDate": "2026-05-28",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": []
+    },
+    {
+      "id": "260342",
+      "code": "R383",
+      "title": "Apple iPhone Promo with New Service",
+      "startDate": "2026-05-28",
+      "endDate": null,
+      "planFloor": 70,
+      "tradeExamples": []
+    },
+    {
+      "id": "260423",
+      "code": "G044",
+      "title": "New Phone Your Choice Samsung",
+      "startDate": "2026-05-21",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": []
+    },
+    {
+      "id": "260422",
+      "code": "R662",
+      "title": "Samsung Galaxy Promo with New Line",
+      "startDate": "2026-05-21",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": []
+    },
+    {
+      "id": "260080",
+      "code": "R484",
+      "title": "Samsung Galaxy Promo with Trade",
+      "startDate": "2026-05-21",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": [
+        {
+          "credit": 550.0,
+          "device": "Samsung Galaxy S10"
+        },
+        {
+          "credit": 1100.0,
+          "device": "Samsung S25"
+        }
+      ]
+    },
+    {
+      "id": "260492",
+      "code": "R683",
+      "title": "Android Phone Promo with Trade",
+      "startDate": "2026-05-21",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": [
+        {
+          "credit": 500.0,
+          "device": "Google Pixel 6"
+        },
+        {
+          "credit": 250.0,
+          "device": "Google Pixel 4"
+        }
+      ]
+    },
+    {
+      "id": "260428",
+      "code": "G043",
+      "title": "New Phone Your Choice Samsung",
+      "startDate": "2026-05-14",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": []
+    },
+    {
+      "id": "260427",
+      "code": "R664",
+      "title": "Samsung Galaxy Promo with New Line",
+      "startDate": "2026-05-14",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": []
+    },
+    {
+      "id": "260430",
+      "code": "R661",
+      "title": "Samsung Galaxy Promo with Trade",
+      "startDate": "2026-05-14",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": [
+        {
+          "credit": 900.0,
+          "device": "Samsung S23"
+        },
+        {
+          "credit": 450.0,
+          "device": "Samsung Galaxy S7"
+        }
+      ]
+    },
+    {
+      "id": "260401",
+      "code": "R613",
+      "title": "Apple iPhone Promo with Trade",
+      "startDate": "2026-05-14",
+      "endDate": null,
+      "planFloor": 70,
+      "tradeExamples": [
+        {
+          "credit": 630.0,
+          "device": "iPhone 15"
+        },
+        {
+          "credit": 300.0,
+          "device": "iPhone 6"
+        }
+      ]
+    },
+    {
+      "id": "260404",
+      "code": "R612",
+      "title": "Apple iPhone Promo with Trade",
+      "startDate": "2026-05-14",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": [
+        {
+          "credit": 830.0,
+          "device": "iPhone 13 Pro"
+        },
+        {
+          "credit": 400.0,
+          "device": "iPhone 11"
+        }
+      ]
+    },
+    {
+      "id": "260457",
+      "code": "R651",
+      "title": "Promo for Uscellular",
+      "startDate": "2026-05-07",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "260456",
+      "code": "R650",
+      "title": "Promo for Uscellular",
+      "startDate": "2026-05-07",
+      "endDate": null,
+      "planFloor": 10,
+      "tradeExamples": []
+    },
+    {
+      "id": "260424",
+      "code": "R663",
+      "title": "Samsung Galaxy Promo with New Line",
+      "startDate": "2026-04-30",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": []
+    },
+    {
+      "id": "260078",
+      "code": "R660",
+      "title": "Samsung Galaxy Promo with Trade",
+      "startDate": "2026-04-30",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": [
+        {
+          "credit": 900.0,
+          "device": "Samsung Galaxy S26"
+        }
+      ]
+    },
+    {
+      "id": "260425",
+      "code": "G042",
+      "title": "New Phone Your Choice Samsung",
+      "startDate": "2026-04-30",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": []
+    },
+    {
+      "id": "260368",
+      "code": "R646",
+      "title": "Apple Watch Promo with New Line",
+      "startDate": "2026-04-16",
+      "endDate": null,
+      "planFloor": 15,
+      "tradeExamples": []
+    },
+    {
+      "id": "260438",
+      "code": "R631",
+      "title": "Smartphone Promo with Trade",
+      "startDate": "2026-04-16",
+      "endDate": null,
+      "planFloor": 50,
+      "tradeExamples": [
+        {
+          "credit": 830.0,
+          "device": "iPhone 16"
+        },
+        {
+          "credit": 415.0,
+          "device": "iPhone 11"
+        }
+      ]
+    },
+    {
+      "id": "260440",
+      "code": "R633",
+      "title": "Smartphone Promo with Upgrade",
+      "startDate": "2026-04-16",
+      "endDate": null,
+      "planFloor": 50,
+      "tradeExamples": []
+    },
+    {
+      "id": "260449",
+      "code": "R639",
+      "title": "Google Pixel Promo with New Line",
+      "startDate": "2026-04-16",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "260439",
+      "code": "R632",
+      "title": "Smartphone Promo with Trade",
+      "startDate": "2026-04-16",
+      "endDate": null,
+      "planFloor": 50,
+      "tradeExamples": [
+        {
+          "credit": 630.0,
+          "device": "iPhone 16"
+        },
+        {
+          "credit": 315.0,
+          "device": "iPhone 11"
+        }
+      ]
+    },
+    {
+      "id": "260443",
+      "code": "R630",
+      "title": "Android Phone Promo with New Line",
+      "startDate": "2026-04-09",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "260393",
+      "code": "R619",
+      "title": "Google Pixel Promo with Trade",
+      "startDate": "2026-04-09",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": [
+        {
+          "credit": 1000.0,
+          "device": "Google Pixel 9 Pro"
+        },
+        {
+          "credit": 500.0,
+          "device": "Google Pixel 4"
+        }
+      ]
+    },
+    {
+      "id": "260084",
+      "code": "R604",
+      "title": "Smartphone Promo with Trade",
+      "startDate": "2026-04-02",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "260413",
+      "code": "R605",
+      "title": "Android Watch with New Line",
+      "startDate": "2026-04-02",
+      "endDate": null,
+      "planFloor": 15,
+      "tradeExamples": []
+    },
+    {
+      "id": "260409",
+      "code": "R595",
+      "title": "Apple iPhone Promo with New Line",
+      "startDate": "2026-04-02",
+      "endDate": null,
+      "planFloor": 60,
+      "tradeExamples": [
+        {
+          "credit": 730.0,
+          "device": "Apple iPhone 13"
+        },
+        {
+          "credit": 365.0,
+          "device": "Apple iPhone 1"
+        }
+      ]
+    },
+    {
+      "id": "260212",
+      "code": "R477",
+      "title": "Apple iPad Promo with New Line",
+      "startDate": "2026-01-22",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "260025",
+      "code": "R470",
+      "title": "SyncUP Tracker On Us with New Line",
+      "startDate": "2026-01-08",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "251052",
+      "code": "G018",
+      "title": "New Phone Your Choice Moto",
+      "startDate": "2026-01-08",
+      "endDate": null,
+      "planFloor": 85,
+      "tradeExamples": []
+    },
+    {
+      "id": "250989",
+      "code": "G013",
+      "title": "New Phone Your Choice Google",
+      "startDate": "2025-12-31",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "250980",
+      "code": "R436",
+      "title": "Google Pixel Promo with New Line",
+      "startDate": "2025-12-31",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "250775",
+      "code": "G009",
+      "title": "New Phone Your Choice Moto",
+      "startDate": "2025-12-11",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "250737",
+      "code": "R348",
+      "title": "Apple Watch Buy 2 Promo with New Line",
+      "startDate": "2025-12-04",
+      "endDate": null,
+      "planFloor": 10,
+      "tradeExamples": []
+    },
+    {
+      "id": "250708",
+      "code": "R372",
+      "title": "Samsung Tab Promo with New Line",
+      "startDate": "2025-12-04",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    },
+    {
+      "id": "250794",
+      "code": "G002",
+      "title": "New Phone Your Choice iPhone",
+      "startDate": "2025-12-01",
+      "endDate": null,
+      "planFloor": null,
+      "tradeExamples": []
+    }
+  ],
   "plans": [],
   "targets": [
     {

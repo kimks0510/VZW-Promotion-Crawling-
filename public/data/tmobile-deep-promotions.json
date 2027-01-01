@@ -105,6 +105,7 @@
     "detailScreenshot": "./tmobile-evidence/details/b7820af927513044.jpg",
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
+    "officialOffers": [],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -301,6 +302,7 @@
     "detailScreenshot": "./tmobile-evidence/details/fbca6b51956a5721.jpg",
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
+    "officialOffers": [],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -497,6 +499,7 @@
     "detailScreenshot": "./tmobile-evidence/details/92dae5ecfe29d22e.jpg",
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
+    "officialOffers": [],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -750,6 +753,14 @@
       "deviceNameTruncated": true
      }
     ],
+    "officialOffers": [
+     {
+      "id": "261190",
+      "code": "S118",
+      "startDate": "2026-11-13",
+      "endDate": null
+     }
+    ],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -945,6 +956,7 @@
     "detailScreenshot": "./tmobile-evidence/details/b8bffa7b59af5623.jpg",
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
+    "officialOffers": [],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -1196,6 +1208,14 @@
       "device": "iPhone 1",
       "credit": 500.0,
       "deviceNameTruncated": true
+     }
+    ],
+    "officialOffers": [
+     {
+      "id": "261190",
+      "code": "S118",
+      "startDate": "2026-11-13",
+      "endDate": null
      }
     ],
     "tierStatus": {
@@ -1451,6 +1471,7 @@
       "deviceNameTruncated": true
      }
     ],
+    "officialOffers": [],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -1703,6 +1724,14 @@
       "deviceNameTruncated": true
      }
     ],
+    "officialOffers": [
+     {
+      "id": "261188",
+      "code": "S121",
+      "startDate": "2026-11-13",
+      "endDate": null
+     }
+    ],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -1898,6 +1927,7 @@
     "detailScreenshot": "./tmobile-evidence/details/a3031902d25073b1.jpg",
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
+    "officialOffers": [],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -2150,6 +2180,14 @@
       "deviceNameTruncated": true
      }
     ],
+    "officialOffers": [
+     {
+      "id": "261190",
+      "code": "S118",
+      "startDate": "2026-11-13",
+      "endDate": null
+     }
+    ],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -2347,6 +2385,7 @@
     "detailScreenshot": "./tmobile-evidence/details/093e629be9bd2b1e.jpg",
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
+    "officialOffers": [],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -2583,6 +2622,14 @@
       "deviceNameTruncated": false
      }
     ],
+    "officialOffers": [
+     {
+      "id": "261166",
+      "code": "S111",
+      "startDate": "2026-11-05",
+      "endDate": null
+     }
+    ],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -2780,6 +2827,7 @@
     "detailScreenshot": "./tmobile-evidence/details/f4f28a1a62105225.jpg",
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
+    "officialOffers": [],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -3016,6 +3064,7 @@
       "deviceNameTruncated": false
      }
     ],
+    "officialOffers": [],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -3211,6 +3260,7 @@
     "detailScreenshot": "./tmobile-evidence/details/ec18b955c553b303.jpg",
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
+    "officialOffers": [],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -3446,6 +3496,7 @@
       "deviceNameTruncated": false
      }
     ],
+    "officialOffers": [],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -3681,6 +3732,14 @@
       "deviceNameTruncated": false
      }
     ],
+    "officialOffers": [
+     {
+      "id": "261057",
+      "code": "S079",
+      "startDate": "2026-11-05",
+      "endDate": null
+     }
+    ],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -3877,6 +3936,7 @@
     "detailScreenshot": "./tmobile-evidence/details/5033833c19008c52.jpg",
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
+    "officialOffers": [],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -4074,6 +4134,7 @@
     "detailScreenshot": "./tmobile-evidence/details/26618766b334dbfb.jpg",
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
+    "officialOffers": [],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -4308,6 +4369,14 @@
       "device": "Samsung Galaxy A14",
       "credit": 600.0,
       "deviceNameTruncated": false
+     }
+    ],
+    "officialOffers": [
+     {
+      "id": "261166",
+      "code": "S111",
+      "startDate": "2026-11-05",
+      "endDate": null
      }
     ],
     "tierStatus": {
@@ -4546,6 +4615,14 @@
       "deviceNameTruncated": false
      }
     ],
+    "officialOffers": [
+     {
+      "id": "261166",
+      "code": "S111",
+      "startDate": "2026-11-05",
+      "endDate": null
+     }
+    ],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -4743,6 +4820,7 @@
     "detailScreenshot": "./tmobile-evidence/details/31f2989dcfd80d84.jpg",
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
+    "officialOffers": [],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -4938,6 +5016,7 @@
     "detailScreenshot": "./tmobile-evidence/details/e703c8ef1f7f2c7f.jpg",
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
+    "officialOffers": [],
     "tierStatus": {
      "high": "not_applicable",
      "mid": "not_applicable",
@@ -5109,6 +5188,7 @@
     "detailScreenshot": "./tmobile-evidence/details/41a8e4f73d99948f.jpg",
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
+    "officialOffers": [],
     "tierStatus": {
      "high": "not_applicable",
      "mid": "not_applicable",
@@ -5279,6 +5359,7 @@
     "detailScreenshot": "./tmobile-evidence/details/690dd98bd0a4cf35.jpg",
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
+    "officialOffers": [],
     "tierStatus": {
      "high": "not_applicable",
      "mid": "not_applicable",
@@ -5449,6 +5530,7 @@
     "detailScreenshot": "./tmobile-evidence/details/d437894f0b5943fc.jpg",
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
+    "officialOffers": [],
     "tierStatus": {
      "high": "not_applicable",
      "mid": "not_applicable",
@@ -5620,6 +5702,7 @@
     "detailScreenshot": "./tmobile-evidence/details/b1b2a269f3237794.jpg",
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
+    "officialOffers": [],
     "tierStatus": {
      "high": "not_applicable",
      "mid": "not_applicable",
@@ -5791,6 +5874,7 @@
     "detailScreenshot": "./tmobile-evidence/details/caad11e5196b7353.jpg",
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
+    "officialOffers": [],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -5986,6 +6070,7 @@
     "detailScreenshot": "./tmobile-evidence/details/0d46fad31088b437.jpg",
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
+    "officialOffers": [],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -6220,6 +6305,14 @@
       "deviceNameTruncated": true
      }
     ],
+    "officialOffers": [
+     {
+      "id": "261274",
+      "code": "S220",
+      "startDate": "2026-12-30",
+      "endDate": null
+     }
+    ],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -6415,6 +6508,7 @@
     "detailScreenshot": "./tmobile-evidence/details/fc7690512f442d74.jpg",
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
+    "officialOffers": [],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -6647,6 +6741,14 @@
       "device": "Pixel 4",
       "credit": 550.0,
       "deviceNameTruncated": true
+     }
+    ],
+    "officialOffers": [
+     {
+      "id": "261274",
+      "code": "S220",
+      "startDate": "2026-12-30",
+      "endDate": null
      }
     ],
     "tierStatus": {
@@ -6884,6 +6986,14 @@
       "deviceNameTruncated": true
      }
     ],
+    "officialOffers": [
+     {
+      "id": "261274",
+      "code": "S220",
+      "startDate": "2026-12-30",
+      "endDate": null
+     }
+    ],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -7118,6 +7228,7 @@
       "deviceNameTruncated": false
      }
     ],
+    "officialOffers": [],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -7352,6 +7463,14 @@
       "deviceNameTruncated": true
      }
     ],
+    "officialOffers": [
+     {
+      "id": "261274",
+      "code": "S220",
+      "startDate": "2026-12-30",
+      "endDate": null
+     }
+    ],
     "tierStatus": {
      "high": "filled",
      "mid": "filled",
@@ -7547,6 +7666,7 @@
     "detailScreenshot": "./tmobile-evidence/details/ef684c32d03d8a2c.jpg",
     "detailInitialScreenshot": null,
     "tradeInAnchors": [],
+    "officialOffers": [],
     "tierStatus": {
      "high": "not_applicable",
      "mid": "not_applicable",
