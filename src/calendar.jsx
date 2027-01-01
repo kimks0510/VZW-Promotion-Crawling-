@@ -162,6 +162,18 @@ export function segOf(brand, model = "") {
     if ((n = m.match(/iphone (\d+)e/))) return seg("FE", 17 - +n[1], true);
     if ((n = m.match(/iphone (\d+)/))) return seg("S", 18 - +n[1], true);
   }
+  // Google and Motorola sit beside the Galaxy they compete with: Pixel a-series
+  // with FE, and Motorola's slab phones by price class (edge $600 = A5x,
+  // stylus/power $400-500 = A3x/A2x, moto g and play under $300 = A1x).
+  if (brand === "Google" && (n = m.match(/pixel (\d+)(a)?( pro fold)?/)))
+    return n[2] ? seg("FE", 10 - +n[1]) : seg(n[3] ? "Z" : "S", 11 - +n[1]);
+  if (brand === "Motorola") {
+    const year = +(m.match(/20\d\d/)?.[0] ?? (/fifa/.test(m) ? 2025 : 2026)); // the FIFA edition is the 2025 razr
+    if ((n = m.match(/signature (\d+)/))) return seg("S", 27 - +n[1]);
+    if (/razr/.test(m)) return seg("Z", 2026 - year);
+    const cls = /edge - 20|edge 20/.test(m) ? 5 : /moto g (?:stylus|power)/.test(m) ? 3 : /moto g/.test(m) ? 1 : null;
+    if (cls) return { label: `A ${A_CLASS[cls][0]}`, rank: SEG_TIER.A + A_CLASS[cls][1] / 10 };
+  }
   return { label: "기타", rank: brand === "Samsung" || brand === "Apple" ? 900 : 950 };
 }
 const categoryLabel = (c = "") => c === PLAIN || c === "참고" ? "RRP" : c;

@@ -931,7 +931,11 @@
      "listPriceFrom": 799.99
     },
     {
-     "model": "RAZRPLUS2025",
+     "model": "razr 2026 Swarovski",
+     "listPriceFrom": 899.99
+    },
+    {
+     "model": "razr+ 2025",
      "listPriceFrom": 999.99
     },
     {
@@ -1997,186 +2001,6 @@
    "last": "2026-12-31"
   },
   {
-   "brand": "Motorola",
-   "model": "moto g stylus 2026",
-   "msrp": 499.99,
-   "storage": "",
-   "price": 499.99,
-   "first": "2026-12-31",
-   "last": "2027-01-01"
-  },
-  {
-   "brand": "Motorola",
-   "model": "moto g 2025",
-   "msrp": 199.99,
-   "storage": "128GB",
-   "price": 199.99,
-   "first": "2026-12-31",
-   "last": "2026-12-31"
-  },
-  {
-   "brand": "Motorola",
-   "model": "moto g 2026",
-   "msrp": 299.99,
-   "storage": "128GB",
-   "price": 249.99,
-   "first": "2026-12-31",
-   "last": "2027-01-01"
-  },
-  {
-   "brand": "Motorola",
-   "model": "moto g play 2026",
-   "msrp": 249.99,
-   "storage": "",
-   "price": 249.99,
-   "first": "2026-12-31",
-   "last": "2027-01-01"
-  },
-  {
-   "brand": "Motorola",
-   "model": "moto g power 2026",
-   "msrp": 399.99,
-   "storage": "",
-   "price": 399.99,
-   "first": "2026-12-31",
-   "last": "2026-12-31"
-  },
-  {
-   "brand": "Motorola",
-   "model": "edge 2026",
-   "msrp": 599.99,
-   "storage": "128GB",
-   "price": 499.99,
-   "first": "2026-12-31",
-   "last": "2026-12-31"
-  },
-  {
-   "brand": "Motorola",
-   "model": "edge 2025",
-   "msrp": 549.99,
-   "storage": "",
-   "price": 549.99,
-   "first": "2026-12-31",
-   "last": "2027-01-01"
-  },
-  {
-   "brand": "Motorola",
-   "model": "razr fold",
-   "msrp": 1899.99,
-   "storage": "512GB",
-   "price": 1699.99,
-   "first": "2026-12-31",
-   "last": "2026-12-31"
-  },
-  {
-   "brand": "Motorola",
-   "model": "razr 2026",
-   "msrp": 799.99,
-   "storage": "256GB",
-   "price": 799.99,
-   "first": "2026-12-31",
-   "last": "2026-12-31"
-  },
-  {
-   "brand": "Motorola",
-   "model": "razr+ 2026",
-   "msrp": 1099.99,
-   "storage": "",
-   "price": 1099.99,
-   "first": "2026-12-31",
-   "last": "2027-01-01"
-  },
-  {
-   "brand": "Motorola",
-   "model": "razr ultra 2026",
-   "msrp": 1499.99,
-   "storage": "512GB",
-   "price": 1499.99,
-   "first": "2026-12-31",
-   "last": "2027-01-01"
-  },
-  {
-   "brand": "Motorola",
-   "model": "razr ultra 2025",
-   "msrp": 1499.99,
-   "storage": "",
-   "price": 699.99,
-   "first": "2026-12-31",
-   "last": "2026-12-31"
-  },
-  {
-   "brand": "Motorola",
-   "model": "signature 27",
-   "msrp": 1599.99,
-   "storage": "512GB",
-   "price": 1599.99,
-   "first": "2026-12-31",
-   "last": "2026-12-31"
-  },
-  {
-   "brand": "Motorola",
-   "model": "moto g 2025",
-   "msrp": 199.99,
-   "storage": "",
-   "price": 199.99,
-   "first": "2026-12-31",
-   "last": "2027-01-01"
-  },
-  {
-   "brand": "Motorola",
-   "model": "moto g play 2026",
-   "msrp": 249.99,
-   "storage": "64GB",
-   "price": 249.99,
-   "first": "2026-12-31",
-   "last": "2026-12-31"
-  },
-  {
-   "brand": "Motorola",
-   "model": "moto g power 2025",
-   "msrp": 299.99,
-   "storage": "",
-   "price": 199.99,
-   "first": "2026-12-31",
-   "last": "2026-12-31"
-  },
-  {
-   "brand": "Motorola",
-   "model": "edge 2026",
-   "msrp": 599.99,
-   "storage": "",
-   "price": 499.99,
-   "first": "2026-12-31",
-   "last": "2027-01-01"
-  },
-  {
-   "brand": "Motorola",
-   "model": "razr fold",
-   "msrp": 1899.99,
-   "storage": "",
-   "price": 1699.99,
-   "first": "2026-12-31",
-   "last": "2026-12-31"
-  },
-  {
-   "brand": "Motorola",
-   "model": "RAZRPLUS2025",
-   "msrp": 999.99,
-   "storage": "256GB",
-   "price": 499.99,
-   "first": "2026-12-31",
-   "last": "2027-01-01"
-  },
-  {
-   "brand": "Motorola",
-   "model": "moto g stylus 2026",
-   "msrp": 599.99,
-   "storage": "256GB",
-   "price": 599.99,
-   "first": "2026-12-31",
-   "last": "2026-12-31"
-  },
-  {
    "brand": "Google",
    "model": "Pixel 11",
    "storage": "512GB",
@@ -2241,27 +2065,153 @@
   },
   {
    "brand": "Motorola",
+   "model": "moto g stylus 2026",
+   "msrp": 499.99,
+   "storage": "128GB",
+   "price": 499.99,
+   "first": "2026-12-31",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Motorola",
+   "model": "moto g 2025",
+   "msrp": 199.99,
+   "storage": "128GB",
+   "price": 199.99,
+   "first": "2026-12-31",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Motorola",
+   "model": "moto g 2026",
+   "msrp": 299.99,
+   "storage": "128GB",
+   "price": 249.99,
+   "first": "2026-12-31",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Motorola",
+   "model": "moto g play 2026",
+   "msrp": 249.99,
+   "storage": "64GB",
+   "price": 249.99,
+   "first": "2026-12-31",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Motorola",
    "model": "moto g power 2026",
    "msrp": 399.99,
    "storage": "128GB",
    "price": 399.99,
-   "first": "2027-01-01",
+   "first": "2026-12-31",
    "last": "2027-01-01"
+  },
+  {
+   "brand": "Motorola",
+   "model": "edge 2026",
+   "msrp": 599.99,
+   "storage": "128GB",
+   "price": 499.99,
+   "first": "2026-12-31",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Motorola",
+   "model": "edge 2025",
+   "msrp": 549.99,
+   "storage": "256GB",
+   "price": 549.99,
+   "first": "2026-12-31",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Motorola",
+   "model": "razr fold",
+   "msrp": 1899.99,
+   "storage": "512GB",
+   "price": 1699.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
   },
   {
    "brand": "Motorola",
    "model": "razr 2026",
    "msrp": 799.99,
-   "storage": "",
+   "storage": "256GB",
    "price": 799.99,
-   "first": "2027-01-01",
+   "first": "2026-12-31",
    "last": "2027-01-01"
   },
   {
    "brand": "Motorola",
-   "model": "razr 2026",
+   "model": "razr+ 2026",
+   "msrp": 1099.99,
+   "storage": "256GB",
+   "price": 1099.99,
+   "first": "2026-12-31",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Motorola",
+   "model": "razr ultra 2026",
+   "msrp": 1499.99,
+   "storage": "512GB",
+   "price": 1499.99,
+   "first": "2026-12-31",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Motorola",
+   "model": "razr ultra 2025",
+   "msrp": 1499.99,
+   "storage": "512GB",
+   "price": 699.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "signature 27",
+   "msrp": 1599.99,
+   "storage": "512GB",
+   "price": 1599.99,
+   "first": "2026-12-31",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Motorola",
+   "model": "moto g power 2025",
+   "msrp": 299.99,
+   "storage": "128GB",
+   "price": 199.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "razr+ 2025",
+   "msrp": 999.99,
+   "storage": "256GB",
+   "price": 499.99,
+   "first": "2026-12-31",
+   "last": "2027-01-01"
+  },
+  {
+   "brand": "Motorola",
+   "model": "moto g stylus 2026",
+   "msrp": 599.99,
+   "storage": "256GB",
+   "price": 599.99,
+   "first": "2026-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "brand": "Motorola",
+   "model": "razr 2026 Swarovski",
    "msrp": 899.99,
-   "storage": "",
+   "storage": "256GB",
    "price": 899.99,
    "first": "2027-01-01",
    "last": "2027-01-01"
@@ -2272,15 +2222,6 @@
    "msrp": 1299.99,
    "storage": "512GB",
    "price": 1299.99,
-   "first": "2027-01-01",
-   "last": "2027-01-01"
-  },
-  {
-   "brand": "Motorola",
-   "model": "signature 27",
-   "msrp": 1599.99,
-   "storage": "",
-   "price": 1599.99,
    "first": "2027-01-01",
    "last": "2027-01-01"
   }

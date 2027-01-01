@@ -70,6 +70,18 @@ class OtherStoresTest(unittest.TestCase):
             "price": 1699.99})
         self.assertIsNone(cm.motorola_price(page % "Temporarily Unavailable"))
 
+    def test_motorola_edition_and_size_come_from_the_page(self):
+        page = ('<meta name="title" content="%s"><meta name="hard_drive" content="">'
+                '<meta name="productstatus" content="Available">'
+                '<meta name="productprice" content="899.99">'
+                '<script type="application/ld+json">{"@type":"Product","name":'
+                '"motorola razr 2026","offers":{"price":0}}</script>'
+                '{"classificationCode":"MOTO_INTERNAL_STORAGE","name":"1TB"},'
+                '{\\"classificationCode\\": \\"MOTO_INTERNAL_STORAGE\\",   \\"name\\": \\"256GB\\"}')
+        row = cm.motorola_price(page % "Brilliant Collection Swarovski Razr")
+        self.assertEqual((row["model"], row["storage"]), ("razr 2026 Swarovski", "256GB"))
+        self.assertEqual(cm.motorola_price(page % "Flip Phone")["model"], "razr 2026")
+
 
 class SamsungPartnerTest(unittest.TestCase):
     def test_values_per_old_phone(self):

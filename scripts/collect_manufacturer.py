@@ -703,9 +703,20 @@ def motorola_price(page_html):
             or not meta("productprice")):
         return None
     msrp = float(meta("productprice"))
-    model = re.sub(r"^motorola ", "", name, flags=re.I).replace(" - ", " ")
-    return {"model": model.strip(), "msrp": msrp,
-            "storage": meta("hard_drive").replace(" ", ""),
+    model = re.sub(r"^motorola ", "", name, flags=re.I).replace(" - ", " ").strip()
+    model = {"RAZRPLUS2025": "razr+ 2025"}.get(model, model)
+    # The crystal edition has its own page and price but the plain phone's name.
+    if "swarovski" in meta("title").lower() and "swarovski" not in model.lower():
+        model += " Swarovski"
+    # Pages that open on no particular variant leave hard_drive empty and state
+    # the starting price, which is the smallest size on offer.
+    sizes = re.findall(r'MOTO_INTERNAL_STORAGE\\?",\s*\\?"name\\?":\s*\\?"(\d+) ?([GT])B',
+                       page_html)
+    smallest = min(sizes, key=lambda s: int(s[0]) * (1024 if s[1] == "T" else 1),
+                   default=None)
+    return {"model": model, "msrp": msrp,
+            "storage": meta("hard_drive").replace(" ", "")
+            or (f"{smallest[0]}{smallest[1]}B" if smallest else ""),
             "price": float(meta("productpromotionprice") or msrp)}
 
 
