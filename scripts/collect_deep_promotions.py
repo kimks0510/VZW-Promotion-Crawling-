@@ -29,7 +29,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from vzw_promo_tracker.deep_promotions import (  # noqa: E402
     VERIZON_GRID_URL, attach_observed_period, coverage, empty_history,
     attach_matched_plans, carry_verizon, enrich_verizon, envelope, fetch_json,
-    fill_tmobile_picks,
+    fill_tmobile_devices, fill_tmobile_picks,
     group_entities, legacy_records, normalize_trade_tiers, read_page_ladders,
     render_report, summarize, update_observed_history, utc_today,
     validate_envelope, verizon_records,
@@ -216,6 +216,11 @@ def collect_legacy(carrier: str, snapshot_name: str, out_name: str,
             if r["legacy"].get("picksRequired") and r.get("headlineCredit")
             and r["brand"] in ("Samsung", "Apple", "Google")
             and not r["legacy"].get("pickAmountsObserved")})}
+    credits_path = DATA / "apple-trade-credits.json"
+    if carrier == "T-Mobile" and credits_path.exists():
+        named = fill_tmobile_devices(
+            records, json.loads(credits_path.read_text(encoding="utf-8")))
+        print(f"T-Mobile deep: trade-in phones named on {named} offers")
     if not stale:
         apply_apple_terms(records, carrier, snap_date)
     # A stale snapshot (AT&T 403-preserved) is not a fresh observation and

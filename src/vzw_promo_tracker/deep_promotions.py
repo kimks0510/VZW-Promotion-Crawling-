@@ -775,6 +775,42 @@ def _att_repair_and_expand(promos: list[dict]) -> list[dict]:
     return promos + list(siblings.values())
 
 
+def fill_tmobile_devices(records: list[dict], apple: dict) -> int:
+    """Name every phone in T-Mobile's iPhone trade-in tiers.
+
+    T-Mobile prints one example per tier. Apple's store shows the T-Mobile
+    credit for each old phone; its amounts order the phones into the same
+    tiers. Used for CARRY_DAYS, while both sides have the same number of tiers
+    and T-Mobile's own examples land in the tier T-Mobile gives them."""
+    by_credit: dict[float, list[str]] = {}
+    for row in apple.get("devices") or []:
+        credit = row["credits"].get("T-Mobile")
+        if credit:
+            by_credit.setdefault(credit, []).append(row["device"])
+    tiers = [by_credit[c] for c in sorted(by_credit, reverse=True)]
+    filled = 0
+    for rec in records:
+        groups = (rec.get("tradeIn") or {}).get("generationTiers") or []
+        if rec["brand"] != "Apple" or len(groups) != len(tiers) or (
+                date.fromisoformat(rec["observedDate"])
+                - date.fromisoformat(apple["observed"])).days > CARRY_DAYS or any(
+                d in names for i, g in enumerate(groups) for d in g["eligibleDevices"]
+                for j, names in enumerate(tiers) if i != j):
+            continue
+        for group, names in zip(groups, tiers):
+            lists: dict[str, list[str]] = {}
+            for name in names:
+                found = re.match(r"(?:Google )?(iPhone|Galaxy|Pixel) (.+)", name)
+                maker, device = found.groups() if found else ("기타", name)
+                lists.setdefault(maker, []).append(device)
+            group["deviceLists"] = [{"anyCondition": False, "maker": m, "devices": d}
+                                    for m, d in lists.items()]
+        rec["legacy"]["deviceListsRead"] = {
+            "date": apple["observed"], "read": len(apple["devices"]), "listed": apple["listed"]}
+        filled += 1
+    return filled
+
+
 def official_tmobile_offers(promo: dict, anchors: list[dict],
                             official: list[dict]) -> list[dict]:
     """Official-list entries for this trade-in offer: same maker, same plan

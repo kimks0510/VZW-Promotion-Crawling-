@@ -139,6 +139,19 @@ def _fill_plans(record: dict, credits: list, note: str) -> bool:
     return True
 
 
+def _confirm(record: dict, rows: list[list]) -> None:
+    """Amounts carried from an earlier day that Apple's page states today are
+    today's amounts: drop the earlier date. Anything Apple does not state, or
+    states differently, keeps it."""
+    groups = (record.get("tradeIn") or {}).get("generationTiers") or []
+    held = [_credits(record)[1:]] + [g.get("amountsByPlanTier") or [None] for g in groups[1:]]
+    stated = [rows[0][1:], *rows[1:]] if rows else []
+    if len(stated) >= len(held) and all(
+            a is not None and b is not None and abs(a - b) <= 2
+            for have, said in zip(held, stated) for a, b in zip(have, said)):
+        record.pop("carriedFrom", None)
+
+
 def _older_only(record: dict) -> bool:
     """The offer's trade-in list is the older phones, so it pays Tier2 amounts."""
     groups = (record.get("tradeIn") or {}).get("generationTiers") or []
@@ -183,6 +196,8 @@ def _fill_siblings(records: list[dict], offers: list[dict]) -> int:
             if not row or None in row[1:] or max(row[1:]) > record["headlineCredit"]:
                 continue
             if _fill_plans(record, [None, *row[1:]], note):
+                if source == "terms" or source == "promotionId" and not twin.get("carriedFrom"):
+                    _confirm(record, [row])
                 if source == "campaignIds":
                     record["legacy"]["estimatedFrom"] = name
                 filled += 1
@@ -296,6 +311,8 @@ def apply(records: list[dict], carrier: str, offers: list[dict], date: str) -> d
             for a, b in zip(_credits(r), offer["rows"][0]))]
         for record in agreeing:
             _fill(record, offer)
+            if set(record["lineActions"]) == set(offer["lines"]):
+                _confirm(record, offer["rows"][1:] if _older_only(record) else offer["rows"])
         if agreeing:
             stats["same"] += 1
         elif family:

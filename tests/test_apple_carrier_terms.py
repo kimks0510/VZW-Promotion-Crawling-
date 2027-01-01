@@ -52,6 +52,18 @@ class AppleCarrierTermsTest(unittest.TestCase):
         self.assertEqual([g["amountsByPlanTier"] for g in rec["tradeIn"]["generationTiers"]],
                          [[1020, 840.0, 300.0], [840.0, 660.0, 150.0]])
 
+    def test_earlier_date_goes_only_when_apple_states_every_amount_today(self):
+        offers = [o for o in self.offers if o["lines"] == ["UPG"]]
+        same, other = record([1020, 840, 300]), record([1020, 840, 420])
+        unlisted = record([1020, 840, 300], model="Galaxy S26")
+        new_line = record([1020, 840, 300], lines=("UPG", "NEW_PORT"))
+        for rec in (same, other, unlisted, new_line):
+            rec["carriedFrom"] = "2026-12-30"
+            terms.apply([rec], "Verizon", offers, "2026-12-31")
+        self.assertNotIn("carriedFrom", same)
+        for rec in (other, unlisted, new_line):
+            self.assertEqual(rec["carriedFrom"], "2026-12-30")
+
     def test_different_amount_never_overwrites_the_carrier(self):
         records = [record([1200, None, None])]
         terms.apply(records, "Verizon", [o for o in self.offers if o["lines"] == ["UPG"]], "2026-12-31")

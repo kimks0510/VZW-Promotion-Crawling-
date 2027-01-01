@@ -1,0 +1,262 @@
+{
+ "about": "Read through Apple's iPhone buy page. Apple refused further lookups (HTTP 541) on this date, so this file is not refreshed automatically and the remaining listed phones are unread.",
+ "observed": "2027-01-01",
+ "source": "https://www.apple.com/shop/buy-iphone/iphone-18-pro",
+ "newPhone": "iPhone 18 Pro",
+ "condition": "Good",
+ "listed": 59,
+ "devices": [
+  {
+   "device": "iPhone 17 Pro Max",
+   "credits": {
+    "T-Mobile": 1199.0,
+    "Verizon": 1020.0
+   }
+  },
+  {
+   "device": "iPhone 17 Pro",
+   "credits": {
+    "T-Mobile": 1199.0,
+    "Verizon": 1020.0
+   }
+  },
+  {
+   "device": "iPhone Air",
+   "credits": {
+    "T-Mobile": 1199.0,
+    "Verizon": 1020.0
+   }
+  },
+  {
+   "device": "iPhone 17",
+   "credits": {
+    "T-Mobile": 1199.0,
+    "Verizon": 1020.0
+   }
+  },
+  {
+   "device": "iPhone 16 Pro Max",
+   "credits": {
+    "T-Mobile": 1199.0,
+    "Verizon": 1020.0
+   }
+  },
+  {
+   "device": "iPhone 16 Pro",
+   "credits": {
+    "T-Mobile": 1199.0,
+    "Verizon": 1020.0
+   }
+  },
+  {
+   "device": "iPhone 16 Plus",
+   "credits": {
+    "T-Mobile": 1199.0,
+    "Verizon": 1020.0
+   }
+  },
+  {
+   "device": "iPhone 16",
+   "credits": {
+    "T-Mobile": 1199.0,
+    "Verizon": 1020.0
+   }
+  },
+  {
+   "device": "iPhone 16e",
+   "credits": {
+    "T-Mobile": 1199.0,
+    "Verizon": 1020.0
+   }
+  },
+  {
+   "device": "iPhone 15 Pro Max",
+   "credits": {
+    "T-Mobile": 1199.0,
+    "Verizon": 1020.0
+   }
+  },
+  {
+   "device": "iPhone 15 Pro",
+   "credits": {
+    "T-Mobile": 1199.0,
+    "Verizon": 1020.0
+   }
+  },
+  {
+   "device": "iPhone 15 Plus",
+   "credits": {
+    "T-Mobile": 900.0,
+    "Verizon": 1020.0
+   }
+  },
+  {
+   "device": "iPhone 15",
+   "credits": {
+    "T-Mobile": 900.0,
+    "Verizon": 1020.0
+   }
+  },
+  {
+   "device": "iPhone 14 Pro Max",
+   "credits": {
+    "T-Mobile": 900.0,
+    "Verizon": 1020.0
+   }
+  },
+  {
+   "device": "iPhone 14 Pro",
+   "credits": {
+    "T-Mobile": 900.0,
+    "Verizon": 1020.0
+   }
+  },
+  {
+   "device": "iPhone 14 Plus",
+   "credits": {
+    "T-Mobile": 900.0,
+    "Verizon": 1020.0
+   }
+  },
+  {
+   "device": "iPhone 14",
+   "credits": {
+    "T-Mobile": 900.0,
+    "Verizon": 1020.0
+   }
+  },
+  {
+   "device": "iPhone SE (3rd generation)",
+   "credits": {
+    "T-Mobile": 500.0,
+    "Verizon": 840.0
+   }
+  },
+  {
+   "device": "iPhone 13 Pro Max",
+   "credits": {
+    "T-Mobile": 900.0,
+    "Verizon": 840.0
+   }
+  },
+  {
+   "device": "iPhone 13 Pro",
+   "credits": {
+    "T-Mobile": 900.0,
+    "Verizon": 840.0
+   }
+  },
+  {
+   "device": "iPhone 13",
+   "credits": {
+    "T-Mobile": 500.0,
+    "Verizon": 840.0
+   }
+  },
+  {
+   "device": "iPhone 13 mini",
+   "credits": {
+    "T-Mobile": 500.0,
+    "Verizon": 840.0
+   }
+  },
+  {
+   "device": "iPhone 12 Pro Max",
+   "credits": {
+    "T-Mobile": 500.0,
+    "Verizon": 840.0
+   }
+  },
+  {
+   "device": "iPhone 12 Pro",
+   "credits": {
+    "T-Mobile": 500.0,
+    "Verizon": 840.0
+   }
+  },
+  {
+   "device": "iPhone 12",
+   "credits": {
+    "T-Mobile": 500.0,
+    "Verizon": 840.0
+   }
+  },
+  {
+   "device": "iPhone 12 mini",
+   "credits": {
+    "T-Mobile": 500.0,
+    "Verizon": 840.0
+   }
+  },
+  {
+   "device": "iPhone SE (2nd generation)",
+   "credits": {
+    "T-Mobile": 500.0,
+    "Verizon": 840.0
+   }
+  },
+  {
+   "device": "iPhone 11 Pro Max",
+   "credits": {
+    "T-Mobile": 500.0,
+    "Verizon": 840.0
+   }
+  },
+  {
+   "device": "iPhone 11",
+   "credits": {
+    "T-Mobile": 500.0,
+    "Verizon": 840.0
+   }
+  },
+  {
+   "device": "iPhone XS Max",
+   "credits": {
+    "T-Mobile": 500.0,
+    "Verizon": 840.0
+   }
+  },
+  {
+   "device": "iPhone XR",
+   "credits": {
+    "T-Mobile": 500.0,
+    "Verizon": 840.0
+   }
+  },
+  {
+   "device": "iPhone X",
+   "credits": {
+    "T-Mobile": 500.0,
+    "Verizon": 840.0
+   }
+  },
+  {
+   "device": "Galaxy Z Fold7",
+   "credits": {
+    "T-Mobile": 1199.0,
+    "Verizon": 1020.0
+   }
+  },
+  {
+   "device": "Galaxy Z Fold6",
+   "credits": {
+    "T-Mobile": 1199.0,
+    "Verizon": 1020.0
+   }
+  },
+  {
+   "device": "Galaxy Z Flip7",
+   "credits": {
+    "T-Mobile": 1199.0,
+    "Verizon": 1020.0
+   }
+  },
+  {
+   "device": "Galaxy Z Flip6",
+   "credits": {
+    "T-Mobile": 1199.0,
+    "Verizon": 1020.0
+   }
+  }
+ ]
+}

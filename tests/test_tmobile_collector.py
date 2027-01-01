@@ -5,6 +5,25 @@ from vzw_promo_tracker.tmobile_collector import (
 
 
 class TmobileCollectorTests(unittest.TestCase):
+    def test_apple_credits_name_the_phones_of_each_tier(self):
+        from vzw_promo_tracker.deep_promotions import fill_tmobile_devices
+        apple = {"observed": "2027-01-01", "listed": 59, "devices": [
+            {"device": "iPhone 16", "credits": {"T-Mobile": 1199.0}},
+            {"device": "Galaxy S22 Ultra 5G", "credits": {"T-Mobile": 500.0}},
+            {"device": "Google Pixel 9", "credits": {"T-Mobile": 900.0}},
+            {"device": "iPhone 14", "credits": {"T-Mobile": 900.0}}]}
+
+        def record(*examples, day="2027-01-02"):
+            return {"brand": "Apple", "legacy": {}, "observedDate": day, "tradeIn": {"generationTiers": [
+                {"eligibleDevices": [e]} for e in examples]}}
+        good, moved = record("iPhone 16", "iPhone 14", "iPhone 1"), record("iPhone 14", "iPhone 16", "iPhone 1")
+        old = record("iPhone 16", "iPhone 14", "iPhone 1", day="2027-04-01")
+        self.assertEqual(fill_tmobile_devices([good, moved, old, record("iPhone 16")], apple), 1)
+        self.assertEqual([[(g["maker"], g["devices"]) for g in t["deviceLists"]]
+                          for t in good["tradeIn"]["generationTiers"]],
+                         [[("iPhone", ["16"])], [("Pixel", ["9"]), ("iPhone", ["14"])],
+                          [("Galaxy", ["S22 Ultra 5G"])]])
+
     def test_official_offer_code_dates_and_examples(self):
         offer = parse_official_offer(
             "T-Mix Apple iPhone with Trade (ID261190) Promo Code: S118Start Date: November 13, 2026 "

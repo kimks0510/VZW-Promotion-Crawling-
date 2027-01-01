@@ -903,7 +903,7 @@ const tierLanes = (o) => {
 
 // Every phone the carrier names for each tier; a phone already in a better tier
 // is not repeated below it.
-function TierDevices({ rows, carrier }) {
+function TierDevices({ rows, carrier, apple }) {
   const seen = new Set();
   const tiers = rows.map(({ g, n, value }) => {
     const lists = g.deviceLists?.length ? g.deviceLists
@@ -920,6 +920,7 @@ function TierDevices({ rows, carrier }) {
       <summary>Tier{t.n + 1} 반납 기종 {t.n ? "추가 " : ""}{t.count}종{t.value ? ` · ${t.value}` : ""}</summary>
       {t.fresh.map((l, i) => <div key={i}><b>{l.maker}{l.anyCondition ? " AC" : ""}</b> {l.devices.join(", ")}</div>)}
     </details>)}
+    {apple && <p>기종 구분은 Apple 스토어의 T-Mobile 크레딧 기준 · {apple.date} 확인, 상태 양호, 목록 {apple.listed}종 중 {apple.read}종</p>}
     {rows.some((r) => r.value) && <p>TIV는 기기 상태 질문에 답한 뒤 나온 금액 · 위 Tier 기종도 TIV가 모자라면 아래 Tier 적용</p>}
   </>;
 }
@@ -940,7 +941,7 @@ function TradeTable({ offer: o }) {
         && !rows[0].g.eligibleDevices?.includes("Apple iPhone 12") && <tr><td>그보다 오래된 폰</td>{plans.map((p) => <td key={p.label}>미확인</td>)}</tr>}
       </tbody>
     </table>
-    <TierDevices rows={rows} carrier={o.record.carrier} />
+    <TierDevices rows={rows} carrier={o.record.carrier} apple={o.record.legacy?.deviceListsRead} />
   </div>;
 }
 
