@@ -6,6 +6,7 @@ points are computed from the real grid-offers.json collector output, matching
 how AT&T and T-Mobile already compute theirs from their own collectors.
 """
 import json
+import os
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -130,11 +131,15 @@ def main() -> None:
         updated.append(carrier)
 
     print(f"History updated for: {', '.join(updated) if updated else 'nothing (no collector output found)'}")
-    run_plan_catalog()
-    run_forward_programs()
-    run_manufacturer_direct()
-    run_canada()
-    run_channels()
+    if os.environ.get("COLLECT_ALL") != "false":
+        run_plan_catalog()
+        run_forward_programs()
+    # Later runs of the day name only the stores still missing (daily_gaps.py).
+    stores = os.environ.get("COLLECT_STORES", "manufacturer canada channels").split()
+    for name, run in (("manufacturer", run_manufacturer_direct),
+                      ("canada", run_canada), ("channels", run_channels)):
+        if name in stores:
+            run()
 
 
 def run_plan_catalog() -> None:

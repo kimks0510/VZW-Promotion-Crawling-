@@ -1526,7 +1526,46 @@ def _monthly_from_credit(retail, credit, term):
                       / int(term) * 100) / 100
 
 
-def enrich_verizon(records: list[dict], session=None) -> dict:
+REREAD_DAYS = 7
+LOOKUPS_PER_DAY = 25
+
+
+def verizon_due(by_model: dict[str, list[dict]], lookups: dict, today: str) -> list[str]:
+    """Phones whose per-plan amounts to look up now, most needed first.
+
+    Verizon answered all 102 lookups a day until we repeated them several
+    times a day, then refused after the first few. An offer that keeps its id
+    and top credit keeps its lower-plan amounts, so only new or changed offers
+    are read at once; the rest are reread in turn, a few a day. A phone read
+    today is never asked again, so a later run carries on where one stopped.
+    """
+    models = lookups.setdefault("models", {})
+    rank = {"Apple": 0, "Google": 1, "Motorola": 2, "Samsung": 3}
+    changed, aged = [], []
+    for name, group in by_model.items():
+        seen = models.get(name) or {}
+        order = ("Pre-Owned" in name, rank.get(group[0]["brand"], 4), name)
+        if not _lookup_offers(group) or seen.get("date") == today \
+                and seen["offers"] == _lookup_offers(group):
+            continue
+        if seen and seen["offers"] != _lookup_offers(group):
+            changed.append((order, name))
+        elif not seen or (date.fromisoformat(today)
+                          - date.fromisoformat(seen["date"])).days >= REREAD_DAYS:
+            aged.append((seen.get("date", ""), order, name))
+    left = LOOKUPS_PER_DAY - sum(m["date"] == today for m in models.values())
+    return [name for *_, name in sorted(changed)] \
+        + [name for *_, name in sorted(aged)[:max(0, left)]]
+
+
+def _lookup_offers(group: list[dict]) -> list[list]:
+    return sorted([r["legacy"].get("promotionId") or "", r.get("headlineCredit") or 0]
+                  for r in group if (r.get("legacy") or {}).get("promoType")
+                  in ("BIC", "TRADEIN_PROMO"))
+
+
+def enrich_verizon(records: list[dict], session=None, lookups: dict | None = None,
+                   today: str | None = None) -> dict:
     """Fill Mid/Low tiers, generation tiers, UPG Mid via prospect APIs.
 
     Failure-isolated per model: any endpoint failure leaves that model's
@@ -1545,9 +1584,6 @@ def enrich_verizon(records: list[dict], session=None) -> dict:
     by_model: dict[str, list[dict]] = defaultdict(list)
     for rec in records:
         by_model[rec["headlineModel"]].append(rec)
-    # One at a time, so that a refusal part-way costs the least: competitor
-    # phones first, certified pre-owned ones last.
-    rank = {"Apple": 0, "Google": 1, "Motorola": 2, "Samsung": 3}
     device_map_cache: dict[str, dict | None] = {}
 
     def work(group):
@@ -1566,17 +1602,40 @@ def enrich_verizon(records: list[dict], session=None) -> dict:
         except Exception:
             stats["failures"] += 1
 
-    for _, group in sorted(by_model.items(), key=lambda kv: (
-            "Pre-Owned" in kv[0], rank.get(kv[1][0]["brand"], 4))):
-        work(group)
+    lookups = {} if lookups is None else lookups
+    today = today or records[0]["observedDate"]
+    due = verizon_due(by_model, lookups, today)
+    stats["due"] = len(due)
+    found: dict = defaultdict(list)
+    for name in due:
+        work(by_model[name])
+        read_upg_offers(by_model[name], vp, session, found)
+        if session.refused:
+            break
+        lookups["models"][name] = {"date": today, "offers": _lookup_offers(by_model[name])}
+    stats["left"] = len(verizon_due(by_model, lookups, today))
     try:
-        stats["upgPlanFilled"] = fill_upg_plans(records, vp)
+        stats["upgPlanFilled"] = fill_upg_plans(records, found)
     except Exception:
         stats["failures"] += 1
     return stats
 
 
-def fill_upg_plans(records: list[dict], vp) -> int:
+def _upg_targets(records: list[dict]) -> list[dict]:
+    return [r for r in records if r["lineActions"] == ["UPG"]
+            and (r.get("legacy") or {}).get("promoType")
+            in ("BIC", "TRADEIN_PROMO") and r.get("planTiers")]
+
+
+def read_upg_offers(records: list[dict], vp, session, found: dict) -> None:
+    for rec in {(r["headlineModel"], r["legacy"]["promoType"]): r
+                for r in _upg_targets(records)}.values():
+        found[rec["headlineModel"], rec["legacy"]["promoType"]] = vp.upg_entities(
+            session, brand=rec["brand"], model_name=rec["headlineModel"],
+            legacy=rec["legacy"])
+
+
+def fill_upg_plans(records: list[dict], found: dict) -> int:
     """Lower-plan credits of upgrade offers, no-trade first, then trade-in.
 
     No-trade: Verizon lists one offer per plan, so the amount is direct.
@@ -1586,20 +1645,7 @@ def fill_upg_plans(records: list[dict], vp) -> int:
     no-trade upgrade ladder whose top credit the offer shares, which is how
     Apple's published Verizon terms read. Anything else stays blank.
     """
-    from concurrent.futures import ThreadPoolExecutor
-
-    targets = [r for r in records if r["lineActions"] == ["UPG"]
-               and (r.get("legacy") or {}).get("promoType")
-               in ("BIC", "TRADEIN_PROMO") and r.get("planTiers")]
-    jobs = {(r["headlineModel"], r["legacy"]["promoType"]): r for r in targets}
-
-    def fetch(rec):
-        return vp.upg_entities(vp.ProspectSession(), brand=rec["brand"],
-                               model_name=rec["headlineModel"],
-                               legacy=rec["legacy"])
-
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        found = dict(zip(jobs, pool.map(fetch, jobs.values())))
+    targets = _upg_targets(records)
     # Some phones list a campaign's offers without the campaign id.
     campaign_of = {o["promotionId"]: str(o["marketingId"])
                    for offers in found.values() for o in offers

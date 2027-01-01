@@ -76,22 +76,29 @@ class ProspectSession:
         """Return parsed JSON or None (failure-isolated, never bypass)."""
         if not self.seeded or path in self.refused:
             return None
-        time.sleep(self.spacing)
         req = urllib.request.Request(
             PROSPECT + path, data=json.dumps(payload).encode(),
             headers={"User-Agent": UA, "Content-Type": "application/json",
                      "Accept": "application/json", "channelId": "VZW-DOTCOM",
                      "Referer": referer})
-        try:
-            with self.opener.open(req, timeout=60) as resp:
-                return json.loads(resp.read().decode("utf-8"))
-        except HTTPError as exc:
-            if exc.code in (403, 418, 429):
-                self.refused.add(path)
-                print(f"Verizon refused {path}: HTTP {exc.code}; not asking again")
-            return None
-        except Exception:
-            return None
+        # A dropped connection or a server error is asked again after a pause.
+        for pause in (self.spacing, 10 * self.spacing, 40 * self.spacing):
+            time.sleep(pause)
+            try:
+                with self.opener.open(req, timeout=60) as resp:
+                    return json.loads(resp.read().decode("utf-8"))
+            except HTTPError as exc:
+                if exc.code in (403, 418, 429):
+                    self.refused.add(path)
+                    print(f"Verizon refused {path}: HTTP {exc.code}; not asking again")
+                    return None
+                if exc.code < 500:
+                    return None
+            except Exception:
+                pass
+        self.refused.add(path)  # down for now: the next run continues from here
+        print(f"Verizon {path} failed three times; left for the next run")
+        return None
 
     def get_text(self, url: str) -> str | None:
         try:

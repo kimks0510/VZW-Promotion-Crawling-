@@ -18,6 +18,7 @@ failed source logs the failure, preserves the previous deep file instead
 of overwriting it with empty data, and never kills the workflow job.
 """
 import json
+import os
 import re
 import shutil
 import sys
@@ -124,12 +125,23 @@ def collect_verizon(date: str, status: dict, history: dict) -> None:
     # Prospect enrichment: Mid/Low ladders, generation tiers, UPG Mid,
     # BYOD+/port plan offer. Failure-isolated; Grid records stand alone.
     session = verizon_prospect.ProspectSession()
-    enrich_stats = enrich_verizon(records, session)
+    lookups_path = DATA / "verizon-lookups.json"
+    lookups = (json.loads(lookups_path.read_text(encoding="utf-8"))
+               if lookups_path.exists() else {})
+    # A run started by a code change only works the saved amounts over again.
+    look_up = os.environ.get("VERIZON_LOOKUPS") != "0"
+    enrich_stats = enrich_verizon(records, session, lookups, date) if look_up else {}
     previous_path = DATA / "verizon-deep-promotions-by-model.json"
     if previous_path.exists():
         enrich_stats["carried"] = carry_verizon(
             records, json.loads(previous_path.read_text(encoding="utf-8")))
-    enrich_stats["productPages"] = read_page_ladders(records)
+    if look_up and lookups.get("productPages") != date:
+        enrich_stats["productPages"] = read_page_ladders(records)
+        if not enrich_stats["productPages"]["refused"]:
+            lookups["productPages"] = date
+    if look_up:
+        lookups_path.write_text(json.dumps(lookups, ensure_ascii=False, indent=1),
+                                encoding="utf-8")
     enrich_stats["refused"] = sorted(verizon_prospect.ProspectSession.refused)
     byod = verizon_prospect.byod_plan_offer(session, date)
     if byod:

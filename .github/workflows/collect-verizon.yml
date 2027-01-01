@@ -13,12 +13,17 @@ on:
       - "scripts/export_collection_status.py"
       - "scripts/update_history.py"
       - "scripts/collect_deep_promotions.py"
+      - "scripts/daily_gaps.py"
       - "scripts/build_evidence_pack.py"
       - "src/vzw_promo_tracker/**"
       - "tests/**"
       - ".github/workflows/collect-verizon.yml"
   schedule:
-    - cron: "15 13 * * *"
+    - cron: "15 13 * * *"  # 22:15 KST: everything
+    # Only what is still missing that day; nothing to do = ends at once.
+    - cron: "0 16 * * *"
+    - cron: "30 18 * * *"
+    - cron: "0 21 * * *"
   workflow_dispatch:
     inputs:
       run_purchase_scenarios:
@@ -46,48 +51,70 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python -m playwright install --with-deps chromium
+      - name: Decide what is still missing today
+        id: gaps
+        # A code change collects nothing: repeated runs got Verizon's lookups refused.
+        run: python scripts/daily_gaps.py ${{ github.event_name == 'push' && 'none' || github.event.schedule == '15 13 * * *' && 'all' || 'missing' }}
       - name: Test promotion extraction rules
         run: PYTHONPATH=src python -m unittest discover -s tests -v
       - name: Crawl Verizon, AT&T and T-Mobile public pages
+        if: steps.gaps.outputs.all == 'true'
         continue-on-error: true  # one blocked carrier must not stop the commit (AT&T 403 caused a 6-week gap)
         run: python scripts/crawl.py
       - name: Collect all-brand grid cards and Details
+        if: steps.gaps.outputs.all == 'true'
         continue-on-error: true  # one blocked carrier must not stop the commit (AT&T 403 caused a 6-week gap)
         run: python scripts/collect_grid_offers.py
       - name: Build Verizon Matrix snapshot from Grid API data
+        if: steps.gaps.outputs.all == 'true'
         run: python scripts/build_verizon_snapshot.py
       - name: Collect AT&T brand cards and offer details
+        if: steps.gaps.outputs.att == 'true'
         continue-on-error: true  # one blocked carrier must not stop the commit (AT&T 403 caused a 6-week gap)
-        run: python scripts/collect_att.py
+        run: python scripts/collect_att.py || { sleep 120; python scripts/collect_att.py; }
       - name: Collect T-Mobile brand cards and offer details
+        if: steps.gaps.outputs.tmobile == 'true'
         continue-on-error: true  # one blocked carrier must not stop the commit (AT&T 403 caused a 6-week gap)
-        run: python scripts/collect_tmobile.py
+        run: python scripts/collect_tmobile.py || { sleep 120; python scripts/collect_tmobile.py; }
       - name: Run verified PDP purchase scenarios
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_purchase_scenarios }}
         run: python scripts/run_scenarios.py
       - name: Export non-sensitive collection status
+        if: steps.gaps.outputs.all == 'true'
         run: python scripts/export_collection_status.py
       - name: Update per-carrier collection trend history
+        if: steps.gaps.outputs.work == 'true'
+        env:
+          COLLECT_ALL: ${{ steps.gaps.outputs.all }}
+          COLLECT_STORES: ${{ steps.gaps.outputs.stores }}
         run: python scripts/update_history.py
       - name: Collect full-depth promotion records and observed periods
+        if: steps.gaps.outputs.work == 'true'
+        env:
+          VERIZON_LOOKUPS: ${{ steps.gaps.outputs.verizon == 'true' && '1' || '0' }}
         continue-on-error: true
         run: python scripts/collect_deep_promotions.py
       - name: Build public review package
+        if: steps.gaps.outputs.work == 'true'
         run: python scripts/build_evidence_pack.py
       - name: Preserve raw evidence as a private workflow artifact
+        if: steps.gaps.outputs.all == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: carrier-evidence-${{ github.run_id }}
           path: data/promotions.sqlite
           retention-days: 30
+      - name: Still missing after this run
+        run: python scripts/daily_gaps.py none
       - name: Commit collection status
+        if: steps.gaps.outputs.work == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data/collection-status.json public/data/grid-offers.json public/data/snapshot.json public/data/att-snapshot.json public/data/tmobile-snapshot.json public/downloads/ public/screenshots/ public/grid-evidence/ public/att-evidence/ public/tmobile-evidence/
           git add public/data/history.json public/data/att-history.json public/data/tmobile-history.json
           git add public/data/scenario-results.json public/scenario-evidence/
-          for f in public/data/*deep-promotions*.json public/reports public/data/internal-calendar.csv public/data/internal-calendar.json; do [ -e "$f" ] && git add "$f"; done || true
+          for f in public/data/*deep-promotions*.json public/data/verizon-lookups.json public/reports public/data/internal-calendar.csv public/data/internal-calendar.json; do [ -e "$f" ] && git add "$f"; done || true
           git diff --cached --quiet || git commit -m "chore: update Verizon collection status"
           # main can move during the run. Replay this run's data on top of it;
           # on a conflict the fresh collection wins (-X theirs = our commit).

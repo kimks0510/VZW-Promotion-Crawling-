@@ -1,10 +1,11 @@
 """Synthetic fixtures only -- no internal figures."""
 import json
 import unittest
+from collections import defaultdict
 from pathlib import Path
 
 from vzw_promo_tracker.deep_promotions import (
-    fill_tmobile_picks, fill_upg_plans,
+    fill_tmobile_picks, fill_upg_plans, read_upg_offers, verizon_due,
     attach_observed_period, empty_history, envelope, group_entities,
     legacy_records, render_report, update_observed_history,
     validate_envelope, verizon_records,
@@ -283,6 +284,47 @@ class LegacyDeepTests(unittest.TestCase):
         self.assertIn("CRM", text)
 
 
+class VerizonLookupOrderTests(unittest.TestCase):
+    def test_changed_first_then_oldest_and_never_twice_a_day(self):
+        def phone(brand, credit=900):
+            return [{"brand": brand, "headlineCredit": credit,
+                     "legacy": {"promoType": "BIC", "promotionId": "p"}}]
+        phones = {"Old": phone("Samsung"), "New": phone("Apple"), "Today": phone("Apple"),
+                  "Recent": phone("Apple"), "Changed": phone("Samsung", 800),
+                  "No offer": [{"brand": "Apple", "legacy": {"promoType": "SIMPLE"}}]}
+        was = [["p", 900]]
+        lookups = {"models": {"Old": {"date": "2026-12-01", "offers": was},
+                              "Today": {"date": "2027-01-02", "offers": was},
+                              "Recent": {"date": "2026-12-30", "offers": was},
+                              "Changed": {"date": "2027-01-02", "offers": was}}}
+        self.assertEqual(verizon_due(phones, lookups, "2027-01-02"), ["Changed", "New", "Old"])
+
+    def test_a_refused_run_is_continued_by_the_next(self):
+        from vzw_promo_tracker.deep_promotions import enrich_verizon
+
+        class Session:
+            seeded = True
+
+            def __init__(self, answers):
+                self.answers, self.refused = answers, set()
+
+            def post(self, path, payload, referer=""):
+                if self.answers == 0:
+                    self.refused.add(path)
+                    return None
+                self.answers -= 1
+                return {}
+        records = [{"brand": "Google", "headlineModel": m, "category": "EIP",
+                    "lineActions": ["NEW_PORT"], "headlineCredit": 900, "planTiers": [],
+                    "observedDate": "2027-01-02", "unknownFields": [], "eligibilityNotes": [],
+                    "legacy": {"promoType": "BIC", "promotionId": "p"}} for m in "ABC"]
+        lookups: dict = {}
+        stats = enrich_verizon(records, Session(1), lookups)
+        self.assertEqual((list(lookups["models"]), stats["left"]), (["A"], 2))
+        stats = enrich_verizon(records, Session(9), lookups)
+        self.assertEqual((list(lookups["models"]), stats["left"]), (["A", "B", "C"], 0))
+
+
 class UpgradePlanFillTests(unittest.TestCase):
     @staticmethod
     def rec(promo_type, promotion_id, campaign):
@@ -307,8 +349,6 @@ class UpgradePlanFillTests(unittest.TestCase):
                     "marketingId": campaign}
 
         class Fake:
-            ProspectSession = staticmethod(lambda: None)
-
             @staticmethod
             def upg_entities(_session, legacy, **_kw):
                 if legacy["promoType"] == "BIC":
@@ -322,7 +362,9 @@ class UpgradePlanFillTests(unittest.TestCase):
         own = self.rec("TRADEIN_PROMO", "a1", "A")
         twin = self.rec("TRADEIN_PROMO", "c1", "C")
         untagged = self.rec("TRADEIN_PROMO", "e1", "E")
-        fill_upg_plans([twin, own, eip, untagged], Fake)
+        found = defaultdict(list)
+        read_upg_offers([twin, own, eip, untagged], Fake, None, found)
+        fill_upg_plans([twin, own, eip, untagged], found)
         credits = lambda r: [t["credit"] for t in r["planTiers"]]
         self.assertEqual(credits(eip), [1000, 700.0, 400.0])
         self.assertEqual(credits(own), [1000, 700.0, 400.0])

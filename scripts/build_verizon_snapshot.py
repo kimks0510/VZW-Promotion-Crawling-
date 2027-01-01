@@ -86,7 +86,7 @@ def main() -> None:
     payload = {
         "meta": {
             "carrier": "Verizon", "market": "US Consumer",
-            "snapshotDate": datetime.now(timezone.utc).date().isoformat(),
+            "snapshotDate": grid["generatedAt"][:10],
             "timezone": "UTC",
             "verification": "Direct Verizon Grid API capture (public catalog listing)",
             "disclaimer": (
