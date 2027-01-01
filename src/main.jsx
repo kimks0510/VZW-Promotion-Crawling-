@@ -16,6 +16,7 @@ import { HolisticPlansView } from "./plans.jsx";
 import { MrcCompareView } from "./compare.jsx";
 import { GlossaryView } from "./glossary.jsx";
 import { CalendarView } from "./calendar.jsx";
+import { TivView } from "./tiv.jsx";
 
 // Bot collection commits are pushed with GITHUB_TOKEN, which does not
 // trigger the Pages deploy workflow, so data baked into dist goes stale
@@ -391,6 +392,7 @@ function App() {
       <nav className="primary-nav">
         <button className={tab === "calendar" ? "active" : ""} onClick={() => setTab("calendar")}><Database size={15} /> 프로모션 캘린더</button>
         <button className={tab === "compare" ? "active" : ""} onClick={() => setTab("compare")}><Table2 size={15} /> MRC 비교</button>
+        <button className={tab === "tiv" ? "active" : ""} onClick={() => { setCountry("US"); setTab("tiv"); }}><CircleDollarSign size={15} /> 닷컴 TIV</button>
         <button className={tab === "plans" ? "active" : ""} onClick={() => setTab("plans")}><Wifi size={15} /> {ui.plans}</button>
         <button className={tab === "glossary" ? "active" : ""} onClick={() => setTab("glossary")}><BookOpen size={15} /> 용어 설명</button>
         <label className="nav-more"><select value={["deep","market","overview","matrix","sources"].includes(tab) ? tab : ""}
@@ -413,18 +415,19 @@ function App() {
     <main>
       <section className="page-title compact">
         <div><p>{country === "CA" ? "CANADA · BELL / TELUS / ROGERS · CAD" : "NORTH AMERICA · VERIZON / T-MOBILE / AT&T + 제조사 직판"}</p>
-        <h1>{tab === "calendar" ? (country === "CA" ? "Canada Promotion Calendar" : "North America Promotion Calendar") : ui.title}</h1></div>
+        <h1>{tab === "calendar" ? (country === "CA" ? "Canada Promotion Calendar" : "North America Promotion Calendar") : tab === "tiv" ? "닷컴 TIV 추이" : ui.title}</h1></div>
         <div className="page-actions">
           <div className="country-toggle" role="tablist" aria-label="국가">
             <button className={country === "US" ? "active" : ""} onClick={() => setCountry("US")}>🇺🇸 미국</button>
             <button className={country === "CA" ? "active" : ""} onClick={() => { setCountry("CA"); setTab("calendar"); }}>🇨🇦 캐나다</button>
           </div>
-          {tab !== "calendar" && <div className="carrier-switch">{["Verizon","AT&T","T-Mobile"].map((item)=><button key={item} className={tab !== "market" && carrier===item?"active":""} disabled={item==="AT&T"?!attData:item==="T-Mobile"?!tmobileData:false} onClick={()=>changeCarrier(item)}>{item}</button>)}</div>}
+          {!["calendar", "tiv"].includes(tab) && <div className="carrier-switch">{["Verizon","AT&T","T-Mobile"].map((item)=><button key={item} className={tab !== "market" && carrier===item?"active":""} disabled={item==="AT&T"?!attData:item==="T-Mobile"?!tmobileData:false} onClick={()=>changeCarrier(item)}>{item}</button>)}</div>}
           <span><Clock3 size={14} /> {ui.observed} {data.meta.snapshotDate}</span>
         </div>
       </section>
 
       {tab === "calendar" && <CalendarView deep={deep} status={deepStatus} catalog={planCatalog} manufacturer={manufacturer} canada={canada} channels={channels} history={deepHistory} country={country} onCountryChange={setCountry} />}
+      {tab === "tiv" && <TivView manufacturer={manufacturer} />}
       {tab === "deep" && <DeepView deep={deep} status={deepStatus} catalog={planCatalog} lang={lang} carrier={carrier} onCarrierChange={(next) => changeCarrier(next, "deep")} />}
       {tab === "compare" && <MrcCompareView deep={deep} catalog={planCatalog} forward={forwardPrograms} carrier={carrier} onCarrierChange={(next) => changeCarrier(next, "compare")} />}
       {tab === "market" && <MarketOverview verizonData={verizonData} attData={attData} tmobileData={tmobileData} setCarrier={(next) => changeCarrier(next, "overview")} lang={lang} />}

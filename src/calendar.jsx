@@ -24,7 +24,6 @@ const T_MIX_NAMES = { High: "Loaded", Mid: "More", Low: "Standard" };
 // never counted or labelled as a promotion.
 const PLAIN = "PLAIN";
 // What a maker pays for an old phone: one row per phone, a new bar per change.
-const TRADE = "TIV";
 // Vendor block for offers tied to the carrier, not to one phone (bundles,
 // BYOD, switch/loyalty): one row each instead of one per attached phone.
 const COMMON = "공통";
@@ -101,7 +100,7 @@ const cleanModel = (m = "", brand = "") => {
 const vendorLabel = (brand = "") => brand === "Samsung" ? "SS" : brand === "Apple" ? "Co.A" : brand;
 // Model display drops the Galaxy/Apple/Samsung prefix ("Z Fold8 Ultra",
 // "iPhone Duo"); internal model strings keep it for matching/sorting.
-const displayModel = (m = "") => m.replace(/^(?:galaxy|apple|samsung)\s+/i, "").replace(/^(?:galaxy|apple|samsung)\s+/i, "").trim() || m;
+export const displayModel = (m = "") => m.replace(/^(?:galaxy|apple|samsung)\s+/i, "").replace(/^(?:galaxy|apple|samsung)\s+/i, "").trim() || m;
 const brandOfModel = (m = "") => /iphone|ipad|apple watch|mac/i.test(m) ? "Apple"
   : /galaxy|z fold|z flip|samsung|xcover/i.test(m) ? "Samsung"
   : /pixel/i.test(m) ? "Google" : /razr|moto|edge/i.test(m) ? "Motorola"
@@ -126,7 +125,7 @@ function generationCohort(model = "") {
 // FE then 17e, A High/Mid/Entry, then the same again for N-1. N = current-year line.
 const SEG_TIER = { S: 0, Z: 1, FE: 2, A: 3 };
 const A_CLASS = { 5: ["High", 0], 3: ["Mid", 1], 2: ["Mid", 1], 1: ["Entry", 2], 0: ["Entry", 2] };
-function segOf(brand, model = "") {
+export function segOf(brand, model = "") {
   if (brand === COMMON) return { label: "전체", rank: 1000 };
   const m = model.toLowerCase();
   let n;
@@ -248,7 +247,7 @@ export function usOffers(deep, catalog, manufacturer, history) {
           // companion discount; showing it as 기기 월 misleads.
           monthly: isBundle ? null : variant?.monthly ?? r.headlineMonthly,
           retail,
-          line: conditionText(r.lineActions || []) + (/apple\.com\/shop/.test(r.source?.url || "") ? " · Apple 스토어" : ""),
+          line: conditionText(r.lineActions || []) + (/apple\.com\/shop/.test(r.source?.url || "") ? " · Apple 스토어" : "") + (r.legacy?.estimatedFrom ? " · Mid·Low 추정" : ""),
           tierCredits, tierLabels, tierReasons, mrcHigh: high?.totalMonthly ?? null, econ,
           first: parseDate(r.observedPeriod?.firstSeenDate),
           last: parseDate(r.observedPeriod?.lastSeenDate),
@@ -374,68 +373,6 @@ export function usOffers(deep, catalog, manufacturer, history) {
 }
 
 const TRADE_CONDITIONS = [["good", "정상"], ["damaged", "가벼운 손상"], ["display", "화면 파손"]];
-const TRADE_SOURCE = { Apple: "https://www.apple.com/shop/trade-in", Samsung: "https://www.samsung.com/us/trade-in/" };
-const arrow = (d) => `${d < 0 ? "▼" : "▲"}${money(Math.abs(d), 0)}`;
-// The same trade-in table applies to every phone the store sells, so it gets
-// its own rows: each stretch of unchanged values is one step on one line.
-export function tradeValueOffers(manufacturer) {
-  const all = manufacturer?.tradeInValueHistory || [];
-  const offers = [];
-  for (const brand of new Set(all.map((v) => v.brand))) {
-    const lines = all.filter((v) => v.brand === brand);
-    const lastDay = lines.reduce((a, v) => v.last > a ? v.last : a, "");
-    for (const device of new Set(lines.map((v) => v.device))) {
-      const own = lines.filter((v) => v.device === device);
-      const dates = [...new Set(own.map((v) => v.first))].sort();
-      const steps = dates.map((d, i) => {
-        const now = own.filter((v) => v.first <= d && v.last >= d);
-        const next = dates[i + 1] ? parseDate(dates[i + 1]) - DAY : Infinity;
-        return { first: parseDate(d), values: Object.fromEntries(now.map((v) => [v.condition, v.value])),
-          last: Math.min(next, Math.max(...now.map((v) => parseDate(v.last)))) };
-      });
-      steps.forEach((s, i) => {
-        s.moves = TRADE_CONDITIONS.map(([k, label]) => [k, label, (s.values[k] ?? 0) - (steps[i - 1]?.values[k] ?? 0)])
-          .filter(([k, , d]) => i && d && s.values[k] != null && steps[i - 1].values[k] != null);
-        const [k, label, d] = s.moves[0] || [];
-        s.move = d ? `${k === "good" ? "" : `${label} `}${arrow(d)}` : "";
-        s.down = d < 0;
-      });
-      const now = steps.at(-1);
-      const moved = steps.findLast((s) => s.move);
-      const value = now.values.good ?? Math.max(...Object.values(now.values));
-      offers.push({
-        id: `trade-${brand}-${device}`, carrier: `${brand}닷컴`, brand, model: device, category: TRADE, trade: steps, moved,
-        value, credit: value, retail: null, monthly: null, sourceUrl: TRADE_SOURCE[brand],
-        line: moved ? `${moved.move} (${fmtDate(moved.first).slice(5).replace("-", "/")})` : `${fmtDate(steps[0].first).slice(5).replace("-", "/")}~ 동일`,
-        tierCredits: [null, null, null], mrcHigh: null, econ: [],
-        first: steps[0].first, last: now.last, segments: steps, seeded: true,
-        status: now.last === parseDate(lastDay) ? "ongoing" : "ended",
-        periodText: `${fmtDate(steps[0].first)}부터 매일 확인`,
-        title: "TIV", termMonths: null, currency: "USD", record: null,
-      });
-    }
-  }
-  return offers;
-}
-const tradeText = (o, s) => TRADE_CONDITIONS.filter(([k]) => s.values[k] != null)
-  .map(([k, label]) => `${o.brand === "Samsung" ? "현금" : label} ${money(s.values[k], 0)}`).join(" · ") + (s.move ? ` (${s.move})` : "");
-function TradeBar({ offer: o, step: s, width }) {
-  const v = money(s.values.good ?? Math.max(...Object.values(s.values)), 0);
-  const text = [tradeText(o, s), s.move && !/ /.test(s.move) ? `${v} ${s.move}` : null, v]
-    .find((t) => t && width >= t.length * (t === v ? 7 : 8) + 6);
-  return text ? <span className="cal-bt cal-bt-short">{text}</span> : null;
-}
-function TradeHistory({ offer: o }) {
-  const cols = TRADE_CONDITIONS.filter(([k]) => o.trade.some((s) => s.values[k] != null));
-  return <div className="cal-tier-box">
-    <table className="cal-tiers"><thead><tr><th>기간</th>{cols.map(([k, label]) => <th key={k}>{o.brand === "Samsung" ? "현금 TIV(최대)" : label}</th>)}</tr></thead>
-      <tbody>{[...o.trade].reverse().map((s) => <tr key={s.first}><td>{mmdd(s.first)}~{s === o.trade.at(-1) ? "" : mmdd(s.last)}</td>
-        {cols.map(([k]) => { const d = s.moves.find((m) => m[0] === k)?.[2]; return <td key={k}>{s.values[k] == null ? "—" : money(s.values[k], 0)}
-          {d ? <small className={d < 0 ? "cal-down" : "cal-up"}> {arrow(d)}</small> : null}</td>; })}</tr>)}</tbody></table>
-    <p>{o.brand === "Samsung" ? "새 폰 구매 없이 반납만 할 때 금액 (삼성 공식 대행 Likewize). " : "새 폰 모델과 상관없이 반납 기기 기준으로 같은 금액. "}{o.periodText}</p>
-    <p><a href={o.sourceUrl} target="_blank" rel="noreferrer">출처 페이지 ↗</a></p>
-  </div>;
-}
 
 // Samsung.com sometimes lists only a big-storage variant (S26 Ultra 1TB);
 // the base price carriers state is then the comparable one.
@@ -600,7 +537,6 @@ const deviceText = (v, cur) => v === 0 ? "Free" : money(v, 2, cur);
 
 // One-line amount text for offers without a plan ladder.
 function amountText(o) {
-  if (o.trade) return tradeText(o, o.trade.at(-1));
   // Bundle ETC: credit is for the bundled device, never phone MRC.
   if (o.isBundle)
     return `최대 ${o.credit != null ? money(o.credit, 0, o.currency) : "미확인"} 할인 · 폰 ${o.phones?.length || 0}종과 함께 구매`;
@@ -646,6 +582,8 @@ function readNote(o) {
     return `High 크레딧 ${r.observedDate} 확인, Mid·Low와 Tier별 금액 ${r.carriedFrom} 확인`;
   return null;
 }
+// Where the lower-plan amounts come from when the carrier does not state them.
+const termsNote = (o) => (o.record?.eligibilityNotes || []).find((n) => /^(Mid·Low 크레딧|일부 요금제·반납 금액|Welcome Tier2)/.test(n));
 
 const mmdd = (t) => fmtDate(t).slice(5).replace("-", "/");
 function BarText({ offer: o, width, tier }) {
@@ -732,6 +670,7 @@ function HoverCard({ root, offers, country }) {
     {todo && <p><b>조건:</b> {todo}</p>}
     <p>{o.periodText}</p>
     {readNote(o) && <p>{readNote(o)}</p>}
+    {termsNote(o) && <p>{termsNote(o)}</p>}
   </div>;
 }
 
@@ -943,7 +882,7 @@ function TradeTable({ offer: o }) {
         {cells.map((v, i) => <td key={plans[i].label}>{typeof v === "number" ? money(v, 0, cur) : v}</td>)}
       </tr>)}
       {rows.length === 1 && o.record.carrier === "Verizon" && (o.record.lineActions || []).join() === "UPG"
-        && <tr><td>그보다 오래된 폰</td>{plans.map((p) => <td key={p.label}>미확인</td>)}</tr>}
+        && !rows[0].g.eligibleDevices?.includes("Apple iPhone 12") && <tr><td>그보다 오래된 폰</td>{plans.map((p) => <td key={p.label}>미확인</td>)}</tr>}
       </tbody>
     </table>
   </div>;
@@ -1184,7 +1123,7 @@ const PAIRS = [
 ];
 const PRICE_KEYS = [["mrcHigh", "월", "/mo"], ["netPrice", "실구매가", ""], ["upfront", "기기값", ""], ["monthly", "기기 월", "/mo"], ["credit", "크레딧", ""]];
 export function buildInsights(all, today) {
-  const offers = all.filter((o) => !o.trade), trade = all.filter((o) => o.trade);
+  const offers = all;
   const live = offers.filter((o) => o.status === "ongoing");
   const phones = live.filter((o) => !o.isCommon && !o.isBundle && !o.isByod && !o.isSimple
     && (o.brand === "Samsung" || o.brand === "Apple"));
@@ -1197,13 +1136,8 @@ export function buildInsights(all, today) {
   const store = live.filter((o) => o.store);
   if (store.length && store.length === live.length && new Set(live.map((o) => o.carrier)).size === 1) {
     const cut = store.filter((o) => o.credit).sort((a, b) => b.credit - a.credit);
-    const week = trade.filter((o) => o.moved && o.moved.first >= today - 6 * DAY);
-    const downs = week.filter((o) => o.moved.down).length;
-    const since = Math.min(...trade.map((o) => o.first));
     return [{ tag: "RRP 인하", title: cut.length ? `${store.length}개 모델 중 ${cut.length}개 인하` : "인하 없음",
-      lines: cut.slice(0, 3).map((o) => `${name(o)} ${usd(o.store.msrp, 0)} → ${usd(o.store.price, 0)}`) },
-      ...(trade.length ? [{ tag: "TIV 변동 (최근 7일)", title: week.length ? `내림 ${downs} · 오름 ${week.length - downs}` : "변동 없음",
-        lines: week.length ? week.slice(0, 3).map((o) => `${name(o)} ${o.line}`) : [`반납 기기 ${trade.length}종 · ${mmdd(since)}부터 확인`] }] : [])];
+      lines: cut.slice(0, 3).map((o) => `${name(o)} ${usd(o.store.msrp, 0)} → ${usd(o.store.price, 0)}`) }];
   }
 
   // Several accounts on screen: who is cheapest for each flagship.
@@ -1352,7 +1286,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
 
   const allOffers = useMemo(
     () => (country === "CA" ? caOffers(canada)
-      : [...usOffers(deep, catalog, manufacturer, history), ...tradeValueOffers(manufacturer), ...channelOffers(channels)]),
+      : [...usOffers(deep, catalog, manufacturer, history), ...channelOffers(channels)]),
     [country, deep, catalog, manufacturer, canada, channels, history]);
   const carrierNames = useMemo(() => [...new Set(allOffers.map((o) => o.carrier))], [allOffers]);
   const brands = useMemo(() => ["삼성+애플", "All", ...new Set(allOffers.map((o) => o.brand))], [allOffers]);
@@ -1381,7 +1315,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
   const { start, baseDays, today } = useMemo(() => {
     const shown = allOffers.filter((o) => !carriers || carriers.includes(o.carrier));
     const lasts = shown.map((o) => o.last).filter(Boolean);
-    const firsts = allOffers.filter((o) => !o.trade).map((o) => o.first).filter(Boolean);
+    const firsts = allOffers.map((o) => o.first).filter(Boolean);
     const now = parseDate(new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date()));
     const anchor = Math.max(now, ...lasts);
     // Modal firstSeen = first regular collection day; older seeded snapshots
@@ -1439,14 +1373,12 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
       // carriers/manufacturer-direct (Samsung.com 1TB $1,650 must not
       // label the AT&T row whose detail says $1,400.04).
       const own = row.offers.map((o) => o.retail).filter((v) => v != null);
-      row.trade = row.offers[0].trade ? row.offers[0] : null;
-      row.retail = own.length ? Math.min(...own) : row.trade?.value ?? null;
+      row.retail = own.length ? Math.min(...own) : null;
       row.seg = segOf(row.brand, row.model);
-      if (row.trade) row.seg = { ...row.seg, rank: 800 + row.seg.rank / 100 }; // below every phone the store sells, same order
     }
     // Same model, one position across carriers even when retail differs.
     const modelRetail = {};
-    const priceKey = (row) => row.trade ? `${row.model}|${TRADE}` : row.model;
+    const priceKey = (row) => row.model;
     for (const row of map.values())
       modelRetail[priceKey(row)] = Math.max(modelRetail[priceKey(row)] ?? -1, row.retail ?? -1);
     const brandRank = (b) => b === "Samsung" ? 0 : b === "Apple" ? 1 : b === COMMON ? 3 : 2;
@@ -1628,7 +1560,6 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
                     {tier ? <>Tier{tier.n + 1}{tier.g.anyCondition ? <small>AC</small> : null}</> : "–"}</b>)}</span>}
                 <span className="cal-cond" style={{ width: colW.cond }} title={row.condition}>{country === "CA" && row.offers[0].card
                   ? <b className="cal-pay">{[...new Set(row.offers.map((o) => o.monthly == null ? "미확인" : money(o.monthly, 1, o.currency)))].join(" / ")}</b>
-                  : row.trade ? <b className={row.trade.moved ? row.trade.moved.down ? "cal-down" : "cal-up" : "cal-same"}>{row.condition}</b>
                   : row.condition}</span>
               </div>
               <div className="cal-timeline" style={{ width: totalDays * dayW, "--week-w": `${7 * dayW}px`, "--mon": `${(weeks[0].days % 7) * dayW}px` }}>
@@ -1649,7 +1580,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
                       data-offer={o.id}
                       aria-label={`${row.carrier} ${displayModel(row.model)} ${row.categoryLabel || categoryLabel(o.category)}${tier ? ` Tier${tier.n + 1}` : ""} 상세`}
                       onClick={() => openDetail(o)}>
-                      {o.trade ? <TradeBar offer={o} step={seg} width={width} /> : si === segs.length - 1 && <BarText offer={o} width={width} tier={tier} />}
+                      {si === segs.length - 1 && <BarText offer={o} width={width} tier={tier} />}
                       {from && width > (tier?.g.tivMin != null ? BAR_TIV_W + 80 : BAR_FULL_W + 60) && <span className="cal-bar-from">{from}</span>}
                     </button>;
                   });
@@ -1671,11 +1602,12 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
           <strong>{selected.carrier} · {vendorLabel(selected.brand)} {displayModel(selected.model)} · {selected.categoryLabel || categoryLabel(selected.category)}</strong>
           <span>{selected.line} · {selected.periodText}</span>
           {readNote(selected) && <span>{readNote(selected)}</span>}
+          {termsNote(selected) && <span>{termsNote(selected)}</span>}
           <button onClick={() => setSelected(null)}>닫기</button>
         </div>
         <div className="cal-detail-layout">
         <div className="cal-detail-body">
-          {selected.trade ? <TradeHistory offer={selected} /> : selected.store ? <StoreTables offer={selected} /> : tierCells(selected) ? <><TierTable offer={selected} planPanel={planPanel} onPlan={setPlanPanel} /><TradeTable offer={selected} /></>
+          {selected.store ? <StoreTables offer={selected} /> : tierCells(selected) ? <><TierTable offer={selected} planPanel={planPanel} onPlan={setPlanPanel} /><TradeTable offer={selected} /></>
           : <div className="cal-detail-mrc">
             <small>{selected.isBundle ? `번들 기기 할인 (폰 MRC 아님)` : selected.isByod ? "BYOD 요금 (기기값 없음)" : selected.card ? "월 납부금 (기기, CAD)" : selected.isSimple ? `MRC (Simplicity ${money(selected.simplePrice)} + 기기)` : selected.isCommon ? "혜택 금액" : selected.category === "참고" ? "실구매가 (RRP − TIV)" : selected.upfront != null && selected.mrcHigh == null ? "기기값 (요금제 별도)" : "MRC"}</small>
             <strong>{selected.isBundle ? `${selected.benefitModel || "번들 기기"} 최대 ${selected.credit != null ? money(selected.credit, 0, selected.currency) : "미확인"}`
@@ -1697,7 +1629,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
           </div>}
         </div>
         </div>
-        {!selected.trade && <OfferDetail key={selected.id} offer={selected} country={country} />}
+        <OfferDetail key={selected.id} offer={selected} country={country} />
       </div>
         {planPanel?.plan && <aside className="cal-plan-panel" aria-label="요금제 설명">
           <div className="cal-plan-panel-head">

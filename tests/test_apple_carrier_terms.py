@@ -50,7 +50,7 @@ class AppleCarrierTermsTest(unittest.TestCase):
         terms.apply([rec], "Verizon", [o for o in self.offers if o["lines"] == ["UPG"]], "2026-12-31")
         self.assertEqual([t["credit"] for t in rec["planTiers"]], [1020, 840.0, 300.0])
         self.assertEqual([g["amountsByPlanTier"] for g in rec["tradeIn"]["generationTiers"]],
-                         [[1020, 840.0, 300.0], [840.0, 660.0, None]])
+                         [[1020, 840.0, 300.0], [840.0, 660.0, 150.0]])
 
     def test_different_amount_never_overwrites_the_carrier(self):
         records = [record([1200, None, None])]
@@ -58,6 +58,33 @@ class AppleCarrierTermsTest(unittest.TestCase):
         self.assertEqual([t["credit"] for t in records[0]["planTiers"]], [1200, None, None])
         self.assertEqual(records[1]["headlineCredit"], 1020.0)
         self.assertEqual(records[1]["source"]["url"], terms.URL)
+
+    def upgrade(self, model, credits, promo, campaign, devices=("Apple iPhone 16",)):
+        rec = record(credits, model=model)
+        rec["tradeIn"]["generationTiers"][0]["eligibleDevices"] = list(devices)
+        rec["legacy"].update(promotionId=promo, campaignIds=[campaign])
+        return rec
+
+    def test_lower_plans_come_from_terms_then_promotion_then_campaign(self):
+        pro = self.upgrade("Apple iPhone 18 Pro", [1200, None, None], "p1", "c1")
+        old_pro = self.upgrade("Apple iPhone 17 Pro Max", [1200, None, None], "p1", "c1")
+        pixel = self.upgrade("Google Pixel 11", [900, 720, 420], "p2", "c2")
+        pixel_pro = self.upgrade("Google Pixel 11 Pro", [1020, None, None], "p3", "c2")
+        records = [pro, old_pro, pixel, pixel_pro]
+        for _ in range(2):  # a second day reads the same, never its own output
+            terms.apply(records, "Verizon", terms.parse(PAGE), "2026-12-31")
+            for rec, amounts in ((pro, [1200, 840, 300]), (old_pro, [1200, 840, 300]),
+                                 (pixel, [900, 720, 420]), (pixel_pro, [1020, 720, 420])):
+                self.assertEqual([t["credit"] for t in rec["planTiers"]], amounts)
+        self.assertEqual(pixel_pro["legacy"]["estimatedFrom"], "Pixel 11")
+        self.assertNotIn("estimatedFrom", old_pro["legacy"])
+
+    def test_older_phone_offer_gets_the_second_amount(self):
+        rec = self.upgrade("Apple iPhone 18 Pro", [1020, None, None], "p1", "c1",
+                           ["Apple iPhone 12"])
+        terms.apply([rec], "Verizon", terms.parse(PAGE), "2026-12-31")
+        self.assertEqual([t["credit"] for t in rec["planTiers"]], [1020, 660.0, 150.0])
+        self.assertEqual(len(rec["tradeIn"]["generationTiers"]), 1)
 
 
 if __name__ == "__main__":

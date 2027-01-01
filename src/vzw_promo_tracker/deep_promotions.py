@@ -1683,6 +1683,9 @@ def carry_verizon(records: list[dict], previous: dict) -> int:
                                     if not u.startswith(f"planTiers.{label}")]
             rec["legacy"].setdefault("tierStatus", {})[label] = "filled"
             changed = True
+            # Amounts taken from published terms are read again after this.
+            if tier["label"] in (old["legacy"].get("termsTiers") or []):
+                rec["legacy"].setdefault("termsTiers", []).append(tier["label"])
         gens = (old.get("tradeIn") or {}).get("generationTiers")
         if gens and rec["tradeIn"].get("required") \
                 and not rec["tradeIn"].get("generationTiers"):

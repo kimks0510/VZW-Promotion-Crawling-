@@ -13,6 +13,12 @@ from copy import deepcopy
 
 URL = "https://www.apple.com/shop/buy-iphone/carrier-offers"
 LABEL = "Apple 스토어 통신사 할인 약관"
+# Best Buy's Verizon trade-in pages (iPhone 17, 18 Pro, Duo) print every plan
+# and tier. Apple prints one Welcome upgrade amount, $300; Best Buy splits it
+# into $300 and, for older phones, $150. Best Buy answers browsers only, so
+# this was read by hand and is used only while Apple still prints $300.
+RETAILER_LABEL = "Best Buy 버라이즌 반납 약관 (2027-01-01 확인)"
+OLDER_WELCOME = {300.0: 150.0}
 PLANS = ("Ultimate", "Plus", "Welcome")
 _ONE = r"iPhone (?:\d+\w*|Air|Duo)(?: Pro)?(?: Max)?"
 _MODELS = rf"({_ONE}(?: or {_ONE})*)"
@@ -97,7 +103,101 @@ def _set_tiers(record: dict, credits: list, retail: float | None) -> None:
                                    if not f.startswith(f"planTiers.{tier['label'].lower()}")]
 
 
+def _forget(record: dict) -> None:
+    """Blank what an earlier run took from these terms (it comes back with the
+    carried amounts), so that today's page is read afresh."""
+    legacy = record.get("legacy") or {}
+    groups = (record.get("tradeIn") or {}).get("generationTiers") or []
+    for i, label in enumerate(("High", "Mid", "Low")):
+        if label in (legacy.get("termsTiers") or []):
+            record["planTiers"][i].update(credit=None, monthly=None)
+            if groups:
+                groups[0]["amountsByPlanTier"][i] = None
+    legacy.pop("termsTiers", None)
+    legacy.pop("estimatedFrom", None)
+
+
+def _mark(record: dict, credits: list, note: str) -> None:
+    labels = [x for x, v in zip(("High", "Mid", "Low"), credits) if v is not None]
+    if labels:
+        record.setdefault("legacy", {})["termsTiers"] = labels
+    record["eligibilityNotes"] = [n for n in record.get("eligibilityNotes") or []
+                                  if n != note] + [note]
+
+
+def _fill_plans(record: dict, credits: list, note: str) -> bool:
+    """Lower-plan amounts for the plans this record leaves blank."""
+    blanks = [new if old is None else None
+              for old, new in zip(_credits(record), credits)]
+    if all(v is None for v in blanks):
+        return False
+    _set_tiers(record, blanks, record.get("retail"))
+    groups = (record.get("tradeIn") or {}).get("generationTiers") or []
+    if groups:
+        groups[0]["amountsByPlanTier"] = _credits(record)
+    _mark(record, blanks, note)
+    return True
+
+
+def _older_only(record: dict) -> bool:
+    """The offer's trade-in list is the older phones, so it pays Tier2 amounts."""
+    groups = (record.get("tradeIn") or {}).get("generationTiers") or []
+    devices = groups[0].get("eligibleDevices") if groups else None
+    return bool(devices) and "Apple iPhone 12" in devices and "Apple iPhone 16" not in devices
+
+
+def _fill_siblings(records: list[dict], offers: list[dict]) -> int:
+    """Upgrade trade-in offers that Verizon limits to Ultimate: what the lower
+    plans get for the same phone. Apple's terms first, then a phone in the same
+    promotion, then one in the same campaign (marked as an estimate)."""
+    upgrades = [r for r in records if r.get("category") == "T/I"
+                and r.get("lineActions") == ["UPG"] and "Pre-Owned" not in r["headlineModel"]
+                and len(r.get("planTiers") or []) == 3]
+    stated = {o["model"]: o["rows"][0] for o in offers
+              if o["carrier"] == "Verizon" and o["category"] == "T/I" and o["lines"] == ["UPG"]}
+
+    def legacy(record, key):
+        return (record.get("legacy") or {}).get(key)
+
+    filled = 0
+    for source in ("terms", "promotionId", "campaignIds"):
+        for record in upgrades:
+            if None not in _credits(record)[1:] or not legacy(record, "campaignIds"):
+                continue
+            if source == "terms":
+                row = stated.get(record["headlineModel"].removeprefix("Apple "))
+                note = f"Mid·Low 크레딧 출처: {LABEL}"
+            else:
+                twin = next((r for r in upgrades if r is not record
+                             and legacy(r, source) == legacy(record, source)
+                             and None not in _credits(r)
+                             # A cheap phone's lower plans are cut to its price.
+                             and (source == "promotionId" or _credits(r)[1] < _credits(r)[0])
+                             and not legacy(r, "estimatedFrom")
+                             and _older_only(r) == _older_only(record)), None)
+                row = twin and _credits(twin)
+                name = twin and twin["headlineModel"].split(" ", 1)[-1]
+                note = (f"Mid·Low 크레딧 출처: {LABEL} (같은 프로모션인 {name})"
+                        if source == "promotionId" else
+                        f"Mid·Low 크레딧은 같은 캠페인의 {name} 금액으로 추정")
+            if not row or None in row[1:] or max(row[1:]) > record["headlineCredit"]:
+                continue
+            if _fill_plans(record, [None, *row[1:]], note):
+                if source == "campaignIds":
+                    record["legacy"]["estimatedFrom"] = name
+                filled += 1
+    return filled
+
+
 def _fill(record: dict, offer: dict) -> None:
+    if _older_only(record) and len(offer["rows"]) > 1:
+        # One list, the older phones: Apple's second amount, not its first.
+        for tier in record["planTiers"][1:]:
+            tier.update(credit=None, monthly=None)
+        record["tradeIn"]["generationTiers"] = record["tradeIn"]["generationTiers"][:1]
+        _fill_plans(record, [None, *offer["rows"][1][1:]],
+                    f"일부 요금제·반납 금액 출처: {LABEL}, {RETAILER_LABEL}")
+        return
     ours = _credits(record)
     blanks = [new if old is None else None for old, new in zip(ours, offer["rows"][0])]
     groups = (record.get("tradeIn") or {}).get("generationTiers") or []
@@ -117,11 +217,17 @@ def _fill(record: dict, offer: dict) -> None:
     elif len(groups) == 2 and older:
         old = groups[1].get("amountsByPlanTier") or [None] * 3
         groups[1]["amountsByPlanTier"] = [b if a is None else a for a, b in zip(old, older)]
+        record["unknownFields"] = [f for f in record.get("unknownFields") or []
+                                   if "olderUpg" not in f]
         changed = changed or None in old
     if changed:
+        if any(v is not None for v in blanks):
+            _mark(record, blanks, f"일부 요금제·반납 금액 출처: {LABEL}")
         record["eligibilityNotes"] = [n for n in record.get("eligibilityNotes") or []
-                                      if "older-generation amount not published" not in n] + [
-            f"일부 요금제·반납 금액 출처: {LABEL}"]
+                                      if "older-generation amount not published" not in n
+                                      and not n.startswith("일부 요금제·반납 금액 출처")] + [
+            f"일부 요금제·반납 금액 출처: {LABEL}"
+            + (f", {RETAILER_LABEL}" if offer.get("retailer") else "")]
 
 
 def _separate(template: dict, offer: dict, date: str) -> dict:
@@ -149,7 +255,8 @@ def _separate(template: dict, offer: dict, date: str) -> dict:
                                             else "older generation (lower credit)"),
                          "amountsByPlanTier": row, "amountUnit": "credit_total"}
                         for n, row in enumerate(rows, 1)] if offer["category"] == "T/I" else []},
-        "endDate": None, "eligibilityNotes": ["Apple 스토어 구매 기준"],
+        "endDate": None, "eligibilityNotes": ["Apple 스토어 구매 기준"] + (
+            [f"Welcome Tier2 출처: {RETAILER_LABEL}"] if offer.get("retailer") else []),
         "source": {"type": "public_terms", "url": URL, "label": LABEL},
         "observedDate": date, "rawText": None, "evidence": None, "unknownFields": [],
         "legacy": {"offerId": rid, "promotionId": rid, "tierStatus": {}},
@@ -162,6 +269,15 @@ def _separate(template: dict, offer: dict, date: str) -> dict:
 
 def apply(records: list[dict], carrier: str, offers: list[dict], date: str) -> dict:
     """Fill or append in place; returns counts for the log."""
+    if carrier == "Verizon" and any(o["carrier"] == carrier for o in offers):
+        for record in records:
+            _forget(record)
+    for offer in offers:
+        rows = offer["rows"]
+        if offer["carrier"] == "Verizon" and offer["lines"] == ["UPG"] and len(rows) == 2 \
+                and rows[1][2] is None and rows[0][2] in OLDER_WELCOME:
+            rows[1][2] = OLDER_WELCOME[rows[0][2]]
+            offer["retailer"] = True
     stats = {"same": 0, "separate": 0}
     full_price = {o["model"]: o["rows"][0][0] for o in offers
                   if o["carrier"] == "AT&T" and o["lines"] == ["NEW_NON_PORT"]}
@@ -187,4 +303,6 @@ def apply(records: list[dict], carrier: str, offers: list[dict], date: str) -> d
                 offer = {**offer, "retail": full_price.get(offer["model"])}
             records.append(_separate((same_kind or family)[0], offer, date))
             stats["separate"] += 1
+    if carrier == "Verizon":
+        stats["siblings"] = _fill_siblings(records, offers)
     return stats
