@@ -122,9 +122,10 @@ function generationCohort(model = "") {
   return 0;
 }
 // Seg column. Rows run segment by segment, SS first and the Co.A counterpart
-// right under it: Z(N) Fold8/Flip8 then Duo, S(N) S26 then 18 Pro Max...,
-// FE then 17e, A5x/A3x/A2x/A1x, then the same again for N-1. N = current-year line.
-const SEG_TIER = { Z: 0, S: 1, FE: 2, A: 3 };
+// right under it: S(N) S26 then 18 Pro Max..., Z(N) Fold8/Flip8 then Duo,
+// FE then 17e, A High/Mid/Entry, then the same again for N-1. N = current-year line.
+const SEG_TIER = { S: 0, Z: 1, FE: 2, A: 3 };
+const A_CLASS = { 5: ["High", 0], 3: ["Mid", 1], 2: ["Mid", 1], 1: ["Entry", 2], 0: ["Entry", 2] };
 function segOf(brand, model = "") {
   if (brand === COMMON) return { label: "전체", rank: 1000 };
   const m = model.toLowerCase();
@@ -139,8 +140,11 @@ function segOf(brand, model = "") {
     if ((n = m.match(/z (?:fold|flip)(\d+)/))) return seg("Z", 8 - +n[1]);
     if ((n = m.match(/galaxy s(\d+) fe/))) return seg("FE", 26 - +n[1]);
     if ((n = m.match(/galaxy s(\d+)/))) return seg("S", 26 - +n[1]);
-    // A series by price class, all generations together: A5x, A3x, A2x, A1x.
-    if ((n = m.match(/galaxy a(\d)\d/))) return { label: `A${n[1]}x`, rank: SEG_TIER.A + (9 - n[1]) / 20 };
+    // A series by price class, all generations together: A5x, A3x and A2x, A1x and A0x.
+    if ((n = m.match(/galaxy a(\d)\d/))) {
+      const [name, order] = A_CLASS[n[1]] || A_CLASS[5];
+      return { label: `A ${name}`, rank: SEG_TIER.A + order / 10 };
+    }
   }
   if (brand === "Apple") {
     if (/iphone duo/.test(m)) return seg("Z", 0, true);
@@ -1438,7 +1442,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
       row.trade = row.offers[0].trade ? row.offers[0] : null;
       row.retail = own.length ? Math.min(...own) : row.trade?.value ?? null;
       row.seg = segOf(row.brand, row.model);
-      if (row.trade) row.seg = { ...row.seg, rank: 800 }; // below every phone the store sells
+      if (row.trade) row.seg = { ...row.seg, rank: 800 + row.seg.rank / 100 }; // below every phone the store sells, same order
     }
     // Same model, one position across carriers even when retail differs.
     const modelRetail = {};
