@@ -99,9 +99,12 @@ const cleanModel = (m = "", brand = "") => {
   out = out.replace(/\s+See$/, "").replace(/^iPhone A$/, "iPhone Air");
   return out || m;
 };
-// Display labels (2026-12-31): Samsung = SS, Apple = Co.A everywhere on
-// screen; internal brand values stay Samsung/Apple for sorting/search.
-const vendorLabel = (brand = "") => brand === "Samsung" ? "SS" : brand === "Apple" ? "Co.A" : brand;
+// Display labels everywhere on screen, in row order; any other phone maker is
+// OA (Other Android). Internal brand values stay as collected.
+const VENDORS = { Samsung: "SS", Apple: "Co.A", Google: "Co.G", Motorola: "Co.M" };
+export const vendorLabel = (brand = "") => VENDORS[brand] || (!brand || brand === COMMON ? brand : "OA");
+const VENDOR_ORDER = [...Object.values(VENDORS), "OA"];
+const brandRank = (brand) => { const i = VENDOR_ORDER.indexOf(vendorLabel(brand)); return i < 0 ? 9 : i; };
 // Model display drops the Galaxy/Apple/Samsung prefix ("Z Fold8 Ultra",
 // "iPhone Duo"); internal model strings keep it for matching/sorting.
 export const displayModel = (m = "") => m.replace(/^(?:galaxy|apple|samsung)\s+/i, "").replace(/^(?:galaxy|apple|samsung)\s+/i, "").trim() || m;
@@ -1326,7 +1329,8 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
       : [...usOffers(deep, catalog, manufacturer, history), ...channelOffers(channels)]),
     [country, deep, catalog, manufacturer, canada, channels, history]);
   const carrierNames = useMemo(() => [...new Set(allOffers.map((o) => o.carrier))], [allOffers]);
-  const brands = useMemo(() => ["삼성+애플", "All", ...new Set(allOffers.map((o) => o.brand))], [allOffers]);
+  const brands = useMemo(() => ["삼성+애플", "All", ...new Set(allOffers.map((o) => o.brand)
+    .sort((a, b) => brandRank(a) - brandRank(b)).map(vendorLabel))], [allOffers]);
 
   const filtered = allOffers.filter((o) => {
     const q = query.trim().toLowerCase();
@@ -1337,7 +1341,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
       // under the default SS+Co.A filter.
       && (brand === "All" || (brand === "삼성+애플" ? (o.brand === "Samsung" || o.brand === "Apple" || o.brand === COMMON
         // A maker's own store picked by name shows that maker's phones.
-        || (carriers && o.store)) : o.brand === brand))
+        || (carriers && o.store)) : vendorLabel(o.brand) === brand))
       && (category === "All" || o.category === category)
       && (statusFilter === "all" || o.status === "ongoing")
       && (!q || `${o.carrier} ${o.brand} ${o.model} ${o.category} ${o.title || ""}`.toLowerCase().includes(q));
@@ -1454,7 +1458,6 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
     const priceKey = (row) => row.model;
     for (const row of map.values())
       modelRetail[priceKey(row)] = Math.max(modelRetail[priceKey(row)] ?? -1, row.retail ?? -1);
-    const brandRank = (b) => b === "Samsung" ? 0 : b === "Apple" ? 1 : b === COMMON ? 3 : 2;
     const condRank = (c) => {
       const order = ["NEW", "AAL", "UPG", "BYOD+"];
       const i = order.findIndex((k) => c.startsWith(k));
@@ -1547,7 +1550,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
       </div>
       <p className="cal-filter-label">브랜드</p>
       <div className="cal-chip-row">{brands.map((b) => <button key={b}
-        className={brand === b ? "active" : ""} onClick={() => setBrand(b)}>{b === "삼성+애플" ? "SS+Co.A" : vendorLabel(b)}</button>)}</div>
+        className={brand === b ? "active" : ""} onClick={() => setBrand(b)}>{b === "삼성+애플" ? "SS+Co.A" : b}</button>)}</div>
       <p className="cal-filter-label">카테고리</p>
       <div className="cal-chip-row">{["All", ...(country === "CA" ? CA_CATEGORIES : CATEGORIES)].map((c) => <button key={c}
         className={category === c ? "active" : ""} onClick={() => setCategory(c)}>{c}</button>)}</div>
@@ -1636,7 +1639,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
               style={{ height: row.lines.length * LANE_H + 7 }}>
               <div className="cal-left cal-rowlabel" data-offer={row.offers[0].id} onClick={() => openDetail(row.offers[0])}>
                 {!compact && <span className={`cal-act act-${row.carrier.replace(/[^a-z]/gi, "")}`} style={{ width: colW.act }}>{row.carrier}</span>}
-                <span className={`cal-vendor vendor-${row.brand}`} style={{ width: colW.vendor }}><b>{{ Google: "GG", Motorola: "MT" }[row.brand] || vendorLabel(row.brand)}</b></span>
+                <span className={`cal-vendor vendor-${row.brand}`} style={{ width: colW.vendor }}><b>{vendorLabel(row.brand)}</b></span>
                 <span className={`cal-seg seg-${row.brand}`} style={{ width: colW.seg }}>{row.seg.label}</span>
                 <span className="cal-model" style={{ width: colW.model }}><b>{displayModel(row.model)}</b>{(row.retail != null || launchNote(row, country)) && <small>{row.retail != null && ((s) => s && s.price < s.msrp ? <><s>{money(s.msrp, 0)}</s> <b className="cal-cut">{money(s.price, 0)}</b></> : `${row.offers[0]?.currency === "CAD" ? "CA" : ""}${money(row.retail, 0)}`)(row.offers.find((o) => o.store && o.status === "ongoing")?.store)}{launchNote(row, country) && <i className="cal-launched">{launchNote(row, country)}</i>}</small>}</span>
                 {!compact && <span style={{ width: colW.cat }}>{row.categoryLabel || categoryLabel(row.category)}</span>}

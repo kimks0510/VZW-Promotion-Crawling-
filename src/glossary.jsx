@@ -94,7 +94,8 @@ export function GlossaryView() {
               <tr><td><b>RRP</b></td><td>권장 소비자가. 할인 전 기기값</td></tr>
               <tr><td><b>MRC</b></td><td>Monthly Recurring Charge. 요금제 + 크레딧 적용 후 월 기기값</td></tr>
               <tr><td><b>Port / Non-Port</b></td><td>타사 번호를 옮겨 오는 개통 / 새 번호 개통</td></tr>
-              <tr><td><b>SS / Co.A</b></td><td>삼성 / 애플</td></tr>
+              <tr><td><b>SS / Co.A / Co.G / Co.M</b></td><td>삼성 / 애플 / 구글 / 모토로라</td></tr>
+              <tr><td><b>OA</b></td><td>Other Android. 그 외 안드로이드 제조사 (Kyocera, Orbic, TCL 등)</td></tr>
             </tbody>
           </table>
         </div>

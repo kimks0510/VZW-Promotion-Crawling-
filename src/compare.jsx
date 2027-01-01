@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { ShieldCheck } from "lucide-react";
 import { findPlan } from "./plans.jsx";
 import { shortPlanName, tierCell } from "./deep.jsx";
+import { vendorLabel } from "./calendar.jsx";
 
 // Samsung (당사) vs same-tier competitors, Apple first. MRC (plan + device
 // after bill credit, 1-line AutoPay, taxes/fees excluded) is the headline;
@@ -16,13 +17,13 @@ export const MODEL_TIERS = [
   { id: "pro", label: "Pro / Plus", desc: "상위 플래그십",
     models: { Samsung: ["Galaxy S26+"], Apple: ["iPhone 18 Pro"],
       Google: ["Pixel 11 Pro"], Motorola: [] } },
-  { id: "base", label: "기본형", desc: "표준 플래그십 (Apple은 현행 기본형 iPhone 17)",
+  { id: "base", label: "기본형", desc: "표준 플래그십 (Co.A는 현행 기본형 iPhone 17)",
     models: { Samsung: ["Galaxy S26"], Apple: ["iPhone 17"],
       Google: ["Pixel 11"], Motorola: ["Motorola edge - 2026", "edge 2026"] } },
   { id: "fold", label: "폴더블 (북형)", desc: "대화면 폴더블",
     models: { Samsung: ["Galaxy Z Fold8"], Apple: ["iPhone Duo"],
       Google: ["Pixel 11 Pro Fold"], Motorola: ["Motorola razr fold 2026", "razr fold 2026"] } },
-  { id: "flip", label: "플립형", desc: "클램셸 폴더블 (Apple/Google 해당 모델 없음)",
+  { id: "flip", label: "플립형", desc: "클램셸 폴더블 (Co.A/Co.G 해당 모델 없음)",
     models: { Samsung: ["Galaxy Z Flip8", "Galaxy Z Flip7"], Apple: [],
       Google: [], Motorola: ["Motorola razr+ 2026", "razr ultra - 2025", "Motorola razr - 2026"] } },
   { id: "fe", label: "FE / 중급", desc: "보급형 플래그십·중급",
@@ -131,16 +132,16 @@ function forwardNote(forward, carrier, brand) {
 function OfferCard({ entry, primary, planTier, forward, carrier }) {
   const { brand, model, offer } = entry;
   if (!model) return <article className={`mrc-card empty ${primary ? "primary" : ""}`}>
-    <header><span>{brand}</span><strong>해당 모델 없음</strong></header>
-    <p>이 티어에 {brand} 모델이 없습니다.</p></article>;
+    <header><span>{vendorLabel(brand)}</span><strong>해당 모델 없음</strong></header>
+    <p>이 티어에 {vendorLabel(brand)} 모델이 없습니다.</p></article>;
   if (!offer) return <article className={`mrc-card empty ${primary ? "primary" : ""}`}>
-    <header><span>{brand}</span><strong>{model}</strong></header>
+    <header><span>{vendorLabel(brand)}</span><strong>{model}</strong></header>
     <p className="mrc-none">비교 가능한 오퍼 미확인</p>
     <small>선택한 분류·라인액션·{planTier} 요금제 조건으로 수집된 금액이 없습니다.
       미적용이라는 뜻은 아닙니다. 조건을 바꿔보세요.</small></article>;
   const cell = tierCell(offer.record, offer.tier);
   return <article className={`mrc-card ${primary ? "primary" : ""} ${brand === "Samsung" ? "samsung" : ""}`}>
-    <header><span>{brand}{brand === "Samsung" ? " · 당사" : ""}</span><strong>{model}</strong></header>
+    <header><span>{vendorLabel(brand)}{brand === "Samsung" ? " · 당사" : ""}</span><strong>{model}</strong></header>
     <p className="mrc-headline">{offer.mrc != null
       ? <>MRC {money(offer.mrc, 2)}<small>/mo</small></> : "MRC 미확인"}</p>
     <p className="mrc-break">요금제 {offer.planMonthly != null ? money(offer.planMonthly) : "미확인"}
