@@ -33,6 +33,7 @@ from __future__ import annotations
 import http.cookiejar
 import json
 import re
+import time
 import urllib.request
 from urllib.error import HTTPError
 
@@ -54,6 +55,9 @@ class ProspectSession:
     # Lookups Verizon refused in this run, shared by all workers: a refusal is
     # answered by stopping, never by asking again.
     refused: set[str] = set()
+    # Seconds before each lookup. Eight parallel workers got every lookup
+    # refused after the first few phones.
+    spacing = 1.5
 
     def __init__(self, seed_url: str = f"{BASE}/smartphones/"):
         self.jar = http.cookiejar.CookieJar()
@@ -72,6 +76,7 @@ class ProspectSession:
         """Return parsed JSON or None (failure-isolated, never bypass)."""
         if not self.seeded or path in self.refused:
             return None
+        time.sleep(self.spacing)
         req = urllib.request.Request(
             PROSPECT + path, data=json.dumps(payload).encode(),
             headers={"User-Agent": UA, "Content-Type": "application/json",
@@ -95,6 +100,48 @@ class ProspectSession:
                 return resp.read().decode("utf-8", "replace")
         except Exception:
             return None
+
+
+PAGE_BASE = "https://espanol.verizon.com/"
+PAGE_UA = "Mozilla/5.0 (compatible; promotion-calendar/1.0)"
+
+
+def fetch_product_page(canonical: str) -> tuple[int | None, str]:
+    """(status, html) of a phone's public Spanish-language product page."""
+    req = urllib.request.Request(PAGE_BASE + canonical.lstrip("/"),
+                                 headers={"User-Agent": PAGE_UA})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            return resp.status, resp.read().decode("utf-8", "replace")
+    except HTTPError as exc:
+        return exc.code, ""
+    except Exception:
+        return None, ""
+
+
+def page_plan_credits(page: str) -> dict[int, tuple[str, float]]:
+    """{tier: (promotionId, credit)} the page lists per plan, no trade-in.
+
+    The list is the new-line offer. Ultimate can carry the upgrade offer
+    instead, without an amount; that entry is left out."""
+    text = "".join(json.loads(f'"{part}"') for part in re.findall(
+        r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)', page))
+    credits = {}
+    for match in re.finditer(r'"plansData":', text):
+        try:
+            data, _ = json.JSONDecoder().raw_decode(text, match.end())
+        except ValueError:
+            continue
+        for plan in (data.get("plans") or []) if isinstance(data, dict) else []:
+            tier = PLAN_ID_TIER.get(plan.get("planId"))
+            found = {(pid, float(m.group(1).replace(",", "")))
+                     for pid, promo in (plan.get("promos") or {}).items()
+                     if promo.get("promoType") == "BIC" and (m := re.match(
+                         r"Save \$([\d,]+(?:\.\d+)?) on your new device",
+                         promo.get("badgeText") or ""))}
+            if tier and len(found) == 1:
+                credits[tier] = found.pop()
+    return credits
 
 
 def plan_ladder(session: ProspectSession, *, model_name: str, brand: str,

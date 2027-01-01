@@ -116,6 +116,44 @@ class VerizonProspectTest(unittest.TestCase):
                       rec("2027-02-15", [1200] * 3, [], [])):
             self.assertEqual(carry_verizon([other], old), 0)
 
+    def test_product_page_gives_todays_lower_plan_credits(self):
+        import json
+        from vzw_promo_tracker.deep_promotions import read_page_ladders
+
+        def page(mid, low):
+            plan = lambda pid, promo, text: {"planId": pid, "promos": {promo: {
+                "promotionId": promo, "promoType": "BIC" if text else "", "badgeText": text}}}
+            data = {"plansData": {"plans": [
+                plan(74500, "upg", ""), plan(63217, "m", f"Save ${mid} on your new device."),
+                plan(63215, "l", f"Save ${low} on your new device.")]}}
+            return f"self.__next_f.push([1,{json.dumps(json.dumps(data, separators=(",", ":")))}])"
+
+        def rec(actions, credits):
+            return {"headlineModel": "Phone", "category": "EIP", "lineActions": actions,
+                    "headlineCredit": credits[0], "retail": 1200, "termMonths": 36,
+                    "carriedFrom": "2026-12-31", "unknownFields": [],
+                    "eligibilityNotes": ["plan-tier ladder via prospect x"],
+                    "legacy": {"promotionId": "new", "promoType": "BIC",
+                               "canonicalUrl": "smartphones/phone/"},
+                    "planTiers": [{"label": n, "credit": c, "monthly": 0}
+                                  for n, c in zip(("High", "Mid", "Low"), credits)]}
+
+        new, upg = rec(["NEW_PORT"], [1200, 1020, 840]), rec(["UPG"], [1020, 720, 420])
+        stats = read_page_ladders([new, upg], lambda url: (200, page(960, "780")), 0)
+        self.assertEqual(stats, {"read": 1, "filled": 1, "refused": None})
+        self.assertEqual([t["credit"] for t in new["planTiers"]], [1200, 960, 780])
+        self.assertNotIn("carriedFrom", new)
+        self.assertEqual(upg["carriedFrom"], "2026-12-31")
+        # A page showing the upgrade amounts is not taken for the new line.
+        new = rec(["NEW_PORT"], [1200, 1020, 840])
+        read_page_ladders([new, upg], lambda url: (200, page(720, 420)), 0)
+        self.assertEqual([t["credit"] for t in new["planTiers"]], [1200, 1020, 840])
+        # A refusal ends the reading.
+        calls = []
+        stats = read_page_ladders([new, rec(["NEW_PORT"], [1200, 1020, 840])],
+                                  lambda url: calls.append(url) or (403, ""), 0)
+        self.assertEqual((len(calls), stats["refused"]), (1, 403))
+
     def test_refused_lookup_is_not_repeated(self):
         from urllib.error import HTTPError
         calls = []

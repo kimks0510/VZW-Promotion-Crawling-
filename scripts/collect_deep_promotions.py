@@ -30,7 +30,7 @@ from vzw_promo_tracker.deep_promotions import (  # noqa: E402
     VERIZON_GRID_URL, attach_observed_period, coverage, empty_history,
     attach_matched_plans, carry_verizon, enrich_verizon, envelope, fetch_json,
     fill_tmobile_picks,
-    group_entities, legacy_records, normalize_trade_tiers,
+    group_entities, legacy_records, normalize_trade_tiers, read_page_ladders,
     render_report, summarize, update_observed_history, utc_today,
     validate_envelope, verizon_records,
 )
@@ -129,6 +129,7 @@ def collect_verizon(date: str, status: dict, history: dict) -> None:
     if previous_path.exists():
         enrich_stats["carried"] = carry_verizon(
             records, json.loads(previous_path.read_text(encoding="utf-8")))
+    enrich_stats["productPages"] = read_page_ladders(records)
     enrich_stats["refused"] = sorted(verizon_prospect.ProspectSession.refused)
     byod = verizon_prospect.byod_plan_offer(session, date)
     if byod:

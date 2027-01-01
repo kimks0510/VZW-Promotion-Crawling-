@@ -35,6 +35,7 @@ import html
 import json
 import hashlib
 import re
+import time
 from collections import Counter, defaultdict
 from copy import deepcopy
 from datetime import date, datetime, timezone
@@ -1489,38 +1490,28 @@ def enrich_verizon(records: list[dict], session=None) -> dict:
     by_model: dict[str, list[dict]] = defaultdict(list)
     for rec in records:
         by_model[rec["headlineModel"]].append(rec)
-    # Parallel per model (own cookie-jar session per worker); sequential
-    # prospect calls for ~109 models would take several minutes.
-    from concurrent.futures import ThreadPoolExecutor
-    import threading
-    lock = threading.Lock()
+    # One at a time, current phones before certified pre-owned ones, so that a
+    # refusal part-way costs the least.
     device_map_cache: dict[str, dict | None] = {}
 
     def work(group):
-        worker_session = vp.ProspectSession()
-        if not worker_session.seeded:
-            with lock:
-                stats["failures"] += 1
-            return
         local = {"ladders": 0, "laddersFailed": 0,
                  "generationTierRecords": 0, "upgMidFilled": 0,
                  "upgRotationFilled": {"mid": 0, "low": 0}}
         try:
-            _enrich_model(group, worker_session, vp, local, device_map_cache)
-            with lock:
-                stats["modelsEnriched"] += 1
-                for key in local:
-                    if isinstance(local[key], dict):
-                        for sub in local[key]:
-                            stats[key][sub] += local[key][sub]
-                    else:
-                        stats[key] += local[key]
+            _enrich_model(group, session, vp, local, device_map_cache)
+            stats["modelsEnriched"] += 1
+            for key in local:
+                if isinstance(local[key], dict):
+                    for sub in local[key]:
+                        stats[key][sub] += local[key][sub]
+                else:
+                    stats[key] += local[key]
         except Exception:
-            with lock:
-                stats["failures"] += 1
+            stats["failures"] += 1
 
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        list(pool.map(work, by_model.values()))
+    for _, group in sorted(by_model.items(), key=lambda kv: "Pre-Owned" in kv[0]):
+        work(group)
     try:
         stats["upgPlanFilled"] = fill_upg_plans(records, vp)
     except Exception:
@@ -1655,14 +1646,15 @@ def carry_verizon(records: list[dict], previous: dict) -> int:
     """Keep the last confirmed amounts of an offer whose lookup failed today.
 
     Only for the same offer on the same phone at the same headline credit
-    (both read today, so a changed offer never keeps old amounts), marked with the day the amounts were read, for at most CARRY_DAYS.
+    (both read today, so a changed offer never keeps old amounts), marked with
+    the day the amounts were read, for at most CARRY_DAYS.
     """
     def key(rec):
         return (rec["headlineModel"], (rec.get("legacy") or {}).get("promotionId"),
                 rec["category"], tuple(rec["lineActions"]), rec.get("headlineCredit"))
 
     def ladder_read(rec):
-        return any(n.startswith("plan-tier ladder via prospect")
+        return any(n.startswith("plan-tier ladder via")
                    for n in rec["eligibilityNotes"])
 
     before = {key(r): r for r in previous.get("promotions") or []
@@ -1703,6 +1695,55 @@ def carry_verizon(records: list[dict], previous: dict) -> int:
             rec["carriedFrom"] = read
             carried += 1
     return carried
+
+
+PAGE_NOTE = "plan-tier ladder via product page (BIC NEW/AAL)"
+
+
+def read_page_ladders(records: list[dict], fetch=None, spacing: float = 3) -> dict:
+    """Mid/Low credits of new-line offers from the public product pages, for
+    the offers whose lookup failed today. Stops at the first refusal."""
+    from . import verizon_prospect as vp
+    fetch = fetch or vp.fetch_product_page
+    stats = {"read": 0, "filled": 0, "refused": None}
+    for rec in records:
+        legacy = rec.get("legacy") or {}
+        today = any(n.startswith("plan-tier ladder via prospect")
+                    for n in rec["eligibilityNotes"]) and not rec.get("carriedFrom")
+        if rec["category"] != "EIP" or "NEW_PORT" not in rec["lineActions"] \
+                or legacy.get("promoType") != "BIC" or today \
+                or not legacy.get("canonicalUrl") or len(rec["planTiers"]) != 3 \
+                or "Pre-Owned" in rec["headlineModel"]:
+            continue
+        time.sleep(spacing)
+        status, page = fetch(legacy["canonicalUrl"])
+        if status in (403, 418, 429):
+            stats["refused"] = status
+            break
+        found = vp.page_plan_credits(page) if status == 200 else {}
+        stats["read"] += bool(found)
+        high, mid, low = (found.get(t, (None, None)) for t in (1, 2, 3))
+        upgrades = [[t["credit"] for t in r["planTiers"]][1:] for r in records
+                    if r["headlineModel"] == rec["headlineModel"]
+                    and r["category"] == "EIP" and r["lineActions"] == ["UPG"]]
+        if mid[1] is None or low[1] is None \
+                or not low[1] <= mid[1] <= (rec.get("headlineCredit") or 0) \
+                or (high[0] and high[0] != legacy.get("promotionId")) \
+                or ([mid[1], low[1]] in upgrades and [mid[1], low[1]]
+                    != [t["credit"] for t in rec["planTiers"]][1:]):
+            continue
+        for tier, credit in zip(rec["planTiers"][1:], (mid[1], low[1])):
+            tier.update(credit=credit, monthly=_monthly_from_credit(
+                rec.get("retail"), credit, rec.get("termMonths")))
+            label = tier["label"].lower()
+            rec["unknownFields"] = [u for u in rec["unknownFields"]
+                                    if not u.startswith(f"planTiers.{label}")]
+            legacy.setdefault("tierStatus", {})[label] = "filled"
+        rec.pop("carriedFrom", None)
+        rec["eligibilityNotes"] = [n for n in rec["eligibilityNotes"] if not
+                                   n.startswith("plan-tier ladder via")] + [PAGE_NOTE]
+        stats["filled"] += 1
+    return stats
 
 
 def _device_map_key(rec: dict, marketing: str, flow: str) -> str:
