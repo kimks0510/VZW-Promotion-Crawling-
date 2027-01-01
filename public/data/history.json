@@ -4196,32 +4196,32 @@
       "date": "2027-01-01",
       "source": "public/data/grid-offers.json",
       "quality": "Direct automated Verizon Grid collection",
-      "trackedOffers": 376,
-      "maxCredit": 1200.0,
-      "freeOffers": 129,
+      "trackedOffers": 179,
+      "maxCredit": 1300.0,
+      "freeOffers": 103,
       "mechanics": null,
       "brands": {
         "Apple": 1200.0,
-        "Google": 1119.99,
-        "Motorola": 800.0,
-        "Samsung": 1119.99
+        "Google": 1300.0,
+        "Motorola": 1100.0,
+        "Samsung": 1200.0
       },
       "brandMetrics": {
         "Apple": {
-          "offers": 233,
-          "free": 75
+          "offers": 55,
+          "free": 43
         },
         "Google": {
-          "offers": 39,
-          "free": 10
+          "offers": 26,
+          "free": 13
         },
         "Motorola": {
-          "offers": 17,
-          "free": 9
+          "offers": 24,
+          "free": 11
         },
         "Samsung": {
-          "offers": 87,
-          "free": 35
+          "offers": 74,
+          "free": 36
         }
       }
     }
@@ -4237,30 +4237,30 @@
     {
       "metric": "Google max credit",
       "from": 1119.99,
-      "to": 1119.99,
+      "to": 1300.0,
       "unit": "USD",
-      "interpretation": "Max observed credit moved from $1,120 to $1,120 between 2026-12-31 (public/data/grid-offers.json) and 2027-01-01 (public/data/grid-offers.json)."
+      "interpretation": "Max observed credit moved from $1,120 to $1,300 between 2026-12-31 (public/data/grid-offers.json) and 2027-01-01 (public/data/grid-offers.json)."
     },
     {
       "metric": "Motorola max credit",
       "from": 800.0,
-      "to": 800.0,
+      "to": 1100.0,
       "unit": "USD",
-      "interpretation": "Max observed credit moved from $800 to $800 between 2026-12-31 (public/data/grid-offers.json) and 2027-01-01 (public/data/grid-offers.json)."
+      "interpretation": "Max observed credit moved from $800 to $1,100 between 2026-12-31 (public/data/grid-offers.json) and 2027-01-01 (public/data/grid-offers.json)."
     },
     {
       "metric": "Samsung max credit",
       "from": 1119.99,
-      "to": 1119.99,
+      "to": 1200.0,
       "unit": "USD",
-      "interpretation": "Max observed credit moved from $1,120 to $1,120 between 2026-12-31 (public/data/grid-offers.json) and 2027-01-01 (public/data/grid-offers.json)."
+      "interpretation": "Max observed credit moved from $1,120 to $1,200 between 2026-12-31 (public/data/grid-offers.json) and 2027-01-01 (public/data/grid-offers.json)."
     },
     {
       "metric": "Tracked offers",
       "from": 376,
-      "to": 376,
+      "to": 179,
       "unit": "count",
-      "interpretation": "Tracked offer count moved from 376 to 376."
+      "interpretation": "Tracked offer count moved from 376 to 179."
     }
   ]
 }

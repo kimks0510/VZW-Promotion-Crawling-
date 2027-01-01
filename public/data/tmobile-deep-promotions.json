@@ -6665,7 +6665,22 @@
       "id": "261274",
       "code": "S220",
       "startDate": "2026-12-30",
-      "endDate": null
+      "endDate": null,
+      "sisterExamples": [
+       {
+        "code": "S219",
+        "examples": [
+         {
+          "credit": 1100.0,
+          "device": "Pixel 8"
+         },
+         {
+          "credit": 550.0,
+          "device": "Pixel 7"
+         }
+        ]
+       }
+      ]
      }
     ],
     "tierStatus": {
@@ -7103,7 +7118,22 @@
       "id": "261274",
       "code": "S220",
       "startDate": "2026-12-30",
-      "endDate": null
+      "endDate": null,
+      "sisterExamples": [
+       {
+        "code": "S219",
+        "examples": [
+         {
+          "credit": 1100.0,
+          "device": "Pixel 8"
+         },
+         {
+          "credit": 550.0,
+          "device": "Pixel 7"
+         }
+        ]
+       }
+      ]
      }
     ],
     "tierStatus": {
@@ -7346,7 +7376,22 @@
       "id": "261274",
       "code": "S220",
       "startDate": "2026-12-30",
-      "endDate": null
+      "endDate": null,
+      "sisterExamples": [
+       {
+        "code": "S219",
+        "examples": [
+         {
+          "credit": 1100.0,
+          "device": "Pixel 8"
+         },
+         {
+          "credit": 550.0,
+          "device": "Pixel 7"
+         }
+        ]
+       }
+      ]
      }
     ],
     "tierStatus": {
@@ -7823,7 +7868,22 @@
       "id": "261274",
       "code": "S220",
       "startDate": "2026-12-30",
-      "endDate": null
+      "endDate": null,
+      "sisterExamples": [
+       {
+        "code": "S219",
+        "examples": [
+         {
+          "credit": 1100.0,
+          "device": "Pixel 8"
+         },
+         {
+          "credit": 550.0,
+          "device": "Pixel 7"
+         }
+        ]
+       }
+      ]
      }
     ],
     "tierStatus": {
