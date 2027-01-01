@@ -3781,7 +3781,7 @@
    "site": "Telus",
    "url": "https://www.telus.com/en/mobility/devices/category/phones",
    "status": 200,
-   "bytes": 583999,
+   "bytes": 584000,
    "hasNextData": true
   },
   {
@@ -3796,7 +3796,7 @@
    "site": "AppleCA",
    "url": "https://www.apple.com/ca/shop/trade-in",
    "status": 200,
-   "bytes": 350685
+   "bytes": 350687
   }
  ],
  "manufacturers": {

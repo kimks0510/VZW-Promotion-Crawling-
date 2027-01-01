@@ -8477,9 +8477,9 @@
      36
     ]
    },
-   "firstSeenDate": "2026-12-31",
-   "lastSeenDate": "2026-12-31",
-   "status": "ended_observed",
+   "firstSeenDate": "2027-01-01",
+   "lastSeenDate": "2027-01-01",
+   "status": "ongoing",
    "seeded": false,
    "periods": [
     {
@@ -8489,6 +8489,10 @@
     {
      "firstSeenDate": "2026-12-31",
      "lastSeenDate": "2026-12-31"
+    },
+    {
+     "firstSeenDate": "2027-01-01",
+     "lastSeenDate": "2027-01-01"
     }
    ]
   },

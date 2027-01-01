@@ -2,8 +2,8 @@
  "generatedDate": "2027-01-01",
  "verizonEnrichment": {
   "modelsEnriched": 112,
-  "ladders": 8,
-  "laddersFailed": 94,
+  "ladders": 1,
+  "laddersFailed": 101,
   "generationTierRecords": 0,
   "upgMidFilled": 0,
   "upgRotationFilled": {
@@ -12,7 +12,12 @@
   },
   "failures": 0,
   "upgPlanFilled": 0,
-  "carried": 111,
+  "carried": 116,
+  "productPages": {
+   "read": 17,
+   "filled": 16,
+   "refused": null
+  },
   "refused": [
    "/browseservice/nse/getSeoDetails",
    "/plansservice/nse/getEligiblePlanPricePromotions",
@@ -118,8 +123,8 @@
     }
    },
    "planTierCreditFilled": {
-    "high": 95,
-    "mid": 93,
+    "high": 96,
+    "mid": 94,
     "low": 94
    },
    "generationTiersFilled": 46,
@@ -209,48 +214,48 @@
   "date": "2027-01-01",
   "stale": false,
   "missingToday": [],
-  "records": 41,
+  "records": 42,
   "byCategory": {
    "T/I": 13,
-   "EIP": 24,
+   "EIP": 25,
    "ETC": 4
   },
   "byBrand": {
    "Apple": 13,
-   "Samsung": 14,
+   "Samsung": 15,
    "Google": 7,
    "Motorola": 3,
    "AT&T": 4
   },
   "coverage": {
-   "records": 41,
+   "records": 42,
    "planTierDenominator": {
-    "high": 37,
-    "mid": 37,
-    "low": 37
+    "high": 38,
+    "mid": 38,
+    "low": 38
    },
    "planTierStatus": {
     "high": {
-     "filled": 37,
+     "filled": 38,
      "not_applicable": 4
     },
     "mid": {
-     "filled": 37,
+     "filled": 38,
      "not_applicable": 4
     },
     "low": {
-     "filled": 37,
+     "filled": 38,
      "not_applicable": 4
     }
    },
    "planTierCreditFilled": {
-    "high": 37,
-    "mid": 37,
-    "low": 37
+    "high": 38,
+    "mid": 38,
+    "low": 38
    },
    "generationTiersFilled": 13,
-   "lineActionKnown": 38,
-   "portSplitKnown": 35,
+   "lineActionKnown": 39,
+   "portSplitKnown": 36,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 0,
