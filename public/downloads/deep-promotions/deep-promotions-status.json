@@ -1,28 +1,8 @@
 {
  "generatedDate": "2027-01-01",
  "verizonEnrichment": {
-  "modelsEnriched": 112,
-  "ladders": 1,
-  "laddersFailed": 101,
-  "generationTierRecords": 0,
-  "upgMidFilled": 0,
-  "upgRotationFilled": {
-   "mid": 0,
-   "low": 0
-  },
-  "failures": 0,
-  "upgPlanFilled": 0,
-  "carried": 116,
-  "productPages": {
-   "read": 18,
-   "filled": 17,
-   "refused": null
-  },
-  "refused": [
-   "/browseservice/nse/getSeoDetails",
-   "/plansservice/nse/getEligiblePlanPricePromotions",
-   "/tradeinservice/tradein/nse/getTradeinDiscountDetails"
-  ]
+  "carried": 117,
+  "refused": []
  },
  "verizon": {
   "ok": true,
@@ -119,7 +99,7 @@
     }
    },
    "planTierCreditFilled": {
-    "high": 96,
+    "high": 97,
     "mid": 97,
     "low": 97
    },

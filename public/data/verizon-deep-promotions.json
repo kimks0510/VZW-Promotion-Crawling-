@@ -96,6 +96,7 @@
      "apple-store-verizon-iphone-18-pro-eip-port"
     ]
    },
+   "carriedFrom": "2027-01-01",
    "observedPeriod": {
     "firstSeenDate": "2026-12-31",
     "lastSeenDate": "2027-01-01",
@@ -5021,7 +5022,7 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": 1000.0,
+     "credit": 1000,
      "monthly": null
     },
     {
@@ -5121,6 +5122,7 @@
      }
     ]
    },
+   "carriedFrom": "2027-01-01",
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
     "lastSeenDate": "2027-01-01",
@@ -5186,7 +5188,7 @@
      "planName": "Unlimited Plus",
      "planMonthly": 80,
      "deviceMonthly": null,
-     "creditTotal": 1000.0,
+     "creditTotal": 1000,
      "monthlyCredit": 27.78,
      "termMonths": 36,
      "totalMonthly": null,
@@ -5212,6 +5214,54 @@
     }
    ],
    "variantEconomics": {
+    "Galaxy S25 Ultra": [
+     {
+      "label": "High",
+      "planName": "Unlimited Ultimate",
+      "planMonthly": 95,
+      "deviceMonthly": 8.33,
+      "creditTotal": 1000,
+      "monthlyCredit": 27.78,
+      "termMonths": 36,
+      "totalMonthly": 103.33,
+      "totalCostTerm": 3719.88,
+      "vsLow": {
+       "planDeltaMonthly": 30,
+       "planDeltaTerm": 1080,
+       "creditGain": 480.0,
+       "netDeltaTerm": 600.0
+      }
+     },
+     {
+      "label": "Mid",
+      "planName": "Unlimited Plus",
+      "planMonthly": 80,
+      "deviceMonthly": 8.33,
+      "creditTotal": 1000,
+      "monthlyCredit": 27.78,
+      "termMonths": 36,
+      "totalMonthly": 88.33,
+      "totalCostTerm": 3179.88,
+      "vsLow": {
+       "planDeltaMonthly": 15,
+       "planDeltaTerm": 540,
+       "creditGain": 480.0,
+       "netDeltaTerm": 60.0
+      }
+     },
+     {
+      "label": "Low",
+      "planName": "Unlimited Welcome",
+      "planMonthly": 65,
+      "deviceMonthly": 21.67,
+      "creditTotal": 520.0,
+      "monthlyCredit": 14.44,
+      "termMonths": 36,
+      "totalMonthly": 86.67,
+      "totalCostTerm": 3120.12,
+      "vsLow": null
+     }
+    ],
     "Galaxy S25+": [
      {
       "label": "High",
@@ -5235,7 +5285,7 @@
       "planName": "Unlimited Plus",
       "planMonthly": 80,
       "deviceMonthly": 0.0,
-      "creditTotal": 1000.0,
+      "creditTotal": 1000,
       "monthlyCredit": 27.78,
       "termMonths": 36,
       "totalMonthly": 80.0,
@@ -5635,6 +5685,7 @@
      "verizon-dev21414266-promo4406219"
     ]
    },
+   "carriedFrom": "2027-01-01",
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
     "lastSeenDate": "2027-01-01",
@@ -5833,6 +5884,7 @@
      "verizon-dev21416015-promo4406223"
     ]
    },
+   "carriedFrom": "2027-01-01",
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
     "lastSeenDate": "2027-01-01",
@@ -6031,6 +6083,7 @@
      "verizon-dev21416051-promo4406228"
     ]
    },
+   "carriedFrom": "2027-01-01",
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
     "lastSeenDate": "2027-01-01",
@@ -6229,6 +6282,7 @@
      "verizon-dev21413626-promo4406237"
     ]
    },
+   "carriedFrom": "2027-01-01",
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
     "lastSeenDate": "2027-01-01",
@@ -6346,8 +6400,8 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": 1000.0,
-     "monthly": 0.0
+     "credit": 1000,
+     "monthly": 0
     },
     {
      "tier": 3,
@@ -6428,6 +6482,7 @@
      "verizon-dev21414260-promo4406251"
     ]
    },
+   "carriedFrom": "2027-01-01",
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
     "lastSeenDate": "2027-01-01",
@@ -6492,12 +6547,12 @@
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": 0.0,
-     "creditTotal": 1000.0,
+     "deviceMonthly": 0,
+     "creditTotal": 1000,
      "monthlyCredit": 27.78,
      "termMonths": 36,
-     "totalMonthly": 80.0,
-     "totalCostTerm": 2880.0,
+     "totalMonthly": 80,
+     "totalCostTerm": 2880,
      "vsLow": {
       "planDeltaMonthly": 15,
       "planDeltaTerm": 540,
@@ -10562,6 +10617,7 @@
      "verizon-dev21414883-promo4406635"
     ]
    },
+   "carriedFrom": "2027-01-01",
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
     "lastSeenDate": "2027-01-01",
@@ -11785,6 +11841,7 @@
      "verizon-dev21412952-promo4407049"
     ]
    },
+   "carriedFrom": "2027-01-01",
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
     "lastSeenDate": "2027-01-01",
@@ -11983,6 +12040,7 @@
      "verizon-dev21413628-promo4407056"
     ]
    },
+   "carriedFrom": "2027-01-01",
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
     "lastSeenDate": "2027-01-01",
@@ -12181,6 +12239,7 @@
      "verizon-dev21413629-promo4407057"
     ]
    },
+   "carriedFrom": "2027-01-01",
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
     "lastSeenDate": "2027-01-01",
@@ -12406,6 +12465,7 @@
      }
     ]
    },
+   "carriedFrom": "2027-01-01",
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
     "lastSeenDate": "2027-01-01",
@@ -12669,8 +12729,8 @@
      "planNames": [
       "Unlimited Plus"
      ],
-     "credit": 1100.0,
-     "monthly": 0.0
+     "credit": 1100,
+     "monthly": 0
     },
     {
      "tier": 3,
@@ -12751,6 +12811,7 @@
      "verizon-dev21413633-promo4407069"
     ]
    },
+   "carriedFrom": "2027-01-01",
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
     "lastSeenDate": "2027-01-01",
@@ -12815,12 +12876,12 @@
      "label": "Mid",
      "planName": "Unlimited Plus",
      "planMonthly": 80,
-     "deviceMonthly": 0.0,
-     "creditTotal": 1100.0,
+     "deviceMonthly": 0,
+     "creditTotal": 1100,
      "monthlyCredit": 30.56,
      "termMonths": 36,
-     "totalMonthly": 80.0,
-     "totalCostTerm": 2880.0,
+     "totalMonthly": 80,
+     "totalCostTerm": 2880,
      "vsLow": {
       "planDeltaMonthly": 15,
       "planDeltaTerm": 540,
@@ -12870,7 +12931,7 @@
      "planNames": [
       "Unlimited Ultimate"
      ],
-     "credit": null,
+     "credit": 1200,
      "monthly": null
     },
     {
@@ -12935,8 +12996,8 @@
    "legacy": {
     "tierStatus": {
      "high": "filled",
-     "mid": "unknown",
-     "low": "unknown"
+     "mid": "filled",
+     "low": "filled"
     },
     "promotionId": "promo4407073",
     "promoType": "BIC",
@@ -12985,6 +13046,7 @@
      }
     ]
    },
+   "carriedFrom": "2027-01-01",
    "observedPeriod": {
     "firstSeenDate": "2026-12-19",
     "lastSeenDate": "2027-01-01",
@@ -13024,12 +13086,17 @@
      "planName": "Unlimited Ultimate",
      "planMonthly": 95,
      "deviceMonthly": null,
-     "creditTotal": null,
-     "monthlyCredit": null,
+     "creditTotal": 1200,
+     "monthlyCredit": 33.33,
      "termMonths": 36,
      "totalMonthly": null,
      "totalCostTerm": null,
-     "vsLow": null
+     "vsLow": {
+      "planDeltaMonthly": 30,
+      "planDeltaTerm": 1080,
+      "creditGain": 540.0,
+      "netDeltaTerm": 540.0
+     }
     },
     {
      "label": "Mid",
