@@ -1052,6 +1052,8 @@ export function explainOffer(o, country) {
 
     add("공식 프로모션", (r.legacy?.officialOffers || []).map((p) =>
       `코드 ${p.code} · 시작 ${p.startDate || "미확인"}${p.endDate ? ` · 종료 ${p.endDate}` : ""}`).join(" / "));
+    add("반납폰 참고", (r.legacy?.officialOffers || []).flatMap((p) => p.sisterExamples || []).map((s) =>
+      `${s.examples.map((e) => `${e.device} ${money(e.credit, 0)}`).join(", ")} (같은 금액의 다른 요금제용 ${s.code} 예시)`).join(" / "));
     add("기간", [
       termTxt && o.credit != null ? `${termTxt} 분할` : null,
       r.endDate ? `종료 ${r.endDate}` : pt ? `종료일 없음 · ${pt}` : null,

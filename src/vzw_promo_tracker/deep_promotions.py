@@ -814,15 +814,27 @@ def fill_tmobile_devices(records: list[dict], apple: dict) -> int:
 def official_tmobile_offers(promo: dict, anchors: list[dict],
                             official: list[dict]) -> list[dict]:
     """Official-list entries for this trade-in offer: same maker, same plan
-    floor and the same credit per tier."""
+    floor and the same credit per tier. T-Mobile names one example phone per
+    tier, but the same offer for its other plans names different ones, which
+    shows where the tiers part: those come along as sisterExamples."""
     floor = re.search(r"\$(\d+)", str(promo.get("plan") or ""))
     amounts = {a["credit"] for a in anchors}
-    return [{k: o[k] for k in ("id", "code", "startDate", "endDate")}
+    maker = {"Apple": "iPhone", "Samsung": "Samsung", "Google": "Pixel"}.get(promo.get("brand"), "?")
+
+    def sisters(own):
+        named = {e["device"] for e in own["tradeExamples"]}
+        return [{"code": o["code"], "examples": new} for o in official
+                if o is not own and o["startDate"] == own["startDate"] and not o["endDate"]
+                and {e["credit"] for e in o["tradeExamples"]} == amounts
+                and maker in o["title"] and "Trade" in o["title"]
+                and (new := [e for e in o["tradeExamples"] if e["device"] not in named])]
+
+    return [{**{k: o[k] for k in ("id", "code", "startDate", "endDate")},
+             **({"sisterExamples": found} if (found := sisters(o)) else {})}
             for o in official
             if floor and amounts and o["planFloor"] == int(floor.group(1))
             and {e["credit"] for e in o["tradeExamples"]} == amounts
-            and {"Apple": "iPhone", "Samsung": "Samsung", "Google": "Pixel"}.get(
-                promo.get("brand"), "?") in o["title"]]
+            and maker in o["title"]]
 
 
 def _att_terms_source(promo: dict, promos: list[dict]) -> tuple[list[dict], dict]:

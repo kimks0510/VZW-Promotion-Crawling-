@@ -35,6 +35,10 @@ def build_promotion(brand: str, model: str, offers: list[dict]) -> dict:
     retail = best.get("retail_price")
     credit = best.get("saving")
     term = best.get("term_months") or 36
+    # The plans the offer itself names; a plan it does not name stays unknown.
+    terms = best.get("detail_text") or ""
+    ladder = {tier: monthly if re.search(rf"{plan}|any plan", terms, re.I) else None
+              for tier, plan in (("high", "Ultimate"), ("mid", "Plus"), ("low", "Welcome"))}
     offer_id = hashlib.sha256(f"Verizon|{brand}|{model}|{best.get('offer_id')}".encode()).hexdigest()[:16]
     headline = text or (f"Save ${credit:,.0f}" if credit else "See current offer")
     display = f"Starts at ${monthly:g}/mo" if monthly is not None else "Price not verified"
@@ -45,12 +49,12 @@ def build_promotion(brand: str, model: str, offers: list[dict]) -> dict:
     return {
         "id": f"verizon-{offer_id}", "offerId": offer_id, "brand": brand,
         "model": strip_brand(brand, model), "mechanic": mechanic,
-        "internalShorthand": (f"${monthly:g} / Not verified / Not verified" if monthly is not None else "Not verified"),
+        "internalShorthand": " / ".join("Not verified" if v is None else f"${v:g}" for v in ladder.values()),
         "anyCondition": any_condition, "tiv": None, "eligibleGenerations": None,
-        "tierLadder": {"low": None, "mid": None, "high": monthly},
+        "tierLadder": ladder,
         "headline": headline[:160], "verizonDisplay": display,
         "rawText": text[:2400], "credit": credit, "monthly": monthly, "retail": retail,
-        "plan": "Eligible unlimited plan", "lineAction": "Offer-dependent",
+        "plan": terms or "Eligible unlimited plan", "lineAction": "Offer-dependent",
         "tradeIn": trade_in, "portIn": None, "term": term, "confidence": "High",
         "status": "Live direct", "source": best.get("product_url") or "https://www.verizon.com/smartphones/",
         "sourceLabel": f"Verizon {brand} Grid API",

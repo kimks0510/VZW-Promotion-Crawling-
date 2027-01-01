@@ -12,7 +12,5 @@ if __name__ == "__main__":
         ROOT / "public" / "data" / "grid-offers.json",
         ROOT / "public" / "grid-evidence",
     )
-    print(
-        f"Grid collection complete: {len(result['offers'])} cards; "
-        f"{sum(x['detailsConfirmed'] for x in result['coverage'].values())} details confirmed"
-    )
+    print(f"Grid collection complete: {len(result['offers'])} offers")
+    sys.exit(bool(result.get("runFailed")))

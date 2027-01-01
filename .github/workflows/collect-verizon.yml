@@ -64,7 +64,7 @@ jobs:
       - name: Collect all-brand grid cards and Details
         if: steps.gaps.outputs.all == 'true'
         continue-on-error: true  # one blocked carrier must not stop the commit (AT&T 403 caused a 6-week gap)
-        run: python scripts/collect_grid_offers.py
+        run: python scripts/collect_grid_offers.py || { sleep 120; python scripts/collect_grid_offers.py; }
       - name: Build Verizon Matrix snapshot from Grid API data
         if: steps.gaps.outputs.all == 'true'
         run: python scripts/build_verizon_snapshot.py

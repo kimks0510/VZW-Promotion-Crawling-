@@ -38,6 +38,12 @@ class TmobileCollectorTests(unittest.TestCase):
         anchors = [{"credit": c} for c in (1200.0, 930.0, 500.0)]
         self.assertEqual([o["code"] for o in official_tmobile_offers(promo, anchors, [offer])], ["S118"])
         self.assertEqual(official_tmobile_offers(promo, anchors[:2], [offer]), [])
+        sister = {**offer, "code": "R1", "planFloor": 100, "title": "Apple iPhone Promo with Trade",
+                  "tradeExamples": [*offer["tradeExamples"][:2], {"credit": 500.0, "device": "iPhone 6"}]}
+        later = {**sister, "code": "R2", "startDate": "2026-12-01"}
+        found = official_tmobile_offers(promo, anchors, [offer, sister, later])
+        self.assertEqual([o.get("sisterExamples") for o in found],
+                         [[{"code": "R1", "examples": [{"credit": 500.0, "device": "iPhone 6"}]}]])
 
     def test_qualifying_tiers_named_explicitly(self):
         text = (
