@@ -63,7 +63,7 @@ function conditionText(actions = []) {
 const parseDate = (s) => (s ? new Date(`${s}T00:00:00Z`).getTime() : null);
 const fmtDate = (t) => new Date(t).toISOString().slice(0, 10);
 const mondayOf = (t) => { const d = new Date(t); const off = (d.getUTCDay() + 6) % 7; return t - off * DAY; };
-function isoWeek(t) {
+export function isoWeek(t) {
   const d = new Date(t);
   const target = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
   const dayNr = (target.getUTCDay() + 6) % 7;

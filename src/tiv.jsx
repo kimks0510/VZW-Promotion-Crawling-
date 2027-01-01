@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import HISTORY from "./apple-tiv-history.json";
-import { segOf, displayModel } from "./calendar.jsx";
+import { segOf, displayModel, isoWeek } from "./calendar.jsx";
 
 // Trade-in value trend of the makers' own stores. Apple changes its whole list
 // at once, so the table has one column per change; 2026 changes before our own
@@ -99,9 +99,69 @@ function Chart({ points, rows, slots, today }) {
   </div>;
 }
 
+// Calendar periods from the first record to today: [label, column px, fewest
+// columns]. A short history gets empty columns before its first record.
+const MODES = { day: ["일", 46, 28], week: ["주", 62, 20], month: ["월", 104, 12] };
+export function periods(mode, firstDate, today) {
+  const first = day(firstDate), end = day(today), now = new Date(end);
+  const back = (n) => mode === "month" ? Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - n, 1)
+    : mode === "week" ? end - ((now.getUTCDay() + 6) % 7 + 7 * n) * DAY : end - n * DAY;
+  const starts = [];
+  for (let n = 0; n < MODES[mode][2] || starts[0] > first; n++) starts.unshift(back(n));
+  return starts.map((t, i) => {
+    const date = new Date(t).toISOString().slice(0, 10), dow = new Date(t).getUTCDay();
+    return { start: t, end: i + 1 < starts.length ? starts[i + 1] - DAY : end, now: i === starts.length - 1,
+      group: mode === "month" ? `${date.slice(0, 4)}년` : `${date.slice(0, 4)}년 ${+date.slice(5, 7)}월`,
+      label: mode === "month" ? `${+date.slice(5, 7)}월` : mode === "week" ? `W${isoWeek(t)}` : String(+date.slice(8)),
+      sub: mode === "week" ? md(date) : mode === "day" ? "일월화수목금토"[dow] : "", weekend: mode === "day" && dow % 6 === 0 };
+  });
+}
+
+// One bar per stretch of periods that end on the same value.
+export function runs(row, points, cols) {
+  const out = [];
+  for (const col of cols) {
+    const i = points.findLastIndex((p, n) => day(p.date) <= col.end && row.values[n] != null);
+    const v = i < 0 ? null : row.values[i], last = out.at(-1);
+    if (last && last.v === v) last.span++;
+    else out.push({ v, span: 1, start: col.start, date: i < 0 ? null : points[i].date, move: v != null && last?.v != null ? v - last.v : 0 });
+  }
+  return out;
+}
+
+function Timeline({ points, rows, slots, toggle, today, mode }) {
+  const box = useRef(null);
+  const width = MODES[mode][1];
+  const cols = useMemo(() => periods(mode, points[0].date, today), [mode, points, today]);
+  useEffect(() => { if (box.current) box.current.scrollLeft = box.current.scrollWidth; }, [cols]);
+  const groups = [];
+  for (const col of cols) {
+    if (groups.at(-1)?.label === col.group) groups.at(-1).span++;
+    else groups.push({ label: col.group, span: 1 });
+  }
+  return <div className="tiv-table tiv-time" ref={box}><table style={{ width: 244 + cols.length * width }}>
+    <colgroup><col style={{ width: 76 }} /><col style={{ width: 168 }} />{cols.map((col) => <col key={col.start} style={{ width }} />)}</colgroup>
+    <thead>
+      <tr><th rowSpan={2} className="tiv-c1">Seg</th><th rowSpan={2} className="tiv-c2">Model</th>{groups.map((g) => <th key={g.label} colSpan={g.span} className="tiv-group"><span>{g.span * width < 90 ? g.label.split(" ").at(-1) : g.label}</span></th>)}</tr>
+      <tr>{cols.map((col) => <th key={col.start} className={`${col.now ? "now" : ""}${col.weekend ? " weekend" : ""}`}>{col.label}{col.sub && <small>{col.sub}</small>}</th>)}</tr>
+    </thead>
+    <tbody>{rows.map((r, n) => {
+      const slot = slots.indexOf(r.device);
+      return <tr key={r.device} className={n && rows[n - 1].seg.rank !== r.seg.rank ? "start" : ""}>
+        <td className="tiv-c1">{r.seg.label}</td>
+        <td className="tiv-c2"><button aria-pressed={slot >= 0} onClick={() => toggle(r.device)}><i className={`tiv-dot${slot >= 0 ? ` tiv-s${slot}` : ""}`} />{displayModel(r.device)}</button></td>
+        {runs(r, points, cols).map((b) => <td key={b.start} colSpan={b.span}>{b.v != null && <div className={`tiv-bar${b.move < 0 ? " down" : b.move > 0 ? " up" : ""}`}
+          title={`${displayModel(r.device)} ${usd(b.v)}${b.move ? ` (${move(b.move)}, ${b.date})` : ""}`}>
+          <span>{usd(b.v)}{b.move && b.span * width >= 96 ? <small className={tone(b.move)}>{move(b.move)}</small> : null}</span></div>}</td>)}
+      </tr>;
+    })}</tbody>
+  </table></div>;
+}
+
 export function TivView({ manufacturer }) {
   const [brand, setBrand] = useState("Apple");
   const [picked, setPicked] = useState({});
+  const [mode, setMode] = useState("week");
   const { points, rows, today } = useMemo(() => tivTrend(manufacturer, brand), [manufacturer, brand]);
   if (!rows.length) return <section className="tiv-view"><p>TIV 데이터가 아직 없습니다.</p></section>;
   const slots = picked[brand] || PICKS[brand] || [...rows].sort((a, b) => b.now - a.now).slice(0, 4).map((r) => r.device);
@@ -128,7 +188,12 @@ export function TivView({ manufacturer }) {
       {multi && drop.total < 0 && <div><small>2026년 1월 이후 가장 많이 내린 기종</small><strong>{displayModel(drop.device)} <em className="cal-down">{move(drop.total)}</em></strong><span>{usd(drop.now - drop.total)} → {usd(drop.now)}</span></div>}
     </div>
     <Chart points={points} rows={rows} slots={slots} today={today} />
-    <div className="tiv-table"><table>
+    <div className="tiv-head">
+      <div className="tiv-brands tiv-modes">{[...Object.entries(MODES).map(([k, [label]]) => [k, label]), ["change", "변경일"]].map(([k, label]) =>
+        <button key={k} className={k === mode ? "active" : ""} onClick={() => setMode(k)}>{label}</button>)}</div>
+      {mode !== "change" && <span><i className="tiv-key down" />인하<i className="tiv-key up" />인상<i className="tiv-key" />첫 금액</span>}
+    </div>
+    {mode !== "change" ? <Timeline {...{ points, rows, slots, toggle, today, mode }} /> : <div className="tiv-table"><table>
       <thead><tr><th>Seg</th><th>Model</th>
         {points.map((p, i) => <th key={p.date}>{!samsung && !i ? "2026 1/15 이전" : i === points.length - 1 ? `${md(p.date)} ~ 오늘` : md(p.date)}</th>)}
         {multi && <th>누적</th>}{!samsung && <><th>가벼운 손상</th><th>화면 파손</th></>}</tr></thead>
@@ -142,7 +207,7 @@ export function TivView({ manufacturer }) {
           {!samsung && <><td>{r.damaged == null ? "—" : usd(r.damaged)}</td><td>{r.display == null ? "—" : usd(r.display)}</td></>}
         </tr>;
       })}</tbody>
-    </table></div>
+    </table></div>}
     <p className="tiv-src">{samsung ? <>출처 <a href="https://www.samsung.com/us/trade-in/" target="_blank" rel="noreferrer">삼성닷컴 반납 (공식 대행 Likewize)</a></>
       : <>출처 <a href="https://www.apple.com/shop/trade-in" target="_blank" rel="noreferrer">애플닷컴 반납</a>(2026-12-31부터 매일), 그 이전은 {HISTORY.slice(1).map((p) => <a key={p.date} href={p.url} target="_blank" rel="noreferrer">{p.source} {md(p.date)}</a>)}</>}</p>
   </section>;
