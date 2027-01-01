@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, Search } from "lucide-react";
 import { findPlan, tierEconomics } from "./plans.jsx";
 import { T_MIX_PICKS, tierCell } from "./deep.jsx";
+import { LAUNCHES, launchOf } from "./launches.js";
+import { tivTrend } from "./tiv.jsx";
 
 // North America Promotion Calendar view: dense work grid in the style of an
 // internal promotion calendar. Rows are carrier x brand x model x category,
@@ -14,11 +16,13 @@ const DAY = 86400000;
 const DAY_W = 20, DAY_W_MAX = 48; // px per day: wide screens keep days compact
 const RANGES = [["14", "2주"], ["28", "4주"], ["all", "전체"]];
 const loadRange = () => { try { return localStorage.getItem("cal-range") || "14"; } catch { return "14"; } };
-const DEFAULT_COL_W = { act: 72, vendor: 54, seg: 76, model: 180, cat: 66, tier: 58, cond: 104 };
+const DEFAULT_COL_W = { act: 72, vendor: 54, seg: 76, model: 192, cat: 66, tier: 58, cond: 104 };
 // Amounts printed at the start of the bar: MRC High/Mid/Low, then credit
 // High/Mid/Low. Bars too short for that show less; hover has everything.
 const BAR_FULL_W = 520, BAR_DEVICE_W = 342, BAR_MRC_W = 190, BAR_TIV_W = 620;
 const LANE_H = 27;
+// Time scale of a maker's own store, whose rows carry a year of TIV history.
+const ZOOMS = [["day", "일"], ["week", "주", 9], ["month", "월", 3.2]];
 const T_MIX_NAMES = { High: "Loaded", Mid: "More", Low: "Standard" };
 // Device sold at list price with no credit: listed for MRC comparison but
 // never counted or labelled as a promotion.
@@ -669,6 +673,7 @@ function HoverCard({ root, offers, country }) {
     </tbody></table>}
     {todo && <p><b>조건:</b> {todo}</p>}
     <p>{o.periodText}</p>
+    {launchOf(displayModel(o.model)) && <p>출시일 {launchOf(displayModel(o.model))}</p>}
     {readNote(o) && <p>{readNote(o)}</p>}
     {termsNote(o) && <p>{termsNote(o)}</p>}
   </div>;
@@ -1255,6 +1260,8 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
   const [selected, setSelected] = useState(null);
   const [planPanel, setPlanPanel] = useState(null); // tier econ whose plan benefits show in the right panel
   const [panelOpen, setPanelOpen] = useState(true); // left panel: open by default at narrow 188px, toggle to collapse
+  const [zoom, setZoom] = useState("day");
+  const [tivOpen, setTivOpen] = useState(true);
   const [colW, setColW] = useState(DEFAULT_COL_W); // drag header edges to resize each column
   // Laptop width with the detail column open: drop Acct (one account shown) and
   // Category (bar color says it) so the bars stay in view.
@@ -1306,13 +1313,19 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
       && (!q || `${o.carrier} ${o.brand} ${o.model} ${o.category} ${o.title || ""}`.toLowerCase().includes(q));
   });
 
+  // A maker's own store: its trade-in values run under its promotions, same dates.
+  const tiv = useMemo(() => country !== "US" ? [] : ["Apple", "Samsung"]
+    .filter((b) => carriers?.includes(`${b}닷컴`))
+    .map((b) => ({ brand: b, ...tivTrend(manufacturer, b) })).filter((t) => t.rows.length), [country, carriers, manufacturer]);
+  const hasTiv = tiv.length > 0;
+
   const hasTiers = filtered.some((o) => tierLanes(o)[0]);
   const shownCols = Object.keys(colW).filter((k) => (k !== "tier" || hasTiers) && (!compact || (k !== "act" && k !== "cat")));
   const LEFT_W = shownCols.reduce((a, k) => a + colW[k], 0);
 
   // Timeline window: the chosen look-back up to today, never before the first
   // regular observation day unless asked for ("전체" or a picked date).
-  const { start, baseDays, today } = useMemo(() => {
+  const { start, baseDays, viewDays, today } = useMemo(() => {
     const shown = allOffers.filter((o) => !carriers || carriers.includes(o.carrier));
     const lasts = shown.map((o) => o.last).filter(Boolean);
     const firsts = allOffers.map((o) => o.first).filter(Boolean);
@@ -1327,8 +1340,10 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
     const begin = range === "all" ? Math.min(anchor, ...shown.map((o) => o.first).filter(Boolean))
       : /^\d+$/.test(range) ? Math.max(Math.min(modeFirst, anchor), anchor - +range * DAY)
       : Math.min(parseDate(range) || anchor, anchor);
-    return { start: begin, baseDays: (anchor - begin) / DAY + 1, today: anchor };
-  }, [allOffers, carriers, range]);
+    // With TIV rows the chosen range fills the screen and a year lies to the left.
+    const from = hasTiv ? Math.min(begin, anchor - 365 * DAY) : begin;
+    return { start: from, baseDays: (anchor - from) / DAY + 1, viewDays: (anchor - begin) / DAY + 1, today: anchor };
+  }, [allOffers, carriers, range, hasTiv]);
   // Element in state, not a ref: the grid mounts only after data loads, and a
   // mount-time effect on a ref measured nothing and left the axis at min width.
   const [scrollEl, setScrollEl] = useState(null);
@@ -1340,7 +1355,9 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
     ro.observe(el); setScrollW(el.clientWidth);
     return () => ro.disconnect();
   }, [scrollEl]);
-  const dayW = Math.min(DAY_W_MAX, Math.max(DAY_W, Math.floor((scrollW - LEFT_W) / baseDays)));
+  const scale = hasTiv ? ZOOMS.find(([k]) => k === zoom)[2] : null;
+  const dayW = scale ? Math.max(scale, (scrollW - LEFT_W) / baseDays)
+    : Math.min(DAY_W_MAX, Math.max(DAY_W, Math.floor((scrollW - LEFT_W) / viewDays)));
   // Days after today only fill the leftover width; no bar ever enters them.
   const totalDays = Math.max(baseDays, Math.floor((scrollW - LEFT_W) / dayW));
   const weeks = [];
@@ -1349,9 +1366,34 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
     weeks.push({ t, days: (next - t) / DAY });
     t = next;
   }
+  // Header cells of a zoomed-out scale: runs of days sharing a label.
+  const spans = (labelOf) => {
+    const out = [];
+    for (let t = start; t < start + totalDays * DAY; t += DAY) {
+      const label = labelOf(fmtDate(t));
+      if (out.at(-1)?.label === label) out.at(-1).days++; else out.push({ t, label, days: 1 });
+    }
+    return out;
+  };
+  const monthOf = (d) => `${+d.slice(0, 4)}년 ${+d.slice(5, 7)}월`;
+  const topSpans = scale ? spans(zoom === "week" ? monthOf : (d) => `${d.slice(0, 4)}년`) : [];
+  const noGrid = scale && zoom === "month"; // week lines would be a few px apart
+  const monthSpans = scale && zoom === "month" ? spans(monthOf) : [];
+  const isNow = ({ t, days }) => t <= today && today < t + days * DAY;
   // Long ranges scroll: open them at today, not at the oldest day.
   useEffect(() => { if (scrollEl) scrollEl.scrollLeft = scrollEl.scrollWidth; }, [scrollEl, start, dayW]);
   const x = (t) => Math.max(0, Math.min(totalDays, (t - start) / DAY)) * dayW;
+  // Launch dates inside the visible dates; labels that would touch go one line down.
+  const ends = [];
+  const launches = country !== "US" ? [] : LAUNCHES.map((l) => ({ ...l, t: parseDate(l.date) }))
+    .filter((l) => l.t >= start && l.t <= today).sort((a, b) => a.t - b.t).map((l) => {
+      const text = `${l.label} ${mmdd(l.t)}`, left = x(l.t), width = text.length * 7 + 18;
+      const at = Math.max(0, Math.min(left, totalDays * dayW - width)); // near the right edge the label sits left of its line
+      let lane = ends.findIndex((e) => e <= at);
+      if (lane < 0) lane = ends.length;
+      ends[lane] = at + width;
+      return { ...l, text, left, at, lane };
+    });
 
   // Group into carrier x brand x model x category rows with lane packing.
   const rows = useMemo(() => {
@@ -1492,7 +1534,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
       <div className="cal-chip-row">{RANGES.map(([v, label]) => <button key={v}
         className={range === v ? "active" : ""} onClick={() => setRange(v)}>{label}</button>)}</div>
       <label className="cal-range-date">시작일
-        <input type="date" value={fmtDate(start)} max={fmtDate(today)}
+        <input type="date" value={fmtDate(today - (viewDays - 1) * DAY)} max={fmtDate(today)}
           onChange={(e) => e.target.value && setRange(e.target.value)} /></label>
       <label className="cal-search"><Search size={13} />
         <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="모델 검색" /></label>
@@ -1507,6 +1549,8 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
       <div className="cal-titlebar">
         <strong>{country === "US" ? "North America Promotion Calendar" : "Canada Promotion Calendar"}</strong>
         <span>{snapshotDates}</span>
+        {hasTiv && <span className="cal-zoom" role="group" aria-label="날짜 간격">{ZOOMS.map(([k, label]) =>
+          <button key={k} aria-pressed={zoom === k} className={zoom === k ? "active" : ""} onClick={() => setZoom(k)}>{label}</button>)}</span>}
         {staleCarriers.length > 0 && <span className="cal-stale">{staleCarriers.join(", ")} 이전 수집본</span>}
       </div>
 
@@ -1526,12 +1570,15 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
               {!compact && colHead("act", "Acct")}{colHead("vendor", "Vendor")}{colHead("seg", "Seg")}{colHead("model", "Model")}
               {!compact && colHead("cat", "Category")}{hasTiers && colHead("tier", "Tier")}{colHead("cond", country === "CA" ? "월 납부금" : "Condition")}
             </div>
-            {weeks.map(({ t, days }) => <div key={t} className={`cal-week ${t <= today && today < t + days * DAY ? "current" : ""}`}
+            {scale ? topSpans.map((g) => <div key={g.t} className="cal-week cal-span" style={{ width: g.days * dayW }}><span>{g.days * dayW < 30 ? "" : g.days * dayW < 72 ? g.label.split(" ").at(-1) : g.label}</span></div>)
+              : weeks.map(({ t, days }) => <div key={t} className={`cal-week ${isNow({ t, days }) ? "current" : ""}`}
               style={{ width: days * dayW }}>W{isoWeek(t)}<small>{fmtDate(t).slice(5)}</small></div>)}
           </div>
           <div className="cal-day-head cal-rowline">
             <div className="cal-left" />
-            {Array.from({ length: totalDays }, (_, i) => {
+            {scale && (zoom === "week" ? weeks : monthSpans).map((g) => <div key={g.t} className={`cal-day mon ${isNow(g) ? "today" : ""}`}
+              style={{ width: g.days * dayW }}>{zoom === "week" ? g.days * dayW < 40 ? null : <><small>{mmdd(g.t)}</small>W{isoWeek(g.t)}</> : g.days * dayW < 30 ? null : g.label.split(" ")[1]}</div>)}
+            {!scale && Array.from({ length: totalDays }, (_, i) => {
               const t = start + i * DAY;
               const dow = new Date(t).getUTCDay();
               return <div key={i} title={fmtDate(t)}
@@ -1544,6 +1591,14 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
 
           <div className="cal-body">
             <div className="cal-today" style={{ left: LEFT_W + x(today) + dayW / 2 }} title={`오늘 ${fmtDate(today)} (미국 동부)`} />
+            {launches.map((l) => <div key={l.label} className={`cal-launch ${l.brand}`} style={{ left: LEFT_W + l.left }} />)}
+            {launches.length > 0 && <div className="cal-row cal-rowline cal-launch-row" style={{ height: ends.length * 18 + 8 }}>
+              <div className="cal-left"><b>출시일</b></div>
+              <div className="cal-timeline" style={{ width: totalDays * dayW, backgroundImage: "none" }}>
+                {launches.map((l) => <a key={l.label} className={`cal-launch-tag ${l.brand}`} style={{ left: l.at, top: 4 + l.lane * 18 }}
+                  href={l.url} target="_blank" rel="noreferrer" title={`${l.label} 출시 ${l.date} (출처 열기)`}>{l.text}</a>)}
+              </div>
+            </div>}
             {rows.map((row) => (
               <div key={row.key}
               className={`cal-row cal-rowline brand-${row.brand} ${row.groupStart ? "group-start" : ""}`}
@@ -1552,7 +1607,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
                 {!compact && <span className={`cal-act act-${row.carrier.replace(/[^a-z]/gi, "")}`} style={{ width: colW.act }}>{row.carrier}</span>}
                 <span className={`cal-vendor vendor-${row.brand}`} style={{ width: colW.vendor }}><b>{{ Google: "GG", Motorola: "MT" }[row.brand] || vendorLabel(row.brand)}</b></span>
                 <span className={`cal-seg seg-${row.brand}`} style={{ width: colW.seg }}>{row.seg.label}</span>
-                <span className="cal-model" style={{ width: colW.model }}><b>{displayModel(row.model)}</b>{row.retail != null && <small>{((s) => s && s.price < s.msrp ? <><s>{money(s.msrp, 0)}</s> <b className="cal-cut">{money(s.price, 0)}</b></> : `${row.offers[0]?.currency === "CAD" ? "CA" : ""}${money(row.retail, 0)}`)(row.offers.find((o) => o.store && o.status === "ongoing")?.store)}</small>}</span>
+                <span className="cal-model" style={{ width: colW.model }}><b>{displayModel(row.model)}</b>{row.retail != null && <small>{((s) => s && s.price < s.msrp ? <><s>{money(s.msrp, 0)}</s> <b className="cal-cut">{money(s.price, 0)}</b></> : `${row.offers[0]?.currency === "CAD" ? "CA" : ""}${money(row.retail, 0)}`)(row.offers.find((o) => o.store && o.status === "ongoing")?.store)}{launchOf(displayModel(row.model)) && <i className="cal-launched">{launchOf(displayModel(row.model)).slice(2).replace(/-0?/g, ".")} 출시</i>}</small>}</span>
                 {!compact && <span style={{ width: colW.cat }}>{row.categoryLabel || categoryLabel(row.category)}</span>}
                 {hasTiers && <span className={`cal-tiercol ${row.tiered ? "split" : ""}`} style={{ width: colW.tier }}>
                   {row.tiered && row.lines.map(({ o, tier }, i) => <b key={i} data-offer={o.id}
@@ -1562,7 +1617,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
                   ? <b className="cal-pay">{[...new Set(row.offers.map((o) => o.monthly == null ? "미확인" : money(o.monthly, 1, o.currency)))].join(" / ")}</b>
                   : row.condition}</span>
               </div>
-              <div className="cal-timeline" style={{ width: totalDays * dayW, "--week-w": `${7 * dayW}px`, "--mon": `${(weeks[0].days % 7) * dayW}px` }}>
+              <div className="cal-timeline" style={{ width: totalDays * dayW, "--week-w": `${7 * dayW}px`, "--mon": `${(weeks[0].days % 7) * dayW}px`, ...(noGrid && { backgroundImage: "none" }) }}>
                 {row.lines.flatMap(({ o, tier }, li) => {
                   const segs = (o.segments?.length ? o.segments : [{ first: o.first, last: o.last }])
                     .filter((s, i, all) => i === all.length - 1 || !s.last || s.last >= start); // earlier runs before the visible dates
@@ -1588,6 +1643,42 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
               </div>
             </div>))}
             {!rows.length && <p className="empty">조건에 맞는 프로모션이 없습니다. 필터를 넓혀보세요.</p>}
+            {hasTiv && <div className="cal-row cal-rowline cal-tiv-head">
+              <div className="cal-left"><button aria-expanded={tivOpen} onClick={() => setTivOpen(!tivOpen)}>{tivOpen ? "▼" : "▶"} TIV 추이 <small>{tivOpen ? "접기" : "펼치기"}</small></button></div>
+              <div className="cal-timeline" style={{ width: totalDays * dayW, backgroundImage: "none" }} />
+            </div>}
+            {hasTiv && tivOpen && tiv.flatMap(({ brand: b, points, rows: devices, today: seen }) => devices
+              .filter((r) => !query.trim() || `${b}닷컴 ${r.device}`.toLowerCase().includes(query.trim().toLowerCase()))
+              .map((r, n, all) => {
+                const steps = [];
+                r.values.forEach((v, i) => {
+                  const first = parseDate(points[i].date), prev = steps.at(-1);
+                  if (v == null || prev?.v === v) return;
+                  if (prev) prev.end = first;
+                  steps.push({ v, first, end: parseDate(seen) + DAY, move: prev ? v - prev.v : 0 });
+                });
+                return <div key={`tiv-${r.device}`} className={`cal-row cal-rowline brand-${b} ${n && all[n - 1].seg.rank !== r.seg.rank ? "group-start" : ""}`} style={{ height: LANE_H + 7 }}>
+                  <div className="cal-left cal-rowlabel">
+                    {!compact && <span className="cal-act" style={{ width: colW.act }}>{b}닷컴</span>}
+                    <span className={`cal-vendor vendor-${b}`} style={{ width: colW.vendor }}><b>{vendorLabel(b)}</b></span>
+                    <span className={`cal-seg seg-${b}`} style={{ width: colW.seg }}>{r.seg.label}</span>
+                    <span className="cal-model" style={{ width: colW.model }}><b>{displayModel(r.device)}</b><small>{money(r.now, 0)}</small></span>
+                    {!compact && <span style={{ width: colW.cat }}>TIV</span>}
+                    {hasTiers && <span style={{ width: colW.tier }} />}
+                    <span className="cal-cond" style={{ width: colW.cond }}>{r.total ? <b className={r.total < 0 ? "cal-down" : "cal-up"}>누적 {r.total < 0 ? "▼" : "▲"}{money(Math.abs(r.total), 0)}</b> : r.moves.some(Boolean) ? "누적 동일" : "변동 없음"}</span>
+                  </div>
+                  <div className="cal-timeline" style={{ width: totalDays * dayW, "--week-w": `${7 * dayW}px`, "--mon": `${(weeks[0].days % 7) * dayW}px`, ...(noGrid && { backgroundImage: "none" }) }}>
+                    {steps.filter((p) => p.end > start).map((p) => {
+                      const left = x(p.first), width = x(p.end) - left;
+                      const moved = p.move ? `${p.move < 0 ? "▼" : "▲"}${money(Math.abs(p.move), 0)}` : "";
+                      const text = [`${money(p.v, 0)} ${moved}`.trim(), money(p.v, 0)].find((v) => width >= v.length * 7 + 14);
+                      return <div key={p.first} className={`cal-bar cat-TIV ${p.move < 0 ? "down" : p.move > 0 ? "up" : ""}`} style={{ left, width: Math.max(2, width - 1), top: 6 }}
+                        title={`${displayModel(r.device)} ${money(p.v, 0)}${moved ? ` (${moved})` : ""} · ${fmtDate(p.first)}부터`}>
+                        {text && <span className="cal-bt cal-bt-line">{text}</span>}</div>;
+                    })}
+                  </div>
+                </div>;
+              }))}
           </div>
         </div>
       </div>
@@ -1601,6 +1692,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
         <div className="cal-detail-head">
           <strong>{selected.carrier} · {vendorLabel(selected.brand)} {displayModel(selected.model)} · {selected.categoryLabel || categoryLabel(selected.category)}</strong>
           <span>{selected.line} · {selected.periodText}</span>
+          {launchOf(displayModel(selected.model)) && <span>출시일 {launchOf(displayModel(selected.model))}</span>}
           {readNote(selected) && <span>{readNote(selected)}</span>}
           {termsNote(selected) && <span>{termsNote(selected)}</span>}
           <button onClick={() => setSelected(null)}>닫기</button>

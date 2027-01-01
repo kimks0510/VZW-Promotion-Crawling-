@@ -1770,3 +1770,32 @@ body{
 [data-theme="dark"] .tiv-bar.up,[data-theme="dark"] .tiv-key.up{background:#5a2628}
 [data-theme="dark"] .tiv-table td small.cal-down{color:#8fc0f7}
 [data-theme="dark"] .tiv-table td small.cal-up{color:#ff9a92}
+/* launch dates, and TIV rows under a maker's own store */
+.cal-launch{position:absolute;top:0;bottom:0;width:0;border-left:1.5px dashed #8b95a1;z-index:1;pointer-events:none}
+.cal-launch.Samsung{border-color:#3182f6}
+.cal-launch-row .cal-left,.cal-tiv-head .cal-left{padding-left:12px;font-size:12px}
+.cal-launch-tag{position:absolute;height:16px;line-height:16px;padding:0 5px;border-radius:4px;background:#191f28;color:#fff;font-size:11px;font-weight:700;white-space:nowrap;text-decoration:none;z-index:2}
+.cal-launch-tag.Samsung{background:#3182f6}
+.cal-model small .cal-launched{display:block;font-style:normal;font-size:9.5px;line-height:1.1;color:#8b95a1;font-weight:500;white-space:nowrap}
+.cal-row.cal-tiv-head{height:32px;border-top:2px solid #8b95a1;background:#f2f4f6}
+.cal-row.cal-tiv-head .cal-left{background:#f2f4f6}
+.cal-tiv-head button{border:0;background:none;color:inherit;font:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:4px 0}
+.cal-tiv-head button small{margin-left:6px;color:#3182f6;font-weight:700}
+.cal-span{text-align:left}
+.cal-span span{position:sticky;left:calc(var(--left-w) + 6px);padding:0 6px;white-space:nowrap}
+.cal-zoom{display:inline-flex;gap:4px;margin-left:auto}
+.cal-zoom button{border:1px solid #d1d6db;background:#fff;color:#4e5968;border-radius:8px;padding:5px 13px;font-weight:700;font-size:12.5px;cursor:pointer}
+.cal-zoom button.active{background:#3182f6;border-color:#3182f6;color:#fff}
+[data-theme="dark"] .cal-zoom button{background:#161a20;border-color:#2a3038;color:#d1d6db}
+[data-theme="dark"] .cal-zoom button.active{background:#3182f6;color:#fff}
+[data-theme="dark"] .cal-row.cal-tiv-head,[data-theme="dark"] .cal-row.cal-tiv-head .cal-left{background:#1e1e24}
+[data-theme="dark"] .cal-launch-tag.Apple{background:#e5e8eb;color:#191f28}
+/* scrolling sideways: the left columns and their header stay put and opaque */
+.cal-gantt-head,.cal-day-head{overflow:visible}
+.cal-row .cal-left,.cal-row.brand-Samsung .cal-left,.cal-row.brand-Apple .cal-left{background:#fff;backdrop-filter:none}
+[data-theme="dark"] .cal-row .cal-left,[data-theme="dark"] .cal-row.brand-Samsung .cal-left,[data-theme="dark"] .cal-row.brand-Apple .cal-left{background:#17171c}
+.cal-gantt-head .cal-left,.cal-day-head .cal-left{backdrop-filter:none}
+.cal-row.cal-tiv-head .cal-left{background:#f2f4f6}
+[data-theme="dark"] .cal-row.cal-tiv-head .cal-left{background:#1e1e24}
+.cal-bar.cat-TIV .cal-bt-line{width:max-content;padding-right:6px}
+.cal-span{overflow:clip}
