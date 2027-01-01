@@ -947,6 +947,10 @@
     {
      "model": "signature 27",
      "listPriceFrom": 1599.99
+    },
+    {
+     "model": "razr fold",
+     "listPriceFrom": 1899.99
     }
    ],
    "tradeIn": {
@@ -2127,7 +2131,7 @@
    "storage": "512GB",
    "price": 1699.99,
    "first": "2026-12-31",
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   {
    "brand": "Motorola",
