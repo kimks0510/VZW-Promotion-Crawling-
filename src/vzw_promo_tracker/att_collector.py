@@ -758,6 +758,35 @@ def parse_deal_end_dates(text: str) -> dict[tuple[str, bool], str]:
     return ends
 
 
+KEEP_UNREAD_DAYS = 14
+
+
+def keep_missing(previous: list[dict], have: set, unread: set,
+                 today: str) -> list[dict]:
+    """Offers of the previous run whose phone shows no offer today.
+
+    One empty page is not an end: pages also come back half rendered. The
+    offer stays, with its own read date, until a second day confirms it is
+    gone. A page that could not be read (unread) says nothing about the offer.
+    """
+    kept = []
+    for promo in previous:
+        key = (promo.get("brand"), clean(str(promo.get("model") or "")).lower())
+        seen = promo.get("observed")
+        if not key[1] or not seen or key in have \
+                or (promo.get("statedEndDate") or today) < today \
+                or (datetime.fromisoformat(today)
+                    - datetime.fromisoformat(seen)).days > KEEP_UNREAD_DAYS:
+            continue
+        since = promo.get("missingSince")
+        if key not in unread:
+            if since and since < today:
+                continue
+            since = since or today
+        kept.append({**promo, **({"missingSince": since} if since else {})})
+    return kept
+
+
 def collect_att(output_path: Path, evidence_dir: Path,
                 fetcher: AttFetcher | None = None) -> dict:
     fetcher = fetcher or AttFetcher()
@@ -826,6 +855,8 @@ def collect_att(output_path: Path, evidence_dir: Path,
                             product["url"]))
     targets.sort(key=lambda item: item[0])
     seen_targets = set()
+    had = {(p.get("brand"), clean(str(p.get("model") or "")).lower())
+           for p in previous.get("promotions") or []}
     for _rank, brand, model, url in targets:
         key = (brand, model.lower())
         if key in seen_targets or key in have:
@@ -841,6 +872,12 @@ def collect_att(output_path: Path, evidence_dir: Path,
         status, raw_html = fetcher.fetch(url)
         offer = (parse_pdp_offer(raw_html, brand, url, model)
                  if status == 200 and raw_html else None)
+        if status == 200 and not offer and key in had \
+                and fetcher.gets < fetcher.max_gets - 8:
+            # It had an offer last time: read the page once more.
+            status, raw_html = fetcher.fetch(url)
+            offer = (parse_pdp_offer(raw_html, brand, url, model)
+                     if status == 200 and raw_html else None)
         if offer:
             offers.append(offer)
             have.add(key)
@@ -860,6 +897,14 @@ def collect_att(output_path: Path, evidence_dir: Path,
         offers.extend(kept)
         if kept:
             preserved.append(brand)
+    unread = {(s["brand"], s["model"].lower()) for s in pdp_supplement
+              if s["status"] != 200}
+    missing = keep_missing(
+        [p for p in previous.get("promotions") or []
+         if p.get("brand") not in still_failed],
+        have, unread, datetime.now(timezone.utc).date().isoformat())
+    offers.extend(missing)
+    print(f"AT&T offers not on today's pages, kept: {[p['model'] for p in missing]}")
     etc_records = []
     try:
         from .public_offers import att_etc_records

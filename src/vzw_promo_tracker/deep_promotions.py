@@ -985,6 +985,8 @@ def legacy_records(snapshot: dict, carrier: str) -> list[dict]:
             "source": {"type": "public_grid", "url": promo.get("source"),
                        "label": promo.get("sourceLabel")},
             "observedDate": promo.get("observed") or observed,
+            **({"missingSince": promo["missingSince"]}
+               if promo.get("missingSince") else {}),
             "confidence": promo.get("confidence")
             if promo.get("confidence") in ("High", "Medium", "Low", "Unknown")
             else "Unknown",
@@ -1300,6 +1302,8 @@ def update_observed_history(history: dict, carrier: str, records: list[dict],
         e.get("carrier") == carrier for e in entities.values())
     for key, rec in seen.items():
         entry = entities.get(key)
+        if rec.get("missingSince"):
+            continue  # not on the page today: neither extended nor ended
         if entry is None:
             entities[key] = {
                 "carrier": carrier,
@@ -1644,14 +1648,14 @@ def fill_upg_plans(records: list[dict], vp) -> int:
     return filled
 
 
-CARRY_DAYS = 14
+CARRY_DAYS = 60
 
 
 def carry_verizon(records: list[dict], previous: dict) -> int:
     """Keep the last confirmed amounts of an offer whose lookup failed today.
 
-    Only for the same offer on the same phone at the same headline credit,
-    marked with the day the amounts were read, for at most CARRY_DAYS.
+    Only for the same offer on the same phone at the same headline credit
+    (both read today, so a changed offer never keeps old amounts), marked with the day the amounts were read, for at most CARRY_DAYS.
     """
     def key(rec):
         return (rec["headlineModel"], (rec.get("legacy") or {}).get("promotionId"),

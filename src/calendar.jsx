@@ -634,6 +634,15 @@ function amountText(o) {
   return bits.join(" · ") || "금액 미확인";
 }
 
+// Which figures were not read on the latest run, and when they were.
+function readNote(o) {
+  const r = o.record;
+  if (r?.missingSince) return `${r.missingSince} 페이지에 안 보임, 종료 여부 재확인 중 (금액은 ${r.observedDate} 확인)`;
+  if (r?.carriedFrom && r.carriedFrom !== r.observedDate)
+    return `High 크레딧 ${r.observedDate} 확인, Mid·Low와 Tier별 금액 ${r.carriedFrom} 확인`;
+  return null;
+}
+
 const mmdd = (t) => fmtDate(t).slice(5).replace("-", "/");
 function BarText({ offer: o, width, tier }) {
   const cells = tierCells(o, tier);
@@ -717,7 +726,8 @@ function HoverCard({ root, offers, country }) {
         {t.cells.map((v, i) => <td key={i}>{typeof v === "number" ? money(v, 0, o.currency) : v}</td>)}</tr>)}
     </tbody></table>}
     {todo && <p><b>조건:</b> {todo}</p>}
-    <p>{o.periodText}{o.record?.carriedFrom ? ` · 금액은 ${o.record.carriedFrom} 확인분` : ""}</p>
+    <p>{o.periodText}</p>
+    {readNote(o) && <p>{readNote(o)}</p>}
   </div>;
 }
 
@@ -1656,6 +1666,7 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
         <div className="cal-detail-head">
           <strong>{selected.carrier} · {vendorLabel(selected.brand)} {displayModel(selected.model)} · {selected.categoryLabel || categoryLabel(selected.category)}</strong>
           <span>{selected.line} · {selected.periodText}</span>
+          {readNote(selected) && <span>{readNote(selected)}</span>}
           <button onClick={() => setSelected(null)}>닫기</button>
         </div>
         <div className="cal-detail-layout">

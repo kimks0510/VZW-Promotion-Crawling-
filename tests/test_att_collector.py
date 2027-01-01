@@ -395,6 +395,36 @@ class DealEndDateTest(unittest.TestCase):
         self.assertEqual(ends, {("iphone 18 pro", True): "2027-01-07"})
 
 
+class KeepMissingTest(unittest.TestCase):
+    def test_offer_goes_only_after_a_second_day_without_it(self):
+        keep = att_collector.keep_missing
+        edge = {"brand": "Samsung", "model": "Galaxy S25 Edge", "observed": "2027-01-01"}
+        key = ("Samsung", "galaxy s25 edge")
+        first = keep([edge], set(), set(), "2027-01-02")
+        self.assertEqual(first, [{**edge, "missingSince": "2027-01-02"}])
+        self.assertEqual(keep(first, set(), set(), "2027-01-02"), first)
+        self.assertEqual(keep(first, set(), set(), "2027-01-03"), [])
+        # An unreadable page is no evidence; a phone with an offer today is replaced.
+        self.assertEqual(keep([edge], set(), {key}, "2027-01-02"), [edge])
+        self.assertEqual(keep(first, {key}, set(), "2027-01-02"), [])
+        self.assertEqual(keep([{**edge, "statedEndDate": "2027-01-01"}],
+                              set(), set(), "2027-01-02"), [])
+
+    def test_missing_offer_is_neither_extended_nor_ended(self):
+        from vzw_promo_tracker.deep_promotions import update_observed_history
+        rec = {"carrier": "AT&T", "category": "EIP", "headlineModel": "Phone",
+               "benefitModel": "Phone", "lineActions": ["NEW_NON_PORT"],
+               "planTiers": [], "legacy": {"promotionId": "p"}, "id": "att-p"}
+        history = update_observed_history({}, "AT&T", [rec], "2027-01-01")
+        update_observed_history(history, "AT&T", [{**rec, "missingSince": "2027-01-02"}],
+                                "2027-01-02")
+        entry, = history["entities"].values()
+        self.assertEqual((entry["status"], entry["lastSeenDate"]), ("ongoing", "2027-01-01"))
+        update_observed_history(history, "AT&T", [], "2027-01-03")
+        self.assertEqual((entry["status"], entry["lastSeenDate"]),
+                         ("ended_observed", "2027-01-01"))
+
+
 class CarryDetailTermsTest(unittest.TestCase):
     def test_error_dialog_keeps_last_good_terms(self):
         from vzw_promo_tracker.att_collector import carry_detail_terms

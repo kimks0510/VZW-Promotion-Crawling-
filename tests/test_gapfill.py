@@ -113,7 +113,7 @@ class VerizonProspectTest(unittest.TestCase):
         carry_verizon([again], {"promotions": [today]})
         self.assertEqual(again["carriedFrom"], "2026-12-01")
         for other in (rec("2026-12-02", [900] * 3, [], [], headline=900),
-                      rec("2026-12-31", [1200] * 3, [], [])):
+                      rec("2027-02-15", [1200] * 3, [], [])):
             self.assertEqual(carry_verizon([other], old), 0)
 
     def test_refused_lookup_is_not_repeated(self):

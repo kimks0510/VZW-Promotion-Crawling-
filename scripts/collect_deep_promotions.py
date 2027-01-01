@@ -237,6 +237,8 @@ def collect_legacy(carrier: str, snapshot_name: str, out_name: str,
     ok = write_envelope(DATA / out_name, env)
     reports = write_reports(carrier, records, snap_date, label) if ok else []
     status[key] = {"ok": ok, "date": snap_date, "stale": stale,
+                   "missingToday": sorted({r["headlineModel"] for r in records
+                                           if r.get("missingSince")}),
                    **summarize(records), "coverage": coverage(records),
                    "reports": reports}
     print(f"{carrier} deep: {len(records)} records from {snapshot_name} "
