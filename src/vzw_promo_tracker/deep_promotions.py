@@ -1490,8 +1490,9 @@ def enrich_verizon(records: list[dict], session=None) -> dict:
     by_model: dict[str, list[dict]] = defaultdict(list)
     for rec in records:
         by_model[rec["headlineModel"]].append(rec)
-    # One at a time, current phones before certified pre-owned ones, so that a
-    # refusal part-way costs the least.
+    # One at a time, so that a refusal part-way costs the least: competitor
+    # phones first, certified pre-owned ones last.
+    rank = {"Apple": 0, "Google": 1, "Motorola": 2, "Samsung": 3}
     device_map_cache: dict[str, dict | None] = {}
 
     def work(group):
@@ -1510,7 +1511,8 @@ def enrich_verizon(records: list[dict], session=None) -> dict:
         except Exception:
             stats["failures"] += 1
 
-    for _, group in sorted(by_model.items(), key=lambda kv: "Pre-Owned" in kv[0]):
+    for _, group in sorted(by_model.items(), key=lambda kv: (
+            "Pre-Owned" in kv[0], rank.get(kv[1][0]["brand"], 4))):
         work(group)
     try:
         stats["upgPlanFilled"] = fill_upg_plans(records, vp)
