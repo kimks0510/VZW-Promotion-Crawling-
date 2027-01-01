@@ -19,11 +19,11 @@ on:
       - "tests/**"
       - ".github/workflows/collect-verizon.yml"
   schedule:
-    - cron: "15 13 * * *"  # 22:15 KST: everything
+    - cron: "15 9 * * *"  # everything; GitHub starts it 4-10 hours late, aim is before 09:00 KST
     # Only what is still missing that day; nothing to do = ends at once.
-    - cron: "0 16 * * *"
-    - cron: "30 18 * * *"
-    - cron: "0 21 * * *"
+    - cron: "0 12 * * *"
+    - cron: "30 14 * * *"
+    - cron: "0 17 * * *"
   workflow_dispatch:
     inputs:
       run_purchase_scenarios:
@@ -54,7 +54,7 @@ jobs:
       - name: Decide what is still missing today
         id: gaps
         # A code change collects nothing: repeated runs got Verizon's lookups refused.
-        run: python scripts/daily_gaps.py ${{ github.event_name == 'push' && 'none' || github.event.schedule == '15 13 * * *' && 'all' || 'missing' }}
+        run: python scripts/daily_gaps.py ${{ github.event_name == 'push' && 'none' || github.event.schedule == '15 9 * * *' && 'all' || 'missing' }}
       - name: Test promotion extraction rules
         run: PYTHONPATH=src python -m unittest discover -s tests -v
       - name: Crawl Verizon, AT&T and T-Mobile public pages

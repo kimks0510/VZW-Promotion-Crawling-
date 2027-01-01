@@ -88,7 +88,7 @@ keep a fixed test ZIP/customer state, rate-limit requests, and preserve raw evid
 Do not automate login, account-only offers, checkout, CAPTCHA bypass, or personal data.
 
 The scheduled workflow at `.github/workflows/collect-verizon.yml` now provides the
-first US-region collection layer. It runs daily at 13:15 UTC and can also be started
+first US-region collection layer. It runs daily at 09:15 UTC and can also be started
 manually. Raw SQLite evidence is retained as a 30-day workflow artifact; only status,
 response and hash metadata are published to the website repository. Curated offer
 rows remain separate until extraction validation is strong enough for auto-publish.
