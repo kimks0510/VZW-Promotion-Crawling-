@@ -1855,20 +1855,15 @@ body{
   .page-title.compact{flex-wrap:wrap;gap:8px}
   .page-title.compact p{display:none}
   .page-title.compact .page-actions{flex-wrap:wrap;gap:8px;min-width:0;max-width:100%}
-  .cal-shell.panel-closed .cal-filters{display:grid;grid-template-columns:minmax(0,1fr)}
-  .cal-shell.panel-closed .cal-country,.cal-titlebar>strong{display:none}
+  .cal-shell.panel-closed .cal-filters{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .cal-shell.panel-closed .cal-strip{grid-column:1/-1}
+  main:has(.cal-shell) .page-title,.cal-titlebar>strong{display:none}
   .cal-titlebar{padding:12px 14px;gap:8px}
   .cal-titlebar .cal-zoom button{min-height:36px;padding:0 14px;font-size:13px}
   .cal-summary{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:10px;padding:4px 12px 10px}
   .cal-summary::-webkit-scrollbar{display:none}
   .cal-summary-card{flex:0 0 84%;scroll-snap-align:center;padding:13px 14px}
   .cal-summary-card span{font-size:12px}
-  .cal-rowlabel .cal-vendor b{min-width:0;padding:3px 4px;overflow:visible}
-  .cal-rowlabel .cal-model{display:block;padding:0 4px}
-  .cal-rowlabel .cal-model>b{display:block;white-space:normal;font-size:12px;line-height:1.25}
-  .cal-rowlabel .cal-model>small{display:none}
-  .cal-day small{font-size:8px}
-  .cal-day{font-size:9.5px;letter-spacing:-.04em}
   .primary-nav{gap:2px}
   .primary-nav button{flex:1 1 auto;min-width:0;padding:0 2px;font-size:10px;white-space:nowrap}
   .nav-more{flex:none;padding:0}
@@ -1880,4 +1875,43 @@ body{
   .cal-detail-head span{order:2;width:100%}
   .cal-detail-head button{min-height:40px;padding:0 16px;font-size:13px}
   [data-theme="dark"] .cal-detail-head{background:#161a20}
+}
+
+.cal-insights>summary{display:none}
+@media(max-width:760px){
+  /* phone calendar: full width, each label above its bars, the page itself scrolls */
+  .cal-main{overflow:clip}
+  .cal-titlebar{flex-wrap:nowrap;padding:8px 12px}
+  .cal-titlebar>span:first-of-type{flex:1;min-width:0;font-size:11px;line-height:1.35}
+  .cal-titlebar:has(.cal-stale,.cal-older){flex-wrap:wrap}
+  .cal-titlebar:has(.cal-zoom~.cal-zoom){flex-wrap:wrap}
+  .cal-titlebar:has(.cal-zoom~.cal-zoom)>span:first-of-type{flex-basis:100%}
+  .cal-titlebar .cal-zoom{flex:none}
+  .cal-insights>summary{display:block;padding:10px 12px;border-top:1px solid #e3e7eb;font-size:12px;color:var(--ink-2);cursor:pointer}
+  .cal-insights>summary b{margin-left:8px;color:#1b64da}
+  .cal-insights>summary::after{content:"▾";float:right}
+  .cal-insights[open]>summary::after{content:"▴"}
+  .cal-scroll{max-height:none;min-height:0;overflow:auto hidden;overscroll-behavior:auto}
+  .cal-scroll.cal-fit{overflow:visible}
+  .cal-fit .cal-gantt-head{top:70px}.cal-fit .cal-day-head{top:106px}
+  .cal-tight .cal-day:not(.mon):not(.today){font-size:0}
+  .cal-tight .cal-day small{display:none}
+  .cal-tight .cal-day{overflow:visible}
+  .cal-day.today small{font-size:8px;white-space:nowrap}
+  .cal-row{flex-direction:column}
+  .cal-row>.cal-timeline{flex:1}
+  .cal-row .cal-left.cal-phone-label,.cal-row.cal-tiv-head .cal-left{width:var(--screen-w);flex:none;border:0;background:none}
+  .cal-row .cal-left.cal-phone-label{display:grid;grid-template-columns:auto minmax(0,max-content) 1fr;align-content:center;align-items:center;gap:1px 7px;height:44px;padding:2px 10px 0;cursor:pointer}
+  .cal-phone-label strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px;font-weight:800;color:var(--ink)}
+  .cal-phone-label em{font-style:normal;font-size:12px;font-weight:800;color:var(--ink-2)}
+  .cal-phone-label small{grid-column:1/-1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;color:var(--ink-2)}
+  .cal-phone-label small .cal-verify{margin-left:6px}
+  .cal-row .cal-left.cal-phone-label.tiv{height:26px}
+  .cal-row .cal-bar:not(.cat-TIV){height:50px}
+  .cal-bar .cal-bt{left:2px}
+  .cal-bar .cal-bt-phone{display:grid;grid-template-columns:none;align-content:center;height:48px;width:max-content;padding-left:6px;line-height:15.5px;font-size:12px}
+  .cal-bar .cal-bt-phone>span{font-weight:650}
+  .cal-bar .cal-bt-phone>span:first-child{font-weight:800}
+  .cal-bar .cal-bt-phone em{display:inline-block;padding:0 6px 0 0;font-size:10.5px}
+  .cal-bar:not(.cat-TIV) .cal-bt-short{line-height:48px}
 }
