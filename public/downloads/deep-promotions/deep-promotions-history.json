@@ -3,7 +3,7 @@
   "description": "Observed promotion periods from daily collection runs. firstSeenDate is the first day we observed the promotion (seeded entries may have started earlier); ended_observed means absent from a later successful collection.",
   "seeding": "Aggregate history files carry no per-promotion keys, so tracking starts at the first deep run; entries present then are seeded=true.",
   "updatedDate": "2027-01-02",
-  "entities": 222
+  "entities": 224
  },
  "entities": {
   "Verizon:promo4407073": {
@@ -8477,6 +8477,79 @@
     {
      "firstSeenDate": "2026-12-31",
      "lastSeenDate": "2027-01-01"
+    }
+   ]
+  },
+  "Verizon:bestbuy-verizon-galaxy-z-flip8-t-i-new": {
+   "carrier": "Verizon",
+   "promotionId": "bestbuy-verizon-galaxy-z-flip8-t-i-new",
+   "category": "T/I",
+   "benefitModel": "Galaxy Z Flip8",
+   "headlineModel": "Galaxy Z Flip8",
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Flip8",
+    "models": [
+     "Galaxy Z Flip8"
+    ],
+    "lineActions": [
+     "AAL_NON_PORT",
+     "AAL_PORT",
+     "NEW_NON_PORT",
+     "NEW_PORT"
+    ],
+    "headlineCredits": [
+     1200.0
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2027-01-02",
+   "lastSeenDate": "2027-01-02",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2027-01-02",
+     "lastSeenDate": "2027-01-02"
+    }
+   ]
+  },
+  "Verizon:bestbuy-verizon-galaxy-z-flip8-t-i-upg": {
+   "carrier": "Verizon",
+   "promotionId": "bestbuy-verizon-galaxy-z-flip8-t-i-upg",
+   "category": "T/I",
+   "benefitModel": "Galaxy Z Flip8",
+   "headlineModel": "Galaxy Z Flip8",
+   "signature": {
+    "brand": "Samsung",
+    "category": "T/I",
+    "benefitType": "bill_credits",
+    "benefitModel": "Galaxy Z Flip8",
+    "models": [
+     "Galaxy Z Flip8"
+    ],
+    "lineActions": [
+     "UPG"
+    ],
+    "headlineCredits": [
+     1020.0
+    ],
+    "termMonths": [
+     36
+    ]
+   },
+   "firstSeenDate": "2027-01-02",
+   "lastSeenDate": "2027-01-02",
+   "status": "ongoing",
+   "seeded": false,
+   "periods": [
+    {
+     "firstSeenDate": "2027-01-02",
+     "lastSeenDate": "2027-01-02"
     }
    ]
   }

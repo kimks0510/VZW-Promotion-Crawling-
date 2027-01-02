@@ -9,15 +9,15 @@
   "httpStatus": 200,
   "date": "2027-01-02",
   "byModel": {
-   "records": 684,
+   "records": 686,
    "byCategory": {
     "EIP": 113,
     "ETC": 495,
-    "T/I": 76
+    "T/I": 78
    },
    "byBrand": {
     "Apple": 172,
-    "Samsung": 289,
+    "Samsung": 291,
     "Motorola": 79,
     "Google": 111,
     "Orbic": 8,
@@ -26,15 +26,15 @@
    }
   },
   "entities": {
-   "records": 116,
+   "records": 118,
    "byCategory": {
     "EIP": 51,
     "ETC": 19,
-    "T/I": 46
+    "T/I": 48
    },
    "byBrand": {
     "Apple": 33,
-    "Samsung": 37,
+    "Samsung": 39,
     "Orbic": 3,
     "Motorola": 20,
     "Kyocera": 1,
@@ -43,34 +43,34 @@
    }
   },
   "coverageByModel": {
-   "records": 684,
+   "records": 686,
    "planTierDenominator": {
-    "high": 665,
-    "mid": 665,
-    "low": 665
+    "high": 667,
+    "mid": 667,
+    "low": 667
    },
    "planTierStatus": {
     "high": {
-     "filled": 665,
+     "filled": 667,
      "not_applicable": 19
     },
     "mid": {
-     "filled": 665,
+     "filled": 667,
      "not_applicable": 19
     },
     "low": {
-     "filled": 665,
+     "filled": 667,
      "not_applicable": 19
     }
    },
    "planTierCreditFilled": {
-    "high": 665,
-    "mid": 665,
-    "low": 665
+    "high": 667,
+    "mid": 667,
+    "low": 667
    },
-   "generationTiersFilled": 76,
-   "lineActionKnown": 679,
-   "portSplitKnown": 603,
+   "generationTiersFilled": 78,
+   "lineActionKnown": 681,
+   "portSplitKnown": 604,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 1,
@@ -78,34 +78,34 @@
    "matchedPlansEmpty": 6
   },
   "coverageEntities": {
-   "records": 116,
+   "records": 118,
    "planTierDenominator": {
-    "high": 98,
-    "mid": 98,
-    "low": 98
+    "high": 100,
+    "mid": 100,
+    "low": 100
    },
    "planTierStatus": {
     "high": {
-     "filled": 98,
+     "filled": 100,
      "not_applicable": 18
     },
     "mid": {
-     "filled": 98,
+     "filled": 100,
      "not_applicable": 18
     },
     "low": {
-     "filled": 98,
+     "filled": 100,
      "not_applicable": 18
     }
    },
    "planTierCreditFilled": {
-    "high": 97,
-    "mid": 97,
-    "low": 97
+    "high": 99,
+    "mid": 99,
+    "low": 99
    },
-   "generationTiersFilled": 46,
-   "lineActionKnown": 111,
-   "portSplitKnown": 70,
+   "generationTiersFilled": 48,
+   "lineActionKnown": 113,
+   "portSplitKnown": 71,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 1,
@@ -242,5 +242,5 @@
   },
   "reports": []
  },
- "historyEntities": 222
+ "historyEntities": 224
 }
