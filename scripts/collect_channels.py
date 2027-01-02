@@ -71,6 +71,20 @@ CHARTER_SEARCH = {
     "Galaxy Z Fold8": (1899.99, 1260.0, 17.77, "galaxy-z-fold8-samsung"),
     "Galaxy Z Flip8": (1199.99, 760.0, 12.22, "galaxy-z-flip8-samsung"),
 }
+# The comparison site counts the trade-in alone; Spectrum's pages add device and
+# plan discounts that only Unlimited Plus Premium gets. The total replaces the
+# High amount while the site's trade-in amount is still the one it was read with.
+CHARTER_TOTAL = {
+    # model: (trade-in amount on the comparison site, total off, page slug)
+    "Galaxy S26 Ultra": (740.0, 1400.0, "galaxy-s26-ultra-samsung"),
+    "Galaxy S26+": (600.0, 1260.0, "galaxy-s26-plus-samsung"),
+    "Galaxy S26": (600.0, 1260.0, "galaxy-s26-samsung"),
+    "Galaxy S26 FE": (600.0, 760.0, "galaxy-s26-fe-samsung"),
+    "iPhone Duo": (640.0, 1000.0, "iphone-duo-apple"),
+    "iPhone 18 Pro Max": (640.0, 1000.0, "iphone-18-pro-max-apple"),
+    "iPhone 18 Pro": (640.0, 1000.0, "iphone-18-pro-apple"),
+    "iPhone 17": (640.0, 1000.0, "iphone-17-apple"),
+}
 CHARTER_MODELS = {
     "galaxy-z-fold8-ultra": "Galaxy Z Fold8 Ultra",
     "galaxy-z-fold8": "Galaxy Z Fold8", "galaxy-z-flip8": "Galaxy Z Flip8",
@@ -453,11 +467,34 @@ def parse_charter_alt(page_html, model, url, date, account="Charter"):
     return offers
 
 
+def _charter_search_expired(date):
+    return (datetime.strptime(date, "%Y-%m-%d") - datetime.strptime(
+        CHARTER_SEARCH_DATE, "%Y-%m-%d")).days > CHARTER_ALT_MAX_AGE_DAYS
+
+
+def charter_totals(offers, date):
+    """Put the High plan on Spectrum's own total, like the foldables."""
+    for o in offers:
+        trade, total, slug = CHARTER_TOTAL.get(o["model"], (None, None, None))
+        high = next((t for t in o.get("planTiers") or [] if t["label"] == "High"), None)
+        if (_charter_search_expired(date) or o["category"] != "T/I"
+                or not high or high["credit"] != trade):
+            continue
+        high["credit"] = o["credit"] = total
+        high["monthly"] = o["monthly"] = round(
+            max(o["retailPrice"] - total, 0) / o["termMonths"], 2)
+        o.update(
+            headline=f"기기·요금제 할인 포함 총 ${total:,.0f} 할인",
+            sourceType="search-result",
+            sourceUrl=f"https://www.spectrum.com/mobile/products/phones/detail?productName={slug}",
+            sourceNote=f"High: Spectrum 공식 상품 페이지의 검색 결과 ({CHARTER_SEARCH_DATE} 확인, 페이지에 날짜 없음)"
+                       f" · Mid·Low: bestphoneplans.net 반납 할인만 ({o['sourceCheckedDate']} 확인)")
+    return offers
+
+
 def charter_search_offers(have, date):
     """Spectrum foldables no other source gives, for the same 45 days."""
-    age = (datetime.strptime(date, "%Y-%m-%d")
-           - datetime.strptime(CHARTER_SEARCH_DATE, "%Y-%m-%d")).days
-    if age > CHARTER_ALT_MAX_AGE_DAYS:
+    if _charter_search_expired(date):
         return []
     plan = PLANS["Charter"][0]
     return [_offer(
@@ -663,7 +700,8 @@ def collect_channels(date, fetcher=fetch, sleep=time.sleep):
     if not sections["Charter"]["offers"]:
         found = alt_offers("Charter", CHARTER_MODELS)
         if found:  # alone they would hide that the daily source failed
-            found += charter_search_offers({o["model"] for o in found}, date)
+            found = charter_totals(found, date) + charter_search_offers(
+                {o["model"] for o in found}, date)
         sections["Charter"] = _section("Charter", found, date, CHARTER_ALT_URL)
     run("Dish", BOOST_URL, parse_boost)
     run("Cricket", CRICKET_URL, parse_cricket)

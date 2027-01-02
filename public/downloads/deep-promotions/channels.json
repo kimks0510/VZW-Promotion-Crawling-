@@ -38,21 +38,21 @@
      "brand": "Samsung",
      "model": "Galaxy S26 Ultra",
      "category": "T/I",
-     "credit": 740.0,
+     "credit": 1400.0,
      "upfrontPrice": null,
      "retailPrice": 1400.0,
-     "monthly": 18.33,
+     "monthly": 0.0,
      "termMonths": 36,
      "planCondition": "Trade-in required",
-     "headline": "$740 off with your phone trade-in",
-     "sourceType": "third-party",
+     "headline": "기기·요금제 할인 포함 총 $1,400 할인",
+     "sourceType": "search-result",
      "planTiers": [
       {
        "label": "High",
        "planName": "Unlimited Plus Premium",
        "planMonthly": 50,
-       "credit": 740.0,
-       "monthly": 18.33,
+       "credit": 1400.0,
+       "monthly": 0.0,
        "data": "Unlimited",
        "hotspot": "50GB"
       },
@@ -75,9 +75,9 @@
        "hotspot": "5GB"
       }
      ],
-     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/galaxy-s26-ultra",
+     "sourceUrl": "https://www.spectrum.com/mobile/products/phones/detail?productName=galaxy-s26-ultra-samsung",
      "sourceCheckedDate": "2026-12-31",
-     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-31 확인) · 공식 사이트는 자동 수집 거부",
+     "sourceNote": "High: Spectrum 공식 상품 페이지의 검색 결과 (2027-01-02 확인, 페이지에 날짜 없음) · Mid·Low: bestphoneplans.net 반납 할인만 (2026-12-31 확인)",
      "evidenceText": "Spectrum Mobile Unlimited $1,760 $48/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 31 $740 off with your phone trade-in",
      "firstSeenDate": "2026-12-31"
     },
@@ -89,21 +89,21 @@
      "brand": "Samsung",
      "model": "Galaxy S26+",
      "category": "T/I",
-     "credit": 600.0,
+     "credit": 1260.0,
      "upfrontPrice": null,
      "retailPrice": 1200.0,
-     "monthly": 16.67,
+     "monthly": 0.0,
      "termMonths": 36,
      "planCondition": "Trade-in required",
-     "headline": "$600 off with your phone trade-in",
-     "sourceType": "third-party",
+     "headline": "기기·요금제 할인 포함 총 $1,260 할인",
+     "sourceType": "search-result",
      "planTiers": [
       {
        "label": "High",
        "planName": "Unlimited Plus Premium",
        "planMonthly": 50,
-       "credit": 600.0,
-       "monthly": 16.67,
+       "credit": 1260.0,
+       "monthly": 0.0,
        "data": "Unlimited",
        "hotspot": "50GB"
       },
@@ -126,9 +126,9 @@
        "hotspot": "5GB"
       }
      ],
-     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/galaxy-s26-plus",
+     "sourceUrl": "https://www.spectrum.com/mobile/products/phones/detail?productName=galaxy-s26-plus-samsung",
      "sourceCheckedDate": "2026-12-31",
-     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-31 확인) · 공식 사이트는 자동 수집 거부",
+     "sourceNote": "High: Spectrum 공식 상품 페이지의 검색 결과 (2027-01-02 확인, 페이지에 날짜 없음) · Mid·Low: bestphoneplans.net 반납 할인만 (2026-12-31 확인)",
      "evidenceText": "Spectrum Mobile Unlimited $1,700 $47/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 31 $600 off with your phone trade-in",
      "firstSeenDate": "2026-12-31"
     },
@@ -140,21 +140,21 @@
      "brand": "Samsung",
      "model": "Galaxy S26",
      "category": "T/I",
-     "credit": 600.0,
+     "credit": 1260.0,
      "upfrontPrice": null,
      "retailPrice": 1000.0,
-     "monthly": 11.11,
+     "monthly": 0.0,
      "termMonths": 36,
      "planCondition": "Trade-in required",
-     "headline": "$600 off with your phone trade-in",
-     "sourceType": "third-party",
+     "headline": "기기·요금제 할인 포함 총 $1,260 할인",
+     "sourceType": "search-result",
      "planTiers": [
       {
        "label": "High",
        "planName": "Unlimited Plus Premium",
        "planMonthly": 50,
-       "credit": 600.0,
-       "monthly": 11.11,
+       "credit": 1260.0,
+       "monthly": 0.0,
        "data": "Unlimited",
        "hotspot": "50GB"
       },
@@ -177,9 +177,9 @@
        "hotspot": "5GB"
       }
      ],
-     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/galaxy-s26",
+     "sourceUrl": "https://www.spectrum.com/mobile/products/phones/detail?productName=galaxy-s26-samsung",
      "sourceCheckedDate": "2026-12-31",
-     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-31 확인) · 공식 사이트는 자동 수집 거부",
+     "sourceNote": "High: Spectrum 공식 상품 페이지의 검색 결과 (2027-01-02 확인, 페이지에 날짜 없음) · Mid·Low: bestphoneplans.net 반납 할인만 (2026-12-31 확인)",
      "evidenceText": "Spectrum Mobile Unlimited $1,500 $41/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 31 $600 off with your phone trade-in",
      "firstSeenDate": "2026-12-31"
     },
@@ -191,21 +191,21 @@
      "brand": "Samsung",
      "model": "Galaxy S26 FE",
      "category": "T/I",
-     "credit": 600.0,
+     "credit": 760.0,
      "upfrontPrice": null,
      "retailPrice": 700.0,
-     "monthly": 2.78,
+     "monthly": 0.0,
      "termMonths": 36,
      "planCondition": "Trade-in required",
-     "headline": "$600 off with your phone trade-in",
-     "sourceType": "third-party",
+     "headline": "기기·요금제 할인 포함 총 $760 할인",
+     "sourceType": "search-result",
      "planTiers": [
       {
        "label": "High",
        "planName": "Unlimited Plus Premium",
        "planMonthly": 50,
-       "credit": 600.0,
-       "monthly": 2.78,
+       "credit": 760.0,
+       "monthly": 0.0,
        "data": "Unlimited",
        "hotspot": "50GB"
       },
@@ -228,9 +228,9 @@
        "hotspot": "5GB"
       }
      ],
-     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/galaxy-s26-fe",
+     "sourceUrl": "https://www.spectrum.com/mobile/products/phones/detail?productName=galaxy-s26-fe-samsung",
      "sourceCheckedDate": "2026-12-31",
-     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-31 확인) · 공식 사이트는 자동 수집 거부",
+     "sourceNote": "High: Spectrum 공식 상품 페이지의 검색 결과 (2027-01-02 확인, 페이지에 날짜 없음) · Mid·Low: bestphoneplans.net 반납 할인만 (2026-12-31 확인)",
      "evidenceText": "Spectrum Mobile Unlimited $1,200 $33/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 31 $600 off with your phone trade-in",
      "firstSeenDate": "2026-12-31"
     },
@@ -242,21 +242,21 @@
      "brand": "Apple",
      "model": "iPhone Duo",
      "category": "T/I",
-     "credit": 640.0,
+     "credit": 1000.0,
      "upfrontPrice": null,
      "retailPrice": 1999.0,
-     "monthly": 37.75,
+     "monthly": 27.75,
      "termMonths": 36,
      "planCondition": "Trade-in required",
-     "headline": "$640 off with your phone trade-in",
-     "sourceType": "third-party",
+     "headline": "기기·요금제 할인 포함 총 $1,000 할인",
+     "sourceType": "search-result",
      "planTiers": [
       {
        "label": "High",
        "planName": "Unlimited Plus Premium",
        "planMonthly": 50,
-       "credit": 640.0,
-       "monthly": 37.75,
+       "credit": 1000.0,
+       "monthly": 27.75,
        "data": "Unlimited",
        "hotspot": "50GB"
       },
@@ -279,9 +279,9 @@
        "hotspot": "5GB"
       }
      ],
-     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/iphone-duo",
+     "sourceUrl": "https://www.spectrum.com/mobile/products/phones/detail?productName=iphone-duo-apple",
      "sourceCheckedDate": "2026-12-31",
-     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-31 확인) · 공식 사이트는 자동 수집 거부",
+     "sourceNote": "High: Spectrum 공식 상품 페이지의 검색 결과 (2027-01-02 확인, 페이지에 날짜 없음) · Mid·Low: bestphoneplans.net 반납 할인만 (2026-12-31 확인)",
      "evidenceText": "Spectrum Mobile Unlimited $2,460 $68/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 31 $640 off with your phone trade-in",
      "firstSeenDate": "2026-12-31"
     },
@@ -293,21 +293,21 @@
      "brand": "Apple",
      "model": "iPhone 18 Pro Max",
      "category": "T/I",
-     "credit": 640.0,
+     "credit": 1000.0,
      "upfrontPrice": null,
      "retailPrice": 1299.0,
-     "monthly": 18.31,
+     "monthly": 8.31,
      "termMonths": 36,
      "planCondition": "Trade-in required",
-     "headline": "$640 off with your phone trade-in",
-     "sourceType": "third-party",
+     "headline": "기기·요금제 할인 포함 총 $1,000 할인",
+     "sourceType": "search-result",
      "planTiers": [
       {
        "label": "High",
        "planName": "Unlimited Plus Premium",
        "planMonthly": 50,
-       "credit": 640.0,
-       "monthly": 18.31,
+       "credit": 1000.0,
+       "monthly": 8.31,
        "data": "Unlimited",
        "hotspot": "50GB"
       },
@@ -330,9 +330,9 @@
        "hotspot": "5GB"
       }
      ],
-     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/iphone-18-pro-max",
+     "sourceUrl": "https://www.spectrum.com/mobile/products/phones/detail?productName=iphone-18-pro-max-apple",
      "sourceCheckedDate": "2026-12-31",
-     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-31 확인) · 공식 사이트는 자동 수집 거부",
+     "sourceNote": "High: Spectrum 공식 상품 페이지의 검색 결과 (2027-01-02 확인, 페이지에 날짜 없음) · Mid·Low: bestphoneplans.net 반납 할인만 (2026-12-31 확인)",
      "evidenceText": "Spectrum Mobile Unlimited $1,760 $48/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 31 $640 off with your phone trade-in",
      "firstSeenDate": "2026-12-31"
     },
@@ -344,21 +344,21 @@
      "brand": "Apple",
      "model": "iPhone 18 Pro",
      "category": "T/I",
-     "credit": 640.0,
+     "credit": 1000.0,
      "upfrontPrice": null,
      "retailPrice": 1199.0,
-     "monthly": 15.53,
+     "monthly": 5.53,
      "termMonths": 36,
      "planCondition": "Trade-in required",
-     "headline": "$640 off with your phone trade-in",
-     "sourceType": "third-party",
+     "headline": "기기·요금제 할인 포함 총 $1,000 할인",
+     "sourceType": "search-result",
      "planTiers": [
       {
        "label": "High",
        "planName": "Unlimited Plus Premium",
        "planMonthly": 50,
-       "credit": 640.0,
-       "monthly": 15.53,
+       "credit": 1000.0,
+       "monthly": 5.53,
        "data": "Unlimited",
        "hotspot": "50GB"
       },
@@ -381,9 +381,9 @@
        "hotspot": "5GB"
       }
      ],
-     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/iphone-18-pro",
+     "sourceUrl": "https://www.spectrum.com/mobile/products/phones/detail?productName=iphone-18-pro-apple",
      "sourceCheckedDate": "2026-12-31",
-     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-31 확인) · 공식 사이트는 자동 수집 거부",
+     "sourceNote": "High: Spectrum 공식 상품 페이지의 검색 결과 (2027-01-02 확인, 페이지에 날짜 없음) · Mid·Low: bestphoneplans.net 반납 할인만 (2026-12-31 확인)",
      "evidenceText": "Spectrum Mobile Unlimited $1,660 $46/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 31 $640 off with your phone trade-in",
      "firstSeenDate": "2026-12-31"
     },
@@ -395,21 +395,21 @@
      "brand": "Apple",
      "model": "iPhone 17",
      "category": "T/I",
-     "credit": 640.0,
+     "credit": 1000.0,
      "upfrontPrice": null,
      "retailPrice": 929.0,
-     "monthly": 8.03,
+     "monthly": 0.0,
      "termMonths": 36,
      "planCondition": "Trade-in required",
-     "headline": "$640 off with your phone trade-in",
-     "sourceType": "third-party",
+     "headline": "기기·요금제 할인 포함 총 $1,000 할인",
+     "sourceType": "search-result",
      "planTiers": [
       {
        "label": "High",
        "planName": "Unlimited Plus Premium",
        "planMonthly": 50,
-       "credit": 640.0,
-       "monthly": 8.03,
+       "credit": 1000.0,
+       "monthly": 0.0,
        "data": "Unlimited",
        "hotspot": "50GB"
       },
@@ -432,9 +432,9 @@
        "hotspot": "5GB"
       }
      ],
-     "sourceUrl": "https://www.bestphoneplans.net/phone-deals/iphone-17",
+     "sourceUrl": "https://www.spectrum.com/mobile/products/phones/detail?productName=iphone-17-apple",
      "sourceCheckedDate": "2026-12-31",
-     "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-31 확인) · 공식 사이트는 자동 수집 거부",
+     "sourceNote": "High: Spectrum 공식 상품 페이지의 검색 결과 (2027-01-02 확인, 페이지에 날짜 없음) · Mid·Low: bestphoneplans.net 반납 할인만 (2026-12-31 확인)",
      "evidenceText": "Spectrum Mobile Unlimited $1,390 $38/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 31 $640 off with your phone trade-in",
      "firstSeenDate": "2026-12-31"
     },

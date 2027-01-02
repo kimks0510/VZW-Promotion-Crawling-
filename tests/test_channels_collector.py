@@ -265,6 +265,19 @@ class CharterSearchTest(unittest.TestCase):
             self.assertAlmostEqual((retail - credit) / 36, monthly, delta=0.02)
         self.assertEqual(cc.charter_search_offers(set(), "2027-03-01"), [])
 
+    def test_high_plan_total_follows_the_trade_in_amount(self):
+        def offer(credit):
+            return {"model": "Galaxy S26 Ultra", "category": "T/I", "credit": credit,
+                    "monthly": 9, "retailPrice": 1400.0, "termMonths": 36,
+                    "sourceCheckedDate": "2026-12-31", "planTiers": [
+                        {"label": n, "credit": credit, "monthly": 9} for n in ("High", "Mid")]}
+        for credit, day, high in ((740.0, "2027-01-03", (1400.0, 0.0)),
+                                  (700.0, "2027-01-03", (700.0, 9)),
+                                  (740.0, "2027-03-01", (740.0, 9))):
+            o, = ch.charter_totals([offer(credit)], day)
+            self.assertEqual((o["credit"], o["monthly"]), high)
+            self.assertEqual([t["credit"] for t in o["planTiers"]], [high[0], credit])
+
 
 if __name__ == "__main__":
     unittest.main()
