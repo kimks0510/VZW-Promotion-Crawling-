@@ -11097,6 +11097,674 @@
     "source": "observed_daily_runs"
    },
    "matchedPlans": []
+  },
+  {
+   "id": "apple-store-at-t-iphone-18-pro-eip-upg",
+   "carrier": "AT&T",
+   "brand": "Apple",
+   "queryModels": [
+    "iPhone 18 Pro"
+   ],
+   "headlineModel": "iPhone 18 Pro",
+   "benefitModel": "iPhone 18 Pro",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": "Apple 스토어 구매",
+   "lineActions": [
+    "UPG"
+   ],
+   "lineActionRaw": null,
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 1019.36,
+     "monthly": 4.99
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": 1019.36,
+     "monthly": 4.99
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": 1019.36,
+     "monthly": 4.99
+    }
+   ],
+   "headlineCredit": 1019.36,
+   "headlineMonthly": 4.99,
+   "retail": 1199.0,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Apple 스토어 구매 기준"
+   ],
+   "source": {
+    "type": "public_terms",
+    "url": "https://www.apple.com/shop/buy-iphone/carrier-offers",
+    "label": "Apple 스토어 통신사 할인 약관"
+   },
+   "observedDate": "2027-01-01",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [],
+   "legacy": {
+    "offerId": "apple-store-at-t-iphone-18-pro-eip-upg",
+    "promotionId": "apple-store-at-t-iphone-18-pro-eip-upg",
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    }
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2027-01-01"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "AT&T Premium 2.0",
+     "tier": "High",
+     "status": "current",
+     "requirement": null,
+     "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": null,
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": null,
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "AT&T Premium 2.0",
+     "planMonthly": 90,
+     "deviceMonthly": 4.99,
+     "creditTotal": 1019.36,
+     "monthlyCredit": 28.32,
+     "termMonths": 36,
+     "totalMonthly": 94.99,
+     "totalCostTerm": 3419.64,
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 0.0,
+      "netDeltaTerm": 1440.0
+     }
+    },
+    {
+     "label": "Mid",
+     "planName": "AT&T Extra 2.0",
+     "planMonthly": 70,
+     "deviceMonthly": 4.99,
+     "creditTotal": 1019.36,
+     "monthlyCredit": 28.32,
+     "termMonths": 36,
+     "totalMonthly": 74.99,
+     "totalCostTerm": 2699.64,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 0.0,
+      "netDeltaTerm": 720.0
+     }
+    },
+    {
+     "label": "Low",
+     "planName": "AT&T Value 2.0",
+     "planMonthly": 50,
+     "deviceMonthly": 4.99,
+     "creditTotal": 1019.36,
+     "monthlyCredit": 28.32,
+     "termMonths": 36,
+     "totalMonthly": 54.99,
+     "totalCostTerm": 1979.64,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "apple-store-at-t-iphone-18-pro-eip-new",
+   "carrier": "AT&T",
+   "brand": "Apple",
+   "queryModels": [
+    "iPhone 18 Pro"
+   ],
+   "headlineModel": "iPhone 18 Pro",
+   "benefitModel": "iPhone 18 Pro",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": "Apple 스토어 구매",
+   "lineActions": [
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": null,
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 1199.0,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": 1199.0,
+     "monthly": 0.0
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": 1199.0,
+     "monthly": 0.0
+    }
+   ],
+   "headlineCredit": 1199.0,
+   "headlineMonthly": 0.0,
+   "retail": 1199.0,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Apple 스토어 구매 기준"
+   ],
+   "source": {
+    "type": "public_terms",
+    "url": "https://www.apple.com/shop/buy-iphone/carrier-offers",
+    "label": "Apple 스토어 통신사 할인 약관"
+   },
+   "observedDate": "2027-01-01",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [],
+   "legacy": {
+    "offerId": "apple-store-at-t-iphone-18-pro-eip-new",
+    "promotionId": "apple-store-at-t-iphone-18-pro-eip-new",
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    }
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2027-01-01"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "AT&T Premium 2.0",
+     "tier": "High",
+     "status": "current",
+     "requirement": null,
+     "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": null,
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": null,
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "AT&T Premium 2.0",
+     "planMonthly": 90,
+     "deviceMonthly": 0.0,
+     "creditTotal": 1199.0,
+     "monthlyCredit": 33.31,
+     "termMonths": 36,
+     "totalMonthly": 90.0,
+     "totalCostTerm": 3240.0,
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 0.0,
+      "netDeltaTerm": 1440.0
+     }
+    },
+    {
+     "label": "Mid",
+     "planName": "AT&T Extra 2.0",
+     "planMonthly": 70,
+     "deviceMonthly": 0.0,
+     "creditTotal": 1199.0,
+     "monthlyCredit": 33.31,
+     "termMonths": 36,
+     "totalMonthly": 70.0,
+     "totalCostTerm": 2520.0,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 0.0,
+      "netDeltaTerm": 720.0
+     }
+    },
+    {
+     "label": "Low",
+     "planName": "AT&T Value 2.0",
+     "planMonthly": 50,
+     "deviceMonthly": 0.0,
+     "creditTotal": 1199.0,
+     "monthlyCredit": 33.31,
+     "termMonths": 36,
+     "totalMonthly": 50.0,
+     "totalCostTerm": 1800.0,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "apple-store-at-t-iphone-air-eip-upg",
+   "carrier": "AT&T",
+   "brand": "Apple",
+   "queryModels": [
+    "iPhone Air"
+   ],
+   "headlineModel": "iPhone Air",
+   "benefitModel": "iPhone Air",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": "Apple 스토어 구매",
+   "lineActions": [
+    "UPG"
+   ],
+   "lineActionRaw": null,
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 919.36,
+     "monthly": 4.99
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": 919.36,
+     "monthly": 4.99
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": 919.36,
+     "monthly": 4.99
+    }
+   ],
+   "headlineCredit": 919.36,
+   "headlineMonthly": 4.99,
+   "retail": 1099.0,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Apple 스토어 구매 기준"
+   ],
+   "source": {
+    "type": "public_terms",
+    "url": "https://www.apple.com/shop/buy-iphone/carrier-offers",
+    "label": "Apple 스토어 통신사 할인 약관"
+   },
+   "observedDate": "2027-01-01",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [],
+   "legacy": {
+    "offerId": "apple-store-at-t-iphone-air-eip-upg",
+    "promotionId": "apple-store-at-t-iphone-air-eip-upg",
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    }
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2027-01-01"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "AT&T Premium 2.0",
+     "tier": "High",
+     "status": "current",
+     "requirement": null,
+     "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": null,
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": null,
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "AT&T Premium 2.0",
+     "planMonthly": 90,
+     "deviceMonthly": 4.99,
+     "creditTotal": 919.36,
+     "monthlyCredit": 25.54,
+     "termMonths": 36,
+     "totalMonthly": 94.99,
+     "totalCostTerm": 3419.64,
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 0.0,
+      "netDeltaTerm": 1440.0
+     }
+    },
+    {
+     "label": "Mid",
+     "planName": "AT&T Extra 2.0",
+     "planMonthly": 70,
+     "deviceMonthly": 4.99,
+     "creditTotal": 919.36,
+     "monthlyCredit": 25.54,
+     "termMonths": 36,
+     "totalMonthly": 74.99,
+     "totalCostTerm": 2699.64,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 0.0,
+      "netDeltaTerm": 720.0
+     }
+    },
+    {
+     "label": "Low",
+     "planName": "AT&T Value 2.0",
+     "planMonthly": 50,
+     "deviceMonthly": 4.99,
+     "creditTotal": 919.36,
+     "monthlyCredit": 25.54,
+     "termMonths": 36,
+     "totalMonthly": 54.99,
+     "totalCostTerm": 1979.64,
+     "vsLow": null
+    }
+   ]
+  },
+  {
+   "id": "apple-store-at-t-iphone-17e-eip-upg",
+   "carrier": "AT&T",
+   "brand": "Apple",
+   "queryModels": [
+    "iPhone 17e"
+   ],
+   "headlineModel": "iPhone 17e",
+   "benefitModel": "iPhone 17e",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": "Apple 스토어 구매",
+   "lineActions": [
+    "UPG"
+   ],
+   "lineActionRaw": null,
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "AT&T Premium 2.0"
+     ],
+     "credit": 519.36,
+     "monthly": 4.99
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "AT&T Extra 2.0"
+     ],
+     "credit": 519.36,
+     "monthly": 4.99
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "AT&T Value 2.0"
+     ],
+     "credit": 519.36,
+     "monthly": 4.99
+    }
+   ],
+   "headlineCredit": 519.36,
+   "headlineMonthly": 4.99,
+   "retail": 699.0,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": null,
+   "eligibilityNotes": [
+    "Apple 스토어 구매 기준"
+   ],
+   "source": {
+    "type": "public_terms",
+    "url": "https://www.apple.com/shop/buy-iphone/carrier-offers",
+    "label": "Apple 스토어 통신사 할인 약관"
+   },
+   "observedDate": "2027-01-01",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [],
+   "legacy": {
+    "offerId": "apple-store-at-t-iphone-17e-eip-upg",
+    "promotionId": "apple-store-at-t-iphone-17e-eip-upg",
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    }
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2026-12-31",
+    "lastSeenDate": "2027-01-01",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2026-12-31",
+      "lastSeenDate": "2027-01-01"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "AT&T Premium 2.0",
+     "tier": "High",
+     "status": "current",
+     "requirement": null,
+     "planIds": []
+    },
+    {
+     "name": "AT&T Extra 2.0",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": null,
+     "planIds": []
+    },
+    {
+     "name": "AT&T Value 2.0",
+     "tier": "Low",
+     "status": "current",
+     "requirement": null,
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "AT&T Premium 2.0",
+     "planMonthly": 90,
+     "deviceMonthly": 4.99,
+     "creditTotal": 519.36,
+     "monthlyCredit": 14.43,
+     "termMonths": 36,
+     "totalMonthly": 94.99,
+     "totalCostTerm": 3419.64,
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 0.0,
+      "netDeltaTerm": 1440.0
+     }
+    },
+    {
+     "label": "Mid",
+     "planName": "AT&T Extra 2.0",
+     "planMonthly": 70,
+     "deviceMonthly": 4.99,
+     "creditTotal": 519.36,
+     "monthlyCredit": 14.43,
+     "termMonths": 36,
+     "totalMonthly": 74.99,
+     "totalCostTerm": 2699.64,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 0.0,
+      "netDeltaTerm": 720.0
+     }
+    },
+    {
+     "label": "Low",
+     "planName": "AT&T Value 2.0",
+     "planMonthly": 50,
+     "deviceMonthly": 4.99,
+     "creditTotal": 519.36,
+     "monthlyCredit": 14.43,
+     "termMonths": 36,
+     "totalMonthly": 54.99,
+     "totalCostTerm": 1979.64,
+     "vsLow": null
+    }
+   ]
   }
  ]
 }

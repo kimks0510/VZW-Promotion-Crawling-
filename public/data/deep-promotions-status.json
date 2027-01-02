@@ -192,48 +192,48 @@
   "missingToday": [
    "Galaxy S25 Edge"
   ],
-  "records": 38,
+  "records": 42,
   "byCategory": {
    "T/I": 13,
-   "EIP": 21,
+   "EIP": 25,
    "ETC": 4
   },
   "byBrand": {
-   "Apple": 9,
+   "Apple": 13,
    "Samsung": 15,
    "Google": 7,
    "Motorola": 3,
    "AT&T": 4
   },
   "coverage": {
-   "records": 38,
+   "records": 42,
    "planTierDenominator": {
-    "high": 34,
-    "mid": 34,
-    "low": 34
+    "high": 38,
+    "mid": 38,
+    "low": 38
    },
    "planTierStatus": {
     "high": {
-     "filled": 34,
+     "filled": 38,
      "not_applicable": 4
     },
     "mid": {
-     "filled": 34,
+     "filled": 38,
      "not_applicable": 4
     },
     "low": {
-     "filled": 34,
+     "filled": 38,
      "not_applicable": 4
     }
    },
    "planTierCreditFilled": {
-    "high": 34,
-    "mid": 34,
-    "low": 34
+    "high": 38,
+    "mid": 38,
+    "low": 38
    },
    "generationTiersFilled": 13,
-   "lineActionKnown": 35,
-   "portSplitKnown": 35,
+   "lineActionKnown": 39,
+   "portSplitKnown": 36,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 0,
