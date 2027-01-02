@@ -1182,8 +1182,8 @@ def empty_history() -> dict:
     return {"meta": {"description": "Observed promotion periods from daily "
                      "collection runs. firstSeenDate is the first day we "
                      "observed the promotion (seeded entries may have "
-                     "started earlier); ended_observed means absent from a "
-                     "later successful collection.",
+                     "started earlier); ended_observed means absent from two "
+                     "successful collection days.",
                      "seeding": "Aggregate history files carry no per-promotion "
                      "keys, so tracking starts at the first deep run; entries "
                      "present then are seeded=true."},
@@ -1246,7 +1246,7 @@ def _inherit_id_swaps(entities: dict, carrier: str, seen: dict,
     for key, entry in entities.items():
         if entry.get("carrier") != carrier or key in seen:
             continue
-        if entry.get("status") not in ("ongoing", "ended_observed"):
+        if entry.get("status") not in ("ongoing", "missing", "ended_observed"):
             continue
         gap = _days_between(entry.get("lastSeenDate", ""), run_date)
         if gap is None or not 0 < gap <= _ID_SWAP_MAX_GAP_DAYS:
@@ -1264,6 +1264,7 @@ def _inherit_id_swaps(entities: dict, carrier: str, seen: dict,
             old_key.split(":", 1)[-1])
         entry["promotionId"] = (seen[new_key].get("legacy") or {}).get(
             "promotionId")
+        entry["status"] = "ongoing"
         entities[new_key] = entry
 
 
@@ -1324,14 +1325,15 @@ def _repair_reset_periods(entities: dict, carrier: str) -> None:
                 continue
             gap = _days_between(old_entry.get("lastSeenDate", ""),
                                 new_entry.get("firstSeenDate", ""))
-            if gap is None or not 0 < gap <= _ID_SWAP_MAX_GAP_DAYS:
+            # Two runs a day can read the old and the new id on the same day.
+            if gap is None or not (0 if use_signature else 1) <= gap <= _ID_SWAP_MAX_GAP_DAYS:
                 continue
             periods = list(old_entry.get("periods") or [])
             for period in new_entry.get("periods") or []:
                 if periods and _days_between(
                         periods[-1]["lastSeenDate"],
                         period["firstSeenDate"]) is not None and \
-                        0 < _days_between(periods[-1]["lastSeenDate"],
+                        0 <= _days_between(periods[-1]["lastSeenDate"],
                                           period["firstSeenDate"]) \
                         <= _ID_SWAP_MAX_GAP_DAYS:
                     periods[-1]["lastSeenDate"] = period["lastSeenDate"]
@@ -1371,7 +1373,10 @@ def update_observed_history(history: dict, carrier: str, records: list[dict],
     for key, rec in seen.items():
         entry = entities.get(key)
         if rec.get("missingSince"):
-            continue  # not on the page today: neither extended nor ended
+            # Not on the page today: neither extended nor ended yet.
+            if entry and entry.get("status") == "ongoing":
+                entry["missingSince"] = rec["missingSince"]
+            continue
         if entry is None:
             entities[key] = {
                 "carrier": carrier,
@@ -1388,12 +1393,21 @@ def update_observed_history(history: dict, carrier: str, records: list[dict],
             continue
         if stale_source:
             continue  # preserved snapshot is not a fresh observation
+        was = (entry.get("signature") or {}).get("headlineCredits")
+        now = signatures[key]["headlineCredits"]
+        # Offers across many phones carry one credit per phone: no single change.
+        if was and was != now and len(was) == len(now) == 1 and None not in was + now:
+            entry.setdefault("changes", []).append(
+                {"date": run_date, "from": was, "to": now})
         entry["signature"] = signatures[key]
         entry["category"] = rec.get("category")
         entry["benefitModel"] = rec.get("benefitModel")
         entry["headlineModel"] = rec.get("headlineModel")
-        if entry.get("status") == "ended_observed":
+        entry.pop("missingSince", None)
+        if entry.get("status") in ENDED:
             # Reappearance starts a new observed period; history is kept.
+            for stale in ("replacedBy", "sameKindLive"):
+                entry.pop(stale, None)
             entry.setdefault("periods", []).append(
                 {"firstSeenDate": run_date, "lastSeenDate": run_date})
             entry["firstSeenDate"] = run_date
@@ -1404,11 +1418,53 @@ def update_observed_history(history: dict, carrier: str, records: list[dict],
     if collection_ok and not stale_source:
         for key, entry in entities.items():
             if (entry.get("carrier") == carrier and key not in seen
-                    and entry.get("status") != "ended_observed"
+                    and entry.get("status") not in ENDED
                     and entry.get("lastSeenDate", "") < run_date):
-                entry["status"] = "ended_observed"
+                # One empty day is often our reading, not the carrier's page.
+                since = entry.setdefault("missingSince", run_date)
+                entry["status"] = "ended_observed" if since < run_date else "missing"
         _repair_reset_periods(entities, carrier)
+    _settle_ended(entities, carrier)
     return history
+
+
+# ended_observed: gone on two collection days. replaced: the same phone's offer
+# of the same kind came back within days on other terms. unconfirmed: read on a
+# single day only, so neither its run nor its end is known.
+ENDED = ("ended_observed", "replaced", "unconfirmed")
+
+
+def _settle_ended(entities: dict, carrier: str) -> None:
+    def phone(entry):
+        return (re.sub(r"^(Apple|Google|Samsung) ", "", str(entry.get("headlineModel"))).lower(),
+                entry.get("category"))
+
+    def lines(entry):
+        return set((entry.get("signature") or {}).get("lineActions") or [])
+
+    own = [(k, e) for k, e in entities.items() if e.get("carrier") == carrier]
+    for key, entry in own:
+        if entry.get("status") not in ENDED:
+            continue
+        rivals = [(k, e) for k, e in own if k != key and phone(e) == phone(entry)
+                  and e.get("status") != "unconfirmed"
+                  and (not lines(e) or not lines(entry) or lines(e) & lines(entry))]
+        entry["sameKindLive"] = any(e.get("status") == "ongoing" for _, e in rivals)
+        if all(p["firstSeenDate"] == p["lastSeenDate"] for p in entry.get("periods") or []):
+            entry["status"] = "unconfirmed"
+            continue
+        if entry["status"] == "replaced":
+            continue
+        # Offers read from Apple's own page began when we began reading it.
+        after = [(k, e) for k, e in rivals if ":apple-store-" not in k and 0 <= _days_between(
+            entry["lastSeenDate"], e["firstSeenDate"]) <= _ID_SWAP_MAX_GAP_DAYS]
+        entry["status"] = "ended_observed"
+        if len(after) == 1:
+            new_key, new = after[0]
+            entry["status"] = "replaced"
+            entry["replacedBy"] = {
+                "key": new_key, "date": new["firstSeenDate"],
+                "credits": (new.get("signature") or {}).get("headlineCredits")}
 
 
 def attach_observed_period(records: list[dict], history: dict) -> list[dict]:

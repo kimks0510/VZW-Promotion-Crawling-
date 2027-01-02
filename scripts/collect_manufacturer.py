@@ -6,7 +6,7 @@ prices, Trade In per-model value table (kept as a dated history so TIV
 becomes a time series), financing note, and carrier-offers footnote
 excerpts for cross-checking carrier collection. Three GETs per day.
 
-Samsung (samsung.com/us) returned 403 from the Muse VM egress in the
+Samsung (samsung.com/us) returned 403 from a cloud machine egress in the
 2026-12-30 prototype, but the PR #24 status-only probe confirmed the
 GitHub runner egress gets 200 on buy and trade-in routes, so Samsung
 is now collected the same way: per-model buy pages (JSON-LD offers,

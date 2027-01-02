@@ -41,13 +41,13 @@ Live verification from Korea
 4. Match collection-status.json by URL, fetched_at, HTTP status and SHA-256.
 
 한국에서 실시간 검증
-1. 회사가 승인한 미국 VPN 또는 미국 VDI/원격 브라우저에서 source_url을 엽니다.
+1. 사용이 허용된 미국 VPN 또는 미국 VDI/원격 브라우저에서 source_url을 엽니다.
 2. ZIP 10001 및 신규/기존 고객, 신규회선/업그레이드 상태를 동일하게 유지합니다.
 3. 표시된 headline과 terms를 snapshot.json 및 CSV와 비교합니다.
 4. collection-status.json의 URL, 수집시각, HTTP 상태, SHA-256을 확인합니다.
 
 This package contains normalized public-page evidence, not a bypass or a full copy of Verizon HTML.
-Unknown free proxy extensions are not recommended for a corporate device.
+Unknown free proxy extensions are not recommended here.
 """
     guide_path = DOWNLOADS / "verification-guide.txt"
     guide_path.write_text(guide, encoding="utf-8")

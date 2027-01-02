@@ -422,24 +422,40 @@ class ObservedPeriodTests(unittest.TestCase):
                          ("2026-01-01", "2026-01-01", "ongoing"))
         self.assertTrue(e1["seeded"])  # present at tracking start
 
-        # Day 2: promo2 disappears from a successful collection -> ended.
-        update_observed_history(history, "Verizon", self.records("promo1"),
-                                "2026-01-02")
-        e2 = history["entities"]["Verizon:promo2"]
-        self.assertEqual((e2["status"], e2["lastSeenDate"]),
-                         ("ended_observed", "2026-01-01"))
-        self.assertEqual(history["entities"]["Verizon:promo1"]["lastSeenDate"],
-                         "2026-01-02")
-
-        # Day 4: promo2 reappears -> new period, old period retained.
         update_observed_history(history, "Verizon", self.records("promo1", "promo2"),
+                                "2026-01-02")
+        # One empty day proves nothing, however often that day is read.
+        for _ in range(2):
+            update_observed_history(history, "Verizon", self.records("promo1"),
+                                    "2026-01-03")
+            e2 = history["entities"]["Verizon:promo2"]
+            self.assertEqual((e2["status"], e2["lastSeenDate"]), ("missing", "2026-01-02"))
+        # The second empty day ends it.
+        update_observed_history(history, "Verizon", self.records("promo1"),
                                 "2026-01-04")
+        self.assertEqual((e2["status"], e2["lastSeenDate"]),
+                         ("ended_observed", "2026-01-02"))
+        self.assertEqual(history["entities"]["Verizon:promo1"]["lastSeenDate"],
+                         "2026-01-04")
+
+        # Day 6: promo2 reappears -> new period, old period retained.
+        update_observed_history(history, "Verizon", self.records("promo1", "promo2"),
+                                "2026-01-06")
         e2 = history["entities"]["Verizon:promo2"]
         self.assertEqual(e2["status"], "ongoing")
-        self.assertEqual(e2["firstSeenDate"], "2026-01-04")
+        self.assertEqual(e2["firstSeenDate"], "2026-01-06")
         self.assertEqual(len(e2["periods"]), 2)
         self.assertEqual(e2["periods"][0],
-                         {"firstSeenDate": "2026-01-01", "lastSeenDate": "2026-01-01"})
+                         {"firstSeenDate": "2026-01-01", "lastSeenDate": "2026-01-02"})
+
+    def test_offer_back_after_one_empty_day_keeps_its_period(self):
+        history = empty_history()
+        for day, ids in (("01", "ab"), ("02", "a"), ("03", "ab")):
+            update_observed_history(history, "Verizon", self.records(*ids), f"2026-01-{day}")
+        entry = history["entities"]["Verizon:b"]
+        self.assertEqual((entry["status"], len(entry["periods"]), entry["firstSeenDate"]),
+                         ("ongoing", 1, "2026-01-01"))
+        self.assertNotIn("missingSince", entry)
 
     def test_failed_or_stale_run_never_ends_anything(self):
         history = empty_history()
@@ -458,9 +474,10 @@ class ObservedPeriodTests(unittest.TestCase):
         history = empty_history()
         update_observed_history(history, "Verizon", self.records("a", "b"),
                                 "2026-01-01", stale_source=True)
-        update_observed_history(history, "Verizon", self.records("a"), "2026-01-20")
+        for day in ("2026-01-20", "2026-01-21"):
+            update_observed_history(history, "Verizon", self.records("a"), day)
         self.assertEqual(history["entities"]["Verizon:b"]["status"],
-                         "ended_observed")
+                         "unconfirmed")
         update_observed_history(history, "Verizon", self.records("a", "b"),
                                 "2026-01-25")
         self.assertEqual(history["entities"]["Verizon:b"]["firstSeenDate"],
@@ -489,15 +506,26 @@ class ObservedPeriodTests(unittest.TestCase):
         payload = {"productListById": {"p1": product(
             "p1", "Samsung Galaxy Example Ultra", "Samsung", 1000.0,
             [promo("promo9", "BIC", 200, 22.22, ["NSE"])])}}
-        update_observed_history(
-            history, "Verizon", verizon_records(payload, "2026-01-02")[0],
-            "2026-01-02")
-        self.assertEqual(
-            history["entities"]["Verizon:promo1"]["status"],
-            "ended_observed")
+        update_observed_history(history, "Verizon", self.records("promo1"),
+                                "2026-01-02")
+        for day in ("2026-01-03", "2026-01-04"):
+            update_observed_history(
+                history, "Verizon", verizon_records(payload, day)[0], day)
+        old = history["entities"]["Verizon:promo1"]
+        self.assertEqual((old["status"], old["replacedBy"]["credits"]), ("replaced", [200]))
         self.assertEqual(
             history["entities"]["Verizon:promo9"]["firstSeenDate"],
-            "2026-01-02")
+            "2026-01-03")
+
+    def test_new_credit_on_the_same_id_is_recorded(self):
+        history = empty_history()
+        for day, credit in (("2026-01-01", 100), ("2026-01-02", 200), ("2026-01-03", 200)):
+            payload = {"productListById": {"p1": product(
+                "p1", "Samsung Galaxy Example Ultra", "Samsung", 1000.0,
+                [promo("promo1", "BIC", credit, 22.22, ["NSE"])])}}
+            update_observed_history(history, "Verizon", verizon_records(payload, day)[0], day)
+        self.assertEqual(history["entities"]["Verizon:promo1"]["changes"],
+                         [{"date": "2026-01-02", "from": [100], "to": [200]}])
 
     def test_ambiguous_id_swap_never_guesses(self):
         # Two identical offers end and two identical new ids appear:

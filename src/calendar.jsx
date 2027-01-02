@@ -185,6 +185,9 @@ const categoryLabel = (c = "") => c === PLAIN || c === "참고" ? "RRP" : c;
 export function usOffers(deep, catalog, manufacturer, history) {
   const offers = [];
   const prevByPromo = {};
+  const changesByPromo = {};
+  for (const [key, e] of Object.entries(history?.entities || {}))
+    if (e.changes?.length) changesByPromo[key] = e.changes;
   for (const e of Object.values(history?.entities || {}))
     if (e.previousIds?.length) prevByPromo[`${e.carrier}:${e.promotionId}`] = e.previousIds;
   for (const carrier of US_CARRIERS) {
@@ -280,6 +283,7 @@ export function usOffers(deep, catalog, manufacturer, history) {
           status: r.observedPeriod?.status || "미확인",
           seeded: !!r.observedPeriod?.seeded,
           segments: (r.observedPeriod?.periods || []).map((p) => ({ first: parseDate(p.firstSeenDate), last: parseDate(p.lastSeenDate) })),
+          changes: changesByPromo[`${carrier}:${r.legacy?.promotionId || r.legacy?.offerId || r.id}`] || [],
           previousIds: prevByPromo[`${carrier}:${(r.id || '').split('-').pop()}`] || [],
           periodText: r.observedPeriod
             ? `${r.observedPeriod.firstSeenDate} ~ ${r.observedPeriod.status === "ongoing" ? "진행중" : r.observedPeriod.lastSeenDate}`
@@ -297,7 +301,10 @@ export function usOffers(deep, catalog, manufacturer, history) {
   // Ended / stale entities live only in history: their bars stop where
   // observation stopped (단절), so the calendar fills in day by day.
   for (const e of Object.values(history?.entities || {})) {
-    if (e.status === "ongoing") continue;
+    // unconfirmed = read on one day only: neither its run nor its end is known.
+    if (e.status === "ongoing" || e.status === "unconfirmed") continue;
+    const [endWord, endTitle] = { missing: ["재확인 중", "최근 수집에서 안 보임, 종료 여부 재확인 중"],
+      replaced: ["조건 변경", "조건이 바뀐 오퍼 (이전 조건)"] }[e.status] || ["종료", "종료된 오퍼"];
     const sig = e.signature || {};
     const isCommon = e.category === "ETC";
     const models = sig.models?.length && !isCommon ? sig.models : [e.benefitModel || e.headlineModel || "미확인"];
@@ -313,9 +320,10 @@ export function usOffers(deep, catalog, manufacturer, history) {
         first: parseDate(e.firstSeenDate), last: parseDate(e.lastSeenDate),
         segments: (e.periods || []).map((p) => ({ first: parseDate(p.firstSeenDate), last: parseDate(p.lastSeenDate) })),
         previousIds: e.previousIds || [],
-        status: e.status, seeded: !!e.seeded,
-        periodText: `${e.firstSeenDate} ~ ${e.lastSeenDate} 종료`,
-        title: "종료된 오퍼", termMonths: sig.termMonths?.[0] ?? null,
+        status: e.status, seeded: !!e.seeded, sameKindLive: !!e.sameKindLive,
+        newCredit: e.status === "replaced" ? e.replacedBy?.credits?.[0] ?? null : null,
+        periodText: `${e.firstSeenDate} ~ ${e.lastSeenDate} ${endWord}`,
+        title: endTitle, termMonths: sig.termMonths?.[0] ?? null,
         currency: "USD", record: null,
       });
     }
@@ -604,6 +612,9 @@ function amountText(o) {
   if (o.buyout != null) bits.push(`buyout ${money(o.buyout, 0, o.currency)}`);
   return bits.join(" · ") || "금액 미확인";
 }
+
+const FRESH_ACCOUNT = { "Verizon 카드": "Verizon", "Apple.com": "Apple닷컴", "Samsung.com": "Samsung닷컴",
+  "Google.com": "Google닷컴", "Motorola.com": "Motorola닷컴", "캐나다 bell": "Bell", "캐나다 telus": "Telus", "캐나다 rogers": "Rogers" };
 
 // Which figures were not read on the latest run, and when they were.
 function readNote(o) {
@@ -1293,16 +1304,28 @@ export function buildInsights(all, today) {
   const recent = (t) => t != null && t >= today - 6 * DAY && t <= today;
   const names = (list) => [...new Set(list.map((o) => name(o)))];
   const fresh = names(offers.filter((o) => !o.isPlain && !o.seeded && o.status === "ongoing" && recent(o.first)));
-  const ended = names(offers.filter((o) => !o.isPlain && o.status !== "ongoing" && recent(o.last)));
+  // "Ended" is a phone whose offers of that kind are all gone; one of several
+  // ending is listed apart, and new terms on the same offer are a change.
+  const gone = offers.filter((o) => !o.isPlain && o.status === "ended_observed" && recent(o.last));
+  const kinds = (list) => [...new Set(list.map((o) => `${name(o)} ${categoryLabel(o.category)}`))];
+  const ended = kinds(gone.filter((o) => !o.sameKindLive));
+  const partly = kinds(gone.filter((o) => o.sameKindLive));
+  const moved = [...new Set([
+    ...offers.filter((o) => o.status === "replaced" && recent(o.last) && o.credit != null && o.newCredit != null && o.newCredit !== o.credit)
+      .map((o) => `${name(o)} ${o.category} ${usd(o.credit, 0)} → ${usd(o.newCredit, 0)}`),
+    ...live.flatMap((o) => (o.changes || []).filter((c) => recent(parseDate(c.date)) && c.from.length === 1 && c.to.length === 1)
+      .map((c) => `${name(o)} ${o.category} ${usd(c.from[0], 0)} → ${usd(c.to[0], 0)}`))])];
   const some = (list) => list.slice(0, 3).join(", ") + (list.length > 3 ? ` 외 ${list.length - 3}` : "");
   const ends = live.map((o) => o.statedEndDate || o.record?.endDate).filter((d) => d && parseDate(d) >= today).sort()[0];
-  cards.push({ tag: "최근 7일", title: fresh.length || ended.length ? `새로 수집 ${fresh.length} · 종료 ${ended.length}` : "변동 없음",
-    lines: [fresh.length ? `새로 수집: ${some(fresh)}` : null, ended.length ? `종료: ${some(ended)}` : null,
+  cards.push({ tag: "최근 7일", title: fresh.length || ended.length || partly.length || moved.length
+    ? [`새로 수집 ${fresh.length}`, moved.length ? `변경 ${moved.length}` : null, `종료 ${ended.length}`].filter(Boolean).join(" · ") : "변동 없음",
+    lines: [fresh.length ? `새로 수집: ${some(fresh)}` : null, moved.length ? `크레딧 변경: ${some(moved)}` : null,
+      ended.length ? `종료: ${some(ended)}` : null, partly.length ? `일부 종료 (같은 유형 진행 중): ${some(partly)}` : null,
       ends ? `다음 종료 예정 ${ends}` : null].filter(Boolean) });
   return cards;
 }
 
-export function CalendarView({ deep, status, catalog, manufacturer, canada, channels, history, country, onCountryChange }) {
+export function CalendarView({ deep, freshness, status, catalog, manufacturer, canada, channels, history, country, onCountryChange }) {
   const [carriers, setCarriers] = useState(() => [country === "CA" ? "Bell" : "AT&T"]); // default: one account only (AT&T first), null = all
   const [brand, setBrand] = useState("삼성+애플"); // default: AT&T account, Samsung+Apple side by side by price
   const [category, setCategory] = useState("All");
@@ -1321,7 +1344,8 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(null);
   const [planPanel, setPlanPanel] = useState(null); // tier econ whose plan benefits show in the right panel
-  const [panelOpen, setPanelOpen] = useState(true); // left panel: open by default at narrow 188px, toggle to collapse
+  const [panelOpen, setPanelOpen] = useState(() => window.innerWidth > 760); // phone: bars first, filters on demand
+  // left panel: open by default at narrow 188px, toggle to collapse
   const [zoom, setZoom] = useState("day");
   const [tivOpen, setTivOpen] = useState(true);
   const [colW, setColW] = useState(DEFAULT_COL_W); // drag header edges to resize each column
@@ -1532,8 +1556,21 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
     setSelected(null);
   };
   const staleCarriers = country === "US"
-    ? [...new Set([...US_CARRIERS.filter((c) => deep?.[c]?.meta?.stale),
+    ? [...new Set([...US_CARRIERS.filter((c) => deep?.[c]?.meta?.stale && parseDate(deep[c].meta.snapshotDate) < today - DAY),
       ...allOffers.filter((o) => o.stale).map((o) => o.carrier)])].filter((c) => !carriers || carriers.includes(c)) : [];
+  // Counted in the browser, so it also shows when the collection itself stopped.
+  const stopped = Object.entries(freshness?.sources || {}).flatMap(([source, s]) => {
+    const account = FRESH_ACCOUNT[source] || source;
+    if (source.startsWith("캐나다") !== (country === "CA") || (carriers && !carriers.some((c) => c.toLowerCase() === account.toLowerCase()))) return [];
+    const days = s.readDate ? Math.round((today - parseDate(s.readDate)) / DAY) : null;
+    if (days == null || days >= 3) return [`${source} ${days == null ? "수집 기록 없음" : `${days}일째 새 수집 없음`}`];
+    return s.problem === "unchanged" ? [`${source} ${s.unchangedDays}일째 값이 그대로, 확인 필요`] : [];
+  });
+  const carried = country === "US" && (!carriers || carriers.includes("Verizon"))
+    ? (deep?.Verizon?.promotions || []).filter((r) => r.carriedFrom && r.carriedFrom !== r.observedDate) : [];
+  const carriedDays = carried.map((r) => r.carriedFrom).sort();
+  const older = carried.length ? `Verizon ${deep.Verizon.promotions.length}건 중 ${carried.length}건은 Mid·Low가 이전 확인값 (${
+    [...new Set([carriedDays[0], carriedDays.at(-1)])].map((d) => mmdd(parseDate(d))).join("~")})` : null;
   const snapshotDates = country === "US"
     ? US_CARRIERS.map((c) => `${c} ${deep?.[c]?.meta?.snapshotDate || "미확인"}`).join(" · ")
     : `캐나다 ${canada?.observedDate || "미확인"} · CAD · 24개월 RV 기준`;
@@ -1546,7 +1583,9 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
     <aside className="cal-filters">
       <button className="cal-panel-toggle" onClick={() => setPanelOpen(!panelOpen)}
         aria-expanded={panelOpen} title={panelOpen ? "필터 패널 접기" : "필터 패널 펼치기"}>
-        {panelOpen ? "◀ 접기" : "☰ 필터"}</button>
+        {panelOpen ? "◀ 접기" : "☰ 필터"}
+        {!panelOpen && <span className="cal-picked"> {[carriers ? carriers.join(", ") : "전체",
+          brand === "삼성+애플" ? "SS+Co.A" : brand, category === "All" ? null : category, query || null].filter(Boolean).join(" · ")}</span>}</button>
       <div className="cal-country" role="tablist" aria-label="국가">
         <button className={country === "US" ? "active" : ""} onClick={() => { onCountryChange("US"); }}>{panelOpen ? "🇺🇸 미국" : "US"}</button>
         <button className={country === "CA" ? "active" : ""} onClick={() => { onCountryChange("CA"); }}>{panelOpen ? "🇨🇦 캐나다" : "CA"}</button>
@@ -1615,6 +1654,8 @@ export function CalendarView({ deep, status, catalog, manufacturer, canada, chan
         {hasTiv && <span className="cal-zoom" role="group" aria-label="날짜 간격">{ZOOMS.map(([k, label]) =>
           <button key={k} aria-pressed={zoom === k} className={zoom === k ? "active" : ""} onClick={() => setZoom(k)}>{label}</button>)}</span>}
         {staleCarriers.length > 0 && <span className="cal-stale">{staleCarriers.join(", ")} 이전 수집본</span>}
+        {stopped.map((t) => <span key={t} className="cal-stale">{t}</span>)}
+        {older && <span className="cal-older" title="High 크레딧은 매일 새로 확인합니다. Mid·Low 금액은 버라이즌이 조회를 거절한 날 마지막 확인값을 씁니다.">{older}</span>}
       </div>
 
       <div className="cal-summary" aria-label="어카운트 인사이트">

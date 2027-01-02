@@ -13,7 +13,7 @@ Prepaid STR (Tracfone/Boost/Cricket) is upfront switcher pricing,
 kept separate from MRC as upfrontPrice/retailPrice. NR is unlocked
 retail price tracking (price time series in priceHistory).
 
-Verified 2026-12-30 from the Muse VM: Boost in-store deals SSR,
+Verified 2026-12-30 from a cloud machine: Boost in-store deals SSR,
 Cricket deals SSR, Tracfone deals SSR (bundle headlines; numeric
 prices JS-templated), BBY search SSR (card text + embedded prices).
 Comcast is read from Xfinity's sitemap-listed /learn/deals pages.

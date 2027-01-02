@@ -104,6 +104,11 @@ jobs:
           name: carrier-evidence-${{ github.run_id }}
           path: data/promotions.sqlite
           retention-days: 30
+      - name: Look for sources that stopped without failing
+        id: fresh
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python scripts/check_freshness.py
       - name: Still missing after this run
         run: python scripts/daily_gaps.py none
       - name: Commit collection status
@@ -123,4 +128,10 @@ jobs:
             git rebase --abort 2>/dev/null || true
             sleep 5
           done
+          exit 1
+      - name: Report stopped sources
+        # After the commit, so the data is saved; a red run makes GitHub send mail.
+        if: steps.fresh.outcome == 'failure' && steps.gaps.outputs.all == 'true'
+        run: |
+          echo "::error::A source has stopped. See public/downloads/deep-promotions/freshness.json"
           exit 1

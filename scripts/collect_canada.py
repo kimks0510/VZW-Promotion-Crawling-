@@ -1,6 +1,6 @@
 """Canada collection: Bell + Telus + Rogers + Samsung CA/Apple CA.
 
-Bell device listing is SSR. Telus returns 403 from the Muse VM but
+Bell device listing is SSR. Telus returns 403 from a cloud machine but
 200 with __NEXT_DATA__ on the GitHub runner (2026-12-30 probe), so
 Telus cards parse from initialState.products.all[].variants[].price
 (runner diagnostics 2026-12-30): msrp,

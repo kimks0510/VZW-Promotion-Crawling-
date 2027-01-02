@@ -68,7 +68,18 @@ FLAGSHIP_MODELS = {
 }
 
 
+def grade(records: list[dict]) -> None:
+    """High: read that day. Medium: part of it is older or estimated. Low: the
+    offer was not on the page that day."""
+    for rec in records:
+        legacy = rec.get("legacy") or {}
+        older = rec.get("carriedFrom") and rec["carriedFrom"] != rec.get("observedDate")
+        rec["confidence"] = ("Low" if rec.get("missingSince") else
+                             "Medium" if older or legacy.get("estimatedFrom") else "High")
+
+
 def write_envelope(path: Path, env: dict) -> bool:
+    grade(env["promotions"])
     errors = validate_envelope(env)
     if errors:
         print(f"deep promotions validation FAILED for {path.name}: {errors[:5]}; "

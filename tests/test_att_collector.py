@@ -422,7 +422,7 @@ class KeepMissingTest(unittest.TestCase):
         self.assertEqual((entry["status"], entry["lastSeenDate"]), ("ongoing", "2027-01-01"))
         update_observed_history(history, "AT&T", [], "2027-01-03")
         self.assertEqual((entry["status"], entry["lastSeenDate"]),
-                         ("ended_observed", "2027-01-01"))
+                         ("unconfirmed", "2027-01-01"))  # read on one day only
 
 
 class CarryDetailTermsTest(unittest.TestCase):

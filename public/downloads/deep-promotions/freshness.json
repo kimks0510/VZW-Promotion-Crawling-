@@ -1,0 +1,131 @@
+{
+ "checkedDate": "2027-01-02",
+ "sources": {
+  "Verizon": {
+   "readDate": "2027-01-02",
+   "changedDate": "2027-01-02",
+   "fingerprint": "e8847abfa1f7504f",
+   "unchangedDays": 0,
+   "problem": null
+  },
+  "Verizon 카드": {
+   "readDate": "2027-01-01",
+   "changedDate": "2027-01-01",
+   "fingerprint": "634c19d9c479107d",
+   "unchangedDays": 0,
+   "problem": null
+  },
+  "AT&T": {
+   "readDate": "2027-01-01",
+   "changedDate": "2027-01-01",
+   "fingerprint": "2ef724f93c203bdc",
+   "unchangedDays": 0,
+   "problem": null
+  },
+  "T-Mobile": {
+   "readDate": "2027-01-01",
+   "changedDate": "2027-01-01",
+   "fingerprint": "30906181d42910ff",
+   "unchangedDays": 0,
+   "problem": null
+  },
+  "Charter": {
+   "readDate": "2027-01-01",
+   "changedDate": "2027-01-01",
+   "fingerprint": "3905c30c03ac3d3b",
+   "unchangedDays": 0,
+   "problem": null
+  },
+  "Dish": {
+   "readDate": "2027-01-01",
+   "changedDate": "2027-01-01",
+   "fingerprint": "b629c14de600ac75",
+   "unchangedDays": 0,
+   "problem": null
+  },
+  "Cricket": {
+   "readDate": "2027-01-01",
+   "changedDate": "2027-01-01",
+   "fingerprint": "a2a0f5177c399e2e",
+   "unchangedDays": 0,
+   "problem": null
+  },
+  "Comcast": {
+   "readDate": "2027-01-01",
+   "changedDate": "2027-01-01",
+   "fingerprint": "3f582f4934c5e33c",
+   "unchangedDays": 0,
+   "problem": null
+  },
+  "Tracfone": {
+   "readDate": "2027-01-01",
+   "changedDate": "2027-01-01",
+   "fingerprint": "393202df8d13357b",
+   "unchangedDays": 0,
+   "problem": null
+  },
+  "BBY": {
+   "readDate": "2027-01-01",
+   "changedDate": "2027-01-01",
+   "fingerprint": "95d46dc8898738d2",
+   "unchangedDays": 0,
+   "problem": null
+  },
+  "Amazon": {
+   "readDate": "2027-01-01",
+   "changedDate": "2027-01-01",
+   "fingerprint": "ea75828f9576f27c",
+   "unchangedDays": 0,
+   "problem": null
+  },
+  "Apple.com": {
+   "readDate": "2027-01-01",
+   "changedDate": "2027-01-01",
+   "fingerprint": "f8f8927258857254",
+   "unchangedDays": 0,
+   "problem": null
+  },
+  "Samsung.com": {
+   "readDate": "2027-01-01",
+   "changedDate": "2027-01-01",
+   "fingerprint": "a56369f9a3e1a306",
+   "unchangedDays": 0,
+   "problem": null
+  },
+  "Google.com": {
+   "readDate": "2027-01-01",
+   "changedDate": "2027-01-01",
+   "fingerprint": "3066b9739c641a5d",
+   "unchangedDays": 0,
+   "problem": null
+  },
+  "Motorola.com": {
+   "readDate": "2027-01-01",
+   "changedDate": "2027-01-01",
+   "fingerprint": "2d60f5abd440f720",
+   "unchangedDays": 0,
+   "problem": null
+  },
+  "캐나다 bell": {
+   "readDate": "2027-01-01",
+   "changedDate": "2027-01-01",
+   "fingerprint": "d2f8e4125e50b19a",
+   "unchangedDays": 0,
+   "problem": null
+  },
+  "캐나다 telus": {
+   "readDate": "2027-01-01",
+   "changedDate": "2027-01-01",
+   "fingerprint": "9c3bb7368db09872",
+   "unchangedDays": 0,
+   "problem": null
+  },
+  "캐나다 rogers": {
+   "readDate": "2027-01-01",
+   "changedDate": "2027-01-01",
+   "fingerprint": "69cd915d8d0da93d",
+   "unchangedDays": 0,
+   "problem": null
+  }
+ }
+}

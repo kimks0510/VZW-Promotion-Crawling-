@@ -45,7 +45,7 @@ def clean(value: str) -> str:
 
 
 # Identifiable research UA, one consistent identity: no UA rotation,
-# no proxy/CAPTCHA evasion. AT&T live works from some egress (Muse VM)
+# no proxy/CAPTCHA evasion. AT&T live works from some egress (a cloud machine)
 # and 403s from datacenter runners; a 403 is recorded and isolated,
 # with at most ONE spaced retry after the other brands.
 USER_AGENT = "Mozilla/5.0 (compatible; VZW-Promotion-Crawling-research/1.0)"

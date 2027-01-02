@@ -1802,3 +1802,14 @@ body{
 [data-theme="dark"] .cal-row.cal-tiv-head .cal-left{background:#1e1e24}
 .cal-bar.cat-TIV .cal-bt-line{width:max-content;padding-right:6px}
 .cal-span{overflow:clip}
+
+/* --- amounts read earlier; phone: filters closed to one line --- */
+.cal-older{font-size:11px;color:var(--ink-3);border:1px solid var(--glass-line);border-radius:6px;padding:2px 8px}
+.cal-picked{display:none}
+@media(max-width:760px){
+  .cal-shell.panel-closed .cal-filters{display:flex;align-items:center;gap:8px;padding:8px 10px}
+  .cal-shell.panel-closed .cal-panel-toggle{margin:0;flex:1;min-width:0;min-height:40px;padding:8px 12px;text-align:left;overflow:hidden;text-overflow:ellipsis}
+  .cal-shell.panel-closed .cal-picked{display:inline;font-weight:500}
+  .cal-shell.panel-closed .cal-country{flex-direction:row;margin:0;width:auto;flex:none}
+  .cal-shell.panel-closed .cal-country button{min-height:40px;padding:7px 12px}
+}
