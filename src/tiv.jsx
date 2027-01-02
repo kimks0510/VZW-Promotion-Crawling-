@@ -58,7 +58,8 @@ function Chart({ points, rows, slots, today }) {
   const lines = slots.map((device, slot) => ({ slot, row: rows.find((r) => r.device === device) })).filter((l) => l.row);
   const all = lines.flatMap((l) => l.row.values).filter((v) => v != null);
   if (!all.length) return <div className="tiv-chart" ref={setEl}><p>아래 표에서 기종을 누르면 추이가 나옵니다.</p></div>;
-  const H = 300, L = 48, R = 190, T = 16, B = 30;
+  const narrow = width < 560; // phone: names go in a legend, only prices stay at the line ends
+  const H = narrow ? 240 : 300, L = narrow ? 42 : 48, R = narrow ? 62 : 190, T = 16, B = 30;
   const lo = Math.max(0, Math.floor(Math.min(...all) / 100 - 0.5) * 100), hi = Math.ceil(Math.max(...all) / 100 + 0.2) * 100;
   const from = day(points[0].date), to = Math.max(day(today), from + DAY);
   const x = (t) => L + (t - from) / (to - from) * (width - L - R);
@@ -71,6 +72,13 @@ function Chart({ points, rows, slots, today }) {
   ends.forEach((e, i) => { if (i) e.y = Math.max(e.y, ends[i - 1].y + 17); });
   const path = (row) => `${row.values.reduce((d, v, i) => v == null ? d
     : d ? `${d}H${x(day(points[i].date))}V${y(v)}` : `M${x(day(points[i].date))} ${y(v)}`, "")}H${x(to)}`;
+  // Date labels, newest first, 42px apart.
+  const dates = [];
+  if (to - day(points.at(-1).date) > 20 * DAY) dates.push({ at: x(to), text: "오늘" });
+  for (const p of points.slice(points.length > 1 ? 1 : 0).reverse()) {
+    const at = Math.max(x(day(p.date)), L + 16);
+    if (!dates.length || dates.at(-1).at - at >= 42) dates.push({ at, text: md(p.date) });
+  }
   const shown = at == null ? null : points.findLastIndex((p) => day(p.date) <= at);
   const pick = (e) => {
     const px = e.clientX - e.currentTarget.getBoundingClientRect().left;
@@ -79,17 +87,17 @@ function Chart({ points, rows, slots, today }) {
   return <div className="tiv-chart" ref={setEl}>
     <svg width={width} height={H} role="img" aria-label="TIV 추이" onPointerMove={pick} onPointerLeave={() => setAt(null)}>
       {ticks.map((v) => <g key={v}><line x1={L} x2={width - R} y1={y(v)} y2={y(v)} className="tiv-grid" /><text x={L - 8} y={y(v) + 4} textAnchor="end">{usd(v)}</text></g>)}
-      {points.map((p, i) => (i || points.length === 1) && <text key={p.date} x={x(day(p.date))} y={H - 8} textAnchor={i > 1 ? "middle" : "start"}>{md(p.date)}</text>)}
-      {to - day(points.at(-1).date) > 20 * DAY && <text x={x(to)} y={H - 8} textAnchor="middle">오늘</text>}
+      {dates.map((d) => <text key={d.text} x={d.at} y={H - 8} textAnchor="middle">{d.text}</text>)}
       {at != null && <line x1={x(at)} x2={x(at)} y1={T} y2={H - B} className="tiv-cross" />}
       {lines.map(({ slot, row }) => <g key={row.device} className={`tiv-s${slot}`}>
         <path d={path(row)} />
         {row.values.map((v, i) => v != null && <circle key={i} cx={x(day(points[i].date))} cy={y(v)} r="4" />)}
       </g>)}
       {ends.map(({ slot, row, y: cy }) => <g key={row.device} className={`tiv-s${slot}`}>
-        <circle cx={width - R + 12} cy={cy} r="4" /><text x={width - R + 22} y={cy + 4} className="tiv-end">{displayModel(row.device)} {usd(row.now)}</text></g>)}
+        <circle cx={width - R + 12} cy={cy} r="4" /><text x={width - R + 22} y={cy + 4} className="tiv-end">{narrow ? "" : `${displayModel(row.device)} `}{usd(row.now)}</text></g>)}
     </svg>
-    {shown != null && shown >= 0 && <div className="tiv-tip" style={{ left: Math.min(x(at) + 12, width - 252) }}>
+    {narrow && <div className="tiv-legend">{lines.map(({ slot, row }) => <span key={row.device}><i className={`tiv-dot tiv-s${slot}`} />{displayModel(row.device)}</span>)}</div>}
+    {shown != null && shown >= 0 && <div className="tiv-tip" style={{ left: Math.max(0, Math.min(x(at) + 12, width - 252)) }}>
       <b>{new Date(at).toISOString().slice(0, 10)}</b>
       {lines.map(({ slot, row }) => {
         const v = row.values.slice(0, shown + 1).findLast((n) => n != null);
@@ -132,6 +140,8 @@ export function runs(row, points, cols) {
 function Timeline({ points, rows, slots, toggle, today, mode }) {
   const box = useRef(null);
   const width = MODES[mode][1];
+  const [narrow] = useState(() => window.innerWidth <= 760); // phone: no Seg column, room for the bars
+  const left = narrow ? 142 : 244;
   const cols = useMemo(() => periods(mode, points[0].date, today), [mode, points, today]);
   useEffect(() => { if (box.current) box.current.scrollLeft = box.current.scrollWidth; }, [cols]);
   const groups = [];
@@ -139,16 +149,16 @@ function Timeline({ points, rows, slots, toggle, today, mode }) {
     if (groups.at(-1)?.label === col.group) groups.at(-1).span++;
     else groups.push({ label: col.group, span: 1 });
   }
-  return <div className="tiv-table tiv-time" ref={box}><table style={{ width: 244 + cols.length * width }}>
-    <colgroup><col style={{ width: 76 }} /><col style={{ width: 168 }} />{cols.map((col) => <col key={col.start} style={{ width }} />)}</colgroup>
+  return <div className="tiv-table tiv-time" ref={box}><table style={{ width: left + cols.length * width, "--tiv-left": `${left}px` }}>
+    <colgroup>{!narrow && <col style={{ width: 76 }} />}<col style={{ width: narrow ? 142 : 168 }} />{cols.map((col) => <col key={col.start} style={{ width }} />)}</colgroup>
     <thead>
-      <tr><th rowSpan={2} className="tiv-c1">Seg</th><th rowSpan={2} className="tiv-c2">Model</th>{groups.map((g) => <th key={g.label} colSpan={g.span} className="tiv-group"><span>{g.span * width < 90 ? g.label.split(" ").at(-1) : g.label}</span></th>)}</tr>
+      <tr>{!narrow && <th rowSpan={2} className="tiv-c1">Seg</th>}<th rowSpan={2} className="tiv-c2">Model</th>{groups.map((g) => <th key={g.label} colSpan={g.span} className="tiv-group"><span>{g.span * width < 90 ? g.label.split(" ").at(-1) : g.label}</span></th>)}</tr>
       <tr>{cols.map((col) => <th key={col.start} className={`${col.now ? "now" : ""}${col.weekend ? " weekend" : ""}`}>{col.label}{col.sub && <small>{col.sub}</small>}</th>)}</tr>
     </thead>
     <tbody>{rows.map((r, n) => {
       const slot = slots.indexOf(r.device);
       return <tr key={r.device} className={n && rows[n - 1].seg.rank !== r.seg.rank ? "start" : ""}>
-        <td className="tiv-c1">{r.seg.label}</td>
+        {!narrow && <td className="tiv-c1">{r.seg.label}</td>}
         <td className="tiv-c2"><button aria-pressed={slot >= 0} onClick={() => toggle(r.device)}><i className={`tiv-dot${slot >= 0 ? ` tiv-s${slot}` : ""}`} />{displayModel(r.device)}</button></td>
         {runs(r, points, cols).map((b) => <td key={b.start} colSpan={b.span}>{b.v != null && <div className={`tiv-bar${b.move < 0 ? " down" : b.move > 0 ? " up" : ""}`}
           title={`${displayModel(r.device)} ${usd(b.v)}${b.move ? ` (${move(b.move)}, ${b.date})` : ""}`}>

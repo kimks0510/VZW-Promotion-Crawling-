@@ -132,16 +132,16 @@ function forwardNote(forward, carrier, brand) {
 function OfferCard({ entry, primary, planTier, forward, carrier }) {
   const { brand, model, offer } = entry;
   if (!model) return <article className={`mrc-card empty ${primary ? "primary" : ""}`}>
-    <header><span>{vendorLabel(brand)}</span><strong>해당 모델 없음</strong></header>
+    <header><span className={`cal-vendor vendor-${brand}`}><b>{vendorLabel(brand)}</b></span><strong>해당 모델 없음</strong></header>
     <p>이 티어에 {vendorLabel(brand)} 모델이 없습니다.</p></article>;
   if (!offer) return <article className={`mrc-card empty ${primary ? "primary" : ""}`}>
-    <header><span>{vendorLabel(brand)}</span><strong>{model}</strong></header>
+    <header><span className={`cal-vendor vendor-${brand}`}><b>{vendorLabel(brand)}</b></span><strong>{model}</strong></header>
     <p className="mrc-none">비교 가능한 오퍼 미확인</p>
     <small>선택한 분류·라인액션·{planTier} 요금제 조건으로 수집된 금액이 없습니다.
       미적용이라는 뜻은 아닙니다. 조건을 바꿔보세요.</small></article>;
   const cell = tierCell(offer.record, offer.tier);
   return <article className={`mrc-card ${primary ? "primary" : ""} ${brand === "Samsung" ? "samsung" : ""}`}>
-    <header><span>{vendorLabel(brand)}{brand === "Samsung" ? " · 당사" : ""}</span><strong>{model}</strong></header>
+    <header><span className={`cal-vendor vendor-${brand}`}><b>{vendorLabel(brand)}</b></span><strong>{model}</strong></header>
     <p className="mrc-headline">{offer.mrc != null
       ? <>MRC {money(offer.mrc, 2)}<small>/mo</small></> : "MRC 미확인"}</p>
     <p className="mrc-break">요금제 {offer.planMonthly != null ? money(offer.planMonthly) : "미확인"}
@@ -181,15 +181,9 @@ export function MrcCompareView({ deep, catalog, forward, carrier, onCarrierChang
     || s.offer.actions.join() !== a.offer.actions.join());
 
   return <section className="mrc-compare">
-    <div className="section-heading"><div>
-      <p>{carrier.toUpperCase()} · SAMSUNG vs APPLE MRC</p>
-      <h2>당사 vs 동급 경쟁 MRC 비교</h2></div>
-      <span>{payload.meta?.snapshotDate || "미확인"} 수집{payload.meta?.stale ? " · STALE 보존본" : ""}
-        {" "}· 1회선 AutoPay · 세금·수수료 제외</span></div>
-    <p className="holistic-note">같은 티어 모델끼리 MRC(요금제+기기 월 청구액)를 바로 대조한다.
-      크레딧이 커도 RRP·요금제가 다르면 MRC는 달라진다. 조건이 다르면 카드에 그대로 표시하고,
-      비교 가능한 오퍼가 없으면 미확인으로 둔다.</p>
-
+    <div className="mrc-meta">
+      <strong>{carrier} · SS vs Co.A</strong><span>{payload.meta?.snapshotDate || "미확인"} 수집{payload.meta?.stale ? " · STALE 보존본" : ""}
+        {" "}· MRC = 요금제 + 기기 월 · 1회선 AutoPay · 세금·수수료 제외</span></div>
     <div className="mrc-controls">
       <div className="segmented">{CARRIERS.map((c) =>
         <button key={c} className={carrier === c ? "active" : ""}
@@ -221,17 +215,17 @@ export function MrcCompareView({ deep, catalog, forward, carrier, onCarrierChang
     <div className="mrc-pair">
       <OfferCard entry={s} primary planTier={planTier} forward={forward} carrier={carrier} />
       <div className="mrc-delta">
-        <span>삼성 − 애플 MRC</span>
+        <span>SS − Co.A MRC</span>
         <strong>{result.delta != null
           ? `${result.delta > 0 ? "+" : result.delta < 0 ? "−" : ""}${money(Math.abs(result.delta), 2)}/mo`
           : "비교 불가"}</strong>
         <small>{result.delta != null
-          ? result.delta < 0 ? "삼성이 더 쌈" : result.delta > 0 ? "애플이 더 쌈" : "동일"
+          ? result.delta < 0 ? "SS가 저렴" : result.delta > 0 ? "Co.A가 저렴" : "동일"
           : "한쪽 오퍼 미확인"}</small>
         {result.delta != null && s.offer?.term && a.offer?.term && s.offer.term === a.offer.term &&
           <small>기간 {s.offer.term}개월 총 {money(Math.abs(result.delta) * s.offer.term, 2)} 차이</small>}
-        {condMismatch && <small className="mrc-warn">조건 상이: 삼성 {s.offer.record.category}·
-          {s.offer.actions.map((x) => LINE_LABELS[x] || x).join("·")} vs 애플 {a.offer.record.category}·
+        {condMismatch && <small className="mrc-warn">조건 상이: SS {s.offer.record.category}·
+          {s.offer.actions.map((x) => LINE_LABELS[x] || x).join("·")} vs Co.A {a.offer.record.category}·
           {a.offer.actions.map((x) => LINE_LABELS[x] || x).join("·")}</small>}
       </div>
       <OfferCard entry={a} primary planTier={planTier} forward={forward} carrier={carrier} />
@@ -243,9 +237,9 @@ export function MrcCompareView({ deep, catalog, forward, carrier, onCarrierChang
     </div>
 
     <section className="mrc-alltiers">
-      <h3>전 티어 삼성 vs 애플 (같은 조건)</h3>
+      <h3>전 티어 SS vs Co.A (같은 조건)</h3>
       <div className="mrc-table">
-        <div className="mrc-table-head"><span>티어</span><span>삼성 MRC</span><span>애플 MRC</span><span>차이 (삼성−애플)</span></div>
+        <div className="mrc-table-head"><span>티어</span><span>SS MRC</span><span>Co.A MRC</span><span>차이 (SS−Co.A)</span></div>
         {allTiers.map(({ def, res }) => <button key={def.id}
           className={`mrc-table-row ${def.id === tierId ? "active" : ""}`}
           onClick={() => setTierId(def.id)}>
