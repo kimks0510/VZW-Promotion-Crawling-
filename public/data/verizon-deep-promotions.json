@@ -79,7 +79,7 @@
     "label": "Apple 스토어 통신사 할인 약관"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": null,
    "evidence": null,
    "unknownFields": [],
@@ -5065,7 +5065,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $1000. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -5389,7 +5389,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $700. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -5598,7 +5598,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $1200. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -5797,7 +5797,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $1020. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -5996,7 +5996,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $1100. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -6195,7 +6195,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $930. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -6394,7 +6394,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $1000. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -6599,7 +6599,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $630. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -6793,7 +6793,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $930. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -6987,7 +6987,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $900. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -7184,7 +7184,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $920. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -7551,7 +7551,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $920. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -8128,7 +8128,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $700. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -8332,7 +8332,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $900. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -8526,7 +8526,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $700. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -8732,7 +8732,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $1000. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -9045,7 +9045,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $1020. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -9580,7 +9580,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $1020. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -10109,7 +10109,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $490. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -10530,7 +10530,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $900. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -11754,7 +11754,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $1100. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -11953,7 +11953,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $1100. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -12152,7 +12152,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $1200. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -12354,7 +12354,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $1200. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -12723,7 +12723,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $1100. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -12935,7 +12935,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Save $1200. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -13634,16 +13634,16 @@
     ]
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-12-30",
+    "firstSeenDate": "2026-12-19",
     "lastSeenDate": "2027-01-02",
     "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-19",
       "lastSeenDate": "2027-01-02"
      }
     ],
-    "seeded": false,
+    "seeded": true,
     "source": "observed_daily_runs"
    },
    "matchedPlans": [
@@ -13852,16 +13852,16 @@
     ]
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-12-30",
+    "firstSeenDate": "2026-12-19",
     "lastSeenDate": "2027-01-02",
     "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-19",
       "lastSeenDate": "2027-01-02"
      }
     ],
-    "seeded": false,
+    "seeded": true,
     "source": "observed_daily_runs"
    },
    "matchedPlans": [
@@ -44252,7 +44252,7 @@
     "label": "Apple 스토어 통신사 할인 약관"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": null,
    "evidence": null,
    "unknownFields": [],
@@ -45494,7 +45494,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $270. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -45786,7 +45786,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $700. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -46377,7 +46377,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $490. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -46658,7 +46658,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $900. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -46950,7 +46950,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $630. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -47242,7 +47242,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $900. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -47537,7 +47537,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $920. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -48001,7 +48001,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $1000. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -48412,7 +48412,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $1020. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -49705,7 +49705,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $700. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -49990,7 +49990,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $1020. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -50446,7 +50446,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $900. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -50744,7 +50744,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $1020. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -51373,7 +51373,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $1000. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -51778,7 +51778,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $700. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -51818,16 +51818,16 @@
    },
    "carriedFrom": "2026-12-31",
    "observedPeriod": {
-    "firstSeenDate": "2026-12-30",
+    "firstSeenDate": "2026-12-19",
     "lastSeenDate": "2027-01-02",
     "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-19",
       "lastSeenDate": "2027-01-02"
      }
     ],
-    "seeded": false,
+    "seeded": true,
     "source": "observed_daily_runs"
    },
    "matchedPlans": [
@@ -52359,7 +52359,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $270. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -53045,7 +53045,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $490. Upgrade req'd.",
    "evidence": null,
    "unknownFields": [
@@ -54320,7 +54320,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $1100. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -55003,7 +55003,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $1000. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -55802,7 +55802,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $1200. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -56751,7 +56751,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $490. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -57430,7 +57430,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $270. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -58121,7 +58121,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $1000. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -58804,7 +58804,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $1100. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -59600,7 +59600,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $630. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -60269,7 +60269,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $360. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -60960,7 +60960,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $900. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -64217,7 +64217,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $700. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -64911,7 +64911,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $1100. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -65772,7 +65772,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $900. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -67922,7 +67922,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $1200. New line req'd.",
    "evidence": null,
    "unknownFields": [
@@ -68706,7 +68706,7 @@
     "label": "Verizon Grid API (/us/json/smartphones) DPP allPromotions"
    },
    "observedDate": "2027-01-02",
-   "confidence": "High",
+   "confidence": "Medium",
    "rawText": "Trade in and save up to $1100. New line req'd.",
    "evidence": null,
    "unknownFields": [

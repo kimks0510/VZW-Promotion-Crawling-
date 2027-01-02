@@ -8103,12 +8103,12 @@
     "picksRequired": null
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-12-30",
+    "firstSeenDate": "2026-12-21",
     "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-21",
       "lastSeenDate": "2027-01-01"
      }
     ],
@@ -9535,12 +9535,12 @@
     "picksRequired": null
    },
    "observedPeriod": {
-    "firstSeenDate": "2026-12-30",
+    "firstSeenDate": "2026-12-21",
     "lastSeenDate": "2027-01-01",
     "status": "ongoing",
     "periods": [
      {
-      "firstSeenDate": "2026-12-30",
+      "firstSeenDate": "2026-12-21",
       "lastSeenDate": "2027-01-01"
      }
     ],
@@ -10666,7 +10666,7 @@
    },
    "observedDate": "2027-01-01",
    "missingSince": "2027-01-01",
-   "confidence": "High",
+   "confidence": "Low",
    "rawText": " Show slide 6 of 8 Show slide 7 of 8 Show slide 8 of 8 | Experience this in 3D/AR Rated 4.5 out of 5 stars with 1697 reviews 4.5 1K Write a review Learn more about this device Samsung Galaxy S25 Edge Was $30.56 per month.. Now $10.99. per month. Retail price: $1099.99 $ 30.56 /mo. $ 10.99 /mo. Retail price: $1099.99 All monthly pricing req's 0% APR, 36-mo. installment agmt. $0 down for well-qual. customers. Tax on full price due at sale. Restrictions apply. See price details Compare all Samsung phones You have 6 offers available Get Samsung Galaxy S25 Edge for $5.43/mo. Save when you order online. Requires new line & eligible plan. Pric",
    "evidence": null,
    "unknownFields": [

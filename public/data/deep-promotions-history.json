@@ -3,7 +3,7 @@
   "description": "Observed promotion periods from daily collection runs. firstSeenDate is the first day we observed the promotion (seeded entries may have started earlier); ended_observed means absent from a later successful collection.",
   "seeding": "Aggregate history files carry no per-promotion keys, so tracking starts at the first deep run; entries present then are seeded=true.",
   "updatedDate": "2027-01-02",
-  "entities": 236
+  "entities": 222
  },
  "entities": {
   "Verizon:promo4407073": {
@@ -8049,7 +8049,8 @@
      "firstSeenDate": "2027-01-01",
      "lastSeenDate": "2027-01-01"
     }
-   ]
+   ],
+   "missingSince": "2027-01-01"
   },
   "AT&T:d2e5dcfbc0bd0788": {
    "carrier": "AT&T",
