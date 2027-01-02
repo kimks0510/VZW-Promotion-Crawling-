@@ -50,6 +50,8 @@ def gaps(today: str) -> dict[str, bool]:
             (load("manufacturer-direct.json").get("manufacturers") or {}).values()), today),
         "channels": not sections_ok(list(
             (load("channels.json").get("channels") or {}).values()), today),
+        "plans": not (plans := load("plan-catalog.json").get("carriers") or {}) or any(
+            entry.get("stale") or entry.get("checkedDate") != today for entry in plans.values()),
         "canada": canada.get("observedDate") != today or not sections_ok(
             [v for v in canada.values() if isinstance(v, dict) and "stale" in v], today),
         "verizon": not by_model or lookups.get("productPages") != today
@@ -63,7 +65,7 @@ def main() -> int:
     missing = [name for name, gap in found.items() if gap]
     print("Missing today:", ", ".join(missing) or "nothing")
     todo = {name: mode == "all" or mode == "missing" and gap for name, gap in found.items()}
-    stores = [n for n in ("manufacturer", "channels", "canada") if todo[n]]
+    stores = [n for n in ("manufacturer", "channels", "canada", "plans") if todo[n]]
     lines = [f"{name}={str(todo[name]).lower()}" for name in ("att", "tmobile", "verizon")]
     lines += [f"all={str(mode == 'all').lower()}", f"stores={' '.join(stores) or 'none'}",
               f"work={str(mode == 'none' or any(todo.values())).lower()}"]

@@ -107,7 +107,7 @@ export function HolisticPlansView({ catalog, deep, carrier, lang }) {
       <ul>{catalog.changes.slice(-10).map((c, i) =>
         <li key={i}>{c.date} {c.carrier} {c.plan}: {money(c.from)} → {money(c.to)}</li>)}</ul>
     </section>}
-    <p className="holistic-note"><ShieldCheck size={13} /> {entry?.stale ? "최근 확인에서 공식 페이지 가격을 읽지 못해 이전에 확인한 금액입니다" : "공식 요금제 페이지에서 매일 확인"} ·{" "}
+    <p className="holistic-note"><ShieldCheck size={13} /> {entry?.stale ? "최근 확인에서 공식 가격을 읽지 못했거나 금액이 달라져 이전에 확인한 금액입니다" : carrier === "T-Mobile" ? "공식 프로모션 약관에 적힌 요금제 가격과 매일 대조" : "공식 요금제 페이지에서 매일 확인"} ·{" "}
       {entry?.sourceUrl && <a href={entry.sourceUrl} target="_blank" rel="noreferrer">
         {carrier} 공식 요금제 <ExternalLink size={12} /></a>}</p>
   </section>;

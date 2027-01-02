@@ -132,8 +132,9 @@ def main() -> None:
 
     print(f"History updated for: {', '.join(updated) if updated else 'nothing (no collector output found)'}")
     if os.environ.get("COLLECT_ALL") != "false":
-        run_plan_catalog()
         run_forward_programs()
+    if os.environ.get("COLLECT_ALL") != "false" or "plans" in os.environ.get("COLLECT_STORES", "").split():
+        run_plan_catalog()
     # Later runs of the day name only the stores still missing (daily_gaps.py).
     stores = os.environ.get("COLLECT_STORES", "manufacturer canada channels").split()
     for name, run in (("manufacturer", run_manufacturer_direct),

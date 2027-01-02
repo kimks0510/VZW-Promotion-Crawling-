@@ -72,10 +72,7 @@
     }
    ],
    "sourceUrl": "https://www.att.com/plans/unlimited-data-plans/",
-   "checkedDate": "2027-01-01",
-   "parseAnomaly": {
-    "att-value": 5
-   }
+   "checkedDate": "2027-01-02"
   },
   "T-Mobile": {
    "plans": [
@@ -123,7 +120,7 @@
      "name": "T-Mix Standard",
      "perks": "1 Pick (1 line)",
      "premiumData": "50GB premium",
-     "priceNote": "1 line AutoPay +taxes/fees; 4 lines $28.75/line",
+     "priceNote": "1 line AutoPay +taxes/fees; 4 lines $28.75/line ($25/line with port-in, $15/mo bill credits)",
      "priceWithoutAutopay": 65,
      "promoEligibility": "Below $75 threshold: many top credits 미적용, reduced amount unpublished",
      "status": "current",
@@ -183,7 +180,7 @@
     }
    ],
    "sourceUrl": "https://www.t-mobile.com/cell-phone-plans",
-   "stale": true
+   "checkedDate": "2027-01-02"
   },
   "Verizon": {
    "plans": [
@@ -274,7 +271,7 @@
     }
    ],
    "sourceUrl": "https://www.verizon.com/plans/unlimited/myplan",
-   "checkedDate": "2027-01-01"
+   "checkedDate": "2027-01-02"
   }
  },
  "changes": [],
@@ -282,6 +279,6 @@
   "basis": "1 line, AutoPay/paperless where stated; taxes & fees extra unless noted",
   "generatedDate": "2026-12-20",
   "note": "Crawled/maintained dataset: scripts/collect_plan_catalog.py re-checks official plan pages daily (failure-isolated, preserves previous catalog, records price changes). Benefits verified live 2026-12-20; unverified fields are null (미확인), never estimated.",
-  "lastCheckedDate": "2027-01-01"
+  "lastCheckedDate": "2027-01-02"
  }
 }

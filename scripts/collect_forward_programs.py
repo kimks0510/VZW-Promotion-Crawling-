@@ -77,8 +77,8 @@ def stage_for_workflow_commit():
     if os.environ.get("GITHUB_ACTIONS") != "true":
         return
     try:
-        subprocess.run(["git", "add", str(DATASET.relative_to(ROOT)),
-                        str((MIRROR / "forward-programs.json").relative_to(ROOT))],
+        subprocess.run(["git", "add", DATASET.relative_to(ROOT).as_posix(),
+                        (MIRROR / "forward-programs.json").relative_to(ROOT).as_posix()],
                        cwd=ROOT, check=True, capture_output=True, text=True)
         print("forward programs staged for workflow commit")
     except Exception as exc:

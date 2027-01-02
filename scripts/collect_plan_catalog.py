@@ -25,6 +25,10 @@ MIRROR = ROOT / "public" / "downloads" / "deep-promotions"
 CATALOG = DATA / "plan-catalog.json"
 UA = "VZW-Promotion-Crawling plan catalog check (public pages only)"
 
+# The 1-line price on AT&T's plan card, which follows the plan name in page data.
+ATT_CARD = (r' 2\.0[^{}]{0,80}"size":"md"\},"planCardPriceDetails":\['
+            r'\{"additionalPrice":"when you get 1 line"[^{}]*?"linePrice":"(\d+)"')
+
 # carrier -> (page, {plan id: [price regexes near plan name]})
 SOURCES = {
     "Verizon": ("https://www.verizon.com/plans/unlimited/myplan", {
@@ -32,19 +36,42 @@ SOURCES = {
         "vzw-plus": r"Unlimited Plus:\s*1 line \$(\d+)",
         "vzw-welcome": r"Unlimited Welcome:\s*1 line \$(\d+)",
     }),
-    "T-Mobile": ("https://www.t-mobile.com/cell-phone-plans", {
-        "tmo-loaded": r"T-Mix Loaded[^$]{0,160}\$(\d+)",
-        "tmo-more": r"T-Mix More[^$]{0,160}\$(\d+)",
-        "tmo-standard": r"T-Mix Standard[^$]{0,160}\$(\d+)",
-        "tmo-saver": r"T-Mix Saver[^$]{0,160}\$(\d+)",
-    }),
     "AT&T": ("https://www.att.com/plans/unlimited-data-plans/", {
-        "att-elite": r"Elite 2\.0[^$]{0,160}\$(\d+)",
-        "att-premium": r"Premium 2\.0[^$]{0,160}\$(\d+)",
-        "att-extra": r"Extra 2\.0[^$]{0,160}\$(\d+)",
-        "att-value": r"Value 2\.0[^$]{0,160}\$(\d+)",
+        **{f"att-{name.lower()}": name + ATT_CARD
+           for name in ("Elite", "Premium", "Extra", "Value")},
     }),
 }
+
+
+# T-Mobile's plan page refuses automated requests. Its official offer terms,
+# which the daily T-Mobile collection reads anyway, state the plan price each
+# offer needs; "subject to Pick rules" marks the terms of today's T-Mix plans.
+TMOBILE_TERMS = "https://www.t-mobile.com/offers/promotional-offer-details"
+TMOBILE_PLANS = ("tmo-loaded", "tmo-more", "tmo-standard", "tmo-saver")
+TMIX_PRICE = re.compile(
+    r"Pick rules\..{0,140}?service \(\$(\d+)\+?/mo\. plan w/AutoPay")
+
+
+def confirm_tmobile(text, plans):
+    """Catalog prices of the four T-Mix plans, only when the terms name exactly
+    those prices. Any other set means a price moved: nothing is confirmed."""
+    known = {p["id"]: p["monthlyPrice"] for p in plans if p["id"] in TMOBILE_PLANS}
+    found = {int(n) for n in TMIX_PRICE.findall(re.sub(r"\s+", " ", text))}
+    print(f"T-Mobile: prices in offer terms {sorted(found)}, catalog {sorted(known.values())}")
+    return known if len(known) == 4 and found == set(known.values()) else {}
+
+
+def fetch_tmobile_terms():
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        try:
+            page = browser.new_context(locale="en-US").new_page()
+            page.goto(TMOBILE_TERMS, wait_until="domcontentloaded", timeout=60000)
+            page.wait_for_timeout(4000)
+            return page.evaluate("document.body.textContent")
+        finally:
+            browser.close()
 
 
 def fetch(url):
@@ -74,14 +101,15 @@ def update_catalog(catalog, fetched, date):
             entry["stale"] = True
             continue
         entry.pop("stale", None)
-        entry["checkedDate"] = date
+        entry.pop("parseAnomaly", None)
         for plan in entry.get("plans", []):
             new = prices.get(plan["id"])
             # Sanity guard: a >$15 jump is a parse anomaly (fee/multi-line
             # price grabbed), not a plan repricing -- preserve + flag.
             if (new is not None and plan.get("monthlyPrice") is not None
                     and abs(new - plan["monthlyPrice"]) > 15):
-                entry["parseAnomaly"] = {plan["id"]: new}
+                entry.setdefault("parseAnomaly", {})[plan["id"]] = new
+                entry["stale"] = True
                 continue
             if new is not None and plan.get("monthlyPrice") not in (None, new):
                 changes.append({"date": date, "carrier": carrier,
@@ -89,6 +117,8 @@ def update_catalog(catalog, fetched, date):
                                 "field": "monthlyPrice",
                                 "from": plan["monthlyPrice"], "to": new})
                 plan["monthlyPrice"] = new
+        if not entry.get("stale"):
+            entry["checkedDate"] = date
     if changes:
         catalog.setdefault("changes", []).extend(changes)
     catalog.setdefault("meta", {})["lastCheckedDate"] = date
@@ -108,16 +138,29 @@ def main():
         return 0
     catalog = json.loads(source.read_text(encoding="utf-8"))
     fetched = {}
+    # A later run of the day asks only the carriers not confirmed yet.
+    done = {name for name, entry in catalog.get("carriers", {}).items()
+            if entry.get("checkedDate") == date and not entry.get("stale")}
     for carrier, (url, patterns) in SOURCES.items():
+        if carrier in done:
+            continue
         try:
             status, html = fetch(url)
             prices = extract_prices(html, patterns) if status == 200 else {}
             digest = hashlib.sha256(html.encode()).hexdigest()[:12]
             print(f"{carrier}: HTTP {status} sha {digest} prices {prices}")
-            fetched[carrier] = prices or None
+            # Confirmed only when every plan was read.
+            fetched[carrier] = prices if len(prices) == len(patterns) else None
         except Exception as exc:  # preserve previous, never wipe
             print(f"{carrier}: plan page FAILED ({exc}); preserving catalog")
             fetched[carrier] = None
+    if "T-Mobile" not in done:
+        try:
+            fetched["T-Mobile"] = confirm_tmobile(
+                fetch_tmobile_terms(), catalog["carriers"]["T-Mobile"]["plans"]) or None
+        except Exception as exc:
+            print(f"T-Mobile: offer terms FAILED ({exc}); preserving catalog")
+            fetched["T-Mobile"] = None
     catalog, changes = update_catalog(catalog, fetched, date)
     CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=1),
                        encoding="utf-8")
@@ -144,8 +187,8 @@ def stage_for_workflow_commit() -> None:
         return
     try:
         subprocess.run(
-            ["git", "add", str(CATALOG.relative_to(ROOT)),
-             str((MIRROR / "plan-catalog.json").relative_to(ROOT))],
+            ["git", "add", CATALOG.relative_to(ROOT).as_posix(),
+             (MIRROR / "plan-catalog.json").relative_to(ROOT).as_posix()],
             cwd=ROOT, check=True, capture_output=True, text=True)
         print("plan catalog staged for workflow commit")
     except Exception as exc:

@@ -37,3 +37,9 @@ def test_stage_for_workflow_commit():
         assert args[:2] == ["git", "add"]
         assert "public/data/forward-programs.json" in args
         assert "public/downloads/deep-promotions/forward-programs.json" in args
+
+
+def load_tests(loader, tests, pattern):
+    """`unittest discover` (the workflow's runner) does not see plain functions."""
+    import unittest
+    return unittest.TestSuite(unittest.FunctionTestCase(f) for n, f in sorted(globals().items()) if n.startswith("test_"))

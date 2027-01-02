@@ -18,6 +18,7 @@ class DailyGapsTest(unittest.TestCase):
             "tmobile-snapshot.json": {"meta": {"snapshotDate": today}, "promotions": [1]},
             "manufacturer-direct.json": {"manufacturers": {"Apple": fresh}},
             "channels.json": {"channels": {"BBY": {**fresh, "stale": True}, "Dish": fresh}},
+            "plan-catalog.json": {"carriers": {"AT&T": {"checkedDate": today}}},
             "ca/canada.json": {"observedDate": today, "bell": {"stale": False}},
             "verizon-lookups.json": {"productPages": today, "models": {
                 "A": {"date": today, "offers": [["p", 900]]}}},
