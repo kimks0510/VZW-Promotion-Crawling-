@@ -99,5 +99,25 @@ class AppleCarrierTermsTest(unittest.TestCase):
         self.assertEqual(len(rec["tradeIn"]["generationTiers"]), 1)
 
 
+    def test_unread_apple_page_keeps_the_last_apple_offers(self):
+        import json, sys, tempfile
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+        import collect_deep_promotions as deep
+        with tempfile.TemporaryDirectory() as folder:
+            last = Path(folder) / "att.json"
+            last.write_text(json.dumps({"promotions": [
+                {"id": "apple-store-x", "observedDate": "2027-01-01"},
+                {"id": "att-y", "observedDate": "2027-01-01"}]}), encoding="utf-8")
+            saved, deep._apple_offers = deep._apple_offers, []
+            try:
+                for date, kept in (("2027-01-02", ["apple-store-x"]), ("2027-01-06", [])):
+                    records = []
+                    deep.apply_apple_terms(records, "AT&T", date, last)
+                    self.assertEqual([r["id"] for r in records], kept)
+            finally:
+                deep._apple_offers = saved
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -22,6 +22,7 @@ import os
 import re
 import shutil
 import sys
+from datetime import date as day
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -95,8 +96,19 @@ def write_reports(carrier: str, records: list[dict], date: str, label: str) -> l
     return written
 
 
-def apply_apple_terms(records: list[dict], carrier: str, date: str) -> None:
-    """Failure-isolated: without Apple's page the carrier records stand alone."""
+def keep_apple_offers(records: list[dict], previous: Path, date: str) -> int:
+    """Apple-only offers of the last file, for up to three days without Apple's
+    page: a page we could not read does not mean the offers ended."""
+    old = json.loads(previous.read_text(encoding="utf-8")) if previous.exists() else {}
+    kept = [r for r in old.get("promotions") or []
+            if str(r.get("id")).startswith("apple-store-") and
+            (day.fromisoformat(date) - day.fromisoformat(r["observedDate"])).days <= 3]
+    records.extend(kept)
+    return len(kept)
+
+
+def apply_apple_terms(records: list[dict], carrier: str, date: str, previous: Path) -> None:
+    """Failure-isolated: without Apple's page the last Apple offers stay."""
     global _apple_offers
     try:
         if _apple_offers is None:
@@ -108,6 +120,8 @@ def apply_apple_terms(records: list[dict], carrier: str, date: str) -> None:
               f"{apple_carrier_terms.apply(records, carrier, _apple_offers, date)}")
     except Exception as exc:
         print(f"Apple carrier terms {carrier} FAILED ({exc}); continuing.")
+    if not any(o["carrier"] == carrier for o in _apple_offers or []):
+        print(f"Apple carrier terms {carrier}: kept {keep_apple_offers(records, previous, date)}")
 
 
 _apple_offers: list[dict] | None = None
@@ -160,7 +174,7 @@ def collect_verizon(date: str, status: dict, history: dict) -> None:
         status["verizon"] = {"ok": False, "httpStatus": code,
                              "error": "0 records", "preservedPrevious": True}
         return
-    apply_apple_terms(records, "Verizon", date)
+    apply_apple_terms(records, "Verizon", date, previous_path)
     # Observed period: fold today's successful run into history first,
     # then attach first/last-seen to both views and the reports.
     update_observed_history(history, "Verizon", records, date, collection_ok=True)
@@ -233,8 +247,8 @@ def collect_legacy(carrier: str, snapshot_name: str, out_name: str,
         named = fill_tmobile_devices(
             records, json.loads(credits_path.read_text(encoding="utf-8")))
         print(f"T-Mobile deep: trade-in phones named on {named} offers")
-    if not stale:
-        apply_apple_terms(records, carrier, snap_date)
+    # Also on yesterday's snapshot: skipping it dropped Apple's own offers.
+    apply_apple_terms(records, carrier, snap_date, DATA / out_name)
     # A stale snapshot (AT&T 403-preserved) is not a fresh observation and
     # must not end or extend anything; fresh snapshots update normally.
     update_observed_history(history, carrier, records, snap_date,
