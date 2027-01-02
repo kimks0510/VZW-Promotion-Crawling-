@@ -1832,14 +1832,14 @@ export function CalendarView({ deep, freshness, status, catalog, manufacturer, c
               style={{ height: labelH + row.lines.length * laneH + 7 }}>
               {phone ? <div className="cal-left cal-phone-label" onClick={() => openDetail(row.offers[0])}>
                 <span className={`cal-vendor vendor-${row.brand}`}><b>{vendorLabel(row.brand)}</b></span>
-                <strong>{displayModel(row.model)}</strong><em>{row.categoryLabel || categoryLabel(row.category)}</em>
+                <strong>{displayModel(row.model)}</strong><em className={`cal-cat cat-${row.category.replace("/", "")}`}>{row.categoryLabel || categoryLabel(row.category)}</em>
                 <small>{[carriers?.length !== 1 && row.carrier, row.seg.label, row.condition, row.retail != null && `RRP ${money(row.retail, 0, row.offers[0].currency)}`].filter(Boolean).join(" · ")}{row.offers.some(checkNote) && <i className="cal-verify">확인 필요</i>}</small>
               </div> : <div className="cal-left cal-rowlabel" data-offer={row.offers[0].id} onClick={() => openDetail(row.offers[0])}>
                 {has("act") && <span className={`cal-act act-${row.carrier.replace(/[^a-z]/gi, "")}`} style={{ width: colW.act }}>{row.carrier}</span>}
                 <span className={`cal-vendor vendor-${row.brand}`} style={{ width: colW.vendor }}><b>{vendorLabel(row.brand)}</b></span>
                 {has("seg") && <span className={`cal-seg seg-${row.brand}`} style={{ width: colW.seg }}>{row.seg.label}</span>}
                 <span className="cal-model" style={{ width: colW.model }}><b>{displayModel(row.model)}</b>{(row.retail != null || launchNote(row, country)) && <small>{row.retail != null && ((s) => s && s.price < s.msrp ? <><s>{money(s.msrp, 0)}</s> <b className="cal-cut">{money(s.price, 0)}</b></> : `${row.offers[0]?.currency === "CAD" ? "CA" : ""}${money(row.retail, 0)}`)(row.offers.find((o) => o.store && o.status === "ongoing")?.store)}{launchNote(row, country) && <i className="cal-launched">{launchNote(row, country)}</i>}</small>}</span>
-                {has("cat") && <span style={{ width: colW.cat }}>{row.categoryLabel || categoryLabel(row.category)}</span>}
+                {has("cat") && <span style={{ width: colW.cat }}><b className={`cal-cat cat-${row.category.replace("/", "")}`}>{row.categoryLabel || categoryLabel(row.category)}</b></span>}
                 {has("tier") && <span className={`cal-tiercol ${row.tiered ? "split" : ""}`} style={{ width: colW.tier }}>
                   {row.tiered && row.lines.map(({ o, tier }, i) => <b key={i} data-offer={o.id}
                     className={tier?.n ? "lower" : i ? "next" : ""} onClick={(e) => { e.stopPropagation(); openDetail(o); }}>

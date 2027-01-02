@@ -1915,15 +1915,15 @@ body{
 
 /* ===== Calm timeline (2027-01-02) =====
    Bars: a pale tint of the category, no border, stripe or shadow; MRC is the one bold figure. Blue is kept for what is selected. */
-:root{--ti:#3b6fd4;--eip:#1f9468;--crm:#7b61c9;--etc:#c27a1a;--rrp:#9aa4b0;--paper:#fff;--line:#e6e9ed}
-[data-theme="dark"]{--ti:#6d9bf0;--eip:#45b98a;--crm:#a48fe6;--etc:#dba04a;--rrp:#7d8794;--paper:#1b1c21;--line:#2b2f37}
+:root{--ti:#2f6fe0;--eip:#1baf7a;--crm:#c2338f;--etc:#eda100;--rrp:#9aa4b0;--paper:#fff;--line:#e6e9ed}
+[data-theme="dark"]{--ti:#4a86e8;--eip:#1f9e6c;--crm:#c94f9c;--etc:#c98500;--rrp:#7d8794;--paper:#1b1c21;--line:#2b2f37}
 body{background:#f6f7f9}
 [data-theme="dark"] body,body[data-theme="dark"]{background:#121317}
 .topbar,.cal-filters,.cal-main{box-shadow:none;border:1px solid var(--line)}
 .cat-TI,.cat-RV{--cat:var(--ti)}.cat-EIP{--cat:var(--eip)}.cat-CRM{--cat:var(--crm)}.cat-ETC{--cat:var(--etc)}.cat-PLAIN,.cat-참고,.cat-TIV{--cat:var(--rrp)}
-.cal-row .cal-bar[class*="cat-"],[data-theme="dark"] .cal-row .cal-bar[class*="cat-"]{border:0;border-radius:5px;--tint:18%;background:color-mix(in srgb,var(--cat) var(--tint),var(--paper));box-shadow:none;color:var(--ink);font-weight:500}
-.cal-row .cal-bar.lower[class*="cat-"],[data-theme="dark"] .cal-row .cal-bar.lower[class*="cat-"]{--tint:9%}
-.cal-row .cal-bar[class*="cat-"]:hover,[data-theme="dark"] .cal-row .cal-bar[class*="cat-"]:hover{--tint:26%}
+.cal-row .cal-bar[class*="cat-"],[data-theme="dark"] .cal-row .cal-bar[class*="cat-"]{border:0;border-radius:5px;--tint:30%;background:color-mix(in srgb,var(--cat) var(--tint),var(--paper));box-shadow:none;color:var(--ink);font-weight:500}
+.cal-row .cal-bar.lower[class*="cat-"],[data-theme="dark"] .cal-row .cal-bar.lower[class*="cat-"]{--tint:17%}
+.cal-row .cal-bar[class*="cat-"]:hover,[data-theme="dark"] .cal-row .cal-bar[class*="cat-"]:hover{--tint:40%}
 .cal-row .cal-bar.selected[class*="cat-"]{outline:2px solid #3182f6;outline-offset:0}
 .cal-row .cal-bar.cat-TIV.down[class*="cat-"]{--cat:#3b6fd4}
 .cal-row .cal-bar.cat-TIV.up[class*="cat-"]{--cat:#d2574d}
@@ -2010,7 +2010,7 @@ body{background:#f6f7f9}
 .mrc-table-row small{font-size:11.5px;color:var(--ink-3)}
 .mrc-table-row:hover{background:var(--soft-bg)}
 .mrc-table-row.active,[data-theme="dark"] .mrc-table-row.active{background:var(--soft-bg)}
-.mrc-table-row b.win{color:var(--eip)}.mrc-table-row b.lose{color:#d2574d}
+.mrc-table-row b.win{color:#1f9468}.mrc-table-row b.lose{color:#d2574d}
 
 /* 닷컴 TIV */
 .tiv-view{--rule:var(--line);--card:#fff;--sub:var(--ink-3)}
@@ -2029,9 +2029,9 @@ body{background:#f6f7f9}
 .tiv-table tr.start td{border-top:1px solid var(--ink-3)}
 .tiv-table td button{font-weight:600}
 .tiv-table td.now{background:var(--soft-bg)}
-.tiv-bar,.tiv-key,[data-theme="dark"] .tiv-bar,[data-theme="dark"] .tiv-key{--cat:var(--rrp);color:var(--ink);font-weight:600;background:color-mix(in srgb,var(--cat) 18%,var(--paper))}
-.tiv-bar.down,.tiv-key.down,[data-theme="dark"] .tiv-bar.down,[data-theme="dark"] .tiv-key.down{--cat:#3b6fd4;background:color-mix(in srgb,var(--cat) 18%,var(--paper))}
-.tiv-bar.up,.tiv-key.up,[data-theme="dark"] .tiv-bar.up,[data-theme="dark"] .tiv-key.up{--cat:#d2574d;background:color-mix(in srgb,var(--cat) 18%,var(--paper))}
+.tiv-bar,.tiv-key,[data-theme="dark"] .tiv-bar,[data-theme="dark"] .tiv-key{--cat:var(--rrp);color:var(--ink);font-weight:600;background:color-mix(in srgb,var(--cat) 28%,var(--paper))}
+.tiv-bar.down,.tiv-key.down,[data-theme="dark"] .tiv-bar.down,[data-theme="dark"] .tiv-key.down{--cat:#3b6fd4;background:color-mix(in srgb,var(--cat) 28%,var(--paper))}
+.tiv-bar.up,.tiv-key.up,[data-theme="dark"] .tiv-bar.up,[data-theme="dark"] .tiv-key.up{--cat:#d2574d;background:color-mix(in srgb,var(--cat) 28%,var(--paper))}
 .tiv-bar span{padding-left:8px}
 @media(max-width:760px){
   .mrc-compare{padding:12px}
@@ -2065,4 +2065,11 @@ body{background:#f6f7f9}
 .tiv-table td,[data-theme="dark"] .tiv-table td{color:var(--ink)}
 .tiv-table td.cal-down,[data-theme="dark"] .tiv-table td.cal-down{color:#3b82e0}
 .tiv-table td.cal-up,[data-theme="dark"] .tiv-table td.cal-up{color:#d2574d}
-.cal-card header em{padding:2px 7px;border-radius:5px;background:color-mix(in srgb,var(--cat) 18%,var(--paper))}
+.cal-card header em{padding:2px 7px;border-radius:5px;background:color-mix(in srgb,var(--cat) 28%,var(--paper))}
+/* Type is told by the whole fill, and named in the same colour in the Category column (tints after Notion's DESIGN.md). */
+.cal-cat[class*="cat-"],.cal-phone-label em.cal-cat{display:inline-block;padding:2px 8px;border-radius:5px;background:color-mix(in srgb,var(--cat) 30%,var(--paper));color:var(--ink);font-size:11.5px;font-weight:600;font-style:normal;line-height:1.4;white-space:nowrap}
+.cal-swatch[class*="cat-"]{background:color-mix(in srgb,var(--cat) 55%,var(--paper))}
+.cal-bar .cal-bt em{color:var(--ink-2)}
+.cal-phone-label em.cal-cat{flex:0 0 auto;justify-self:start;width:auto}
+[data-theme="dark"] .cal-row .cal-left .cal-seg{color:var(--ink-2)}
+[data-theme="dark"] .cal-row .cal-left .act-Verizon{color:#ff7b78}
