@@ -2160,3 +2160,5 @@ body{background:#f6f7f9}
   .primary-nav{background:var(--paper)}
 }
 @media(max-width:760px){.cal-fit .cal-gantt-head{top:58px}.cal-fit .cal-day-head{top:94px}}
+.tiv-bar.old,[data-theme="dark"] .tiv-bar.old{background:none;border:1px dashed var(--ink-3);line-height:22px;color:var(--ink-2)}
+.tiv-bar.old small{margin-left:5px;font-weight:500}

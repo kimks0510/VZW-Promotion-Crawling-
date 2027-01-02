@@ -42,6 +42,19 @@ class CanadaCollectorTest(unittest.TestCase):
         self.assertEqual(got[0]["last"], "2027-01-01")  # not read today: its date stays
         self.assertEqual(len(got), 5)
 
+    def test_apple_guide_list(self):
+        rows = "".join(f"<tr><td>iPhone {n}</td><td>Up to ${n}0</td></tr>" for n in range(11, 31))
+        page = ("<p>listed when we checked it on October 20, 2026. iPhone Apple's top</p><table>" + rows
+                + "<tr><td>iPhone SE (3rd generation)</td><td>Up to $1,115</td></tr></table>Apple changes these values")
+        got = cc.parse_apple_ca_guide(page)
+        self.assertEqual((got["date"], len(got["values"]), got["values"]["iPhone SE (3rd generation)"]),
+                         ("2026-10-20", 21, 1115))
+        self.assertIsNone(cc.parse_apple_ca_guide("<p>when we checked it on October 20, 2026</p>"))
+        data = cc.track_apple_guide({"appleListHistory": [got]}, {}, lambda url: (200, page))
+        self.assertEqual(len(data["appleListHistory"]), 1)  # same date: nothing new
+        data = cc.track_apple_guide({"appleListHistory": [got]}, {}, lambda url: (500, ""))
+        self.assertEqual(data["appleListHistory"], [got])
+
     def test_bell_cards_flex_buyout_separate(self):
         cards = cc.parse_bell_cards(BELL)
         self.assertEqual(len(cards), 2)

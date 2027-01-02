@@ -4750,5 +4750,44 @@
    "first": "2027-01-02",
    "last": "2027-01-02"
   }
+ ],
+ "appleListHistory": [
+  {
+   "date": "2026-10-20",
+   "source": "Vilicus",
+   "url": "https://vilicuselectronics.ca/guides/trade-in-vs-sell-iphone-canada",
+   "values": {
+    "iPhone 17 Pro Max": 1415,
+    "iPhone 17 Pro": 1200,
+    "iPhone Air": 835,
+    "iPhone 17": 835,
+    "iPhone 16 Pro Max": 1020,
+    "iPhone 16 Pro": 915,
+    "iPhone 16 Plus": 680,
+    "iPhone 16": 660,
+    "iPhone 16e": 470,
+    "iPhone 15 Pro Max": 730,
+    "iPhone 15 Pro": 625,
+    "iPhone 15 Plus": 465,
+    "iPhone 15": 435,
+    "iPhone 14 Pro Max": 595,
+    "iPhone 14 Pro": 480,
+    "iPhone 14 Plus": 335,
+    "iPhone 14": 325,
+    "iPhone 13 Pro Max": 450,
+    "iPhone 13 Pro": 385,
+    "iPhone 13": 285,
+    "iPhone 13 mini": 200,
+    "iPhone 12 Pro Max": 315,
+    "iPhone 12 Pro": 265,
+    "iPhone 12": 180,
+    "iPhone 12 mini": 120,
+    "iPhone 11 Pro Max": 195,
+    "iPhone 11 Pro": 185,
+    "iPhone 11": 150,
+    "iPhone SE (3rd generation)": 115,
+    "iPhone SE (2nd generation)": 55
+   }
+  }
  ]
 }

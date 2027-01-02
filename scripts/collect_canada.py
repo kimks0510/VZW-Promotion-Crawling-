@@ -60,6 +60,7 @@ ROGERS_API_URL = ("https://www.rogers.com/api/catalogds/v1/local/"
 ROGERS_HEADERS = {"applicationid": "rogers.com", "lang": "en",
                   "province": "ON", "Accept": "application/json"}
 APPLE_CA_URL = "https://www.apple.com/ca/shop/trade-in"
+APPLE_CA_GUIDE_URL = "https://vilicuselectronics.ca/guides/trade-in-vs-sell-iphone-canada"
 # Verified live 2026-12-30 from VM: Ultra/S26/Fold8/Flip8 200 with
 # JSON-LD variant prices + script trade-in credits; S26+/S26 FE buy
 # slugs 404 on samsung.com/ca, so they are not collected (unknown,
@@ -222,6 +223,37 @@ def parse_samsung_ca_values(page_html):
         name = re.sub(r"^(?!Galaxy)", "Galaxy ", name)
         best[name] = max(best.get(name, 0), int(value))
     return [{"device": d, "value": v} for d, v in best.items()]
+
+
+def parse_apple_ca_guide(page_html):
+    """{date, source, url, values}: Apple Canada's full iPhone list as a
+    Canadian repair shop copied it, with the day it looked. Apple's own page
+    states only the newest four; its full list is closed to robots."""
+    text = _text(page_html)
+    day = re.search(r"when we checked it on (\w+ \d{1,2}, \d{4})", text)
+    table = text[day.end():].split("Apple changes these values")[0] if day else ""
+    values = {name: int(value.replace(",", "")) for name, value in re.findall(
+        r"(iPhone (?:\d|Air|SE)[^$]{0,30}?) Up to \$([\d,]+)", table)}
+    if len(values) < 20:
+        return None
+    return {"date": datetime.strptime(day.group(1), "%B %d, %Y").date().isoformat(),
+            "source": "Vilicus", "url": APPLE_CA_GUIDE_URL, "values": values}
+
+
+def track_apple_guide(previous, dataset, fetcher=fetch):
+    """Keeps every dated copy of the list; a failed read changes nothing."""
+    kept = (previous or {}).get("appleListHistory") or []
+    try:
+        status, body = fetcher(APPLE_CA_GUIDE_URL)
+        found = parse_apple_ca_guide(body) if status == 200 else None
+        print(f"Apple CA guide: HTTP {status} list {found and found['date']}")
+    except Exception as exc:
+        print(f"Apple CA guide FAILED ({exc}); keeping previous")
+        found = None
+    if found and all(k["date"] < found["date"] for k in kept):
+        kept = kept + [found]
+    dataset["appleListHistory"] = kept
+    return dataset
 
 
 def track_trade_values(previous, dataset, date):
@@ -1004,6 +1036,7 @@ def main():
                      "SamsungCA": None}}
     dataset = track_prices(previous, update_dataset(previous, fresh, date))
     dataset = track_trade_values(previous, dataset, date)
+    dataset = track_apple_guide(previous, dataset)
     DATA.mkdir(parents=True, exist_ok=True)
     DATASET.write_text(json.dumps(dataset, ensure_ascii=False, indent=1),
                        encoding="utf-8")
