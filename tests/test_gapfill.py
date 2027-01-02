@@ -108,6 +108,11 @@ class VerizonProspectTest(unittest.TestCase):
         self.assertEqual([t["credit"] for t in today["planTiers"]], [1200, 1020, 840])
         self.assertEqual(today["tradeIn"]["generationTiers"], gens)
         self.assertEqual(today["carriedFrom"], "2026-12-01")
+        # A price change moves the monthly of a carried credit too.
+        dearer = rec("2026-12-02", [1200, 1200, 1200], [], [])
+        dearer.update(retail=1380, termMonths=36)
+        carry_verizon([dearer], old)
+        self.assertEqual([t["monthly"] for t in dearer["planTiers"]], [0, 10, 15])
         # The day the amounts were read survives a second failed run.
         again = rec("2026-12-03", [1200, 1200, 1200], [], [])
         carry_verizon([again], {"promotions": [today]})

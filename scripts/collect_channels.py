@@ -704,19 +704,23 @@ def _preserve(previous, fresh):
             channels[account] = kept
     # Amazon rotates one query a day: models another day found stay, with their
     # own check date, until a full round and two spare days have passed.
-    amazon, old = channels.get("Amazon"), prev_channels.get("Amazon") or {}
-    if amazon and old.get("offers"):
+    # Best Buy shows one priced card per search, not always the phone asked
+    # for, so a phone missing from today's cards stays a few days as well.
+    for account, days in (("Amazon", len(AMAZON_QUERIES) + 2), ("BBY", 3)):
+        section, old = channels.get(account), prev_channels.get(account) or {}
+        if not section or not old.get("offers"):
+            continue
         today = datetime.strptime(fresh["observedDate"], "%Y-%m-%d")
-        fresh_offers = [] if amazon.get("stale") else amazon["offers"]
+        fresh_offers = [] if section.get("stale") else section["offers"]
         have = {o["model"] for o in fresh_offers}
         kept = []
         for o in old["offers"]:
             day = o.get("sourceCheckedDate") or old.get("observedDate")
             if (o["model"] not in have and day and
                     (today - datetime.strptime(day, "%Y-%m-%d")).days
-                    <= len(AMAZON_QUERIES) + 2):
-                kept.append({**o, "sourceCheckedDate": day, "sourceNote": f"Amazon {day} 확인"})
-        channels["Amazon"] = {**amazon, "offers": fresh_offers + kept}
+                    <= days):
+                kept.append({**o, "sourceCheckedDate": day, "sourceNote": f"{section['brandLabel']} {day} 확인"})
+        channels[account] = {**section, "offers": fresh_offers + kept}
     # First-seen date carries over while an offer's terms stay the same, so
     # bars grow day by day instead of restarting at every collection.
     def terms(o):

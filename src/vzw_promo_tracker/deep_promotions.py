@@ -1790,7 +1790,11 @@ def carry_verizon(records: list[dict], previous: dict) -> int:
             if was.get("credit") is None or tier.get("credit") == was["credit"] \
                     or not (redo or tier.get("credit") is None):
                 continue
-            tier.update(credit=was["credit"], monthly=was["monthly"])
+            # The phone's price is today's; only the credit is carried.
+            monthly = _monthly_from_credit(
+                rec.get("retail"), was["credit"], rec.get("termMonths"))
+            tier.update(credit=was["credit"],
+                        monthly=was["monthly"] if monthly is None else monthly)
             label = tier["label"].lower()
             rec["unknownFields"] = [u for u in rec["unknownFields"]
                                     if not u.startswith(f"planTiers.{label}")]

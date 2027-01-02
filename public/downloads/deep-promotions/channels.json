@@ -1164,7 +1164,7 @@
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+ultra+unlocked",
      "evidenceText": "Samsung - Galaxy S26 Ultra 256GB (Unlocked) - Black Loading... Compare Related searches galaxy s25 rtx 5070 ti iphone 17 pro max unlocked iphone 17 pro unlocked Rating 4.9 out of 5 stars with 571 reviews 4.9 (571 reviews) Top Deal Top Deal $1,049.99 $ 1,049 99 Save $350 The comparable value is Comp. Value: $1,399.99",
-     "firstSeenDate": "2027-01-01"
+     "firstSeenDate": "2026-12-30"
     },
     {
      "account": "BBY",
@@ -1344,7 +1344,7 @@
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+18+pro+max+unlocked",
      "evidenceText": "Apple - iPhone 18 Pro Max 256GB - Black (AT&T) Sponsored Sponsored Sponsored Related searches iphone 17 pro max unlocked iphone 17 pro max iphone 18 pro unlocked iphone 18 unlocked iphone 17 Rating 4.7 out of 5 stars with 136 reviews 4.7 (136 reviews) $36.12 per month $ 36 12 /mo. for 36 months",
-     "firstSeenDate": "2027-01-01"
+     "firstSeenDate": "2026-12-31"
     },
     {
      "account": "BBY",
@@ -1384,7 +1384,7 @@
      "sourceType": "public-page",
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+17+pro+max+unlocked",
      "evidenceText": "Apple - iPhone 17 Pro Max 256GB (Unlocked) - Cosmic Orange Rating 4.8 out of 5 stars with 175 reviews 4.8 (175 reviews) Loading... Compare Sponsored Sponsored Sponsored Related searches iphone 18 pro max iphone 18 pro max unlocked iphone 16 pro max unlocked iphone 17 pro unlocked iphone 16 pro max $1,199.99",
-     "firstSeenDate": "2027-01-01"
+     "firstSeenDate": "2026-12-31"
     },
     {
      "account": "BBY",
@@ -1445,6 +1445,94 @@
      "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+air+unlocked",
      "evidenceText": "Apple - iPhone Air 256GB (Unlocked) - Sky Blue Sponsored Sponsored Related searches iphone unlocked iphone 17 unlocked iphone 17 iphone 16 unlocked iphone 17 pro Rating 4.7 out of 5 stars with 545 reviews 4.7 (545 reviews) Loading... + 6 offers for you Pickup unavailable Get it by Wed, Jan 6 • FREE See Details Compare Top Deal Top Deal $999.99 $ 999 99 Save $100 The comparable value is Comp. Value",
      "firstSeenDate": "2026-12-30"
+    },
+    {
+     "account": "BBY",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Samsung",
+     "model": "Galaxy S26+ 256GB",
+     "category": "ETC",
+     "credit": 24.0,
+     "upfrontPrice": 1175.99,
+     "retailPrice": 1199.99,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Best Buy unlocked, search 'galaxy s26 plus unlocked'",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+s26+plus+unlocked",
+     "evidenceText": "Samsung - Galaxy S26+ 256GB (Unlocked) - Black Loading... Compare Sponsored Sponsored Sponsored Rating 4.8 out of 5 stars with 310 reviews 4.8 (310 reviews) $1,175.99 $ 1,175 99 Save $24 The comparable value is Comp. Value: $1,199.99",
+     "firstSeenDate": "2027-01-01",
+     "sourceCheckedDate": "2027-01-01",
+     "sourceNote": "Best Buy 2027-01-01 확인"
+    },
+    {
+     "account": "BBY",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Apple",
+     "model": "iPhone 16e 128GB - Apple Intelligence",
+     "category": "ETC",
+     "credit": null,
+     "upfrontPrice": 599.99,
+     "retailPrice": null,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Best Buy unlocked, search 'iphone 16 unlocked'",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+16+unlocked",
+     "evidenceText": "Apple - iPhone 16e 128GB - Apple Intelligence (Unlocked) - White Loading... Compare Sponsored Sponsored Sponsored Related searches iphone 17 unlocked iphone 15 unlocked iphone 17 iphone unlocked iphone 15 Rating 4.7 out of 5 stars with 576 reviews 4.7 (576 reviews) $599.99",
+     "firstSeenDate": "2027-01-01",
+     "sourceCheckedDate": "2027-01-01",
+     "sourceNote": "Best Buy 2027-01-01 확인"
+    },
+    {
+     "account": "BBY",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Samsung",
+     "model": "Galaxy Z Fold8 Ultra 512GB",
+     "category": "ETC",
+     "credit": null,
+     "upfrontPrice": 2299.99,
+     "retailPrice": null,
+     "monthly": null,
+     "termMonths": null,
+     "planCondition": null,
+     "headline": "Best Buy unlocked, search 'galaxy z fold8 ultra unlocked'",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=galaxy+z+fold8+ultra+unlocked",
+     "evidenceText": "Samsung - Galaxy Z Fold8 Ultra 512GB (Unlocked) - Graphite Sponsored Sponsored Sponsored Rating 4.9 out of 5 stars with 48 reviews 4.9 (48 reviews) $2,299.99",
+     "firstSeenDate": "2026-12-31",
+     "sourceCheckedDate": "2026-12-31",
+     "sourceNote": "Best Buy 2026-12-31 확인"
+    },
+    {
+     "account": "BBY",
+     "channelGroup": "NR",
+     "parentCarrier": null,
+     "requiresBroadband": false,
+     "brand": "Apple",
+     "model": "iPhone 17 256GB",
+     "category": "EIP",
+     "credit": null,
+     "upfrontPrice": null,
+     "retailPrice": null,
+     "monthly": 25.83,
+     "termMonths": 36,
+     "planCondition": "BBY Verizon 개통",
+     "headline": "Best Buy Verizon activation, search 'iphone 16 unlocked'",
+     "sourceType": "public-page",
+     "sourceUrl": "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+16+unlocked",
+     "evidenceText": "Apple - iPhone 17 256GB - Lavender (Verizon) Sponsored Sponsored Sponsored Related searches iphone 17 unlocked iphone 15 unlocked iphone 17 iphone unlocked iphone 15 Rating 4.8 out of 5 stars with 130 reviews 4.8 (130 reviews) $25.83 per month $ 25 83 /mo. for 36 months",
+     "firstSeenDate": "2026-12-31",
+     "sourceCheckedDate": "2026-12-31",
+     "sourceNote": "Best Buy 2026-12-31 확인"
     }
    ],
    "source": {

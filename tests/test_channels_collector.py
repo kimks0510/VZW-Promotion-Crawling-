@@ -165,6 +165,17 @@ class ChannelsCollectorTest(unittest.TestCase):
         d = ch._preserve(d, data("2027-01-10", "iPhone 17"))
         self.assertEqual([o["model"] for o in d["channels"]["Amazon"]["offers"]], ["iPhone 17", "Galaxy A57"])
 
+    def test_bby_phone_missing_from_the_cards_stays_three_days(self):
+        def data(date, model):
+            return {"observedDate": date, "channels": {"BBY": ch._section(
+                "BBY", [ch._offer("BBY", model, upfrontPrice=500.0)], date, "u")}}
+        d = ch._preserve(None, data("2026-12-30", "iPhone 17"))
+        d = ch._preserve(d, data("2027-01-02", "iPhone 17e"))
+        self.assertEqual([(o["model"], o.get("sourceCheckedDate")) for o in d["channels"]["BBY"]["offers"]],
+                         [("iPhone 17e", None), ("iPhone 17", "2026-12-30")])
+        d = ch._preserve(d, data("2027-01-03", "iPhone 17e"))
+        self.assertEqual([o["model"] for o in d["channels"]["BBY"]["offers"]], ["iPhone 17e"])
+
     def test_first_seen_carries_while_terms_match(self):
         def data(date, credit):
             return {"observedDate": date, "channels": {"Comcast": ch._section(
