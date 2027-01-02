@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { Fragment, useEffect, useMemo, useState } from "react";
 import { AlertTriangle, Search } from "lucide-react";
 import { findPlan, tierEconomics } from "./plans.jsx";
 import { T_MIX_PICKS, tierCell } from "./deep.jsx";
@@ -21,6 +21,7 @@ const DEFAULT_COL_W = { act: 72, vendor: 54, seg: 76, model: 192, cat: 66, tier:
 // High/Mid/Low. Bars too short for that show less; hover has everything.
 const BAR_FULL_W = 520, BAR_DEVICE_W = 342, BAR_MRC_W = 190, BAR_TIV_W = 620;
 const LANE_H = 27;
+const PHONE = "(max-width:760px)";
 // Time scale of a maker's own store, whose rows carry a year of TIV history.
 const ZOOMS = [["day", "일"], ["week", "주", 9], ["month", "월", 3.2]];
 const T_MIX_NAMES = { High: "Loaded", Mid: "More", Low: "Standard" };
@@ -468,7 +469,7 @@ export function caOffers(canada) {
     const brand = key.replace(/CA$/, "");
     const rows = (entry.models || []).map((m) => ({ model: m.model, credit: m.tradeInCreditUpTo,
         retail: m.products?.[0]?.listPriceFrom ?? null }))
-      .concat((entry.tradeIn?.perModelTable || []).filter((t) => /iphone|galaxy/i.test(t.device))
+      .concat((entry.tradeIn?.perModelTable || []).filter((t) => /^(?!toward ).*(?:iphone|galaxy)/i.test(t.device)) // "toward X" repeats model X
         .map((t) => ({ model: t.device, credit: t.maxCredit, retail: null })));
     for (const row of rows) {
       push({
@@ -594,7 +595,7 @@ function amountText(o) {
   if (o.category === "참고") {
     return o.netPrice != null
       ? `실구매 ${money(o.netPrice, 0, o.currency)} (RRP ${money(o.retail, 0, o.currency)} − TIV ${money(o.credit, 0, o.currency)}) · 월 ${money(o.monthly, 2, o.currency)}`
-      : `TIV 최대 ${o.credit != null ? money(o.credit, 0, o.currency) : "미확인"} · RRP 미확인`;
+      : `TIV 최대 ${o.credit != null ? money(o.credit, 0, o.currency) : "미확인"}${o.retail == null ? " · RRP 미확인" : ""}`;
   }
   if (o.isCommon) {
     const fee = /fee|charge/i.test(o.model);
@@ -641,6 +642,10 @@ function checkNote(o) {
   return null;
 }
 
+// One plan's amount as shown: "?" unread, "–" not offered on that plan.
+const cellAmount = (c, key, f) => c[key] == null && c.unknown ? "?" : c[key] == null && (c.gated || (c.hidden && key !== "credit")) ? "–"
+  : c.hidden && key === "credit" ? "비공개" : f(c[key]);
+
 const mmdd = (t) => fmtDate(t).slice(5).replace("-", "/");
 function BarText({ offer: o, width, tier }) {
   const cells = tierCells(o, tier);
@@ -666,8 +671,7 @@ function BarText({ offer: o, width, tier }) {
   const on = cells.filter((c) => !c.gated);
   // Lower tiers without this offer: the gate is said once after the credits.
   const trailing = on.length < 3 && cells.slice(on.length).every((c) => c.gated);
-  const amount = (c, key, f) => c[key] == null && c.unknown ? "?" : c[key] == null && (c.gated || (c.hidden && key !== "credit")) ? "–"
-    : c.hidden && key === "credit" ? "비공개" : f(c[key]);
+  const amount = cellAmount;
   const usd = (digits) => (v) => money(v, digits, o.currency);
   return <><span className="cal-bt cal-bt-tiers">
     <span><em>MRC</em>{join(cells, (c) => amount(c, "mrc", usd(1)))}</span>
@@ -676,6 +680,41 @@ function BarText({ offer: o, width, tier }) {
       : <>{join(trailing ? on : cells, (c) => amount(c, "credit", usd(0)))}{trailing && <span className="gate"> {planGate(o)}</span>}</>}</span>}
     {tier?.g.tivMin != null && width >= BAR_TIV_W && <span className="sub"><em>TIV</em>${tier.g.tivMin}+</span>}
   </span></>;
+}
+
+// Phone: one card per offer. A calendar row needs 700px before its first bar.
+const segHead = (rank) => rank >= 900 ? "기타"
+  : ["S", "Z", "FE"][rank % 10] ? `${["S", "Z", "FE"][rank % 10]}${rank % 10 === 2 ? "" : rank < 10 ? " (N)" : ` (N-${Math.floor(rank / 10)})`}`
+  : `A ${["High", "Mid", "Entry"][Math.round((rank % 10 - SEG_TIER.A) * 10)]}`;
+function OfferCards({ rows, showCarrier, onOpen }) {
+  return <div className="cal-cards">{rows.map((row, i) => <Fragment key={row.key}>
+    {(!i || segHead(rows[i - 1].seg.rank) !== segHead(row.seg.rank)) && <h3>{segHead(row.seg.rank)}</h3>}
+    {row.offers.map((o) => {
+      const lanes = tierLanes(o), cells = tierCells(o), usd = (d) => (v) => money(v, d, o.currency);
+      return <article key={o.id} className={`cal-card cat-${o.category.replace("/", "")} ${o.status !== "ongoing" ? "ended" : ""}`}>
+        <header>
+          <span className={`cal-vendor vendor-${o.brand}`}><b>{vendorLabel(o.brand)}</b></span>
+          <button onClick={() => onOpen(o)}>{displayModel(o.model)}</button>
+          <em>{o.categoryLabel || categoryLabel(o.category)}</em>
+        </header>
+        <p>{[showCarrier && o.carrier, row.condition, o.retail != null && !o.store && `RRP ${money(o.retail, 0, o.currency)}`].filter(Boolean).join(" · ")}</p>
+        {!cells ? <strong>{amountText(o)}</strong> : <table>
+          <thead><tr><th />{cells.map((c) => <th key={c.label}>{c.label}</th>)}</tr></thead>
+          {lanes.map((tier, n) => {
+            const at = tierCells(o, tier);
+            const line = (label, key, f, cls) => <tr className={cls}><th>{label}</th>{at.map((c) => <td key={c.label}>{cellAmount(c, key, f)}</td>)}</tr>;
+            return <tbody key={n}>
+              {tier && <tr className="tier"><th colSpan={4}>Tier{tier.n + 1}{tier.g.anyCondition ? " AC" : ""}{tier.g.tivMin != null ? ` · TIV $${tier.g.tivMin}+` : ""}</th></tr>}
+              {line("MRC", "mrc", usd(1), "mrc")}
+              {line("기기", "device", (v) => deviceText(v, o.currency))}
+              {!o.isPlain && line("크레딧", "credit", usd(0))}
+            </tbody>;
+          })}
+        </table>}
+        <footer>{o.periodText}{!o.isPlain && cells?.some((c) => c.gated) && ` · 크레딧은 ${planGate(o)}`}{checkNote(o) && <i className="cal-verify">확인 필요</i>}</footer>
+      </article>;
+    })}
+  </Fragment>)}</div>;
 }
 
 // Brief hover card. Keeps its own state so pointer moves never re-render the
@@ -1365,7 +1404,25 @@ export function CalendarView({ deep, freshness, status, catalog, manufacturer, c
   // left panel: open by default at narrow 188px, toggle to collapse
   const [zoom, setZoom] = useState("day");
   const [tivOpen, setTivOpen] = useState(true);
-  const [colW, setColW] = useState(DEFAULT_COL_W); // drag header edges to resize each column
+  const [phone, setPhone] = useState(() => matchMedia(PHONE).matches);
+  useEffect(() => {
+    const mq = matchMedia(PHONE), on = () => setPhone(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  const [phoneView, setPhoneView] = useState("cards"); // "cards" | "bars"
+  const cards = phone && phoneView === "cards";
+  const [ownColW, setColW] = useState(DEFAULT_COL_W); // drag header edges to resize each column
+  const colW = phone ? { ...ownColW, vendor: 46, model: 92 } : ownColW;
+  // Phone: the detail fills the screen, so the back button closes it.
+  const detailOpen = phone && !!selected;
+  useEffect(() => {
+    if (!detailOpen) return;
+    const back = () => setSelected(null);
+    window.history.pushState({ detail: true }, "");
+    window.addEventListener("popstate", back);
+    return () => { window.removeEventListener("popstate", back); if (window.history.state?.detail) window.history.back(); };
+  }, [detailOpen]);
   // Laptop width with the detail column open: drop Acct (one account shown) and
   // Category (bar color says it) so the bars stay in view.
   const compact = !!selected && window.innerWidth > 1100 && window.innerWidth < 1700;
@@ -1424,7 +1481,9 @@ export function CalendarView({ deep, freshness, status, catalog, manufacturer, c
   const hasTiv = tiv.length > 0;
 
   const hasTiers = filtered.some((o) => tierLanes(o)[0]);
-  const shownCols = Object.keys(colW).filter((k) => (k !== "tier" || hasTiers) && (!compact || (k !== "act" && k !== "cat")));
+  const shownCols = Object.keys(colW).filter((k) => phone ? k === "vendor" || k === "model"
+    : (k !== "tier" || hasTiers) && (!compact || (k !== "act" && k !== "cat")));
+  const has = (k) => shownCols.includes(k);
   const LEFT_W = shownCols.reduce((a, k) => a + colW[k], 0);
 
   // Timeline window: the chosen look-back up to today, never before the first
@@ -1461,7 +1520,7 @@ export function CalendarView({ deep, freshness, status, catalog, manufacturer, c
   }, [scrollEl]);
   const scale = hasTiv ? ZOOMS.find(([k]) => k === zoom)[2] : null;
   const dayW = scale ? Math.max(scale, (scrollW - LEFT_W) / baseDays)
-    : Math.min(DAY_W_MAX, Math.max(DAY_W, Math.floor((scrollW - LEFT_W) / viewDays)));
+    : Math.min(DAY_W_MAX, Math.max(phone ? 13 : DAY_W, Math.floor((scrollW - LEFT_W) / viewDays)));
   // Days after today only fill the leftover width; no bar ever enters them.
   const totalDays = Math.max(baseDays, Math.floor((scrollW - LEFT_W) / dayW));
   const weeks = [];
@@ -1607,9 +1666,16 @@ export function CalendarView({ deep, freshness, status, catalog, manufacturer, c
         <button className={country === "US" ? "active" : ""} onClick={() => { onCountryChange("US"); }}>{panelOpen ? "🇺🇸 미국" : "US"}</button>
         <button className={country === "CA" ? "active" : ""} onClick={() => { onCountryChange("CA"); }}>{panelOpen ? "🇨🇦 캐나다" : "CA"}</button>
       </div>
+      {phone && !panelOpen && <>
+        <div className="cal-strip" aria-label="어카운트">{(country === "US" ? ACCOUNT_GROUPS.flatMap((g) => g.accounts) : carrierNames)
+          .filter((c) => allOffers.some((o) => o.carrier === c)).map((c) => <button key={c} aria-pressed={!!carriers?.includes(c)}
+            className={carriers?.includes(c) ? "active" : ""} onClick={(e) => pickCarrier(c, e)}>{c}</button>)}</div>
+        <div className="cal-strip" aria-label="브랜드">{brands.map((b) => <button key={b} aria-pressed={brand === b}
+          className={brand === b ? "active" : ""} onClick={() => setBrand(b)}>{b === "삼성+애플" ? "SS+Co.A" : b === "All" ? "전체" : b}</button>)}</div>
+      </>}
       {panelOpen && <>
       <h3>FILTERS</h3>
-      <p className="cal-filter-label">어카운트 (Ctrl+클릭: 여러 개)</p>
+      <p className="cal-filter-label">어카운트{phone ? "" : " (Ctrl+클릭: 여러 개)"}</p>
       {(country === "US" ? ACCOUNT_GROUPS : [{ label: "캐나다", accounts: carrierNames }]).map((g) => {
         // STR/NR groups stay visible even before the first channel
         // collection lands (channels.json absent): hiding the group made
@@ -1668,7 +1734,9 @@ export function CalendarView({ deep, freshness, status, catalog, manufacturer, c
       <div className="cal-titlebar">
         <strong>{country === "US" ? "North America Promotion Calendar" : "Canada Promotion Calendar"}</strong>
         <span>{snapshotDates}</span>
-        {hasTiv && <span className="cal-zoom" role="group" aria-label="날짜 간격">{ZOOMS.map(([k, label]) =>
+        {phone && <span className="cal-zoom" role="group" aria-label="보기 방식">{[["cards", "목록"], ["bars", "캘린더"]].map(([k, label]) =>
+          <button key={k} aria-pressed={phoneView === k} className={phoneView === k ? "active" : ""} onClick={() => setPhoneView(k)}>{label}</button>)}</span>}
+        {hasTiv && !cards && <span className="cal-zoom" role="group" aria-label="날짜 간격">{ZOOMS.map(([k, label]) =>
           <button key={k} aria-pressed={zoom === k} className={zoom === k ? "active" : ""} onClick={() => setZoom(k)}>{label}</button>)}</span>}
         {staleCarriers.length > 0 && <span className="cal-stale">{staleCarriers.join(", ")} 이전 수집본</span>}
         {stopped.map((t) => <span key={t} className="cal-stale">{t}</span>)}
@@ -1683,13 +1751,17 @@ export function CalendarView({ deep, freshness, status, catalog, manufacturer, c
         </div>)}
       </div>
 
-      <div className={`cal-scroll ${scrollW && scrollW < LEFT_W + 200 ? "cal-narrow" : ""}`} ref={setScrollEl}>
+      {cards ? <>
+        <OfferCards rows={rows} showCarrier={carriers?.length !== 1} onOpen={openDetail} />
+        {!rows.length && <p className="empty">조건에 맞는 프로모션이 없습니다. 필터를 넓혀보세요.</p>}
+        {hasTiv && <button className="cal-more" onClick={() => setPhoneView("bars")}>캘린더에서 TIV 추이 보기</button>}
+      </> : <div className={`cal-scroll ${!phone && scrollW && scrollW < LEFT_W + 200 ? "cal-narrow" : ""}`} ref={setScrollEl}>
         <div className="cal-grid" style={{ width: LEFT_W + totalDays * dayW, "--left-w": `${LEFT_W}px` }}>
           {/* gantt header */}
           <div className="cal-gantt-head cal-rowline">
             <div className="cal-left cal-colheads">
-              {!compact && colHead("act", "Acct")}{colHead("vendor", "Vendor")}{colHead("seg", "Seg")}{colHead("model", "Model")}
-              {!compact && colHead("cat", "Category")}{hasTiers && colHead("tier", "Tier")}{colHead("cond", country === "CA" ? "월 납부금" : "Condition")}
+              {has("act") && colHead("act", "Acct")}{colHead("vendor", "Vendor")}{has("seg") && colHead("seg", "Seg")}{colHead("model", "Model")}
+              {has("cat") && colHead("cat", "Category")}{has("tier") && colHead("tier", "Tier")}{has("cond") && colHead("cond", country === "CA" ? "월 납부금" : "Condition")}
             </div>
             {scale ? topSpans.map((g) => <div key={g.t} className="cal-week cal-span" style={{ width: g.days * dayW }}><span>{g.days * dayW < 30 ? "" : g.days * dayW < 72 ? g.label.split(" ").at(-1) : g.label}</span></div>)
               : weeks.map(({ t, days }) => <div key={t} className={`cal-week ${isNow({ t, days }) ? "current" : ""}`}
@@ -1725,18 +1797,18 @@ export function CalendarView({ deep, freshness, status, catalog, manufacturer, c
               className={`cal-row cal-rowline brand-${row.brand} ${row.groupStart ? "group-start" : ""}`}
               style={{ height: row.lines.length * LANE_H + 7 }}>
               <div className="cal-left cal-rowlabel" data-offer={row.offers[0].id} onClick={() => openDetail(row.offers[0])}>
-                {!compact && <span className={`cal-act act-${row.carrier.replace(/[^a-z]/gi, "")}`} style={{ width: colW.act }}>{row.carrier}</span>}
+                {has("act") && <span className={`cal-act act-${row.carrier.replace(/[^a-z]/gi, "")}`} style={{ width: colW.act }}>{row.carrier}</span>}
                 <span className={`cal-vendor vendor-${row.brand}`} style={{ width: colW.vendor }}><b>{vendorLabel(row.brand)}</b></span>
-                <span className={`cal-seg seg-${row.brand}`} style={{ width: colW.seg }}>{row.seg.label}</span>
+                {has("seg") && <span className={`cal-seg seg-${row.brand}`} style={{ width: colW.seg }}>{row.seg.label}</span>}
                 <span className="cal-model" style={{ width: colW.model }}><b>{displayModel(row.model)}</b>{(row.retail != null || launchNote(row, country)) && <small>{row.retail != null && ((s) => s && s.price < s.msrp ? <><s>{money(s.msrp, 0)}</s> <b className="cal-cut">{money(s.price, 0)}</b></> : `${row.offers[0]?.currency === "CAD" ? "CA" : ""}${money(row.retail, 0)}`)(row.offers.find((o) => o.store && o.status === "ongoing")?.store)}{launchNote(row, country) && <i className="cal-launched">{launchNote(row, country)}</i>}</small>}</span>
-                {!compact && <span style={{ width: colW.cat }}>{row.categoryLabel || categoryLabel(row.category)}</span>}
-                {hasTiers && <span className={`cal-tiercol ${row.tiered ? "split" : ""}`} style={{ width: colW.tier }}>
+                {has("cat") && <span style={{ width: colW.cat }}>{row.categoryLabel || categoryLabel(row.category)}</span>}
+                {has("tier") && <span className={`cal-tiercol ${row.tiered ? "split" : ""}`} style={{ width: colW.tier }}>
                   {row.tiered && row.lines.map(({ o, tier }, i) => <b key={i} data-offer={o.id}
                     className={tier?.n ? "lower" : i ? "next" : ""} onClick={(e) => { e.stopPropagation(); openDetail(o); }}>
                     {tier ? <>Tier{tier.n + 1}{tier.g.anyCondition ? <small>AC</small> : null}</> : "–"}</b>)}</span>}
-                <span className="cal-cond" style={{ width: colW.cond }} title={row.condition}>{country === "CA" && row.offers[0].card
+                {has("cond") && <span className="cal-cond" style={{ width: colW.cond }} title={row.condition}>{country === "CA" && row.offers[0].card
                   ? <b className="cal-pay">{[...new Set(row.offers.map((o) => o.monthly == null ? "미확인" : money(o.monthly, 1, o.currency)))].join(" / ")}</b>
-                  : row.condition}{row.offers.some(checkNote) && <em className="cal-verify">확인 필요</em>}</span>
+                  : row.condition}{row.offers.some(checkNote) && <em className="cal-verify">확인 필요</em>}</span>}
               </div>
               <div className="cal-timeline" style={{ width: totalDays * dayW, "--week-w": `${7 * dayW}px`, "--mon": `${(weeks[0].days % 7) * dayW}px`, ...(noGrid && { backgroundImage: "none" }) }}>
                 {row.lines.flatMap(({ o, tier }, li) => {
@@ -1780,13 +1852,13 @@ export function CalendarView({ deep, freshness, status, catalog, manufacturer, c
                 });
                 return <div key={`tiv-${r.device}`} className={`cal-row cal-rowline brand-${b} ${n && all[n - 1].seg.rank !== r.seg.rank ? "group-start" : ""}`} style={{ height: LANE_H + 7 }}>
                   <div className="cal-left cal-rowlabel">
-                    {!compact && <span className="cal-act" style={{ width: colW.act }}>{b}닷컴</span>}
+                    {has("act") && <span className="cal-act" style={{ width: colW.act }}>{b}닷컴</span>}
                     <span className={`cal-vendor vendor-${b}`} style={{ width: colW.vendor }}><b>{vendorLabel(b)}</b></span>
-                    <span className={`cal-seg seg-${b}`} style={{ width: colW.seg }}>{r.seg.label}</span>
+                    {has("seg") && <span className={`cal-seg seg-${b}`} style={{ width: colW.seg }}>{r.seg.label}</span>}
                     <span className="cal-model" style={{ width: colW.model }}><b>{displayModel(r.device)}</b><small>{money(r.now, 0)}</small></span>
-                    {!compact && <span style={{ width: colW.cat }}>TIV</span>}
-                    {hasTiers && <span style={{ width: colW.tier }} />}
-                    <span className="cal-cond" style={{ width: colW.cond }}>{r.total ? <b className={r.total < 0 ? "cal-down" : "cal-up"}>누적 {r.total < 0 ? "▼" : "▲"}{money(Math.abs(r.total), 0)}</b> : r.moves.some(Boolean) ? "누적 동일" : "변동 없음"}</span>
+                    {has("cat") && <span style={{ width: colW.cat }}>TIV</span>}
+                    {has("tier") && <span style={{ width: colW.tier }} />}
+                    {has("cond") && <span className="cal-cond" style={{ width: colW.cond }}>{r.total ? <b className={r.total < 0 ? "cal-down" : "cal-up"}>누적 {r.total < 0 ? "▼" : "▲"}{money(Math.abs(r.total), 0)}</b> : r.moves.some(Boolean) ? "누적 동일" : "변동 없음"}</span>}
                   </div>
                   <div className="cal-timeline" style={{ width: totalDays * dayW, "--week-w": `${7 * dayW}px`, "--mon": `${(weeks[0].days % 7) * dayW}px`, ...(noGrid && { backgroundImage: "none" }) }}>
                     {steps.filter((p) => p.end > start).map((p) => {
@@ -1802,11 +1874,11 @@ export function CalendarView({ deep, freshness, status, catalog, manufacturer, c
               }))}
           </div>
         </div>
-      </div>
+      </div>}
 
     </div>
 
-    <HoverCard root={scrollEl} offers={filtered} country={country} />
+    {!phone && <HoverCard root={scrollEl} offers={filtered} country={country} />}
     {selected && <aside className="cal-detail cal-right-panel" aria-label="프로모션 상세">
       <i className="cal-detail-resize" onPointerDown={resizeDetail} title="드래그로 너비 조절" />
       <div className="cal-detail-scroll">
