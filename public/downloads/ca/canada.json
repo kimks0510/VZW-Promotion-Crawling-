@@ -4364,5 +4364,391 @@
    }
   }
  },
- "lastCheckedDate": "2027-01-01"
+ "lastCheckedDate": "2027-01-01",
+ "tradeInValueHistory": [
+  {
+   "brand": "Apple",
+   "device": "iPhone 17 Pro Max",
+   "value": 1500,
+   "condition": "good",
+   "first": "2026-12-30",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 17 Pro",
+   "value": 1255,
+   "condition": "good",
+   "first": "2026-12-30",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone Air",
+   "value": 875,
+   "condition": "good",
+   "first": "2026-12-30",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Apple",
+   "device": "iPhone 17",
+   "value": 855,
+   "condition": "good",
+   "first": "2026-12-30",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy Z Fold6",
+   "value": 915,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy Z Fold5",
+   "value": 865,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy Z Fold4",
+   "value": 550,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy Z Fold3",
+   "value": 365,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy Z Fold2",
+   "value": 50,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy Fold",
+   "value": 30,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy Z Flip6",
+   "value": 490,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy Z Flip5",
+   "value": 440,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy Z Flip4",
+   "value": 300,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy Z Flip3",
+   "value": 200,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy Z Flip",
+   "value": 30,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S24",
+   "value": 535,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S24+",
+   "value": 705,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S24 Ultra",
+   "value": 950,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S24 FE",
+   "value": 450,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S23",
+   "value": 415,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S23+",
+   "value": 550,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S23 Ultra",
+   "value": 775,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S23 FE",
+   "value": 335,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S22",
+   "value": 210,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S22+",
+   "value": 295,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S22 Ultra",
+   "value": 390,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S21 Ultra",
+   "value": 215,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S21+",
+   "value": 145,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S21",
+   "value": 110,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S21 FE",
+   "value": 85,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S20 Ultra",
+   "value": 125,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S20+",
+   "value": 120,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S20",
+   "value": 75,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S20 FE",
+   "value": 60,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S10+",
+   "value": 70,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S10",
+   "value": 35,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy S10e",
+   "value": 20,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy Note20 Ultra",
+   "value": 150,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy Note20",
+   "value": 105,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy Note10+",
+   "value": 85,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy Note10",
+   "value": 70,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy Note9",
+   "value": 5,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy A54",
+   "value": 60,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy A53",
+   "value": 40,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy A52",
+   "value": 5,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy A35",
+   "value": 75,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy A71",
+   "value": 5,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  },
+  {
+   "brand": "Samsung",
+   "device": "Galaxy A15",
+   "value": 50,
+   "condition": "good",
+   "first": "2027-01-02",
+   "last": "2027-01-02"
+  }
+ ]
 }

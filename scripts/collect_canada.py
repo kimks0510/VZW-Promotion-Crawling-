@@ -39,6 +39,9 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import collect_manufacturer as cm  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "public" / "data" / "ca"
 MIRROR = ROOT / "public" / "downloads" / "ca"
@@ -204,6 +207,38 @@ def parse_apple_ca_trade_in(page_html):
                              "maxCredit": int(amount.group(1).replace(",", "")),
                              "currency": "CAD"})
     return rows
+
+
+def parse_samsung_ca_values(page_html):
+    """[{device, value}]: the trade-in page's own `tradeValues` list, phones
+    only, highest storage of each model, named like the rest of the site."""
+    block = re.search(r"tradeValues\s*=\s*\{\s*smartphone:\s*\{(.*?)\}",
+                      page_html, re.S)
+    best = {}
+    for name, value in re.findall(r'"([^"]+)":\s*(\d+)', block.group(1) if block else ""):
+        name = re.sub(r"\s*(?:5G)?\s*\d+GB$", "", name, flags=re.I).title()
+        name = re.sub(r"\b(Fold|Flip|Note) (\d)", r"\1\2", name)
+        name = name.replace(" Plus", "+").replace(" Fan Edition", " FE").replace("S10E", "S10e")
+        name = re.sub(r"^(?!Galaxy)", "Galaxy ", name)
+        best[name] = max(best.get(name, 0), int(value))
+    return [{"device": d, "value": v} for d, v in best.items()]
+
+
+def track_trade_values(previous, dataset, date):
+    """Same shape as the US tradeInValueHistory, in CAD; a maker not read
+    today keeps its earlier lines and dates."""
+    makers = dataset["manufacturers"]
+    apple, samsung = makers.get("AppleCA") or {}, makers.get("SamsungCA") or {}
+    rows = []
+    if not apple.get("stale"):
+        rows += [{"brand": "Apple", "device": r["device"], "value": r["maxCredit"]}
+                 for r in apple["tradeIn"]["perModelTable"] if r["device"].startswith("iPhone")]
+    if not samsung.get("stale"):
+        rows += [{"brand": "Samsung", **r} for r in samsung.get("tradeInValues") or []]
+    dataset["tradeInValueHistory"] = cm.track(
+        (previous or {}).get("tradeInValueHistory") or [],
+        [{**r, "condition": "good"} for r in rows], ("brand", "device", "condition"), date)
+    return dataset
 
 
 def probe_route(name, url, fetcher=fetch):
@@ -708,8 +743,6 @@ def parse_rogers_api(body):
 
 def collect_samsung_ca(date, fetcher=fetch, sleep=time.sleep):
     """Samsung CA manufacturer record via the US Samsung parser."""
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import collect_manufacturer as cm
     routes, models = [], []
     for model, url in SAMSUNG_CA_BUY_ROUTES.items():
         status, body = fetcher(url)
@@ -735,6 +768,7 @@ def collect_samsung_ca(date, fetcher=fetch, sleep=time.sleep):
         "channel": "manufacturer", "brand": "Samsung", "country": "CA",
         "currency": "CAD", "observedDate": date, "stale": False,
         "models": models,
+        "tradeInValues": parse_samsung_ca_values(body) if status == 200 else [],
         "tradeIn": {"perModelTable": table,
                     "maxCredit": max((r["maxCredit"] for r in table),
                                      default=None)},
@@ -969,6 +1003,7 @@ def main():
                                  "tradeIn": {"perModelTable": []}},
                      "SamsungCA": None}}
     dataset = track_prices(previous, update_dataset(previous, fresh, date))
+    dataset = track_trade_values(previous, dataset, date)
     DATA.mkdir(parents=True, exist_ok=True)
     DATASET.write_text(json.dumps(dataset, ensure_ascii=False, indent=1),
                        encoding="utf-8")

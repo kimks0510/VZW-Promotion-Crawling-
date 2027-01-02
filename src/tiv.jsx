@@ -16,12 +16,15 @@ const PICKS = {
   Samsung: null, // the four most valuable phones on its list
 };
 
-export function tivTrend(manufacturer, brand) {
+// Traded-in phones are all older ones, so the A series goes below every S, Z and FE.
+const order = (r) => r.seg.rank + (r.seg.label.startsWith("A ") ? 500 : 0);
+
+export function tivTrend(manufacturer, brand, past = brand === "Apple" ? HISTORY : []) {
   const own = (manufacturer?.tradeInValueHistory || []).filter((v) => v.brand === brand);
   const good = own.filter((v) => v.condition === "good");
   const lists = brand === "Apple" ? (manufacturer?.tradeInHistory || []).filter((h) => h.brand === brand) : [];
   const today = good.reduce((a, v) => v.last > a ? v.last : a, "");
-  const points = brand === "Apple" ? [...HISTORY] : [];
+  const points = [...past];
   for (const date of [...new Set([...good.map((v) => v.first), ...lists.map((h) => h.date)])].sort()) {
     // Same basis as the published lists: Apple's "up to" list where it names the phone.
     const list = lists.find((h) => h.date === date)?.perModelTable || [];
@@ -41,7 +44,7 @@ export function tivTrend(manufacturer, brand) {
         return v == null || was == null ? null : v - was;
       }),
       damaged: now("damaged"), display: now("display") };
-  }).filter((r) => r.now != null).sort((a, b) => a.seg.rank - b.seg.rank || b.now - a.now);
+  }).filter((r) => r.now != null).sort((a, b) => order(a) - order(b) || b.now - a.now);
   return { points, rows, today };
 }
 
@@ -59,7 +62,7 @@ function Chart({ points, rows, slots, today }) {
   const all = lines.flatMap((l) => l.row.values).filter((v) => v != null);
   if (!all.length) return <div className="tiv-chart" ref={setEl}><p>아래 표에서 기종을 누르면 추이가 나옵니다.</p></div>;
   const narrow = width < 560; // phone: names go in a legend, only prices stay at the line ends
-  const H = narrow ? 240 : 300, L = narrow ? 42 : 48, R = narrow ? 62 : 190, T = 16, B = 30;
+  const H = narrow ? 240 : 300, L = narrow ? 50 : 54, R = narrow ? 62 : 190, T = 16, B = 30;
   const lo = Math.max(0, Math.floor(Math.min(...all) / 100 - 0.5) * 100), hi = Math.ceil(Math.max(...all) / 100 + 0.2) * 100;
   const from = day(points[0].date), to = Math.max(day(today), from + DAY);
   const x = (t) => L + (t - from) / (to - from) * (width - L - R);
@@ -168,18 +171,20 @@ function Timeline({ points, rows, slots, toggle, today, mode }) {
   </table></div>;
 }
 
-export function TivView({ manufacturer }) {
+export function TivView({ manufacturer, canada, country }) {
+  const ca = country === "CA";
   const [brand, setBrand] = useState("Apple");
   const [picked, setPicked] = useState({});
   const [mode, setMode] = useState("week");
-  const { points, rows, today } = useMemo(() => tivTrend(manufacturer, brand), [manufacturer, brand]);
+  const { points, rows, today } = useMemo(() => ca ? tivTrend(canada, brand, []) : tivTrend(manufacturer, brand), [manufacturer, canada, ca, brand]);
+  const pickKey = `${country} ${brand}`;
   if (!rows.length) return <section className="tiv-view"><p>TIV 데이터가 아직 없습니다.</p></section>;
-  const slots = picked[brand] || PICKS[brand] || [...rows].sort((a, b) => b.now - a.now).slice(0, 4).map((r) => r.device);
+  const slots = picked[pickKey] || (!ca && PICKS[brand]) || [...rows].sort((a, b) => b.now - a.now).slice(0, 4).map((r) => r.device);
   // A phone keeps its color while shown; a new one takes the free color.
   const toggle = (device) => {
     const next = [...slots], i = slots.indexOf(device);
     if (i >= 0) next[i] = null; else next[next.includes(null) ? next.indexOf(null) : 3] = device;
-    setPicked({ ...picked, [brand]: next });
+    setPicked({ ...picked, [pickKey]: next });
   };
   const last = rows.map((r) => r.moves.at(-1)).filter((d) => d != null);
   const count = (f) => last.filter(f).length;
@@ -187,15 +192,16 @@ export function TivView({ manufacturer }) {
   const drop = [...rows].sort((a, b) => a.total - b.total)[0];
   const multi = points.length > 1;
   const samsung = brand === "Samsung";
+  const graded = !samsung && !ca; // values by condition
   return <section className="tiv-view">
     <div className="tiv-head">
-      <div className="tiv-brands">{["Apple", "Samsung"].map((b) => <button key={b} className={b === brand ? "active" : ""} onClick={() => setBrand(b)}>{b}닷컴</button>)}</div>
-      <span>{samsung ? "새 폰 구매 없이 반납할 때 최대 금액" : "정상 상태 최대 금액"} · {today} 확인</span>
+      <div className="tiv-brands">{["Apple", "Samsung"].map((b) => <button key={b} className={b === brand ? "active" : ""} onClick={() => setBrand(b)}>{b}닷컴{ca ? " 캐나다" : ""}</button>)}</div>
+      <span>{ca ? `${samsung ? "새 갤럭시 구매 시" : "기종별"} 최대 금액(CAD)` : samsung ? "새 폰 구매 없이 반납할 때 최대 금액" : "정상 상태 최대 금액"} · {today} 확인</span>
     </div>
     <div className="tiv-cards">
       <div><small>마지막 변경</small><strong>{multi ? points.at(-1).date : "변경 없음"}</strong><span>{multi ? `이후 ${idle}일째 같은 금액` : `${points[0].date}부터 기록`}</span></div>
       {multi && <div><small>그때 바뀐 기종</small><strong><em className="cal-down">인하 {count((d) => d < 0)}</em> · <em className="cal-up">인상 {count((d) => d > 0)}</em></strong><span>같은 금액 {count((d) => d === 0)}</span></div>}
-      {multi && drop.total < 0 && <div><small>2026년 1월 이후 가장 많이 내린 기종</small><strong>{displayModel(drop.device)} <em className="cal-down">{move(drop.total)}</em></strong><span>{usd(drop.now - drop.total)} → {usd(drop.now)}</span></div>}
+      {multi && drop.total < 0 && <div><small>{ca ? points[0].date : "2026년 1월"} 이후 가장 많이 내린 기종</small><strong>{displayModel(drop.device)} <em className="cal-down">{move(drop.total)}</em></strong><span>{usd(drop.now - drop.total)} → {usd(drop.now)}</span></div>}
     </div>
     <Chart points={points} rows={rows} slots={slots} today={today} />
     <div className="tiv-head">
@@ -205,8 +211,8 @@ export function TivView({ manufacturer }) {
     </div>
     {mode !== "change" ? <Timeline {...{ points, rows, slots, toggle, today, mode }} /> : <div className="tiv-table"><table>
       <thead><tr><th>Seg</th><th>Model</th>
-        {points.map((p, i) => <th key={p.date}>{!samsung && !i ? "2026 1/15 이전" : i === points.length - 1 ? `${md(p.date)} ~ 오늘` : md(p.date)}</th>)}
-        {multi && <th>누적</th>}{!samsung && <><th>가벼운 손상</th><th>화면 파손</th></>}</tr></thead>
+        {points.map((p, i) => <th key={p.date}>{graded && !i ? "2026 1/15 이전" : i === points.length - 1 ? `${md(p.date)} ~ 오늘` : md(p.date)}</th>)}
+        {multi && <th>누적</th>}{graded && <><th>가벼운 손상</th><th>화면 파손</th></>}</tr></thead>
       <tbody>{rows.map((r, n) => {
         const slot = slots.indexOf(r.device);
         return <tr key={r.device} className={n && rows[n - 1].seg.rank !== r.seg.rank ? "start" : ""}>
@@ -214,11 +220,12 @@ export function TivView({ manufacturer }) {
           <td><button aria-pressed={slot >= 0} onClick={() => toggle(r.device)}><i className={`tiv-dot${slot >= 0 ? ` tiv-s${slot}` : ""}`} />{displayModel(r.device)}</button></td>
           {r.values.map((v, i) => <td key={i} className={i === r.values.length - 1 ? "now" : ""}>{v == null ? "—" : usd(v)}{r.moves[i] ? <small className={tone(r.moves[i])}>{move(r.moves[i])}</small> : null}</td>)}
           {multi && <td className={tone(r.total)}>{r.total ? move(r.total) : "동일"}</td>}
-          {!samsung && <><td>{r.damaged == null ? "—" : usd(r.damaged)}</td><td>{r.display == null ? "—" : usd(r.display)}</td></>}
+          {graded && <><td>{r.damaged == null ? "—" : usd(r.damaged)}</td><td>{r.display == null ? "—" : usd(r.display)}</td></>}
         </tr>;
       })}</tbody>
     </table></div>}
-    <p className="tiv-src">{samsung ? <>출처 <a href="https://www.samsung.com/us/trade-in/" target="_blank" rel="noreferrer">삼성닷컴 반납 (공식 대행 Likewize)</a></>
+    <p className="tiv-src">{ca ? <>출처 <a href={samsung ? "https://www.samsung.com/ca/trade-in/" : "https://www.apple.com/ca/shop/trade-in"} target="_blank" rel="noreferrer">{brand}닷컴 캐나다 반납</a>({points[0].date}부터 매일). {samsung ? "용량이 여러 개면 가장 높은 금액입니다." : "애플 캐나다가 페이지에 금액을 적어 둔 기종만 나옵니다."}</>
+      : samsung ? <>출처 <a href="https://www.samsung.com/us/trade-in/" target="_blank" rel="noreferrer">삼성닷컴 반납 (공식 대행 Likewize)</a></>
       : <>출처 <a href="https://www.apple.com/shop/trade-in" target="_blank" rel="noreferrer">애플닷컴 반납</a>(2026-12-31부터 매일), 그 이전은 {HISTORY.slice(1).map((p) => <a key={p.date} href={p.url} target="_blank" rel="noreferrer">{p.source} {md(p.date)}</a>)}</>}</p>
   </section>;
 }

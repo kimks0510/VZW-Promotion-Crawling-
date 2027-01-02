@@ -25,6 +25,23 @@ APPLE_CA = """
 
 
 class CanadaCollectorTest(unittest.TestCase):
+    def test_samsung_values_and_history(self):
+        page = """const tradeValues = { smartphone: {
+            "Galaxy Z Fold 6 5G 256GB": 770, "Galaxy Z Fold 6 5G 1024GB": 915,
+            "GALAXY S21 PLUS 5G 256GB": 145, "Galaxy S24 Fan Edition 5G 128GB": 415,
+            "Note 10 Plus 512GB": 85, }, tablet: { "Galaxy Tab S9 128GB": 210 } };"""
+        values = cc.parse_samsung_ca_values(page)
+        self.assertEqual({v["device"]: v["value"] for v in values}, {
+            "Galaxy Z Fold6": 915, "Galaxy S21+": 145, "Galaxy S24 FE": 415, "Galaxy Note10+": 85})
+        self.assertEqual(cc.parse_samsung_ca_values("<html></html>"), [])
+        old = {"tradeInValueHistory": [{"brand": "Apple", "device": "iPhone 17", "condition": "good",
+                                        "value": 855, "first": "2026-12-30", "last": "2027-01-01"}]}
+        got = cc.track_trade_values(old, {"manufacturers": {
+            "AppleCA": {"stale": True, "tradeIn": {"perModelTable": []}},
+            "SamsungCA": {"stale": False, "tradeInValues": values}}}, "2027-01-02")["tradeInValueHistory"]
+        self.assertEqual(got[0]["last"], "2027-01-01")  # not read today: its date stays
+        self.assertEqual(len(got), 5)
+
     def test_bell_cards_flex_buyout_separate(self):
         cards = cc.parse_bell_cards(BELL)
         self.assertEqual(len(cards), 2)

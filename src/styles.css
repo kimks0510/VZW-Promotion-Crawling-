@@ -2153,3 +2153,10 @@ body{background:#f6f7f9}
   .glossary-matrix{grid-template-columns:58px 1fr 1fr;gap:6px;min-width:0}
   .glossary-cell,.glossary-cell.top,.glossary-cell.high,.glossary-cell.low,.glossary-cell.na{padding:9px 10px}
 }
+
+/* phone: the top bar and tab bar are solid and flush, so nothing shows through or above the frozen header */
+@media(max-width:900px){
+  .topbar{top:0;margin:0;height:58px;border-radius:0;border-width:0 0 1px;background:var(--paper)}
+  .primary-nav{background:var(--paper)}
+}
+@media(max-width:760px){.cal-fit .cal-gantt-head{top:58px}.cal-fit .cal-day-head{top:94px}}
