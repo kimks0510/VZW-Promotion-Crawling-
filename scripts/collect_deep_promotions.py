@@ -186,6 +186,7 @@ def collect_verizon(date: str, status: dict, history: dict) -> None:
                              "error": "0 records", "preservedPrevious": True}
         return
     apply_apple_terms(records, "Verizon", date, previous_path)
+    print(f"Verizon Z Flip8 from Best Buy terms: {apple_carrier_terms.add_flip8(records, date)}")
     # Observed period: fold today's successful run into history first,
     # then attach first/last-seen to both views and the reports.
     update_observed_history(history, "Verizon", records, date, collection_ok=True)

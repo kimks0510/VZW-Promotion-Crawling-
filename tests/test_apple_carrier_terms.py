@@ -99,6 +99,22 @@ class AppleCarrierTermsTest(unittest.TestCase):
         self.assertEqual(len(rec["tradeIn"]["generationTiers"]), 1)
 
 
+    def test_flip8_follows_the_live_fold8_offer(self):
+        def fold8(rows):
+            return {"id": "f", "brand": "Samsung", "headlineModel": "Galaxy Z Fold8", "category": "T/I",
+                    "lineActions": ["UPG"], "termMonths": 36, "retail": 1899.99, "legacy": {},
+                    "planTiers": [{"label": x, "credit": v} for x, v in zip(("High", "Mid", "Low"), rows[0])],
+                    "tradeIn": {"generationTiers": [{"amountsByPlanTier": r} for r in rows]}}
+        records = [fold8(terms.FLIP8_ROWS["upg"])]
+        self.assertEqual(terms.add_flip8(records, "2027-01-02"), 1)
+        flip = records[1]
+        self.assertEqual(flip["headlineModel"], "Galaxy Z Flip8")
+        self.assertEqual([t["credit"] for t in flip["planTiers"]], [1020, 720, 420])
+        self.assertAlmostEqual(flip["headlineMonthly"], 5.0)
+        self.assertEqual(terms.add_flip8(records, "2027-01-02"), 0)
+        changed = [fold8([[900.0, 720.0, 420.0], [510.0, 360.0, 210.0]])]
+        self.assertEqual(terms.add_flip8(changed, "2027-01-02"), 0)
+
     def test_unread_apple_page_keeps_the_last_apple_offers(self):
         import json, sys, tempfile
         from pathlib import Path

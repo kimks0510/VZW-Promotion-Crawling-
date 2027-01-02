@@ -19,6 +19,15 @@ LABEL = "Apple 스토어 통신사 할인 약관"
 # this was read by hand and is used only while Apple still prints $300.
 RETAILER_LABEL = "Best Buy 버라이즌 반납 약관 (2027-01-01 확인)"
 OLDER_WELCOME = {300.0: 150.0}
+# Verizon's own list leaves out the Z Flip8. Best Buy's Verizon Z Series page
+# gives it exactly the Z Fold8's trade-in amounts, plan by plan, so it is shown
+# only while Verizon still lists the Fold8 at these amounts.
+FLIP8_URL = ("https://www.bestbuy.com/site/clp-cell-phones/verizon-samsung-galaxy-z-series/"
+             "pcmcat1784738050913.c?id=pcmcat1784738050913")
+FLIP8_LABEL = "Best Buy 버라이즌 반납 약관 (2027-01-02 확인)"
+FLIP8_RETAIL = 1199.99
+FLIP8_ROWS = {"new": [[1200.0, 1200.0, 840.0], [600.0, 600.0, 420.0]],
+              "upg": [[1020.0, 720.0, 420.0], [510.0, 360.0, 210.0]]}
 PLANS = ("Ultimate", "Plus", "Welcome")
 _ONE = r"iPhone (?:\d+\w*|Air|Duo)(?: Pro)?(?: Max)?"
 _MODELS = rf"({_ONE}(?: or {_ONE})*)"
@@ -280,6 +289,37 @@ def _separate(template: dict, offer: dict, date: str) -> dict:
         record.pop(derived, None)
     _set_tiers(record, rows[0], retail)
     return record
+
+
+def add_flip8(records: list[dict], date: str) -> int:
+    """Verizon Z Flip8 trade-in offers, copied from the live Z Fold8 ones."""
+    if any("Flip8" in str(r.get("headlineModel")) for r in records):
+        return 0
+    added = 0
+    for flow, rows in FLIP8_ROWS.items():
+        lines = ["UPG"] if flow == "upg" else _NEW
+        twin = next((r for r in records if r.get("headlineModel") == "Galaxy Z Fold8"
+                     and r.get("category") == "T/I" and set(r["lineActions"]) == set(lines)
+                     and [g.get("amountsByPlanTier") for g in
+                          r["tradeIn"].get("generationTiers") or []] == rows), None)
+        if not twin:
+            continue
+        record = _separate(twin, {"carrier": "Verizon", "model": "Galaxy Z Flip8",
+                                  "category": "T/I", "lines": lines, "rows": rows,
+                                  "retail": FLIP8_RETAIL}, date)
+        rid = f"bestbuy-verizon-galaxy-z-flip8-t-i-{flow}"
+        record.update({
+            "id": rid, "title": "Best Buy 버라이즌 약관", "queryModels": ["Galaxy Z Flip8"],
+            "headlineModel": "Galaxy Z Flip8", "benefitModel": "Galaxy Z Flip8",
+            "tradeIn": deepcopy(twin["tradeIn"]),
+            "eligibilityNotes": [f"금액 출처: {FLIP8_LABEL}"],
+            "source": {"type": "public_terms", "url": FLIP8_URL, "label": FLIP8_LABEL},
+            "legacy": {"offerId": rid, "promotionId": rid, "tierStatus": {}}})
+        record.pop("carriedFrom", None)
+        _set_tiers(record, rows[0], FLIP8_RETAIL)
+        records.append(record)
+        added += 1
+    return added
 
 
 def apply(records: list[dict], carrier: str, offers: list[dict], date: str) -> dict:

@@ -512,7 +512,7 @@ export function channelOffers(channels) {
             c.planMonthly != null && (c.monthly != null || c.upfrontPrice != null) ? c.planMonthly + (c.monthly || 0) : null,
         prepayTotal: c.prepayTotal ?? null, prepayMonths: c.prepayMonths ?? null,
         econ, planName: c.planName || null, planMonthly: c.planMonthly ?? null,
-        under: !!c.monthlyUnder, sourceNote: c.sourceNote || null,
+        under: !!c.monthlyUnder, sourceNote: c.sourceNote || null, thirdParty: c.sourceType === "third-party",
         first: parseDate(c.firstSeenDate) || observed, last: observed,
         status: "ongoing", stale: !!section.stale, seeded: true,
         segments: [],
@@ -625,7 +625,16 @@ function readNote(o) {
   return null;
 }
 // Where the lower-plan amounts come from when the carrier does not state them.
-const termsNote = (o) => (o.record?.eligibilityNotes || []).find((n) => /^(Mid·Low 크레딧|일부 요금제·반납 금액|Welcome Tier2)/.test(n));
+const termsNote = (o) => (o.record?.eligibilityNotes || []).find((n) => /^(Mid·Low 크레딧|일부 요금제·반납 금액|Welcome Tier2|금액 출처)/.test(n));
+// Amounts shown without the carrier's own statement behind them.
+function checkNote(o) {
+  if (o.thirdParty) return "확인 필요: 외부 비교 사이트 금액이라 통신사 공식 금액과 다를 수 있음";
+  const lines = o.record?.lineActions || [];
+  if (o.carrier === "Verizon" && o.brand === "Samsung" && o.category === "T/I"
+    && o.record.tradeIn?.generationTiers?.length > 1 && lines.includes("NEW_PORT") && lines.includes("NEW_NON_PORT"))
+    return "확인 필요: Low 금액은 회선 추가 기준이며, Port-in 전용 금액은 공개 자료에 따로 없음";
+  return null;
+}
 
 const mmdd = (t) => fmtDate(t).slice(5).replace("-", "/");
 function BarText({ offer: o, width, tier }) {
@@ -712,6 +721,7 @@ function HoverCard({ root, offers, country }) {
     {todo && <p><b>조건:</b> {todo}</p>}
     <p>{o.periodText}</p>
     {launchOf(o.model) && <p>미국 출시일 {launchOf(o.model).date}</p>}
+    {checkNote(o) && <p className="cal-verify-note">{checkNote(o)}</p>}
     {readNote(o) && <p>{readNote(o)}</p>}
     {termsNote(o) && <p>{termsNote(o)}</p>}
   </div>;
@@ -1719,7 +1729,7 @@ export function CalendarView({ deep, freshness, status, catalog, manufacturer, c
                     {tier ? <>Tier{tier.n + 1}{tier.g.anyCondition ? <small>AC</small> : null}</> : "–"}</b>)}</span>}
                 <span className="cal-cond" style={{ width: colW.cond }} title={row.condition}>{country === "CA" && row.offers[0].card
                   ? <b className="cal-pay">{[...new Set(row.offers.map((o) => o.monthly == null ? "미확인" : money(o.monthly, 1, o.currency)))].join(" / ")}</b>
-                  : row.condition}</span>
+                  : row.condition}{row.offers.some(checkNote) && <em className="cal-verify">확인 필요</em>}</span>
               </div>
               <div className="cal-timeline" style={{ width: totalDays * dayW, "--week-w": `${7 * dayW}px`, "--mon": `${(weeks[0].days % 7) * dayW}px`, ...(noGrid && { backgroundImage: "none" }) }}>
                 {row.lines.flatMap(({ o, tier }, li) => {
@@ -1797,6 +1807,7 @@ export function CalendarView({ deep, freshness, status, catalog, manufacturer, c
           <strong>{selected.carrier} · {vendorLabel(selected.brand)} {displayModel(selected.model)} · {selected.categoryLabel || categoryLabel(selected.category)}</strong>
           <span>{selected.line} · {selected.periodText}</span>
           {launchOf(selected.model) && <span>미국 출시일 <a href={launchOf(selected.model).url} target="_blank" rel="noreferrer">{launchOf(selected.model).date}</a></span>}
+          {checkNote(selected) && <span className="cal-verify-note">{checkNote(selected)}</span>}
           {readNote(selected) && <span>{readNote(selected)}</span>}
           {termsNote(selected) && <span>{termsNote(selected)}</span>}
           <button onClick={() => setSelected(null)}>닫기</button>

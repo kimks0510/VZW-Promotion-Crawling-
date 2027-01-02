@@ -1813,3 +1813,6 @@ body{
   .cal-shell.panel-closed .cal-country{flex-direction:row;margin:0;width:auto;flex:none}
   .cal-shell.panel-closed .cal-country button{min-height:40px;padding:7px 12px}
 }
+.cal-rowlabel>.cal-cond:has(.cal-verify){flex-direction:column}
+.cal-verify{width:fit-content;margin-top:1px;padding:0 4px;border-radius:4px;background:#fff3d6;color:#8a5a00;font-style:normal;font-size:10px;font-weight:700;white-space:nowrap}
+.cal-verify-note{color:#8a5a00;font-weight:700}
