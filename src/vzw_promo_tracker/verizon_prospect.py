@@ -389,6 +389,21 @@ def upg_bic_mid(session: ProspectSession, canonical_url: str,
 
 _SWITCH_RE = re.compile(r"\$(\d+(?:\.\d+)?)/mo\.?\s*switch discount", re.I)
 _BYOD_PRICE_RE = re.compile(r"\$(\d+(?:\.\d+)?)/month per line", re.I)
+_BYOD_LINES_RE = re.compile(r"(\d+) lines for \$(\d+)/mo\b", re.I)
+_BYOD_CREDIT_RE = re.compile(
+    r"w/(\d+) lines, less \$(\d+) monthly promo credits applied to account "
+    r"over (\d+) months", re.I)
+
+
+def _byod_multi_line(plain: str) -> dict | None:
+    """The new-customer price for several lines, only when the headline and
+    the fine print speak of the same number of lines."""
+    plain = re.sub(r"\s+", " ", plain)
+    price, credit = _BYOD_LINES_RE.search(plain), _BYOD_CREDIT_RE.search(plain)
+    if not price or not credit or price.group(1) != credit.group(1):
+        return None
+    return {"lines": int(price.group(1)), "total": int(price.group(2)),
+            "monthlyCredit": int(credit.group(2)), "months": int(credit.group(3))}
 
 
 def byod_plan_offer(session: ProspectSession, observed: str) -> dict | None:
@@ -435,5 +450,6 @@ def byod_plan_offer(session: ProspectSession, observed: str) -> dict | None:
         "rawText": None, "evidence": None,
         "unknownFields": ["followUp", "crm"],
         "legacy": {"promotionId": "byod-switch-discount",
-                   "promoType": "BYOD_PLAN"},
+                   "promoType": "BYOD_PLAN",
+                   "multiLine": _byod_multi_line(plain)},
     }

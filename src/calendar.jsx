@@ -271,7 +271,7 @@ export function usOffers(deep, catalog, manufacturer, history) {
           phones: isBundle ? r.queryModels || [] : null,
           model: isCommon ? model : cleanModel(model, brand), category: isPlain ? PLAIN : r.category,
           categoryLabel: isBundle ? "번들" : isByod ? "BYOD" : null,
-          benefitModel: r.benefitModel || null, isBundle, isByod,
+          benefitModel: r.benefitModel || null, isBundle, isByod, multiLine: r.legacy?.multiLine || null,
           credit: variant?.credit ?? r.headlineCredit,
           // Bundle headlineMonthly is the PHONE's DPP monthly, not the
           // companion discount; showing it as 기기 월 misleads.
@@ -575,6 +575,9 @@ function tierCells(o, t) {
 // Monthly device payment left after the credit: (price - credit) / months.
 const deviceText = (v, cur) => v === 0 ? "Free" : money(v, 2, cur);
 
+// BYOD price for several lines: "4회선은 회선당 $25".
+const multiLineText = (m, cur) => m ? `${m.lines}회선은 회선당 ${money(m.total / m.lines, 0, cur)}` : null;
+
 // One-line amount text for offers without a plan ladder.
 function amountText(o) {
   // Bundle ETC: credit is for the bundled device, never phone MRC.
@@ -583,7 +586,7 @@ function amountText(o) {
   if (o.isSimple)
     return `Simplicity 전용 · MRC ${money(o.mrcSimple, 2)}${o.mrcSwitch != null ? ` (Port-in·48개월 ${money(o.mrcSwitch, 0)})` : ""} · 크레딧 ${money(o.credit, 0)}`;
   if (o.isByod)
-    return `${o.monthly != null ? `${money(o.monthly, 0, o.currency)}/mo` : "미확인"} · Port-in 할인`;
+    return `${o.monthly != null ? `${money(o.monthly, 0, o.currency)}/mo` : "미확인"}${o.multiLine ? ` · ${multiLineText(o.multiLine, o.currency)}` : ""} · Port-in 할인`;
   if (o.store) {
     const { msrp, price } = o.store;
     return `${o.moves?.length ? `${o.moves[0].storage} RRP ${moveText(o.moves[0])} · ` : ""}${msrp > price ? `RRP ${money(msrp, 0)} → ${money(price, 0)} (−${money(msrp - price, 0)})` : `RRP ${money(price, 0)}`}${o.tradeMax ? ` · TIV ${o.tradeDevice ? "예상" : "최대"} ${money(o.tradeMax, 0)}` : ""}`;
@@ -1015,6 +1018,8 @@ export function explainOffer(o, country) {
     } else if (o.isByod) {
       bits.push(`Simplicity ${o.monthly != null ? `${money(o.monthly, 0, cur)}/mo` : "미확인"} (AutoPay + Port-in 할인 적용)`);
       bits.push("기기 할인 아님 · 요금 할인");
+      const m = o.multiLine;
+      if (m) add(`${m.lines}회선`, `월 ${money(m.total, 0, cur)} (회선당 ${money(m.total / m.lines, 0, cur)}) · 계정 크레딧 월 ${money(m.monthlyCredit, 0, cur)} × ${m.months}개월 = ${money(m.monthlyCredit * m.months, 0, cur)} · 신규 고객이 ${m.lines}회선 새로 개통 · AutoPay + Port-in 할인 적용 (Port-in 대신 타 통신사 청구서 가능)`);
     } else {
       if (creditTxt) bits.push(`${CATEGORY_KO[o.category] || o.category} ${creditTxt}`);
       if (termTxt && o.credit != null) bits.push(`${termTxt} 분할 차감`);
@@ -1820,7 +1825,7 @@ export function CalendarView({ deep, freshness, status, catalog, manufacturer, c
           : <div className="cal-detail-mrc">
             <small>{selected.isBundle ? `번들 기기 할인 (폰 MRC 아님)` : selected.isByod ? "BYOD 요금 (기기값 없음)" : selected.card ? "월 납부금 (기기, CAD)" : selected.isSimple ? `MRC (Simplicity ${money(selected.simplePrice)} + 기기)` : selected.isCommon ? "혜택 금액" : selected.category === "참고" ? "실구매가 (RRP − TIV)" : selected.upfront != null && selected.mrcHigh == null ? "기기값 (요금제 별도)" : "MRC"}</small>
             <strong>{selected.isBundle ? `${selected.benefitModel || "번들 기기"} 최대 ${selected.credit != null ? money(selected.credit, 0, selected.currency) : "미확인"}`
-              : selected.isByod ? `${selected.monthly != null ? `${money(selected.monthly, 0, selected.currency)}/mo` : "미확인"}`
+              : selected.isByod ? `${selected.monthly != null ? `${money(selected.monthly, 0, selected.currency)}/mo` : "미확인"}${selected.multiLine ? ` · ${multiLineText(selected.multiLine, selected.currency)}` : ""}`
               : selected.isSimple ? `${money(selected.mrcSimple, 2)}/mo`
               : selected.isCommon ? amountText(selected)
               : selected.card ? (selected.monthly != null ? `${money(selected.monthly, 2, selected.currency)}/mo` : "미확인")

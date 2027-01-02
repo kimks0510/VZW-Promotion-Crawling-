@@ -261,5 +261,15 @@ class InternalCalendarTest(unittest.TestCase):
         self.assertEqual(coverage(records)["crmFilled"], 1)
 
 
+class ByodMultiLineTest(unittest.TestCase):
+    def test_price_and_credit_must_name_the_same_lines(self):
+        text = ("get {} lines for $100/mo\n $25/line/mo after AutoPay. $30/line/mo w/4 lines, "
+                "less $20 monthly promo credits applied to account over 36 months.")
+        self.assertEqual(vp._byod_multi_line(text.format(4)),
+                         {"lines": 4, "total": 100, "monthlyCredit": 20, "months": 36})
+        self.assertIsNone(vp._byod_multi_line(text.format(3)))
+        self.assertIsNone(vp._byod_multi_line("$30/month per line"))
+
+
 if __name__ == "__main__":
     unittest.main()
