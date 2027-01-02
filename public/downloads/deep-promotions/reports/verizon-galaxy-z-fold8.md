@@ -1,4 +1,4 @@
-미국 Verizon Galaxy Z Fold8 프로모션은 1/1 기준 10건, T/I 3건, EIP 2건, CRM 0건, ETC 5건 (진행중 10건)
+미국 Verizon Galaxy Z Fold8 프로모션은 1/2 기준 10건, T/I 3건, EIP 2건, CRM 0건, ETC 5건 (진행중 10건)
 
 □ T/I (Trade-in)
 - AAL Port·AAL Non-Port·NEW Port·NEW Non-Port, $1,200/1,200/840, 36개월, 12/19~진행중

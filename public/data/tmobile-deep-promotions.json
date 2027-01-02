@@ -6,7 +6,7 @@
   "market": "US",
   "verification": "public sources only; no login / no personal info; unknown fields are null + unknownFields (미확인)",
   "counting": "by-model: one record per model x promotion",
-  "stale": false,
+  "stale": true,
   "disclaimer": null
  },
  "promotions": [

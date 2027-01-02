@@ -1,5 +1,5 @@
 {
- "generatedDate": "2027-01-01",
+ "generatedDate": "2027-01-02",
  "verizonEnrichment": {
   "carried": 117,
   "refused": []
@@ -7,19 +7,19 @@
  "verizon": {
   "ok": true,
   "httpStatus": 200,
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "byModel": {
-   "records": 679,
+   "records": 684,
    "byCategory": {
     "EIP": 113,
-    "ETC": 490,
+    "ETC": 495,
     "T/I": 76
    },
    "byBrand": {
     "Apple": 172,
     "Samsung": 289,
     "Motorola": 79,
-    "Google": 106,
+    "Google": 111,
     "Orbic": 8,
     "Kyocera": 16,
     "Verizon": 9
@@ -43,34 +43,34 @@
    }
   },
   "coverageByModel": {
-   "records": 679,
+   "records": 684,
    "planTierDenominator": {
-    "high": 660,
-    "mid": 660,
-    "low": 660
+    "high": 665,
+    "mid": 665,
+    "low": 665
    },
    "planTierStatus": {
     "high": {
-     "filled": 660,
+     "filled": 665,
      "not_applicable": 19
     },
     "mid": {
-     "filled": 660,
+     "filled": 665,
      "not_applicable": 19
     },
     "low": {
-     "filled": 660,
+     "filled": 665,
      "not_applicable": 19
     }
    },
    "planTierCreditFilled": {
-    "high": 660,
-    "mid": 660,
-    "low": 660
+    "high": 665,
+    "mid": 665,
+    "low": 665
    },
    "generationTiersFilled": 76,
-   "lineActionKnown": 674,
-   "portSplitKnown": 598,
+   "lineActionKnown": 679,
+   "portSplitKnown": 603,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 1,
@@ -112,7 +112,7 @@
    "unmappedPlanIds": 0,
    "matchedPlansEmpty": 6
   },
-  "productsSkipped": 18,
+  "productsSkipped": 17,
   "reports": [
    "public/reports/deep/verizon-galaxy-s26-ultra.md",
    "public/reports/deep/verizon-galaxy-s26-plus.md",
@@ -130,7 +130,7 @@
  "tmobile": {
   "ok": true,
   "date": "2027-01-01",
-  "stale": false,
+  "stale": true,
   "missingToday": [],
   "records": 41,
   "byCategory": {
@@ -188,52 +188,52 @@
  "at&t": {
   "ok": true,
   "date": "2027-01-01",
-  "stale": false,
+  "stale": true,
   "missingToday": [
    "Galaxy S25 Edge"
   ],
-  "records": 42,
+  "records": 38,
   "byCategory": {
    "T/I": 13,
-   "EIP": 25,
+   "EIP": 21,
    "ETC": 4
   },
   "byBrand": {
-   "Apple": 13,
+   "Apple": 9,
    "Samsung": 15,
    "Google": 7,
    "Motorola": 3,
    "AT&T": 4
   },
   "coverage": {
-   "records": 42,
+   "records": 38,
    "planTierDenominator": {
-    "high": 38,
-    "mid": 38,
-    "low": 38
+    "high": 34,
+    "mid": 34,
+    "low": 34
    },
    "planTierStatus": {
     "high": {
-     "filled": 38,
+     "filled": 34,
      "not_applicable": 4
     },
     "mid": {
-     "filled": 38,
+     "filled": 34,
      "not_applicable": 4
     },
     "low": {
-     "filled": 38,
+     "filled": 34,
      "not_applicable": 4
     }
    },
    "planTierCreditFilled": {
-    "high": 38,
-    "mid": 38,
-    "low": 38
+    "high": 34,
+    "mid": 34,
+    "low": 34
    },
    "generationTiersFilled": 13,
-   "lineActionKnown": 39,
-   "portSplitKnown": 36,
+   "lineActionKnown": 35,
+   "portSplitKnown": 35,
    "crmFilled": 0,
    "followUpFilled": 0,
    "lineChargeFilled": 0,
