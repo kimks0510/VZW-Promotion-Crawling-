@@ -130,6 +130,7 @@ function generationCohort(model = "") {
 // Seg column. Rows run segment by segment, SS first and the Co.A counterpart
 // right under it: S(N) S26 then 18 Pro Max..., Z(N) Fold8/Flip8 then Duo,
 // FE then 17e, A High/Mid/Entry, then the same again for N-1. N = current-year line.
+// FE is a Galaxy name: no generation on it, and 17e / Pixel a show the vendor only.
 // A current phone missing from launches.json says so, instead of silently showing nothing.
 const launchNote = (row, country) => {
   const phone = /^(?:galaxy (?:[saz]\d|z |xcover)|iphone (?!전)|pixel \d|razr|edge|moto|signature)/i.test(row.model.replace(/^(?:samsung|apple|google|motorola) /i, ""));
@@ -147,7 +148,7 @@ export function segOf(brand, model = "") {
     const d = Math.max(0, back);
     const gen = d ? `N-${d}` : "N";
     return { rank: d * 10 + SEG_TIER[tier],
-      label: tier === "FE" ? `${coa ? "Co.A" : "S"}(FE${d ? `-${d}` : ""})` : `${coa ? "Co.A" : tier}(${gen})` };
+      label: tier === "FE" ? (brand === "Samsung" ? "FE" : vendorLabel(brand)) : `${coa ? "Co.A" : tier}(${gen})` };
   };
   if (brand === "Samsung") {
     if ((n = m.match(/z (?:fold|flip)(\d+)/))) return seg("Z", 8 - +n[1]);
