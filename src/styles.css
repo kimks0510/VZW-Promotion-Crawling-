@@ -1915,3 +1915,54 @@ body{
   .cal-bar .cal-bt-phone em{display:inline-block;padding:0 6px 0 0;font-size:10.5px}
   .cal-bar:not(.cat-TIV) .cal-bt-short{line-height:48px}
 }
+
+/* ===== Calm timeline (2027-01-02) =====
+   Bars: a pale tint of the category with a stripe at the start, no border or
+   shadow; MRC is the one bold figure. Blue is kept for what is selected. */
+:root{--ti:#3b6fd4;--eip:#1f9468;--crm:#7b61c9;--etc:#c27a1a;--rrp:#9aa4b0;--paper:#fff;--line:#e6e9ed}
+[data-theme="dark"]{--ti:#6d9bf0;--eip:#45b98a;--crm:#a48fe6;--etc:#dba04a;--rrp:#7d8794;--paper:#1b1c21;--line:#2b2f37}
+body{background:#f6f7f9}
+[data-theme="dark"] body,body[data-theme="dark"]{background:#121317}
+.topbar,.cal-filters,.cal-main{box-shadow:none;border:1px solid var(--line)}
+.cat-TI,.cat-RV{--cat:var(--ti)}.cat-EIP{--cat:var(--eip)}.cat-CRM{--cat:var(--crm)}.cat-ETC{--cat:var(--etc)}.cat-PLAIN,.cat-참고,.cat-TIV{--cat:var(--rrp)}
+.cal-row .cal-bar[class*="cat-"],[data-theme="dark"] .cal-row .cal-bar[class*="cat-"]{border:0;border-radius:5px;--tint:15%;background:linear-gradient(to right,var(--cat) 3px,color-mix(in srgb,var(--cat) var(--tint),var(--paper)) 3px);box-shadow:none;color:var(--ink);font-weight:500}
+.cal-row .cal-bar.lower[class*="cat-"],[data-theme="dark"] .cal-row .cal-bar.lower[class*="cat-"]{--tint:7%}
+.cal-row .cal-bar[class*="cat-"]:hover,[data-theme="dark"] .cal-row .cal-bar[class*="cat-"]:hover{--tint:22%}
+.cal-row .cal-bar.selected[class*="cat-"]{outline:2px solid #3182f6;outline-offset:0}
+.cal-row .cal-bar.cat-TIV.down[class*="cat-"]{--cat:#3b6fd4}
+.cal-row .cal-bar.cat-TIV.up[class*="cat-"]{--cat:#d2574d}
+.cal-swatch[class*="cat-"]{background:var(--cat);border:0}
+.cal-card[class*="cat-"],[data-theme="dark"] .cal-card[class*="cat-"]{border:1px solid var(--line);box-shadow:inset 3px 0 0 var(--cat);border-radius:10px}
+.cal-bar .cal-bt{padding-left:10px}
+.cal-bar .cal-bt-tiers>span:first-child{font-weight:700}
+.cal-bar .cal-bt-tiers .sub{font-weight:500;color:var(--ink-2)}
+.cal-bt em{font-weight:500;opacity:1;color:var(--ink-3)}
+.cal-bar .cal-bt-line,.cal-bar .cal-bt-short{font-weight:600}
+.cal-bar .cal-bt-short{padding-left:3px}
+/* header, grid and labels step back */
+.cal-week,.cal-week.current,[data-theme="dark"] .cal-week.current{background:none;color:var(--ink-3);font-weight:600}
+.cal-week.current,[data-theme="dark"] .cal-week.current{color:#3182f6;box-shadow:inset 0 -2px 0 #3182f6}
+.cal-day,.cal-day small{font-weight:500}
+.cal-day.today{background:#3182f6;color:#fff;border-radius:6px}
+.cal-day.today small{color:#fff}
+.cal-rowline{border-bottom-color:var(--line)}
+.cal-row.group-start,[data-theme="dark"] .cal-row.group-start{border-top:1px solid var(--ink-3)}
+.cal-row:nth-child(even){background:#fff}
+[data-theme="dark"] .cal-row:nth-child(even){background:#17171c}
+.cal-timeline{background-image:linear-gradient(to right,var(--line) 1px,transparent 1px)}
+[data-theme="dark"] .cal-timeline{background-image:linear-gradient(to right,var(--line) 1px,transparent 1px)}
+.cal-vendor b,.cal-vendor.vendor-Samsung b,.cal-vendor.vendor-Apple b{border-radius:5px;font-weight:700}
+.cal-vendor.vendor-Samsung b{background:#e6effc;color:#1f5fc4}
+.cal-vendor.vendor-Apple b{background:#33383f;color:#fff}
+[data-theme="dark"] .cal-vendor.vendor-Samsung b{background:#1f3559;color:#a9c8fb}
+.cal-rowlabel .cal-model>b,.cal-phone-label strong,.cal-card header button{font-weight:700}
+.cal-row.brand-Samsung .cal-model,.cal-row.brand-Apple .cal-model{color:var(--ink)}
+/* insights: one quiet strip instead of four floating cards */
+.cal-summary-card,.cal-summary-card.hero,[data-theme="dark"] .cal-summary-card,[data-theme="dark"] .cal-summary-card.hero{background:none;border:1px solid var(--line);border-radius:10px;box-shadow:none}
+.cal-summary-card strong,.cal-summary-card.hero strong,[data-theme="dark"] .cal-summary-card.hero strong{font-size:15.5px;font-weight:700;color:var(--ink)}
+.primary-nav button.active,.country-toggle button.active,.cal-country button.active,.cal-chip-row button.active,.cal-strip button.active,.cal-zoom button.active{box-shadow:none}
+@media(max-width:760px){
+  .cal-bar .cal-bt-phone{padding-left:6px}
+  .cal-bar .cal-bt-phone>span{font-weight:500;color:var(--ink-2)}
+  .cal-bar .cal-bt-phone>span:first-child{font-weight:700;color:var(--ink)}
+}
