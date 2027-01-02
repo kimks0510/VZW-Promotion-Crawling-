@@ -417,13 +417,13 @@ function App() {
     <main>
       <section className="page-title compact">
         <div><p>{country === "CA" ? "CANADA · BELL / TELUS / ROGERS · CAD" : "NORTH AMERICA · VERIZON / T-MOBILE / AT&T + 제조사 직판"}</p>
-        <h1>{tab === "calendar" ? (country === "CA" ? "Canada Promotion Calendar" : "North America Promotion Calendar") : tab === "tiv" ? "닷컴 TIV 추이" : tab === "compare" ? "MRC 비교" : ui.title}</h1></div>
+        <h1>{tab === "calendar" ? (country === "CA" ? "Canada Promotion Calendar" : "North America Promotion Calendar") : tab === "tiv" ? "닷컴 TIV 추이" : tab === "compare" ? "MRC 비교" : tab === "plans" ? "요금제" : tab === "glossary" ? "용어 설명" : ui.title}</h1></div>
         <div className="page-actions">
           <div className="country-toggle" role="tablist" aria-label="국가">
             <button className={country === "US" ? "active" : ""} onClick={() => setCountry("US")}>🇺🇸 미국</button>
             <button className={country === "CA" ? "active" : ""} onClick={() => { setCountry("CA"); setTab("calendar"); }}>🇨🇦 캐나다</button>
           </div>
-          {!["calendar", "tiv", "compare"].includes(tab) && <div className="carrier-switch">{["Verizon","AT&T","T-Mobile"].map((item)=><button key={item} className={tab !== "market" && carrier===item?"active":""} disabled={item==="AT&T"?!attData:item==="T-Mobile"?!tmobileData:false} onClick={()=>changeCarrier(item)}>{item}</button>)}</div>}
+          {!["calendar", "tiv", "compare", "glossary"].includes(tab) && <div className="carrier-switch">{["Verizon","AT&T","T-Mobile"].map((item)=><button key={item} className={tab !== "market" && carrier===item?"active":""} disabled={item==="AT&T"?!attData:item==="T-Mobile"?!tmobileData:false} onClick={()=>changeCarrier(item)}>{item}</button>)}</div>}
           <span><Clock3 size={14} /> {ui.observed} {data.meta.snapshotDate}</span>
         </div>
       </section>

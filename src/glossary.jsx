@@ -74,8 +74,6 @@ export function GlossaryView() {
   return (
     <section className="glossary">
       <header className="glossary-head">
-        <p>GLOSSARY</p>
-        <h2>용어 설명</h2>
         <span>2026-12-29 기준, 수집 데이터 기반. 금액은 1회선 AutoPay, 세금·수수료 제외.</span>
       </header>
 
@@ -190,7 +188,7 @@ export function GlossaryView() {
         </p>
       </article>
 
-      <article className="glossary-panel">
+      <article className="glossary-panel wide">
         <h3>T-Mobile T-Mix · Picks</h3>
         <p className="glossary-body">
           T-Mix는 Go5G → Experience를 이은 현행 라인업. 프로모션 자격은 요금제 이름이 아니라
@@ -239,11 +237,11 @@ export function GlossaryView() {
         </p>
         <div className="glossary-matrix-scroll">
           <table className="glossary-table">
-            <thead><tr><th>요금제</th><th>MRC (요금제+기기 $2.78)</th><th>FE가 묶는 Picks</th><th>남는 Picks</th></tr></thead>
+            <thead><tr><th>요금제</th><th>MRC (요금제+기기 $2.8)</th><th>FE가 묶는 Picks</th><th>남는 Picks</th></tr></thead>
             <tbody>
-              <tr><td>Loaded $95</td><td>$97.78</td><td>1</td><td>2</td></tr>
-              <tr><td>More $75</td><td>$77.78</td><td>1</td><td>1</td></tr>
-              <tr><td>Standard $55</td><td>$57.78</td><td>1</td><td><strong>0 — 유일한 Pick 소진</strong></td></tr>
+              <tr><td>Loaded $95</td><td>$97.8</td><td>1</td><td>2</td></tr>
+              <tr><td>More $75</td><td>$77.8</td><td>1</td><td>1</td></tr>
+              <tr><td>Standard $55</td><td>$57.8</td><td>1</td><td><strong>0 — 유일한 Pick 소진</strong></td></tr>
               <tr><td>Saver $45</td><td>미적용</td><td>—</td><td>—</td></tr>
             </tbody>
           </table>

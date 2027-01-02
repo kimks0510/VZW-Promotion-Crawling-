@@ -1427,6 +1427,9 @@ export function CalendarView({ deep, freshness, status, catalog, manufacturer, c
   const [statusFilter, setStatusFilter] = useState("ongoing");
   // Days shown before today: "14" (default), "28", "all" or a start date.
   const [range, setRangeState] = useState(loadRange);
+  // Insights start as one line; the web remembers the reader's choice.
+  const [insightOpen, setInsightOpen] = useState(() => { try { return !window.matchMedia(PHONE).matches && localStorage.getItem("cal-insights") === "open"; } catch { return false; } });
+  const toggleInsights = (open) => { setInsightOpen(open); if (!phone) try { localStorage.setItem("cal-insights", open ? "open" : "closed"); } catch { /* private mode */ } };
   const setRange = (v) => { setRangeState(v); try { localStorage.setItem("cal-range", v); } catch { /* private mode */ } };
   const [majorOnly, setMajorOnly] = useState(false); // default: every model shown (A series included)
   const [query, setQuery] = useState("");
@@ -1776,10 +1779,13 @@ export function CalendarView({ deep, freshness, status, catalog, manufacturer, c
         {older && <span className="cal-older" title="High 크레딧은 매일 새로 확인합니다. Mid·Low 금액은 버라이즌이 조회를 거절한 날 마지막 확인값을 씁니다.">{older}</span>}
       </div>
 
-      <details className="cal-insights" key={phone} open={!phone}><summary>{carriers?.length === 1 ? `${carriers[0]} ` : ""}인사이트<b>{insights[0]?.title}</b></summary>
+      <details className="cal-insights" open={insightOpen} onToggle={(e) => toggleInsights(e.currentTarget.open)}>
+      <summary><strong>{carriers?.length === 1 ? `${carriers[0]} ` : ""}인사이트</strong>
+        {insights.map((c) => <span key={c.tag} title={`${c.tag}: ${c.title}`}><small>{c.tag}</small><b>{c.title}</b></span>)}
+        <em>{insightOpen ? "접기 ▴" : "펼치기 ▾"}</em></summary>
       <div className="cal-summary" aria-label="어카운트 인사이트">
         {insights.map((c, i) => <div key={c.tag} className={`cal-summary-card ${i ? "" : "hero"}`}>
-          <small>{carriers?.length === 1 ? `${carriers[0]} · ` : ""}{c.tag}</small>
+          <small>{c.tag}</small>
           <strong>{c.title}</strong>
           {c.lines.map((l) => <span key={l}>{l}</span>)}
         </div>)}

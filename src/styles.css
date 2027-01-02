@@ -2073,3 +2073,83 @@ body{background:#f6f7f9}
 .cal-phone-label em.cal-cat{flex:0 0 auto;justify-self:start;width:auto}
 [data-theme="dark"] .cal-row .cal-left .cal-seg{color:var(--ink-2)}
 [data-theme="dark"] .cal-row .cal-left .act-Verizon{color:#ff7b78}
+
+/* Insights: one line until opened */
+.cal-insights>summary{display:flex;align-items:center;gap:6px 22px;padding:9px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-2);cursor:pointer;list-style:none}
+.cal-insights>summary::-webkit-details-marker{display:none}
+.cal-insights>summary::after,.cal-insights[open]>summary::after{content:none}
+.cal-insights>summary:hover{background:var(--soft-bg)}
+.cal-insights>summary strong{flex:none;font-size:12.5px;font-weight:700;color:var(--ink)}
+.cal-insights>summary span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal-insights>summary small{margin-right:6px;font-size:11.5px;color:var(--ink-3)}
+.cal-insights>summary b{margin:0;font-weight:600;color:var(--ink)}
+.cal-insights>summary em{flex:none;margin-left:auto;font-style:normal;font-size:12px;color:var(--ink-3)}
+.cal-insights[open]>summary span{display:none}
+.cal-summary{gap:8px;padding:0 16px 10px}
+.cal-summary-card,.cal-summary-card.hero{padding:9px 13px;gap:1px}
+.cal-summary-card strong,.cal-summary-card.hero strong,[data-theme="dark"] .cal-summary-card.hero strong{font-size:14px}
+.cal-summary-card small{font-size:11px;font-weight:500;letter-spacing:0;text-transform:none}
+.cal-summary-card span{line-height:1.4}
+
+/* 요금제 */
+.plans-view.holistic-plans,[data-theme="dark"] .plans-view.holistic-plans{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:none}
+.holistic-grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-top:12px}
+.holistic-card,[data-theme="dark"] .holistic-card{display:flex;flex-direction:column;padding:14px;border:1px solid var(--line);border-radius:10px;background:none;box-shadow:none;backdrop-filter:none}
+.holistic-card header strong{font-size:14.5px;font-weight:700;color:var(--ink)}
+.holistic-card header b{flex:none;font-size:18px;font-weight:700;color:var(--ink)}
+.holistic-card header b small{font-size:11.5px;color:var(--ink-3)}
+.holistic-card header small.plan-tier{display:table;margin-top:5px;padding:1px 7px;border-radius:5px;background:var(--soft-bg);font-size:11.5px;font-weight:600;color:var(--ink-2)}
+.holistic-price-note{margin:8px 0 0;font-size:12px;line-height:1.45;color:var(--ink-2)}
+.holistic-card dl{gap:0;margin:10px 0}
+.holistic-card dl div{grid-template-columns:84px 1fr;padding:6px 0;border-top:1px solid var(--line);font-size:12px}
+.holistic-card dt{color:var(--ink-3)}
+.holistic-card dd,[data-theme="dark"] .holistic-card dd{color:var(--ink-2)}
+.holistic-card .holistic-credit dd,[data-theme="dark"] .holistic-card .holistic-credit dd{font-weight:600;color:var(--ink)}
+.holistic-diff,[data-theme="dark"] .holistic-diff{margin:auto 0 0;padding:9px 11px;border-radius:7px;background:var(--soft-bg);font-size:12px;color:var(--ink-2)}
+.holistic-diff b{display:block;font-weight:600;color:var(--ink)}
+.holistic-note{margin:12px 0 0;font-size:12px;color:var(--ink-3)}
+.holistic-note a{color:#3182f6;text-decoration:none}
+
+/* 용어 설명 */
+.glossary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:12px;max-width:none;padding:0}
+.glossary-head,.glossary-panel.wide{grid-column:1/-1}
+.glossary-head span{font-size:12.5px;color:var(--ink-3)}
+.glossary-panel,[data-theme="dark"] .glossary-panel{margin:0;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--paper);box-shadow:none;backdrop-filter:none}
+.glossary-panel h3{margin:0 0 10px;font-size:14.5px;font-weight:700;color:var(--ink)}
+.glossary-body,[data-theme="dark"] .glossary-body{font-size:13px;color:var(--ink-2)}
+.glossary-body b,.glossary-byod-card b{color:var(--ink)}
+.glossary-footnote{font-size:12px;color:var(--ink-3)}
+.glossary-table th,[data-theme="dark"] .glossary-table th{background:none;border-bottom:1px solid var(--line);font-size:12px;font-weight:500;letter-spacing:0;color:var(--ink-3)}
+.glossary-table td,[data-theme="dark"] .glossary-table td{border-bottom:1px solid var(--line);color:var(--ink-2)}
+.glossary-table td b,.glossary-table td strong{font-weight:600;color:var(--ink)}
+.glossary-matrix{grid-template-columns:96px 1fr 1fr;gap:8px;min-width:560px}
+.glossary-matrix-colhead strong,.glossary-matrix-rowhead strong{font-size:14px;font-weight:700;color:var(--ink)}
+.glossary-cell,.glossary-cell.top,.glossary-cell.high,.glossary-cell.low,.glossary-cell.na,[data-theme="dark"] .glossary-cell,[data-theme="dark"] .glossary-cell.high,[data-theme="dark"] .glossary-cell.low,[data-theme="dark"] .glossary-cell.na{min-height:0;gap:4px;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);box-shadow:none;backdrop-filter:none}
+.glossary-cell.top,[data-theme="dark"] .glossary-cell.top{border-color:transparent;background:color-mix(in srgb,var(--ti) 26%,var(--paper))}
+.glossary-cell.high,[data-theme="dark"] .glossary-cell.high{border-color:transparent;background:color-mix(in srgb,var(--ti) 12%,var(--paper))}
+.glossary-cell.na,[data-theme="dark"] .glossary-cell.na{border-color:transparent;background:var(--soft-bg);color:var(--ink-3)}
+.glossary-cell p{font-size:13px}
+.glossary-cell .glossary-example,.glossary-cell.top .glossary-example{font-size:12px;color:var(--ink-2)}
+.glossary-cell .glossary-rank,.glossary-cell.top .glossary-rank{padding-top:4px;font-size:12px;font-weight:600;color:var(--ink-2)}
+.glossary-byod-grid{gap:8px}
+.glossary-byod-card,[data-theme="dark"] .glossary-byod-card{padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:none;box-shadow:none;backdrop-filter:none}
+.glossary-byod-card strong{font-size:13.5px;font-weight:700;color:var(--ink)}
+.glossary-byod-card ul,[data-theme="dark"] .glossary-byod-card ul{margin-top:8px;font-size:12.5px;color:var(--ink-2)}
+.glossary-plan-ranking li,[data-theme="dark"] .glossary-plan-ranking li{padding:9px 0;border-color:var(--line);font-size:13px;color:var(--ink)}
+.glossary-plan-rank{font-weight:600;color:var(--ink-3)}
+.glossary-plan-price{font-weight:600}
+@media(max-width:1100px){.glossary{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+  .cal-insights>summary{gap:8px;padding:10px 12px}
+  .cal-insights>summary span~span,.cal-insights>summary span small{display:none}
+  .cal-summary{padding:0 12px 10px}
+  .plans-view.holistic-plans{padding:12px}
+  .glossary-panel{padding:14px 12px}
+}
+.glossary-table th{text-transform:none}
+@media(max-width:760px){
+  .glossary-table.glossary-terms{min-width:0}
+  .glossary-panel .glossary-terms th:first-child,.glossary-panel .glossary-terms td:first-child{width:92px}
+  .glossary-matrix{grid-template-columns:58px 1fr 1fr;gap:6px;min-width:0}
+  .glossary-cell,.glossary-cell.top,.glossary-cell.high,.glossary-cell.low,.glossary-cell.na{padding:9px 10px}
+}
