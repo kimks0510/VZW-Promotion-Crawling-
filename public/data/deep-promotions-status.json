@@ -132,50 +132,50 @@
   "date": "2027-01-01",
   "stale": true,
   "missingToday": [],
-  "records": 41,
+  "records": 42,
   "byCategory": {
-   "EIP": 20,
+   "EIP": 21,
    "T/I": 16,
    "ETC": 5
   },
   "byBrand": {
    "Apple": 10,
-   "Samsung": 17,
+   "Samsung": 18,
    "Google": 9,
    "T-Mobile": 5
   },
   "coverage": {
-   "records": 41,
+   "records": 42,
    "planTierDenominator": {
-    "high": 30,
-    "mid": 30,
-    "low": 30
+    "high": 31,
+    "mid": 31,
+    "low": 31
    },
    "planTierStatus": {
     "high": {
-     "filled": 30,
+     "filled": 31,
      "not_applicable": 11
     },
     "mid": {
-     "filled": 30,
+     "filled": 31,
      "not_applicable": 11
     },
     "low": {
-     "filled": 30,
+     "filled": 31,
      "not_applicable": 11
     }
    },
    "planTierCreditFilled": {
-    "high": 30,
-    "mid": 30,
-    "low": 30
+    "high": 31,
+    "mid": 31,
+    "low": 31
    },
    "generationTiersFilled": 16,
-   "lineActionKnown": 39,
-   "portSplitKnown": 17,
+   "lineActionKnown": 40,
+   "portSplitKnown": 18,
    "crmFilled": 0,
    "followUpFilled": 0,
-   "lineChargeFilled": 36,
+   "lineChargeFilled": 37,
    "unmappedPlanIds": 0,
    "matchedPlansEmpty": 4
   },
@@ -242,5 +242,5 @@
   },
   "reports": []
  },
- "historyEntities": 224
+ "historyEntities": 225
 }

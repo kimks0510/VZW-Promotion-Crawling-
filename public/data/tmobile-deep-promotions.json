@@ -8537,6 +8537,192 @@
     "source": "observed_daily_runs"
    },
    "matchedPlans": []
+  },
+  {
+   "id": "tmobile-phone-page-z-flip8-eip",
+   "carrier": "T-Mobile",
+   "brand": "Samsung",
+   "queryModels": [
+    "Galaxy Z Flip8"
+   ],
+   "headlineModel": "Galaxy Z Flip8",
+   "benefitModel": "Galaxy Z Flip8",
+   "benefitType": "bill_credits",
+   "category": "EIP",
+   "title": null,
+   "lineActions": [
+    "NEW_NON_PORT"
+   ],
+   "lineActionRaw": "New line",
+   "planTiers": [
+    {
+     "tier": 1,
+     "label": "High",
+     "planNames": [
+      "T-Mix Loaded"
+     ],
+     "credit": 1199.99,
+     "monthly": 0.0
+    },
+    {
+     "tier": 2,
+     "label": "Mid",
+     "planNames": [
+      "T-Mix More"
+     ],
+     "credit": 1000,
+     "monthly": 5.56,
+     "picks": 2
+    },
+    {
+     "tier": 3,
+     "label": "Low",
+     "planNames": [
+      "T-Mix Standard"
+     ],
+     "credit": 600,
+     "monthly": 16.67,
+     "picks": 1
+    }
+   ],
+   "headlineCredit": 1199.99,
+   "headlineMonthly": 0.0,
+   "retail": 1199.99,
+   "termMonths": 36,
+   "tradeIn": {
+    "required": false,
+    "anyCondition": null,
+    "generationTiers": []
+   },
+   "startDate": null,
+   "endDate": null,
+   "endDateUndetermined": false,
+   "followUp": null,
+   "crm": null,
+   "lineCharge": 35.0,
+   "eligibilityNotes": [
+    "금액 출처: T-Mobile 기종 페이지 (2026-12-31 확인)",
+    "$95+/mo. plan w/AutoPay"
+   ],
+   "source": {
+    "type": "public_terms",
+    "label": "T-Mobile 기종 페이지 (2026-12-31 확인)",
+    "url": "https://www.t-mobile.com/cell-phone/samsung-galaxy-z-flip8"
+   },
+   "observedDate": "2027-01-01",
+   "confidence": "High",
+   "rawText": null,
+   "evidence": null,
+   "unknownFields": [
+    "crm",
+    "followUp",
+    "lineActions.new_vs_aal"
+   ],
+   "legacy": {
+    "offerId": "phone-page-z-flip8-eip",
+    "mechanic": "EIP",
+    "plan": "$95+/mo. plan w/AutoPay",
+    "lineAction": "New line",
+    "tierStatus": {
+     "high": "filled",
+     "mid": "filled",
+     "low": "filled"
+    },
+    "lineChargeUpTo": true,
+    "fees": {
+     "deviceConnectionCharge": 35.0,
+     "deviceConnectionChargeUpTo": true,
+     "autopayDiscountPerLine": 10.0,
+     "regulatoryTelcoFeePerLine": 3.99,
+     "source": "T-Mobile plan/PDP pages (public)"
+    },
+    "picksRequired": 3,
+    "pickAmountsObserved": "2026-12-31"
+   },
+   "observedPeriod": {
+    "firstSeenDate": "2027-01-01",
+    "lastSeenDate": "2027-01-01",
+    "status": "ongoing",
+    "periods": [
+     {
+      "firstSeenDate": "2027-01-01",
+      "lastSeenDate": "2027-01-01"
+     }
+    ],
+    "seeded": false,
+    "source": "observed_daily_runs"
+   },
+   "matchedPlans": [
+    {
+     "name": "T-Mix Loaded",
+     "tier": "High",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
+    },
+    {
+     "name": "T-Mix More",
+     "tier": "Mid",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
+    },
+    {
+     "name": "T-Mix Standard",
+     "tier": "Low",
+     "status": "current",
+     "requirement": "$95+/mo. plan w/AutoPay",
+     "planIds": []
+    }
+   ],
+   "planEconomics": [
+    {
+     "label": "High",
+     "planName": "T-Mix Loaded",
+     "planMonthly": 95,
+     "deviceMonthly": 0.0,
+     "creditTotal": 1199.99,
+     "monthlyCredit": 33.33,
+     "termMonths": 36,
+     "totalMonthly": 95.0,
+     "totalCostTerm": 3420.0,
+     "vsLow": {
+      "planDeltaMonthly": 40,
+      "planDeltaTerm": 1440,
+      "creditGain": 599.99,
+      "netDeltaTerm": 840.01
+     }
+    },
+    {
+     "label": "Mid",
+     "planName": "T-Mix More",
+     "planMonthly": 75,
+     "deviceMonthly": 5.56,
+     "creditTotal": 1000,
+     "monthlyCredit": 27.78,
+     "termMonths": 36,
+     "totalMonthly": 80.56,
+     "totalCostTerm": 2900.16,
+     "vsLow": {
+      "planDeltaMonthly": 20,
+      "planDeltaTerm": 720,
+      "creditGain": 400,
+      "netDeltaTerm": 320
+     }
+    },
+    {
+     "label": "Low",
+     "planName": "T-Mix Standard",
+     "planMonthly": 55,
+     "deviceMonthly": 16.67,
+     "creditTotal": 600,
+     "monthlyCredit": 16.67,
+     "termMonths": 36,
+     "totalMonthly": 71.67,
+     "totalCostTerm": 2580.12,
+     "vsLow": null
+    }
+   ]
   }
  ]
 }
