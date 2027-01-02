@@ -513,7 +513,7 @@ export function channelOffers(channels) {
             c.planMonthly != null && (c.monthly != null || c.upfrontPrice != null) ? c.planMonthly + (c.monthly || 0) : null,
         prepayTotal: c.prepayTotal ?? null, prepayMonths: c.prepayMonths ?? null,
         econ, planName: c.planName || null, planMonthly: c.planMonthly ?? null,
-        under: !!c.monthlyUnder, sourceNote: c.sourceNote || null, thirdParty: c.sourceType === "third-party",
+        under: !!c.monthlyUnder, sourceNote: c.sourceNote || null, sourceType: c.sourceType || null,
         first: parseDate(c.firstSeenDate) || observed, last: observed,
         status: "ongoing", stale: !!section.stale, seeded: true,
         segments: [],
@@ -629,7 +629,8 @@ function readNote(o) {
 const termsNote = (o) => (o.record?.eligibilityNotes || []).find((n) => /^(Mid·Low 크레딧|일부 요금제·반납 금액|Welcome Tier2|금액 출처)/.test(n));
 // Amounts shown without the carrier's own statement behind them.
 function checkNote(o) {
-  if (o.thirdParty) return "확인 필요: 외부 비교 사이트 금액이라 통신사 공식 금액과 다를 수 있음";
+  if (o.sourceType === "search-result") return "확인 필요: 공식 페이지 검색 결과 금액이며, 기기·요금제 할인까지 합친 총액";
+  if (o.sourceType === "third-party") return "확인 필요: 외부 비교 사이트 금액이라 통신사 공식 금액과 다를 수 있음";
   const lines = o.record?.lineActions || [];
   if (o.carrier === "Verizon" && o.brand === "Samsung" && o.category === "T/I"
     && o.record.tradeIn?.generationTiers?.length > 1 && lines.includes("NEW_PORT") && lines.includes("NEW_NON_PORT"))

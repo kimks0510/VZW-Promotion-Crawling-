@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from vzw_promo_tracker.deep_promotions import (  # noqa: E402
     VERIZON_GRID_URL, attach_observed_period, coverage, empty_history,
     attach_matched_plans, carry_verizon, enrich_verizon, envelope, fetch_json,
-    fill_tmobile_devices, fill_tmobile_picks,
+    add_tmobile_flip8, fill_tmobile_devices, fill_tmobile_picks,
     group_entities, legacy_records, normalize_trade_tiers, read_page_ladders,
     render_report, summarize, update_observed_history, utc_today,
     validate_envelope, verizon_records,
@@ -245,8 +245,9 @@ def collect_legacy(carrier: str, snapshot_name: str, out_name: str,
     stale = snap_date != utc_today()
     amounts_path = DATA / "tmobile-plan-amounts.json"
     if carrier == "T-Mobile" and amounts_path.exists():
-        filled = fill_tmobile_picks(
-            records, json.loads(amounts_path.read_text(encoding="utf-8")))
+        page = json.loads(amounts_path.read_text(encoding="utf-8"))
+        filled = fill_tmobile_picks(records, page)
+        print(f"T-Mobile Z Flip8 from its phone page: {add_tmobile_flip8(records, page)}")
         print(f"T-Mobile deep: {filled} lower-plan amounts from phone pages")
         # Phones whose offer moved since the page was read: read them again.
         status["tmobilePlanAmounts"] = {"filled": filled, "needsReading": sorted({

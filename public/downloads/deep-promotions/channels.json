@@ -437,6 +437,102 @@
      "sourceNote": "외부 비교 사이트 bestphoneplans.net (2026-12-31 확인) · 공식 사이트는 자동 수집 거부",
      "evidenceText": "Spectrum Mobile Unlimited $1,390 $38/mo Runs on Verizon · 30GB · 30GB priority · 5GB hotspot · 480p video 36-mo credits · Checked Dec 31 $640 off with your phone trade-in",
      "firstSeenDate": "2026-12-31"
+    },
+    {
+     "account": "Charter",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Samsung",
+     "model": "Galaxy Z Fold8 Ultra",
+     "category": "T/I",
+     "credit": 1360.0,
+     "upfrontPrice": null,
+     "retailPrice": 2099.99,
+     "monthly": 20.56,
+     "termMonths": 36,
+     "planCondition": "Trade-in required",
+     "headline": "기기·요금제 할인 포함 총 $1,360 할인",
+     "sourceType": "search-result",
+     "planTiers": [
+      {
+       "label": "High",
+       "planName": "Unlimited Plus Premium",
+       "planMonthly": 50,
+       "credit": 1360.0,
+       "monthly": 20.56,
+       "data": "Unlimited",
+       "hotspot": "50GB"
+      }
+     ],
+     "sourceCheckedDate": "2027-01-02",
+     "sourceUrl": "https://www.spectrum.com/mobile/products/phones/detail?productName=galaxy-z-fold8-ultra-samsung",
+     "sourceNote": "Spectrum 공식 상품 페이지의 검색 결과 (2027-01-02 확인, 페이지에 날짜 없음)",
+     "firstSeenDate": "2027-01-01"
+    },
+    {
+     "account": "Charter",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Samsung",
+     "model": "Galaxy Z Fold8",
+     "category": "T/I",
+     "credit": 1260.0,
+     "upfrontPrice": null,
+     "retailPrice": 1899.99,
+     "monthly": 17.77,
+     "termMonths": 36,
+     "planCondition": "Trade-in required",
+     "headline": "기기·요금제 할인 포함 총 $1,260 할인",
+     "sourceType": "search-result",
+     "planTiers": [
+      {
+       "label": "High",
+       "planName": "Unlimited Plus Premium",
+       "planMonthly": 50,
+       "credit": 1260.0,
+       "monthly": 17.77,
+       "data": "Unlimited",
+       "hotspot": "50GB"
+      }
+     ],
+     "sourceCheckedDate": "2027-01-02",
+     "sourceUrl": "https://www.spectrum.com/mobile/products/phones/detail?productName=galaxy-z-fold8-samsung",
+     "sourceNote": "Spectrum 공식 상품 페이지의 검색 결과 (2027-01-02 확인, 페이지에 날짜 없음)",
+     "firstSeenDate": "2027-01-01"
+    },
+    {
+     "account": "Charter",
+     "channelGroup": "STR",
+     "parentCarrier": null,
+     "requiresBroadband": true,
+     "brand": "Samsung",
+     "model": "Galaxy Z Flip8",
+     "category": "T/I",
+     "credit": 760.0,
+     "upfrontPrice": null,
+     "retailPrice": 1199.99,
+     "monthly": 12.22,
+     "termMonths": 36,
+     "planCondition": "Trade-in required",
+     "headline": "기기·요금제 할인 포함 총 $760 할인",
+     "sourceType": "search-result",
+     "planTiers": [
+      {
+       "label": "High",
+       "planName": "Unlimited Plus Premium",
+       "planMonthly": 50,
+       "credit": 760.0,
+       "monthly": 12.22,
+       "data": "Unlimited",
+       "hotspot": "50GB"
+      }
+     ],
+     "sourceCheckedDate": "2027-01-02",
+     "sourceUrl": "https://www.spectrum.com/mobile/products/phones/detail?productName=galaxy-z-flip8-samsung",
+     "sourceNote": "Spectrum 공식 상품 페이지의 검색 결과 (2027-01-02 확인, 페이지에 날짜 없음)",
+     "firstSeenDate": "2027-01-01"
     }
    ],
    "source": {

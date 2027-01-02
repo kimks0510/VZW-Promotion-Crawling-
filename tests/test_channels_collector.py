@@ -256,5 +256,15 @@ class ChannelsCollectorTest(unittest.TestCase):
             self.assertIn("Apple", brands, account)
 
 
+class CharterSearchTest(unittest.TestCase):
+    def test_amounts_agree_and_expire(self):
+        import collect_channels as cc
+        offers = cc.charter_search_offers({"Galaxy Z Fold8"}, "2027-01-03")
+        self.assertEqual([o["model"] for o in offers], ["Galaxy Z Fold8 Ultra", "Galaxy Z Flip8"])
+        for retail, credit, monthly, _slug in cc.CHARTER_SEARCH.values():
+            self.assertAlmostEqual((retail - credit) / 36, monthly, delta=0.02)
+        self.assertEqual(cc.charter_search_offers(set(), "2027-03-01"), [])
+
+
 if __name__ == "__main__":
     unittest.main()

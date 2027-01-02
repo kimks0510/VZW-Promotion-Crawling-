@@ -468,6 +468,13 @@ class ObservedPeriodTests(unittest.TestCase):
                                 collection_ok=False, stale_source=True)
         self.assertEqual(history["entities"]["Verizon:promo1"]["status"], "ongoing")
 
+    def test_offer_added_to_a_collected_day_is_ongoing(self):
+        history = empty_history()
+        update_observed_history(history, "Verizon", self.records("a"), "2026-01-01")
+        update_observed_history(history, "Verizon", self.records("a", "b"), "2026-01-01",
+                                collection_ok=False, stale_source=True)
+        self.assertEqual(history["entities"]["Verizon:b"]["status"], "ongoing")
+
     def test_stale_seed_absent_from_first_real_run_ends(self):
         # Seeded from a preserved snapshot, gone when collection resumes,
         # back later: two periods, not one unbroken bar.
@@ -668,6 +675,25 @@ class TradeStepsTest(unittest.TestCase):
         normalize_trade_tiers([rec])
         self.assertEqual([g["amountsByPlanTier"] for g in rec["tradeIn"]["generationTiers"]],
                          [[270, 270, None], [150.0, None, None]])
+
+
+class TMobileFlip8Test(unittest.TestCase):
+    def test_flip8_eip_follows_the_fold8_offer(self):
+        from vzw_promo_tracker.deep_promotions import add_tmobile_flip8
+        def rec(model, category, credits, retail):
+            return {"headlineModel": model, "category": category, "retail": retail,
+                    "termMonths": 36, "eligibilityNotes": [], "legacy": {"picksRequired": 3},
+                    "planTiers": [{"credit": c, "monthly": 0} for c in credits]}
+        page = {"observed": "2026-12-31", "offers": {
+            "Galaxy Z Flip8": {"EIP": {"3": 1200, "2": 1000, "1": 600}}}}
+        flip = rec("Galaxy Z Flip8", "T/I", [1199.99, 1000, 300], 1199.99)
+        records = [rec("Galaxy Z Fold8", "EIP", [1200.0, 1000, 600], 1899.99), flip]
+        self.assertEqual(add_tmobile_flip8(records, page), 1)
+        self.assertEqual([(t["credit"], t["monthly"]) for t in records[-1]["planTiers"]],
+                         [(1199.99, 0.0), (1000, 5.56), (600, 16.67)])
+        self.assertEqual(add_tmobile_flip8(records, page), 0)
+        moved = [rec("Galaxy Z Fold8", "EIP", [1000.0, 800, 600], 1899.99), flip]
+        self.assertEqual(add_tmobile_flip8(moved, page), 0)
 
 
 if __name__ == "__main__":

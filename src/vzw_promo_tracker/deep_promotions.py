@@ -567,6 +567,41 @@ def fill_tmobile_picks(records: list[dict], page: dict) -> int:
     return filled
 
 
+def add_tmobile_flip8(records: list[dict], page: dict) -> int:
+    """The Z Flip8 new-line offer, which T-Mobile's offer list leaves out.
+
+    Its phone page gave the same amounts per Pick as the Z Fold8's, so it is
+    shown only while the collected Fold8 offer still has them."""
+    model, amounts = "Galaxy Z Flip8", (page.get("offers") or {}).get("Galaxy Z Flip8", {}).get("EIP")
+    mine = [r for r in records if r["headlineModel"] == model]
+    twin = next((r for r in records if r["headlineModel"] == "Galaxy Z Fold8"
+                 and r["category"] == "EIP" and amounts
+                 and [t["credit"] for t in r["planTiers"]]
+                 == [amounts.get(n) for n in "321"]), None)
+    retail = next((r["retail"] for r in mine if r.get("retail")), None)
+    if not twin or not retail or any(r["category"] == "EIP" for r in mine):
+        return 0
+    rec = json.loads(json.dumps(twin))
+    for tier in rec["planTiers"]:
+        tier["credit"] = min(tier["credit"], retail)
+        tier["monthly"] = round((retail - tier["credit"]) / rec["termMonths"], 2)
+    rid, label = "phone-page-z-flip8-eip", f"T-Mobile 기종 페이지 ({page.get('observed')} 확인)"
+    keep = ("mechanic", "plan", "lineAction", "picksRequired", "fees", "lineChargeUpTo",
+            "pickAmountsObserved", "tierStatus")
+    rec.update({
+        "id": f"tmobile-{rid}", "queryModels": [model], "headlineModel": model,
+        "benefitModel": model, "retail": retail, "rawText": None, "evidence": None,
+        "headlineCredit": rec["planTiers"][0]["credit"],
+        "headlineMonthly": rec["planTiers"][0]["monthly"],
+        "eligibilityNotes": [f"금액 출처: {label}"] + twin["eligibilityNotes"][:1],
+        "source": {"type": "public_terms", "label": label,
+                   "url": "https://www.t-mobile.com/cell-phone/samsung-galaxy-z-flip8"},
+        "legacy": {"offerId": rid, **{k: v for k, v in twin["legacy"].items() if k in keep}}})
+    rec.pop("observedPeriod", None)
+    records.append(rec)
+    return 1
+
+
 def _trade_anchors(promo: dict) -> list[dict]:
     """Structured anchor amounts from terms ("Save $X: <device>").
 
@@ -1370,6 +1405,11 @@ def update_observed_history(history: dict, carrier: str, records: list[dict],
         _inherit_id_swaps(entities, carrier, seen, signatures, run_date)
     first_run_for_carrier = not any(
         e.get("carrier") == carrier for e in entities.values())
+    # The snapshot of a day that was collected normally: working it over again
+    # can bring out an offer, and that offer ran that day like the others.
+    counted = not stale_source or any(
+        e.get("carrier") == carrier and e.get("status") == "ongoing"
+        and e.get("lastSeenDate") == run_date for e in entities.values())
     for key, rec in seen.items():
         entry = entities.get(key)
         if rec.get("missingSince"):
@@ -1386,7 +1426,7 @@ def update_observed_history(history: dict, carrier: str, records: list[dict],
                 "headlineModel": rec.get("headlineModel"),
                 "signature": signatures[key],
                 "firstSeenDate": run_date, "lastSeenDate": run_date,
-                "status": "stale_source" if stale_source else "ongoing",
+                "status": "ongoing" if counted else "stale_source",
                 "seeded": first_run_for_carrier,
                 "periods": [{"firstSeenDate": run_date, "lastSeenDate": run_date}],
             }

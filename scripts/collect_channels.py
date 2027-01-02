@@ -60,6 +60,17 @@ COMCAST_APPLE_URL = "https://www.xfinity.com/learn/deals/mobile/apple"
 # allows it and which dates every Spectrum check. Shown as third-party.
 CHARTER_ALT_URL = "https://www.bestphoneplans.net/phone-deals/"
 CHARTER_ALT_MAX_AGE_DAYS = 45
+# The comparison site has no Spectrum deal for the foldables. These are the
+# amounts web search shows for Spectrum's own product pages (read by hand, the
+# pages carry no date): the total with the device and Unlimited Plus Premium
+# discounts, which equals list price minus the monthly price shown there.
+CHARTER_SEARCH_DATE = "2027-01-02"
+CHARTER_SEARCH = {
+    # model: (list price, total off, monthly, page slug)
+    "Galaxy Z Fold8 Ultra": (2099.99, 1360.0, 20.56, "galaxy-z-fold8-ultra-samsung"),
+    "Galaxy Z Fold8": (1899.99, 1260.0, 17.77, "galaxy-z-fold8-samsung"),
+    "Galaxy Z Flip8": (1199.99, 760.0, 12.22, "galaxy-z-flip8-samsung"),
+}
 CHARTER_MODELS = {
     "galaxy-z-fold8-ultra": "Galaxy Z Fold8 Ultra",
     "galaxy-z-fold8": "Galaxy Z Fold8", "galaxy-z-flip8": "Galaxy Z Flip8",
@@ -442,6 +453,27 @@ def parse_charter_alt(page_html, model, url, date, account="Charter"):
     return offers
 
 
+def charter_search_offers(have, date):
+    """Spectrum foldables no other source gives, for the same 45 days."""
+    age = (datetime.strptime(date, "%Y-%m-%d")
+           - datetime.strptime(CHARTER_SEARCH_DATE, "%Y-%m-%d")).days
+    if age > CHARTER_ALT_MAX_AGE_DAYS:
+        return []
+    plan = PLANS["Charter"][0]
+    return [_offer(
+        "Charter", model, category="T/I", credit=credit, monthly=monthly,
+        retailPrice=retail, termMonths=36,
+        planTiers=[{"label": plan["tier"], "planName": plan["name"],
+                    "planMonthly": plan["monthly"], "credit": credit, "monthly": monthly,
+                    "data": "Unlimited", "hotspot": "50GB"}],
+        planCondition="Trade-in required",
+        headline=f"기기·요금제 할인 포함 총 ${credit:,.0f} 할인",
+        sourceType="search-result", sourceCheckedDate=CHARTER_SEARCH_DATE,
+        sourceUrl=f"https://www.spectrum.com/mobile/products/phones/detail?productName={slug}",
+        sourceNote=f"Spectrum 공식 상품 페이지의 검색 결과 ({CHARTER_SEARCH_DATE} 확인, 페이지에 날짜 없음)")
+        for model, (retail, credit, monthly, slug) in CHARTER_SEARCH.items() if model not in have]
+
+
 # ---- BBY: search card text "Brand - Model (Unlocked) - Color ...
 # $price Save $x Comp. Value: $y" ----
 BBY_CARD = re.compile(
@@ -630,6 +662,8 @@ def collect_channels(date, fetcher=fetch, sleep=time.sleep):
         lambda b: parse_cable("Charter", b, CHARTER_URL))
     if not sections["Charter"]["offers"]:
         found = alt_offers("Charter", CHARTER_MODELS)
+        if found:  # alone they would hide that the daily source failed
+            found += charter_search_offers({o["model"] for o in found}, date)
         sections["Charter"] = _section("Charter", found, date, CHARTER_ALT_URL)
     run("Dish", BOOST_URL, parse_boost)
     run("Cricket", CRICKET_URL, parse_cricket)
